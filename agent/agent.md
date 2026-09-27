@@ -32,7 +32,7 @@ agent works **from**.
 |---|---|---|
 | `main.ipynb` | The primary text: prose, architecture code, evaluation code. | Always. |
 | `appendix_E.ipynb` | Bonus notebook: the same model made fully local with a relay node. Read after `main.ipynb`. | Any change to main's code or to Eq. (20). |
-| `thesis_outline/` | The dissertation outline. **`integrated_outline.md` is the outline now maintained** (the user, 2026-09-27); it consolidates `sections_3-6.md` and `background_sections.md`, which are **kept as reference only**, in case anything is needed from them. The exception is the dissertation's reference list, which still lives in `background_sections.md` (coupling 11; `integrated_outline.md` line 3 names it authoritative). `revision 2.md` is the procedure record for revising the integrated outline: every change is specified there first and applied only on the user's word. `revisions.md` is the earlier plan and its task blocks, the record of what each change to the two older outlines did. The composition guide covers the outlines. | Before any claim about the paper's argument. Before editing `integrated_outline.md`: read `revision 2.md` first. |
+| `thesis_outline/` | The dissertation outline. **`integrated_outline.md` is the outline now maintained** (the user, 2026-09-27); it consolidates `sections_3-6.md` and `background_sections.md`, which are **kept as reference only**, in case anything is needed from them. The paper's reference list is at the end of `integrated_outline.md` (moved from `background_sections.md` on 2026-09-27; coupling 11). `revision 2.md` is the procedure record for revising the integrated outline: every change is specified there first and applied only on the user's word. `revisions.md` is the earlier plan and its task blocks, the record of what each change to the two older outlines did. The composition guide covers the outlines. | Before any claim about the paper's argument. Before editing `integrated_outline.md`: read `revision 2.md` first. |
 | `data/xiang_2022/` | The one data file in the repository, the derived item aggregate of Xiang, Kennedy, Xu & Leffel (2022), with its README and `check_data.py`. Code Cell F opens it **relative to the root**, so the working directory matters. | Before touching Appendix F or anything it prints. |
 | `runnb.py` | The executor: `.venv/bin/python runnb.py NOTEBOOK`, in place, one line of verification per run (§5.1). | Every execution. |
 | `backups/` | Folder and file snapshots from before, and during, the life of the repository. Historical: never modify (§4.7). Read a folder's README before trusting its name. | Only to recover something a commit does not hold. |
@@ -173,13 +173,14 @@ Each of these has broken at least once.
    `check_data.py` verifies the pin; run that check after any change to the file, before re-running
    the notebook.
 
-11. **Three reference lists, with a declared division of labour.** `main.ipynb` cell 24 and
-   `appendix_E.ipynb` cell 9 are each a **notebook's** list, for that notebook's own text.
-   `thesis_outline/background_sections.md`'s is the **dissertation's**, and it is the only one
-   either outline keeps — `sections_3-6.md` has none — so it covers the background, §§3–6 *and*
-   the appendices as both notebooks carry them. A new citation in a notebook therefore needs an
-   entry in **two** lists, that notebook's and the dissertation's; a new citation in either outline
-   needs one in the dissertation's alone. None of the three errors when it falls behind: a missing
+11. **Three reference lists, with a declared division of labour.** `main.ipynb` cell 26 and
+   `appendix_E.ipynb` cell 9 are each a **notebook's** list, for that notebook's own text. The
+   **paper's** list is the one at the end of `thesis_outline/integrated_outline.md` (moved there
+   from `background_sections.md` on 2026-09-27, at the user's instruction), and it covers the
+   background, §§3–6 *and* the appendices as both notebooks carry them. A new citation in a
+   notebook therefore needs an entry in **two** lists, that notebook's and the paper's; a new
+   citation in the outline needs one in the paper's alone. *(Corrected 2026-09-27: this item said
+   main's list is cell 24; it is cell 26.)* None of the three errors when it falls behind: a missing
    entry is silent until someone reads for it. Reconciled at **BG10**, 2026-09-22 — 50 entries to
    **64**, folding in eight works that lived only in main's cell 24 and six only in appendix_E's,
    and giving Millidge et al. appendix_E's DOI form. Two divergences left standing, both wanting
