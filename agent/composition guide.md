@@ -1,6 +1,17 @@
 # Composition guide
 
-Working rules for prose in `main.ipynb` and `appendix_E.ipynb` (text cells, appendices, and in-code comments), `thesis_outline/sections_3-6.md`, and `thesis_outline/background_sections.md`. *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained.)*
+Working rules for prose in `main.ipynb` and `appendix_E.ipynb` (text cells, appendices, and in-code comments), `thesis_outline/integrated_outline.md`, `thesis_outline/sections_3-6.md`, `thesis_outline/background_sections.md`, and the dissertation drafted from them. *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained. `integrated_outline.md` added 2026-09-27.)*
+
+The guide has two sections. **Section 1, General** (Entries 1–6), governs how any sentence is
+written. **Section 2, Dissertation content organization** (Entries 7–9), governs where content
+belongs in the dissertation and how a section refers to content it does not elaborate. Entry
+numbers run on across the two sections, so a citation such as "Entry 3b" written before
+2026-09-27 keeps its meaning. *(Sectioned 2026-09-27 at the user's instruction; the record is
+`thesis_outline/revision 2.md` §2.)*
+
+---
+
+# Section 1. General
 
 **How to use it.** Entry 1 is a drafting rule: hold it in mind while the first draft is
 written, because a claim that violates it is not repaired by editing. Entries 2, 3, and 4
@@ -9,6 +20,8 @@ first, then necessity, then language. The order matters, since a sentence cut un
 never needs Entry 4, and a claim recalibrated under Entry 2 often changes what Entry 3
 judges essential. Entry 5 was given without a stage assignment; it is placed last here but
 runs at both stages, since a name introduced in the first draft is the one later edits inherit.
+Entry 6 also runs at both stages: write to it from the first draft, and re-check it last,
+since every earlier edit can introduce a new sentence or citation.
 
 ---
 
@@ -107,7 +120,7 @@ Assess every name and variable that plays a significant role in a statement.
 
 **b. Sourced.** A name or variable that the preceding context has not defined and that comes
 from a specific source or line of thought must be **properly cited** — `("work")`,
-`(c.f. "work")`, or `(as in "work")`.
+`(cf. "work")`, or `(as in "work")`.
 
 **c. Unsourced notation.** Every variable or piece of notation that is not sourced must be
 **defined explicitly, in a proper place, before any statement incurs it**.
@@ -117,12 +130,88 @@ does work, not merely somewhere earlier in the document.
 
 ---
 
+## 6. Register, spelling, and citation
+
+*(Added 2026-09-27, the user's rule.)* The dissertation and its outline use **academic
+English** and the **APA 7th edition in-text citation standard** throughout. Use **complete
+and grammatical sentences**. Spelling and punctuation adhere to **standard British English**.
+
+- **Oxford spelling** (the user's choice, 2026-09-27): *-ize* in verbs and their derivatives
+  (*normalize*, *maximizer*), with British *-our*, *-re* and *-yse* (*behaviour*, *centre*,
+  *analyse*).
+
+- A bullet of the outline is written as a sentence, not as a fragment. A heading is not a
+  sentence and is exempt.
+- APA 7th in-text form: a work by one or two authors names both every time ("Whittington and
+  Bogacz (2017)" in narrative, "(Whittington & Bogacz, 2017)" in parentheses); a work by three
+  or more authors is cited as "First author et al." from its first citation onward; every
+  citation carries its year.
+
+---
+
+# Section 2. Dissertation content organization
+
+**How to use it.** These entries decide where a statement belongs, so they are applied when a
+section is planned and whenever content is moved between sections. Re-check them on editing
+after Entry 3, because a cut or a move can leave a statement in a section whose scope it
+exceeds, or a reference whose target is no longer elaborated where it points.
+
+---
+
+## 7. The introduction states the thesis
+
+*(Added 2026-09-27, the user's rule.)* **An introduction always explicitly states the thesis.**
+
+The thesis is stated as a claim in the introduction's own words, so a reader does not have to
+assemble it from the questions the introduction poses or from a later section.
+
+---
+
+## 8. What a background section concerns
+
+*(Added 2026-09-27, the user's rule.)* **A background section only concerns how existing
+literature establishes the motivations of the undertaken proposal.**
+
+A description of the proposal's own design (its architecture, its choices, its results) belongs
+to the section that proposes or evaluates it. Where a background section has to mention the
+design, the mention is brief and carries a pointer under Entry 9.
+
+**A background section is faithful to the literature it reports.** Any divergence of the
+proposal from that literature is dealt with in Section 3, not in the background, so a background
+section neither qualifies a source's claim on the proposal's behalf nor defends the proposal
+against it. *(The user's ruling, 2026-09-27; `thesis_outline/revision 2.md`, R2-1.)*
+
+---
+
+## 9. Pointers
+
+*(Added 2026-09-27, the user's rule.)* **Always add a pointer when referencing contents that
+are not elaborated in the present subsection.** A pointer takes a form such as *(see section
+x; main.ipynb text cell x)*, *(cf. section x)*, or *(section x)*. A pointer can point to a
+preceding section, a subsequent section, or a notebook text cell.
+
+In a background section, a pointer to the proposal names the subsequent section, or the
+notebook text cell, that **first formally describes** the design mentioned. A pointer is a
+claim about where something is, and it goes stale when that content moves: re-check every
+pointer after any move of content (see the Section 2 note above).
+
+---
+
 ## Pass checklist
+
+Planning and moving content:
+
+- [ ] Entry 7 — the introduction states the thesis as a claim
+- [ ] Entry 8 — each background statement concerns how the literature motivates the proposal;
+      design descriptions moved to the proposal sections
+- [ ] Entry 9 — every reference to content not elaborated in the present subsection carries a
+      pointer, and every pointer resolves
 
 Drafting:
 
 - [ ] Every claim checked against locality; the non-immediate ones carry their reasoning (1)
 - [ ] Every name and notation defined or cited before first use (5)
+- [ ] Complete sentences, academic register, British spelling, APA 7th citations (6)
 
 Editing, in order:
 
@@ -133,3 +222,5 @@ Editing, in order:
 - [ ] Entry 4b — each negation frame passed through recoverability, calibration, looseness
 - [ ] Entry 4c — each parallel passed through immediacy, then connective
 - [ ] Entry 5 — names re-checked, since Entries 2-4 move text across the first-use point
+- [ ] Entry 6 — register, spelling and citations re-checked last
+- [ ] Entries 8 and 9 — re-checked after any cut or move under Entry 3
