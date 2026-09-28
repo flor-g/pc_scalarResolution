@@ -130,7 +130,9 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Implementational reason: none.
 - Bogacz status: divergence, see D1.
 - Depends on it: Eqs. (10), (16), (19), (20), (B2); Appendix B Locality; Appendix E.
-- Evidence: matrix analysis in scratch only, not in the notebook.
+- Evidence: the unidentifiability of a free matrix is derived in Appendix B, *Locality* ("A free matrix is
+  local, but not identified", added 2026-09-28, revision 2 S3-10; derivation only, no number). The
+  measured divergence (|M μ^⊥| growing without bound) remains scratch-only.
 
 ### A5. μ_u ≠ 0 is a standing premise; μ_u = 1
 - Status: Settled
@@ -219,7 +221,8 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   of n such that the region *all* leaves open is exactly the Voronoi cell of the count n (and that of
   *no* the cell of the count 0). Since ς is strictly monotone, that condition fixes θ_L = log(2n − 1)
   uniquely, so Eq. (A5) is its closed form. Appendix A presents the order the other way round ("The
-  Voronoi cell of a count follows"); the reordering is proposed as revision 2's S3-9, not applied.
+  Voronoi cell of a count follows"); reordered 2026-09-28 (revision 2 S3-9): Appendix A now states the
+  Voronoi condition as the stipulation and derives Eq. (A5) from it.
 
 ### A9. θ_u is learned in every evaluation, each configuration its own θ\*
 - Status: Settled
@@ -1429,6 +1432,12 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   Appendix A fixes only a lower bound on it, θ_L < Z, so that *no*'s exclusion leaves a node
   unexcluded. Nothing fixes 6 in particular.
 - Implementational reason: none recorded.
+- **2026-09-28, the coordinate's status and reason** (revision 2 R2-46, R2-50; text cell 3 §1). That
+  the state needs an unbounded coordinate is forced by the construction; that it is logit is a
+  stipulation. Decided by: agent, confirmed by user (2026-09-28). Reasons: translating by θ_L in ζ
+  multiplies the odds, so the threshold is a log-gain; the reflection s ↦ 1 − s is ζ ↦ −ζ, so the two
+  ends are treated alike; log-odds is the standard coordinate for a proportion. Text cell 3 §1 no
+  longer calls Eq. (1) "not a modelling assumption".
 - Bogacz status: not an operation; the grid discretizes the integral, not the state.
 - Depends on it: every reported quantity, since B is ζ and ζ² orthonormalized on [−Z, Z] and ℓ₀ is
   renormalized on the truncated grid.
