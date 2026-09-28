@@ -50,6 +50,13 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Theoretical reason: the map from lexical field to word form belongs to a word-recognition model
   that can be stacked beneath; unclamping φ_L later reopens the channel without changing anything
   below it.
+- **2026-09-28, corrected (the user; `thesis_outline/revision 2.md` §14 F5, F6).** A word-recognition
+  model maps an auditory input to word forms: it would be stacked beneath the **y** level and would
+  unclamp **y**, not φ_L. g_y is this network's own map (Appendix A), not the word-recognition model's.
+  The clamp on φ_L is a stipulation motivated by **the scope of this study**; the model's more general
+  proposal is that, for predicates of unstable atomicity, θ_L is learned as the generative scalar of
+  g_y, a conjecture this architecture does not demonstrate. Text cell 3 §4 item 1, §9.2 caveat 4 and
+  Appendix A were corrected; the paper states the scope motivation (§3.3).
 - Implementational reason: none recorded.
 - Bogacz status: instance, φ_L playing the observed input of his Eq. (51); see D8.
 - Depends on it: Eqs. (8), (11), (13); Appendix A's Eq. (A4) needs Eq. (11a)'s restored y term.
@@ -448,6 +455,14 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     situation level and the delta does not avoid it. Reason 3 now rests on his second cost: q adds a
     normalization the network never performs. §3.6 must not say the model avoids representing a
     distribution over states; background §2.2's pointer names the normalization argument.
+  - **2026-09-28, the headline (the user; `thesis_outline/revision 2.md` R2-55).** Both read-outs are
+    reported (confirmed). The **mode position criterion is the headline** of the reported results,
+    and the mass-based criteria on q are stated as **auxiliary**, for comparison with RSA. This
+    supersedes limit (a) above ("the criterion stays stated on q"), which was the agent's reading of
+    the user's statement and not a ruling. It covers Sections 3–6 of the paper: §3.6 was changed on
+    2026-09-28; §§4.1.2, 4.1.4, 4.1.5, 5.1, 5.5–5.7 and 6 are tasks T4-1 to T6-1 of that file. B12's
+    "position criterion" is read as the mode position criterion from now on. The notebooks take no
+    position (B10) and are unchanged.
 
 ### A19. Halting by tolerance: a proposed direction, not a commitment
 - Status: **DEMOTED 2026-09-22 by the user, from a commitment to a direction.** Settled as of
