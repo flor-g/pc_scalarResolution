@@ -214,6 +214,12 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Bogacz status: the map is an instance of Eq. (42); its gradient, Eq. (A4), is a locality
   divergence the prose does not register, see D10.
 - Findings added later: 2026-09-13, Appendix A now states the divergence (A17).
+- **2026-09-28, why Eq. (A5) has its form (the user; `thesis_outline/revision 2.md` R2-41).** The
+  Voronoi partition is part of the stipulation, not a consequence of it: θ_L is defined as a function
+  of n such that the region *all* leaves open is exactly the Voronoi cell of the count n (and that of
+  *no* the cell of the count 0). Since ς is strictly monotone, that condition fixes θ_L = log(2n − 1)
+  uniquely, so Eq. (A5) is its closed form. Appendix A presents the order the other way round ("The
+  Voronoi cell of a count follows"); the reordering is proposed as revision 2's S3-9, not applied.
 
 ### A9. θ_u is learned in every evaluation, each configuration its own θ\*
 - Status: Settled

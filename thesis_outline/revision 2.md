@@ -146,7 +146,8 @@ reference list was moved from `background_sections.md` to the end of `integrated
 
 Tasks carry the prefix of their block: **CG** (composition guide), **IN** (Section 0), **S1-**
 (Section 1), **S2-** (Section 2), **P** (pointers), **L** (language), **ER** (the external review
-of 2026-09-28, §12), with **T-ER** for a task that review opened. A task's status is one of
+of 2026-09-28, §12), with **T-ER** for a task that review opened, and **S3-** (Section 3's round, §13), with
+**S3-R** for that round's rules. A task's status is one of
 *Specified*, *Approved*, *Applied (date, commit)*, *Verified*. A task an agent added on its own
 judgement is marked **agent addition** so the user can reject it separately.
 
@@ -1425,6 +1426,17 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-38 | 2026-09-28 | T-ER4 items 1–3: "kernel" is the kernel of a homomorphism on propositions (restriction; the prior's null ideal), the Boolean version in the text and the linear version as a footnote under it; the agent to inspect the consequence for {χ, ker χ} | §12 ER4 |
 | R2-39 | 2026-09-28 | T-ER4 item 4: the condition \(C=\operatorname{supp}P\) carried into the synthesis; the Eq. (6) \(\chi_y\) problem and its fix recorded under T-ER4 | §12 ER4 |
 | R2-40 | 2026-09-28 | T-ER7 option (A): the assumption is named as the idea of a crucial experiment (Bacon, 1620), which Duhem (1954) rejects; "empiricist" dropped | §12 ER7 |
+| R2-41 | 2026-09-28 | Q24: the Voronoi cell is part of the stipulation, not a consequence: \(\theta_L\) is defined through \(n\) so that the all-region is the Voronoi cell of *all* given \(n\), which is why Eq. (A5) has its form | §13 S3-3, S3-6, S3-9 |
+| R2-42 | 2026-09-28 | Q19: Bogacz footnotes cite sections and equations, not pages | §13 S3-R4 |
+| R2-43 | 2026-09-28 | Q21: the outline uses the notebook's "base world prior" | §13 S3-R5, S3-2 |
+| R2-44 | 2026-09-28 | Q22: the relay moves from 3.0's costs to 3.4 with its attribution; a free matrix's unidentifiability is written into appendix B, and the relay's introduction points there | §13 S3-0, S3-4, S3-10 |
+| R2-45 | 2026-09-28 | Q23: *Stipulations* removed from 5.6 with no pointer; the O corner moves to 5.2 | §13 S3-7 |
+| R2-46 | 2026-09-28 | Q25: some unbounded coordinate is forced; choosing logit is the stipulation, named in Section 3; matching notebook fix | §13 S3-2, S3-11 |
+| R2-47 | 2026-09-28 | Q26: \(m=2\) is stipulated, motivated by independent tilt and width | §13 S3-5 |
+| R2-48 | 2026-09-28 | Q27: K17 (ii), Kennedy and McNally's dimension as the proportion \(s\), is included | §13 S3-2 |
+| R2-49 | 2026-09-28 | Q28: K12, K15, K16 and K19 wait for the Section 5.1 and Section 4 rounds | §13 S3-8 |
+| R2-50 | 2026-09-28 | Q29: the motivation for choosing logit confirmed (log-gain threshold; reflection symmetry; the standard coordinate for a proportion) | §13 S3-2, S3-11 |
+| R2-51 | 2026-09-28 | Q20: the framing of \(\varphi_S\) confirmed (a variational belief, not a prior; \(\ell_0\) plays RSA's \(P(s)\) only in the literal-listener limit) | §13 S3-2 |
 
 ---
 
@@ -2108,3 +2120,465 @@ Raised with the user.
   Statements that the *state* lies in the open interval (Text cell 1; text cell 3 §1; Appendix B's
   motivating case; Code Cell 9's comment) are correct and unchanged. Markdown only; no re-execution.
   Checkpoint: clean tree at 16eede3.
+
+---
+
+## 13. Section 3 round (opened 2026-09-28)
+
+### 13.0 The user's instructions (verbatim, 2026-09-28)
+
+> Good. Let's now start Section 3 revision. Besides the K* tasks I have some questions/points to address for the Section 3 outline in its current form:
+>
+> 1. Section strategy should be numbered section 3.0. Now the current outline says that a resulting cost is it needs a relay for local learning at m>1. Why is this a result of the strategy? If the reason is not covered in the paper, then a pointer should guide the reader to a more comprehensive explanation of the atrribution.
+> 2. section 3.1: this section should be named Desing commitments. The word "requirements" is inappropriate because they are not requirements that are forced by any known fact. This section should also clarify the motivation of these commitments by pointer/citations or by words.
+> 3. section 3.2: refrain from referring to ell_0 as "the prior". There are multiple priors (variational and fixed) in the architecture. Beyond the background sections, do not refer to any priors bare. Refer to "ell_0" as the world state prior. Then clarify that the position it occupies in this architecture is the constant of the generative function g_L that maps world state phi_S to lexical state phi_L. Then note that the Bayesian prior in question here is not ell_0 but the variational phi_S. Compare this framing with the RSA/wRSA positioning of world state prior. For the framing of theta_L, instead of "the lexical threshold has a semantic interpretation", say "As phi_L is clamped, the lexical threshold is define as a function of n, where n is ...". Then clarify that this definition of theta_L and n as functions of each other is a stipulation that introduces a claim on the dependency between number of atoms and the gradable adjective threshold.
+> 4. section 3.6: the delta readout entry currently claims it is local; is this true? Also, my understanding is that this readout is still different from Bogacz's readout; if this is right, then clarify. Also, I don't understand what is intended by the sentence "its nearest scalar statistic is the Voronoi cell ...". Again, the Voronoi cell is our stipulation, and it needs to be charactized as so and given the motivation by pointer and/or by words.
+> 5. the first three entries of section 5.6 stipulations should move to their relevant subsections in section 3. The uniform exposure and the inventory containing at least one entry and its kernel are stipulations. That absolute 0 and absolute 1 are unrepresentable is not a stipulation, but a prediction that follows from specific choices that the architecture makes. A primitive choice may be a stipulation on our part or a choice forced by construction. But anything that follows from a choice should not be named a stipulation. Hence, these three should not be conflated: a choice forced by construction and constitutes a stipulation on the process; a stipulated choice that is not forced by construction that also constitutes a stipulation on the process; a prediction, or consequence, that either follows from some upstream stipulations or the architecture in general.
+> 6. All design specifications and dynamics claims in section 3 should point to a corresponding text cell in notebook that carries the more rigorous definition. All stipulations that does not follow from the construction or from known fact should be clearly declared as such and given some motivation for stipulating so by pointer and/or words. All design choices that is directly forced by the construction should also be declared so when they are first introduced. Footnotes should be added to design choices that diverge from Bogacz's own instantiation, with cf. Bogacz pp. Important divergence that the reader should note can be stated in the passage instead.
+
+Line numbers below cite the outline at 196a8bf (Section 3 = lines 270–341; Section 5.6 = lines 528–564).
+
+### 13.1 Rules of this round (the user's points 5 and 6)
+
+- **S3-R1. Three statuses, never conflated** (point 5). Every design element of Section 3 carries one:
+  - **(F) forced by the construction**: a primitive choice the construction leaves no alternative
+    to; it is still a stipulation on the process, since the construction is.
+  - **(S) stipulated**: a primitive choice this paper makes and the construction does not force; a
+    stipulation on the process.
+  - **(C) consequence**: a prediction or property that follows from upstream (F) or (S) choices, or
+    from the architecture in general. **Never called a stipulation.**
+- **S3-R2. Pointers** (point 6). Every design specification and dynamics claim in Section 3 points
+  to the notebook text cell that carries its rigorous definition (Entry 9's form).
+- **S3-R3. Declaration** (point 6). Each (S) is declared as such where first introduced, with its
+  motivation (words, pointer or citation). Each (F) is declared as forced where first introduced.
+- **S3-R4. Divergence from Bogacz** (point 6). A design choice that diverges from Bogacz's own
+  instantiation gets a footnote "cf. Bogacz (2017, §x, Eq. y)"; a divergence the reader must weigh is
+  stated in the passage instead. The source is `agent/decisions.md` §D (the Bogacz divergence
+  register, D1–D12) and the "Bogacz status" field of each A entry. **Section and equation pinpoints,
+  not page numbers** (the user, Q19, R2-42): the tutorial in `agent/` is the unpaginated PMC version.
+- **S3-R5. No bare "prior" outside the background** (point 3). In Sections 3–6 every "prior" is
+  qualified: *the base world prior* \(p_0\) (with \(\ell_0=\log p_0\) its log on the grid; the
+  notebook's name, kept by the user, Q21, R2-43), *the
+  terminating prior* \(\mu_u\), *the prior of the situation field* (the Gaussian centred on
+  \(g_S(\varphi_u)\)), or a named family of base world priors (*flat*, *Gaussian*, *Beta*,
+  *delta-like*). About 30 occurrences in Sections 3–6 (count of 2026-09-28); swept at application as
+  task **L6**, with L3's four-term sweep.
+
+### 13.2 Status ledger of Section 3's design elements
+
+Each row is placed where the "Home" column says, with its status declared (S3-R3), its pointer
+(S3-R2) and, where the last column says so, a Bogacz footnote or a sentence in the passage (S3-R4).
+
+| # | Element | Status | Home | Notebook pointer | Bogacz (S3-R4) |
+|---|---|---|---|---|---|
+| 1 | One objective for inference and learning | F | 3.1 | text cell 3 §§5, 7 | instance |
+| 2 | Local computation and local plasticity | F | 3.1 | text cell 3 §7; appendix B *Locality* | instance (his §1) |
+| 3 | Gaussian generative densities, so a continuous state on \(\mathbb R\) (K18) | F | 3.1, 3.2 | text cell 3 §1 | instance |
+| 4 | An unbounded coordinate for the proportion (F); that it is logit, \(\zeta=\operatorname{logit}s\) (S) (K14; R2-46) | F / S | 3.2 | text cell 3 §1, Eq. (1) | cf. his remark on negative light intensities (§2) |
+| 5 | Complete scale is the closed \([0,1]\); entries defined on it (K17) | S | 3.2 | text cell 3 §3 item 2, Eq. (5); appendix A | none |
+| 6 | Grid truncation \(Z\) (\(K\) is an accuracy parameter, not a commitment) | S | 3.2 | text cell 3 §1 | none |
+| 7 | Situation level field-valued (log-weights over \(\zeta\)) | S | 3.2 | text cell 3 §1 | **footnote**: his state node estimates the world quantity (A21) |
+| 8 | Levels \(y\leftarrow L\leftarrow S\leftarrow u\leftarrow1\); utility the final level (K10) | S | 3.3 | text cell 3 preamble 1, §4 Eq. (7) | instance (hierarchy, his §4.2) |
+| 9 | \(\varphi_L\) clamped by the utterance | S | 3.3 | text cell 3 §4 item 1 | instance (D8) |
+| 10 | \(\varepsilon_y\equiv0\); \(\theta_L\) not learned | C (of 9) | 3.3 | Eq. (8); appendix A, Eq. (A4) | — |
+| 11 | Exclusion-set entries | S | 3.2 | text cell 3 §3 item 2; appendix D §3 | no counterpart (input encoding) |
+| 12 | Finite lexical strength \(\Lambda\) (value 8) | S | 3.2 | text cell 3 §3 item 6; text cell 6 | none |
+| 13 | \(\ell_0\) the constant of \(g_L\) | S (A3: a commitment) | 3.2 | text cell 3 §4 item 2, Eq. (9); appendix D §5 | **footnote**: \(\ell_0\) fixed where his \(v_p\) learns (D3) |
+| 14 | Default base world prior \(\mathcal N(0,1)\) in \(\zeta\) | S | 3.2 | text cell 3 §3 item 4 | none |
+| 15 | Base world priors need not be Gaussian (K13) | C (of 7, 13) | 3.2 | text cell 3 §3 item 4 | **footnote**: his world-quantity prior is Gaussian (§2, Eq. 3) |
+| 16 | Every \(\sigma=1\); no precision inference (K8) | S | 3.1 | text cell 3 §3 item 1 | **footnote**: he learns \(\Sigma\) (§2.4, Eqs. 20–21; §5) |
+| 17 | Linear maps, \(h=\mathrm{id}\) | S (determinacy) | 3.0, 3.3 | text cell 3 §4, §8.1 | instance (his Eq. 42) |
+| 18 | \(g_S=\theta_uB\varphi_u\), \(\theta_u\) scalar, \(B\) one fixed projection | S | 3.3 | text cell 3 §4 item 3; appendix B *Locality* | **in the passage**: weight sharing (D1) |
+| 19 | \(\mu_u\neq0\) | F | 3.3 | text cell 3 §3 item 5; appendix B | cf. his Eq. (25) at \(v_p=0\) |
+| 20 | \(\mu_u=\mathbf 1\) | S | 3.3 | text cell 3 §3 item 5 | **footnote**: fixed where his \(v_p\) learns |
+| 21 | \(\theta_u\) learned by the Hebbian gradient (Eq. 20) | F | 3.4 | text cell 3 §7, Eq. (20) | instance (his Eqs. 25, 29) |
+| 22 | Results at \(\theta_u^\ast\), the asymptote | S (determinacy) | 3.0, 3.4 | text cell 3 §8.5; appendix B, Eq. (B2) | **footnote**: his parameters never converge (§2.4) (D12) |
+| 23 | \(\theta_u(0)=0\) | S | 3.4 | text cell 3 §7 | no counterpart (A10) |
+| 24 | Uniform exposure \(p(y)\) (from 5.6) | S | 3.4 | appendix B; text cell 3 preamble 3 | none |
+| 25 | Inventory \(\supseteq\{\chi,\ker\chi\}\) (from 5.6) | S | 3.4 | appendix D §1; appendix B | none |
+| 26 | Timescale commitment \(\tau_\varepsilon\le\tau_\varphi/4\lambda_{\max}(H)\) | S | 3.4 | text cell 3 preamble 7, §8.3 | **footnote**: his assumption is qualitative (§5.1; Discussion) (D4) |
+| 27 | Strict concavity, unique fixed point, closed forms | C (of 7, 9, 16, 17) | 3.4 | text cell 3 §§6, 8.1, 8.6 | — |
+| 28 | Stiffness grows as \(\theta_u^2\) | C | 3.4 | text cell 3 §8.3 | — |
+| 29 | \(m=2\) | S (R2-47) | 3.5 | text cell 5 Part A; appendix C | none |
+| 30 | Relay at \(m>1\) | C (of 2, 18, 29) | 3.4 | appendix B, Eq. (B4); appendix_E.ipynb E.1–E.2 | **footnote**: not his §5 interneuron (D5) |
+| 31 | \(\theta_L\) defined through \(n\) so that the region each entry leaves open is the Voronoi cell of the count it anchors; Eq. (A5) is the closed form this fixes (R2-41) | S | 3.3 | appendix A, Eq. (A5) | none |
+| 32 | \(n=10\) | S | 3.3 | appendix A | none |
+| 33 | Voronoi cells of the \(n+1\) counts | part of the stipulation of row 31 (R2-41) | 3.3 | appendix A | — |
+| 34 | Exact 0 and exact 1 unrepresentable (from 5.6) | C (of 4, 31) | 3.3 | appendix A | — |
+| 35 | Delta read-out | F, applied to a field (C of 7) | 3.6 | text cell 3 §4 item 5 | **in the passage**: differs from his (D9, A21) |
+| 36 | Normalized read-out \(q\) | S (for comparison) | 3.6 | text cell 3 §4 item 5, Eq. (12) | **footnote**: outside his construction (D9) |
+| 37 | Mode read over \(\zeta\) | S | 3.6 | text cell 4 Part D | none |
+
+### 13.3 Blocks
+
+#### S3-0. Section 3.0: the strategy, and what the relay is a cost of (the user's point 1)
+
+- Heading becomes **"## 3.0 Section strategy: determinacy"**.
+- **Why the relay is not a cost of the strategy.** The relay follows from two commitments meeting under
+  locality: \(\theta_u\) is **one scalar** gaining the fixed profile \(B\) (row 18), and \(m=2\)
+  (row 29). At \(m>1\) the scalar's gradient is a sum of \(m\) Hebbian products formed at \(m\)
+  synapses (appendix B, Eq. B4), which no synapse can read. Neither commitment is one of the
+  strategy's three choices. The scalar was chosen so that \(B\) could be read as one projection,
+  which is what keeps Eq. (20) local at \(m=1\) (appendix B *Locality*; `agent/decisions.md` A4).
+  A4 records a determinacy-related reason too: a free matrix of weights is local but **unidentified**,
+  since \(\mu_u\) anchors one direction and the others diverge. That analysis is **in scratch only, not
+  in the notebook** (A4, "Evidence"), so the paper cannot point to it (Q22).
+- **Change (approved by the user, Q22 option a, R2-44).** The costs bullet becomes: "The strategy's costs are explicit.
+  The field-valued situation level (choice 2) makes the network represent a value at every grid node
+  (main.ipynb text cell 3 §1). Reporting at \(\theta_u^\ast\) (choice 3) means reading configurations
+  whose stiffness grows as \(\theta_u^2\), so the separation of timescales the dynamics assert grows
+  with it (text cell 3 §8.3). The flow that learns \(\theta_u\) has no principled halting rule, which is
+  why its asymptote rather than a halted value is reported (text cell 3 §8.5)." The relay moves to 3.4
+  with its actual attribution (S3-4).
+- **K5** joins 3.0: "In a small state space, exact Bayesian computation would be possible. The
+  variational formulation is used because it defines explicit recurrent dynamics whose implementation
+  properties can be tested, and the closed forms make that test exact (text cell 3 §8.6)."
+
+#### S3-1. Section 3.1: design commitments (the user's point 2)
+
+- Heading becomes **"## 3.1 Design commitments"**. "Requirement" is not used for any of them.
+- Proposed text:
+  - "The architecture rests on commitments of two kinds, and each is declared where it is introduced:
+    those the construction forces, and those this paper stipulates without the construction forcing
+    them. Both kinds are stipulations about the process (cf. Section 2.5). What follows from them is
+    stated as a consequence, never as a stipulation."
+  - "Interpretation is listener-side model inversion: the world state is latent and the utterance is
+    observed. This bidirectional inference is not RSA's recursive social reasoning (cf. Section 1.2)."
+    (K1)
+  - "Forced by the construction. (i) One objective serves inference and learning: state units ascend
+    \(\mathcal F\), and the one plastic parameter follows its gradient (Section 2.2, step 8; main.ipynb
+    text cell 3 §§5, 7). This is what gives the concavity and closed forms below their meaning (K2).
+    (ii) Computation and plasticity are local in Bogacz's two senses (Section 2.2, step 1). Locality is
+    imposed before the architecture is built and fixes which messages and plasticity rules are
+    admissible (K6); the architecture follows Whittington and Bogacz's (2017) standard of local Hebbian
+    plasticity (K7). (iii) The generative densities are Gaussian, so the state is continuous (Section
+    3.2)."
+  - "Stipulated. (i) World knowledge constrains interpretation without making lexical meaning
+    indefeasible; the evidence of Section 1.3 motivates it, and finite lexical strength implements it
+    (Section 3.2). (ii) The stationary point is available in closed form, so that the recurrent
+    dynamics can be tested rather than assumed to converge (Section 3.0; text cell 3 §8.6). (iii) This
+    phase performs no precision inference: every variance is fixed at one, which narrows the
+    architecture and removes one source of post hoc flexibility without answering the wider concern of
+    Section 2.4 (text cell 3 §3, item 1).[^sigma] (iv) The remaining commitments are declared in the
+    subsections that introduce them: the log-odds coordinate, exclusion-set entries, utility as the
+    final level, and a two-dimensional utility basis (K10)."
+  - `[^sigma]`: "Bogacz learns the variances, by the rules of his §2.4 (Eqs. 20–21) and, with an
+    interneuron, §5 (cf. Bogacz, 2017, §2.4, Eqs. 20–21; §5)."
+- The old requirement 1 splits: continuity is (F) and goes to 3.2 with K18; the field-valued situation
+  level is (S) and goes to 3.2 with its reasons (row 7).
+
+#### S3-2. Section 3.2: continuous state, the base world prior, and the soft lexical field (the user's point 3)
+
+- **Opening (K18, K14, K17, K4).** "The state is continuous because the construction requires it: its
+  densities are Gaussian, and a Gaussian lives on the real line (Section 2.1). That quantifiers and
+  gradable adjectives both organize meaning over scales (Section 1.7) means that one representation
+  serves both; it is not why the representation was chosen. The earlier discrete-state notebook
+  failed the construction's constraints (Gu, 2026b). The complete scale is the closed interval
+  \([0,1]\) on which every entry is defined (main.ipynb text cell 3 §3, item 2, Eq. 5): a totally closed
+  scale in Kennedy and McNally's (2005) [verify] typology, with *no* and *all* anchored at its endpoints.
+  Kennedy and McNally's dimension, what a predicate's scale measures, corresponds here to the one world
+  quantity a configuration represents, the proportion \(s\). Because the construction's densities live
+  on the real line, some unbounded coordinate for the bounded proportion is forced. Which coordinate is
+  a stipulation: this paper carries the state in log-odds, \(\zeta=\operatorname{logit}(s)\) (text cell
+  3 §1, Eq. 1). The choice matters, since the grid is uniform in \(\zeta\), the mode is read over
+  \(\zeta\), and the lexical threshold acts in it. It is motivated by three properties of log-odds:
+  translating by \(\theta_L\) in \(\zeta\) multiplies the odds, so the threshold is a log-gain (appendix
+  A); the reflection \(s\mapsto1-s\) is \(\zeta\mapsto-\zeta\), so the two ends of the scale are
+  treated alike; and log-odds is the standard coordinate for a proportion. Logit is a bijection only
+  on \((0,1)\), so the open interval belongs to the coordinates and not to the scale.[^neglight] The hidden state is the
+  pair \((\varphi_S,\varphi_u)\). A quadrature grid approximates integrals over \(\zeta\); it does not
+  make the state categorical. Its node count \(K\) is an accuracy parameter; its half-width \(Z\)
+  truncates the state space and is stipulated (text cell 3 §1)."
+  - `[^neglight]`: "Bogacz keeps a Gaussian over light intensity though it admits negative values,
+    for simplicity (cf. Bogacz, 2017, §2); the log-odds coordinate removes the corresponding
+    mismatch here."
+  - K17 (ii), Kennedy and McNally's dimension as the proportion \(s\), is included (the user, Q27,
+    R2-48). The three motivations for logit were drafted by the agent, since none was recorded
+    (`agent/decisions.md` I6, "Theoretical reason: none recorded"), and are **confirmed by the user**
+    (Q29, R2-50).
+- **The situation level is field-valued (row 7).** "This paper stipulates that the situation level
+  carries a field: its units hold the log-weight of the world state at each grid node, and \(s\)
+  appears only as a unit's label. Three reasons motivate it (text cell 3 §1): an entry is a region of
+  the scale, which a single state unit could take in only through a step-shaped likelihood that
+  destroys concavity; the evaluation's criteria are statements about mass; and the utility level acts
+  on the shape of the belief.[^field]" `[^field]`: "In Bogacz's examples a state unit estimates the
+  world quantity itself, and its settled activity is that quantity's most likely value (cf. Bogacz,
+  2017, §2.2)."
+- **Entries, lexical strength** (current lines 292–295, kept): exclusion coding declared (S), motivated
+  by appendix D §3 (the tautology is the zero field); finite \(\Lambda\) declared (S), motivated by
+  Section 1.3.
+- **The base world prior (point 3).** Replaces lines 294 and 297:
+  - "Write \(p_0\) for the base world prior and \(\ell_0=\log p_0\) for its log on the grid (main.ipynb
+    text cell 3 §3, item 4). In this architecture
+    \(\ell_0\) occupies one position: it is the constant of the generative function
+    \(g_L(\varphi_S)=\ell_0-\varphi_S\), which maps the situation field \(\varphi_S\) to the lexical
+    field \(\varphi_L\) (text cell 3 §4, Eq. 9). The placement is stipulated, not forced. It is
+    preferred because the entry and \(\ell_0\) then meet in one lexical residual, the activity of one
+    error unit, which makes \(\ell_0\) and lexical strength explicit counterforces, and because the
+    network reaches the literal-listener field when the utility prediction is removed (text cell 3 §4,
+    item 2; appendix D §5).[^ell0]"
+  - "The Bayesian prior over the world state is therefore not \(\ell_0\). The belief over world states
+    is the situation field \(\varphi_S\), a variational quantity that settles jointly with
+    \(\varphi_u\). Its prior in the generative model is the Gaussian centred on the utility level's
+    prediction \(g_S(\varphi_u)\) (text cell 3 §4, Eqs. 7 and 11). \(\ell_0\) enters the prediction of
+    the lexical level, not the prior of the situation level."
+  - "Compare RSA. There the base world prior \(P(s)\) is a fixed distribution that multiplies the
+    truth set in \(L_0\) and the speaker model in \(L_1\) (Section 1.2). Wonky-world RSA makes it
+    defeasible: the listener infers whether the elicited prior or a uniform fallback applies (Section
+    1.3). Here the base world prior is fixed and enters only through \(g_L\), and what is inferred is
+    the belief \(\varphi_S\). The two framings coincide in one limit: with the utility level
+    disconnected and the situation level keeping no prior of its own, \(\varphi_S=\ell_0-\varphi_L\),
+    the literal listener, where \(\ell_0\) plays exactly the part of RSA's \(P(s)\) (Section 1.3;
+    text cell 4, Part C)."
+  - "The field \(\ell_0-\Lambda\chi_y\) is a softened version of \(\log L_0\), up to normalization;
+    as \(\Lambda\to\infty\) the soft penalty approaches a hard truth-conditional constraint. Finite
+    \(\Lambda\) makes the lexicon defeasible: a sufficiently concentrated base world prior may override
+    the entry."
+  - **K13, the Gaussian assumption (row 15).** "The construction's Gaussian assumption is on the
+    generative densities, here the residuals of the three levels (text cell 3 §5, Eq. 13). The world
+    state prior need not be Gaussian, and in the evaluation it is not (Section 4.1.4), because it is
+    not the density of any state: it is a constant of \(g_L\). The construction's derivation therefore
+    survives a non-Gaussian \(p_0\). Where no elicited \(p_0\) is supplied, the default is
+    \(\mathcal N(0,1)\) in \(\zeta\), a stipulation chosen to be consistent with the construction's
+    assumption (text cell 3 §3, item 4).[^gauss]" `[^gauss]`: "Bogacz's prior over his world quantity is
+    Gaussian (cf. Bogacz, 2017, §2, Eqs. 1–3); here the world quantity is not a state (see above), which is why
+    its prior need not be."
+  - `[^ell0]`: "Structurally \(\ell_0\) is a weight on a tonic unit, as Bogacz's prior mean \(v_p\) is;
+    it is fixed where his is learned (cf. Bogacz, 2017, §§2.3–2.4, Eq. 19)."
+
+#### S3-3. Section 3.3: the prediction chain and the lexical threshold (the user's points 3 and 5)
+
+- Heading becomes **"## 3.3 Prediction chain and lexical threshold"** ("semantic" dropped).
+- Chain and clamp (current line 301–305) gain their statuses: the levels and utility as final level
+  are stipulated (row 8); the clamp is stipulated (row 9, with the out-of-scope \(g_y\) as its
+  motivation, text cell 3 §4 item 1); \(\varepsilon_y\equiv0\) is its consequence.
+- **\(\theta_L\) (point 3; revised by R2-41).** Replaces line 306: "As \(\varphi_L\) is clamped, the
+  gradient that would learn the lexical threshold vanishes (appendix A, Eq. A4), and the threshold is
+  defined as a function of \(n\), where \(n\) is the number of atoms the predicate resolves or, where
+  nothing is counted, the number of distinguishable steps the scale affords. The definition is a
+  stipulation, not forced by the construction, and it is chosen for one property. The scale's \(n+1\)
+  counts divide it into Voronoi cells, each holding the proportions nearer one count than any other;
+  \(\theta_L\) is defined so that, given \(n\), the region *all* leaves open is exactly the Voronoi
+  cell of the count \(n\), and the region *no* leaves open is the cell of the count \(0\). That
+  property fixes the function uniquely: the cell boundary lies half a cell from the endpoint, so
+  \(\varsigma(-\theta_L)=1/(2n)\) and \(\theta_L=\log(2n-1)\) (appendix A, Eq. A5). Defining
+  \(\theta_L\) and \(n\) as functions of each other introduces a claim about the dependency between
+  the number of atoms a predicate resolves and the threshold of a gradable adjective. The value
+  \(n=10\) is stipulated as well; what fixes \(n\) is left open (appendix A)."
+- **The consequence, from 5.6 (point 5).** "One consequence follows, and it is a prediction, not a
+  stipulation: exact 0 and exact 1 are unrepresentable at finite \(n\). *No* means below the
+  resolution limit, and *all* within half an atom of the whole (appendix A). In the present
+  implementation the two ends are symmetric, because one \(\theta_L\) fixes both; the symmetry need not
+  survive an alternatives level that fixes them separately (Section 5.2)."
+- **\(g_S\) and \(\mu_u\).** Line 307: "The utility level predicts the situation field through
+  \(g_S(\varphi_u)=\theta_uB\varphi_u\) (text cell 3 §4, item 3), with \(\theta_u\) one scalar and
+  \(B\) a fixed profile, stipulated. Bogacz's weights between levels are a free matrix, each entry
+  learned by its own Hebbian product (Bogacz, 2017, Eq. 56); here they are tied to one scalar, and the
+  learning rule stays local only because \(B\) is read as the fixed profile of one projection
+  (appendix B, *Locality*)." (Divergence stated in the passage: row 18.) Line 308: "\(\mu_u\neq0\) is
+  forced by the construction: otherwise the terminal contribution vanishes and \(\theta_u\) is
+  unidentifiable, as Bogacz's Eq. (25) fails at \(v_p=0\) (text cell 3 §3, item 5; appendix B). The
+  value \(\mu_u=\mathbf 1\) is stipulated.[^muu]" `[^muu]`: "Bogacz's prior mean is learned (cf.
+  Bogacz, 2017, §2.4, Eq. 19); \(\mu_u\) is fixed." "The base world prior does not enter this map" replaces
+  "The prior does not enter this map" (S3-R5).
+- The \(c_y\) bullet (lines 309–313) is kept, with pointer text cell 5 Part A, Eq. (3a) / appendix C.
+
+#### S3-4. Section 3.4: dynamics, learning, and the relay
+
+- Current lines 317–322 keep their content, each with its pointer (text cell 3 §§7, 8.1–8.5).
+- **K9 merged**: the timescale ordering and the damping bound as a commitment of this architecture,
+  derived here, not Bogacz's (row 26, footnote); the learning rate as \(\tau_\varphi/\tau_\theta\);
+  \(\theta_u(0)=0\) stipulated, where the network is the tempered control, so utility effects are
+  displacements from a state the network passes through (row 23); joint settlement, and concavity as no
+  proof against a staged algorithm reaching the same solution (text cell 3 §§7, 8.3, 8.5).
+- **Learning \(\theta_u\), with two stipulations moved from 5.6.** "\(\theta_u\) follows the Hebbian
+  gradient of \(\mathcal F\), as the construction prescribes (text cell 3 §7, Eq. 20), and results are
+  reported at its asymptote \(\theta_u^\ast\) (Section 3.0; appendix B, Eq. B2).[^converge] The
+  asymptote depends on the exposure ensemble, and two properties of that ensemble are stipulated. Exposure
+  is uniform: this phase models no exposure statistics, so every utterance is weighted alike, as every
+  connection is by fixing the variances (appendix B; text cell 3 preamble, item 3). And the inventory
+  contains, for any entry, at least that entry and its kernel, \(\{\chi,\ker\chi\}\): antonymy is not
+  a primitive of the architecture, and the kernel is the partner the architecture defines (appendix D
+  §1; appendix B). The quantifier inventory contains *some* and *no* as such a pair; *all* is an
+  unpaired member." `[^converge]`: "Bogacz's parameters are updated after every observation and never
+  converge (cf. Bogacz, 2017, §2.4); the asymptote is this paper's reporting choice."
+- **The relay, with its attribution (from S3-0; K11).** "Two commitments meet here: \(\theta_u\) is one
+  scalar (Section 3.3) and the utility basis has two dimensions (Section 3.5). The scalar is chosen
+  over a free matrix of weights for two reasons, both specified in appendix B: it lets \(B\) be read
+  as one projection, which keeps the learning rule local at \(m=1\), and a free matrix, though local,
+  is not identified, since \(\mu_u\) anchors only one of its \(m\) directions (main.ipynb appendix B,
+  *Locality*; R2-44). At \(m>1\) the scalar's
+  gradient is a sum of \(m\) Hebbian products formed at \(m\) synapses, which no synapse can read
+  (appendix B, Eq. B4). Appendix E's relay forms that sum in one neuron's dendrite; the sum is relocated,
+  not eliminated, and the relay must be fast (appendix_E.ipynb, E.1–E.2). The relay is the one
+  circuit-level proposal this paper makes.[^relay]" `[^relay]`: "The relay is not Bogacz's §5
+  interneuron, which removes a matrix inverse (cf. Bogacz, 2017, §5)."
+
+#### S3-5. Section 3.5: the utility basis
+
+- Declare \(m=2\) as stipulated, motivated by independent tilt and width coordinates (text cell 5 Part
+  A), with the existing qualification that the parity argument makes two dimensions necessary only
+  within definite-parity bases (appendix C). `agent/decisions.md` A7's finding PSF3 (one mixed-parity
+  column separates the three) is why this is (S) and not (C) (Q26). Pointers on each bullet.
+
+#### S3-6. Section 3.6: two read-outs (the user's point 4)
+
+- **K3** opens the section: the posterior over field configurations, the delta at the settled
+  configuration, and the normalized read-out \(q(\zeta)\) are three distinct objects.
+- **The delta read-out.** Replaces line 336:
+  - "**Delta read-out.** Under the construction's delta approximation, the posterior over field
+    configurations is a point mass at \(x^\ast\) (main.ipynb text cell 3 §4, item 5). Reading it out
+    takes no operation of its own: it is the settled activity of the state units. It differs from
+    Bogacz's read-out in what that activity is. In his examples a state unit estimates the world
+    quantity, so the delta at its settled activity is the most likely value of that quantity (Bogacz,
+    2017, §§2.2 and 3). Here the state units carry log-weights over the world state, so the delta is at
+    the most likely *field*: it gives no value of \(s\) and no mass over a region of the scale, and a
+    statement about \(s\) has to be read off the field (text cell 3 §1)."
+  - "The one scalar the delta read-out supplies without normalization is the position of the field's
+    peak, the node where \(\varphi_S^\ast\) is largest. Finding it is not local in general, since it
+    compares values across the grid. Where the field has a single local maximum, as in every reported
+    configuration (measured, not shown; appendix A), comparing neighbours suffices, but a network doing
+    so would need lateral access it does not have (Section 5.6)."
+  - "The evaluation reads the peak against the Voronoi cells that the definition of \(\theta_L\) was
+    stipulated to produce (Section 3.3): the mode position criterion asks whether the peak lies in the
+    cell of *all* (text cell 4, Part D). The mode is read over \(\zeta\), a stipulation
+    motivated by the grid's measure being uniform in \(\zeta\) (text cell 4, Part D)."
+- **Answer to point 4.**
+  - "Is local": **not as written.** The delta read-out, as the state vector itself, needs no operation,
+    so locality is not in question for it. Its only scalar, the peak, needs a grid-wide comparison in
+    general and neighbour comparison only under unimodality; that is 5.6's open read-out question.
+  - The user's understanding is right: it differs from Bogacz's read-out because the state is a field
+    (A21, D9).
+  - "Its nearest scalar statistic is the Voronoi cell containing the peak" meant: the delta read-out
+    supplies no masses, so the closest it comes to a statement about \(s\) is which cell of the
+    \(n\)-count partition its peak falls in. **The Voronoi cell (Q24, answered by the user, R2-41)** is
+    part of the stipulation: it is the reason \(\theta_L\) was defined through \(n\) in this form and
+    not another, and Eq. (A5) is the closed form it fixes. The agent's first labelling, (C), was
+    wrong.
+- **The normalized read-out** is declared (S), kept for comparability with probabilistic accounts
+  and outside the construction (text cell 3 §4, item 5, Eq. 12).[^q] `[^q]`: "Bogacz's approximate
+  posterior is the delta; he rereads no state as a density (cf. Bogacz, 2017, §3, Eq. 34)."
+
+#### S3-7. Section 5.6: the stipulations moved out, the O corner to 5.2 (the user's point 5; R2-45)
+
+- Entry 1, uniform exposure → 3.4 (S). Entry 2, the inventory → 3.4 (S). Entry 3, exact zero → 3.3
+  as a consequence, extended to exact 1 (C).
+- **The subsection *Stipulations* is removed from Section 5.6, with no pointer left in its place**
+  (the user, Q23).
+- **Entry 4, the O corner, moves to Section 5.2**, where the symmetry of the two endpoints becomes
+  relevant: it follows the last bullet there (the \(\theta_L\)/\(\theta_A\) intuition). Proposed text:
+  "In the present implementation the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\):
+  one \(\theta_L\) fixes both endpoints, and the reflection \(s\mapsto1-s\) leaves the architecture
+  unchanged. That symmetry is a consequence of the present implementation and need not survive a
+  next phase in which \(\theta_L\) and \(\theta_A\) fix the two endpoints separately."
+  (`agent/decisions.md` O9, O14; the equivariance is stated qualitatively, since no cell prints its
+  number, C6.)
+
+#### S3-9. main.ipynb appendix A: the order of the Voronoi argument (R2-41; not applied)
+
+Appendix A presents the stipulation in the reverse order of its rationale. It declares Eq. (A5) first
+("Declaring \(\varsigma(-\theta_L)=1/(2n)\) … gives \(\theta_L\) its denotation") and then says "The
+**Voronoi cell** of a count follows". Proposed: state the Voronoi condition as what is stipulated (the
+region each entry leaves open is the Voronoi cell of the count it anchors, given \(n\)), and derive
+Eq. (A5) from it as the unique threshold meeting it. No number, code path or result changes. The
+rationale was recorded nowhere in `agent/decisions.md`; the user's statement is added there as a dated
+finding under A8 (2026-09-28).
+
+#### S3-10. main.ipynb appendix B: a free matrix is unidentified (the user, Q22; R2-44; not applied)
+
+Appendix B *Locality* states that the full matrix is local and that the scalar is what makes the
+projection single; it does not say that a free matrix is unidentified. `agent/decisions.md` A4 records
+that from scratch work only. Proposed paragraph, after *The price.* and before *What fails at
+\(m>1\)*. It is a derivation and quotes no number (C6).
+
+> **A free matrix is local, but not identified.** Were the \(u\to S\) weights a free
+> \(M\in\mathbb R^{K\times m}\), \(\varphi_u\) would enter \(\mathcal F\) only through the prediction
+> \(M\varphi_u\) and the prior cost \(\lVert\varphi_u-\mu_u\rVert^{2}\). For any invertible
+> \(C\in\mathbb R^{m\times m}\) with \(C\mu_u=\mu_u\), the substitution
+> \((M,\varphi_u)\mapsto(MC^{-1},C\varphi_u)\), applied for every utterance at once, leaves every
+> prediction unchanged and turns the prior cost into \(\lVert C(\varphi_u-\mu_u)\rVert^{2}\). At
+> \(m>1\), \(\mu_u\) fixes one direction of \(\mathbb R^m\) and no more. Take \(C\) to be the identity
+> on \(\mu_u\) and \(c\,I\) on its orthogonal complement: as \(c\to0\) the prior cost falls wherever a
+> settled \(\varphi_u\) departs from \(\mu_u\) off its ray, so \(\tilde{\mathcal F}\) rises strictly,
+> while the columns of \(MC^{-1}\) off that ray grow as \(1/c\). \(\tilde{\mathcal F}\) therefore has no
+> maximizer in \(M\) unless every settled \(\varphi_u\) lies on \(\mu_u\)'s ray, and learning drives
+> \(M\) off to infinity. The scalar \(\theta_u\) admits only \(C=cI\), which fixes \(\mu_u\) only at
+> \(c=1\), so the degeneracy does not arise: \(\mu_u\) anchors the one direction the scalar has. This
+> is the second reason for the scalar, beside the single projection: it gives \(\theta_u^\ast\) a value
+> the configuration fixes (Eq. B2).
+
+The derivation was checked by the agent on 2026-09-28: the substitution preserves \(M\varphi_u\)
+exactly, and for \(M'=MC^{-1}\) the maximum over \(\varphi_u'\) is at least the old maximum with the
+smaller prior cost, so \(\tilde{\mathcal F}(M')>\tilde{\mathcal F}(M)\) whenever some settled
+\(\varphi_u-\mu_u\) has a component off \(\mu_u\). A4's "Evidence" field is updated when this is
+applied. The outline's relay paragraph points here (S3-4). `appendix_E.ipynb` E.1 introduces the
+relay without saying why the gain is a scalar; one sentence pointing to appendix B *Locality* is
+proposed there too.
+
+#### S3-11. main.ipynb text cell 3: the coordinate (the user, Q25; R2-46; not applied)
+
+Text cell 3 §1 says twice that Eq. (1) is "a change of coordinates and not a modelling assumption"
+(once after Eq. 1, once in *The grid carries two parameters*), and preamble item 2 states the
+coordinate without a status. Proposed: after Eq. (1), "That the state needs an unbounded coordinate is
+forced by the construction, whose Gaussian machinery lives on \(\mathbb R\). That the coordinate is
+logit is a stipulation of this implementation, and results depend on it: the grid is uniform in
+\(\zeta\), the mode is read over \(\zeta\) (Text cell 4, Part D), and \(\theta_L\) is a log-gain in it
+(Appendix A)", followed by the motivation confirmed by the user (Q29, R2-50): "It is chosen because translating by
+\(\theta_L\) in \(\zeta\) multiplies the odds, so the threshold is a log-gain; because the reflection
+\(s\mapsto1-s\) is \(\zeta\mapsto-\zeta\), so the two ends of the scale are treated alike; and because
+log-odds is the standard coordinate for a proportion." The second occurrence
+becomes "Eq. (1) is a stipulated choice of coordinates; the truncation that follows it is a further
+stipulation". No number, code path or result changes. `agent/decisions.md` I6 gains the recorded
+reason, as "agent, confirmed by user (2026-09-28)".
+
+#### S3-8. K items not placed in Section 3
+
+K12, K15 and K16 belong to Section 5.1 and K19 to Section 4 (§8). They stay for those sections'
+rounds (the user, Q28, R2-49).
+
+### 13.4 Questions for the user (Section 3 round)
+
+- **Q19.** *Answered (R2-42): cite sections and equations.* **Bogacz's page numbers.** `agent/Bogacz_2017_Free_Energy_Tutorial.md` is unpaginated (PMC).
+  Add the journal PDF to `agent/literature/` for "cf. Bogacz (2017, p. x)", or accept section and
+  equation pinpoints ("cf. Bogacz, 2017, §2.4, Eqs. 20–21"), which APA 7th permits for unpaginated
+  sources?
+- **Q20.** *Answered below (R2-51).* **Two phrasings in point 3.** (a) \(\varphi_S\) is the *situation field*, the network's belief
+  over world states; the world state is \(s\). The draft says "the situation field \(\varphi_S\)", not
+  "world state \(\varphi_S\)". (b) \(\varphi_S\) is the variational *belief*, the settled estimate,
+  and not a prior. Its prior in the generative model is the Gaussian centred on \(g_S(\varphi_u)\). The
+  draft states that and compares with RSA's \(P(s)\) through the literal-listener limit. Is this the
+  framing you meant?
+- **Q21.** *Answered (R2-43): keep the notebook's name, "base world prior", in the outline too.* **Naming.** The outline would say "world state prior"; the notebook says "base world prior"
+  (text cell 3 §2, §3 item 4, and throughout). Rename in the notebook too (Entry 5), or gloss once in
+  3.2 as drafted?
+- **Q22.** *Answered (R2-44): option (a), and a free matrix's unidentifiability goes into appendix B, to which the relay's introduction points (S3-10).* **The relay's attribution.** (a) Recommended: move the relay out of 3.0's costs into 3.4,
+  attributed to the scalar \(\theta_u\) and \(m=2\). (b) Keep it as a cost of determinacy, which needs
+  A4's matrix-identifiability analysis written into appendix B first (it is in scratch only).
+- **Q23.** *Answered (R2-45): remove *Stipulations* from 5.6 with no pointer; the O corner moves to 5.2 (S3-7).* **Section 5.6 after the move.** Replace *Stipulations* with the one back-pointer sentence, and
+  move the O-corner entry to *Architectural limits*?
+- **Q24. The Voronoi cells.** *Answered by the user (R2-41):* the Voronoi cell is part of the
+  stipulation, not a consequence of it. \(\theta_L\) was defined as a function of \(n\) such that the
+  resulting all-region is the Voronoi cell of *all* given \(n\); that is why the function has the
+  form of Eq. (A5) and not another. Checked: \(\varsigma\) is strictly monotone, so the condition fixes
+  \(\theta_L=\log(2n-1)\) uniquely (at \(n=2,4,10,201\) the all-region's lower edge equals
+  \(1-1/(2n)\) exactly). Ledger rows 31 and 33, S3-3 and S3-6 revised; S3-9 added.
+- **Q25.** *Answered (R2-46): Section 3 states that some unbounded coordinate is forced and names the choice of logit as the stipulation; matching notebook fix (S3-11).* **The log-odds coordinate.** Text cell 3 §1 calls Eq. (1) "a change of coordinates and not a
+  modelling assumption". An unbounded coordinate is forced (row 3), but *which* one is a choice, and
+  results depend on it: the grid is uniform in \(\zeta\), modes are read over \(\zeta\), and \(\theta_L\)
+  is a log-gain. The ledger marks logit (S). If you agree, text cell 3 §1's sentence needs a matching
+  notebook edit.
+- **Q26.** *Answered (R2-47): yes.* **\(m=2\)** marked (S), motivated by tilt and width, per A7's finding PSF3. Agreed?
+- **Q27.** *Answered (R2-48): include.* **K17 (ii)**, Kennedy and McNally's dimension as the proportion \(s\): still "agent, pending".
+  Include or leave out?
+- **Q28.** *Answered (R2-49): they wait.* **K12, K15, K16 and K19** wait for the Section 5.1 and Section 4 rounds?
+- **Q29.** *Answered (R2-50): confirmed.* The motivation drafted for choosing logit (S3-2): the threshold becomes a log-gain,
+  the reflection \(s\mapsto1-s\) becomes \(\zeta\mapsto-\zeta\), and log-odds is the standard
+  coordinate for a proportion. It is recorded nowhere, so it is the agent's. Confirm, amend, or supply
+  the actual reason.
+- **Q20.** *Answered (R2-51): yes.* The framing of S3-2 stands: \(\varphi_S\) is the situation field, a
+  variational belief and not a prior; its prior in the generative model is the Gaussian centred on
+  \(g_S(\varphi_u)\); \(\ell_0\) is the constant of \(g_L\) and plays the part of RSA's \(P(s)\) only in
+  the literal-listener limit.
+- **All questions of this round are answered.** The round is fully specified and awaits the user's
+  word to apply (outline Section 3, 5.2 and 5.6, with L6; main.ipynb S3-9, S3-10, S3-11;
+  appendix_E.ipynb's E.1 sentence).
