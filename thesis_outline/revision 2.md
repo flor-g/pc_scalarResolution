@@ -145,7 +145,8 @@ reference list was moved from `background_sections.md` to the end of `integrated
 ### 1.2 Task identifiers and status
 
 Tasks carry the prefix of their block: **CG** (composition guide), **IN** (Section 0), **S1-**
-(Section 1), **S2-** (Section 2), **P** (pointers), **L** (language). A task's status is one of
+(Section 1), **S2-** (Section 2), **P** (pointers), **L** (language), **ER** (the external review
+of 2026-09-28, §12), with **T-ER** for a task that review opened. A task's status is one of
 *Specified*, *Approved*, *Applied (date, commit)*, *Verified*. A task an agent added on its own
 judgement is marked **agent addition** so the user can reject it separately.
 
@@ -1413,6 +1414,14 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-27 | 2026-09-27 | S2-5 gains point 1a: at most three sentences of evidence on whether an elicited prior matches the prior used in inference, with the stance suspended | S2-5 |
 | R2-28 | 2026-09-27 | The suspension suffices to support rejecting the empiricist assumption; rejecting it means inquiry is bounded by observability, and any standard of falsifiability beyond this bound is made null by the bound | S2-5 |
 | R2-29 | 2026-09-27 | S2-5 carries no forward pointers to the paper's own method; the later sections point back to Section 2.5 instead (K19). P1 row 2-6 withdrawn | S2-5; §8 K19 |
+| R2-30 | 2026-09-28 | ER1 approved: the classification does not fix the processing architecture; our recurrence is one implementation and does not adjudicate it | §12 ER1 |
+| R2-31 | 2026-09-28 | ER5 approved: plausibility needs a grading, of which a measure is one kind; the \(\alpha_{\mathrm{rsa}}\) limit carries its condition | §12 ER5 |
+| R2-32 | 2026-09-28 | Point 4 held for a closer look this round, as task T-ER4 | §12 ER4 |
+| R2-33 | 2026-09-28 | ER7 approved: identifiability relative to observations and auxiliary assumptions; whether the assumption is empiricism's is task T-ER7 | §12 ER7 |
+| R2-34 | 2026-09-28 | ER8 approved: three kinds of prior kept apart; the evidence motivates testing the link | §12 ER8 |
+| R2-35 | 2026-09-28 | ER12 approved: Bogacz's constraints are necessary conditions; §2.4's headings, connectome and three-factor sentences narrowed | §12 ER12 |
+| R2-36 | 2026-09-28 | ER13 and ER14 approved as the agent recommended | §12 ER13, ER14 |
+| R2-37 | 2026-09-28 | ER2, ER3, ER6, ER9, ER10 and ER11 are fixed as is accurate to the literature and to fact; the agent checks each against its source before applying | §12 |
 
 ---
 
@@ -1478,3 +1487,355 @@ beyond L1's list (agent choice, confirmed), *towards* (×2) for *toward*. L5: th
    amended); none has entered the reference list.
 
 **2026-09-27:** the user moved the source PDFs to `agent/literature/`, which git ignores: every file there stays untracked. All agent choices in this log are confirmed.
+
+---
+
+## 12. Review round ER: an external review of Sections 1–2 (2026-09-28)
+
+On 2026-09-28 the user pasted another agent's review of the applied Sections 1–2 (twelve points,
+two extras). The agent checked each point against the sources before advising: Bogacz's Eq. 8 and
+Eq. 34 with the text after it (`agent/Bogacz_2017_Free_Energy_Tutorial.md`, lines 116–122, 331–347);
+Chierchia et al. (2012), (53), pp. 2314–2315; Katzir (2007), (18)–(20), pp. 678, and (41) with
+the sentence before it, p. 685; `main.ipynb` text cell 4, Parts B and C. Blocks are prefixed **ER**
+and numbered by the review's points. Line numbers cite the outline at c7efc81.
+
+**Status at a glance.**
+
+| Block | Point | Status |
+|---|---|---|
+| ER1 | 1, staged architecture | **Approved** (R2-30); applied |
+| ER2 | 2, the delta and the bound | **Approved** (R2-37); applied |
+| ER3 | 3, the literal-listener limit | **Approved** (R2-37); applied |
+| ER4 | 4, context set and prior | **Task T-ER4**, held for a closer look this round (R2-32) |
+| ER5 | 5, grading without a measure | **Approved** (R2-31); applied |
+| ER6 | 6, Gaussianity and the score | **Approved** (R2-37); applied |
+| ER7 | 7, identifiability and falsifiability | **Approved** (R2-33); applied, except the attribution to empiricism: **task T-ER7** |
+| ER8 | 8, elicitation | **Approved** (R2-34); applied |
+| ER9 | 9, innocent exclusion | **Approved** (R2-37); applied |
+| ER10 | 10, Degen et al. and Cremers et al. | **Approved** (R2-37); checked against Cremers et al.; applied |
+| ER11 | 11, alternatives and scales | **Approved** (R2-37); checked against Katzir and Kennedy and McNally; applied |
+| ER12 | 12, biological plausibility | **Approved** (R2-35); applied |
+| ER13 | extra, line 59 | **Approved as recommended** (R2-36); applied |
+| ER14 | extra, line 126 | **Approved as recommended** (R2-36); applied |
+
+*Reading of "Point 12: approved" (agent, to confirm):* the approval is read as covering the whole
+of point 12 (step 1's necessary condition, the two §2.4 headings, three-factor rules), not only the
+connectome sentence the agent listed among the points needing a ruling.
+
+### ER1. Section 1.5: the classification does not fix the architecture (approved, R2-30)
+
+*Finding.* Line 150 infers a staged architecture from the two-way classification. A distinction
+between kinds of content, or a functional dependency such as RSA's \(L_0\to S_1\to L_1\), does not
+fix whether the dependency is computed in successive stages.
+
+*Change.* Lines 150–151 become:
+
+> - This paper does not decide which classification is correct. It isolates what the classification
+>   leaves open. Assigning a pattern to semantics or to pragmatics classifies kinds of content and
+>   states that a pragmatic value depends on a semantic one, as RSA's \(L_1\) depends on \(L_0\)
+>   through \(S_1\). The classification does not by itself determine the processing architecture: in
+>   particular, it does not determine whether that dependency is computed in successive stages.
+> - Our present architecture is one recurrent implementation of downstream interpretation, which it
+>   does not stage (see Section 3.4; main.ipynb text cell 3 §8). Its recurrence cannot by itself
+>   adjudicate the classification. Moreover, because the lexical entry is clamped before recurrent
+>   inference begins, the full semantic–pragmatic question cannot be resolved until the lexical level
+>   is itself inferred.
+
+Section 0's question 2 already confines its claim to our present architecture and is unchanged.
+
+### ER2. Section 2.2: the delta approximation and the bound (specified)
+
+*Finding.* For a continuous posterior, \(D_{KL}(\delta_\phi\|p(v\mid u))=\infty\). Bogacz drops
+\(-\int q\ln q\) as a constant independent of \(\phi\) (his Eq. 34 and the text after it); for a delta
+that term is not finite, so the finite \(F=\ln p(u,\phi)\) is not itself the lower bound his next
+paragraph states. With a nonlinear \(g\), gradient ascent reaches a stationary point, not necessarily
+the global maximum.
+
+*Change.* Step 4 (line 210): "The estimate \(\phi\) is found by gradient ascent on
+\(F=\ln p(\phi)+\ln p(u\mid\phi)\), which moves it towards a maximum of \(F\); with a nonlinear \(g\),
+the ascent can stop at a local maximum." Step 8 (line 214):
+
+> 8. **Free energy** (§3, Eqs. 30–35). The posterior is approximated by a distribution \(q(v)\) chosen
+>    to minimize the Kullback–Leibler divergence from the true posterior. Since the divergence is
+>    non-negative, the negative free energy of a suitable \(q\) is a lower bound on \(\ln p(u)\), so
+>    maximizing it both fits \(q\) and learns the parameters: one objective serves inference and
+>    learning. Bogacz then takes \(q\) to be a delta at \(\phi\) and drops the term \(-\int q\ln q\),
+>    which does not depend on \(\phi\) (his Eq. 34). For a delta the dropped term is not finite, so
+>    what remains, the \(F\) of step 4, is not itself the bound: the reduction yields the objective of
+>    maximum a posteriori inference, whose gradient in \(\phi\) is the limit of the bound's gradient in
+>    the centre of a Gaussian \(q\) whose width tends to zero.
+
+### ER3. Section 1.3: what the limits recover (specified)
+
+*Finding.* Text cell 4 Part B shows the hard lexical constraint recovered as \(\Lambda\to\infty\). Part C
+defines \(q_{\mathrm{lit}}\) as the field \(\ell_0-\varphi_L\), with read-out \(p_0e^{-\Lambda\chi_y}\),
+which Eq. (15) returns as \(\sigma_S\to\infty\) at \(\theta_u=0\). At \(\theta_u=0\) and the unit
+variances, the field is the tempered \(\tfrac12(\ell_0-\varphi_L)\), whatever \(\Lambda\) is.
+
+*Change.* The first sentence of line 89 becomes: "With the utility level disconnected and the
+situation level keeping no prior of its own (\(\theta_u=0\), \(\sigma_S\to\infty\)), the settled field
+of our present architecture is a literal listener whose read-out is the prior softened by the lexical
+entry, \(p_0e^{-\Lambda\chi_y}\), normalized; as \(\Lambda\to\infty\) it recovers the hard exclusion of
+RSA's literal listener (see Section 3.2; main.ipynb text cell 4, Parts B and C)." The rest of the
+bullet is unchanged.
+
+### ER4. Section 1.4: the context set and the prior (task T-ER4, held for this round)
+
+The user holds the whole of point 4 for a closer look in this round (R2-32). **Nothing in lines
+114–120, the row at line 140–141, items 1–2 at line 146–147, or the synthesis at line 185 changes
+until T-ER4 is closed.** The task collects:
+
+1. **"Kernel" or "zero set"** (R2-18, R2-19). "Kernel" is defined where it is used, so Entry 5a is
+   met; in standard usage the word names the preimage of the identity under a homomorphism, and
+   "zero set" names the preimage of zero under an arbitrary real-valued function. An indicator
+   function and a mass function are not homomorphisms of any structure the section defines.
+2. **Finite \(W\).** The update identity \(\operatorname{supp}P(\cdot\mid[\![p]\!])=\operatorname{supp}P\cap[\![p]\!]\)
+   and the claim that \(P([\![p]\!])=0\) exactly when \(C\cap[\![p]\!]=\emptyset\) hold on a finite
+   \(W\) with \(C=\operatorname{supp}P\); for topological support on a continuous space neither is
+   general. Line 117 does not state the restriction (line 116 states it only for the support).
+3. **Presupposition failure.** A presupposition fails when \(C\not\subseteq[\![p]\!]\), with worlds
+   still in \(C\); an empty context is where contradiction lives, not presupposition failure (line 117).
+4. **The alignment \(C=\operatorname{supp}P\)** is a modelling assumption: a common-ground context set
+   is not automatically the support of a listener's private prior. Line 120 and item 1 at line 146
+   state the condition; the synthesis at line 185 drops it.
+5. **\(0<\alpha_{\mathrm{rsa}}<\infty\) and well-defined normalizers** in the derivation at line 144
+   (\(P([\![u]\!])>0\), so that \(L_0\) exists). *(Also carried by ER5's change to line 144, which is
+   approved; the two are applied together.)*
+
+### ER5. Sections 1.4–1.5: grading without a measure (approved, R2-31)
+
+*Finding.* A context set grades nothing, but a probability measure is not the only grading: an
+ordering of worlds, a ranking function or a preference relation grades without additive
+probabilities. Ranking readings by plausibility needs, in addition, a rule from a grading of worlds
+to a ranking of readings.
+
+*Change.*
+
+- Line 118 becomes: "What the measure supplies beyond the set is grading. A context set ranks no
+  world above another in it, so it cannot by itself supply the plausibility that Chierchia et al.
+  (2012, p. 2327) appeal to where logical strength does not decide (see above in this section). A
+  probability measure is one way to supply a grading; an ordering of worlds that assigns no
+  probabilities is another, as with Kratzer's (1981) [verify] ordering source or Spohn's (1988)
+  [verify] ranking functions. Ranking readings by plausibility needs, in addition, a rule that lifts a
+  grading of worlds to a ranking of readings. The discussion therefore bears on the position taken
+  above: plausibility needs more than a context set, though not necessarily a measure."
+- Line 140, grammatical cell: "O consults none. Coherence consults the context set, a set;
+  plausibility, where logical strength does not decide, needs a grading, which the context set alone
+  does not supply (Section 1.4)".
+- Line 148, item 3: "At the one point where the grammatical account needs grading, plausibility, it
+  needs something the context set alone does not supply. RSA's measure is one grading that would
+  serve, and the chapter does not say which kind it appeals to. The tension is therefore not
+  symmetric at that point: the grammatical account appeals to a grading, and RSA already represents
+  one."
+- Line 144, the derivation: state \(0<\alpha_{\mathrm{rsa}}<\infty\), finite costs and
+  \(P([\![u]\!])>0\) at the start, and end the limit clause "approaching exclusion only in the limit
+  \(\alpha_{\mathrm{rsa}}\to\infty\), and there only where *all* is the speaker's optimal utterance at the
+  all-state, given the costs."
+
+Kratzer (1981) and Spohn (1988) are new citations under §1.6.
+
+### ER6. Section 2.2: what Gaussianity supplies (specified)
+
+*Finding.* For a Gaussian likelihood with nonlinear \(g\), the log-likelihood is quadratic in the
+residual, not in \(\phi\), and Bogacz's Eq. 8 carries \(g'(\phi)\). A non-Gaussian family can still
+give a difference: in an exponential family the score in the natural parameter is \(T(u)-\mathbb E[T]\)
+(Poisson with log-rate \(\phi\): \(u-e^\phi\)). Line 231's "no subtraction node computes it" has no
+source in Bogacz and is false in general, the same class as the three claims cut at application (§11).
+
+*Change.* Line 231 becomes: "A Gaussian log-density is quadratic in the difference between an
+activity and its prediction, so the gradient (Eq. 8) is a sum of such differences, each divided by a
+variance, the likelihood's term multiplied by \(g'(\phi)\). Each difference is what an error node
+computes by subtraction (Eqs. 10–11), and it is why each update reads only its own afferents
+(Eqs. 7–11). Under another family the score, and with it the rules that learn the variances,
+generally changes, so Bogacz's displayed equations would have to be re-derived." Line 201 ("quadratic
+in \(x\)") is correct and unchanged.
+
+### ER7. Section 2.5: identifiability relative to observations (approved, R2-33; task T-ER7)
+
+*Finding.* Non-uniqueness of the mechanism, a fit that does not discriminate, and indistinguishability
+under the available measurements do not amount to untestability: observations can reject a
+construction, and can favour one over a rival that predicts them less well, without identifying a
+unique one. The user's sentence on the bound (R2-28) does not claim untestability and is kept.
+
+*Change.* Line 261 becomes:
+
+> - State the position. This paper does not accept the empiricist assumption that a unique
+>   interpretation follows from an observation: an elicited outcome is compatible with several
+>   constructions, and a good fit does not by itself select among them. The distinction that matters
+>   is between a construction the available data do not discriminate from its rivals and a
+>   construction that is not empirically testable: observations can reject a construction, and can
+>   favour it over a rival that predicts them less well, without identifying a unique one.
+>   Identifiability is therefore judged relative to specified observations and to the auxiliary
+>   assumptions that link them to a construction. The suspended question above is enough on its own
+>   to support the rejection for elicited priors: while it is open, an elicited prior does not fix
+>   which prior an inference used. Rejecting the assumption is not rejecting observation. It
+>   acknowledges that inquiry is bounded by observability, and that any standard of falsifiability
+>   beyond this bound is made null by the bound (cf. Section 0, where Marr's levels are adopted as a
+>   conjecture that works around the same bound). Stipulations are therefore treated as auxiliary
+>   hypotheses. A construction is judged representationally appropriate only relative to its declared
+>   stipulations, each result is reported with the stipulations it depends on, and a stipulation is
+>   varied wherever it can be. Elicitation is taken as evidence about the state inference has reached
+>   when the response is made, not about how it got there.[^terms]
+
+(The last sentence follows ER8.) **"Empiricist" stays in lines 259 and 261 until T-ER7 is closed.**
+
+**Task T-ER7. Is the assumption empiricism's?** The phrase "the empiricist assumption that a unique
+interpretation follows from an observation" carries no source, and the review holds that empiricism
+generally does not require unique interpretation. To settle: whether any empiricist position (for
+example logical empiricism's verification or confirmation theory, or van Fraassen's constructive
+empiricism, which asks only empirical adequacy) holds the assumption as stated; if one does, cite it
+there; if none does, name the assumption without the attribution. Sources to be checked, not yet
+read in this session.
+
+### ER8. Section 2.5: elicitation (approved, R2-34)
+
+*Finding.* Offline responses do not directly reveal a trajectory, but constrain process models
+through predicted outcome differences, and they need not reveal an equilibrium, since a response can
+precede settling. Three things are grouped at line 258: a prior given explicitly, a prior belief
+reported, and the prior used in interpretation. The evidence bears on the first two; Fleming and Daw
+(2017) model confidence as a second-order readout, not every report.
+
+*Change.*
+
+- Line 257, the last two sentences become: "An elicited response reports the state of inference at
+  the time of response, filtered through a decision and response process, and not its trajectory. It
+  bears on where inference stands when the response is made, which is where it settles only if it has
+  settled by then; it bears on the order in which representations are computed, which is what
+  question 2 asks, only through the differences in outcome that competing orders predict."
+- Line 258 becomes: "**Does an elicited prior match the prior used in inference?** Three things are
+  kept apart here: a prior given to an observer explicitly, a prior belief the observer reports, and
+  the prior the observer uses in interpretation. Explicitly given priors are weighted less, and enter
+  different computations, than priors learned implicitly (Bévalot & Meyniel, 2024 [verify]; Thakur et
+  al., 2021 [verify]), and the same probabilities are weighted differently when described than when
+  experienced (Hertwig et al., 2004 [verify]; Wu et al., 2009 [verify]). Reported confidence has been
+  modelled as a second-order readout of the first-order state it concerns (Fleming & Daw, 2017
+  [verify]), and an elicited prior varies with the method that elicits it (Franke et al., 2016
+  [verify]). This evidence motivates testing the link between a reported prior and the prior used in
+  interpretation, but does not establish that they differ. Whether a prior reported offline for a set
+  of items departs from the prior operative in online interpretation of the same items has not, to
+  our knowledge, been tested, and this paper suspends its stance on it."
+
+R2-27's limit of three sentences of evidence holds: the evidence is the second and third sentences.
+
+### ER9. Section 1.4: innocent exclusion (specified)
+
+*Finding.* Chierchia et al. present (15) as a first definition. With symmetric alternatives, as the
+disjuncts of *p or q*, negating every non-entailed alternative is contradictory, and they redefine O by
+innocent exclusion ((53), pp. 2314–2315); where the first definition gives a consistent result, the
+two coincide and they keep it (p. 2315).
+
+*Change.* In line 102, after "(their (15), p. 2304).": "The chapter gives this definition first.
+Where alternatives are symmetric, as the disjuncts of *p or q* are, negating every non-entailed
+alternative yields a contradiction, and the chapter redefines O to negate only the innocently
+excludable alternatives: those in every maximal set of alternatives that can be denied consistently
+with \(S\) (their (53), pp. 2314–2315). Where the first definition gives a consistent result, the two
+coincide (p. 2315)." In the table (line 138): "Embedded implicature is available wherever O can be
+inserted; which insertion site is chosen is decided as Section 1.4 describes".
+
+### ER10. Section 1.3: the evidence tied to its tasks (specified)
+
+*Change.*
+
+- Line 80, first sentence becomes: "In Degen et al.'s (2015) task, the tested baseline overpredicted the
+  influence of the elicited priors. Wonky-world RSA, below, is the authors' own response to that
+  mismatch: it lets the listener set the elicited prior aside. The mismatch therefore bears on the
+  baseline taken together with the assumption that the elicited prior is the prior used in
+  interpretation (cf. Section 2.5)." The sentence on our present architecture is unchanged.
+- Line 94: name the effect and its contrast after Cremers et al. (2023): a pragmatic listener more
+  confident in the excluded state than the literal listener is *anti-exhaustive*, distinct from a
+  posterior that is merely less exhaustive than expected. **To be checked against the paper before
+  application**, including what their experiments tested (the review says exhaustivity more broadly
+  than *some*/*all*).
+
+### ER11. Sections 1.6–1.7: alternatives and scales (specified)
+
+- **(a) Finiteness, line 156.** Replace "an alternative is at most as complex … (pp. 678–679, 685).
+  The set is therefore finite for a finite lexicon." with: "an alternative is obtained from the
+  prejacent by a finite series of deletions, contractions, and replacements of constituents with
+  constituents of the same category from the substitution source ((19)–(20), p. 678). With the
+  lexicon as the source (his first version, (18)), no alternative is more complex than the prejacent,
+  and the set is finite for a finite lexicon. The final version adds the prejacent's own subtrees to
+  the source ((41), p. 685), which admits an alternative 'even though it is strictly more complex'
+  than the prejacent (p. 685); the definition then no longer bounds an alternative by the prejacent's
+  size."
+- **(b) Scalar diversity, line 157.** Replace "which is hard to reconcile with a uniform scale-wide
+  set" with: "The difference need not come from which alternatives a set contains: differences in
+  accessibility, relevance, cost or lexical semantics could produce it under one membership rule."
+- **(c) The categories, line 163.** After "by the category each proposal assigns": "The categories
+  answer different questions (how alternatives are generated, how expressions are ordered, how
+  degrees are structured, which operations a measurement supports), so they are largely compatible
+  rather than competing answers to one question:"
+- **(d) Endpoints and arithmetic, lines 171–172.** Kennedy and McNally row: "A scale is a triple of
+  degrees, ordering, and dimension. Scales differ in whether they have a minimum and a maximum:
+  totally open, lower closed, upper closed, and totally closed, like the intervals (0, 1), [0, 1),
+  (0, 1] and [0, 1]. A scale is identified by the triple; lexical association with a dimension fixes
+  membership." Measurement row, last sentence: "Interval and ratio measurement are represented in the
+  reals, but do not require the degrees themselves to form an ordered field." Kennedy and McNally
+  (2005) is to be checked against the paper for the four types before application (it carries
+  [verify]). None of this mentions the architecture's entries (R2-21, R2-22).
+
+### ER12. Sections 2.2–2.4: biological plausibility (approved, R2-35)
+
+*Change.*
+
+- Line 207, step 1: "**Two constraints.** Bogacz states two constraints that a model would need to
+  satisfy to be considered biologically plausible: local computation, …; and local plasticity, …
+  (Bogacz, 2017, §1)." (His wording is a necessary condition; the definitions are unchanged.)
+- Line 241: "as conditions of biological plausibility" becomes "as necessary conditions of biological
+  plausibility".
+- Line 247, heading: "**Incomplete implementation-level validation.**"
+- Line 250: "so there is nothing yet to check a circuit-level claim against" becomes "so no wiring
+  diagram yet exists against which a circuit-level claim about scalar resolution could be checked".
+- Line 253: "- **Limited empirical support for the Gaussian and locality stipulations.** No
+  independent evidence establishes Gaussian cortical representations. Locality is stipulated rather
+  than established. Three-factor learning rules, in which a neuromodulatory signal broadcast to many
+  synapses gates plasticity, show that biological plasticity is not confined to strictly two-factor
+  rules (Frémaux & Gerstner, 2016 [verify]). A broadcast signal can nonetheless be physically present
+  at the synapse, so the evidence bears on the universality of Bogacz's two-factor form and leaves
+  open whether a locality constraint of some form holds."
+
+### ER13. Section 1.1: the criteria are an operational signature (approved as recommended, R2-36)
+
+Line 59, last sentence becomes: "Their conjunction is the operational signature by which this paper
+identifies an implicature reached through strengthening; it does not by itself establish the
+mechanism or the trajectory by which the implicature was reached."
+
+### ER14. Footnote [^contextblind]: an analogy (approved as recommended, R2-36)
+
+Line 126: "maps onto the feedback path" becomes "is analogous to the feedback path". The review's
+other half (that a fixed \(\mu_u\) does not establish compositionality) misreads the footnote, which
+says our present architecture "need not commit itself", and is not acted on.
+
+### ER application (2026-09-28)
+
+The user ruled (R2-37) that ER2, ER3, ER6, ER9, ER10 and ER11 are fixed as is accurate to the
+literature and to fact. All approved blocks were then applied together; T-ER4 and T-ER7 are open and
+nothing under them changed. **Checks against sources before application:**
+
+- **ER10, Cremers et al. (2023)**, read in the arXiv version (2202.07023). Listener-side
+  anti-exhaustivity is \(L_1(w_{ab}\mid A)>P(w_{ab})\), a posterior above the prior (their (6-b)).
+  They call the Degen et al. (2015) case, where baseline RSA leaves *all* too probable after *some*,
+  not "genuine anti-exhaustivity" (§4.1). Their experiment tested *the sandwich* against *the sandwich
+  and the soup*, not *some*/*all* (§5). They found no anti-exhaustivity; message choice was sensitive
+  to priors; the best-fitting models include an encapsulated exhaustivity mechanism (abstract). The
+  applied text says each of these. Line 80's opening sentence was drafted anew, since line 79 already
+  reports Degen et al.'s finding: "The finding is tied to Degen et al.'s task and to the baseline they
+  tested."
+- **ER11(d), Kennedy and McNally**, read in the 2004 draft (the published 2005 version not read, so
+  **[verify] stays**). A scale has three parameters, degrees, dimension and ordering relation, and
+  scales can be distinguished by any of the three: *tall* and *short* share degrees and dimension and
+  differ in ordering (§3). So the old "identity is the dimension" was also wrong, and the applied row
+  says the scale is identified by the triple. The four types are their (22). They assume degrees
+  isomorphic to the reals in [0, 1] without requiring them to be numbers, which fits the measurement
+  row's fix.
+- **ER11(a), Katzir (2007)**: the quoted phrase is on p. 685, just before (41).
+- **ER11(b), van Tiel et al. (2016)**: the paper was not read in this session. Its attribution of
+  diversity to boundedness and semantic distance is from the agent's knowledge, so [verify] stays.
+- **ER3**: written without \(\theta_u\), \(\sigma_S\), \(p_0\) or \(\chi_y\), none of which Section 1
+  has defined (Entry 5c). Their content is given in words, with the pointer to text cell 4 Parts B
+  and C.
+- **ER5**: Kratzer (1981) and Spohn (1988) enter with [verify] (§1.6).
+
+| Date | Blocks applied to `integrated_outline.md` | Commit | Notes |
+|---|---|---|---|
+| 2026-09-28 | ER1, ER2, ER3, ER5, ER6, ER7 (not T-ER7), ER8, ER9, ER10, ER11, ER12, ER13, ER14 | see git log | T-ER4 and T-ER7 open |
