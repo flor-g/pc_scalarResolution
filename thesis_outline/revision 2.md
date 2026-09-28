@@ -2058,3 +2058,28 @@ no code cell touched and no re-execution.
 scale". That is a statement about \(s\)'s logit coordinate, but it reads against R2-23 (the
 architecture initializes the complete scale as the closed [0, 1]; the mapping comes afterwards).
 Raised with the user.
+
+### The two new citations verified (2026-09-28, the user's instruction)
+
+- **Givant and Halmos (2009).** Checked against Crossref's record of the book
+  (10.1007/978-0-387-68436-9: Springer, *Undergraduate Texts in Mathematics*, 2009) and of its chapters.
+  The chapter records list Givant first, so the entry reads "Givant, S., & Halmos, P.", as the outline
+  already cited it. The two claims the outline cites the book for sit in its chapters 18 "Ideals and
+  Filters" (pp. 149–163), 21 "Homomorphism and Isomorphism Theorems" (pp. 178–187) and 31 "Measure
+  Algebras" (pp. 288–299); chapter 17, "Congruences and Quotients", is also relevant. The claims are
+  that the kernel of a Boolean homomorphism is an ideal, and that a measure algebra is the quotient by
+  the ideal of null sets. **Springer's chapter text could not be read** (the pages require
+  authentication), so the check is of the record and chapter placement, not of the wording. The
+  in-text citation now carries the chapters: "(Givant & Halmos, 2009, chaps. 18, 21, and 31)".
+- **Bacon (1620).** Checked against the full text of Joseph Devey's edition (New York: P. F. Collier &
+  Son, 1902; Project Gutenberg eBook 45988). Book II, aphorism XXXVI describes the fourteenth rank of
+  prerogative instances, the "instances of the cross" (elsewhere translated "of the fingerpost";
+  Latin *instantiae crucis*). When the understanding is uncertain to which of two or more natures a
+  cause should be assigned, the instance decides the question: one is received as the cause, the other
+  rejected. The outline's "the idea of a crucial experiment" is faithful to it. APA 7th cites a classic
+  work in a later edition with both dates: in-text "(Bacon, 1620/1902, Book II, aphorism 36)".
+- Both **[verify]** marks removed. Both entries added to the reference list in alphabetical order:
+  "Bacon, F. (1902). *Novum organum* (J. Devey, Ed.). P. F. Collier & Son. (Original work published
+  1620)" and "Givant, S., & Halmos, P. (2009). *Introduction to Boolean algebras*. Springer.
+  https://doi.org/10.1007/978-0-387-68436-9".
+- Duhem (1954) keeps its [verify]; it was not part of this check.
