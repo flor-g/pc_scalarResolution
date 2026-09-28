@@ -2083,3 +2083,28 @@ Raised with the user.
   1620)" and "Givant, S., & Halmos, P. (2009). *Introduction to Boolean algebras*. Springer.
   https://doi.org/10.1007/978-0-387-68436-9".
 - Duhem (1954) keeps its [verify]; it was not part of this check.
+
+### Givant and Halmos (2009) checked against the text; Appendix A reworded (2026-09-28)
+
+- **Givant and Halmos (2009)**, read in `agent/literature/Halmos&Givant_2009.pdf` (added by the user).
+  The title page lists Steven Givant first, confirming the entry. Both claims are in the text:
+  - the kernel of a Boolean homomorphism is the set of elements it maps to 0, and "is always an
+    ideal" (chap. 21, p. 178);
+  - the projection of \(B\) onto \(B/M\) has kernel exactly \(M\) (chap. 18, p. 153);
+  - the elements of measure zero form a σ-ideal, and passing to the quotient modulo that ideal yields
+    a unique positive measure (chap. 31, pp. 291–292, Lemma 1); a measure algebra is a σ-algebra with
+    a positive measure (p. 294).
+
+  The in-text citation now carries pages: "(Givant & Halmos, 2009, pp. 153, 178, 291–292)". The
+  earlier caveat (text unreadable) is withdrawn.
+- **main.ipynb, Appendix A's first paragraph** (the user's instruction; R2-23). "\(s\) therefore lives on
+  an open scale" conflated the scale with the state's coordinates. It now says: the scale on which Eq. (5)
+  defines the entries is the closed interval \([0,1]\); the network carries the state in logit
+  coordinates (Eq. 1), a bijection only on the open \((0,1)\), so the endpoints have no \(\zeta\) coordinate.
+  The paragraph heading "Realizing \(E_y\) on the open scale" is now "Realizing \(E_y\) on the grid". Two
+  cells made the same slip, and the same wording was applied there, so that no half of the coupling is
+  left: text cell 4 ("which the open scale excludes" becomes "which the logit coordinates exclude") and
+  Appendix C §3 ("the scale is **open**, its two endpoints…" becomes "the scale's two endpoints…").
+  Statements that the *state* lies in the open interval (Text cell 1; text cell 3 §1; Appendix B's
+  motivating case; Code Cell 9's comment) are correct and unchanged. Markdown only; no re-execution.
+  Checkpoint: clean tree at 16eede3.
