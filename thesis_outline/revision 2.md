@@ -2878,3 +2878,28 @@ The rest of Section 3 as applied at efa2ba3 is approved ("the content are good";
 
 **Status.** §14 is fully specified: F1, F2 (amended), F3 (amended), F4, F5, F6, F7's 3.6 entry and
 T-rec, and CG7 await the user's word; T4-1 to T6-1 are carried to their rounds.
+
+### 14.4 Application log (2026-09-28)
+
+Applied at the user's word ("apply and commit"). Checkpoint: **24b245f** (§14 specified and committed
+first; the composition guide's rewrite is a high-risk change under `agent/agent.md` §4.1).
+
+- **F1.** The 3.2 sentence citing the earlier notebook and its *Project materials consulted* entry are
+  deleted; "Gu, S. (2026a)" is now "Gu, S. (2026)". No "2026b" and no "discrete-state" remain in the
+  outline.
+- **F4.** "## 3.0 Design strategy: determinacy".
+- **F5.** 3.3's clamp bullet as specified; the pointer to nbtc 3 §4, item 1 is kept on the clamp.
+- **F7.** 3.6's last entry as specified. Tasks T4-1 to T6-1 stay open for their rounds.
+- **F3.** Declarations at Section 0's questions 2 and 3; 65 later text-cell references now "nbtc N",
+  27 later appendix references "nb appdx. X". "Appendix E" (the second notebook) and Bogacz's own
+  "Appendix A" (§2.3) are untouched. Checked: no "text cell" or "appendix A–G" of `main.ipynb` remains
+  outside the two declarations.
+- **F2.** Every section reference in Sections 0–6 and the footnotes uses "§" or "§§" (71 sites);
+  headings, the outline's word-allocation table and the reference list's scope note are metadata,
+  not paper prose, and are unchanged. Checked: the only "Section" + number left is the heading "## 1.8
+  Section 1 synthesis".
+- **F6.** `main.ipynb` text cell 3 §4 item 1, §9.2 caveat 4 and Appendix A corrected as specified
+  (markdown only; no re-execution). `agent/decisions.md` A1 gains the dated correction.
+- **T-rec.** `agent/decisions.md` A16 gains R2-55.
+- **CG7.** `agent/composition guide.md` Entry 9: pointer forms updated, two paragraphs added, and the
+  checklist line extended.
