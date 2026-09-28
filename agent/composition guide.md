@@ -188,14 +188,24 @@ against it. *(The user's ruling, 2026-09-27; `thesis_outline/revision 2.md`, R2-
 ## 9. Pointers
 
 *(Added 2026-09-27, the user's rule.)* **Always add a pointer when referencing contents that
-are not elaborated in the present subsection.** A pointer takes a form such as *(see section
-x; main.ipynb text cell x)*, *(cf. section x)*, or *(section x)*. A pointer can point to a
-preceding section, a subsequent section, or a notebook text cell.
+are not elaborated in the present subsection.** A pointer takes a form such as *(see §x;
+nbtc x)*, *(cf. §x)*, or *(§x)*. A pointer can point to a preceding section, a subsequent
+section, a notebook text cell, or a notebook appendix.
 
 In a background section, a pointer to the proposal names the subsequent section, or the
 notebook text cell, that **first formally describes** the design mentioned. A pointer is a
 claim about where something is, and it goes stale when that content moves: re-check every
 pointer after any move of content (see the Section 2 note above).
+
+**Section references use the section symbol** (the user's rule, 2026-09-28). Every reference to a
+section of the paper, in a pointer or inside a sentence, is written with "§": *(see §3.4)*,
+*(cf. §§1.2 and 1.4)*, "§4.2, not §4.1, compares …". Headings are not references.
+
+**Notebook pointers use two declared acronyms** (the user's rule, 2026-09-28). The first pointer
+to a text cell of `main.ipynb` declares *nbtc* ("notebook text cell 3 of main.ipynb, hereafter
+nbtc 3"), and the first pointer to one of its appendices declares *nb appdx.* ("main.ipynb
+appendix C, hereafter nb appdx. C"). Every later pointer uses them: *(nbtc 4, Part C)*, *(nb
+appdx. B, Locality)*. `appendix_E.ipynb` is named by its file name.
 
 ---
 
@@ -207,7 +217,8 @@ Planning and moving content:
 - [ ] Entry 8 — each background statement concerns how the literature motivates the proposal;
       design descriptions moved to the proposal sections
 - [ ] Entry 9 — every reference to content not elaborated in the present subsection carries a
-      pointer, and every pointer resolves
+      pointer, and every pointer resolves; section references use "§"; notebook pointers use
+      nbtc / nb appdx. after their declaration
 
 Drafting:
 
