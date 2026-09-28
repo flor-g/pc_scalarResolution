@@ -1437,6 +1437,11 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-49 | 2026-09-28 | Q28: K12, K15, K16 and K19 wait for the Section 5.1 and Section 4 rounds | §13 S3-8 |
 | R2-50 | 2026-09-28 | Q29: the motivation for choosing logit confirmed (log-gain threshold; reflection symmetry; the standard coordinate for a proportion) | §13 S3-2, S3-11 |
 | R2-51 | 2026-09-28 | Q20: the framing of \(\varphi_S\) confirmed (a variational belief, not a prior; \(\ell_0\) plays RSA's \(P(s)\) only in the literal-listener limit) | §13 S3-2 |
+| R2-52 | 2026-09-28 | Section 3 as applied at efa2ba3 approved, apart from the seven points of §14; the earlier notebook is never mentioned in main or the paper (point 1) | §14 |
+| R2-53 | 2026-09-28 | Q30: "§" for every reference to a paper section, inside sentences too | §14.3 F2 |
+| R2-54 | 2026-09-28 | Q31: main.ipynb's appendices are "nb appdx. X", declared at first mention; text cells "nbtc N" | §14.3 F3 |
+| R2-55 | 2026-09-28 | Q32: both read-outs reported (confirmed); the mode position criterion is the headline and the q criteria are auxiliary, for comparison with RSA, across Sections 3–6; 3.6 now, Sections 4–6 as tasks T4-1 to T6-1 | §14.3 F7 |
+| R2-56 | 2026-09-28 | Q33: the "§" and nbtc / nb appdx. rules enter the composition guide's Entry 9 | §14.3 CG7 |
 
 ---
 
@@ -2705,3 +2710,171 @@ first, `agent/agent.md` §4.2 step 3).
 - Exact zero is unrepresentable at finite granularity; *no* means below the resolution limit.
 - The reflected O-corner is equally representable in the current implementation, but this symmetry need not survive a future asymmetric alternatives level.
 ````
+
+---
+
+## 14. Section 3 follow-up (2026-09-28)
+
+### 14.0 The user's instructions (verbatim, 2026-09-28)
+
+> Good. Several other points to address:
+>
+> 1. the earlier notebook should never be mentioned or referenced anywhere in main or in the paper.
+> 2. For pointer to paper sections, number the paper sections using the section symbol, not the word "section".
+> 3. following the first pointer to notebook, any pointer to the notebook should say (nbtc x...), short for notebook text cell. The acronym needs to be declared at first mention.
+> 4. 3.0 should be named design strategy: determinacy.
+> 5. phi_L is clamped is a stipulation indeed, but the stipulation is motivated by the scope of this study (we don't have enough time for that). Our more general proposal for the model is that theta_L would be learned as the generative scalar for predicates of unstable atomicity. However, this conjecture is not demonstrated by the architecture yet.
+> 6. the word recognition would be stacked under Y, not under L. If such a word recognition network is stacked underneath, then it would unclamp Y, not L. The notebook should be fixed on this. This point should stay in the notebook and need not be mentioned in the outline.
+> 7. for the last entry of 3.6, I remember that we had made the decision to report mode criteria and states the mass-based criteria as auxiliary for comparison with RSA.
+>
+> Besides the points mentioned above, the content are good.
+
+The rest of Section 3 as applied at efa2ba3 is approved ("the content are good"; R2-52).
+
+### 14.1 Blocks
+
+- **F1. The earlier notebook (point 1).** Sites found: the outline's 3.2, "The earlier discrete-state
+  notebook failed the construction's constraints (Gu, 2026b)." (deleted), and the entry "Gu, S.
+  (2026b). *Scalar implicature as predictive coding (discrete state space)*" under *Project materials
+  consulted* (deleted). With one Gu work left, "Gu, S. (2026a)" becomes "Gu, S. (2026)"; it is cited
+  nowhere in the body. `main.ipynb` and `appendix_E.ipynb` contain no mention (searched 2026-09-28).
+  The agent's own records (`agent/`, this file) keep their history. The rule is recorded in the
+  agent's memory as a standing rule.
+- **F2. Pointers use "§" (point 2).** Every pointer to a paper section, that is every section
+  reference inside a parenthetical pointer, is written with the section symbol: "(see Section 3.4;
+  …)" becomes "(see §3.4; …)", "(cf. Sections 1.2 and 1.4)" becomes "(cf. §§1.2 and 1.4)". 50 sites in
+  Sections 0–6 (count of 2026-09-28). A reference that is part of a sentence ("Section 4.2, not
+  Section 4.1, compares …"; 21 sites) is not a pointer; Q30 asks whether it changes too.
+- **F3. "nbtc" (point 3).** The first pointer to a text cell of `main.ipynb` is in Section 0's
+  question 2 (outline line 32). It declares the acronym: "(see §3.4; notebook text cell 3 of
+  main.ipynb, hereafter nbtc 3, §§4 and 8.1)". Every later text-cell pointer is "nbtc N" ("nbtc 4,
+  Part C"; "nbtc 3 §1"; "nbtc 4b"; "nbtc 5, Part A"). 66 text-cell references. Appendices of
+  `main.ipynb` (27 references) and `appendix_E.ipynb` (3) are not text cells: Q31.
+- **F4. 3.0's heading (point 4)** becomes "## 3.0 Design strategy: determinacy".
+- **F5. The clamp (point 5).** 3.3's second bullet becomes: "The utterance clamps \(\varphi_L\), a
+  stipulation motivated by the scope of this study. As a consequence the utterance-level error is zero
+  (Eq. 8). The model's more general proposal is that, for predicates of unstable atomicity,
+  \(\theta_L\) is learned as the generative scalar of the map from the lexical field to the word form
+  (appendix A, Eqs. A2 and A4). The present architecture does not demonstrate this conjecture." ("The
+  model" in its defined sense: the proposal, including what is underspecified.) The old motivation (a
+  word-recognition model stacked beneath) is removed from the outline (point 6).
+- **F6. Word recognition sits under \(y\) (point 6; notebook only).** `main.ipynb` text cell 3 §4
+  item 1 says \(g_y\) "is out of scope" because the map "is the province of an auditory/word-recognition
+  model" that "can be stacked beneath" the network. Corrected: \(g_y\) is this network's map, defined in
+  Appendix A; a word-recognition model maps an auditory input to word forms, would be stacked beneath
+  the \(y\) level, and would unclamp \(y\), not \(\varphi_L\). Proposed item 1:
+
+  > 1. **$g_y$: lexical content to word form.** \
+  >    $g_y$ maps the lexical field onto the word-form units of the $y$ level. A word-recognition
+  >    model, mapping an auditory input to word forms, is out of scope: it would be stacked beneath the
+  >    $y$ level, and stacking it would unclamp $y$, not $\varphi_L$. In the present phase $\varphi_L$
+  >    is clamped by $y$ through the entry (Eqs. 5–6), so that
+  >
+  >    $$\varepsilon_y\equiv 0 \tag{8}$$
+  >
+  >    identically. Eq. (8) is therefore a *consequence* of the clamp on $\varphi_L$. Because
+  >    $\varphi_L$ is clamped, the $y$ level takes no part in the variational dynamics at this phase.
+  >    It is retained rather than deleted so that unclamping $\varphi_L$ later reopens the channel with
+  >    no change to anything below $\varphi_L$; the definition of $g_y$, and what follows from it, are
+  >    left to Appendix A.
+
+  Two dependent sites: Appendix A, "unclamping \(\varphi_L\) sets it running by the same route that
+  lets an auditory model stack beneath (§4)" becomes "unclamping \(\varphi_L\) sets it running (§4)";
+  text cell 3 §9.2 caveat 4, "requires \(g_y\), which §4 declares out of scope", becomes "requires
+  \(g_y\) (Appendix A)". `agent/decisions.md` A1's theoretical reason is corrected to match. Nothing in
+  the outline.
+- **F7. The read-outs (point 7): the record does not match, so nothing is changed yet.** What is on
+  record (`agent/decisions.md` A16, finding of 2026-09-23; `thesis_outline/revisions.md` PP1–PP6):
+  the user ruled that **both read-outs are reported, and the delta read-out is the better defined and
+  the more congruous with the construction**. Recorded with it, as the agent's reading of that
+  statement ("agent, from the user's statement"), is limit (a): "the criterion stays stated on q,
+  because strengthening is a mass in the accounts compared with and the delta supplies no mass". The
+  same block notes that "making the position criterion the headline of the constructive claim is a
+  larger rewrite and was not undertaken … that is the user's call". There is no record of the mode
+  criteria being made primary and the q criteria auxiliary. Q32.
+
+### 14.2 Questions
+
+- **Q30. Section references in running text** (21 sites, e.g. "Section 4.2, not Section 4.1,
+  compares the architecture quantitatively with human data"). Pointers only, as F2 reads point 2, or
+  every reference to a paper section?
+- **Q31. Appendix pointers.** Proposed: "nb" for `main.ipynb`, declared with nbtc at the first pointer
+  ("main.ipynb, hereafter nb, text cell 3, hereafter nbtc 3"), so appendices read "nb appendix B";
+  `appendix_E.ipynb` keeps its file name, being a second notebook. Or another form?
+- **Q32. The read-outs.** Your memory and the record differ. If the mode criteria are to be reported
+  and the q criteria stated as auxiliary for comparison with RSA, that is a new ruling. It reverses A16's
+  limit (a) and moves the headline of §§4.1.2, 4.1.4, 4.1.5, 5.1 and 6 from the q counts (three of five
+  priors; 33 of 121 cells) to the mode counts (one of five; 13 of 121). Rule it now, and apply it to
+  3.6 alone or to Sections 3–6 together?
+- **Q33. The composition guide.** Points 2 and 3 are pointer rules. Add them to Entry 9 (the "§" form
+  and the nbtc/nb form), so that they bind every later round?
+
+### 14.3 The user's answers (2026-09-28), and the blocks as amended
+
+> Q32: Point 7: I did rule that both readouts are reported. list as tasks to do for section 4 that the mode position criterion should be reported as headline. Then change the last entry in section 3 accordingly. This should cover all of Sections 3-6.
+> Q30: yes, inside sentences too.
+> Q31: declare it as nb appdx. X. Align subsequent pointers with this.
+> Q33: yes.
+
+- **F2, amended (Q30, R2-53).** Every reference to a paper section uses "§", in pointers and inside
+  sentences alike: "Section 4.2, not Section 4.1, compares …" becomes "§4.2, not §4.1, compares …".
+  All 71 sites in Sections 0–6 and the footnotes. Headings ("# 3. Proposed architecture") are not
+  references and are unchanged.
+- **F3, amended (Q31, R2-54).** Text cells: "nbtc N", declared at the first text-cell pointer (Section
+  0, question 2: "notebook text cell 3 of main.ipynb, hereafter nbtc 3"). Appendices of `main.ipynb`:
+  "nb appdx. X", declared at the first appendix pointer (Section 0, question 3: "main.ipynb appendix
+  C, hereafter nb appdx. C"). Every later pointer follows the two forms ("nbtc 4, Part C"; "nb appdx.
+  B, *Locality*"; "nb appdx. A, Eq. A5"). `appendix_E.ipynb` keeps its file name ("appendix_E.ipynb,
+  E.2"), being a second notebook.
+- **F7, resolved (Q32, R2-55).**
+  - **Confirmed:** both read-outs are reported (A16's ruling of 2026-09-23 stands).
+  - **New ruling:** the **mode position criterion is the headline** of the reported results, and the
+    mass-based criteria on \(q\) are stated as auxiliary, for comparison with RSA. This supersedes
+    A16's limit (a), "the criterion stays stated on q", which was the agent's reading and not the
+    user's ruling. It covers Sections 3–6.
+  - **Now, in Section 3:** 3.6's last entry becomes: "Results from both read-outs are reported. The
+    mode position criterion, read off the delta read-out, is the headline criterion (§4.1.2); the
+    mass-based criteria on \(q\) are stated as auxiliary, for comparison with RSA and other
+    probabilistic accounts. Agreement between the read-outs does not make either result stronger, and
+    disagreement does not make one a correction of the other."
+  - **Tasks carried to the Section 4–6 rounds** (not applied now):
+    - **T4-1, §4.1.2.** State the mode position criterion as the headline criterion and the \(q\)
+      criteria (shift, position, and their conjunction) as auxiliary, for comparison with RSA. Order
+      the section accordingly.
+    - **T4-2, §4.1.4.** Lead with the mode position criterion across the five base world priors at
+      \(\Lambda=512\), and with the delta-like row as the case where the baseline's peak lies inside
+      the cell of *all* and the settled peak outside it (B12). Report the \(q\) results after it, as
+      the comparison.
+    - **T4-3, §4.1.5.** Lead with the mode position counts on the plane: \(\ell_0\) peaks inside the
+      cell of *all* in 66 cells and the settled field peaks outside it in 9 of those (B12, Code Cell
+      4); then the \(q\) counts. The floors of the mode position criterion come before those of the
+      \(q\) criteria.
+    - **T4-4, §4.1 generally.** Check every sentence that calls a \(q\) count "the conjunction" or
+      "the verdict" without saying it is auxiliary; check the pointer in §1.1 (line 59), which names the
+      two evaluation criteria and points to nbtc 4, Part C, the \(q\) criteria.
+    - **T5-1, §5.1** (*What remains to be derived*, *Secondary motivation: consistent strengthening*),
+      and **T5-2, §§5.5–5.7**. Restate what the architecture supplies with the mode position criterion
+      as headline; keep shift as the conjecture tied to an alternatives level (B11).
+    - **T6-1, §6** (items 3 and 4, and any count in the conclusion). Lead with the mode position
+      result; give the \(q\) counts as the comparison.
+    - **T-rec.** `agent/decisions.md` A16 gains a dated finding recording R2-55, and B12's "constructive
+      claim leads with the position criterion" is read as the mode position criterion from now on.
+      The notebooks take no position (B10) and are not changed by this.
+- **CG7, the composition guide (Q33, R2-56).** Entry 9 gains two paragraphs (a rewrite of a standard
+  file, so a checkpoint first, `agent/agent.md` §4.1):
+
+  > **Section references use the section symbol** (the user's rule, 2026-09-28). Every reference to a
+  > section of the paper, in a pointer or inside a sentence, is written with "§": *(see §3.4)*,
+  > *(cf. §§1.2 and 1.4)*, "§4.2, not §4.1, compares …". Headings are not references.
+  >
+  > **Notebook pointers use two declared acronyms** (the user's rule, 2026-09-28). The first pointer to a
+  > text cell of `main.ipynb` declares *nbtc* ("notebook text cell 3 of main.ipynb, hereafter nbtc 3"),
+  > and the first pointer to one of its appendices declares *nb appdx.* ("main.ipynb appendix C,
+  > hereafter nb appdx. C"). Every later pointer uses them: *(nbtc 4, Part C)*, *(nb appdx. B,
+  > Locality)*. `appendix_E.ipynb` is named by its file name.
+
+  The pointer forms in Entry 9's first paragraph are updated to match: *(see §x; nbtc x)*, *(cf.
+  §x)*, *(§x)*.
+
+**Status.** §14 is fully specified: F1, F2 (amended), F3 (amended), F4, F5, F6, F7's 3.6 entry and
+T-rec, and CG7 await the user's word; T4-1 to T6-1 are carried to their rounds.
