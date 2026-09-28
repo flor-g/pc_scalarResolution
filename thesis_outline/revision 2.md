@@ -13,8 +13,8 @@ revision of Sections 3–6 is a later round.
 | Block | Tasks | Status |
 |---|---|---|
 | §2 Composition guide | CG1–CG5 | **Applied 2026-09-27** to `agent/composition guide.md` (the only file this round has changed) |
-| §3 Section 0, Introduction | IN1–IN5 | IN1 titles, IN3 and IN4 approved (Q2, Q9); the rest specified |
-| §4 Section 1 | S1-1–S1-9 | Specified; awaiting approval (S1-8 and S1-9 added 2026-09-27) |
+| §3 Section 0, Introduction | IN1–IN5 | **Applied 2026-09-27** (§11) |
+| §4 Section 1 | S1-1–S1-9 | **Applied 2026-09-27** (§11) |
 | §5 Section 2 | S2-0–S2-6 | S2-6 approved (R2-2–R2-5); the rest specified, awaiting approval. User ruling R2-1 (2026-09-27): the background is faithful to the literature; divergences go to Section 3 |
 | §6 Pointers | P1 | Specified; applied after §§3–5, re-checked after Section 3's round |
 | §7 Language sweep | L1–L5 | L4 approved (R2-5); L5 is the user's rule (R2-7); the rest specified. Applied last. User ruling R2-2 (2026-09-27): the four terms are qualified before the footnote (L4) |
@@ -184,7 +184,11 @@ drafting, Entry 6 last):
 
 ### 1.6 New citations
 
-Works proposed below that are **not yet in the reference list** are marked **[verify]**. Four
+Works proposed below that are **not yet in the reference list** are marked **[verify]**. **Amended
+2026-09-27 at application (agent, pending user confirmation):** such a work may enter the outline
+with its **[verify]** mark kept visible in the text, but enters the reference list only after it is
+checked against its source; the mark is removed at that check. Works checked against a PDF in
+`agent/` (Chierchia et al., 2012; Katzir, 2007; Bogacz, 2017) carry page numbers and no mark. Four
 works cited from Chierchia et al. (2012) — Dalrymple et al. (1998), Fox and Hackl (2006), Magri
 (2009) and Matsumoto (1995) — have their bibliographic details in that chapter's reference list,
 but still need entries in ours. They are
@@ -1238,6 +1242,17 @@ repeats content Section 3 already has, it is merged there rather than added agai
 | K18 | 128 (R2-24) | **Why the state is continuous, without over-attributing the motivation** (the user): the scale is represented as a continuous state mainly because, given the predictive-coding framework, it could not have been otherwise. Line 128's "this common structure motivates a continuous state representation" credits the shared scale structure of quantifiers and adjectives with a choice the construction forced, which Entry 2 counts as overstating. Proposed text for Section 3.2 (agent draft): "The state is represented as continuous because Bogacz's construction requires it: its densities are Gaussian, and a Gaussian lives on the real line (see Section 2.1). That quantifiers and gradable adjectives both organize meaning over scales (Section 1.7) means that one representation serves both; it is not why the representation was chosen." Placed with K14 (the logit carries the proportion onto the real line), since the two sentences explain each other. **Scope (Q18, settled by the user, R2-25):** the claim holds within the construction. The earlier discrete-state notebook (Gu, 2026b) **failed the construction's constraints**; that *s* must be defined on a continuous scale is exactly why it was abandoned and everything rebuilt from scratch. The notebook is therefore evidence for the claim, not a counterexample to it. Section 3 is past the terms footnote, so the draft may say "the construction" in its defined sense | 3.2 |
 | K19 | S2-5 (R2-29) | **Pointers back to Section 2.5**, added where the paper applies what Section 2.5 sets out, in place of forward pointers from Section 2.5: where Section 4 compares settled read-outs (elicitation as evidence about where inference settles, point 1); where Section 4.1.2 states that every verdict is conditional on the all-cell's boundaries (line 305: results stated with their stipulations, point 3); where Section 4.1.3 varies the grid parameters (stipulations varied where they can be, point 3). Form: (cf. Section 2.5) | 4.1, 4.1.2, 4.1.3 |
 
+
+### 8.1 Verbatim text of lines leaving Sections 0–2 (baseline 7ecc834)
+
+The intake table above abridges; the text as it stood is kept here so that nothing moved is lost. Section 2's lines are added when Section 2 is applied.
+
+- **Line 118** → K15 (second sentence only): Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024). The present model can encode exposure across trials in a learned weight but cannot encode contextual relevance within a trial.
+- **Line 119** → K12: Levinson's (2000) default generalized conversational implicatures are the nearest precedent for an inference that is not recomputed from scratch. They still differ from the present proposal because they remain keyed to an alternative set at the utterance and defeasible within the trial.
+- **Line 128** → K18 (to be rewritten there): Quantifiers and gradable adjectives both organize meanings over scales. This common structure motivates a continuous state representation rather than a finite set of categories.
+- **Line 134** → deleted (S1-6): None of these approaches tests whether an explicit alternative set is required for the effect, what algorithm fixes the scale's structure, or whether the standard two-stage division is appropriate.
+- **Line 135** → deleted (S1-6): Predictive coding provides an explicit implementation constraint under which the prior and lexical entry can compete in one density and downstream representations can settle jointly.
+
 ---
 
 ## 9. Questions for the user
@@ -1322,3 +1337,38 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-27 | 2026-09-27 | S2-5 gains point 1a: at most three sentences of evidence on whether an elicited prior matches the prior used in inference, with the stance suspended | S2-5 |
 | R2-28 | 2026-09-27 | The suspension suffices to support rejecting the empiricist assumption; rejecting it means inquiry is bounded by observability, and any standard of falsifiability beyond this bound is made null by the bound | S2-5 |
 | R2-29 | 2026-09-27 | S2-5 carries no forward pointers to the paper's own method; the later sections point back to Section 2.5 instead (K19). P1 row 2-6 withdrawn | S2-5; §8 K19 |
+
+---
+
+## 11. Application log
+
+| Date | Blocks applied to `integrated_outline.md` | Commit | Notes |
+|---|---|---|---|
+| 2026-09-27 | R2-6 (reference list moved) | 5bb5c22 | Outside the approval cycle, at the user's instruction |
+| 2026-09-27 | **Section 0** (IN1–IN5) and **Section 1** (S1-1 to S1-9), with P1's pointer rows, L2's et al. fixes, L4's qualified terms and L5's "this paper" on every line of Sections 0–1 | see git log | Checks below |
+
+**Checks run on the Sections 0–1 application.** Every line of the old Sections 0–1 that is not carried
+verbatim was listed and each accounted for (edited under a named task, moved to §8, or deleted
+under S1-6); the moved and deleted lines are kept verbatim in §8.1. Katzir (2007) was checked
+against `agent/katzir07.pdf` before §1.6 was written: the operations and substitution source
+((18)–(20), pp. 678–679; final version (41), p. 685), the conversational principle ((21), p. 679),
+and Matsumoto's (1995) scalarity condition as he quotes it (p. 676). Two British spellings outside
+L1's list were fixed on the way (*artefacts*, *judgements*, §1.7); L1's full sweep is still to run.
+
+**Agent choices made at application, pending the user's check:**
+
+1. **Order within Section 0.** The Opening's bullets come first and the thesis block follows, as
+   the user instructed (IN1). The Opening's line 41 is dropped (IN2) and its definition of a single
+   feedforward pass is now the first sentence of question 2.
+2. **The thesis** is set as a paragraph headed **Thesis.**, between the three questions and the
+   standing qualification.
+3. **Section 1.8's synthesis** keeps its first two items and gains two, drafted from the approved
+   content (S1-6 said the agent would draft it once the blocks were approved): the context-blindness
+   and kernel result (S1-1 to S1-3, S1-8), and the four open questions on alternatives and on scales
+   (S1-4, S1-5). It previews none of the proposal's answers (R2-21).
+4. **Footnotes** use Markdown footnote syntax (`[^local]`, `[^contextblind]`), with their text at
+   the end of Section 1.4.
+5. **Section 1.4's order**: the definition of "grammatical" (S1-1) follows the opening bullet and
+   precedes the formal definition of \(\mathsf{Exh}\); the question, the position (S1-2) and the
+   context-set comparison (S1-8) follow the property bullet (baseline line 102) and precede the
+   empirical record.

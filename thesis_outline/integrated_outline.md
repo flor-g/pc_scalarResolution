@@ -2,26 +2,7 @@
 
 This document consolidates `background_sections.md` and `sections_3-6.md`. It incorporates the current decisions recorded in `revisions.md` but excludes revision history, internal task identifiers, and superseded drafting notes. The reference list at the end of this document is the paper's only bibliography (moved from `background_sections.md` on 2026-09-27).
 
-## Dissertation thesis and structure
-
-The dissertation asks three questions about scalar resolution and answers them through one predictive-coding architecture. Scalar implicature is the main demonstration; the comparison with Xiang et al. (2022) provides a secondary test involving gradable adjectives.
-
-1. **What computational constraint might scalar resolution obey?** The proposed answer is locality in Bogacz's (2017) two senses: a unit updates from its own afferents, and a synapse updates from the activities it connects. Locality is treated as a design constraint that generates architectural structure.
-2. **Is scalar resolution a single feedforward pass?** In this architecture, it is not. The utterance clamps the lexical representation, after which the situation and utility states settle jointly as the unique maximizer of one objective. The model therefore does not first settle a literal interpretation and then revise it pragmatically. This conclusion concerns the present architecture, not all possible architectures or human processing in general. The related question of how to draw the semantic–pragmatic boundary remains open because the lexical representation is supplied rather than inferred.
-3. **Can patterns in scalar resolution arise as algorithmic-level peculiarities?** The model supports two qualified claims. First, scalar implicature can arise without explicit within-trial competition among alternatives. Second, the model links extreme-favouring interpretations on complete scales to the even, width-sensitive coordinate of its utility basis. An algorithmic account also settles questions about representation, processing time, and halting that a computational-level account leaves unspecified.
-
-The claims bear on what human scalar processing need not contain to produce an effect, what it would contain if it used this kind of algorithm, and what constraint it might obey. They do not establish what human processing actually contains.
-
-### Core terminology
-
-- **Scalar resolution** is the selection of a value on a scale.
-- **Scalar implicature** is a pattern of scalar resolution in which the interpretation of *some* falls outside the region associated with *all*.
-- **Scalar strengthening** is a proposed mechanism for producing that implicature by shifting belief away from the stronger alternative.
-- **Computational-level theories** specify a goal but do not determine the representations or resources used to achieve it.
-- **Algorithmic-level theories** specify representations and a process operating under resource constraints.
-- An **algorithmic-level peculiarity** is a pattern not entailed by the computational goal. The term also covers questions that the computational level leaves unspecified but an algorithm must settle.
-
-### Indicative word allocation
+## Indicative word allocation
 
 | Part | Target |
 |---|---:|
@@ -32,16 +13,37 @@ The claims bear on what human scalar processing need not contain to produce an e
 | Section 6. Conclusion | 350 words |
 | **Total** | **11,045 words** |
 
+*Outline metadata, not part of the paper. To be re-derived after revision 2 (`revision 2.md`, Q10).*
+
 ---
 
-# Opening: three questions and their explanatory level
+# 0. Introduction: three questions and the level at which they are asked
 
 - Scalar interpretation requires listeners to integrate lexical meaning, alternatives, assumptions about speakers, and prior world knowledge. It therefore provides a useful test case for theories of inference.
 - Introduce the scale \(\langle\textit{some},\textit{all}\rangle\). Although *some* is semantically compatible with *all*, it is often interpreted as *some but not all*.
-- State the three dissertation questions in the order given above. Define a single feedforward pass as a sequence in which lexical, situational, and utility representations are computed successively.
-- Introduce Marr's distinction through RSA. RSA specifies the goal of recovering a posterior over states by inverting a speaker model, but it does not specify the resources, representations, or information available to individual units. The present model makes claims at both the free-energy-normative and predictive-coding-style algorithmic levels, but generally not at the neural-circuit level.
+- Introduce Marr's distinction through RSA. RSA specifies the goal of recovering a posterior over states by inverting a speaker model, but it does not specify the resources, representations, or information available to individual units. Our proposed model makes claims at both the free-energy-normative and predictive-coding-style algorithmic levels, but generally not at the neural-circuit level; the exception is a relay node (see Section 3.4; appendix_E.ipynb, E.2).
+- Call the reader's attention to the status of Marr's levels. It cannot be taken for granted that a computational goal can be well defined while agnostic of the algorithm that achieves it, or that an algorithmic specification can be well defined while agnostic of the implementation that realizes it. Marr's three levels are therefore at best a conjecture that works around the present bounds of observability. Since no better alternative is available, this paper adopts the three-level distinction.
 - Clarify that an algorithmic-level result does not refute a computational-level theory. It identifies a pattern or question that the computational goal alone does not determine.
 - Cite Marr (1982), Grice (1975), Goodman and Frank (2016), Chierchia et al. (2012), Spratling (2013), and Aitchison and Lengyel (2017).
+
+This paper asks three questions about scalar resolution and answers them through one predictive-coding architecture. Scalar implicature is the main demonstration; the comparison with Xiang et al. (2022) provides a secondary test involving gradable adjectives.
+
+1. **What computational constraint might scalar resolution obey?** The proposed answer is locality in Bogacz's (2017) two senses: a unit updates from its own afferents, and a synapse updates from the activities it connects. Locality is treated as a design constraint that generates architectural structure.
+2. **Is scalar resolution a single feedforward pass?** A single feedforward pass is a sequence in which lexical, situational, and utility representations are computed successively. In our present architecture, scalar resolution is not one. The utterance clamps the lexical representation, after which the situation and utility states settle jointly as the unique maximizer of one objective (see Section 3.4; main.ipynb text cell 3 §§4, 8.1). Our present architecture therefore does not first settle a literal interpretation and then revise it pragmatically. This conclusion concerns our present architecture, not all possible architectures or human processing in general. The related question of how to draw the semantic–pragmatic boundary remains open because the lexical representation is supplied rather than inferred (see Section 3.3; main.ipynb text cell 3 §4).
+3. **Can patterns in scalar resolution arise as algorithmic-level peculiarities?** Our present architecture supports two qualified claims. First, scalar implicature can arise without explicit within-trial competition among alternatives. Second, our present architecture links extreme-favouring interpretations on complete scales to the even, width-sensitive coordinate of its utility basis (see Sections 3.5 and 4.2.4; main.ipynb appendix C §8). An algorithmic account also settles questions about representation, processing time, and halting that a computational-level account leaves unspecified (see Section 5.5).
+
+**Thesis.** This study proposes that the process of scalar resolution can be represented by a predictive coding network under the locality constraint and the free-energy objective, which then generates the structure of our present architecture; that in such an architecture scalar resolution is not a single feedforward pass but a joint settlement of the situation and utility states once the lexical state is clamped; and that scalar implicature and extreme-favouring posterior can arise from that settlement as an algorithmic-level peculiarity, without explicit within-trial competition among alternatives.
+
+The claims bear on what human scalar processing need not contain to produce an effect, what it would contain if it used this kind of algorithm, and what constraint it might obey. They do not establish what human processing actually contains.
+
+## Core terminology
+
+- **Scalar resolution** is the selection of a value on a scale.
+- **Scalar implicature** is a pattern of scalar resolution in which the interpretation of *some* falls outside the region associated with *all* (see Section 4.1.2; main.ipynb text cell 4, Part C).
+- **Scalar strengthening** is a proposed mechanism for producing that implicature by shifting belief away from the stronger alternative.
+- **Computational-level theories** specify a goal but do not determine the representations or resources used to achieve it.
+- **Algorithmic-level theories** specify representations and a process operating under resource constraints.
+- Under the adopted distinction, an **algorithmic-level peculiarity** is a pattern not entailed by the computational goal. The term also covers questions that the computational level leaves unspecified but an algorithm must settle.
 
 ---
 
@@ -53,8 +55,8 @@ The claims bear on what human scalar processing need not contain to produce an e
 - Contrast the prejacent meaning, \(\exists x\,P(x)\), with the strengthened interpretation, \(\exists x\,P(x)\wedge\neg\forall x\,P(x)\).
 - Present the Gricean account: if an informed speaker could truthfully have uttered *all* but chose *some*, the listener may infer that *all* is not assertable.
 - Distinguish the ignorance inference, in which the speaker does not know that all, from the scalar inference, in which the speaker believes that not all. Grammatical accounts treat the latter as exhaustification rather than ordinary mind-reading.
-- Define the dissertation's explanandum as graded. The evaluation asks where belief mass settles relative to the *all* region and whether it moved away from that region.
-- Explain the two evaluation criteria introduced in Section 4.1.2. The position criterion tests for implicature; the shift criterion tests for the signature of strengthening. Their conjunction identifies an implicature reached through strengthening.
+- Define the paper's explanandum as graded. The evaluation asks where belief mass settles relative to the *all* region and whether it moved away from that region.
+- Explain the two evaluation criteria (see Section 4.1.2; main.ipynb text cell 4, Part C). The position criterion tests for implicature; the shift criterion tests for the signature of strengthening. Their conjunction identifies an implicature reached through strengthening.
 - Address the lexical alternative. A default meaning of *some but not all* is inadequate because cancellation and embedded readings require a mechanism that preserves the weak meaning and determines where enrichment applies.
 
 ## 1.2 RSA as a computational-level theory
@@ -64,7 +66,7 @@ The claims bear on what human scalar processing need not contain to produce an e
   - \(S_1(u\mid s)\propto \exp\{\alpha_{\mathrm{rsa}}[\log L_0(s\mid u)-C(u)]\}\).
   - \(L_1(s\mid u)\propto S_1(u\mid s)P(s)\).
 - Use \(\alpha_{\mathrm{rsa}}\) for speaker optimality and reserve \(\alpha\) for the concentration of the \(\mathrm{Beta}(\alpha,1)\) prior used later.
-- Alternatives enter through the normalization of \(S_1\). The listener's posterior therefore depends on utterances that were not observed. The present architecture removes this within-trial dependency: no term in its objective refers to an unobserved utterance.
+- Alternatives enter through the normalization of \(S_1\). The listener's posterior therefore depends on utterances that were not observed. Our present architecture removes this within-trial dependency: no term in its objective refers to an unobserved utterance (see Section 5.1, *Status of the present gain*; main.ipynb appendix B, *Alternative spaces*).
 - Scalar implicature arises because a cooperative speaker in an all-state has a more informative expression available than *some*. Hearing *some* consequently reduces the posterior probability of that state.
 - Treat RSA as a substantive baseline rather than a straw theory. It has captured pragmatic effects in reference games and knowledge-sensitive implicature tasks.
 - An independently elicited prior makes an empirical prediction. Flattening the prior after observing the result would describe the data without explaining when or why such flattening occurs.
@@ -74,8 +76,8 @@ The claims bear on what human scalar processing need not contain to produce an e
 ### Prior insensitivity
 
 - A strongly concentrated prior can dominate the pragmatic listener because weak *some* removes only the zero-state and competition with *all* targets only the all-state.
-- Degen, Tessler, and Goodman (2015) found that independently elicited priors affected interpretation less than standard RSA predicted. Even high-prior items retained low posterior probability for the all-state after *some*. Filler conditions indicate that participants did not simply ignore world knowledge.
-- The relevant generalization is that human scalar implicature is comparatively robust to prior concentration. In the present model, retaining a not-all majority under a concentrated prior requires a minimum lexical strength, and that minimum rises with prior concentration.
+- Degen et al. (2015) found that independently elicited priors affected interpretation less than standard RSA predicted. Even high-prior items retained low posterior probability for the all-state after *some*. Filler conditions indicate that participants did not simply ignore world knowledge.
+- The relevant generalization is that human scalar implicature is comparatively robust to prior concentration. In our present architecture, retaining a not-all majority under a concentrated prior requires a minimum lexical strength, and that minimum rises with prior concentration (see Section 4.1.5; main.ipynb text cell 6).
 
 ### Wonky-world RSA and the inverse comparison
 
@@ -83,56 +85,105 @@ The claims bear on what human scalar processing need not contain to produce an e
   \[
   L_1(s,w\mid u)\propto S_1(u\mid s,w)P(s\mid w)P(w).
   \]
-- Wonky-world RSA makes the prior defeasible against the utterance. The present architecture makes the lexical entry defeasible against the prior through finite lexical strength \(\Lambda\).
-- In the hard limit, \(\Lambda\to\infty\), the model recovers the field corresponding to RSA's literal listener, up to normalization. At finite \(\Lambda\), however, no RSA parameter directly parallels the model's override law: the lexical strength needed to resist the prior grows approximately linearly with prior concentration at a rate set by predicate granularity.
-- The model's utility level reads a linear projection of the same softened log quantity that RSA's speaker model reads. This is only a projection, not an equivalence. The projection discards the constant component that contains \(L_0\)'s normalizer, whereas RSA's informativity depends on that normalizer.
+- Wonky-world RSA makes the prior defeasible against the utterance. Our present architecture makes the lexical entry defeasible against the prior through finite lexical strength \(\Lambda\) (see Section 3.2; main.ipynb text cell 3 §4).
+- In the hard limit, \(\Lambda\to\infty\), our present architecture recovers the field corresponding to RSA's literal listener, up to normalization (see Section 3.2; main.ipynb text cell 4, Part B). At finite \(\Lambda\), however, no RSA parameter directly parallels the override law of our present architecture: the lexical strength needed to resist the prior grows approximately linearly with prior concentration at a rate set by predicate granularity (see Section 4.1.5; main.ipynb text cell 6, Eq. (41)).
+- The utility level of our present architecture reads a linear projection of the same softened log quantity that RSA's speaker model reads (see Section 3.3; main.ipynb appendix D §5). This is only a projection, not an equivalence. The projection discards the constant component that contains \(L_0\)'s normalizer, whereas RSA's informativity depends on that normalizer.
 
 ### Anti-exhaustivity
 
-- Under a sufficiently skewed prior, baseline RSA can make a pragmatic listener more confident in the excluded state than the literal listener. Cremers, Wilcox, and Spector (2023) found no corresponding human effect.
+- Under a sufficiently skewed prior, baseline RSA can make a pragmatic listener more confident in the excluded state than the literal listener. Cremers et al. (2023) found no corresponding human effect.
 - This result does not establish a covert grammatical operator, but it provides an independent reason to question whether strengthening should be computed directly from the listener's current prior.
-- Section 4.1.4 reports a parallel direction in the present model's normalized read-out. The mechanisms differ: tempering produces the direction here, whereas the prior acts through the speaker model in RSA.
+- A parallel direction appears in the normalized read-out of our present architecture (see Section 4.1.4; main.ipynb text cell 4b). The mechanisms differ: tempering produces the direction here, whereas the prior acts through the speaker model in RSA.
 
 ## 1.4 Grammatical exhaustification and embedded readings
 
 - Grammatical accounts represent scalar alternatives compositionally and allow a covert exhaustivity operator, \(\mathsf{Exh}\), to occur at different syntactic or semantic positions.
+- Define what "grammatical" names, following Chierchia et al. (2012). Scalar implicatures are derived "within grammar and not by a theory of language use" (p. 2297): the semantics–pragmatics divide is lined up with the divide between compositional and postcompositional processes, and a compositional process applies automatically, "blind to external considerations" such as speaker intentions and contextual knowledge (p. 2298). Three points follow from the chapter:
+  1. **The mechanism** is a covert exhaustivity operator, which the chapter writes O, "akin to *only*". Given a sentence \(S\) and a set of alternatives ALT, \(O_{\mathrm{ALT}}(S)\) conjoins \(S\) with the negation of every member of ALT that \(S\) does not entail (their (15), p. 2304). Because O is part of logical form, it can occur at embedded sites.
+  2. **Blind, but not independent of context.** "Sentence meaning is blind to context, but not independent of it" (p. 2298): variables in a logical form, such as a quantificational domain, take their values from context by a postcompositional process. The alternatives are generated by grammatical principles and, in the most typical cases, lexically constrained by Horn scales (pp. 2299, 2301).[^contextblind]
+  3. **Encapsulation.** The notion of informativity that scalar-implicature computation uses is logical entailment, "rather than entailment given contextual knowledge", so the module that computes it is encapsulated from contextual knowledge (pp. 2319–2321, citing Fox & Hackl, 2006, and Magri, 2009).
 - For a prejacent \(p\) and alternatives \(Alt(p)\), \(\mathsf{Exh}(p)\) asserts \(p\) and negates relevant excludable alternatives. Applied to *some*, it produces the strengthened truth conditions by excluding *all*.
 - Because \(\mathsf{Exh}\) is an LF operator, global and embedded insertion sites may yield different truth conditions. Candidate sites are compared, and interpretations that add information are generally preferred; weakening may be licensed when coherence requires it.
-- A conditional illustrates the contrast. Exhaustification in the consequent may strengthen the whole conditional, whereas exhaustification in a downward-entailing antecedent may weaken it. Context can nevertheless force a locally exhaustified interpretation when the unexhaustified interpretation is contradictory.
-- The property relevant to this dissertation is distinct from locality: exhaustification applies at logical form and does not depend on the listener's current probabilistic beliefs about the world.
+- A conditional illustrates the contrast. Exhaustification in the consequent may strengthen the whole conditional, whereas exhaustification in a downward-entailing antecedent may weaken it. Context can nevertheless force a locally exhaustified interpretation when the unexhaustified interpretation is contradictory.[^local]
+- The property relevant to this paper is distinct from locality: exhaustification applies at logical form and does not depend on the listener's current probabilistic beliefs about the world.
+- Pose the question this raises. Grammatical accounts present the computation as blind to, and encapsulated from, contextual knowledge; if the process avoids reference to a prior, what identifies an interpretation that "adds information", and what identifies "coherence"? The chapter supplies an answer to each:
+  1. "Adds information" is logical strength. The chapter's candidate principle for choosing among parses is the Strongest Meaning Hypothesis (their (85), p. 2327, after Dalrymple et al., 1998): a sentence without an occurrence of O is preferred to the sentence with it if it is logically stronger. Logical strength needs a set of worlds and no measure over them.
+  2. That principle does not decide every case. In upward-entailing contexts it expresses no preference between matrix and embedded insertion sites, and "more general considerations (such as, for instance, the plausibility of a given reading) might create a preference" (p. 2327). Plausibility is world knowledge.
+  3. "Coherence" is non-contradiction. Because O applies blindly, its output can contradict what the context establishes, and the chapter takes the resulting oddness as evidence for the view (their (62), pp. 2319–2321). The contradiction is detected against the context, after O has applied.
+- State the position. The claim of blindness is accurate as a claim about the operator: O computes over logical entailment and consults no measure and no contextual knowledge. It does not hold of the process of interpretation as a whole, on the chapter's own account: contextual variables take their values from context, contradiction is judged against the context, and plausibility decides where logical strength does not. World knowledge therefore enters grammatical accounts too, at the points where readings are chosen and judged rather than where they are generated.
+- Relate the context set to a Bayesian prior. The context set by which Stalnaker (1978) [verify] represents the common ground is not a priori. To check that a proposition \(x\) is presupposed, that is, that every world in the context set is an \(x\)-world, the identity of \(x\), its content, must be resolved against prior knowledge. That being said, that context must be resolved against some prior does not equate the context set with the Bayesian prior.
+  - A context set is a set of worlds, \(C\subseteq W\). A Bayesian prior is a probability measure \(P\) on (a \(\sigma\)-algebra over) \(W\). They are different kinds of object, so by definition neither is an instance of the other.
+  - They are related by a many-to-one map. Every prior determines a set, its support (in a finite \(W\), the worlds with \(P(w)>0\)). A set determines only the family of priors supported on it, not one of them. The context set is thus the support-level coarsening of a prior, and a prior is a refinement of a context set by a measure. A uniform prior over \(C\) is one refinement among many, which the context set does not choose.
+  - Update commutes with the map. Stalnakerian update intersects: \(C\mapsto C\cap[\![p]\!]\). Bayesian conditioning gives \(P(\cdot\mid[\![p]\!])\), whose support is \(\operatorname{supp}P\cap[\![p]\!]\) whenever \(P([\![p]\!])>0\). Context-set update is the support of Bayesian conditioning. The two part where \(P([\![p]\!])=0\): conditioning is undefined, while the context set becomes empty, which is where presupposition failure and contradiction live.
+  - What only the measure supplies is grading. A context set ranks no world above another in it, so it cannot supply the plausibility that Chierchia et al. (2012, p. 2327) appeal to where logical strength does not decide (see above in this section). The discussion therefore bears on the position taken above: plausibility needs more than a context set.
+  - Literature that joins the two: RSA's literal listener, \(L_0(s\mid u)\propto[\![u]\!](s)\,P(s)\) (Section 1.2), is exactly an intersection with a truth set followed by a measure (Goodman & Frank, 2016); probabilistic treatments of context take the context to be a measure rather than a set (Yalcin, 2012 [verify]; Lassiter, 2017 [verify]).
+  - The context set and the Bayesian prior share the same kernel. The kernel of a map is the subset of its domain that it sends to zero: for the context set, read as its indicator function, the worlds outside it, \(W\setminus C\); for the prior, read as its mass function on a finite \(W\), the worlds it assigns probability zero. When the context set is the support of the prior, the two kernels coincide. The context set and the prior then exclude the same worlds and differ only on the worlds they admit, which the prior grades and the context set does not.
 - Review the mixed empirical record. Hurford-type disjunctions and contextually supported conditionals support subsentential exhaustification. Geurts and Pouscoulous (2009), Clifton and Dube (2010), Chemla and Spector (2011), Ippolito (2010), and Magri (2011) reach different conclusions depending on task and construction. The literature has not converged on a unique semantic or pragmatic assignment.
 - Local readings do not uniquely establish a covert grammatical operator. Lexical-uncertainty RSA can derive embedded implicatures pragmatically by representing uncertainty about lexical meanings.
+
+[^local]: In the grammatical literature, *local* describes exhaustification applied at an embedded constituent rather than at the root of the sentence, as in "local implicatures" (Chierchia et al., 2012, p. 2310). This sense differs from the locality argued for in this paper, which is Bogacz's (2017): a unit's update uses only quantities available at that unit, and a synapse's update uses only the activities it connects (see Section 2.2). It also differs from locality in Chomskian syntax, where the term names constraints on how far a syntactic dependency may reach (e.g. Rizzi, 1990 [verify]). One might nonetheless find a similar conceptual motivation behind Chomskian locality and the locality in question; this paper notes the resemblance and reserves its position on it.
+
+[^contextblind]: By this definition of context-blindness, \(\mu_u\), the terminating prior of the utility state in our present architecture, is also context-blind: it is a fixed value that no speaker intention or contextual knowledge sets (see Section 3.3; main.ipynb text cell 3 §3, item 5). Our present architecture therefore need not commit itself on whether the true process it represents is compositional or post-compositional. Moreover, the resolution of O's output against the context maps onto the feedback path between the lexical and situation levels, where the lexical entry meets the world prior in one residual (see Section 3.2; main.ipynb text cell 3 §4; appendix D §5). This returns us to the question whether the three properties above suffice to identify grammar.
 
 ## 1.5 The demarcation problem
 
 - Debates about scalar implicature commonly assume that a pattern belongs either to semantics or pragmatics and that evidence can determine the assignment.
 - Three criteria are often combined: truth-conditionality, conventionality, and contextual constancy. They cross-cut. Literal content and conversational implicature receive relatively stable classifications, but indexicals, pragmatic enrichment, and expressive content do not (Gutzmann, 2021; Jaszczolt, 2012).
 - Scalar implicature occupies the contested region. Cancellability and conversational derivation support a pragmatic classification, whereas truth-conditional effects under embedding have been used to support a semantic classification. Pragmatic, lexical, and grammatical analyses therefore remain live options (Sauerland, 2012).
-- The dissertation does not decide which classification is correct. It isolates a shared assumption: assigning a pattern to one of two levels presupposes a staged architecture in which a semantic value is computed before a pragmatic value is computed from it.
-- The proposed model does not stage the downstream interpretation in this way. However, because the lexical entry is clamped before recurrent inference begins, the full semantic–pragmatic question cannot be resolved until the lexical level is itself inferred.
+- State the tension between grammatical accounts and standard RSA point by point, as the concrete instance of the dispute (cf. Sections 1.2 and 1.4):
+
+  | | Standard RSA | Grammatical accounts |
+  |---|---|---|
+  | Locus | After composition: recursive reasoning over whole-utterance alternatives (Goodman & Frank, 2016) | Inside composition: the operator O at logical form (Chierchia et al., 2012) |
+  | Embedding | No embedded implicature without added machinery, such as lexical uncertainty (Potts et al., 2016; Bergen et al., 2016 [verify]) | Embedded implicature is predicted wherever O can be inserted |
+  | Alternatives | A set the modeller stipulates | Structurally generated (Katzir, 2007) |
+  | World knowledge | A measure, the prior \(P(s)\), entering \(L_0\) and \(L_1\) (Section 1.2); its support plays the part of a context set | O consults none. Coherence consults the context set, a set; plausibility, where logical strength does not decide, needs grading, which only a measure supplies (Section 1.4) |
+  | What the implicature does to the kernel | Leaves it unchanged: the implicature lowers the all-state's probability but never to zero, so no world is excluded that the literal listener admits | Enlarges it: O(*some*) is false at the all-worlds, so updating the context set with it excludes them |
+  | Output | A graded posterior: a measure | A reading per insertion site: a set of worlds, which updates the context set by intersection |
+
+- Derive the kernel row from Section 1.2's equations. Wherever \(L_0(s\mid u)>0\), \(\log L_0\) is finite, so for finite \(\alpha_{\mathrm{rsa}}\) and finite cost \(S_1(u\mid s)>0\), and hence \(L_1(s\mid u)>0\) wherever \(P(s)>0\); wherever \(L_0(s\mid u)=0\), \(S_1(u\mid s)=0\) and \(L_1(s\mid u)=0\). So \(L_1(\cdot\mid u)\) and \(L_0(\cdot\mid u)\) share a kernel, and standard RSA's scalar implicature is a regrading within it, approaching exclusion only in the limit \(\alpha_{\mathrm{rsa}}\to\infty\). Exhaustification changes the truth set itself, \([\![O(\textit{some})]\!]=[\![\textit{some}]\!]\setminus[\![\textit{all}]\!]\), so its implicature is a change of kernel.
+- Read the tension through Section 1.4's comparison of a context set with a Bayesian prior:
+  1. The tension over world knowledge is narrower than "prior-dependent versus prior-blind". When the context set is the support of RSA's prior, the two accounts exclude the same worlds before the utterance, since the context set and the prior share the same kernel. They differ in what they do beyond the kernel: RSA grades the admitted worlds, and the grammatical account does not.
+  2. The two accounts implement scalar implicature at different levels of the same object: the grammatical account as a change of kernel, RSA as a regrading that leaves the kernel as it was. That is the precise sense of the contrast between discrete readings and a graded posterior.
+  3. At the one point where the grammatical account needs grading, plausibility, it needs what RSA's measure supplies. The tension is therefore not symmetric at that point: the grammatical account appeals to something of the kind RSA already represents.
+- Note attempts to combine the two, so the tension is not read as an either–or choice: grammatically generated readings as the hypothesis space of a probabilistic choice (Franke & Bergen, 2020 [verify]); RSA over exhaustified meanings (Champollion et al., 2019 [verify]). Both combine readings generated at the level of sets with a measure over them. The comparison above describes what each account does; it does not decide between them.
+- This paper does not decide which classification is correct. It isolates a shared assumption: assigning a pattern to one of two levels presupposes a staged architecture in which a semantic value is computed before a pragmatic value is computed from it.
+- Our present architecture does not stage the downstream interpretation in this way (see Section 3.4; main.ipynb text cell 3 §8). However, because the lexical entry is clamped before recurrent inference begins, the full semantic–pragmatic question cannot be resolved until the lexical level is itself inferred.
 
 ## 1.6 The source and bounds of alternatives
 
-- Alternative sets depend on context rather than on the uttered expression alone (Rooth, 1985, 1992; Kratzer & Shimoyama, 2002).
-- Candidate sets are structurally constrained rather than arbitrary, and competition resolves among candidates instead of generating them (Katzir, 2007; Fox & Spector, 2018).
-- Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024). The present model can encode exposure across trials in a learned weight but cannot encode contextual relevance within a trial.
-- Levinson's (2000) default generalized conversational implicatures are the nearest precedent for an inference that is not recomputed from scratch. They still differ from the present proposal because they remain keyed to an alternative set at the utterance and defeasible within the trial.
+- Suppose scalar resolution involves an alternatives set. Pose four questions, and the main proposals on each:
+  1. **Does the set have a minimum and a maximum cardinality?** Minimum: the prejacent and at least one stronger alternative, otherwise nothing is excluded; this is definitional for Horn (1972) and Gazdar (1979). No proposal known to this paper sets a numeric maximum. Katzir (2007) bounds the set by structural complexity: an alternative is at most as complex as the prejacent, obtained from it by deletion, contraction, or replacement of constituents with constituents of the same category from the substitution source, which in its final version is the lexicon together with the prejacent's own subtrees (pp. 678–679, 685). The set is therefore finite for a finite lexicon. The symmetry problem forces some restriction (Fox & Katzir, 2011 [verify]; Breheny et al., 2018 [verify]). Evidence that numerals compete with *some* (Degen & Tanenhaus, 2015 [verify]) shows sets larger than a two-member scale. In RSA the set is fixed by the modeller (Goodman & Frank, 2016).
+  2. **Does the set contain every lexical entry on the given scale?** On lexical-scale accounts every scale-mate is an alternative (Horn, 1972). Scalar diversity (van Tiel et al., 2016 [verify]) shows that implicature rates differ across scales, which is hard to reconcile with a uniform scale-wide set. On Katzir's (2007) account the answer is no, in the other direction: replacement admits any constituent of the same category from the substitution source, so the candidate set is broader than a Horn scale, and only the stronger, weakly assertable alternatives count when the set is used (his conversational principle (21), p. 679).
+  3. **If not, by what process are the members selected?** Alternative sets depend on context rather than on the uttered expression alone (Rooth, 1985, 1992; Kratzer & Shimoyama, 2002). Candidate sets are structurally constrained rather than arbitrary, and competition resolves among candidates instead of generating them (Katzir, 2007; Fox & Spector, 2018): structural complexity generates the candidates, which strength and assertability filter when the set is used. Relevance restricts them further (Fox & Katzir, 2011 [verify]). Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024).
+  4. **Computing the set takes effort: what motivates a system to compute it?** Cooperation (Grice, 1975); speaker and hearer economy (Horn, 1984); defaults that spare recomputation (Levinson, 2000); an effort-and-effect trade-off, under which enrichment is derived only when relevant (Sperber & Wilson, 1995); the processing cost measured for scalar implicature (Bott & Noveck, 2004 [verify]); resource-rational analysis (Lieder & Griffiths, 2020).
 
-## 1.7 Scale structure, thresholds, and extreme-favouring interpretation
+## 1.7 Scales: definition, structure, thresholds, and extreme-favouring interpretation
 
+- Pose two questions about how a scale is formally defined. First, what kind of object is a scale, and what makes a scale one identifiable scale? Second, what makes a lexical item belong to a given, uniquely identifiable scale? Survey the answers by the category each proposal assigns:
+
+  | Category | Proposal | Identity and membership on that proposal |
+  |---|---|---|
+  | A set of alternatives, no order needed | Katzir (2007) | No scale as a primitive. Alternatives are generated structurally, so membership is derivability, not scale identity. |
+  | A linear order of expressions (an ordered *n*-tuple) | Horn (1972); Gazdar (1979) | Ordered by asymmetric entailment. Membership conditions include belonging to the same semantic field and, for Matsumoto (1995), sharing the direction of scalarity: all positively or all negatively scalar (as quoted by Katzir, 2007, p. 676); see also Levinson (2000). |
+  | A partial order of expressions or values | Hirschberg (1985) [verify] | Any partially ordered set can license a scalar inference; order-theoretic terms from Davey and Priestley (2002). |
+  | A Boolean structure of propositions | The entailment view underlying both of the above | Entailment is the order of the Boolean algebra of propositions; a scale is a chain within it. |
+  | A set of degrees with an order and a dimension, isomorphic to a real interval | Kennedy and McNally (2005) [verify]; Kennedy (2007) | A scale is a triple of degrees, ordering, and dimension. Open versus closed scales are the topology of the interval, (0, 1) versus [0, 1]. Identity is the dimension; membership is lexical association with that dimension. |
+  | A measurement scale (ordinal, interval, ratio) | Krantz et al. (1971) [verify]; Sassoon (2010) [verify]; van Rooij (2011) [verify] | The operations a scale supports are fixed by its measurement type. An ordered field's arithmetic is needed only where an interval or ratio structure is needed. |
+
+- Keep two distinctions. A scale of expressions (Horn) and a scale of values (degrees, proportions) are different objects: scalar implicature is usually stated over the first, threshold semantics over the second. For quantifiers over a finite domain of \(n\) individuals, the values of the proportion scale are the rationals \(k/n\), a finite set, so a dense scale is an idealization.
 - In degree semantics, a gradable predicate relates a degree to a threshold. Maximum-standard absolute adjectives have closed scales and conventional endpoint standards; relative adjectives have open scales and context-dependent thresholds (Kennedy, 2007).
 - Xiang et al. (2022) found that maximum-standard adjectives elicit categorical responses near the scalar maximum, minimum-standard adjectives elicit responses across non-minimal positions, and relative adjectives produce an approximately constant increase across scale positions.
-- Their contrast concerns novel geometric shapes and familiar artifacts, not prior sharpness. The elicited priors for artifacts are less categorical than those for shapes.
-- Xiang et al.'s Bayesian pragmatic models fit communicated meanings well but fit threshold judgments poorly, especially for absolute adjectives. They conclude that Bayesian inference must be combined with semantic conventions governing thresholds.
-- The open question is what mechanism produces endpoint orientation. Sections 4.2 and 5.2 examine the issue without claiming a complete answer.
-- Quantifiers and gradable adjectives both organize meanings over scales. This common structure motivates a continuous state representation rather than a finite set of categories.
+- Their contrast concerns novel geometric shapes and familiar artefacts, not prior sharpness. The elicited priors for artefacts are less categorical than those for shapes.
+- Xiang et al.'s Bayesian pragmatic models fit communicated meanings well but fit threshold judgements poorly, especially for absolute adjectives. They conclude that Bayesian inference must be combined with semantic conventions governing thresholds.
+- The open question is what mechanism produces endpoint orientation. Sections 4.2 and 5.2 examine the issue without claiming a complete answer (see also main.ipynb appendix F).
 
-## 1.8 Part I synthesis
+## 1.8 Section 1 synthesis
 
 - Existing accounts compute strengthening over a represented alternative set but disagree about where the computation occurs and which information it uses.
 - Prior-based accounts inherit empirical liabilities associated with the magnitude and direction of prior effects. Grammatical accounts avoid direct prior dependence, but the evidence about semantic and pragmatic assignment has not converged.
-- None of these approaches tests whether an explicit alternative set is required for the effect, what algorithm fixes the scale's structure, or whether the standard two-stage division is appropriate.
-- Predictive coding provides an explicit implementation constraint under which the prior and lexical entry can compete in one density and downstream representations can settle jointly.
+- Grammatical accounts are blind to context at the operator, but world knowledge enters them where readings are chosen and judged. A context set and a Bayesian prior share a kernel and differ in grading, so RSA's implicature regrades within an unchanged kernel while exhaustification changes the kernel.
+- The literature leaves open the cardinality, membership, selection, and motivation of an alternatives set, and what kind of object a scale is and what makes an item belong to one.
 
 ---
 
