@@ -784,7 +784,3 @@ Wolpert, D. H. (2008). Physical limits of inference. *Physica D: Nonlinear Pheno
 Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention: A case study on gradable adjectives. *Semantics and Pragmatics, 15*(9). https://doi.org/10.3765/sp.15.9
  
 **Dropped with this revision:** Cover & Thomas (2006), which supported the KL-versus-communicative-utility discussion cut from §2.3.
- 
-## Project materials consulted
- 
-Gu, S. (2026). *Another way to wonky worlds? Generative models and prior precision in scalar inference via the Free Energy Principle* [Unpublished presentation slides]. University College London.

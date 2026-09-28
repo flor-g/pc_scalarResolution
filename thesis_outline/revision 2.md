@@ -1442,6 +1442,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-54 | 2026-09-28 | Q31: main.ipynb's appendices are "nb appdx. X", declared at first mention; text cells "nbtc N" | §14.3 F3 |
 | R2-55 | 2026-09-28 | Q32: both read-outs reported (confirmed); the mode position criterion is the headline and the q criteria are auxiliary, for comparison with RSA, across Sections 3–6; 3.6 now, Sections 4–6 as tasks T4-1 to T6-1 | §14.3 F7 |
 | R2-56 | 2026-09-28 | Q33: the "§" and nbtc / nb appdx. rules enter the composition guide's Entry 9 | §14.3 CG7 |
+| R2-57 | 2026-09-28 | No citation of Gu anywhere in the paper; *Project materials consulted* removed with its last entry | §14.5 |
 
 ---
 
@@ -2903,3 +2904,13 @@ first; the composition guide's rewrite is a high-risk change under `agent/agent.
 - **T-rec.** `agent/decisions.md` A16 gains R2-55.
 - **CG7.** `agent/composition guide.md` Entry 9: pointer forms updated, two paragraphs added, and the
   checklist line extended.
+
+### 14.5 No citation of Gu (2026-09-28)
+
+> There should not be any citation of Gu at all.
+
+**R2-57.** No work by Gu is cited anywhere in the paper. The last one, "Gu, S. (2026). *Another way to
+wonky worlds? …* [Unpublished presentation slides]", was the only entry under *Project materials
+consulted*, so the entry and the now-empty heading are removed. Nothing in the body cited it.
+`main.ipynb` and `appendix_E.ipynb` contain no citation of Gu (searched 2026-09-28). Applied directly
+at the user's instruction.
