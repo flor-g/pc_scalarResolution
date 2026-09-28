@@ -136,6 +136,8 @@ does work, not merely somewhere earlier in the document.
 English** and the **APA 7th edition in-text citation standard** throughout. Use **complete
 and grammatical sentences**. Spelling and punctuation adhere to **standard British English**.
 
+- **"This paper", never "this dissertation"** (the user's rule, 2026-09-27). The paper refers to
+  itself as *this paper* (or *the paper*), in the outline and in the prose drafted from it.
 - **Oxford spelling** (the user's choice, 2026-09-27): *-ize* in verbs and their derivatives
   (*normalize*, *maximizer*), with British *-our*, *-re* and *-yse* (*behaviour*, *centre*,
   *analyse*).

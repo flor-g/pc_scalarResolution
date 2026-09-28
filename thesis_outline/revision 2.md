@@ -1,6 +1,6 @@
 # Revision 2: reorganizing the integrated outline
 
-This file is the procedure record for the second revision of the dissertation outline. Its target
+This file is the procedure record for the second revision of the paper's outline. Its target
 is `thesis_outline/integrated_outline.md` ("the outline" below). **Every revision is specified here
 first and does not reach the outline until the user approves it and says to apply it** (§1.1).
 Line numbers cite the outline as it stood on 2026-09-27, before any change.
@@ -14,12 +14,13 @@ revision of Sections 3–6 is a later round.
 |---|---|---|
 | §2 Composition guide | CG1–CG5 | **Applied 2026-09-27** to `agent/composition guide.md` (the only file this round has changed) |
 | §3 Section 0, Introduction | IN1–IN5 | IN1 titles, IN3 and IN4 approved (Q2, Q9); the rest specified |
-| §4 Section 1 | S1-1–S1-7 | Specified; awaiting approval |
+| §4 Section 1 | S1-1–S1-9 | Specified; awaiting approval (S1-8 and S1-9 added 2026-09-27) |
 | §5 Section 2 | S2-0–S2-6 | S2-6 approved (R2-2–R2-5); the rest specified, awaiting approval. User ruling R2-1 (2026-09-27): the background is faithful to the literature; divergences go to Section 3 |
 | §6 Pointers | P1 | Specified; applied after §§3–5, re-checked after Section 3's round |
-| §7 Language sweep | L1–L4 | L4 approved (R2-5); the rest specified. Applied last. User ruling R2-2 (2026-09-27): the four terms are qualified before the footnote (L4) |
+| §7 Language sweep | L1–L5 | L4 approved (R2-5); L5 is the user's rule (R2-7); the rest specified. Applied last. User ruling R2-2 (2026-09-27): the four terms are qualified before the footnote (L4) |
 | §8 Section 3 intake | — | Holding list for content moved out of Section 2 |
-| §9 Questions for the user | Q1–Q13 | All answered, 2026-09-27 |
+| §9 Questions for the user | Q1–Q18 | All answered, 2026-09-27 |
+| §10 Rulings | R2-1–R2-29 | Index of the user's rulings; R2-6 applied |
 
 ---
 
@@ -134,8 +135,12 @@ second time, is read as **(d)**.
    applied here with the date and the commit.
 4. After application the block is **verified** (§1.5) and marked verified.
 
-`background_sections.md` and `sections_3-6.md` are not edited by this revision either; whether
-they are retired now that the integrated outline exists is Q11.
+`background_sections.md` and `sections_3-6.md` are kept as reference only (Q11) and are not
+edited by this revision.
+
+**One change has reached the outline outside this cycle, at the user's direct instruction:** the
+reference list was moved from `background_sections.md` to the end of `integrated_outline.md` on
+2026-09-27 (R2-6, §10).
 
 ### 1.2 Task identifiers and status
 
@@ -174,9 +179,8 @@ drafting, Entry 6 last):
 - Nothing moved out of Section 2 is lost: every bullet in §5.1's map is either in its new home, in
   §8's intake, or marked deleted as a duplicate with the line that duplicates it.
 - Every pointer resolves (Entry 9).
-- Every new citation is in the dissertation's reference list, which is
-  `background_sections.md`'s (`agent/agent.md` §2, coupling 11); the outline names that list as
-  authoritative (line 3).
+- Every new citation is in the paper's reference list, at the end of `integrated_outline.md`
+  since R2-6 (`agent/agent.md` §2, coupling 11).
 
 ### 1.6 New citations
 
@@ -257,14 +261,19 @@ The outline states three questions and their answers, but no sentence states the
 claim. Decision C10 (2026-09-24) makes the thesis the dissertation's answer to the three
 questions. A proposed statement, to follow the three questions:
 
-> The thesis of this dissertation is that scalar resolution can be modelled under the locality
-> constraint of predictive coding, which then generates the structure of our present architecture; that
-> in such an architecture scalar resolution is not a single feedforward pass but a joint
-> settlement of the situation and utility states once the lexical state is clamped; and that
-> scalar implicature can arise from that settlement as an algorithmic-level peculiarity, without
-> explicit within-trial competition among alternatives.
+> This study proposes that the process of scalar resolution can be represented by a predictive
+> coding network under the locality constraint and the free-energy objective, which then generates
+> the structure of our present architecture; that in such an architecture scalar resolution is not
+> a single feedforward pass but a joint settlement of the situation and utility states once the
+> lexical state is clamped; and that scalar implicature and extreme-favouring posterior can arise
+> from that settlement as an algorithmic-level peculiarity, without explicit within-trial
+> competition among alternatives.
 
-The wording is the user's to settle (Q2). It must keep C10's scope qualifications: "at this
+**The user's revised wording, 2026-09-27 (R2-9), verbatim; it replaces the agent's draft.** Two
+consequences for other sites: the thesis now names **extreme-favouring posteriors** alongside
+scalar implicature, which question 3's answer (line 11) already carries; and it speaks of "the
+process of scalar resolution" being represented, the relation the S2-6 footnote defines (R2-4).
+It keeps C10's scope qualifications: "at this
 architecture's scope" for the second answer, and the standing qualification of line 13 (what the
 claims bear on in human processing) directly after.
 
@@ -281,7 +290,7 @@ point the user states:
   agnostic of the implementation that realizes it.
 - Marr's three levels are therefore at best a conjecture that works around the present bounds of
   observability.
-- Since no better alternative is available, the dissertation adopts the three-level distinction.
+- Since no better alternative is available, this paper adopts the three-level distinction.
 
 The user takes this position, so under Entry 3 it is asserted and not reserved.
 
@@ -348,10 +357,31 @@ pragmatic residue it names is the values of contextual variables such as the dom
 (2009) is cited as the chapter cites him, for further arguments, and not as the source of the
 term.
 
-**Terminology hazard (agent addition, Entry 5).** In this literature "local" means *embedded* or
-*subsentential* ("locally exhaustified", line 101). In this dissertation, "locality" is Bogacz's.
-Section 1.4 should say *embedded* throughout, and line 101's "locally exhaustified" becomes
-"exhaustified at the embedded site".
+**"Local" in the grammatical sense (the user, 2026-09-27; R2-8).** The chapter's own term is
+kept: it writes of "a local exhaustivity operator", "local implicatures", and inserting O
+"locally at an embedded level" (pp. 2309–2311). The agent's earlier proposal to rename it
+*embedded* is withdrawn, and line 101's "locally exhaustified" stands. **A footnote** at the first
+such use in Section 1.4 separates the two senses. Proposed text:
+
+> In the grammatical literature, *local* describes exhaustification applied at an embedded
+> constituent rather than at the root of the sentence, as in "local implicatures" (Chierchia et
+> al., 2012, p. 2310). This sense differs from the locality argued for in this paper, which is
+> Bogacz's (2017): a unit's update uses only quantities available at that unit, and a synapse's
+> update uses only the activities it connects (see Section 2.2). It also differs from locality
+> in Chomskian syntax, where the term names constraints on how far a syntactic dependency may
+> reach (e.g. Rizzi, 1990). One might nonetheless find a similar conceptual motivation behind
+> Chomskian locality and the locality in question; this paper notes the resemblance and reserves
+> its position on it.
+
+**Point for the user (Q14).** In syntax, "Chomskian locality" usually names the constraints that
+bound the distance of a dependency (e.g. Chomsky, 1973 [verify]; Rizzi, 1990 [verify]; phases in
+Chomsky, 2001 [verify]), motivated in minimalist work by economy of computation (Chomsky, 2005
+[verify]). The "local" of local implicature is a different, scope sense: embedded versus root.
+The draft therefore mentions three senses: the scope sense the footnote is attached to, Chomskian
+locality, and Bogacz's. **The user: yes (Q14, R2-12)** — the footnote now says outright that
+the scope sense also differs from Chomskian locality. Rizzi (1990) is cited as the example; it is
+marked [verify] until checked. The last sentence reserves the paper's position (Entry 3b), because
+the resemblance is noted and not argued.
 
 ### S1-2. Section 1.4: prior-independence and what fixes "coherence" and "adds information" (user, 2026-09-27; position taken, Q4)
 
@@ -364,7 +394,7 @@ what identifies an interpretation that "adds information" (line 100)?
 
 **Faithfulness (R2-1).** The chapter does not call itself a priori or prior-independent; its
 words are **blind** to, and **encapsulated** from, contextual knowledge (S1-1). The subsection
-reports the claim in those words, and "prior-independent" enters only as the dissertation's
+reports the claim in those words, and "prior-independent" enters only as the paper's
 question about it.
 
 **What the chapter supplies on each notion:**
@@ -388,31 +418,264 @@ whole**, on the chapter's own account: contextual variables take their values fr
 contradiction is judged against the context, and plausibility decides where logical strength does
 not. World knowledge therefore enters grammatical accounts too, at the points where readings are
 chosen and judged rather than where they are generated. The subsection states this as its
-conclusion. The one pointer it carries is to where the dissertation's proposal represents world
+conclusion. The one pointer it carries is to where the paper's proposal represents world
 knowledge and lexical content in one contest (P1 row 1-9).
 
-### S1-3. Section 1.5: the tension between grammatical accounts and standard RSA (user, 2026-09-27)
+### S1-8. Section 1.4: Stalnaker's possible worlds, a priori knowledge, and a Bayesian prior (the user, 2026-09-27; R2-10)
+
+Site: Section 1.4, after S1-2's point on coherence, since the context against which contradiction
+is judged is a Stalnakerian set of worlds.
+
+**The user's point, verbatim.** "The representation of possible worlds as defined by Stalnaker is
+not a priori. Specifically, identifying a given presupposition x in the nearest possible world
+requires the identity of x, which is priori. Nevertheless, being priori does not entail that this
+representation is a bayesian prior. We want to think about what makes the two distinct (or one an
+instance of the other) by definition."
+
+**The user's terms (the user, 2026-09-27; R2-15, R2-16).** The user uses the word family
+**epistemologically only**, never in the narrow sense of "given before the utterance":
+
+1. **A priori**: knowable independently of experience, suspending what prior knowledge supplies.
+2. **"Priori"** in the user's paragraph ("the identity of x, which is priori"): **resolved against
+   prior knowledge**, that is, dependent on experience. The standard Latin term for this is
+   **a posteriori** (Kant, *Critique of Pure Reason*, B2–3).
+3. **Bayesian prior**: a probability measure over the hypotheses before conditioning on the
+   observation. A different notion again.
+
+The user adds: depending on experience entails being **contextual, or antecedently given**.
+
+**The Latin is kept (R2-15),** so the passage writes *a priori* and *a posteriori* in their
+standard senses, opening with one sentence that fixes them, and never uses the bare "priori".
+(Record: the agent first read "priori" as *antecedently given* and then as the Kantian term, and on
+that basis charged step 2 with equivocation. The user's clarification, R2-16, shows neither reading
+was meant: "priori" is the negation of *a priori*, which is why the user earlier glossed "not a
+priori" as "priori". The equivocation charge is withdrawn below.)
+
+**Which Stalnaker (Q15). The user: the context set (R2-13).** "Nearest possible world" belongs to Stalnaker's (1968) [verify] theory
+of conditionals, where a selection function picks the nearest world at which the antecedent holds.
+Presupposition belongs to his account of context, on which the **context set** is the set of worlds
+compatible with what is presupposed (Stalnaker, 1974 [verify], 1978 [verify], 2002 [verify]). The
+agent reads the point as being about the context set, since that is what S1-2's coherence check
+consults, and proposes the 1968 selection function only if conditionals are meant.
+
+**What makes the two distinct by definition (agent draft; the analysis is standard set and
+measure theory, the literature it draws on is marked):**
+
+- A **context set** is a set of worlds, \(C\subseteq W\). A **Bayesian prior** is a probability
+  measure \(P\) on (a \(\sigma\)-algebra over) \(W\). They are different kinds of object, so by
+  definition **neither is an instance of the other**.
+- They are related by a many-to-one map. Every prior determines a set, its **support** (in a finite
+  \(W\), the worlds with \(P(w)>0\)). A set determines only the family of priors supported on it,
+  not one of them. The context set is thus the support-level **coarsening** of a prior, and a prior
+  is a **refinement** of a context set by a measure. A uniform prior over \(C\) is one refinement
+  among many, which the context set does not choose.
+- **Update commutes with the map.** Stalnakerian update intersects: \(C\mapsto C\cap[\![p]\!]\).
+  Bayesian conditioning gives \(P(\cdot\mid[\![p]\!])\), whose support is
+  \(\operatorname{supp}P\cap[\![p]\!]\) whenever \(P([\![p]\!])>0\). Context-set update is the support
+  of Bayesian conditioning. The two part where \(P([\![p]\!])=0\): conditioning is undefined, while
+  the context set becomes empty, which is where presupposition failure and contradiction live.
+- **What only the measure supplies is grading.** A context set ranks no world above another in it,
+  so it cannot supply the **plausibility** that Chierchia et al. (2012, p. 2327) appeal to where
+  logical strength does not decide (S1-2). The discussion therefore bears on S1-2's position:
+  plausibility needs more than a context set.
+- **Literature that joins the two:** RSA's literal listener,
+  \(L_0(s\mid u)\propto[\![u]\!](s)\,P(s)\) (line 63), is exactly an intersection with a truth set
+  followed by a measure (Goodman & Frank, 2016); probabilistic treatments of context take the
+  context to be a measure rather than a set (Yalcin, 2012 [verify]; Lassiter, 2017 [verify]).
+
+**Position (Q15).** The user's "that is right" is read as confirming both halves of Q15: the
+context set, and the position that the two are distinct by kind and related as coarsening and
+refinement, so that neither is an instance of the other. (If only the first half was meant, the
+position reverts to open.)
+
+**Integrity of the argument (the user's request, 2026-09-27).** The user's paragraph, step by
+step:
+
+| Step | The user's wording | Assessment |
+|---|---|---|
+| 1 | "The representation of possible worlds as defined by Stalnaker is not a priori." | **Holds of the context set.** The context set records what the interlocutors take for granted, which is learned, so it is a posteriori. The **space of worlds** \(W\) it is drawn from is a separate question, which Stalnaker addresses elsewhere (Stalnaker, 1976 [verify]); the claim should name the context set. |
+| 2 | "Specifically, identifying a given presupposition x in the nearest possible world requires the identity of x, which is priori." | **Holds, and does specify step 1, on the user's meaning (R2-16):** the context set is a posteriori because identifying what it presupposes requires the identity of *x*, which is itself resolved against prior knowledge. The equivocation the agent first reported is withdrawn. One defect remains: **"nearest possible world"** belongs to the 1968 theory of conditionals; on the context-set account *x* is presupposed when every world in the context set is an *x*-world (\(C\subseteq[\![x]\!]\)), and no nearest world is selected. |
+| 2′ | "the identity of x" | **Holds, stated as content.** For Stalnaker a proposition is a set of worlds, so the identity of *x* is its truth set \([\![x]\!]\), fixed by the semantics of a language that is learned: a posteriori, as the user says. |
+| 2″ | "depending on experience entails that it is contextual, or antecedently given" | **Holds for "antecedently given"; needs one condition for "contextual".** What depends on experience must have been acquired before it is used, so it is antecedently given (though this does not set it apart from a priori knowledge, which is also available beforehand). It is **contextual** in Stalnaker's sense only if it is **mutually** taken for granted: one interlocutor's private experience is a posteriori but not in the common ground. For the context set the condition holds by definition, so the passage can say the context set is contextual because it is common ground, and a posteriori because it is learned. |
+| 3 | "Nevertheless, being priori does not entail that this representation is a bayesian prior." | **Valid.** A context set (a set of worlds) and a Bayesian prior (a measure over them) are different kinds of object, so being a posteriori, contextual or antecedently given entails neither being a Bayesian prior nor the reverse. |
+| 4 | "what makes the two distinct (or one an instance of the other) by definition" | **Answered by the analysis above.** Distinct by kind; related by the support map; neither an instance of the other when each is taken as primitive. Context probabilism takes the measure as primitive and recovers the context set as its support (Yalcin, 2012 [verify]); the context set is then **derived from**, but still not an instance of, a Bayesian prior. |
+
+**Verdict (revised 2026-09-27 after R2-16).** The argument holds together, and its conclusion
+(step 3) is sound. The wording fixes the verdict called for ("nearest possible world" replaced by
+the context-set condition; "priori" not used) are both met by the user's text below.
+
+**Text for the outline: the user's, 2026-09-27 (R2-17), verbatim, followed by the analysis above.**
+
+> The context set by which Stalnaker (1978) represents the common ground is not a priori. To check
+> that a proposition *x* is presupposed, that is, that every world in the context set is an
+> *x*-world, the identity of *x*, its content, must be resolved against prior knowledge. That being
+> said, that context must be resolved against some prior does not equate the context set with the
+> Bayesian prior.
+>
+> A context set is a set of worlds, \(C\subseteq W\). A Bayesian prior is a probability measure
+> \(P\) on (a \(\sigma\)-algebra over) \(W\). They are different kinds of object, so by definition
+> neither is an instance of the other.
+>
+> - They are related by a many-to-one map. Every prior determines a set, its support (in a finite
+>   \(W\), the worlds with \(P(w)>0\)). A set determines only the family of priors supported on it,
+>   not one of them. The context set is thus the support-level coarsening of a prior, and a prior
+>   is a refinement of a context set by a measure. A uniform prior over \(C\) is one refinement
+>   among many, which the context set does not choose.
+> - Update commutes with the map. Stalnakerian update intersects: \(C\mapsto C\cap[\![p]\!]\).
+>   Bayesian conditioning gives \(P(\cdot\mid[\![p]\!])\), whose support is
+>   \(\operatorname{supp}P\cap[\![p]\!]\) whenever \(P([\![p]\!])>0\). Context-set update is the
+>   support of Bayesian conditioning. The two part where \(P([\![p]\!])=0\): conditioning is
+>   undefined, while the context set becomes empty, which is where presupposition failure and
+>   contradiction live.
+> - What only the measure supplies is grading. A context set ranks no world above another in it,
+>   so it cannot supply the plausibility that Chierchia et al. (2012, p. 2327) appeal to where
+>   logical strength does not decide (see above in this section). The discussion therefore bears
+>   on the position taken above: plausibility needs more than a context set.
+> - Literature that joins the two: RSA's literal listener, \(L_0(s\mid u)\propto[\![u]\!](s)\,P(s)\)
+>   (Section 1.2), is exactly an intersection with a truth set followed by a measure (Goodman &
+>   Frank, 2016); probabilistic treatments of context take the context to be a measure rather than
+>   a set (Yalcin, 2012 [verify]; Lassiter, 2017 [verify]).
+>
+> The context set and the Bayesian prior share the same kernel. The kernel of a map is the subset
+> of its domain that it sends to zero: for the context set, read as its indicator function, the
+> worlds outside it, \(W\setminus C\); for the
+> prior, read as its mass function on a finite \(W\), the worlds it assigns probability zero. When
+> the context set is the support of the prior, the two kernels coincide. The context set and the
+> prior then exclude the same worlds and differ only on the worlds they admit, which the prior
+> grades and the context set does not.
+
+**The last paragraph (added 2026-09-27, R2-18).** Its first sentence is the user's, verbatim. The
+rest is an agent draft, pending the user's check, for three reasons:
+
+1. **The claim holds under one condition.** A context set and a prior in general need not share a
+   kernel: a prior can put zero mass on a world inside \(C\), or positive mass outside it. The
+   kernels coincide exactly when \(C=\operatorname{supp}P\), the relation the first bullet sets
+   up. The draft states the condition.
+2. **"Kernel" is the standard mathematical term (the user, R2-19):** the subset of the domain that
+   a map sends to zero. It is defined in place by that one clause, with no pointer to the
+   notebook. It agrees with the paper's later use in \(\{\chi,\ker\chi\}\) (Sections 4.2 and
+   5.6).
+3. **Finite \(W\) only, as in the first bullet.** On a continuous \(W\) every single world has
+   probability zero, so the pointwise kernel of a prior would be all of \(W\). There the
+   statement has to be made with null sets instead: the two share their null sets when the
+   complement of \(C\) is \(P\)-null and a part of \(C\) is \(P\)-null only if it has measure
+   zero under \(C\)'s own reference measure (that is, \(P\) and that measure restricted to \(C\)
+   are mutually absolutely continuous). The draft keeps the finite case, which is the
+   one the paragraph above uses.
+
+The closing sentence ties the kernel back to the grading bullet: sharing a kernel leaves grading as
+the one thing the prior adds.
+
+**Agent adaptations, pending the user's check.** The inserted analysis was pasted from the rendered
+page, so its notation is taken from this file's source, character for character, rather than from
+the paste. Two internal references in it pointed into this file and would mean nothing in the
+paper, so they became pointers under Entry 9: "(S1-2)" became "(see above in this section)", "S1-2's
+position" became "the position taken above", and "(line 63)" became "(Section 1.2)". Nothing else
+was changed. The Kant citation of the previous draft is no longer needed. Yalcin (2012) and Lassiter
+(2017) still need checking before they enter the reference list.
+
+**What the argument buys in Section 1.4.** It completes S1-2: the context against which the
+grammatical view judges contradiction is a set, and a set grades nothing, so the plausibility
+that Chierchia et al. (2012, p. 2327) invoke where logical strength does not decide requires
+something the context set does not contain.
+
+### S1-9. Section 1.4: a footnote on context-blindness and our present architecture (the user, 2026-09-27; R2-11)
+
+Site: a footnote to S1-1's point 2 ("blind, but not independent of context").
+
+**Proposed text** (the user's content, with R2-2's qualified terms and two calibrations marked
+below):
+
+> By this definition of context-blindness, \(\mu_u\), the terminating prior of the utility state in
+> our present architecture, is also context-blind: it is a fixed value that no speaker intention
+> or contextual knowledge sets (see Section 3.3; main.ipynb text cell 3 §3, item 5). Our present
+> architecture therefore need not commit itself on whether the true process it represents is
+> compositional or post-compositional. Moreover, the resolution of O's output against the context
+> maps onto the feedback path between the lexical and situation levels, where the lexical entry
+> meets the world prior in one residual (see Section 3.2; main.ipynb text cell 3 §4; appendix D
+> §5). This returns us to the question whether the three properties above suffice to identify
+> grammar.
+
+**Calibrations (Q16), settled by the user 2026-09-27 (R2-14):** the first is approved; the second
+is **not** adopted, for the reason recorded under it; the third was a note, not a proposal.
+
+1. **Faithfulness (R2-1). Approved.** The user wrote that "the O operator resolves by taking context as
+   input". In the chapter, O itself is blind; context enters through the values of contextual
+   variables, the judgement of contradiction, and plausibility (S1-1, S1-2). The draft therefore
+   says "the resolution of O's output against the context", not that O takes context as input.
+2. **What the non-commitment rests on (Entry 2).** The context-blindness of \(\mu_u\) is one
+   ground. The other is that our present architecture does not model composition at all: the
+   lexical field is supplied per utterance and clamped (Section 3.3). Without that clause the
+   footnote would rest the conclusion on \(\mu_u\) alone. Proposed addition after the second
+   sentence: "and because the lexical field is supplied rather than composed (see Section 3.3)".
+   **Not adopted (the user, R2-14):** the supplied lexical field belongs to a different level,
+   the one at which the paper suspends the distinction between composition and post-composition
+   altogether. The footnote stays with \(\mu_u\)'s context-blindness as its ground. Where that
+   suspension is stated is Section 1.5's (lines 111–112) and question 2's (line 10) business, not
+   this footnote's.
+3. **Which parts are not blind.** Within a trial \(\theta_u\) is also fixed (it is learned across
+   trials), so it is blind in the same sense; the world prior \(\ell_0\) is not, being world
+   knowledge. The footnote need not list these, but the mapping in its third sentence depends on
+   \(\ell_0\) being the one context-carrying input.
+
+### S1-3. Section 1.5: the tension between grammatical accounts and standard RSA (user, 2026-09-27; revised after S1-8, R2-20)
 
 Site: after line 110 (the contested classification of scalar implicature) and before line 111
 ("The dissertation does not decide…").
 
-**Content: the tension stated point by point.** Section 1.5 has so far named the dispute
-abstractly. The tension between the two accounts is its concrete instance, and each point below
-should refer back with a pointer rather than restate (cf. Sections 1.2 and 1.4):
+**Content: the tension stated point by point, read through Section 1.4's argument.** Section 1.5
+has so far named the dispute abstractly. The tension between the two accounts is its concrete
+instance. Each point refers back with a pointer rather than restating: to Section 1.2 for RSA, and
+to Section 1.4 for the grammatical account and for S1-8's comparison of a context set with a
+Bayesian prior, on which the last three rows now rest.
 
 | | Standard RSA | Grammatical accounts |
 |---|---|---|
 | Locus | After composition: recursive reasoning over whole-utterance alternatives (Goodman & Frank, 2016) | Inside composition: the operator O at logical form (Chierchia et al., 2012) |
 | Embedding | No embedded implicature without added machinery, such as lexical uncertainty (Potts et al., 2016; Bergen et al., 2016 [verify]) | Embedded implicature is predicted wherever O can be inserted |
-| World knowledge | Enters through the prior \(P(s)\) in \(L_0\) and \(L_1\) | Blind by design (S1-1); knowledge re-enters through contextual variables, coherence and plausibility (S1-2) |
 | Alternatives | A set the modeller stipulates | Structurally generated (Katzir, 2007) |
-| Output | A graded posterior | Discrete readings, one per insertion site |
+| World knowledge | A **measure**, the prior \(P(s)\), entering \(L_0\) and \(L_1\) (Section 1.2). Its support plays the part of a context set | O consults none. Coherence consults the **context set**, a set; plausibility, where logical strength does not decide, needs **grading**, which only a measure supplies (Section 1.4) |
+| What the implicature does to the kernel | **Leaves it unchanged.** The implicature lowers the all-state's probability but never to zero, so no world is excluded that the literal listener admits | **Enlarges it.** O(*some*) is false at the all-worlds, so updating the context set with it excludes them |
+| Output | A graded posterior: a measure | A reading per insertion site: a set of worlds, which updates the context set by intersection |
+
+**The kernel row (agent derivation, to be checked).** From Section 1.2's equations: wherever
+\(L_0(s\mid u)>0\), \(\log L_0\) is finite, so for finite \(\alpha_{\mathrm{rsa}}\) and finite cost
+\(S_1(u\mid s)>0\), and hence \(L_1(s\mid u)>0\) wherever \(P(s)>0\). Wherever \(L_0(s\mid u)=0\),
+\(S_1(u\mid s)=0\) and \(L_1(s\mid u)=0\). So \(L_1(\cdot\mid u)\) and \(L_0(\cdot\mid u)\) have the
+same kernel: the worlds \(P\) excludes together with those \(u\) is false at. Standard RSA's scalar
+implicature is therefore a regrading within an unchanged kernel. It approaches exclusion only in the
+limit \(\alpha_{\mathrm{rsa}}\to\infty\), which is not reached. Exhaustification with O changes the
+truth set itself, \([\![O(\textit{some})]\!]=[\![\textit{some}]\!]\setminus[\![\textit{all}]\!]\), so
+its implicature is a change of kernel.
+
+**What S1-8 changes in the reading of the tension** (to follow the table, one short paragraph):
+
+1. The tension over world knowledge is **narrower** than "prior-dependent versus prior-blind".
+   When the context set is the support of RSA's prior, the two accounts exclude the same worlds
+   before the utterance, since the context set and the prior share the same kernel (Section 1.4).
+   They differ in what they do beyond the kernel: RSA grades the admitted worlds, and the
+   grammatical account does not.
+2. The two accounts implement scalar implicature at **different levels of the same object**:
+   the grammatical account as a change of kernel, RSA as a regrading that leaves the kernel as it
+   was. That is the precise sense of the *Output* row's contrast between discrete readings and a
+   graded posterior.
+3. At the one point where the grammatical account needs grading, plausibility, it needs what RSA's
+   measure supplies (Section 1.4). The tension is therefore not symmetric at that point: the
+   grammatical account appeals to something of the kind RSA already represents.
 
 Then one sentence on attempts to **combine** the two, so the reader does not take the tension to be
 an either–or choice: grammatically generated readings as the hypothesis space of a probabilistic
 choice (Franke & Bergen, 2020 [verify]); RSA over exhaustified meanings (Champollion et al., 2019
-[verify]). The dissertation takes no side in the dispute (line 111 stands) and reserves its
-position under Entry 3b.
+[verify]). In S1-8's terms, both combine readings generated at the level of sets with a measure
+over them; that characterization is the agent's and must be checked against the two works. The
+paper takes no side in the dispute (line 111 stands) and reserves its position under Entry 3b.
+Points 1–3 compare what each account does; they do not decide between them.
+
+**Changes from the first version (R2-20).** The *World knowledge* row now names the kind of
+object each account consults (a measure against a set) instead of "enters through the prior"
+against "blind by design". The kernel row is new. The *Output* row is restated in S1-8's terms. The
+three-point paragraph is new. The rows are reordered so that the three resting on S1-8 come
+last.
 
 ### S1-4. Section 1.6: four questions about the alternatives set (user, 2026-09-27)
 
@@ -422,15 +685,18 @@ under the supposition the user states: *suppose scalar resolution involves an al
 
 | Question | Existing bullets folded in | Proposals in the literature (candidates) |
 |---|---|---|
-| **(a)** Does the set have a minimum and a maximum cardinality? | Line 117 (Katzir; Fox & Spector) | Minimum: the prejacent and at least one stronger alternative, otherwise nothing is excluded; this is definitional for Horn (1972) and Gazdar (1979). Maximum: the agent knows of **no proposal that sets a numeric bound**. Katzir (2007) bounds the set by structural complexity, which makes it finite for a finite lexicon. The symmetry problem forces some restriction (Fox & Katzir, 2011 [verify]; Breheny et al., 2018 [verify]). Evidence that numerals compete with *some* (Degen & Tanenhaus, 2015 [verify]) shows sets larger than a two-member scale. In RSA the set is fixed by the modeller (Goodman & Frank, 2016). |
-| **(b)** Does the set contain every lexical entry on the given scale? | — | On lexical-scale accounts every scale-mate is an alternative (Horn, 1972). Scalar diversity (van Tiel et al., 2016 [verify]) shows that implicature rates differ across scales, which is hard to reconcile with a uniform scale-wide set. Katzir (2007) derives alternatives by structure, not by scale, so the question lapses on his account. |
-| **(c)** If not, by what process are the members selected? | Lines 116 (Rooth; Kratzer & Shimoyama), 117, 118 (Ronai & Xiang) | Focus and context (Rooth, 1985, 1992); structural substitution and complexity (Katzir, 2007); relevance (Fox & Katzir, 2011 [verify]); exposure-sensitive accessibility, as distinct from contextual relevance (Ronai & Xiang, 2024). |
+| **(a)** Does the set have a minimum and a maximum cardinality? | Line 117 (Katzir; Fox & Spector) | Minimum: the prejacent and at least one stronger alternative, otherwise nothing is excluded; this is definitional for Horn (1972) and Gazdar (1979). Maximum: the agent knows of **no proposal that sets a numeric bound**. Katzir (2007) bounds the set by structural complexity: an alternative is at most as complex as the prejacent, obtained from it by deletion, contraction, or substitution from the lexicon and the prejacent's own constituents, which makes the set finite for a finite lexicon. The symmetry problem forces some restriction (Fox & Katzir, 2011 [verify]; Breheny et al., 2018 [verify]). Evidence that numerals compete with *some* (Degen & Tanenhaus, 2015 [verify]) shows sets larger than a two-member scale. In RSA the set is fixed by the modeller (Goodman & Frank, 2016). |
+| **(b)** Does the set contain every lexical entry on the given scale? | — | On lexical-scale accounts every scale-mate is an alternative (Horn, 1972). Scalar diversity (van Tiel et al., 2016 [verify]) shows that implicature rates differ across scales, which is hard to reconcile with a uniform scale-wide set. On Katzir's (2007) account the answer is **no, in the other direction**: substitution admits any item of the same category (*some* → *all*, *no*, *most*, *many*), so the candidate set is broader than a Horn scale, and entailment narrows it only when exhaustification applies. (Corrected 2026-09-27: this cell said the question "lapses" on his account. The description of Katzir is from the agent's knowledge of the paper and is [verify] until checked against it.) |
+| **(c)** If not, by what process are the members selected? | Lines 116 (Rooth; Kratzer & Shimoyama), 117, 118 (Ronai & Xiang) | Focus and context (Rooth, 1985, 1992); structural substitution and complexity generating candidates, which exhaustification and relevance then filter (Katzir, 2007); relevance (Fox & Katzir, 2011 [verify]); exposure-sensitive accessibility, as distinct from contextual relevance (Ronai & Xiang, 2024). |
 | **(d)** Computing the set takes effort: what motivates a system to compute it? | Line 119 (Levinson) | Cooperation (Grice, 1975); speaker and hearer economy (Horn, 1984); defaults that spare recomputation (Levinson, 2000); an effort-and-effect trade-off, under which enrichment is derived only when relevant (Sperber & Wilson, 1995); processing cost measured for scalar implicature (Bott & Noveck, 2004 [verify]); resource-rational analysis (Lieder & Griffiths, 2020). |
 
-The model's own position on (c) and (d) is **not stated in Section 1.6** (Entry 8). Line 118's
-second sentence ("The present model can encode exposure across trials…") is cut to a pointer
-(P1 row 1-11). Line 119's contrast with Levinson is proposal content and moves to Section 5.1's
-*Status of the present gain* (§8 intake, item K12).
+**Section 1.6 says nothing about the proposal's answers, not even by pointer (the user,
+2026-09-27; R2-21).** The alternatives proposal of Section 5.1 answers all four questions, not
+only (c) and (d): on (a), exactly two members per level; on (b), no. The reader is not told so in
+the background. Accordingly, line 118's second sentence ("The present model can encode exposure
+across trials…") leaves Section 1.6 for §8 (K15), P1 rows 1-11 and 1-13 are withdrawn, and line
+119's contrast with Levinson goes to §8 as before (K12). Where the proposal states its answers,
+and how its asymmetry compares with Katzir's, is Section 5.1's business (§8, K16).
 
 ### S1-5. Section 1.7: what a scale is, formally (user, 2026-09-27)
 
@@ -461,11 +727,23 @@ Two distinctions the discussion needs (agent addition):
 - **A scale of expressions** (Horn) and **a scale of values** (degrees, proportions) are different
   objects. Scalar implicature is usually stated over the first, threshold semantics over the second.
 - For quantifiers over a **finite** domain of *n* individuals, the values of the proportion scale
-  are the rationals *k/n*, a finite set. A dense scale is an idealization, which bears on the
-  granularity *n* (pointer to Section 3.3; P1 row 1-14).
+  are the rationals *k/n*, a finite set. A dense scale is an idealization. (The pointer to the
+  architecture's granularity *n* first proposed here, P1 row 1-14, is withdrawn under R2-21: it
+  would tell the reader the proposal's answer.)
 
-Line 128 (continuous state representation) stays as the subsection's close, with a pointer
-(P1 row 1-15).
+**Alignment with Kennedy and McNally (the user, 2026-09-27; R2-22).** The paper's proposal is most
+aligned with Kennedy and McNally (2005) among the categories in the table. Under R2-21 this is
+**not said in Section 1.7**: the subsection presents their proposal as one entry of the table,
+with no word on the paper's choice. The alignment is stated in Section 3 (§8, K17), where the
+architecture's scale is specified.
+
+**Line 128, a question under R2-21 (Q17).** Line 128 closes Section 1.7 with "This common structure
+motivates a continuous state representation rather than a finite set of categories." It is phrased
+as a motivation, which Entry 8 allows, but it names the representation the proposal adopts, and so
+answers the category question the subsection has just posed. **The user: move it (Q17, R2-24).**
+Section 1.7 ends on the table and the two distinctions above; line 128 goes to §8 (K18), and P1 row
+1-15 is withdrawn. The sentence is also **rewritten** on the way, because it over-attributes the
+motivation (K18).
 
 ### S1-6. Section 1.8: rename and remove two items (user, 2026-09-27)
 
@@ -650,7 +928,7 @@ literature before it enters the outline, or it is cut.
 5. **Where Bogacz stands.** Bogacz (2017) is a tutorial restatement of Friston (2005) in minimal
    form, modified and extended so that it satisfies both locality constraints. It is therefore
    the locality-satisfying presentation of free-energy predictive coding, and the reference the
-   dissertation builds against (pointer to the notebook's definition of "the construction"; P1
+   paper builds against (pointer to the notebook's definition of "the construction"; P1
    row 2-5).
 
 ### S2-4. Section 2.4: the challenges (user's goal 4)
@@ -660,7 +938,7 @@ literature before it enters the outline, or it is cut.
 1. **No implementation-level specification.** The negative-firing-rate problem (line 207); which
    populations carry predictions and errors (Bastos et al., 2012; Keller & Mrsic-Flogel, 2018;
    Furutachi & Hofer, 2026), and the circuit proposals of line 184; connectomes do not reach a
-   language system (line 208); the gap between theory and implementation (Spratling, 2013). Also
+   language system (line 208, rewritten below as S2-4a); the gap between theory and implementation (Spratling, 2013). Also
    line 147: the free-energy principle supplies no lexical semantics, alternatives or
    communicative goals, so a linguistic application has to supply them.
 2. **Underconstrained precision learning.** Precision is learned (S2-2, steps 6 and 10) and can be
@@ -676,6 +954,25 @@ literature before it enters the outline, or it is cut.
 
 Line 206 (the frameworks are contested) opens the subsection.
 
+**S2-4a. The connectome sentence (approved by the user, 2026-09-27; R2-26).** Line 208 is replaced
+by the text below, which separates three claims the line ran together: that no current connectome
+covers a language network (a fact about the datasets); that no circuit is known to implement
+scalar resolution (so there is nothing to check a circuit-level claim against); and that coverage
+alone would not settle the question. The older background outline's "in any organism" is dropped,
+since a fragment of human cortex has been reconstructed. At the user's instruction the text says
+*scalar resolution*, not *scalar implicature*.
+
+> Synapse-resolved connectomes now exist for the whole adult fly brain (Schlegel et al., 2024),
+> for a cubic millimetre of mouse visual cortex with functional recordings (MICrONS Consortium,
+> 2025), and for a cubic millimetre of human temporal cortex without them (Shapson-Coe et al.,
+> 2024 [verify]). None covers a language network, and no circuit is known to implement scalar
+> resolution, so there is nothing yet to check a circuit-level claim against. Even complete
+> coverage would not settle the matter by itself, since a wiring diagram underdetermines the
+> computation it supports (Bargmann & Marder, 2013 [verify]).
+
+The two new works are described from the agent's knowledge and enter the reference list only after
+they are checked against the papers.
+
 ### S2-5. Section 2.5: elicitation, falsifiability, and stipulations (user's goal 5)
 
 **The user's three questions, and what the literature offers on each:**
@@ -687,8 +984,31 @@ Line 206 (the frameworks are contested) opens the subsection.
    Nieuwland et al., 2010 [verify]; mouse-tracking: Tomlinson et al., 2013 [verify]). An elicited
    response reports the **outcome** of inference, filtered through a response process, and not its
    **trajectory**. It bears on where inference settles and not on the order in which
-   representations are computed, which is what question 2 asks (pointer to Section 4, which
-   compares settled read-outs; P1 row 2-6).
+   representations are computed, which is what question 2 asks. (The forward pointer to Section 4
+   first proposed here is withdrawn under R2-29; Section 4 points back instead, §8 K19.)
+
+   **1a. Does an elicited prior match the prior used in inference? (the user, 2026-09-27; R2-27)**
+   The user's suspicion: offline elicitation of a prior invites conscious decision-making, which
+   makes the elicited belief depart from the one used during automatic inference. The subsection
+   gives a summary of the evidence **in at most three sentences** and **suspends its stance**
+   (Entry 3b). Proposed text (agent draft):
+
+   > Priors given to an observer explicitly are weighted less, and enter different computations,
+   > than priors learned implicitly (Bévalot & Meyniel, 2024; Thakur et al., 2021), and the same
+   > probabilities are weighted differently when they are described than when they are experienced
+   > (Hertwig et al., 2004; Wu et al., 2009). A reported belief is the output of a second-order
+   > readout, not the first-order state it reports on (Fleming & Daw, 2017), and an elicited prior
+   > varies with the method that elicits it (Franke et al., 2016). Whether an offline elicitation,
+   > by inviting deliberate judgement, yields a prior that departs from the one used in automatic
+   > inference has not, to our knowledge, been tested, and this paper suspends its stance on it.
+
+   Sources and caveats are in the agent's report of 2026-09-27: "explicit" in Bévalot and Meyniel
+   (2024) and Thakur et al. (2021) means a prior *given to* the observer, not one *elicited from*
+   them; part of the description–experience gap has been attributed to sampling error (Fox &
+   Hadar, 2006). Every work here except Degen et al. (2015) is [verify] until read in full, and
+   none is yet in the reference list. Degen et al.'s (2015) weaker-than-predicted prior effect
+   is a case the suspended question bears on, but the text does not say so, since that would
+   take the stance it suspends.
 2. **What philosophy of falsifiability, given the observations available?** Falsifiability
    (Popper, 1959 [verify]); underdetermination of theory by evidence (Duhem, 1954 [verify]; Quine,
    1951 [verify]); **mimicry of representation and process**: for a given behavioural record,
@@ -700,16 +1020,21 @@ Line 206 (the frameworks are contested) opens the subsection.
    observation.
 3. **How should stipulations be treated when judging whether a construction represents
    appropriately?** Stipulations are **auxiliary hypotheses** in the sense of Lakatos (1970)
-   [verify], a protective belt around a hard core. Three practices follow from treating them so,
-   and the outline's later sections already use all three: stipulations are **declared**; they are
-   **varied** where they can be, as with the grid parameters (pointer to Section 4.1.3); and each
-   result is stated **with the stipulations it depends on** (as "every verdict is conditional on…",
-   line 305).
+   [verify], a protective belt around a hard core. Three practices follow from treating them so:
+   stipulations are **declared**; they are **varied** where they can be; and each result is stated
+   **with the stipulations it depends on**. The subsection states the three practices without
+   forward pointers to where the paper applies them (R2-29); those sections point back here (§8,
+   K19).
 
-**Position (the user's instruction to take one, Q4, 2026-09-27; wording is an agent draft).**
-The dissertation does not accept the empiricist assumption that a unique interpretation follows
+**Position (the user's instruction to take one, Q4, 2026-09-27; revised with R2-27 and R2-28;
+wording is an agent draft).**
+This paper does not accept the empiricist assumption that a unique interpretation follows
 from an observation: an elicited outcome is compatible with several constructions, and a good fit
-does not select among them. Stipulations are therefore treated as auxiliary hypotheses. A
+does not select among them. The suspended question of point 1a is enough on its own to support
+this: while it is open, an elicited prior does not fix which prior an inference used. Rejecting
+the assumption is not rejecting observation. It acknowledges that inquiry is bounded by
+observability, and that any standard of falsifiability beyond this bound is made null by the bound
+(cf. Section 0, where Marr's levels are adopted as a conjecture that works around the same bound). Stipulations are therefore treated as auxiliary hypotheses. A
 construction is judged representationally appropriate only relative to its declared stipulations,
 each result is reported with the stipulations it depends on, and a stipulation is varied wherever
 it can be. Elicitation is taken as evidence about where inference settles, not about how it gets
@@ -719,13 +1044,13 @@ there.
 
 **Proposed footnote text** (the user's definitions, in Entry 6 form):
 
-> In this dissertation, "the simulation", "the architecture" and "the model" are not used
-> interchangeably. All three are part of the dissertation's proposal, and they differ in
+> In this paper, "the simulation", "the architecture" and "the model" are not used
+> interchangeably. All three are part of the paper's proposal, and they differ in
 > generality. *The simulation* is the Python implementation of the architecture in `main.ipynb`
 > and `appendix_E.ipynb`. *The architecture* is the mathematical model as presently specified and
 > defined; it comprises the simulation together with every convergence and identifiability claim
 > that does not depend on the simulation. Appendix E's relay belongs to both. *The model* is the
-> collection of all mechanisms this dissertation proposes, whether specified or underspecified.
+> collection of all mechanisms this paper proposes, whether specified or underspecified.
 > *The construction* is used in the notebook's sense: the general constraints that the
 > free-energy principle imposes on a predictive-coding network, as explicated by Bogacz (2017)
 > (main.ipynb text cell 3, preamble item 4). Each narrower term is an instantiation of the
@@ -803,14 +1128,9 @@ later restatement.
 | 1-8 | 94 | The parallel anti-exhaustive direction | (see Section 4.1.4; main.ipynb text cell 4b); reformat the existing reference |
 | 1-9 | S1-2 | Prior and entry in one residual | (see Section 3.2; main.ipynb appendix D §5) |
 | 1-10 | 112 | The architecture does not stage the interpretation; the lexical entry is clamped | (see Section 3.4; main.ipynb text cell 3 §8) |
-| 1-11 | 118 | Exposure encoded across trials in a learned weight | (see Section 5.1, *Status of the present gain*; main.ipynb appendix B) |
 | 1-12 | 127 | Sections 4.2 and 5.2 examine endpoint orientation | (see Sections 4.2 and 5.2; main.ipynb appendix F); reformat |
-| 1-13 | S1-4 | The model's answers to (c) and (d) | (see Section 5.1) |
-| 1-14 | S1-5 | Granularity *n* and the threshold \(\theta_L\) | (see Section 3.3; main.ipynb appendix A) |
-| 1-15 | 128 | A continuous state representation | (see Section 3.2; main.ipynb text cell 3 §1) |
 | 2-4 | 171 | The implementation's sign convention | (main.ipynb text cell 3, preamble item 4) |
 | 2-5 | S2-3 | Bogacz as the reference construction | (see Section 3; main.ipynb text cell 3, preamble item 4) |
-| 2-6 | S2-5 | The evaluation compares settled read-outs | (see Sections 3.6 and 4.1) |
 
 ---
 
@@ -879,6 +1199,16 @@ construction". Any sentence added by §§3–5 is checked the same way when appl
 table titles ("Proposed architecture", line 29 and the Section 3 heading) are titles, not
 mentions, and are left as they are unless the user says otherwise.
 
+### L5. "This paper", never "this dissertation" (the user's rule, 2026-09-27; R2-7)
+
+Now in Entry 6 of the composition guide. Sites on the baseline, in the paper's own voice:
+lines 7, 41, 56, 102, 111, 184, 218, 280, 303, 449 and 513 take *this paper* or *the paper*. Line
+146 is deleted (S2-0) and line 151's column moves to §8 (K2), so each is fixed where it lands.
+**Not changed:** the file's title (line 1, outline metadata, not the paper's text; the user may
+rename it), the heading at line 5 (dissolved into Section 0 by IN1), and the genre labels
+"[Doctoral dissertation]" and "[Unpublished doctoral dissertation]" in reference entries, which
+APA 7th requires. The drafts in this file have already been changed.
+
 ---
 
 ## 8. Section 3 intake: content moved out of Section 2
@@ -902,6 +1232,11 @@ repeats content Section 3 already has, it is merged there rather than added agai
 | K12 | 119 | The contrast between Levinson's defaults and the present proposal | 5.1, *Status of the present gain* |
 | K13 | S2-2 (R2-1) | **Divergence from Bogacz on the Gaussian assumption.** Bogacz's prior and likelihood are Gaussian; the architecture's world priors are not (Beta and delta-like priors over \(s\)). It places its Gaussian assumption on the residuals of the field-valued levels over \(\mathbb R^K\) and represents the world prior as a fixed field \(\ell_0\) (main.ipynb text cell 3 §4). Section 3 states this divergence and why the construction's derivation survives it | 3.2 |
 | K14 | S2-1 (R2-1) | The bounded proportion is carried in logit coordinates, so the field levels live on \(\mathbb R\) (main.ipynb text cell 3 §1, Eq. (1)); cf. Bogacz's remark on negative light intensities | 3.2 |
+| K15 | 118 (R2-21) | The present architecture can encode exposure across trials in a learned weight but cannot encode contextual relevance within a trial | 5.1, *Status of the present gain* |
+| K16 | S1-4 (R2-21) | **Section 5.1 states the alternatives proposal's answers to Section 1.6's four questions**: (a) exactly two members per level, (b) no, and its answers to (c) and (d), with a pointer back to Section 1.6. It also compares **how the proposal reaches its asymmetry with how Katzir (2007) reaches his**: the user notes elements of Section 5.1 that are quite similar to Katzir's proposal on this point. For Section 5.1's round, not this one | 5.1 |
+| K17 | S1-5 (R2-22, corrected by R2-23) | **The architecture's scale is most aligned with Kennedy and McNally (2005)** (the user): a set of degrees with an ordering and a dimension, isomorphic to a real interval. Two points for Section 3 to state with it: (i) **the complete scale is initialized as the closed interval [0, 1]**, a totally closed scale in their typology: every entry is a subset of it, and *no* and *all* are anchored at its endpoints (Eq. (5), main.ipynb text cell 3 §3, item 2: \(E_{\textit{no}}=(0,1]\), \(E_{\textit{some}}=\{0\}\), \(E_{\textit{all}}=[0,1)\)). The mapping to \(\zeta\) comes **afterwards** (Eq. (1), §1; appendix A): the logit is a bijection only on (0, 1), so the endpoints have no \(\zeta\) coordinate, and the threshold \(\theta_L\) realizes them on the grid. The open interval belongs to the coordinate realization, not to the scale. (ii) Their dimension \(\delta\), what a predicate's scale measures, corresponds to the one world quantity a configuration represents, the proportion \(s\) (agent, pending) | 3.2 |
+| K18 | 128 (R2-24) | **Why the state is continuous, without over-attributing the motivation** (the user): the scale is represented as a continuous state mainly because, given the predictive-coding framework, it could not have been otherwise. Line 128's "this common structure motivates a continuous state representation" credits the shared scale structure of quantifiers and adjectives with a choice the construction forced, which Entry 2 counts as overstating. Proposed text for Section 3.2 (agent draft): "The state is represented as continuous because Bogacz's construction requires it: its densities are Gaussian, and a Gaussian lives on the real line (see Section 2.1). That quantifiers and gradable adjectives both organize meaning over scales (Section 1.7) means that one representation serves both; it is not why the representation was chosen." Placed with K14 (the logit carries the proportion onto the real line), since the two sentences explain each other. **Scope (Q18, settled by the user, R2-25):** the claim holds within the construction. The earlier discrete-state notebook (Gu, 2026b) **failed the construction's constraints**; that *s* must be defined on a continuous scale is exactly why it was abandoned and everything rebuilt from scratch. The notebook is therefore evidence for the claim, not a counterexample to it. Section 3 is past the terms footnote, so the draft may say "the construction" in its defined sense | 3.2 |
+| K19 | S2-5 (R2-29) | **Pointers back to Section 2.5**, added where the paper applies what Section 2.5 sets out, in place of forward pointers from Section 2.5: where Section 4 compares settled read-outs (elicitation as evidence about where inference settles, point 1); where Section 4.1.2 states that every verdict is conditional on the all-cell's boundaries (line 305: results stated with their stipulations, point 3); where Section 4.1.3 varies the grid parameters (stipulations varied where they can be, point 3). Form: (cf. Section 2.5) | 4.1, 4.1.2, 4.1.3 |
 
 ---
 
@@ -929,7 +1264,61 @@ All thirteen answered by 2026-09-27. Kept as the record.
   round.
 - **Q11. The outlines.** *The user:* `integrated_outline.md` is the outline now maintained;
   `background_sections.md` and `sections_3-6.md` are kept as reference in case anything is needed
-  from them. Added to `agent/agent.md` §1 on 2026-09-27, with this file and the chapter.
+  from them. Added to `agent/agent.md` §1 on 2026-09-27, with this file and the chapter. The
+  reference list then moved into the integrated outline (R2-6).
 - **Q12. Baseline commit.** *Settled:* 7ecc834.
 - **Q13. Scope of this round.** *Confirmed:* the round ends with the approval of §§3–7; Section
   1.8's synthesis (S1-6) and the placing of §8's intake follow.
+- **Q14. Chomskian locality (S1-1).** *The user: yes (R2-12).* Should the "local" footnote also say that the scope sense of
+  local implicature differs from Chomskian locality, not only from Bogacz's?
+- **Q15. Stalnaker (S1-8).** *The user: the context set (R2-13); the argument's integrity examined
+  in S1-8.* Is the context set (Stalnaker, 1974, 1978, 2002) the representation
+  meant, or the 1968 selection function of conditionals? And is the proposed position (distinct by
+  kind; coarsening and refinement; neither an instance of the other) the one to take?
+- **Q16. The context-blind footnote (S1-9).** *The user: first calibration approved, second not
+  adopted (R2-14).* Accept the two calibrations: "the resolution of O's
+  output against the context" for "O takes context as input", and the added clause that the
+  lexical field is supplied rather than composed?
+
+- **Q17. Line 128 (S1-5).** *The user: move it, and do not over-attribute the motivation (R2-24;
+  §8, K18).*
+- **Q18. Scope of "could not have been otherwise" (K18).** *The user: within the construction; the
+  discrete-state notebook (Gu, 2026b) failed its constraints and was abandoned for that reason
+  (R2-25).*
+---
+
+## 10. Rulings
+
+The user's rulings in this revision, in order. Each is recorded in full at the site named.
+
+| Ruling | Date | Content | Site |
+|---|---|---|---|
+| R2-1 | 2026-09-27 | The background is about the literature and faithful to it; divergences go to Section 3 | S2-0; Entry 8 |
+| R2-2 | 2026-09-27 | The four-term footnote stays at the end of Section 2; qualified forms before it | S2-6; L4 |
+| R2-3 | 2026-09-27 | The order simulation, architecture, model, construction; Appendix E's relay in both the architecture and the simulation | S2-6 |
+| R2-4 | 2026-09-27 | The footnote names "the process" | S2-6 |
+| R2-5 | 2026-09-27 | L4's terms and the generic "process" before the footnote approved | S2-6; L4 |
+| R2-6 | 2026-09-27 | **Applied.** The reference list moved from `background_sections.md` to the end of `integrated_outline.md`, unchanged but for its scope paragraph; outline line 3 and `agent/agent.md` (file map, coupling 11) updated; `background_sections.md` keeps a one-line note. Checkpoint 054d7e4; commit 5bb5c22 | §1.1 |
+| R2-7 | 2026-09-27 | "This paper", never "this dissertation" | Entry 6; L5 |
+| R2-8 | 2026-09-27 | "Local" in the grammatical sense is kept, with a footnote separating it from the locality argued for | S1-1 |
+| R2-9 | 2026-09-27 | The thesis statement in the user's revised wording | IN3 |
+| R2-10 | 2026-09-27 | Stalnaker's possible worlds: not a priori, antecedently given, not a Bayesian prior | S1-8 |
+| R2-11 | 2026-09-27 | A footnote: μ_u is context-blind, so our present architecture need not commit on compositionality; O's resolution against context maps to the L–S path | S1-9 |
+| R2-12 | 2026-09-27 | The "local" footnote also separates the scope sense from Chomskian locality | S1-1 |
+| R2-13 | 2026-09-27 | S1-8 concerns Stalnaker's context set; the argument's integrity examined there | S1-8 |
+| R2-14 | 2026-09-27 | S1-9: "the resolution of O's output against the context" approved; the supplied-lexical-field clause not added, since the composition distinction is suspended at a different level | S1-9 |
+| R2-15 | 2026-09-27 | S1-8 keeps the Latin, in the standard senses, fixed by one opening sentence | S1-8 |
+| R2-16 | 2026-09-27 | The user's "priori" is epistemological (resolved against prior knowledge, i.e. a posteriori), never "antecedently given"; depending on experience entails being contextual or antecedently given. The agent's equivocation charge withdrawn | S1-8 |
+| R2-17 | 2026-09-27 | S1-8's outline text: the user's paragraph verbatim, followed by the set-versus-measure analysis | S1-8 |
+| R2-18 | 2026-09-27 | S1-8 ends: "The context set and the Bayesian prior share the same kernel", with the condition and the definition of kernel drafted | S1-8 |
+| R2-19 | 2026-09-27 | "Kernel" in S1-8 is the standard mathematical definition, stated in place; no notebook pointer | S1-8 |
+| R2-20 | 2026-09-27 | S1-3 revised in the light of S1-8: the tension read at the level of kernel and measure | S1-3 |
+| R2-21 | 2026-09-27 | The background does not tell the reader the alternatives proposal's answers to S1-4's questions ((a) two and only two; (b) no); line 118's sentence and pointer rows 1-11, 1-13 withdrawn; Section 5.1 states them and compares with Katzir (K16) | S1-4; §8 |
+| R2-22 | 2026-09-27 | The proposal is most aligned with Kennedy and McNally (2005); stated in Section 3, not in Section 1.7 (R2-21); pointer row 1-14 withdrawn | S1-5; §8 K17 |
+| R2-23 | 2026-09-27 | Correction: the architecture initializes the complete scale as the closed interval [0, 1] (Eq. (5)); the logit mapping and \(\theta_L\) come afterwards. The agent's first K17, which called the scale open with approximated closed ends, was wrong | §8 K17 |
+| R2-24 | 2026-09-27 | Line 128 moves out of Section 1.7 (Q17); in Section 3 the continuous state is attributed mainly to the framework's requirement, not to the shared scale structure | S1-5; §8 K18 |
+| R2-25 | 2026-09-27 | The continuous state is required by the construction: the discrete-state notebook (Gu, 2026b) failed its constraints and was abandoned for that reason | §8 K18 |
+| R2-26 | 2026-09-27 | Line 208's connectome sentence replaced by S2-4a, approved, with "scalar resolution" | S2-4a |
+| R2-27 | 2026-09-27 | S2-5 gains point 1a: at most three sentences of evidence on whether an elicited prior matches the prior used in inference, with the stance suspended | S2-5 |
+| R2-28 | 2026-09-27 | The suspension suffices to support rejecting the empiricist assumption; rejecting it means inquiry is bounded by observability, and any standard of falsifiability beyond this bound is made null by the bound | S2-5 |
+| R2-29 | 2026-09-27 | S2-5 carries no forward pointers to the paper's own method; the later sections point back to Section 2.5 instead (K19). P1 row 2-6 withdrawn | S2-5; §8 K19 |
