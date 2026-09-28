@@ -269,79 +269,125 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 # 3. Proposed architecture
 
-## Section strategy: determinacy
+## 3.0 Section strategy: determinacy
 
-- When Bogacz's construction permits several choices, the model selects the option that makes its predictions determinate from the configuration rather than from initialization, integration path, learning history, or an arbitrary stopping time.
+- When Bogacz's construction permits several choices, the architecture selects the option that makes its predictions determinate from the configuration rather than from initialization, integration path, learning history, or an arbitrary stopping time.
 - This preference is methodological, not empirical. This paper does not claim that the selected options are uniquely correct. Results remain conditional on them, and competing choices are identified as future comparisons.
 - Three choices implement the strategy:
-  1. Linear-Gaussian mappings yield a unique fixed point in closed form at fixed \(\theta_u\).
-  2. A field-valued situation level keeps the mappings affine. Linearity yields concavity, and concavity yields a unique fixed point and closed-form solution.
-  3. Results are reported at the asymptotic parameter \(\theta_u^\ast\), which is fixed by the configuration and does not depend on a stopping tolerance.
-- The resulting costs are explicit: the model represents a value at every grid node, requires increasingly separated timescales as \(\theta_u\) grows, needs a relay for local learning at \(m>1\), and lacks a principled halting rule for the slow flow.
+  1. Linear-Gaussian mappings yield a unique fixed point in closed form at fixed \(\theta_u\) (main.ipynb text cell 3 §§6, 8.1).
+  2. A field-valued situation level keeps the mappings affine. Linearity yields concavity, and concavity yields a unique fixed point and closed-form solution (text cell 3 §§1, 8.1).
+  3. Results are reported at the asymptotic parameter \(\theta_u^\ast\), which is fixed by the configuration and does not depend on a stopping tolerance (text cell 3 §8.5; appendix B, Eq. B2).
+- In a small state space, exact Bayesian computation would be possible. The variational formulation is used because it defines explicit recurrent dynamics whose implementation properties can be tested, and the closed forms make that test exact (text cell 3 §8.6).
+- The strategy's costs are explicit. The field-valued situation level (choice 2) makes the network represent a value at every grid node (text cell 3 §1). Reporting at \(\theta_u^\ast\) (choice 3) means reading configurations whose stiffness grows as \(\theta_u^2\), so the separation of timescales the dynamics assert grows with it (text cell 3 §8.3). The flow that learns \(\theta_u\) has no principled halting rule, which is why its asymptote rather than a halted value is reported (text cell 3 §8.5).
 
-## 3.1 Design requirements
+## 3.1 Design commitments
 
-1. The world state is a proportion on a dense scale and must be represented as a field rather than a finite category.
-2. World knowledge must constrain interpretation without making lexical meaning indefeasible.
-3. Computation and plasticity must satisfy Bogacz's locality conditions.
-4. The stationary point must be available in closed form so that recurrent dynamics can be tested rather than assumed to converge.
+- The architecture rests on commitments of two kinds, and each is declared where it is introduced: those the construction forces, and those this paper stipulates without the construction forcing them. Both kinds are stipulations about the process (cf. Section 2.5). What follows from them is stated as a consequence, never as a stipulation.
+- Interpretation is listener-side model inversion: the world state is latent and the utterance is observed. This bidirectional inference is not RSA's recursive social reasoning (cf. Section 1.2).
+- Three commitments are forced by the construction:
+  1. One objective serves inference and learning. State units ascend \(\mathcal F\), and the one plastic parameter follows its gradient (Section 2.2, step 8; main.ipynb text cell 3 §§5, 7). This is what gives the concavity and closed forms below their meaning.
+  2. Computation and plasticity are local in Bogacz's two senses (Section 2.2, step 1). Locality is imposed before the architecture is built and fixes which messages and plasticity rules are admissible. The architecture follows Whittington and Bogacz's (2017) standard of local Hebbian plasticity.
+  3. The generative densities are Gaussian, so the state is continuous (Section 3.2).
+- Four commitments are stipulated:
+  1. World knowledge constrains interpretation without making lexical meaning indefeasible. The evidence of Section 1.3 motivates it, and finite lexical strength implements it (Section 3.2).
+  2. The stationary point is available in closed form, so that the recurrent dynamics can be tested rather than assumed to converge (Section 3.0; text cell 3 §8.6).
+  3. This phase performs no precision inference: every variance is fixed at one (text cell 3 §3, item 1).[^sigma] The restriction narrows the architecture and removes one source of post hoc flexibility, but it does not answer the wider concern of Section 2.4.
+  4. The remaining commitments are declared in the subsections that introduce them: the log-odds coordinate and the field-valued situation level (Section 3.2), exclusion-set entries (Section 3.2), utility as the final level (Section 3.3), and a two-dimensional utility basis (Section 3.5).
 
-## 3.2 Continuous state and soft lexical field
+## 3.2 Continuous state, the base world prior, and the soft lexical field
 
-- Represent the world state as \(s\in(0,1)\) in logit coordinates, \(\zeta=\operatorname{logit}(s)\). A quadrature grid approximates integrals over \(\zeta\).
-- Distinguish the grid parameters. The node count \(K\) controls numerical resolution and converges under refinement. The half-width \(Z\) truncates the state space and has no analogous convergence target.
-- Associate each utterance \(y\) with an exclusion set \(E_y\). Its lexical field is \(\varphi_L=\Lambda\chi_y\), where \(\chi_y\) indicates the excluded region and \(\Lambda\) controls lexical strength.
-- Exclusion coding maps a tautological entry to zero, so “no lexical information” and “no lexical field” coincide.
-- Let \(\ell_0=\log p_0\) denote the log prior on the grid. The field \(\ell_0-\Lambda\chi_y\) is a softened version of \(\log L_0\), up to normalization. As \(\Lambda\to\infty\), the soft lexical penalty approaches a hard truth-conditional constraint.
-- Finite \(\Lambda\) makes the lexicon defeasible. A sufficiently concentrated prior may override the entry.
-- The architecture places the prior in \(g_L(\varphi_S)=\ell_0-\varphi_S\), so prior and entry meet in one lexical residual. This placement is a commitment rather than a consequence of locality. It is preferred because the contest is represented by one error unit, it makes the prior and lexical strength explicit counterforces, and it allows the network to reach the literal-listener field when the utility prediction is removed.
+- The state is continuous because the construction requires it: its densities are Gaussian, and a Gaussian lives on the real line (Section 2.1). That quantifiers and gradable adjectives both organize meaning over scales (Section 1.7) means that one representation serves both; it is not why the representation was chosen. The earlier discrete-state notebook failed the construction's constraints (Gu, 2026b).
+- The complete scale is the closed interval \([0,1]\) on which every entry is defined (main.ipynb text cell 3 §3, item 2, Eq. 5): a totally closed scale in Kennedy and McNally's (2005) [verify] typology, with *no* and *all* anchored at its endpoints. Kennedy and McNally's dimension, what a predicate's scale measures, corresponds here to the one world quantity a configuration represents, the proportion \(s\).
+- Because the construction's densities live on the real line, some unbounded coordinate for the bounded proportion is forced. Which coordinate is a stipulation: this paper carries the state in log-odds, \(\zeta=\operatorname{logit}(s)\) (text cell 3 §1, Eq. 1). The choice matters, since the grid is uniform in \(\zeta\), the mode is read over \(\zeta\), and the lexical threshold acts in it. It is motivated by three properties of log-odds: translating by \(\theta_L\) in \(\zeta\) multiplies the odds, so the threshold is a log-gain (appendix A); the reflection \(s\mapsto1-s\) is \(\zeta\mapsto-\zeta\), so the two ends of the scale are treated alike; and log-odds is the standard coordinate for a proportion. Logit is a bijection only on \((0,1)\), so the open interval belongs to the coordinates and not to the scale.[^neglight]
+- The hidden state is the pair \((\varphi_S,\varphi_u)\). A quadrature grid approximates integrals over \(\zeta\); it does not make the state categorical. Its node count \(K\) is an accuracy parameter, and refining it converges the settled fields. Its half-width \(Z\) truncates the state space, is stipulated, and has no analogous convergence target (text cell 3 §1).
+- This paper stipulates that the situation level carries a field: its units hold the log-weight of the world state at each grid node, and \(s\) appears only as a unit's label. Three reasons motivate the stipulation (text cell 3 §1). An entry is a region of the scale, which a single state unit could take in only through a step-shaped likelihood that destroys concavity. The evaluation's criteria are statements about mass. And the utility level acts on the shape of the belief.[^field]
+- Each utterance \(y\) is associated with an exclusion set \(E_y\), the states its entry rules out (text cell 3 §3, item 2, Eq. 5); this exclusion coding is stipulated. Its lexical field is \(\varphi_L=\Lambda\chi_y\), where \(\chi_y\) indicates the excluded region on the grid and \(\Lambda\) is the lexical strength (Eq. 6). Exclusion coding is motivated by the map that carries an entry into a field: it maps a tautological entry to the zero field, so "no lexical information" and "no lexical field" coincide (appendix D §3).
+- Lexical strength is finite, the stipulation that implements the first stipulated commitment of Section 3.1 (text cell 3 §3, item 6; text cell 6). Finite \(\Lambda\) makes the lexicon defeasible: a sufficiently concentrated base world prior may override the entry.
+- Write \(p_0\) for the base world prior and \(\ell_0=\log p_0\) for its log on the grid (text cell 3 §3, item 4). In this architecture \(\ell_0\) occupies one position: it is the constant of the generative function \(g_L(\varphi_S)=\ell_0-\varphi_S\), which maps the situation field \(\varphi_S\) to the lexical field \(\varphi_L\) (text cell 3 §4, Eq. 9). The placement is stipulated, not forced. It is preferred because the entry and \(\ell_0\) then meet in one lexical residual, the activity of one error unit, which makes \(\ell_0\) and lexical strength explicit counterforces, and because the network reaches the literal-listener field when the utility prediction is removed (text cell 3 §4, item 2; appendix D §5).[^ell0]
+- The Bayesian prior over the world state is therefore not \(\ell_0\). The belief over world states is the situation field \(\varphi_S\), a variational quantity that settles jointly with \(\varphi_u\). Its prior in the generative model is the Gaussian centred on the utility level's prediction \(g_S(\varphi_u)\) (text cell 3 §4, Eqs. 7 and 11). \(\ell_0\) enters the prediction of the lexical level, not the prior of the situation level.
+- Compare RSA. There the world state prior \(P(s)\) is a fixed distribution that multiplies the truth set in \(L_0\) and the speaker model in \(L_1\) (Section 1.2). Wonky-world RSA makes it defeasible: the listener infers whether the elicited prior or a uniform fallback applies (Section 1.3). Here the base world prior is fixed and enters only through \(g_L\), and what is inferred is the belief \(\varphi_S\). The two framings coincide in one limit: with the utility level disconnected and the situation level keeping no prior of its own, \(\varphi_S=\ell_0-\varphi_L\), the literal listener, where \(\ell_0\) plays exactly the part of RSA's \(P(s)\) (Section 1.3; text cell 4, Part C).
+- The field \(\ell_0-\Lambda\chi_y\) is a softened version of \(\log L_0\), up to normalization. As \(\Lambda\to\infty\), the soft lexical penalty approaches a hard truth-conditional constraint (text cell 4, Part B).
+- The construction's Gaussian assumption is on the generative densities, here the residuals of the three levels (text cell 3 §5, Eq. 13). The base world prior need not be Gaussian, and in the evaluation it is not (Section 4.1.4), because it is not the density of any state: it is a constant of \(g_L\). The construction's derivation therefore survives a non-Gaussian \(p_0\). Where no elicited \(p_0\) is supplied, the default is \(\mathcal N(0,1)\) in \(\zeta\), a stipulation chosen to be consistent with the construction's assumption (text cell 3 §3, item 4).[^gauss]
 
-## 3.3 Prediction chain and semantic threshold
+## 3.3 Prediction chain and lexical threshold
 
 - The prediction chain is
   \[
-  y\leftarrow\varphi_L\leftarrow\varphi_S\leftarrow\varphi_u\leftarrow1.
+  y\leftarrow\varphi_L\leftarrow\varphi_S\leftarrow\varphi_u\leftarrow1
   \]
-  The utterance clamps \(\varphi_L\), so the utterance-level error is zero. If \(\varphi_L\) were inferred, the utterance-level weight would become learnable.
-- The lexical threshold \(\theta_L\) has a semantic interpretation. Setting \(\varsigma(-\theta_L)=1/(2n)\) gives \(\theta_L=\log(2n-1)\), where \(n\) is the number of atoms or distinguishable steps resolved by the predicate.
-- The utility level predicts the situation field through \(g_S(\varphi_u)=\theta_uB\varphi_u\). The prior does not enter this map.
-- Require \(\mu_u\neq0\). Otherwise, the terminal contribution vanishes and \(\theta_u\) becomes unidentifiable.
+  (main.ipynb text cell 3 §4, Eq. 7). The levels, and utility as the final level, are stipulated (text cell 3, preamble item 1).
+- The utterance clamps \(\varphi_L\), a stipulation motivated by leaving the map from lexical field to word form to a word-recognition model that can be stacked beneath (text cell 3 §4, item 1). As a consequence the utterance-level error is zero (Eq. 8). If \(\varphi_L\) were inferred, the utterance-level weight would become learnable (appendix A, Eq. A4).
+- As \(\varphi_L\) is clamped, the gradient that would learn the lexical threshold vanishes (appendix A, Eq. A4), and the threshold is defined as a function of \(n\), where \(n\) is the number of atoms the predicate resolves or, where nothing is counted, the number of distinguishable steps the scale affords. The definition is a stipulation, not forced by the construction, and it is chosen for one property. The scale's \(n+1\) counts divide it into Voronoi cells, each holding the proportions nearer one count than any other; \(\theta_L\) is defined so that, given \(n\), the region *all* leaves open is exactly the Voronoi cell of the count \(n\), and the region *no* leaves open is the cell of the count \(0\). That property fixes the function uniquely: the cell boundary lies half a cell from the endpoint, so \(\varsigma(-\theta_L)=1/(2n)\) and \(\theta_L=\log(2n-1)\) (appendix A, Eq. A5). Defining \(\theta_L\) and \(n\) as functions of each other introduces a claim about the dependency between the number of atoms a predicate resolves and the threshold of a gradable adjective. The value \(n=10\) is stipulated as well; what fixes \(n\) is left open (appendix A).
+- One consequence follows, and it is a prediction, not a stipulation: exact 0 and exact 1 are unrepresentable at finite \(n\). *No* means below the resolution limit, and *all* within half an atom of the whole (appendix A). In the present implementation the two ends are symmetric, because one \(\theta_L\) fixes both; the symmetry need not survive an alternatives level that fixes them separately (Section 5.2).
+- The utility level predicts the situation field through \(g_S(\varphi_u)=\theta_uB\varphi_u\) (text cell 3 §4, item 3), with \(\theta_u\) one scalar and \(B\) a fixed profile, stipulated. Bogacz's weights between levels are a free matrix, each entry learned by its own Hebbian product (Bogacz, 2017, Eq. 56); here they are tied to one scalar, and the learning rule stays local only because \(B\) is read as the fixed profile of one projection (appendix B, *Locality*). The base world prior does not enter this map.
+- \(\mu_u\neq0\) is forced by the construction: otherwise the terminal contribution vanishes and \(\theta_u\) is unidentifiable, as Bogacz's Eq. (25) fails at \(v_p=0\) (text cell 3 §3, item 5; appendix B). The value \(\mu_u=\mathbf 1\) is stipulated.[^muu]
 - The utility level reads
   \[
   c_y=B^{\mathsf T}W(\ell_0-\varphi_L),
   \]
-  a linear projection of the softened \(\log L_0\). The projection is invariant to the constant component, but the full model is not.
+  a linear projection of the softened \(\log L_0\) (appendix C). The projection is invariant to the constant component, but the full architecture is not.
 
-## 3.4 Dynamics, convergence, and locality
+## 3.4 Dynamics, convergence, learning, and locality
 
-- Error units relax towards residuals, state units ascend \(\mathcal F\), and \(\theta_u\) follows the slow learning rule.
-- Keep four results distinct: the state objective has a unique optimum; ascent follows when errors equal their residuals; the fast subsystem converges at every admissible separation; and monotonic ascent under the implemented start is measured rather than proved.
-- At fixed \(\theta_u\), \(\mathcal F\) is strictly concave in \((\varphi_S,\varphi_u)\) for every \(\Lambda\), basis \(B\), and utility dimension \(m\). The closed forms therefore identify the global solution.
-- The lexical field does not enter the Hessian, so convergence does not depend on the entry's shape.
-- The stiffness ratio grows as \(\theta_u^2\). Strict concavity guarantees the destination, but conditioning determines the cost of reaching it.
-- The shared scalar \(\theta_u\) creates a locality problem when \(m>1\), because the plasticity rule would otherwise require a synapse to read activity from other utility units. Appendix E's relay moves this sum into one dendrite. The sum is relocated, not eliminated.
+- Error units relax towards residuals, state units ascend \(\mathcal F\), and \(\theta_u\) follows the slow learning rule (main.ipynb text cell 3 §7, Eqs. 18–20).
+- The architecture assumes
+  \[
+  \tau_\varepsilon\le \frac{\tau_\varphi}{4\lambda_{\max}(H)}\ll \tau_\varphi\ll \tau_\theta .
+  \]
+  The critical-damping bound is a commitment of this architecture, derived here and not Bogacz's. It tightens as \(\theta_u^2\) and secures monotonic ascent under the implemented initial conditions, not convergence by itself (text cell 3, preamble item 7; §8.3).[^timescale] The learning rate is the ratio \(\tau_\varphi/\tau_\theta\): the architecture carries no step size set apart from its ordering of timescales (text cell 3 §7).
+- Keep four results distinct: the state objective has a unique optimum; ascent follows when errors equal their residuals; the fast subsystem converges at every admissible separation; and monotonic ascent under the implemented start is measured rather than proved (text cell 3 §§8.1–8.2).
+- At fixed \(\theta_u\), \(\mathcal F\) is strictly concave in \((\varphi_S,\varphi_u)\) for every \(\Lambda\), basis \(B\), and utility dimension \(m\). The closed forms therefore identify the global solution (text cell 3 §§8.1, 8.4). This is a consequence of the linear maps, the clamped lexical field and the finite variances (text cell 3 §8.6).
+- The lexical field does not enter the Hessian, so convergence does not depend on the entry's shape (text cell 3 §8.1).
+- The stiffness ratio grows as \(\theta_u^2\). Strict concavity guarantees the destination, but conditioning determines the cost of reaching it (text cell 3 §8.3).
+- Predictions descend and errors ascend, but bidirectionality alone does not rule out staged processing. The stronger result is joint settlement: given the clamped lexical field, \(\varphi_S\) and \(\varphi_u\) are inferred together as the unique maximizer of an objective strictly concave in both. Concavity ensures a unique solution but does not prove that no staged algorithm could reach the same solution; the claim concerns how this architecture computes the interpretation (text cell 3 §§6, 8.1).
+- \(\theta_u\) follows the Hebbian gradient of \(\mathcal F\), as the construction prescribes (text cell 3 §7, Eq. 20), and results are reported at its asymptote \(\theta_u^\ast\) (Section 3.0; appendix B, Eq. B2).[^converge] The flow starts at \(\theta_u(0)=0\), a stipulation: there the utility level is disconnected and the network sits at the tempered control, so the utility level's effects are displacements from a state the network passes through (text cell 3 §7).
+- The asymptote depends on the exposure ensemble, and two properties of that ensemble are stipulated. Exposure is uniform: this phase models no exposure statistics, so every utterance is weighted alike, as every connection is by fixing the variances (appendix B; text cell 3, preamble item 3). And the inventory contains, for any entry, at least that entry and its kernel, \(\{\chi,\ker\chi\}\): antonymy is not a primitive of the architecture, and the kernel is the partner the architecture defines (appendix D §1; appendix B). The quantifier inventory contains *some* and *no* as such a pair; *all* is an unpaired member. A non-uniform exposure would move \(\theta_u^\ast\); how far is not tested (appendix B).
+- Two commitments meet in the learning rule: \(\theta_u\) is one scalar (Section 3.3) and the utility basis has two dimensions (Section 3.5). The scalar is chosen over a free matrix of weights for two reasons, both specified in appendix B: it lets \(B\) be read as one projection, which keeps the learning rule local at \(m=1\), and a free matrix, though local, is not identified, since \(\mu_u\) anchors only one of its \(m\) directions (appendix B, *Locality*). At \(m>1\) the scalar's gradient is a sum of \(m\) Hebbian products formed at \(m\) synapses, which no synapse can read (appendix B, Eq. B4). Appendix E's relay forms that sum in one neuron's dendrite; the sum is relocated, not eliminated, and the relay must be fast (appendix_E.ipynb, E.1–E.2). The relay is the one circuit-level proposal this paper makes.[^relay]
 
 ## 3.5 Utility basis: tilt and width
 
-- Use \(m=2\) so that tilt and width occupy independent coordinates. Separation alone could use one dimension, but it would combine the two effects.
-- The odd basis vector is a monotone ramp that moves log-density between endpoints. It represents tilt.
-- The even basis vector raises both tails relative to the centre. It represents width and therefore controls movement between central and extreme interpretations.
-- The necessity of two dimensions holds only for definite-parity bases containing three utterances at one level. It does not show that every separating architecture requires \(m=2\).
+- The utility basis has two dimensions, \(m=2\), a stipulation motivated by giving tilt and width independent coordinates (main.ipynb text cell 5, Part A). Separation alone could use one dimension, but it would combine the two effects.
+- The odd basis vector is a monotone ramp that moves log-density between endpoints. It represents tilt (text cell 5, Part A).
+- The even basis vector raises both tails relative to the centre. It represents width and therefore controls movement between central and extreme interpretations (text cell 5, Part A).
+- The necessity of two dimensions holds only for definite-parity bases containing three utterances at one level (appendix C). It does not show that every separating architecture requires \(m=2\).
 
 ## 3.6 Two read-outs
 
+- Three objects are kept distinct: the posterior over field configurations, the delta at the settled field configuration, and the normalized read-out \(q(\zeta)\) over the world coordinate (main.ipynb text cell 3 §4, item 5).
 - The settled state is the pair \(x^\ast=(\varphi_S^\ast,\varphi_u^\ast)\). Two read-outs are available.
-- **Delta read-out.** The approximate posterior over field configurations is a point mass at \(x^\ast\). This read-out requires no normalization and is local, but it supplies no probability mass over regions of the world scale. Its nearest scalar statistic is the Voronoi cell containing the peak of \(\varphi_S^\ast\).
-- **Normalized read-out.** Define \(q(\zeta)\propto e^{\varphi_S^\ast(\zeta)}\). This supplies masses and expectations and permits comparison with RSA. It requires exponentiation at every node and a normalization across the grid, neither of which is part of the model's dynamics or locally available to one unit.
+- **Delta read-out.** Under the construction's delta approximation, the posterior over field configurations is a point mass at \(x^\ast\) (text cell 3 §4, item 5). Reading it out takes no operation of its own: it is the settled activity of the state units. It differs from Bogacz's read-out in what that activity is. In his examples a state unit estimates the world quantity, so the delta at its settled activity is the most likely value of that quantity (Bogacz, 2017, §§2.2 and 3). Here the state units carry log-weights over the world state, so the delta is at the most likely *field*: it gives no value of \(s\) and no mass over a region of the scale, and a statement about \(s\) has to be read off the field (text cell 3 §1).
+- The one scalar the delta read-out supplies without normalization is the position of the field's peak, the node where \(\varphi_S^\ast\) is largest. Finding it is not local in general, since it compares values across the grid. Where the field has a single local maximum, as in every reported configuration (measured, not shown; appendix A), comparing neighbours suffices, but a network doing so would need lateral access it does not have (Section 5.6).
+- The evaluation reads the peak against the Voronoi cells that the definition of \(\theta_L\) was stipulated to produce (Section 3.3): the mode position criterion asks whether the peak lies in the cell of *all* (text cell 4, Part D). The mode is read over \(\zeta\), a stipulation motivated by the grid's measure being uniform in \(\zeta\) (text cell 4, Part D).
+- **Normalized read-out.** Define \(q(\zeta)\propto e^{\varphi_S^\ast(\zeta)}\) (text cell 3 §4, item 5, Eq. 12). This read-out is stipulated, kept for comparability with probabilistic accounts, and lies outside the construction.[^q] It supplies masses and expectations and permits comparison with RSA. It requires exponentiation at every node and a normalization across the grid, neither of which is part of the architecture's dynamics or locally available to one unit.
 - Both read-outs share the same mode because exponentiation and normalization preserve the position of the maximum. They differ in their sensitivity to tempering: halving \(\varphi_S\) changes normalized masses but not the mode.
 - This paper treats the delta read-out as the better-motivated read-out of the architecture because it is the object the dynamics settle to and avoids a global normalization that the network never performs.
 - The evaluation nevertheless states its mass-based criterion on \(q\) for comparability with probabilistic accounts. Results from both read-outs are reported. Agreement between them does not make either result stronger, and disagreement does not make one a correction of the other.
+
+[^sigma]: Bogacz learns the variances, by the rules of his §2.4 and, with an interneuron, §5 (cf. Bogacz, 2017, §2.4, Eqs. 20–21; §5).
+
+[^neglight]: Bogacz keeps a Gaussian over light intensity although it admits negative values, for simplicity (cf. Bogacz, 2017, §2); the log-odds coordinate removes the corresponding mismatch here.
+
+[^field]: In Bogacz's examples a state unit estimates the world quantity itself, and its settled activity is that quantity's most likely value (cf. Bogacz, 2017, §2.2).
+
+[^ell0]: Structurally \(\ell_0\) is a weight on a tonic unit, as Bogacz's prior mean \(v_p\) is; it is fixed where his is learned (cf. Bogacz, 2017, §§2.3–2.4, Eq. 19).
+
+[^gauss]: Bogacz's prior over his world quantity is Gaussian (cf. Bogacz, 2017, §2, Eqs. 1–3); here the world quantity is not a state (see above), which is why its prior need not be.
+
+[^muu]: Bogacz's prior mean is learned (cf. Bogacz, 2017, §2.4, Eq. 19); \(\mu_u\) is fixed.
+
+[^timescale]: Bogacz assumes that error nodes are fast relative to the state units and states the consequence qualitatively (cf. Bogacz, 2017, §§5.1, 6); the bound here is a quantitative condition inside that assumption.
+
+[^converge]: Bogacz's parameters are updated after every observation and never converge (cf. Bogacz, 2017, §2.4); the asymptote is this paper's reporting choice.
+
+[^relay]: The relay is not Bogacz's §5 interneuron, which removes a matrix inverse (cf. Bogacz, 2017, §5).
+
+[^q]: Bogacz's approximate posterior is the delta; he rereads no state as a density (cf. Bogacz, 2017, §3, Eq. 34).
 
 ---
 
 # 4. Evaluation
 
-Section 4 contains two evaluations under different configurations. Section 4.1 tests scalar implicature under *some* at \(n=10\). Section 4.2 tests the model's threshold semantics against Xiang et al.'s (2022) adjective judgements at \(n=4\), with \(\Lambda\) fitted by scale class.
+Section 4 contains two evaluations under different configurations. Section 4.1 tests scalar implicature under *some* at \(n=10\). Section 4.2 tests the architecture's threshold semantics against Xiang et al.'s (2022) adjective judgements at \(n=4\), with \(\Lambda\) fitted by scale class.
 
 ## 4.1 Scalar implicature
 
@@ -350,7 +396,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - \(q_{\mathrm{lit}}\) is the untempered literal listener obtained from \(\varphi_S=\ell_0-\varphi_L\). At finite \(\Lambda\), “literal” here differs from its hard-semantic use in RSA, although the two coincide as \(\Lambda\to\infty\).
 - The tempered control is \((\ell_0-\varphi_L)/2\) at \(\theta_u=0\). It isolates the effect of tempering and is the state from which learning begins.
 - \(q_H\) is the settled field interpreted through the normalized read-out.
-- RSA and wonky-world RSA are analytic baselines, not implemented competitors. Section 4.2, not Section 4.1, compares the model quantitatively with human data.
+- RSA and wonky-world RSA are analytic baselines, not implemented competitors. Section 4.2, not Section 4.1, compares the architecture quantitatively with human data.
 
 ### 4.1.2 Evaluation criterion
 
@@ -360,7 +406,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - This paper uses the conjunction to identify an implicature reached by strengthening. Neither condition is sufficient alone: literal conditioning can satisfy the position criterion, and a downward shift can leave *all* dominant.
 - These criteria apply to \(q\)-masses after exponentiation. They do not automatically inherit linear invariances of the settled field.
 - Every verdict is conditional on the all-cell's boundaries. The lower boundary is fixed by \(n\) through \(\theta_L\); the upper boundary is the grid half-width \(Z\). Both are stipulated. At the default \(n=10\) and \(Z=6\), the all-region is \([\theta_L,Z]\).
-- The flat-prior case illustrates the dependence on \(Z\): at \(\Lambda=512\), both \(q\) criteria hold at \(Z=5\) and \(6\), and neither holds from \(Z=7\).
+- The case of the flat base world prior illustrates the dependence on \(Z\): at \(\Lambda=512\), both \(q\) criteria hold at \(Z=5\) and \(6\), and neither holds from \(Z=7\).
 - Failure of the mode position criterion entails failure of the conjunction, but satisfying the mode criterion does not guarantee the conjunction because the shift may still fail.
 
 ### 4.1.3 Specification checks
@@ -370,9 +416,9 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - Refining \(K\) stabilizes \(\mathbb E[s]\); widening \(Z\) at fixed spacing does not. This confirms that \(K\) is a resolution parameter and \(Z\) is a substantive truncation.
 - Results track the fine grid down to \(K=81\) and first differ at \(K=61\), but this does not establish a minimum node count because node placement and field resolution have not been separated.
 
-### 4.1.4 Five priors at \(\Lambda=512\)
+### 4.1.4 Five base world priors at \(\Lambda=512\)
 
-| Prior | \(\theta_u^\ast\) | \(P_0\)(all) | \(q_{\mathrm{lit}}\) | \(q_H\) | \(\Delta_{\textit{some}}\) | Tempering | Utility | Shift | Position |
+| Base world prior | \(\theta_u^\ast\) | \(P_0\)(all) | \(q_{\mathrm{lit}}\) | \(q_H\) | \(\Delta_{\textit{some}}\) | Tempering | Utility | Shift | Position |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Gaussian | 1580.81 | 0.0016 | 0.0016 | 0.0088 | +0.0071 | +0.0175 | -0.0104 | No | Yes |
 | Flat | 1521.48 | 0.0479 | 0.0504 | 0.0357 | -0.0146 | +0.0857 | -0.1003 | Yes | Yes |
@@ -380,35 +426,35 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 | \(\mathrm{Beta}(3,1)\) | 1499.37 | 0.1367 | 0.1368 | 0.0413 | -0.0955 | +0.0989 | -0.1943 | Yes | Yes |
 | Delta-like | 1407.77 | 0.9568 | 0.9568 | 0.4351 | -0.5217 | -0.0586 | -0.4631 | Yes | Yes |
 
-- Use \(\Lambda=512\) because all entries hold under all five priors. At \(\Lambda=8\), diffuse priors override *no* and *all*, so the result combines lexical override with the criterion.
-- Under \(q\), the conjunction holds for the flat, \(\mathrm{Beta}(3,1)\), and delta-like priors. The position criterion holds for all five, and no prior satisfies the shift criterion alone.
-- The delta-like row carries the constructive claim. Its baseline gives the all-region a majority and places the peak inside the all-cell; the network moves the mass below one half and the peak outside the cell. Under the other four priors, both position criteria already hold before the model runs.
-- Decompose \(\Delta\) into tempering and utility contributions. Where the conjunction holds, the utility contribution outweighs tempering. The utility contribution is negative under four priors and positive under \(\mathrm{Beta}(1,3)\).
-- The positive shifts under the Gaussian and \(\mathrm{Beta}(1,3)\) priors parallel RSA's anti-exhaustive direction, but tempering rather than a speaker-model prior effect produces them here.
+- Use \(\Lambda=512\) because all entries hold under all five base world priors. At \(\Lambda=8\), diffuse base world priors override *no* and *all*, so the result combines lexical override with the criterion.
+- Under \(q\), the conjunction holds for the flat, \(\mathrm{Beta}(3,1)\), and delta-like base world priors. The position criterion holds for all five, and no base world prior satisfies the shift criterion alone.
+- The delta-like row carries the constructive claim. Its baseline gives the all-region a majority and places the peak inside the all-cell; the network moves the mass below one half and the peak outside the cell. Under the other four base world priors, both position criteria already hold before the network runs.
+- Decompose \(\Delta\) into tempering and utility contributions. Where the conjunction holds, the utility contribution outweighs tempering. The utility contribution is negative under four base world priors and positive under \(\mathrm{Beta}(1,3)\).
+- The positive shifts under the Gaussian and \(\mathrm{Beta}(1,3)\) base world priors parallel RSA's anti-exhaustive direction, but tempering, rather than the world state prior acting through RSA's speaker model, produces them here.
 - The mechanism is amplification. Relative to the tempered control,
   \[
   \varphi_S^\ast(\theta_u)-\varphi_S^\ast(0)=\frac{\theta_u}{2}B\varphi_u^\ast.
   \]
-  As \(|\theta_u|\) grows, the model doubles the control field's component in \(\operatorname{span}B\). Under the delta-like prior, doubling a negative width coordinate lowers both tails, including the all-region.
-- Under the delta read-out at the same lexical strength, the conjunction holds only for the delta-like prior. The diffuse priors' peaks move upward even when their normalized all-region mass falls. The change in read-out therefore preserves the central position result but narrows the conjunction from three priors to one.
+  As \(|\theta_u|\) grows, the network doubles the control field's component in \(\operatorname{span}B\). Under the delta-like base world prior, doubling a negative width coordinate lowers both tails, including the all-region.
+- Under the delta read-out at the same lexical strength, the conjunction holds only for the delta-like base world prior. The diffuse base world priors' peaks move upward even when their normalized all-region mass falls. The change in read-out therefore preserves the central position result but narrows the conjunction from three base world priors to one.
 
-### 4.1.5 Lexical strength by prior concentration
+### 4.1.5 Lexical strength by the concentration of the base world prior
 
-- On the \(11\times11\) grid over \((\alpha,\Lambda)\), the baseline has at least half its mass in the all-region in 77 cells. The network moves 15 of those below one half. The prior mode lies inside the all-cell in 66 cells, and the network moves 9 of those outside. The 9 are a subset of the 15, and the shift criterion holds in all 15 and all 9.
-- These conditioned counts identify cases in which the model changes a verdict that the baseline fails. They are also specific to \(Z=6\) and become empty from \(Z=7\) because any carried position criterion entails a shift.
+- On the \(11\times11\) grid over \((\alpha,\Lambda)\), the baseline has at least half its mass in the all-region in 77 cells. The network moves 15 of those below one half. The mode of the base world prior lies inside the all-cell in 66 cells, and the network moves 9 of those outside. The 9 are a subset of the 15, and the shift criterion holds in all 15 and all 9.
+- These conditioned counts identify cases in which the network changes a verdict that the baseline fails. They are also specific to \(Z=6\) and become empty from \(Z=7\) because any carried position criterion entails a shift.
 - Without conditioning on the baseline, the \(q\) conjunction holds in 33 of 121 cells. The band runs from \((\alpha,\Lambda)=(1,512)\) to \((128,2048)\).
-- The shift and position criteria have opposing lexical-strength floors. As the prior sharpens, the shift floor falls because more all-region mass is available to remove. The position floor rises because a stronger entry is required to overcome the prior. The floors cross between \(\alpha=8\) and \(16\), and the position criterion becomes unreachable on the evaluated grid by \(\alpha=256\).
+- The shift and position criteria have opposing lexical-strength floors. As the base world prior sharpens, the shift floor falls because more all-region mass is available to remove. The position floor rises because a stronger entry is required to overcome the base world prior. The floors cross between \(\alpha=8\) and \(16\), and the position criterion becomes unreachable on the evaluated grid by \(\alpha=256\).
 - The least \(\Lambda\) satisfying both criteria forms a V across \(\alpha\). Under the delta read-out, the conjunction holds in 13 cells rather than 33. The delta conjunction remains a subset of the \(q\) conjunction across the tested half-widths.
 - The override threshold is approximately
   \[
   \Lambda_{\mathrm{crit}}\approx\alpha\log(2n).
   \]
-  Lexical strength must therefore rise approximately linearly with prior concentration, with a slope determined by predicate granularity. Re-learning \(\theta_u^\ast\) increases the measured slope by 36–45 percent relative to the tempered control.
+  Lexical strength must therefore rise approximately linearly with the concentration of the base world prior, with a slope determined by predicate granularity. Re-learning \(\theta_u^\ast\) increases the measured slope by 36–45 percent relative to the tempered control.
 - The band is reached by increasing an unelicited lexical parameter, but the override law makes the required increase a prediction rather than an arbitrary adjustment.
 
 ### 4.1.6 Verdict threshold and integration cost
 
-- Under the delta-like prior at \(\Lambda=512\), the conjunction first holds at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses this value in one update.
+- Under the delta-like base world prior at \(\Lambda=512\), the conjunction first holds at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses this value in one update.
 - With the implemented tolerance, the slow flow halts at \(\theta_u=34.695\) after seven updates. The integrated dynamics satisfy both criteria there, with a required separation of 4,823.
 - The asymptotic value is \(\theta_u^\ast=1407.77\). An inference there would require approximately \(3.98\times10^8\) integration steps and a separation of \(7.9\times10^6\).
 - The implicature verdict therefore arrives much earlier than the parameter's asymptote. Later learning leaves the verdict unchanged while making each inference more expensive.
@@ -421,8 +467,8 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - **H1:** Predicates with unstable atomicity have weaker lexical strength. In the model, \(\Lambda\) depends on how stably the predicate fixes \(n\).
 - **H2:** Open-scale adjectives behave like *some*, whereas complete-scale adjectives behave like an endpoint plus *some* in the appropriate orientation.
 - Neither hypothesis is accepted or rejected. The comparison is conducted at one value of \(n\), and the architecture fixes both endpoints with one \(\theta_L\).
-- The open-scale half of H2 is not tested because the model has no independently inferred contextual threshold.
-- Each entry is paired with its kernel in the exposure ensemble. For the two absolute classes, this pairing coincides with the antonym used in the experiment, but the model does not make a general claim about antonymy.
+- The open-scale half of H2 is not tested because the architecture has no independently inferred contextual threshold.
+- Each entry is paired with its kernel in the exposure ensemble. For the two absolute classes, this pairing coincides with the antonym used in the experiment, but the architecture does not make a general claim about antonymy.
 
 ### 4.2.2 Matches
 
@@ -430,21 +476,21 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - The maximum class reaches \(R^2=0.993\) and places no upper bound on \(\Lambda\): every tested value from 6 to 2048 is within 0.005 of the best fit.
 - The minimum class requires a finite \(\Lambda\). Its fit peaks at \(R^2=0.434\), with the optimum bracketed between 32 and 48, and declines to 0.351 by \(\Lambda=2048\).
 - The maximum-class fit is unchanged across the tested half-widths. The minimum-class fit ranges from 0.397 to 0.434, and the pooled fit from 0.762 to 0.827.
-- For the minimum class, the literal listener reaches \(R^2=0.103\), the tempered control 0.227, and the full model 0.434. Tempering contributes 0.123 of the total improvement and the utility level contributes 0.207. For the maximum class, all three models score approximately 0.992–0.993, so the lexical entry alone accounts for the fit.
+- For the minimum class, the literal listener reaches \(R^2=0.103\), the tempered control 0.227, and the full network 0.434. Tempering contributes 0.123 of the total improvement and the utility level contributes 0.207. For the maximum class, all three score approximately 0.992–0.993, so the lexical entry alone accounts for the fit.
 - The image-type effect has the correct sign but a smaller magnitude than the observed effect.
 
 ### 4.2.3 Mismatches
 
-- The minimum-class profile remains poorly fit relative to the maximum class. Under shapes, the observed profile peaks at position 3 while the model peaks at position 5.
-- The model underestimates the image-type difference and the between-class contrast.
-- It moves belief farther from the elicited prior than participants do in both image conditions.
-- Pooled across classes, the full model does not improve on the tempered control: \(R^2=0.819\) versus 0.830.
+- The minimum-class profile remains poorly fit relative to the maximum class. Under shapes, the observed profile peaks at position 3 while the network peaks at position 5.
+- The architecture underestimates the image-type difference and the between-class contrast.
+- It moves belief farther from the elicited base world prior than participants do in both image conditions.
+- Pooled across classes, the full network does not improve on the tempered control: \(R^2=0.819\) versus 0.830.
 
 ### 4.2.4 Reach of the utility level
 
-- For an ensemble \(\{\chi,\ker\chi\}\), the lexical term cancels from the aggregate drive. The sign of \(\theta_u^\ast\) is therefore fixed by the prior and is independent of \(\Lambda\) and the current entry.
+- For an ensemble \(\{\chi,\ker\chi\}\), the lexical term cancels from the aggregate drive. The sign of \(\theta_u^\ast\) is therefore fixed by the base world prior and is independent of \(\Lambda\) and the current entry.
 - The sign has little effect on the belief because the settled field lies within \(4.9\times10^{-3}\) of the large-gain limit, which is the same from either sign.
-- Relative to the tempered control, the utility level displaces the minimum-class read-out by +0.92 for shapes and +1.17 for artefacts. The corresponding observed displacements are -0.04 and +0.84. The nearly constant model displacement is therefore insensitive to the experimental manipulation.
+- Relative to the tempered control, the utility level displaces the minimum-class read-out by +0.92 for shapes and +1.17 for artefacts. The corresponding observed displacements are -0.04 and +0.84. The architecture's nearly constant displacement is therefore insensitive to the experimental manipulation.
 - At \(n=4\), the maximum- and minimum-standard entries have identical tilt and differ only in the even width coordinate. This parity relation, rather than a fitted trend, links complete-scale orientation to the utility basis.
 
 ---
@@ -480,24 +526,25 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 ### Secondary motivation: consistent strengthening
 
-- Across the concentration plane, increasing prior concentration lowers the shift floor but raises the position floor. A drain keyed to an alternative rather than to prior mass could reduce the first without increasing the second. This is an inference from the measured floors, not a result from an implemented alternatives level.
-- The working conjecture is model-relative: consistent shift is what the present architecture cannot supply and an alternatives level might supply. One architecture cannot establish that within-trial competition is necessary in general.
+- Across the concentration plane, increasing the concentration of the base world prior lowers the shift floor but raises the position floor. A drain keyed to an alternative rather than to the base world prior's mass could reduce the first without increasing the second. This is an inference from the measured floors, not a result from an implemented alternatives level.
+- The working conjecture is relative to the present architecture: consistent shift is what the present architecture cannot supply and an alternatives level might supply. One architecture cannot establish that within-trial competition is necessary in general.
 - Position is the result the present architecture comes closest to supplying because the settled field already determines a mode, subject to the additional operation of locating its peak. Shift compares two normalized distributions against a constructed literal baseline and therefore requires more machinery.
-- The literal listener cannot be directly observed as a behavioural condition. It is computed from an elicited prior and stipulated semantics in every account that uses it. Empirical claims about strengthening are therefore relative to those assumptions.
+- The literal listener cannot be directly observed as a behavioural condition. It is computed from an elicited world state prior and stipulated semantics in every account that uses it. Empirical claims about strengthening are therefore relative to those assumptions.
 
 ### Status of the present gain
 
 - The learned gain \(\theta_u^\ast\) depends on the exposure ensemble, but it is shared across trials and consulted identically for each current utterance. Any implicature produced through this route is conventionalized across exposure rather than computed through current alternatives.
-- Within a trial, the lexical field depends only on the observed utterance, the utility level reaches the belief only through \(\varphi_u\), and the objective contains no unobserved utterance. These facts establish the absence of explicit within-trial competition in the model, not in human processing.
+- Within a trial, the lexical field depends only on the observed utterance, the utility level reaches the belief only through \(\varphi_u\), and the objective contains no unobserved utterance. These facts establish the absence of explicit within-trial competition in the present architecture, not in human processing.
 
 ## 5.2 Interpretation of the scale-class comparison
 
 - No position is taken on H1. The comparison uses one value of \(n\), so the quantity H1 concerns does not vary across classes. It also depends on architectural commitments that a later phase may revise.
 - The maximum-class result establishes only a lower bound on \(\Lambda\). It does not independently show that the threshold is anchored at an endpoint.
 - The current interpretation is that the utility level's nearly constant displacement contributes to the minimum-class misfit. It overshoots the observed displacement by 0.97 for shapes and 0.32 for artefacts. This is a qualified causal judgement about the present implementation, not an established result.
-- The broader value of the comparison is architectural. Xiang et al. argue that Bayesian reasoning must be combined with semantic threshold conventions; the present model already combines a fixed semantic threshold \(\theta_L\) with free-energy inference.
+- The broader value of the comparison is architectural. Xiang et al. argue that Bayesian reasoning must be combined with semantic threshold conventions; the present architecture already combines a fixed semantic threshold \(\theta_L\) with free-energy inference.
 - The fitted \(\Lambda\), stipulated \(n=4\), and default-grid half-width limit the inference. A grid search brackets an optimum rather than locating it exactly.
 - A possible next phase would separate the lexical threshold from an alternatives-level threshold, using \(\theta_L\) for one endpoint and \(\theta_A\) for the other. This is a design intuition, not a derived commitment.
+- In the present implementation the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\): one \(\theta_L\) fixes both endpoints, and the reflection \(s\mapsto1-s\) leaves the architecture unchanged. That symmetry is a consequence of the present implementation and need not survive a next phase in which \(\theta_L\) and \(\theta_A\) fix the two endpoints separately.
 
 ## 5.3 Realizability, halting, and plausibility
 
@@ -506,24 +553,24 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - The implementation halts when the update magnitude falls below a tolerance. This rule is locally readable by the slow unit, but the chosen tolerance is ad hoc. This paper therefore proposes tolerance-based halting as a direction rather than a commitment.
 - The fast loop's tolerance is keyed to the global spectral quantity \(\lambda_{\max}(H)\), which creates an unresolved locality problem. The slow rule \(|\Delta\theta_u|<\mathrm{tol}\) does not share that problem.
 - Bogacz's setting has no analogous halting problem because parameters receive nonidentical observations and need not converge. Batching a uniform ensemble makes the present flow monotonic and creates the issue.
-- The implicature verdict arrives early, whereas commitment 7 makes later inference increasingly expensive. The model reports \(\theta_u^\ast\) because the asymptote is tolerance-free, not because the dynamics reach it.
+- The implicature verdict arrives early, whereas commitment 7 makes later inference increasingly expensive. This paper reports \(\theta_u^\ast\) because the asymptote is tolerance-free, not because the dynamics reach it.
 - The empirical plausibility cost lies in the required timescale separation and the resulting integration steps. An alternatives level would need either a reachable slow optimum or a verdict that does not depend on an increasingly costly gain.
 
 ## 5.4 Cost in the dynamics
 
-- Neo-Gricean pragmatics, Relevance Theory, and RSA all assign a role to cost. The relevant question here is what cost could mean inside the model's dynamics.
+- Neo-Gricean pragmatics, Relevance Theory, and RSA all assign a role to cost. The relevant question here is what cost could mean inside the architecture's dynamics.
 - The true cost is a functional of the completed trajectory. Given the start, dynamics, and stopping rule, an external analyst can compute it in advance, but the network contains no mechanism that computes or reads that cost while inference is running.
 - Making the present state depend on the completed trajectory would require an anticipated future state. The system contains no such anticipatory mechanism.
 - A cost term inserted into the dynamics is therefore a proxy rather than the true cost of the modified system, except at a fixed point satisfying \(C=\mathrm{cost}(\text{dynamics given }C)\).
 - Two proxy forms are available but unimplemented. A configuration-level proxy such as \(\kappa(H)=\theta_u^2+2\) is fixed before inference. A cross-trial proxy could feed the realized cost of completed inferences into the slow timescale, provided that a halting signal is available.
-- Bounded optimality and resource-rational analysis optimize a process against externally represented costs. They do not show that a running process computes its own completed cost.
+- Bounded optimality and resource-rational analysis optimize a computation against externally represented costs. They do not show that a running computation computes its own completed cost.
 
 ## 5.5 What the algorithm specifies
 
 - A computational goal does not settle which variables are represented or how they are read. The normalized distribution \(q\) and the delta over \((\varphi_S,\varphi_u)\) concern different variables and impose different operations.
 - A computational goal fixes the optimum but not the time required to approach it. The gap between the early verdict and the costly asymptote is therefore algorithmic.
-- A computational goal specifies no running process and hence no stopping condition. Halting becomes a question only once an algorithm is supplied.
-- Resource-rational analysis does not contradict this point. It incorporates process costs only by specifying a process to be priced.
+- A computational goal specifies no running computation and hence no stopping condition. Halting becomes a question only once an algorithm is supplied.
+- Resource-rational analysis does not contradict this point. It incorporates the costs of a computation only by specifying a computation to be priced.
 
 ## 5.6 Limitations
 
@@ -543,18 +590,11 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 ### Architectural limits
 
 - Convergence is global for \((\varphi_S,\varphi_u)\) at fixed \(\theta_u\), but only local convergence to a stationary point is guaranteed for the reduced slow objective.
-- The linear-Gaussian construction makes the recurrent dynamics testable but also makes them an implementation claim rather than a computational necessity.
+- The linear-Gaussian design makes the recurrent dynamics testable but also makes them an implementation claim rather than a computational necessity.
 - The relay restores local plasticity at the cost of an additional timescale.
 - The choice \(m=2\) is motivated by independent tilt and width coordinates; its sufficiency is not established.
 - The architecture is not compatible with multidimensional semantics and sharp lexical boundaries in its current form.
-- The model does not learn \(\Lambda\), \(\theta_L\), \(B\), \(\mu_u\), or the inventory.
-
-### Stipulations
-
-- Exposure is uniform. Nonuniform exposure is a prediction for future work, not a tested condition.
-- Each inventory is assumed to contain an entry and its kernel. The quantifier inventory contains *some* and *no* as a complementary pair, while *all* is an additional unpaired member.
-- Exact zero is unrepresentable at finite granularity; *no* means below the resolution limit.
-- The reflected O-corner is equally representable in the current implementation, but this symmetry need not survive a future asymmetric alternatives level.
+- The architecture does not learn \(\Lambda\), \(\theta_L\), \(B\), \(\mu_u\), or the inventory.
 
 ### Open read-out question
 
@@ -575,7 +615,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 1. **Locality structures the architecture.** It motivates local error-driven inference, creates the relay problem at \(m>1\), and supports the proposal for binary branching at one dimension per alternatives level.
 2. **Scalar resolution is jointly settled after the lexical entry is clamped.** The situation and utility states reach one jointly determined optimum rather than forming a literal interpretation that is subsequently revised. The model does not yet resolve how the lexical entry itself should be divided between semantics and pragmatics.
-3. **Scalar implicature does not require explicit within-trial competition in this implementation.** Where the delta-like prior initially favours *all* in both mass and mode, the utility level moves the normalized mass below one half and the peak outside the all-cell. The effect arises by amplifying the observed entry's projection under a gain learned from prior exposure. Strengthening accompanies every baseline-conditioned position change but is not consistent across priors or read-outs.
+3. **Scalar implicature does not require explicit within-trial competition in this implementation.** Where the delta-like base world prior initially favours *all* in both mass and mode, the utility level moves the normalized mass below one half and the peak outside the all-cell. The effect arises by amplifying the observed entry's projection under a gain learned from earlier exposure. Strengthening accompanies every baseline-conditioned position change but is not consistent across base world priors or read-outs.
 4. **Complete-scale orientation is linked to the utility basis.** At \(n=4\), the two absolute entries differ only on the even width coordinate. The maximum class is fit by a hard entry, whereas the minimum class requires finite lexical strength and remains poorly fit.
 5. **The proposed alternatives level is a next-step specification.** Its primary motivation is a conditional complexity and locality saving; its secondary motivation is the conjecture that an explicit alternative could supply consistent shift. Its algebra and empirical consequences remain to be developed.
 

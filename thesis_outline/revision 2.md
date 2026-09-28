@@ -2582,3 +2582,126 @@ rounds (the user, Q28, R2-49).
 - **All questions of this round are answered.** The round is fully specified and awaits the user's
   word to apply (outline Section 3, 5.2 and 5.6, with L6; main.ipynb S3-9, S3-10, S3-11;
   appendix_E.ipynb's E.1 sentence).
+
+### 13.5 Application log (2026-09-28)
+
+Applied at the user's word ("apply and commit"). Checkpoint: **01025fc** (the specification committed
+first, `agent/agent.md` §4.2 step 3).
+
+- **Outline, Section 3** rewritten from S3-0 to S3-6 as specified, with R2-41 to R2-51 folded in; ten
+  footnotes at the end of Section 3 (`[^sigma]` … `[^q]`), each "cf. Bogacz (2017, §…)" (R2-42).
+  Placed: K1, K2, K3, K4, K5, K6, K7, K8, K9, K10, K11, K13, K14, K17 (i) and (ii), K18. Waiting:
+  K12, K15, K16, K19 (R2-49).
+- **Agent choices at application** (to confirm): (1) 3.2's softened-\(\log L_0\) sentence cites text cell 4 Part B for the \(\Lambda\to\infty\)
+  limit, and its RSA comparison cites Part C for the literal listener; (2) the
+  \(\theta_u(0)=0\) sentence and K9's learning-rate sentence sit in 3.4, K9's joint-settlement bullet
+  after the stiffness bullet; (3) 3.4's exposure sentence keeps the removed 5.6 entry's second
+  clause, as "A non-uniform exposure would move \(\theta_u^\ast\); how far is not tested (appendix
+  B)"; (4) 3.5's first bullet drops "Use" for the declarative form required by S3-R3.
+- **Outline, Section 5**: 5.6 *Stipulations* removed with no pointer (R2-45); the O corner appended to
+  5.2 as specified (S3-7).
+- **L6** (no bare "prior", Sections 3–6): 25 sites in Sections 4–6 qualified as "base world prior(s)",
+  "the world state prior acting through RSA's speaker model" (4.1.4), "an elicited world state prior"
+  (Section 5, the literal-listener bullet), and "earlier exposure" for "prior exposure" (6, item 3). No bare
+  "prior" remains in Sections 3–6 (checked by script).
+- **L3** (the four terms after the footnote, Sections 4–6): 23 sites. "The model" becomes "the
+  architecture" where the present, specified architecture is meant, "the network" where a run of it
+  is (4.1.4, 4.1.5), and "the full network" beside the literal listener and the tempered control
+  (4.2); "The model reports \(\theta_u^\ast\)" becomes "This paper reports"; the generic "process" in
+  5.3–5.5 becomes "computation" (L3's note on "a running process"); "the linear-Gaussian construction"
+  (5.6) becomes "design". **Kept as "the model"**, in the defined sense of the proposal as a whole: H1's
+  "In the model, \(\Lambda\) depends on how stably the predicate fixes \(n\)" (4.2.1) and Section 6
+  item 2's "The model does not yet resolve how the lexical entry itself should be divided".
+- **main.ipynb** (markdown only; no code cell, no re-execution): S3-9, appendix A reordered (the
+  Voronoi condition stated as the stipulation, Eq. A5 derived); S3-10, appendix B *Locality* gains
+  "A free matrix is local, but not identified"; S3-11, text cell 3 §1's two sentences on Eq. (1).
+  **appendix_E.ipynb** E.1 gains one sentence pointing to appendix B for the scalar gain.
+- **agent/decisions.md**: A4's evidence (the derivation now in appendix B), A8's finding (reordering
+  applied), I6's coordinate status and reason (agent, confirmed by user).
+
+**The old Section 3, verbatim (outline at 01025fc, lines 270–341).**
+
+````markdown
+# 3. Proposed architecture
+
+## Section strategy: determinacy
+
+- When Bogacz's construction permits several choices, the model selects the option that makes its predictions determinate from the configuration rather than from initialization, integration path, learning history, or an arbitrary stopping time.
+- This preference is methodological, not empirical. This paper does not claim that the selected options are uniquely correct. Results remain conditional on them, and competing choices are identified as future comparisons.
+- Three choices implement the strategy:
+  1. Linear-Gaussian mappings yield a unique fixed point in closed form at fixed \(\theta_u\).
+  2. A field-valued situation level keeps the mappings affine. Linearity yields concavity, and concavity yields a unique fixed point and closed-form solution.
+  3. Results are reported at the asymptotic parameter \(\theta_u^\ast\), which is fixed by the configuration and does not depend on a stopping tolerance.
+- The resulting costs are explicit: the model represents a value at every grid node, requires increasingly separated timescales as \(\theta_u\) grows, needs a relay for local learning at \(m>1\), and lacks a principled halting rule for the slow flow.
+
+## 3.1 Design requirements
+
+1. The world state is a proportion on a dense scale and must be represented as a field rather than a finite category.
+2. World knowledge must constrain interpretation without making lexical meaning indefeasible.
+3. Computation and plasticity must satisfy Bogacz's locality conditions.
+4. The stationary point must be available in closed form so that recurrent dynamics can be tested rather than assumed to converge.
+
+## 3.2 Continuous state and soft lexical field
+
+- Represent the world state as \(s\in(0,1)\) in logit coordinates, \(\zeta=\operatorname{logit}(s)\). A quadrature grid approximates integrals over \(\zeta\).
+- Distinguish the grid parameters. The node count \(K\) controls numerical resolution and converges under refinement. The half-width \(Z\) truncates the state space and has no analogous convergence target.
+- Associate each utterance \(y\) with an exclusion set \(E_y\). Its lexical field is \(\varphi_L=\Lambda\chi_y\), where \(\chi_y\) indicates the excluded region and \(\Lambda\) controls lexical strength.
+- Exclusion coding maps a tautological entry to zero, so “no lexical information” and “no lexical field” coincide.
+- Let \(\ell_0=\log p_0\) denote the log prior on the grid. The field \(\ell_0-\Lambda\chi_y\) is a softened version of \(\log L_0\), up to normalization. As \(\Lambda\to\infty\), the soft lexical penalty approaches a hard truth-conditional constraint.
+- Finite \(\Lambda\) makes the lexicon defeasible. A sufficiently concentrated prior may override the entry.
+- The architecture places the prior in \(g_L(\varphi_S)=\ell_0-\varphi_S\), so prior and entry meet in one lexical residual. This placement is a commitment rather than a consequence of locality. It is preferred because the contest is represented by one error unit, it makes the prior and lexical strength explicit counterforces, and it allows the network to reach the literal-listener field when the utility prediction is removed.
+
+## 3.3 Prediction chain and semantic threshold
+
+- The prediction chain is
+  \[
+  y\leftarrow\varphi_L\leftarrow\varphi_S\leftarrow\varphi_u\leftarrow1.
+  \]
+  The utterance clamps \(\varphi_L\), so the utterance-level error is zero. If \(\varphi_L\) were inferred, the utterance-level weight would become learnable.
+- The lexical threshold \(\theta_L\) has a semantic interpretation. Setting \(\varsigma(-\theta_L)=1/(2n)\) gives \(\theta_L=\log(2n-1)\), where \(n\) is the number of atoms or distinguishable steps resolved by the predicate.
+- The utility level predicts the situation field through \(g_S(\varphi_u)=\theta_uB\varphi_u\). The prior does not enter this map.
+- Require \(\mu_u\neq0\). Otherwise, the terminal contribution vanishes and \(\theta_u\) becomes unidentifiable.
+- The utility level reads
+  \[
+  c_y=B^{\mathsf T}W(\ell_0-\varphi_L),
+  \]
+  a linear projection of the softened \(\log L_0\). The projection is invariant to the constant component, but the full model is not.
+
+## 3.4 Dynamics, convergence, and locality
+
+- Error units relax towards residuals, state units ascend \(\mathcal F\), and \(\theta_u\) follows the slow learning rule.
+- Keep four results distinct: the state objective has a unique optimum; ascent follows when errors equal their residuals; the fast subsystem converges at every admissible separation; and monotonic ascent under the implemented start is measured rather than proved.
+- At fixed \(\theta_u\), \(\mathcal F\) is strictly concave in \((\varphi_S,\varphi_u)\) for every \(\Lambda\), basis \(B\), and utility dimension \(m\). The closed forms therefore identify the global solution.
+- The lexical field does not enter the Hessian, so convergence does not depend on the entry's shape.
+- The stiffness ratio grows as \(\theta_u^2\). Strict concavity guarantees the destination, but conditioning determines the cost of reaching it.
+- The shared scalar \(\theta_u\) creates a locality problem when \(m>1\), because the plasticity rule would otherwise require a synapse to read activity from other utility units. Appendix E's relay moves this sum into one dendrite. The sum is relocated, not eliminated.
+
+## 3.5 Utility basis: tilt and width
+
+- Use \(m=2\) so that tilt and width occupy independent coordinates. Separation alone could use one dimension, but it would combine the two effects.
+- The odd basis vector is a monotone ramp that moves log-density between endpoints. It represents tilt.
+- The even basis vector raises both tails relative to the centre. It represents width and therefore controls movement between central and extreme interpretations.
+- The necessity of two dimensions holds only for definite-parity bases containing three utterances at one level. It does not show that every separating architecture requires \(m=2\).
+
+## 3.6 Two read-outs
+
+- The settled state is the pair \(x^\ast=(\varphi_S^\ast,\varphi_u^\ast)\). Two read-outs are available.
+- **Delta read-out.** The approximate posterior over field configurations is a point mass at \(x^\ast\). This read-out requires no normalization and is local, but it supplies no probability mass over regions of the world scale. Its nearest scalar statistic is the Voronoi cell containing the peak of \(\varphi_S^\ast\).
+- **Normalized read-out.** Define \(q(\zeta)\propto e^{\varphi_S^\ast(\zeta)}\). This supplies masses and expectations and permits comparison with RSA. It requires exponentiation at every node and a normalization across the grid, neither of which is part of the model's dynamics or locally available to one unit.
+- Both read-outs share the same mode because exponentiation and normalization preserve the position of the maximum. They differ in their sensitivity to tempering: halving \(\varphi_S\) changes normalized masses but not the mode.
+- This paper treats the delta read-out as the better-motivated read-out of the architecture because it is the object the dynamics settle to and avoids a global normalization that the network never performs.
+- The evaluation nevertheless states its mass-based criterion on \(q\) for comparability with probabilistic accounts. Results from both read-outs are reported. Agreement between them does not make either result stronger, and disagreement does not make one a correction of the other.
+
+---
+````
+
+**The removed Section 5.6 *Stipulations*, verbatim.**
+
+````markdown
+### Stipulations
+
+- Exposure is uniform. Nonuniform exposure is a prediction for future work, not a tested condition.
+- Each inventory is assumed to contain an entry and its kernel. The quantifier inventory contains *some* and *no* as a complementary pair, while *all* is an additional unpaired member.
+- Exact zero is unrepresentable at finite granularity; *no* means below the resolution limit.
+- The reflected O-corner is equally representable in the current implementation, but this symmetry need not survive a future asymmetric alternatives level.
+````
