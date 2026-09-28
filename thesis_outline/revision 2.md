@@ -15,9 +15,9 @@ revision of Sections 3–6 is a later round.
 | §2 Composition guide | CG1–CG5 | **Applied 2026-09-27** to `agent/composition guide.md` (the only file this round has changed) |
 | §3 Section 0, Introduction | IN1–IN5 | **Applied 2026-09-27** (§11) |
 | §4 Section 1 | S1-1–S1-9 | **Applied 2026-09-27** (§11) |
-| §5 Section 2 | S2-0–S2-6 | S2-6 approved (R2-2–R2-5); the rest specified, awaiting approval. User ruling R2-1 (2026-09-27): the background is faithful to the literature; divergences go to Section 3 |
-| §6 Pointers | P1 | Specified; applied after §§3–5, re-checked after Section 3's round |
-| §7 Language sweep | L1–L5 | L4 approved (R2-5); L5 is the user's rule (R2-7); the rest specified. Applied last. User ruling R2-2 (2026-09-27): the four terms are qualified before the footnote (L4) |
+| §5 Section 2 | S2-0–S2-6 | **Applied 2026-09-27** (§11) |
+| §6 Pointers | P1 | **Applied 2026-09-27** with Sections 0–2; pointers into Section 3 to be re-checked in Section 3's round |
+| §7 Language sweep | L1–L5 | L1, L2, L4, L5 **applied 2026-09-27** across the outline body; **L3 deferred** to Section 3's round (the four terms after the footnote, in Sections 3–6) |
 | §8 Section 3 intake | — | Holding list for content moved out of Section 2 |
 | §9 Questions for the user | Q1–Q18 | All answered, 2026-09-27 |
 | §10 Rulings | R2-1–R2-29 | Index of the user's rulings; R2-6 applied |
@@ -1245,13 +1245,89 @@ repeats content Section 3 already has, it is merged there rather than added agai
 
 ### 8.1 Verbatim text of lines leaving Sections 0–2 (baseline 7ecc834)
 
-The intake table above abridges; the text as it stood is kept here so that nothing moved is lost. Section 2's lines are added when Section 2 is applied.
+The intake table above abridges; the text as it stood is kept here so that nothing moved is lost. Section 2's lines follow the list, in full.
 
 - **Line 118** → K15 (second sentence only): Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024). The present model can encode exposure across trials in a learned weight but cannot encode contextual relevance within a trial.
 - **Line 119** → K12: Levinson's (2000) default generalized conversational implicatures are the nearest precedent for an inference that is not recomputed from scratch. They still differ from the present proposal because they remain keyed to an alternative set at the utterance and defeasible within the trial.
 - **Line 128** → K18 (to be rewritten there): Quantifiers and gradable adjectives both organize meanings over scales. This common structure motivates a continuous state representation rather than a finite set of categories.
 - **Line 134** → deleted (S1-6): None of these approaches tests whether an explicit alternative set is required for the effect, what algorithm fixes the scale's structure, or whether the standard two-stage division is appropriate.
 - **Line 135** → deleted (S1-6): Predictive coding provides an explicit implementation constraint under which the prior and lexical entry can compete in one density and downstream representations can settle jointly.
+
+**Section 2 as it stood (baseline lines 139–209), verbatim.** Its destinations are the S2-0 map; the lines bound for Section 3 are K1–K11.
+
+````markdown
+# 2. Predictive coding and the constraint that structures the model
+
+## 2.1 Free energy, generative models, and model inversion
+
+- The free-energy principle provides a variational account of how an adaptive system may maintain a generative model and infer hidden causes of observations. Predictive coding is one proposed process implementation (Friston, 2008, 2010; Bogacz, 2017).
+- Define the observation \(u\), hidden cause \(s\), prior \(p(s)\), likelihood \(p(u\mid s)\), and posterior \(p(s\mid u)\). A generative model describes how hidden causes produce observations; perception inverts that mapping.
+- In the proposal, the world state is latent, the utterance is observed, and interpretation consists of listener-side model inversion. This bidirectional inference should not be equated with RSA's recursive social reasoning.
+- The dissertation makes a free-energy-normative claim and a predictive-coding-style algorithmic claim. It does not generally claim that a particular neural circuit implements the model. Appendix E's relay is the limited exception.
+- The free-energy principle constrains inference and learning but does not provide lexical semantics, scalar alternatives, or communicative goals.
+
+## 2.2 Three commitments of the canonical framework
+
+| Commitment | Content | Role in the dissertation |
+|---|---|---|
+| **Unified objective** | Perception and learning minimize one variational free-energy functional. | It places state inference and parameter learning under one objective and makes the model's concavity and closed forms theoretically meaningful. |
+| **Local computation and plasticity** | Units use their afferents, and synapses use the activities they connect. | It is the model's main design constraint and the answer to the first dissertation question. |
+| **Gaussian machinery** | Densities are Gaussian or treated under a Laplace approximation. | It yields linear, precision-weighted errors and a quadratic objective. The model inherits this machinery while fixing all variances at one. |
+
+- These commitments are methodological, not established facts about cortex. Canonical models differ in how strictly they satisfy locality, and no independent evidence establishes Gaussian cortical representations.
+- Bogacz adds a further approximation: the posterior over hidden variables is represented by a delta at its most likely value. This is not a consequence of Gaussianity. A Laplace approximation can retain both a mode and covariance.
+- Keep three objects distinct: the posterior over field configurations, the delta approximation at the settled field configuration, and the normalized read-out \(q(\zeta)\) over the world coordinate.
+
+## 2.3 Variational free energy
+
+- Present both standard decompositions:
+  \[
+  \mathcal F(q)=D_{KL}[q(v)\|p(v)]-\mathbb E_q[\log p(u\mid v)],
+  \]
+  \[
+  \mathcal F(q)=D_{KL}[q(v)\|p(v\mid u)]-\log p(u).
+  \]
+  Free energy therefore upper-bounds surprisal.
+- Clarify the sign convention. This background quantity is minimized; Bogacz and the implementation use its negative, also denoted \(\mathcal F\), and maximize it.
+- Distinguish prediction error, surprisal, and variational free energy. Prediction error is a mismatch; surprisal is \(-\log p(u)\); free energy is an optimizable bound on surprisal.
+- The hidden state is the pair of fields \(x=(\varphi_S,\varphi_u)\). The situation field \(\varphi_S\) is sampled on a fixed quadrature grid over \(\zeta=\operatorname{logit}(s)\). The grid approximates an integral over \(\zeta\); it does not turn the hidden state into a categorical variable.
+- In a small state space, exact Bayesian computation would be possible. The variational formulation is used because it defines explicit recurrent dynamics whose implementation properties can be tested.
+
+## 2.4 Local, error-driven message passing
+
+- Higher levels send predictions downward through generative mappings. Lower levels compute prediction errors, and precision-weighted errors travel upward to update latent-state estimates.
+- Locality is imposed before the architecture is built. It determines which messages and plasticity rules are admissible.
+- The model follows Whittington and Bogacz's standard of local Hebbian plasticity. The broader literature contains canonical models on both sides of the locality constraint, which shows that locality is a substantive choice rather than a definitional property of predictive coding.
+- The utility basis has two dimensions for tilt and width. At more than one utility dimension, a shared scalar weight is not locally learnable without additional machinery. Appendix E restores locality with a relay that sums the utility profiles in one dendrite, at the cost of another timescale.
+- This pressure motivates the binary cascade proposed in Section 5.1. One complementary opposition per level requires only one utility dimension and therefore avoids the relay.
+- Bogacz's model has no separate read-out stage. His state-unit activities are the represented quantities. A normalized posterior would require a global integral or sum; whether a read-out must itself satisfy locality remains open.
+- Circuit-level proposals associate feedforward and feedback pathways with error and prediction signals, but the dissertation does not adopt those circuit identifications.
+
+## 2.5 Excluded machinery
+
+- Predictive-coding models commonly use precision weighting to modulate the influence of priors and errors. The present architecture does not. Every variance is fixed at one, so there is no precision learning.
+- This restriction narrows the model and avoids one source of post hoc flexibility. It does not resolve the broader concern that predictive-coding models can be made overly accommodating through unconstrained precision and population assignments.
+
+## 2.6 Timescales, recurrence, and joint settlement
+
+- The model assumes
+  \[
+  \tau_\varepsilon\le \frac{\tau_\varphi}{4\lambda_{\max}(H)}\ll \tau_\varphi\ll \tau_\theta.
+  \]
+  Error units relax toward residuals, state units ascend the objective, and the slow parameter follows its learning rule.
+- The critical-damping bound is a commitment of this architecture, not Bogacz's. It tightens as \(\theta_u^2\) and secures monotonic ascent under the implemented initial conditions, not convergence by itself.
+- The learning rate is the ratio \(\tau_\varphi/\tau_\theta\). The model does not introduce a separate step-size parameter, although the ratio performs the same function.
+- Learning begins at \(\theta_u(0)=0\), where the network equals the tempered control. This makes the reported utility effects displacements from a state the model passes through.
+- Predictions descend and errors ascend, but bidirectionality alone does not rule out staged processing. The stronger result is joint settlement: given the clamped lexical field, \(\varphi_S\) and \(\varphi_u\) are inferred together as the unique maximizer of an objective strictly concave in both.
+- Concavity ensures a unique solution but does not prove that no staged algorithm could reach the same solution. The claim concerns how this architecture computes the interpretation.
+
+## 2.7 Limits of the framework and the level of the claim
+
+- Predictive coding and the free-energy principle are influential but contested frameworks rather than established descriptions of cortical computation.
+- The negative-firing-rate problem illustrates the gap between an algorithmic error signal and a neural circuit. Gaussian subtraction produces signed errors, whereas spiking neurons cannot represent negative firing rates directly. Proposed solutions use separate signed populations or alternative normalization schemes.
+- Connectome-scale evidence does not bridge this gap for language. Existing synapse-resolved connectomes do not cover a system known to implement scalar implicature or vagueness resolution.
+- The model is therefore presented as an algorithmic predictive-coding architecture. Appendix E's relay is a limited circuit-level proposal. The model's substantive commitments include the continuous log-odds coordinate, exclusion-set lexical representation, utility as the final level, unit variances, and a two-dimensional utility basis.
+````
 
 ---
 
@@ -1372,3 +1448,31 @@ L1's list were fixed on the way (*artefacts*, *judgements*, §1.7); L1's full sw
    precedes the formal definition of \(\mathsf{Exh}\); the question, the position (S1-2) and the
    context-set comparison (S1-8) follow the property bullet (baseline line 102) and precede the
    empirical record.
+| 2026-09-27 | **Section 2** (S2-0 to S2-6, S2-4a), then **L1** and **L5** across the whole outline body | see git log | Checks below |
+
+**Checks run on the Section 2 application.** Old Section 2 (baseline lines 139–209) is archived verbatim
+in §8.1; every line of it has the destination the S2-0 map gives it. Bogacz's equation and section
+numbers cited in Section 2.2 were checked against `agent/Bogacz_2017_Free_Energy_Tutorial.md`
+(Eqs. 1–3, 6–14, 15–21, 22–29, 30–35, 57–66; §1's two constraints and its note on Rao and Ballard and
+on Friston, 2005; §2's remark on negative light intensities; §3's "complicated shape").
+
+**What Section 2.2 carries of S2-2's breakage points.** Only what reads off Bogacz's text: point 1
+in full (Eqs. 7–11), and the anchored halves of points 2–4 (Eq. 7's normalizers; the variance rules'
+derivation; the delta keeping a mode). The three claims the spec marked "source it or cut it" (the
+non-locality of a mean-dependent normalizer, the Hebbian form failing for other families, the mode
+and mean of a skewed posterior) are **cut**, pending a source (R2-1).
+
+**L1 and L5 across the outline body (Sections 0–6; the reference list untouched).** L1: *artefacts*
+(×2), *behaviour*, *behavioural*, *favours*, *judgement(s)* (×5), *neighbour*, *neighbouring*, and,
+beyond L1's list (agent choice, pending), *towards* (×2) for *toward*. L5: the five remaining
+"dissertation" sentences in Sections 3–5 now say "this paper"; the file's title is unchanged (L5).
+
+**Agent choices made at application, pending the user's check:**
+
+1. **Section 2.2 is written as ten numbered steps** following Bogacz's order, with the
+   decompositions, sign convention, distinctions, delta note and read-out note after them, and the
+   Gaussian assumption last.
+2. **The terms footnote** (`[^terms]`) is attached to the last sentence of Section 2.5, the end of
+   Section 2.
+3. **Every new citation** outside the three PDFs in `agent/` carries a visible **[verify]** (§1.6 as
+   amended); none has entered the reference list.

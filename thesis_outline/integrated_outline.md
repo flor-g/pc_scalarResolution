@@ -187,31 +187,34 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 ---
 
-# 2. Predictive coding and the constraint that structures the model
+# 2. Predictive coding under the free-energy principle: foundations, development, and evidence
 
-## 2.1 Free energy, generative models, and model inversion
+## 2.1 The Gaussian density and the Bayesian brain hypothesis
 
-- The free-energy principle provides a variational account of how an adaptive system may maintain a generative model and infer hidden causes of observations. Predictive coding is one proposed process implementation (Friston, 2008, 2010; Bogacz, 2017).
-- Define the observation \(u\), hidden cause \(s\), prior \(p(s)\), likelihood \(p(u\mid s)\), and posterior \(p(s\mid u)\). A generative model describes how hidden causes produce observations; perception inverts that mapping.
-- In the proposal, the world state is latent, the utterance is observed, and interpretation consists of listener-side model inversion. This bidirectional inference should not be equated with RSA's recursive social reasoning.
-- The dissertation makes a free-energy-normative claim and a predictive-coding-style algorithmic claim. It does not generally claim that a particular neural circuit implements the model. Appendix E's relay is the limited exception.
-- The free-energy principle constrains inference and learning but does not provide lexical semantics, scalar alternatives, or communicative goals.
+- Define the univariate Gaussian density,
+  \[
+  f(x;\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\Big\{-\frac{(x-\mu)^2}{2\sigma^2}\Big\},
+  \]
+  with mean \(\mu\) and variance \(\sigma^2>0\). Bogacz (2017) writes it \(f(x;\mu,\Sigma)\) (his Eq. 2).
+- State the space it lives in. Its support is the whole real line \(\mathbb R\), and its parameters range over \(\mathbb R\times\mathbb R_{>0}\). Bogacz remarks on the support himself: a normal density for light intensity includes negative numbers, and he keeps it for simplicity (Bogacz, 2017, §2).
+- Describe the family as a whole. The univariate Gaussians form a two-parameter exponential family, with natural parameters \((\mu/\sigma^2,\,-1/(2\sigma^2))\) and sufficient statistics \((x,x^2)\). Taken as a space in its own right, the family is the half-plane of pairs \((\mu,\sigma)\) with \(\sigma>0\); under the Fisher information metric it is a space of constant negative curvature, a hyperbolic plane (Amari & Nagaoka, 2000 [verify]; Amari, 2016 [verify]).
+- Note that the log-density is quadratic in \(x\). This is the property on which Section 2.2 turns.
+- Present the Bayesian brain hypothesis: perception as probabilistic inference, in which the brain represents uncertainty and combines a prior with a likelihood (Knill & Pouget, 2004 [verify]; Doya et al., 2007 [verify]; Friston, 2010). Aitchison and Lengyel (2017) separate the hypothesis from predictive coding: Bayesian inference does not require predictive coding, and predictive coding does not require Bayesian inference. That separation is why the construction of Section 2.2 has to be set out on its own terms.
 
-## 2.2 Three commitments of the canonical framework
+## 2.2 Bogacz's construction in one dimension
 
-| Commitment | Content | Role in the dissertation |
-|---|---|---|
-| **Unified objective** | Perception and learning minimize one variational free-energy functional. | It places state inference and parameter learning under one objective and makes the model's concavity and closed forms theoretically meaningful. |
-| **Local computation and plasticity** | Units use their afferents, and synapses use the activities they connect. | It is the model's main design constraint and the answer to the first dissertation question. |
-| **Gaussian machinery** | Densities are Gaussian or treated under a Laplace approximation. | It yields linear, precision-weighted errors and a quadratic objective. The model inherits this machinery while fixing all variances at one. |
-
-- These commitments are methodological, not established facts about cortex. Canonical models differ in how strictly they satisfy locality, and no independent evidence establishes Gaussian cortical representations.
-- Bogacz adds a further approximation: the posterior over hidden variables is represented by a delta at its most likely value. This is not a consequence of Gaussianity. A Laplace approximation can retain both a mode and covariance.
-- Keep three objects distinct: the posterior over field configurations, the delta approximation at the settled field configuration, and the normalized read-out \(q(\zeta)\) over the world coordinate.
-
-## 2.3 Variational free energy
-
-- Present both standard decompositions:
+- Follow Bogacz's (2017) own sequence, in his scalar notation throughout.
+  1. **Two constraints.** A model counts as biologically plausible if it satisfies local computation, in which a neuron computes only from the activity of its inputs and the weights of those inputs, and local plasticity, in which a synapse changes only on the basis of its pre-synaptic and post-synaptic activity (Bogacz, 2017, §1). Section 2.3 returns to their place in the literature.
+  2. **The problem** (§2, Eqs. 1–3). An organism infers the size \(v\) of a food item from a light intensity \(u\). The likelihood is \(p(u\mid v)=f(u;g(v),\Sigma_u)\) and the prior \(p(v)=f(v;v_p,\Sigma_p)\).
+  3. **Exact inference** (§2.1, Eqs. 4–5). The exact posterior requires the normalizing integral \(p(u)\), which is what makes exact inference hard.
+  4. **The most likely value** (§2.2, Eqs. 6–9). The estimate \(\phi\) maximizes \(F=\ln p(\phi)+\ln p(u\mid\phi)\) by gradient ascent. The gradient (Eq. 8) is a sum of two terms, weighted by the reliabilities of the prior and of the input.
+  5. **Prediction errors** (§2.3, Eqs. 10–14). The two terms are named prediction errors, \(\varepsilon_p\) and \(\varepsilon_u\) (Eqs. 10–11), and a network of nodes computes them with local operations.
+  6. **Learning the parameters** (§2.4, Eqs. 15–21). \(v_p\), \(\Sigma_p\) and \(\Sigma_u\) are learned by ascending \(F\), with rules of Hebbian form. The variances are where precision learning enters (Section 2.4).
+  7. **Learning a relationship between levels** (§2.5, Eqs. 22–29), of the form \(g(v)=\theta h(v)\).
+  8. **Free energy** (§3, Eqs. 30–35). The posterior is approximated by a distribution \(q(v)\), taken to be a delta at \(\phi\), and the approximation is chosen to minimize the Kullback–Leibler divergence from the true posterior. \(F\) is the negative free energy and a lower bound on \(\ln p(u)\), so maximizing \(F\) both fits \(q\) and learns the parameters: one objective serves inference and learning.
+  9. **A hierarchy**, stated with one scalar per level, each level predicting the one below (after §4.2, whose vector form is not needed here).
+  10. **Learning the variance of a single prediction-error node** with a local rule (§5.1, Eqs. 57–66).
+- Present both standard decompositions of the free energy, of which the second is Bogacz's Eq. (33) rearranged:
   \[
   \mathcal F(q)=D_{KL}[q(v)\|p(v)]-\mathbb E_q[\log p(u\mid v)],
   \]
@@ -219,45 +222,46 @@ The claims bear on what human scalar processing need not contain to produce an e
   \mathcal F(q)=D_{KL}[q(v)\|p(v\mid u)]-\log p(u).
   \]
   Free energy therefore upper-bounds surprisal.
-- Clarify the sign convention. This background quantity is minimized; Bogacz and the implementation use its negative, also denoted \(\mathcal F\), and maximize it.
+- Clarify the sign convention. The quantity above is minimized; Bogacz's \(F\) is its negative and is maximized (his Eqs. 32–35). This paper follows his sign (main.ipynb text cell 3, preamble item 4).
 - Distinguish prediction error, surprisal, and variational free energy. Prediction error is a mismatch; surprisal is \(-\log p(u)\); free energy is an optimizable bound on surprisal.
-- The hidden state is the pair of fields \(x=(\varphi_S,\varphi_u)\). The situation field \(\varphi_S\) is sampled on a fixed quadrature grid over \(\zeta=\operatorname{logit}(s)\). The grid approximates an integral over \(\zeta\); it does not turn the hidden state into a categorical variable.
-- In a small state space, exact Bayesian computation would be possible. The variational formulation is used because it defines explicit recurrent dynamics whose implementation properties can be tested.
+- Note that the delta is a further approximation of Bogacz's, not a consequence of Gaussianity. A Laplace approximation can retain both a mode and a covariance (Friston et al., 2007).
+- Note that Bogacz's model has no separate read-out stage: the activities of its state units are the represented quantities.
+- State what the construction assumes to be Gaussian, and why it breaks without it.
+  - What is assumed Gaussian is the generative model's densities: the prior over the hidden variable and the likelihood of the input (Eqs. 1–3). The posterior need not be Gaussian. Bogacz's own \(g(v)=v^2\) makes it non-Gaussian, which is why he approximates it; the posterior "may have a complicated shape" (§3, recalling §2.1).
+  - A Gaussian log-density is quadratic, so its gradient (Eq. 8) is linear in a difference between an activity and a prediction, divided by a variance. That difference is exactly what an error node computes by subtraction (Eqs. 10–11), and it is why each update reads only its own afferents (Eqs. 7–11). Under a non-Gaussian density, \(\partial\ln p/\partial\phi\) is in general not a scaled difference between a prediction and an activity, so no subtraction node computes it, and the prediction error loses its canonical form.
+  - For the Gaussian, the normalizers collect into terms in \(\ln\Sigma\) and a constant, so they drop out of the gradient in \(\phi\) (Eq. 7).
+  - The rules that learn the variances are derived from the Gaussian's dependence on \(\Sigma\) (§2.4, Eqs. 15–21; §5.1, Eqs. 57–66).
+  - The delta approximation keeps only a mode of the posterior (§3, Eqs. 30–34).
 
-## 2.4 Local, error-driven message passing
+## 2.3 From Rao and Ballard to the free-energy principle
 
-- Higher levels send predictions downward through generative mappings. Lower levels compute prediction errors, and precision-weighted errors travel upward to update latent-state estimates.
-- Locality is imposed before the architecture is built. It determines which messages and plasticity rules are admissible.
-- The model follows Whittington and Bogacz's standard of local Hebbian plasticity. The broader literature contains canonical models on both sides of the locality constraint, which shows that locality is a substantive choice rather than a definitional property of predictive coding.
-- The utility basis has two dimensions for tilt and width. At more than one utility dimension, a shared scalar weight is not locally learnable without additional machinery. Appendix E restores locality with a relay that sums the utility profiles in one dendrite, at the cost of another timescale.
-- This pressure motivates the binary cascade proposed in Section 5.1. One complementary opposition per level requires only one utility dimension and therefore avoids the relay.
-- Bogacz's model has no separate read-out stage. His state-unit activities are the represented quantities. A normalized posterior would require a global integral or sum; whether a read-out must itself satisfy locality remains open.
-- Circuit-level proposals associate feedforward and feedback pathways with error and prediction signals, but the dissertation does not adopt those circuit identifications.
+- Begin with Rao and Ballard (1999), the canonical hierarchical network of visual cortex. Higher levels send predictions down, lower levels send residual errors up, and the network accounts for extra-classical receptive-field effects such as end-stopping. Predictions descend through generative mappings, and precision-weighted errors ascend to update the estimates of latent states.
+- State what the free-energy principle adds (Friston, 2005, 2008, 2010). It offers a variational account of how an adaptive system may maintain a generative model and infer the hidden causes of its observations, with predictive coding as one proposed process implementation. It adds a single variational objective for inference and learning; learned variances and covariances, that is, precision, with attention cast as precision (Feldman & Friston, 2010); hierarchical dynamic models (Friston, 2008); an extension to action as active inference (Friston et al., 2010 [verify]); and the ambition of a unified brain theory (Friston, 2010).
+- Describe its reception. The framework has been influential (Millidge et al., 2021, as a review). It has also been criticized: for whether the principle is falsifiable or a modelling framework (Colombo & Wright, 2021; Gershman, 2019 [verify]; Bruineberg et al., 2022 [verify]), for whether the theory is articulated enough to test (Kogo & Trengove, 2015), and for the gap between theory and implementation (Spratling, 2013).
+- Describe the role of locality in this landscape. Bogacz states his two constraints as conditions of biological plausibility, and records that Rao and Ballard's (1999) model satisfied them fully and Friston's (2005) did not (Bogacz, 2017, §1; his Appendix A gives the original). Locality also connects predictive coding to the credit-assignment problem: predictive coding with local Hebbian plasticity approximates backpropagation (Whittington & Bogacz, 2017), against the weight-transport problem of backpropagation itself (Lillicrap et al., 2016). Canonical models differ in how strictly they satisfy locality, which shows that locality is a substantive choice rather than a definitional property of predictive coding.
+- Place Bogacz's construction in the landscape. Bogacz (2017) restates Friston (2005) in minimal form, modified and extended so that it satisfies both locality constraints. It is therefore the locality-satisfying presentation of free-energy predictive coding, and the construction this paper builds against (see Section 3; main.ipynb text cell 3, preamble item 4).
 
-## 2.5 Excluded machinery
-
-- Predictive-coding models commonly use precision weighting to modulate the influence of priors and errors. The present architecture does not. Every variance is fixed at one, so there is no precision learning.
-- This restriction narrows the model and avoids one source of post hoc flexibility. It does not resolve the broader concern that predictive-coding models can be made overly accommodating through unconstrained precision and population assignments.
-
-## 2.6 Timescales, recurrence, and joint settlement
-
-- The model assumes
-  \[
-  \tau_\varepsilon\le \frac{\tau_\varphi}{4\lambda_{\max}(H)}\ll \tau_\varphi\ll \tau_\theta.
-  \]
-  Error units relax toward residuals, state units ascend the objective, and the slow parameter follows its learning rule.
-- The critical-damping bound is a commitment of this architecture, not Bogacz's. It tightens as \(\theta_u^2\) and secures monotonic ascent under the implemented initial conditions, not convergence by itself.
-- The learning rate is the ratio \(\tau_\varphi/\tau_\theta\). The model does not introduce a separate step-size parameter, although the ratio performs the same function.
-- Learning begins at \(\theta_u(0)=0\), where the network equals the tempered control. This makes the reported utility effects displacements from a state the model passes through.
-- Predictions descend and errors ascend, but bidirectionality alone does not rule out staged processing. The stronger result is joint settlement: given the clamped lexical field, \(\varphi_S\) and \(\varphi_u\) are inferred together as the unique maximizer of an objective strictly concave in both.
-- Concavity ensures a unique solution but does not prove that no staged algorithm could reach the same solution. The claim concerns how this architecture computes the interpretation.
-
-## 2.7 Limits of the framework and the level of the claim
+## 2.4 Challenges to the framework
 
 - Predictive coding and the free-energy principle are influential but contested frameworks rather than established descriptions of cortical computation.
-- The negative-firing-rate problem illustrates the gap between an algorithmic error signal and a neural circuit. Gaussian subtraction produces signed errors, whereas spiking neurons cannot represent negative firing rates directly. Proposed solutions use separate signed populations or alternative normalization schemes.
-- Connectome-scale evidence does not bridge this gap for language. Existing synapse-resolved connectomes do not cover a system known to implement scalar implicature or vagueness resolution.
-- The model is therefore presented as an algorithmic predictive-coding architecture. Appendix E's relay is a limited circuit-level proposal. The model's substantive commitments include the continuous log-odds coordinate, exclusion-set lexical representation, utility as the final level, unit variances, and a two-dimensional utility basis.
+- **No implementation-level specification.**
+  - The negative-firing-rate problem illustrates the gap between an algorithmic error signal and a neural circuit. Gaussian subtraction produces signed errors, whereas spiking neurons cannot represent negative firing rates directly. Proposed solutions use separate signed populations or alternative normalization schemes.
+  - Circuit-level proposals associate feedforward and feedback pathways with error and prediction signals (Bastos et al., 2012; Keller & Mrsic-Flogel, 2018; Furutachi & Hofer, 2026), and the distance between theory and implementation remains (Spratling, 2013).
+  - Synapse-resolved connectomes now exist for the whole adult fly brain (Schlegel et al., 2024), for a cubic millimetre of mouse visual cortex with functional recordings (MICrONS Consortium, 2025), and for a cubic millimetre of human temporal cortex without them (Shapson-Coe et al., 2024 [verify]). None covers a language network, and no circuit is known to implement scalar resolution, so there is nothing yet to check a circuit-level claim against. Even complete coverage would not settle the matter by itself, since a wiring diagram underdetermines the computation it supports (Bargmann & Marder, 2013 [verify]).
+  - The free-energy principle constrains inference and learning but does not provide lexical semantics, scalar alternatives, or communicative goals, so a linguistic application has to supply them.
+- **Underconstrained precision learning.** Predictive-coding models commonly use precision weighting to modulate the influence of priors and errors. Precision is learned (Section 2.2, steps 6 and 10) and can be assigned per level and per population, so a model can accommodate an observation after the fact. This is the concern that predictive-coding models can be made overly accommodating through unconstrained precision and population assignments (Litwin & Miłkowski, 2020 [verify]; Colombo & Wright, 2021; Walsh et al., 2020).
+- **No empirical evidence for the Gaussian and locality stipulations.** No independent evidence establishes Gaussian cortical representations. Locality is likewise stipulated rather than established: three-factor learning rules, in which a global neuromodulatory signal gates plasticity, show that biological plasticity is not confined to the two-factor locality Bogacz stipulates (Frémaux & Gerstner, 2016 [verify]).
+
+## 2.5 Elicitation, falsifiability, and stipulations
+
+- **Is elicitation a good choice for learning what happened during inference?** The available data are offline elicitation (truth-value judgements and slider ratings; e.g. Degen et al., 2015; Xiang et al., 2022) and online measures (response times: Bott & Noveck, 2004 [verify]; visual-world eye-tracking: Huang & Snedeker, 2009 [verify]; event-related potentials: Nieuwland et al., 2010 [verify]; mouse-tracking: Tomlinson et al., 2013 [verify]). An elicited response reports the outcome of inference, filtered through a response process, and not its trajectory. It bears on where inference settles and not on the order in which representations are computed, which is what question 2 asks.
+- **Does an elicited prior match the prior used in inference?** Priors given to an observer explicitly are weighted less, and enter different computations, than priors learned implicitly (Bévalot & Meyniel, 2024 [verify]; Thakur et al., 2021 [verify]), and the same probabilities are weighted differently when they are described than when they are experienced (Hertwig et al., 2004 [verify]; Wu et al., 2009 [verify]). A reported belief is the output of a second-order readout, not the first-order state it reports on (Fleming & Daw, 2017 [verify]), and an elicited prior varies with the method that elicits it (Franke et al., 2016 [verify]). Whether an offline elicitation, by inviting deliberate judgement, yields a prior that departs from the one used in automatic inference has not, to our knowledge, been tested, and this paper suspends its stance on it.
+- **What philosophy of falsifiability, given the observations available?** Present falsifiability (Popper, 1959 [verify]); the underdetermination of theory by evidence (Duhem, 1954 [verify]; Quine, 1951 [verify]); the mimicry of representation and process, by which different pairs of representation and process can predict the same behavioural record (Anderson, 1978 [verify]); the point that a good fit is not by itself evidence (Roberts & Pashler, 2000 [verify]; Pitt & Myung, 2002 [verify]); and the flexibility of Bayesian models (Jones & Love, 2011 [verify]; Bowers & Davis, 2012 [verify]). On these grounds the empiricist assumption that a unique interpretation follows from an observation fails whenever several constructions predict the same observation.
+- **How should stipulations be treated when judging whether a construction represents appropriately?** Stipulations are auxiliary hypotheses in the sense of Lakatos (1970) [verify], a protective belt around a hard core. Three practices follow from treating them so: stipulations are declared; they are varied where they can be; and each result is stated with the stipulations it depends on.
+- State the position. This paper does not accept the empiricist assumption that a unique interpretation follows from an observation: an elicited outcome is compatible with several constructions, and a good fit does not select among them. The suspended question above is enough on its own to support this: while it is open, an elicited prior does not fix which prior an inference used. Rejecting the assumption is not rejecting observation. It acknowledges that inquiry is bounded by observability, and that any standard of falsifiability beyond this bound is made null by the bound (cf. Section 0, where Marr's levels are adopted as a conjecture that works around the same bound). Stipulations are therefore treated as auxiliary hypotheses. A construction is judged representationally appropriate only relative to its declared stipulations, each result is reported with the stipulations it depends on, and a stipulation is varied wherever it can be. Elicitation is taken as evidence about where inference settles, not about how it gets there.[^terms]
+
+[^terms]: In this paper, "the simulation", "the architecture" and "the model" are not used interchangeably. All three are part of the paper's proposal, and they differ in generality. *The simulation* is the Python implementation of the architecture in `main.ipynb` and `appendix_E.ipynb`. *The architecture* is the mathematical model as presently specified and defined; it comprises the simulation together with every convergence and identifiability claim that does not depend on the simulation. Appendix E's relay belongs to both. *The model* is the collection of all mechanisms this paper proposes, whether specified or underspecified. *The construction* is used in the notebook's sense: the general constraints that the free-energy principle imposes on a predictive-coding network, as explicated by Bogacz (2017) (main.ipynb text cell 3, preamble item 4). Each narrower term is an instantiation of the broader: the simulation instantiates the architecture, the architecture instantiates the model, and the model instantiates the construction. *The process*, finally, is the true process of scalar resolution that the proposal is about, and it is not part of the proposal. The architecture is an algorithm claimed to represent the process, and the simulation, as an instantiation of the architecture, represents the process through it. Neither representation is unique: the simulation is not the only possible instantiation of the architecture, nor is the architecture the only possible representation of the process.
+
 
 ---
 
@@ -266,7 +270,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 ## Section strategy: determinacy
 
 - When Bogacz's construction permits several choices, the model selects the option that makes its predictions determinate from the configuration rather than from initialization, integration path, learning history, or an arbitrary stopping time.
-- This preference is methodological, not empirical. The dissertation does not claim that the selected options are uniquely correct. Results remain conditional on them, and competing choices are identified as future comparisons.
+- This preference is methodological, not empirical. This paper does not claim that the selected options are uniquely correct. Results remain conditional on them, and competing choices are identified as future comparisons.
 - Three choices implement the strategy:
   1. Linear-Gaussian mappings yield a unique fixed point in closed form at fixed \(\theta_u\).
   2. A field-valued situation level keeps the mappings affine. Linearity yields concavity, and concavity yields a unique fixed point and closed-form solution.
@@ -308,7 +312,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 ## 3.4 Dynamics, convergence, and locality
 
-- Error units relax toward residuals, state units ascend \(\mathcal F\), and \(\theta_u\) follows the slow learning rule.
+- Error units relax towards residuals, state units ascend \(\mathcal F\), and \(\theta_u\) follows the slow learning rule.
 - Keep four results distinct: the state objective has a unique optimum; ascent follows when errors equal their residuals; the fast subsystem converges at every admissible separation; and monotonic ascent under the implemented start is measured rather than proved.
 - At fixed \(\theta_u\), \(\mathcal F\) is strictly concave in \((\varphi_S,\varphi_u)\) for every \(\Lambda\), basis \(B\), and utility dimension \(m\). The closed forms therefore identify the global solution.
 - The lexical field does not enter the Hessian, so convergence does not depend on the entry's shape.
@@ -328,14 +332,14 @@ The claims bear on what human scalar processing need not contain to produce an e
 - **Delta read-out.** The approximate posterior over field configurations is a point mass at \(x^\ast\). This read-out requires no normalization and is local, but it supplies no probability mass over regions of the world scale. Its nearest scalar statistic is the Voronoi cell containing the peak of \(\varphi_S^\ast\).
 - **Normalized read-out.** Define \(q(\zeta)\propto e^{\varphi_S^\ast(\zeta)}\). This supplies masses and expectations and permits comparison with RSA. It requires exponentiation at every node and a normalization across the grid, neither of which is part of the model's dynamics or locally available to one unit.
 - Both read-outs share the same mode because exponentiation and normalization preserve the position of the maximum. They differ in their sensitivity to tempering: halving \(\varphi_S\) changes normalized masses but not the mode.
-- The dissertation treats the delta read-out as the better-motivated read-out of the architecture because it is the object the dynamics settle to and avoids a global normalization that the network never performs.
+- This paper treats the delta read-out as the better-motivated read-out of the architecture because it is the object the dynamics settle to and avoids a global normalization that the network never performs.
 - The evaluation nevertheless states its mass-based criterion on \(q\) for comparability with probabilistic accounts. Results from both read-outs are reported. Agreement between them does not make either result stronger, and disagreement does not make one a correction of the other.
 
 ---
 
 # 4. Evaluation
 
-Section 4 contains two evaluations under different configurations. Section 4.1 tests scalar implicature under *some* at \(n=10\). Section 4.2 tests the model's threshold semantics against Xiang et al.'s (2022) adjective judgments at \(n=4\), with \(\Lambda\) fitted by scale class.
+Section 4 contains two evaluations under different configurations. Section 4.1 tests scalar implicature under *some* at \(n=10\). Section 4.2 tests the model's threshold semantics against Xiang et al.'s (2022) adjective judgements at \(n=4\), with \(\Lambda\) fitted by scale class.
 
 ## 4.1 Scalar implicature
 
@@ -351,7 +355,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - Let the all-region mass under *some* be the target statistic.
 - The **shift criterion**, \(q_H<q_{\mathrm{lit}}\), tests whether the network reduces that mass. With \(\Delta_{\textit{some}}=q_H-q_{\mathrm{lit}}\), the criterion is \(\Delta_{\textit{some}}<0\).
 - The **position criterion**, \(q_H<1/2\), tests whether the not-all interpretation becomes the majority outcome.
-- The dissertation uses the conjunction to identify an implicature reached by strengthening. Neither condition is sufficient alone: literal conditioning can satisfy the position criterion, and a downward shift can leave *all* dominant.
+- This paper uses the conjunction to identify an implicature reached by strengthening. Neither condition is sufficient alone: literal conditioning can satisfy the position criterion, and a downward shift can leave *all* dominant.
 - These criteria apply to \(q\)-masses after exponentiation. They do not automatically inherit linear invariances of the settled field.
 - Every verdict is conditional on the all-cell's boundaries. The lower boundary is fixed by \(n\) through \(\theta_L\); the upper boundary is the grid half-width \(Z\). Both are stipulated. At the default \(n=10\) and \(Z=6\), the all-region is \([\theta_L,Z]\).
 - The flat-prior case illustrates the dependence on \(Z\): at \(\Lambda=512\), both \(q\) criteria hold at \(Z=5\) and \(6\), and neither holds from \(Z=7\).
@@ -359,7 +363,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 ### 4.1.3 Specification checks
 
-- Report the numerical checks as a table: closed forms versus integrated dynamics, algebraic identities, Hessian and relaxation rates, local messages versus finite differences, and grid behavior.
+- Report the numerical checks as a table: closed forms versus integrated dynamics, algebraic identities, Hessian and relaxation rates, local messages versus finite differences, and grid behaviour.
 - Express agreement relative to the stopping tolerance rather than as an isolated absolute error.
 - Refining \(K\) stabilizes \(\mathbb E[s]\); widening \(Z\) at fixed spacing does not. This confirms that \(K\) is a resolution parameter and \(Z\) is a substantive truncation.
 - Results track the fine grid down to \(K=81\) and first differ at \(K=61\), but this does not establish a minimum node count because node placement and field resolution have not been separated.
@@ -411,7 +415,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 ### 4.2.1 Test and configuration
 
-- This evaluation concerns gradable adjectives, not quantifiers. It uses five scale positions, \(n=4\), \(\theta_L=\log7\), and one fitted \(\Lambda\) per scale class. It compares profile shape with human judgments using \(R^2\).
+- This evaluation concerns gradable adjectives, not quantifiers. It uses five scale positions, \(n=4\), \(\theta_L=\log7\), and one fitted \(\Lambda\) per scale class. It compares profile shape with human judgements using \(R^2\).
 - **H1:** Predicates with unstable atomicity have weaker lexical strength. In the model, \(\Lambda\) depends on how stably the predicate fixes \(n\).
 - **H2:** Open-scale adjectives behave like *some*, whereas complete-scale adjectives behave like an endpoint plus *some* in the appropriate orientation.
 - Neither hypothesis is accepted or rejected. The comparison is conducted at one value of \(n\), and the architecture fixes both endpoints with one \(\theta_L\).
@@ -420,7 +424,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 ### 4.2.2 Matches
 
-- The class-to-entry mapping follows the data. Maximum-standard judgments concentrate in the top cell, whereas minimum-standard judgments occupy all but the bottom cell.
+- The class-to-entry mapping follows the data. Maximum-standard judgements concentrate in the top cell, whereas minimum-standard judgements occupy all but the bottom cell.
 - The maximum class reaches \(R^2=0.993\) and places no upper bound on \(\Lambda\): every tested value from 6 to 2048 is within 0.005 of the best fit.
 - The minimum class requires a finite \(\Lambda\). Its fit peaks at \(R^2=0.434\), with the optimum bracketed between 32 and 48, and declines to 0.351 by \(\Lambda=2048\).
 - The maximum-class fit is unchanged across the tested half-widths. The minimum-class fit ranges from 0.397 to 0.434, and the pooled fit from 0.762 to 0.827.
@@ -438,7 +442,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 - For an ensemble \(\{\chi,\ker\chi\}\), the lexical term cancels from the aggregate drive. The sign of \(\theta_u^\ast\) is therefore fixed by the prior and is independent of \(\Lambda\) and the current entry.
 - The sign has little effect on the belief because the settled field lies within \(4.9\times10^{-3}\) of the large-gain limit, which is the same from either sign.
-- Relative to the tempered control, the utility level displaces the minimum-class read-out by +0.92 for shapes and +1.17 for artifacts. The corresponding observed displacements are -0.04 and +0.84. The nearly constant model displacement is therefore insensitive to the experimental manipulation.
+- Relative to the tempered control, the utility level displaces the minimum-class read-out by +0.92 for shapes and +1.17 for artefacts. The corresponding observed displacements are -0.04 and +0.84. The nearly constant model displacement is therefore insensitive to the experimental manipulation.
 - At \(n=4\), the maximum- and minimum-standard entries have identical tilt and differ only in the even width coordinate. This parity relation, rather than a fitted trend, links complete-scale orientation to the utility basis.
 
 ---
@@ -477,7 +481,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 - Across the concentration plane, increasing prior concentration lowers the shift floor but raises the position floor. A drain keyed to an alternative rather than to prior mass could reduce the first without increasing the second. This is an inference from the measured floors, not a result from an implemented alternatives level.
 - The working conjecture is model-relative: consistent shift is what the present architecture cannot supply and an alternatives level might supply. One architecture cannot establish that within-trial competition is necessary in general.
 - Position is the result the present architecture comes closest to supplying because the settled field already determines a mode, subject to the additional operation of locating its peak. Shift compares two normalized distributions against a constructed literal baseline and therefore requires more machinery.
-- The literal listener cannot be directly observed as a behavioral condition. It is computed from an elicited prior and stipulated semantics in every account that uses it. Empirical claims about strengthening are therefore relative to those assumptions.
+- The literal listener cannot be directly observed as a behavioural condition. It is computed from an elicited prior and stipulated semantics in every account that uses it. Empirical claims about strengthening are therefore relative to those assumptions.
 
 ### Status of the present gain
 
@@ -488,7 +492,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 - No position is taken on H1. The comparison uses one value of \(n\), so the quantity H1 concerns does not vary across classes. It also depends on architectural commitments that a later phase may revise.
 - The maximum-class result establishes only a lower bound on \(\Lambda\). It does not independently show that the threshold is anchored at an endpoint.
-- The current interpretation is that the utility level's nearly constant displacement contributes to the minimum-class misfit. It overshoots the observed displacement by 0.97 for shapes and 0.32 for artifacts. This is a qualified causal judgment about the present implementation, not an established result.
+- The current interpretation is that the utility level's nearly constant displacement contributes to the minimum-class misfit. It overshoots the observed displacement by 0.97 for shapes and 0.32 for artefacts. This is a qualified causal judgement about the present implementation, not an established result.
 - The broader value of the comparison is architectural. Xiang et al. argue that Bayesian reasoning must be combined with semantic threshold conventions; the present model already combines a fixed semantic threshold \(\theta_L\) with free-energy inference.
 - The fitted \(\Lambda\), stipulated \(n=4\), and default-grid half-width limit the inference. A grid search brackets an optimum rather than locating it exactly.
 - A possible next phase would separate the lexical threshold from an alternatives-level threshold, using \(\theta_L\) for one endpoint and \(\theta_A\) for the other. This is a design intuition, not a derived commitment.
@@ -496,8 +500,8 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 ## 5.3 Realizability, halting, and plausibility
 
 - The halting issue concerns the slow plasticity rule across exposures, not the termination of one fast inference.
-- The slow objective flattens toward \(\theta_u^\ast\), so its flow approaches the asymptote without reaching it in finite time. Nothing in the objective supplies an earlier stopping event.
-- The implementation halts when the update magnitude falls below a tolerance. This rule is locally readable by the slow unit, but the chosen tolerance is ad hoc. The dissertation therefore proposes tolerance-based halting as a direction rather than a commitment.
+- The slow objective flattens towards \(\theta_u^\ast\), so its flow approaches the asymptote without reaching it in finite time. Nothing in the objective supplies an earlier stopping event.
+- The implementation halts when the update magnitude falls below a tolerance. This rule is locally readable by the slow unit, but the chosen tolerance is ad hoc. This paper therefore proposes tolerance-based halting as a direction rather than a commitment.
 - The fast loop's tolerance is keyed to the global spectral quantity \(\lambda_{\max}(H)\), which creates an unresolved locality problem. The slow rule \(|\Delta\theta_u|<\mathrm{tol}\) does not share that problem.
 - Bogacz's setting has no analogous halting problem because parameters receive nonidentical observations and need not converge. Batching a uniform ensemble makes the present flow monotonic and creates the issue.
 - The implicature verdict arrives early, whereas commitment 7 makes later inference increasingly expensive. The model reports \(\theta_u^\ast\) because the asymptote is tolerance-free, not because the dynamics reach it.
@@ -553,15 +557,15 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 ### Open read-out question
 
 - It remains unclear whether a read-out is part of the system and must therefore satisfy locality.
-- Computing \(q\) requires a global sum. Finding the mode may require only neighbor comparisons when the field is unimodal, as it is for the reported *some* configurations, but it requires a grid-wide comparison when several local maxima exist.
-- A locally implemented mode read-out could assume unimodality and compare neighboring state units. This reproduces the reported *some* results but is stipulated, requires new lateral access, and fails to guarantee the global mode for multimodal fields.
+- Computing \(q\) requires a global sum. Finding the mode may require only neighbour comparisons when the field is unimodal, as it is for the reported *some* configurations, but it requires a grid-wide comparison when several local maxima exist.
+- A locally implemented mode read-out could assume unimodality and compare neighbouring state units. This reproduces the reported *some* results but is stipulated, requires new lateral access, and fails to guarantee the global mode for multimodal fields.
 
 ## 5.7 Predictions
 
 - Nonuniform exposure to scalar entries should shift \(\theta_u^\ast\) and therefore change scalar interpretations.
 - Predicate granularity should shift the lexical override threshold according to \(\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)\).
 - Scales with interior cuts should partition log-odds space approximately uniformly. *Most* at \(\zeta=0\) is the first test of the proposed balanced search.
-- Predicates anchored at their scale's endpoint should behave like hard entries and place no upper bound on \(\Lambda\). Predicates whose thresholds depend on information not supplied by the scale should require finite \(\Lambda\). This is a prediction of H1, on which the dissertation remains neutral.
+- Predicates anchored at their scale's endpoint should behave like hard entries and place no upper bound on \(\Lambda\). Predicates whose thresholds depend on information not supplied by the scale should require finite \(\Lambda\). This is a prediction of H1, on which this paper remains neutral.
 
 ---
 
@@ -569,7 +573,7 @@ Section 4 contains two evaluations under different configurations. Section 4.1 t
 
 1. **Locality structures the architecture.** It motivates local error-driven inference, creates the relay problem at \(m>1\), and supports the proposal for binary branching at one dimension per alternatives level.
 2. **Scalar resolution is jointly settled after the lexical entry is clamped.** The situation and utility states reach one jointly determined optimum rather than forming a literal interpretation that is subsequently revised. The model does not yet resolve how the lexical entry itself should be divided between semantics and pragmatics.
-3. **Scalar implicature does not require explicit within-trial competition in this implementation.** Where the delta-like prior initially favors *all* in both mass and mode, the utility level moves the normalized mass below one half and the peak outside the all-cell. The effect arises by amplifying the observed entry's projection under a gain learned from prior exposure. Strengthening accompanies every baseline-conditioned position change but is not consistent across priors or read-outs.
+3. **Scalar implicature does not require explicit within-trial competition in this implementation.** Where the delta-like prior initially favours *all* in both mass and mode, the utility level moves the normalized mass below one half and the peak outside the all-cell. The effect arises by amplifying the observed entry's projection under a gain learned from prior exposure. Strengthening accompanies every baseline-conditioned position change but is not consistent across priors or read-outs.
 4. **Complete-scale orientation is linked to the utility basis.** At \(n=4\), the two absolute entries differ only on the even width coordinate. The maximum class is fit by a hard entry, whereas the minimum class requires finite lexical strength and remains poorly fit.
 5. **The proposed alternatives level is a next-step specification.** Its primary motivation is a conditional complexity and locality saving; its secondary motivation is the conjecture that an explicit alternative could supply consistent shift. Its algebra and empirical consequences remain to be developed.
 
