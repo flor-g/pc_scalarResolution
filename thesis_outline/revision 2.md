@@ -185,10 +185,10 @@ drafting, Entry 6 last):
 ### 1.6 New citations
 
 Works proposed below that are **not yet in the reference list** are marked **[verify]**. **Amended
-2026-09-27 at application (agent, pending user confirmation):** such a work may enter the outline
+2026-09-27 at application (agent, confirmed by user 2026-09-27):** such a work may enter the outline
 with its **[verify]** mark kept visible in the text, but enters the reference list only after it is
 checked against its source; the mark is removed at that check. Works checked against a PDF in
-`agent/` (Chierchia et al., 2012; Katzir, 2007; Bogacz, 2017) carry page numbers and no mark. Four
+`agent/literature/` (or, for Bogacz, `agent/`) (Chierchia et al., 2012; Katzir, 2007; Bogacz, 2017) carry page numbers and no mark. Four
 works cited from Chierchia et al. (2012) — Dalrymple et al. (1998), Fox and Hackl (2006), Magri
 (2009) and Matsumoto (1995) — have their bibliographic details in that chapter's reference list,
 but still need entries in ours. They are
@@ -328,7 +328,7 @@ See P1, rows 0-1 to 0-6.
 
 Site: after line 98, the first bullet, which introduces grammatical accounts.
 
-**Checked against the source, 2026-09-27** (`agent/Chierchia_scalarimplicature_2012.pdf`, pp.
+**Checked against the source, 2026-09-27** (`agent/literature/Chierchia_scalarimplicature_2012.pdf`, pp.
 2297–2331; the user added it for Q3). Page numbers below are the chapter's.
 
 **Content.** In Chierchia, Fox and Spector (2012), "grammatical" names **where the scalar
@@ -1341,7 +1341,7 @@ All thirteen answered by 2026-09-27. Kept as the record.
 - **Q2. The thesis sentence (IN3), and "algorithmic specification" for "algorithmic goal"
   (IN4).** *Approved by the user.*
 - **Q3. Chierchia, Fox and Spector (2012).** *The user added the chapter as
-  `agent/Chierchia_scalarimplicature_2012.pdf`.* S1-1 and S1-2 are now checked against it, with
+  `agent/literature/Chierchia_scalarimplicature_2012.pdf`.* S1-1 and S1-2 are now checked against it, with
   page references; three corrections to the agent's first reading are listed in S1-1.
 - **Q4. Stance in S1-2 and S2-5.** *The user: take a position.* Both positions are drafted in
   place.
@@ -1426,12 +1426,12 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 **Checks run on the Sections 0–1 application.** Every line of the old Sections 0–1 that is not carried
 verbatim was listed and each accounted for (edited under a named task, moved to §8, or deleted
 under S1-6); the moved and deleted lines are kept verbatim in §8.1. Katzir (2007) was checked
-against `agent/katzir07.pdf` before §1.6 was written: the operations and substitution source
+against `agent/literature/katzir07.pdf` before §1.6 was written: the operations and substitution source
 ((18)–(20), pp. 678–679; final version (41), p. 685), the conversational principle ((21), p. 679),
 and Matsumoto's (1995) scalarity condition as he quotes it (p. 676). Two British spellings outside
 L1's list were fixed on the way (*artefacts*, *judgements*, §1.7); L1's full sweep is still to run.
 
-**Agent choices made at application, pending the user's check:**
+**Agent choices made at application (confirmed by the user, 2026-09-27):**
 
 1. **Order within Section 0.** The Opening's bullets come first and the thesis block follows, as
    the user instructed (IN1). The Opening's line 41 is dropped (IN2) and its definition of a single
@@ -1464,15 +1464,17 @@ and mean of a skewed posterior) are **cut**, pending a source (R2-1).
 
 **L1 and L5 across the outline body (Sections 0–6; the reference list untouched).** L1: *artefacts*
 (×2), *behaviour*, *behavioural*, *favours*, *judgement(s)* (×5), *neighbour*, *neighbouring*, and,
-beyond L1's list (agent choice, pending), *towards* (×2) for *toward*. L5: the five remaining
+beyond L1's list (agent choice, confirmed), *towards* (×2) for *toward*. L5: the five remaining
 "dissertation" sentences in Sections 3–5 now say "this paper"; the file's title is unchanged (L5).
 
-**Agent choices made at application, pending the user's check:**
+**Agent choices made at application (confirmed by the user, 2026-09-27):**
 
 1. **Section 2.2 is written as ten numbered steps** following Bogacz's order, with the
    decompositions, sign convention, distinctions, delta note and read-out note after them, and the
    Gaussian assumption last.
 2. **The terms footnote** (`[^terms]`) is attached to the last sentence of Section 2.5, the end of
    Section 2.
-3. **Every new citation** outside the three PDFs in `agent/` carries a visible **[verify]** (§1.6 as
+3. **Every new citation** outside the three sources in `agent/` carries a visible **[verify]** (§1.6 as
    amended); none has entered the reference list.
+
+**2026-09-27:** the user moved the source PDFs to `agent/literature/`, which git ignores: every file there stays untracked. All agent choices in this log are confirmed.
