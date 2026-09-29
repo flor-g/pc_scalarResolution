@@ -1443,6 +1443,11 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-55 | 2026-09-28 | Q32: both read-outs reported (confirmed); the mode position criterion is the headline and the q criteria are auxiliary, for comparison with RSA, across Sections 3–6; 3.6 now, Sections 4–6 as tasks T4-1 to T6-1 | §14.3 F7 |
 | R2-56 | 2026-09-28 | Q33: the "§" and nbtc / nb appdx. rules enter the composition guide's Entry 9 | §14.3 CG7 |
 | R2-57 | 2026-09-28 | No citation of Gu anywhere in the paper; *Project materials consulted* removed with its last entry | §14.5 |
+| R2-58 | 2026-09-29 | Q34: the state variables are real-valued (forced); the continuity of the world scale is stipulated, motivated by §1.7; logit is stipulated. Corrects R2-46 | §15 S3R1 |
+| R2-59 | 2026-09-29 | Q35: the reflection-symmetry motivation for logit is dropped (amends R2-50); two motivations remain | §15 S3R1 |
+| R2-60 | 2026-09-29 | Q37: the coupling condition \(\langle\mu_u,\sum_yc_y\rangle\neq0\) is a stipulated restriction, not forced; the Bogacz attribution is narrowed in the outline and the notebook | §15 S3R3 |
+| R2-61 | 2026-09-29 | Q40: the stipulated rule is that the inventory contains *at least one* entry together with its kernel, not every entry with its kernel; *all* is not an exception. Under the proposed alternatives level, each level contains a pair and only a pair of entries, each the kernel of the other | §15 S3R11(c) |
+| R2-62 | 2026-09-29 | Q41: the objective and the two conditions on \(B\) enter 3.3; 3.5 stays where it is | §15 S3R12 |
 
 ---
 
@@ -3467,3 +3472,43 @@ pointer in Sections 1–6 would change.
   3.5 where it is?
 - **Otherwise.** S3R2, S3R4, S3R5, S3R8, S3R9, S3R10, S3R11(a), (b), (d) and (e) are specified as
   above and wait for your word.
+
+### 15.2 The user's answers (2026-09-29), and the blocks as amended
+
+- **Q34: yes (R2-58).** S3R1 stands as specified.
+- **Q35: drop (R2-59).** In S3R1's third bullet, the motivation reads: "It is motivated by two
+  properties of log-odds: translating by \(\theta_L\) in \(\zeta\) multiplies the odds, so the
+  threshold is a log-gain (nb appdx. A); and log-odds is the standard coordinate for a proportion."
+  S3R-NB1 drops the same clause from text cell 3 §1.
+- **Q36: held for later.** S3R2 is applied without the default's motivation. Its bracket reads "a
+  stipulation (nbtc 3 §3, item 4)", and the notebook sentences stay until Q36 is answered.
+- **Q37: yes (R2-60).** S3R3 stands. The user asked for more on the condition; answered in chat on
+  2026-09-29.
+- **Q38: open.** The user asked what the problem with the wording is; answered in chat on
+  2026-09-29.
+- **Q39: open.** The user asked what the violation implies for the commitment to locality, and what
+  conditional wording costs; answered in chat on 2026-09-29. S3R7's wording waits on the answer.
+- **Q40 (R2-61): the rule is *at least one* pair, not closure.** The inventory contains at least one
+  entry together with its kernel. The evaluation's ensemble meets the rule through *some* and *no*;
+  *all* is a further member, not an exception. Under the proposed alternatives level, each level
+  contains a pair and only a pair of entries, each the kernel of the other. The agent's S3R11(c)
+  followed the notebook's "for any entry", which misstates the rule, and is replaced:
+  - **Outline, line 344.** "And the inventory contains, for any entry, at least that entry and its
+    kernel, \(\{\chi,\ker\chi\}\)" becomes "And the inventory contains at least one entry together
+    with its kernel, \(\{\chi,\ker\chi\}\)". "The quantifier inventory contains *some* and *no* as
+    such a pair; *all* is an unpaired member" becomes "The quantifier inventory meets it with *some*
+    and *no*, each the other's kernel; *all* is a further member (nb appdx. D §1). Under the
+    alternatives level of §5, each level would contain a pair and only a pair, each the kernel of
+    the other."
+  - **Notebook (task S3R-NB8).**
+    - Appendix D §1: "For any entry \(\chi\) this phase takes the inventory to hold at least the pair
+      \(\{\chi,\ker\chi\}\)" becomes "This phase takes the inventory to hold at least one entry
+      \(\chi\) together with \(\ker\chi\)".
+    - Appendix D §1: "instantiates the stipulation for *some* and *no* only", "*all* is a **stray
+      member**" and "meet the stipulation in full" are reworded to the rule above.
+    - Appendix B: "at least \(\{\chi,\ker\chi\}\) for any entry \(\chi\)" and "*all* is a stray
+      member" are reworded the same way.
+    - Appendix B: "Under the alternatives level … the pair would be a **consequence**" gains "a pair
+      and only a pair per level".
+    - The row 25 wording of 13.2 follows.
+- **Q41: yes (R2-62).** S3R12 stands; 3.5 stays.
