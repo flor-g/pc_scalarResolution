@@ -656,6 +656,164 @@ folder was removed in 6ca4a7a.
   stipulation (nbtc 3 §3, item 4)", and text cell 3 §3 item 4 still carries the old sentence (task
   S3R-NB2).
 - **Q-R3-3**, with R3-T4.
-- **U2** (weight transport, E.2's claim) and **U3** (the literature on a shared projection gain) are
-  unexamined. U2 concerns an archived text, but the scalar's weight-transport advantage may be cited
-  again.
+- **U2** and **U3**: examined in §12 (R3-6).
+
+## 12. U2 and U3 examined (2026-09-29, the user's instruction, R3-6)
+
+Sources were checked on the web on 2026-09-29. Each entry below states what was verified. Bogacz's
+tutorial was read in `agent/Bogacz_2017_Free_Energy_Tutorial.md`.
+
+### 12.1 U2: weight transport
+
+**What the question is.**
+- **Backpropagation.** The backward pass reuses the forward weights, so each synapse's value would
+  have to be known at a second site. Grossberg (1987) called this weight transport; Lillicrap et al.
+  (2016) is the reference the outline already uses.
+- **Predictive coding.** The same issue appears as the assumption that the prediction is sent down
+  through \(\Theta\) and the error comes up through \(\Theta^{\mathsf T}\).
+  - Bogacz ties them in his own examples: \(\theta\) sits on both connections, \(\varphi\to\varepsilon_u\)
+    and \(\varepsilon_u\to\varphi\) (§2.5, Fig. 4).
+  - He notes only that the rule is local for both. For the second connection, "It would be
+    interesting to investigate how such a plasticity rule could be realized".
+  - The two Hebbian updates are the same product, \(\varepsilon_uh(\phi)\), so in exact arithmetic
+    the two copies stay equal if they start equal. The construction assumes that they do.
+
+**Verified, the literature on relaxing it.**
+- **Millidge, Tschantz, Seth and Buckley (2020)**, "Relaxing the constraints on predictive coding
+  models", arXiv:2010.01047.
+  - The abstract names "identical forward and backward weights" among the "potentially neurally
+    implausible features" of standard implementations.
+  - It reports that they "can be removed either directly or through learning additional sets of
+    parameters with Hebbian update rules without noticeable harm to learning performance".
+  - The learning rule itself was not read; only the abstract was checked.
+- **Kolen and Pollack (1994)**, "Backpropagation without weight transport", *Proc. IEEE ICNN'94*, 3,
+  1375–1380. A reciprocal layer trained with weight decay comes to copy the forward weights.
+- **Akrout, Wilson, Humphreys, Lillicrap and Tweed (2019)**, "Deep learning without weight
+  transport", *NeurIPS 32*. A weight-mirror circuit and a modified Kolen–Pollack rule learn the
+  feedback weights.
+
+**What this means for the architecture.**
+1. **Where the assumption sits.** The architecture inherits the construction's reciprocal weights.
+   Descending, the prediction \(\theta_uB\varphi_u\); ascending, the pooled errors
+   \(\theta_uB^{\mathsf T}W\varepsilon_S\) (text cell 3 §7, Eq. 19). Both use the same \(B\) and the
+   same \(\theta_u\).
+2. **\(B\) needs no transport.** \(B\) is fixed anatomy (decision A4). Its reciprocity is a
+   structural assumption, of the same kind as the construction's \(\Theta\)/\(\Theta^{\mathsf T}\)
+   tie, and no learned value has to be copied across.
+3. **Under R3-3, the gain needs none at \(m=1\).** \(\theta_u\) is applied at the utility unit, to its
+   output and to its pooled input. One unit uses its own gain in both directions, so the tie holds by
+   construction.
+4. **At \(m=2\) the gain is shared by two units.** Keeping it equal across them is the departure
+   already stated (§5). Weight transport adds no further problem.
+5. **E.2's weight-transport claim did not hold as stated.** It said the scalar "buys back a far weaker
+   version" of the assumption than a free matrix, whose \(K\times m\) learned numbers would have to be
+   transported. In Bogacz's scheme a learned weight and its reciprocal get the same local update, so a
+   free matrix needs symmetric initialization, not transport. The scalar's real advantage is point 3,
+   which depends on R3-3, not on the count. The claim was in archived text only.
+6. **A finding in the background, outline line 243.** "Locality also connects predictive coding to
+   the credit-assignment problem: predictive coding with local Hebbian plasticity approximates
+   backpropagation (Whittington & Bogacz, 2017), against the weight-transport problem of
+   backpropagation itself (Lillicrap et al., 2016)."
+   - "against" can be read as saying that predictive coding avoids weight transport.
+   - Standard predictive coding keeps the problem, as identical forward and backward weights
+     (Millidge et al., 2020, above).
+
+**Proposed (U2-1, §2.3, line 243; Q-R3-5).** Replace the sentence with: "Locality also connects
+predictive coding to the credit-assignment problem: predictive coding with local Hebbian plasticity
+approximates backpropagation (Whittington & Bogacz, 2017). In its standard form it still assumes
+identical forward and backward weights, a version of backpropagation's weight-transport problem
+(Lillicrap et al., 2016), and later work relaxes that assumption (Millidge et al., 2020)." Add
+Millidge, Tschantz, Seth and Buckley (2020) to the reference list. That Whittington and Bogacz's
+network uses transposed backward weights is the standard reading; the agent has not checked it
+against their paper (to verify at application).
+
+**Proposed (U2-2, §3.3; Q-R3-5).** After the bullet on the single projection, add: "The architecture
+inherits the construction's reciprocal weights: \(B\) carries the prediction down and \(B^{\mathsf T}W\)
+pools the error up, both under \(\theta_u\) (nbtc 3 §7, Eq. 19). \(B\) is fixed, so no learned value
+is transported; the gain is applied at the one unit in both directions, so at \(m=1\) the tie holds by
+construction."
+
+### 12.2 U3: literature on a gain shared across a projection
+
+**Verified.**
+1. **Weight sharing is recognized in predictive coding as a violation of locality.** Millidge,
+   Tschantz and Buckley (2022), "Predictive coding approximates backprop along arbitrary computation
+   graphs", *Neural Computation, 34*(6), 1329–1368; arXiv:2006.04182, Appendix A.
+   - On a predictive-coding CNN (paraphrased; read in the arXiv PDF): because one filter is shared
+     across image positions, its update pools contributions from every position, and this "violates
+     the locality condition".
+   - Their fix is to give each position its own filter, removing the sharing.
+   - This is the architecture's departure in another setting. Their fix is option (ii) of §6.3, one
+     gain per column.
+2. **Sharing can be approximated by local mechanisms.** Pogodin, Mehta, Lillicrap and Latham (2021),
+   "Towards biologically plausible convolutional networks", *NeurIPS 34*; arXiv:2106.13031.
+   - The abstract says weight sharing is "something real neurons simply cannot do".
+   - They propose "lateral connectivity to a locally connected network", learned "via Hebbian
+     plasticity", which "requires the network to pause occasionally for a sleep-like phase of 'weight
+     sharing'".
+   - For this architecture, it suggests a route: untied per-column gains (option ii), brought towards
+     a common value by lateral coupling. That would recover an approximate scalar by local means.
+   - Their setting (filters of neurons in a pool that receive identical inputs) differs from two
+     utility units with different profiles \(b_j\). Whether the method transfers is not examined.
+3. **Unit-wide multiplicative factors are established biology.** This supports the *form* of R3-3,
+   not its rule.
+   - Turrigiano, Leslie, Desai, Rutherford and Nelson (1998), "Activity-dependent scaling of quantal
+     amplitude in neocortical neurons", *Nature, 391*, 892–896: plasticity that "increases or
+     decreases the strength of all of a neuron's synaptic inputs as a function of activity",
+     multiplicatively (synaptic scaling).
+   - Desai, Rutherford and Turrigiano (1999), *Nature Neuroscience, 2*, 515–520: neurons regulate
+     intrinsic excitability with activity.
+   - Salinas and Thier (2000), "Gain modulation: A major computational principle of the central
+     nervous system", *Neuron, 27*, 15–21.
+   - Ferguson and Cardin (2020), already cited by the archived E.2.
+   - **The limit.** These factors are driven by a neuron's activity level (homeostasis) or by
+     modulatory input. None is driven by the Hebbian product of activity and pooled error that
+     Eq. (20) requires. They show that a unit-wide gain is a real object; they do not supply its
+     learning rule. R3-3 remains a commitment.
+4. **Three-factor rules do not supply the missing sum.** Frémaux and Gerstner (2016), "Neuromodulated
+   spike-timing-dependent plasticity, and theory of three-factor learning rules", *Frontiers in
+   Neural Circuits, 9*, 85.
+   - A broadcast neuromodulatory factor gates plasticity at many synapses at once, which could
+     deliver one scalar to every site of a shared gain.
+   - The scalar would still have to be computed somewhere, and that computation is
+     \(\sum_j\varphi_{u,j}\langle b_j,\varepsilon_S\rangle\) again.
+   - In that framework the third factor carries reward or novelty, not a computed error product.
+   - This is noted as a non-solution.
+
+**Not found.** No work was found that makes a gain shared across several units local within a
+predictive-coding scheme. The search was brief (five queries), so this is a report of what was found,
+not a claim that nothing exists.
+
+**Conclusions.**
+- The departure is a known issue under another name. Citing Millidge et al. (2022, Appendix A) where
+  §3.4 states it shows that it is a recognized consequence of weight sharing, not an oversight of
+  this architecture.
+- Two known routes exist, both beyond this phase:
+  - untying, option (ii), which is Millidge et al.'s fix;
+  - untying plus dynamic weight sharing (Pogodin et al., 2021), which recovers an approximate scalar.
+- They sit beside the alternatives level (option iii) as ways to remove the departure.
+- R3-3's form has biological precedent; its learning rule does not.
+
+### 12.3 Proposals (specified; nothing applied)
+
+- **U3-1 (§3.4, the departure bullet; Q-R3-6).** After "stated and not repaired.", insert: "The
+  violation is that of weight sharing, which Millidge, Tschantz and Buckley (2022, Appendix A)
+  identify in predictive-coding convolutional networks and remove by untying the shared weights."
+  Add Millidge, Tschantz and Buckley (2022) to the reference list.
+- **U3-2 (§3.3, the R3-3 sentence; Q-R3-6).** After "to the gain of a projection", add: "Unit-wide
+  multiplicative factors are established, as in synaptic scaling (Turrigiano et al., 1998) and gain
+  modulation (Salinas & Thier, 2000), but those are driven by activity level or modulatory input, not
+  by the product Eq. (20) requires." Add both to the reference list. Appendix B's commitment paragraph
+  gets the matching sentence and the same two entries in main's References cell 26.
+- **R3-T6 (Sections 5–6, pending, to join R3-T1 and R3-T2).** §5.1 or §5.6 names the two further
+  routes beside the alternatives level:
+  - untied per-column gains (Millidge et al., 2022);
+  - dynamic weight sharing (Pogodin et al., 2021), whose transfer to units with different profiles is
+    untested.
+
+### 12.4 Questions
+
+- **Q-R3-5 (U2).** Apply U2-1 (the background sentence on weight transport, §2.3) and U2-2 (declare the
+  inherited reciprocal weights in §3.3)?
+- **Q-R3-6 (U3).** Apply U3-1 (cite the known weight-sharing violation at the departure) and U3-2
+  (precedent for R3-3's form, with its limit), and record R3-T6 for the Section 5 round?
