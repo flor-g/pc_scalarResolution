@@ -291,6 +291,8 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 | R3-2 | 2026-09-29 | Q-R3-1: the relay is retired. `appendix_E.ipynb` moves to `archive/`, outside the paper's materials, with a README saying why. The user: "The relay should be retired. Move it to an archive folder outside the paper's materials. Then plan what should be changed in main.ipynb and in the outline." **Applied** (`git mv`; `archive/README.md`) |
 | R3-3 | 2026-09-29 | Q-R3-2: the commitment of §10.0 is accepted: \(\theta_u\) is the gain of the one projection as a whole, applied at the utility unit after pooling, a commitment that extends Bogacz's synaptic statement of local plasticity |
 | R3-4 | 2026-09-29 | The user: "Now apply all changes to relevant places in section 1-3. Any changes that are to be made to sections 4-6 should be listed as pending tasks and applied when we move on to those sections." Applied (§11); Sections 4–6 listed as tasks R3-T1 to R3-T5 |
+| R3-5 | 2026-09-29 | Q-R3-3: yes. Conclusion 5 leads with removing the locality departure, the complexity saving second. R3-T4 is now specified as O12 and waits for the Section 6 round |
+| R3-6 | 2026-09-29 | The user: "Examine U2 and U3." (§12) |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -640,8 +642,9 @@ folder was removed in 6ca4a7a.
   departure at \(m>1\), where the update of the one plastic parameter is not local, which this paper
   states rather than repairs; and it supports the proposal for binary branching at one dimension per
   alternatives level, which would remove that departure."
-- **R3-T4 (§6, item 5; O12; Q-R3-3 open).** Whether conclusion 5 leads with removing the locality
-  departure, ahead of the complexity saving.
+- **R3-T4 (§6, item 5; O12; Q-R3-3 answered yes, R3-5).** "Its primary motivation is a conditional
+  complexity and locality saving" becomes "Its primary motivation is that it would remove the locality
+  departure of §3.4, with a conditional complexity saving besides".
 - **R3-T5 (Sections 4–6, general).** A sweep for any claim resting on the relay, on "local at every
   \(m\)", or on the retired wording of S3R (the endpoints as "unrepresentable", a forced \(\mu_u\neq0\),
   a free matrix "not identified", "for any entry"). The agent's scan of 2026-09-29 found no such claim

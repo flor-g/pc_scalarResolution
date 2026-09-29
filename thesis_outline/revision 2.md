@@ -1451,6 +1451,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-63 | 2026-09-29 | Q37, reconfirmed: the coupling condition is marked as a stipulation, and the Bogacz attribution is narrowed | §15 S3R3 |
 | R2-64 | 2026-09-29 | Q38: appendix A's sentence reads "exact zero is not distinguished from proportions below half an atom; if the language user's resolution is the architecture's, natural language shares that limit" (applied) | §15 S3R6 |
 | R2-65 | 2026-09-29 | The relay finding moves to `revision 3.md`, which lists what is known; S3R7 and Q39 are superseded there; the plan is set later | §15 S3R7; revision 3 |
+| R2-66 | 2026-09-29 | Q36: the default base world prior's motivation confirmed as proposed (symmetric about the midpoint; unimodal; positive at every node, so \(\ell_0\) is finite); applied to 3.2 and text cell 3 §3 item 4 (S3R-NB2) |
 
 ---
 
@@ -3553,3 +3554,10 @@ together with `revision 3.md`'s plan; see `revision 3.md` §11 for commits and c
   - row 34: exact 0 and 1 not distinguished from their endpoint cells, C (of 31), and without a logit
     coordinate, C (of 4);
   - new: the gain of one projection (S, R3-3).
+
+- **Q36 (R2-66), applied 2026-09-29.** Outline 3.2: "a stipulation motivated by three properties: it is
+  symmetric about the scale's midpoint, so it favours neither end; it is unimodal; and it is positive
+  at every node, so \(\ell_0\) is finite on the grid (nbtc 3 §3, item 4)". Text cell 3 §3 item 4: the
+  "consistent with that assumption" sentences are replaced by the same motivation, and by the
+  statement that the construction's Gaussian assumption neither requires nor motivates a Gaussian
+  \(p_0\) (S3R-NB2). The S3R round is now fully applied in Sections 0–3.
