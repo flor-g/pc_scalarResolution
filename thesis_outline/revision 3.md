@@ -283,6 +283,50 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
   suffice". Under the alternatives level with one log-odds unit per pair, Eq. (A4) has one term (A17),
   subject to U1.
 
-## 8. Status
+## 8. Decisions
 
-Nothing applied. The user will set the plan.
+| # | Date | Decision |
+|---|---|---|
+| R3-1 | 2026-09-29 | Option (i), §6.2: the departure is stated as it is. The user: "We want to state the departure as is." |
+
+## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
+
+Each reason the notebooks give for the relay, checked against the finding. **A reason survives only
+if it belongs to the relay rather than to the scalar gain or to the fixed profile \(B\).**
+
+| Reason given | Where | Belongs to the relay? |
+|---|---|---|
+| Locality of the update of \(\theta_u\) at \(m>1\) | E.0–E.3 | No: it fails (§2) |
+| Locality of the forward sum \(\sum_jB_{kj}\varphi_{u,j}\) | E.0, E.2 | No: already local computation without it (§2.2, item 4) |
+| Driver/modulator reading: \(B\) fixed and content-bearing, \(\theta_u\) a plastic gain | E.2 | No: without the relay each weight is \(\theta_uB_{kj}\), the same fixed profile under the same gain |
+| Smaller weight transport, one learned number instead of \(K\times m\) | E.2 | No: a property of the scalar gain (and U2 is unchecked) |
+| A testable prediction: a slow relay gives a non-monotone transient | E.2 | Yes, but about a component with no remaining function, which gives no reason to posit it |
+| Fewer synapses share the gain, \(K\) instead of \(K\times m\) | implicit in E.1 | Yes, but the criterion concerns the kind of sharing, not the count, so nothing is gained |
+| Code Cell E3 reproduces `main.ipynb`'s printed output | E3 | Yes, but E1 copies 964 of main's 1006 architecture lines, so it is not an independent check; it shows only that the relay changes nothing |
+| **The obvious repair, and why it fails** | none yet | **Yes.** The relay is the natural repair, Bogacz's §5 move of putting a needed quantity into one neuron's activity. Showing why it fails makes two things plain: the violation is weight sharing as such, not a missing neuron; and one gain per opposition (\(m=1\) per level, the alternatives level) is the proposal that answers it |
+
+**What keeping appendix_E costs** (`agent/agent.md`, couplings 7 and 9):
+- Code Cell E1 must mirror every edit to `main.ipynb`'s code cell 1, by hand. Nothing diffs the two.
+- Code Cell E2 copies Code Cell 2.
+- Code Cell E3 depends on Code Cell 2's header string and replay list.
+- The timescale ordering carries an extra term, \(\tau_r\le\tau_\varepsilon\) (Eq. E6).
+- Appendix G carries a relay cost paragraph.
+- A notebook titled "the same model, implemented locally" would have to be reframed throughout,
+  since its title and thesis are false.
+
+**Agent's assessment.** Only the last row of the table belongs to the relay, and it needs a
+paragraph, not a notebook. Recommended:
+- Retire `appendix_E.ipynb` from the paper's materials. Git history keeps it.
+- Add one paragraph at the end of appendix B's *What fails at \(m>1\)*. It would state the relay
+  \(r=B\varphi_u\) as the repair tried, Eq. (E4a)'s identity as the reason it fails, and that no unit
+  receives the sum.
+- Refer to that paragraph from the outline's limitation.
+
+This is not hiding: the departure is stated in the paper, and the tried repair is stated with its
+reason. The user decides whether to delete or archive (Q-R3-1).
+
+### Questions
+
+- **Q-R3-1.** Retire the relay (recommended) or keep appendix_E reframed as a negative result? If
+  retired: delete `appendix_E.ipynb` with `git rm` (history keeps it), or move it to an archive
+  folder outside the paper's materials?
