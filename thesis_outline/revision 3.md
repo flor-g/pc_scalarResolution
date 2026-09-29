@@ -288,6 +288,7 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 | # | Date | Decision |
 |---|---|---|
 | R3-1 | 2026-09-29 | Option (i), §6.2: the departure is stated as it is. The user: "We want to state the departure as is." |
+| R3-2 | 2026-09-29 | Q-R3-1: the relay is retired. `appendix_E.ipynb` moves to `archive/`, outside the paper's materials, with a README saying why. The user: "The relay should be retired. Move it to an archive folder outside the paper's materials. Then plan what should be changed in main.ipynb and in the outline." **Applied** (`git mv`; `archive/README.md`) |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -330,3 +331,235 @@ reason. The user decides whether to delete or archive (Q-R3-1).
 - **Q-R3-1.** Retire the relay (recommended) or keep appendix_E reframed as a negative result? If
   retired: delete `appendix_E.ipynb` with `git rm` (history keeps it), or move it to an archive
   folder outside the paper's materials?
+
+## 10. Plan of changes (specified 2026-09-29; nothing applied)
+
+The plan follows from R3-1 and R3-2:
+- the departure is stated, at the \(m=2\) the architecture runs;
+- the relay appears once, as the repair tried and why it fails;
+- nothing else refers to `appendix_E.ipynb`.
+
+No code changes behaviour and no number moves.
+
+### 10.0 U1 first: where the gain sits
+
+The departure is stated relative to \(m=1\), where the rule is claimed to be local. That claim needs
+U1 settled.
+
+- **The problem.** Appendix B says the utility unit "already receives the pooled
+  \(\langle\varepsilon_S,b\rangle\) as dendritic input". Eq. (19)'s input is
+  \(\theta_u\langle\varepsilon_S,b\rangle\), which is zero at \(\theta_u(0)=0\).
+- **Proposed resolution (agent; to confirm, Q-R3-2).** Make explicit what appendix B's
+  single-projection commitment already implies: \(\theta_u\) is the gain of the one projection as a
+  whole, applied at the utility unit.
+  - The unit's output is \(\theta_u\varphi_u\), distributed through the fixed profile \(b\).
+  - Its ascending input is pooled through the same fixed profile into \(\langle\varepsilon_S,b\rangle\)
+    before the gain is applied.
+  - Eq. (19) is unchanged, since the gain multiplies the pooled signal.
+  - The unit then holds both factors of Eq. (20), \(\varphi_u\) and \(\langle\varepsilon_S,b\rangle\),
+    at every \(\theta_u\), zero included.
+- **What this costs.** The plastic quantity is a gain of the unit's projection, not a synaptic
+  weight. Bogacz's local plasticity speaks of synapses, so the reading is an extension of it, and it
+  is stated as a commitment. At \(m=2\) the same reading gives each of the two utility units its own
+  product, and one shared gain still needs their sum, so the departure stands as stated.
+- If Q-R3-2 is not confirmed, the departure reaches \(m=1\) as well, and §§10.1–10.2 change to say
+  so.
+
+### 10.1 `main.ipynb` (markdown, plus comments in one code cell; not re-executed)
+
+**M1. Table of contents (cell 0).** Delete: "The fully local implementation is a separate notebook,
+`appendix_E.ipynb`, which carries (E1)–(E6) and is meant to be read after this one."
+
+**M2. Text cell 3 §3 item 1.** Delete the clause "; for an auxiliary node introduced on quite
+different grounds, Appendix E (`appendix_E.ipynb`)". The sentence ends at "see Appendix B."
+
+**M3. Text cell 3 §7, closing note.** "See Appendix B for this violation stated in exact terms; see
+Appendix E for the resolution of this locality violation." becomes: "The implementation runs at
+\(m=2\), so the rule as implemented departs from the locality of plasticity that the construction
+imposes. This departure is stated, not repaired: Appendix B states it in exact terms, says why a relay
+does not repair it, and names what would."
+
+**M4. Appendix B, *The commitment: \(b\) is a single projection*** (Q-R3-2). After "*not* \(K\)
+independently modifiable synapses sharing a gain", insert: "\(\theta_u\) is the gain of that
+projection as a whole, applied at the \(\varphi_u\) unit: the unit's output \(\theta_u\varphi_u\) is
+distributed through \(b\), and its ascending input is pooled through the same \(b\) into
+\(\langle\varepsilon_S,b\rangle\) before the gain is applied, which is the order Eq. (19) writes. The
+plastic quantity is therefore a gain of the projection rather than a synaptic weight, which extends
+Bogacz's statement of local plasticity, made for synapses, and is a commitment of this phase."
+
+**M5. Appendix B, *What fails at \(m>1\)*.** The last sentence, "Appendix E forms the sum in a neuron
+rather than in the rule, and reports what that costs.", is replaced by a paragraph headed "**A relay
+does not repair it.**":
+
+> The natural repair is Bogacz's move in his §5: put the quantity a rule needs into one neuron's
+> activity. Here that means a descending relay of \(K\) units, \(r=B\varphi_u\), each forming
+> \(\sum_jB_{kj}\varphi_{u,j}\) in its own dendrite, with \(\theta_u\) moved onto the relay's
+> projection to \(\varepsilon_S\). The update then reads \(\langle\varepsilon_S,r\rangle\). But
+> \(\langle\varepsilon_S,r\rangle=\sum_j\varphi_{u,j}\langle\varepsilon_S,b_j\rangle\), which is
+> Eq. (B4) again, and no unit receives it: the ascending path delivers
+> \(\langle\varepsilon_S,b_j\rangle\) to each \(\varphi_{u,j}\) separately. The relay's projection
+> runs from \(K\) units to \(K\) units, so a gain shared across it is shared across synapses on
+> different neurons, which is the weight sharing defined above. And the sum the relay relocates, the
+> forward prediction, was already local computation, since each error unit sums its own afferents.
+> A relay therefore makes nothing local that was not local already. The relay was implemented and
+> is retired; it moves no number.
+>
+> **The departure, stated.** At the \(m=2\) this implementation runs, the update of \(\theta_u\) is
+> not local, and this phase does not repair it. What would remove it is one opposition per level,
+> \(m=1\) at each, which the accompanying paper proposes as its alternatives level; Appendix C shows
+> why \(m=1\) cannot serve the present three-member inventory at one level.
+
+**M6. Appendix B, *Alternative spaces*.** "under the single-projection commitment above there is no
+anatomy in which such a comparison could take place: one synapse, one scalar, one pooled error
+signal" becomes: "no two entries are compared at any moment: \(\theta_u\) is one scalar, updated
+from signals averaged across presentations. At \(m=1\) there is moreover no anatomy in which such a
+comparison could take place, one projection, one scalar, one pooled error signal; at \(m=2\) the
+update is not local (*Locality*), but it is still one scalar averaged across trials." The
+conventionalized-rather-than-computed position is unchanged.
+
+**M7. Appendix A, under Eq. (A4).** "this is the same violation Eq. (B4) states for \(\theta_u\) at
+\(m>1\), and resolving it would take a relay of the kind Appendix E gives \(\theta_u\)" becomes
+"this is the same violation Eq. (B4) states for \(\theta_u\) at \(m>1\), and a relay would not
+resolve it, for the reason Appendix B gives". The sentence on the alternatives level stays: "Eq. (A4)
+has a single term and no relay is needed" becomes "Eq. (A4) has a single term and the question does
+not arise".
+
+**M8. Appendix G §3.** Delete the paragraph "With the relay of `appendix_E.ipynb` (Eq. E1) … by the
+factor \(\tau_\varepsilon/(2\tau_r)\)."
+
+**M9. Code Cell 2 (cell 7), comments only.** Two comment blocks; no code, no output. A backup goes to
+`backups/` first (agent.md: checkpoint before code-cell edits).
+- "…moved the count by hundreds, and Appendix E, forming the same gradient in a different summation
+  order, reported a different number for the same trajectory." becomes "…moved the count by
+  hundreds, and forming the same gradient in a different summation order gave a different number
+  for the same trajectory."
+- "Appendix E's Code Cell E3 compares … getting there." becomes "A second implementation reaching the
+  same fixed point along a slightly different path would spend a different number of steps getting
+  there, which is why they are tagged."
+- "which is the same number in Appendix E, so the line below is too" is deleted.
+
+**M10. Revision 2's pending notebook tasks are adjusted.**
+- S3R-NB6 is superseded by M1–M9.
+- S3R-NB7's E.1 edit is moot.
+- S3R-NB7's appendix B heading edit stays.
+
+### 10.2 `thesis_outline/integrated_outline.md`
+
+Line numbers at c02c905. These edits overlap the pending S3R round of `revision 2.md` at lines 289,
+332–345 and 382. The agent recommends applying both together, with this plan superseding S3R7 and the
+relay bullet of S3R8.
+
+**O1. Line 24 (Section 0, Marr).** "…but generally not at the neural-circuit level; the exception is a
+relay node (see §3.4; appendix_E.ipynb, E.2)." becomes "…but not at the neural-circuit level."
+
+**O2. Line 35 (Thesis).** Keep the thesis and add after it: "The present architecture meets the
+locality constraint in inference, and in learning at one utility dimension; at the two dimensions it
+runs, the update of its one plastic parameter departs from it (§3.4). The departure is stated, not
+repaired."
+
+**O3. Line 31 (Q1).** No change. The question and its proposed answer concern the process; the
+departure concerns the present architecture and is stated at O2 and §3.4.
+
+**O4. Line 265 (`[^terms]`).** "*The simulation* is the Python implementation of the architecture in
+`main.ipynb` and `appendix_E.ipynb`." becomes "…in `main.ipynb`." Delete "Appendix E's relay belongs
+to both."
+
+**O5. Line 289 (3.1, forced commitment 2).** Append: "At \(m=2\), the architecture departs from this
+commitment in one rule: the update of its one plastic parameter is not local (§3.4)."
+
+**O6. Line 322 (3.3).** "the learning rule stays local only because \(B\) is read as the fixed profile
+of one projection (nb appdx. B, *Locality*)" becomes "at \(m=1\) the learning rule stays local only
+because \(B\) is read as the fixed profile of one projection whose gain is \(\theta_u\) (nb appdx. B,
+*Locality*); at \(m=2\) it does not (§3.4)".
+
+**O7. Line 345 (3.4), from "At \(m>1\) the scalar's gradient…" to the end of the bullet**
+(supersedes S3R7):
+
+> At \(m>1\) the scalar's gradient is a sum of \(m\) Hebbian products formed at \(m\) units, and no
+> unit receives it (nb appdx. B, Eq. B4). At the \(m=2\) the architecture runs, the update of
+> \(\theta_u\) is therefore not local. This is a departure from a forced commitment (§3.1), stated and
+> not repaired. A relay that forms \(B\varphi_u\) in \(K\) units, the repair modelled on Bogacz's §5,
+> does not remove it: the update becomes a sum over \(K\) relay synapses that no unit receives
+> either, and the forward sum it relocates was already local (nb appdx. B).[^relay] One opposition
+> per level, \(m=1\) at each, would remove the departure (§5.x, *Binary branching and locality*).
+
+The first part of the bullet stays, amended by S3R11(d): the scalar is chosen for the single
+projection at \(m=1\) and for having a maximizer.
+
+**O8. Line 382 (`[^relay]`)**, replaced: "Bogacz's §5 interneuron removes a matrix inverse by putting
+the quantity a rule needs into one neuron's activity (cf. Bogacz, 2017, §5, Eqs. 59–63). The relay
+applies the same move to a sum, and fails because the sum it moves is not the one the rule needs."
+
+**O9. Line 512 (§5, *Binary branching and locality*).** "At \(m=1\), the plasticity rule is local
+without Appendix E's relay. Binary branching therefore turns the locality problem into a structural
+argument for one cut per level." becomes "At \(m=1\), the plasticity rule is local (nb appdx. B).
+Binary branching is therefore the route this paper proposes to remove the departure of §3.4: one cut,
+and one gain, per level."
+
+**O10. Line 594 (§5, *Architectural limits*).** "The relay restores local plasticity at the cost of an
+additional timescale." becomes "At \(m=2\) the update of the one plastic parameter is not local, a
+departure from a forced commitment (§3.4); the relay tried as a repair does not remove it (nb appdx.
+B)."
+
+**O11. Line 616 (Conclusion 1).** "It motivates local error-driven inference, creates the relay
+problem at \(m>1\), and supports the proposal for binary branching at one dimension per alternatives
+level." becomes "It motivates local error-driven inference; it exposes a departure at \(m>1\), where
+the update of the one plastic parameter is not local, which this paper states rather than repairs;
+and it supports the proposal for binary branching at one dimension per alternatives level, which
+would remove that departure."
+
+**O12. Line 620 (Conclusion 5).** "Its primary motivation is a conditional complexity and locality
+saving" becomes "Its primary motivation is that it would remove the locality departure of §3.4, with
+a conditional complexity saving besides". This is Q-R3-3: the change reorders the user's stated
+motivations.
+
+**O13. Line 626 (reference-list scope).** "and the appendices as `main.ipynb` and `appendix_E.ipynb`
+carry them … `main.ipynb` cell 26, `appendix_E.ipynb` cell 9" becomes "and the appendices as
+`main.ipynb` carries them … `main.ipynb` cell 26".
+
+**O14. Reference list.** Delete the five entries cited only by `appendix_E.ipynb`: Åström & Murray
+(2008), Ferguson & Cardin (2020), Grossberg (1987), Sherman & Guillery (1998), and Strogatz (1994).
+Checked: none is cited in the outline's text or in `main.ipynb`. Lillicrap et al. (2016) and Millidge
+et al. (2021) stay; the background cites them.
+
+**O15. S3R8's relay bullet** (revision 2 §15, "These results concern the network without the relay
+…") is withdrawn. With the relay retired, 3.4's convergence results need no relay scope.
+
+### 10.3 Agent records (housekeeping, same pass)
+
+- **`agent/agent.md`:**
+  - line 34 (the file table): the row becomes "`archive/appendix_E.ipynb`: retired 2026-09-29, not
+    part of the paper's materials";
+  - the mirroring couplings (7, 9, and the E3 notes at lines 62, 64, 77–109, 123, 133) are marked
+    retired;
+  - the runner notes lose appendix_E.
+- **`agent/composition guide.md`** lines 3 and 208: drop `appendix_E.ipynb` from the scope, and the
+  file-name rule for it.
+- **`agent/decisions.md`:**
+  - A12 is superseded by R3-1/R3-2, with a dated finding;
+  - A17 gets "a relay would not suffice";
+  - D5 and CF5 are marked retired;
+  - line 1202's "(A12, the relay)" is noted as superseded.
+- **Memory:** `relay-node-locality` (retired), `appendix-e-is-a-bonus` (retired), and
+  `b-single-projection-locality` (the relay no longer closes the \(m\) case; Q-R3-2's reading).
+
+### 10.4 Order
+
+1. Q-R3-2 (U1) settled.
+2. `main.ipynb`, M1–M9, one commit after a backup.
+3. Agent records.
+4. The outline, O1–O15, together with the pending S3R round.
+5. Verify:
+   - no "appendix_E", "Appendix E" or "relay" remains outside the planned sentences;
+   - main.ipynb's JSON round-trips;
+   - no reference entry is orphaned.
+
+### 10.5 Questions
+
+- **Q-R3-2 (U1).** Confirm the reading of §10.0: \(\theta_u\) is the gain of the one projection,
+  applied at the utility unit after pooling, and stated as a commitment that extends Bogacz's
+  synaptic formulation. If not, the departure reaches \(m=1\).
+- **Q-R3-3 (O12).** Should conclusion 5 lead with removing the locality departure, ahead of the
+  complexity saving?
+- **Q-R3-4.** Apply the outline part (§10.2) together with the pending S3R round (recommended), or
+  separately?
