@@ -128,6 +128,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### A4. g_S = θ_u B φ_u with θ_u scalar and B fixed; B is a single projection
 - Status: Settled
+- **2026-09-29 (the user, Q-R3-2; revision 3 §10.0).** θ_u is the gain of the one projection as a whole, applied at the φ_u unit: output θ_uφ_u through b, input pooled through b into ⟨ε_S,b⟩ before the gain (the order of Eq. 19). The plastic quantity is a projection gain, not a synaptic weight; stated in appendix B as a commitment that extends Bogacz's synaptic statement. A free matrix "has no maximizer" rather than "is not identified" (revision 2, S3R11(d)).
 - Decided by: user (2026-09-07, single projection); user (2026-09-11, θ_u stays scalar)
 - Decision: forward weights u → S are θ_u B. B is the fixed spatial profile of one projection, not
   K·m synapses sharing a gain. θ_u is the only plastic parameter.
@@ -143,6 +144,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### A5. μ_u ≠ 0 is a standing premise; μ_u = 1
 - Status: Settled
+- **2026-09-29 (the user, Q37, R2-60, R2-63).** The coupling condition ⟨μ_u,Σ_y c_y⟩ ≠ 0, and with it μ_u ≠ 0, is a stipulation of this implementation, not a requirement of the construction. Bogacz's Eq. (25) is defined at v_p = 0; only his linear example's finite optimum fails. Text cell 3 §3 item 5 and appendix B narrowed.
 - Decided by: not recorded
 - Decision: the terminating prior mean is nonzero by stipulation. The exact non-degeneracy condition
   is ⟨μ_u, Σ_y c_y⟩ ≠ 0 (Appendix B). The implementation takes μ_u = 1 ∈ ℝ^m.
@@ -289,7 +291,8 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   convergence, (iii) monotone F under the implemented start, beside §8.1's unique optimum.
 
 ### A12. main keeps the non-local form of Eq. (20); Appendix E is a bonus
-- Status: Settled
+- Status: Superseded 2026-09-29 (R3-1, R3-2): the relay is retired; the departure at m = 2 is stated
+- **2026-09-29, superseded (the user, R3-1, R3-2; `thesis_outline/revision 3.md`).** The relay does not make the update local: Eq. (E4)'s ⟨ε_S,r⟩ equals Eq. (B4)'s sum (E4a), and no unit receives it; the r→ε_S connection shares one gain across synapses on K different neurons. `appendix_E.ipynb` moved to `archive/`. main states the departure at m = 2 (text cell 3 §7; appendix B, *A relay does not repair it*, *The departure, stated*). The agent's error, from the relay's design on 2026-09-08.
 - Decided by: user (2026-09-08)
 - Decision: `main.ipynb` implements Eq. (20) as Σ_j φ_u,j⟨ε_S, b_j⟩, non-local at m > 1, with pointers
   to Appendix E, which makes it local with a descending relay r = Bφ_u.
@@ -687,6 +690,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### A17. Eq. (A4) is stated as non-local; the relay and the alternatives level are named, not derived
 - Status: Settled; resolves D10
+- **2026-09-29 (revision 3, U4).** "A relay … would be required" is withdrawn: by the argument that retired the relay, a relay would not resolve Eq. (A4)'s sum either. Appendix A now says so.
 - Decided by: user (2026-09-13)
 - Decision: Appendix A states that Eq. (A4) does not satisfy the locality constraint, since θ_L gains
   all |Y| rows of A and its gradient sums products formed at |Y| word-form units (the violation of
@@ -1440,6 +1444,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### I6. Grid K = 101, half-width 6; world state in ζ = logit s
 - Status: Settled
+- **2026-09-29 (the user, Q34, Q35; R2-58, R2-59).** The construction's Gaussians are over field amplitudes, so continuity of the world scale is a stipulation (motivated by one scale representation for quantifiers and gradable adjectives), and logit is a further stipulation; an unbounded coordinate is not forced (corrects R2-46, the agent's framing). The reflection-symmetry motivation for logit is dropped.
 - Decided by: not recorded
 - Decision: the world state is carried in ζ = logit s on a fixed trapezoidal quadrature grid of
   K = 101 nodes over [−6, 6]. Both notebooks use these defaults everywhere and vary neither.
@@ -2453,7 +2458,7 @@ are fast relative to φ and states the consequence qualitatively (§5.1 after Eq
 τ_ε ≤ τ_φ/(4λ_max(H)) is a quantitative condition inside that assumption, derived here (F14). How
 §8.3 attributes it is CF2.
 
-**D5. The relay.** Divergence, recorded in E.2. It is not his §5 interneuron, which removes a
+**D5. The relay.** *Retired 2026-09-29 (R3-2): the relay does not make the update local; `appendix_E.ipynb` is in `archive/`. Kept as history.* Divergence, recorded in E.2. It is not his §5 interneuron, which removes a
 matrix inverse; what carries over is the move of putting the needed quantity into one neuron's
 activity. Its locality is argued from his statement of local computation. Decided by: user (A12).
 Two comments in Appendix E's code still carry the reading E.2 rejects (CF5).
@@ -2546,7 +2551,7 @@ becomes live if a later phase unfixes σ.
 | CF2 | Text cell 3 §8.3 | "Bogacz gives exactly this analysis for the corresponding subsystem (his §5.1, following Eqs. 59–61)" | His eigenvalue analysis (Eq. 66) is of an error node and its interneuron with φ held constant, a subsystem this model does not have. What carries over is his statement that ε converges when φ is slower, and the method. "Exactly" and "corresponding" overstate. |
 | CF3 | Appendix B, last paragraph before *Locality* | "the status of the corresponding claim in Bogacz, where inference is convex and plasticity is not" | The tutorial makes no convexity claim, and its running example g(v) = v² is non-convex in inference. |
 | CF4 | Appendix A, under Eq. (A4) | Eq. (A4) is "local on the same terms as Eq. (20)" | See D10. Corrected 2026-09-13 (A17). |
-| CF5 | Code Cell E1 `relay()` docstring; Code Cell E2 comment above the relay checks | the m-fold pooling "is the sharing Bogacz's Sec. 5 rejects for Sigma" | His §5 removes a matrix inverse. Appendix B dropped this claim for that reason and E.2 says so; the two code comments kept it. |
+| CF5 (retired 2026-09-29 with appendix_E) | Code Cell E1 `relay()` docstring; Code Cell E2 comment above the relay checks | the m-fold pooling "is the sharing Bogacz's Sec. 5 rejects for Sigma" | His §5 removes a matrix inverse. Appendix B dropped this claim for that reason and E.2 says so; the two code comments kept it. |
 | CF6 | Text cell 3 Eq. (18); E.1 under Eq. (E3) | error units cite "Eqs. 53–54"; Θ tied to Θᵀ cites "Eqs. 53, 56" | Minor: the error units are his Eq. (54); Θᵀ appears in Eq. (53) and Θ in Eq. (54). |
 
 **CF2 and CF3 resolved 2026-09-24** (agent, confirmed by user 2026-09-24; from an external review that named both; `agent/history.md` §20

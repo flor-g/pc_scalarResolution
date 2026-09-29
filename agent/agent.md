@@ -31,7 +31,7 @@ agent works **from**.
 | Path | What it is | Read it when |
 |---|---|---|
 | `main.ipynb` | The primary text: prose, architecture code, evaluation code. | Always. |
-| `appendix_E.ipynb` | Bonus notebook: the same model made fully local with a relay node. Read after `main.ipynb`. | Any change to main's code or to Eq. (20). |
+| `archive/` | Retired material, **not part of the paper's materials** (`archive/README.md`). `appendix_E.ipynb`, the relay, was retired there on 2026-09-29 because the relay does not make the update of θ_u local (`thesis_outline/revision 3.md`). Not maintained, not executed. | Any change to main's code or to Eq. (20). |
 | `thesis_outline/` | The dissertation outline. **`integrated_outline.md` is the outline now maintained** (the user, 2026-09-27); it consolidates `sections_3-6.md` and `background_sections.md`, which are **kept as reference only**, in case anything is needed from them. The paper's reference list is at the end of `integrated_outline.md` (moved from `background_sections.md` on 2026-09-27; coupling 11). `revision 2.md` is the procedure record for revising the integrated outline: every change is specified there first and applied only on the user's word. `revisions.md` is the earlier plan and its task blocks, the record of what each change to the two older outlines did. The composition guide covers the outlines. | Before any claim about the paper's argument. Before editing `integrated_outline.md`: read `revision 2.md` first. |
 | `data/xiang_2022/` | The one data file in the repository, the derived item aggregate of Xiang, Kennedy, Xu & Leffel (2022), with its README and `check_data.py`. Code Cell F opens it **relative to the root**, so the working directory matters. | Before touching Appendix F or anything it prints. |
 | `runnb.py` | The executor: `.venv/bin/python runnb.py NOTEBOOK`, in place, one line of verification per run (§5.1). | Every execution. |
@@ -59,9 +59,9 @@ commit is 499918c (2026-09-13). Procedures are in §4.
 | 4 | **Text cell 3** | **The architecture's specification, and the authority for §3.3.** §2 inventory of quantities, §3 fixed quantities, §4 generative model Eqs. (7)-(12), §5 free energy Eq. (13), §6 targets Eqs. (14)-(17), §7 dynamics Eqs. (18)-(20), §8 convergence, §9 extensions. |
 | 5 | Code cell 1 | Architecture: `LexicalPredictiveCodingNetwork` and the grid and prior builders. Header `# === code cell 1` (lowercase). |
 | 6 | Text cell 4 | Evaluation, Parts A-D, reporting statistics Eqs. (25)-(27), integration cost. |
-| 7 | Code Cell 2 | Evaluation. **Mirrored in appendix_E's Code Cell E2** (§2). |
+| 7 | Code Cell 2 | Evaluation. (Its appendix_E mirror, E2, was retired on 2026-09-29.) |
 | 8 | Text cell 4b | Part D's priors, the delta-like one included, all at Λ = 512 (decision B9). |
-| 9 | Code Cell 2b | Part D at Λ = 512. **Mirrored in appendix_E's Code Cell E2b** (§2). |
+| 9 | Code Cell 2b | Part D at Λ = 512. (Its appendix_E mirror, E2b, was retired on 2026-09-29.) |
 | 10 | Text cell 5 | Notes after the evaluation: Part A (m), Part B (μ_u). |
 | 11 | Code Cell 3 | Probes reported in Text cell 5. |
 | 12 | Text cell 6 | The Λ×α sweep. |
@@ -74,7 +74,9 @@ commit is 499918c (2026-09-13). Procedures are in §4.
 | 25 | Code Cell G | The numbers Appendix G quotes: the spectrum check, the step-count ladder (θ_u fixed, a control), and the wall clock behind `cost:`. Reads `evaluation_network` (Code Cell 2). |
 | 26 | References | APA 7th, alphabetical. Add a work here whenever a new citation enters the text. |
 
-### `appendix_E.ipynb` (10 cells)
+### `appendix_E.ipynb` (10 cells) — RETIRED 2026-09-29
+
+**Moved to `archive/appendix_E.ipynb` (the user, R3-2 in `thesis_outline/revision 3.md`).** The description below is kept as history. Couplings 1–4, 7 and 9 of §2, which tie main to it, no longer apply.
 
 Intro, E.1 equations (E1-E6), **Code Cell E1** (architecture with the relay), **Code Cell E2** (main's
 Code Cell 2 plus four checks), **Code Cell E2b** (main's Code Cell 2b, verbatim), **Code Cell E3**
@@ -94,7 +96,7 @@ main restated, references.
 
 ## 2. Couplings that break silently
 
-Each of these has broken at least once.
+Each of these has broken at least once. **Couplings 1–4, 7 and 9 concern `appendix_E.ipynb` and were retired with it on 2026-09-29**; they are kept as history.
 
 1. **Code Cell E2 is a copy of main's Code Cell 2.** E3 diffs their printed output line by line.
    Any edit to main's Code Cell 2, a comment included if it is printed, must be mirrored into E2 in
@@ -130,8 +132,8 @@ Each of these has broken at least once.
    def read(p):
        src = "\n".join("".join(c["source"]) for c in json.load(open(p))["cells"])
        return src, set(re.findall(r"\\tag\{([A-G]?\d+)\}", src))
-   pairs = [read("main.ipynb"), read("appendix_E.ipynb")]
-   defined = pairs[0][1] | pairs[1][1]
+   pairs = [read("main.ipynb")]  # appendix_E.ipynb retired 2026-09-29
+   defined = pairs[0][1]
    for src, _ in pairs:
        cited = set()
        for m in re.finditer(r"(?<!Bogacz )Eqs?\.?\s*\(?([A-G]?\d+)\)?"
@@ -173,8 +175,9 @@ Each of these has broken at least once.
    `check_data.py` verifies the pin; run that check after any change to the file, before re-running
    the notebook.
 
-11. **Three reference lists, with a declared division of labour.** `main.ipynb` cell 26 and
-   `appendix_E.ipynb` cell 9 are each a **notebook's** list, for that notebook's own text. The
+11. **Three reference lists, with a declared division of labour** (two since 2026-09-29, when
+   `appendix_E.ipynb` and its cell 9 were retired to `archive/`). `main.ipynb` cell 26 is the
+   **notebook's** list, for its own text. The
    **paper's** list is the one at the end of `thesis_outline/integrated_outline.md` (moved there
    from `background_sections.md` on 2026-09-27, at the user's instruction), and it covers the
    background, §§3–6 *and* the appendices as both notebooks carry them. A new citation in a
@@ -400,7 +403,7 @@ A single hand edit to one prose sentence is low-risk. When unsure, make a checkp
 
 ### 4.3 Commits
 
-- **Stage explicit paths** (`git add main.ipynb appendix_E.ipynb agent/decisions.md`). Never run
+- **Stage explicit paths** (`git add main.ipynb agent/decisions.md`). Never run
   `git add -A` or `git add .` without reading `git status` first. Never commit credentials, tokens,
   `.venv/`, or scratch files.
 - **One logical change per commit, and never half a coupling.** A commit that changes main's Code

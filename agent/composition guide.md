@@ -1,6 +1,6 @@
 # Composition guide
 
-Working rules for prose in `main.ipynb` and `appendix_E.ipynb` (text cells, appendices, and in-code comments), `thesis_outline/integrated_outline.md`, `thesis_outline/sections_3-6.md`, `thesis_outline/background_sections.md`, and the dissertation drafted from them. *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained. `integrated_outline.md` added 2026-09-27.)*
+Working rules for prose in `main.ipynb` (text cells, appendices, and in-code comments), `thesis_outline/integrated_outline.md`, `thesis_outline/sections_3-6.md`, `thesis_outline/background_sections.md`, and the dissertation drafted from them. *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained. `integrated_outline.md` added 2026-09-27.)*
 
 The guide has two sections. **Section 1, General** (Entries 1–6), governs how any sentence is
 written. **Section 2, Dissertation content organization** (Entries 7–9), governs where content
@@ -205,7 +205,7 @@ section of the paper, in a pointer or inside a sentence, is written with "§": *
 to a text cell of `main.ipynb` declares *nbtc* ("notebook text cell 3 of main.ipynb, hereafter
 nbtc 3"), and the first pointer to one of its appendices declares *nb appdx.* ("main.ipynb
 appendix C, hereafter nb appdx. C"). Every later pointer uses them: *(nbtc 4, Part C)*, *(nb
-appdx. B, Locality)*. `appendix_E.ipynb` is named by its file name.
+appdx. B, Locality)*. (`appendix_E.ipynb`, once named by its file name, was retired to `archive/` on 2026-09-29 and is not cited.)
 
 ---
 
