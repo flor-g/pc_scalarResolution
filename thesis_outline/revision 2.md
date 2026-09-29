@@ -2914,3 +2914,556 @@ wonky worlds? …* [Unpublished presentation slides]", was the only entry under 
 consulted*, so the entry and the now-empty heading are removed. Nothing in the body cited it.
 `main.ipynb` and `appendix_E.ipynb` contain no citation of Gu (searched 2026-09-28). Applied directly
 at the user's instruction.
+
+
+## 15. Review round S3R: an external review of Section 3 (2026-09-29)
+
+On 2026-09-29 the user pasted another agent's review of Section 3 as applied at c02c905: ten points,
+five smaller qualifications in a table, and one structural suggestion. Before advising, the agent
+checked each point against the sources:
+
+- `main.ipynb`: text cell 3's preamble and §§1, 3, 7 and 8; appendices A, B, C and D;
+- `appendix_E.ipynb`: E.0–E.3;
+- Bogacz's §2.5 and Eq. (25) (`agent/Bogacz_2017_Free_Energy_Tutorial.md`, from line 239).
+
+The blocks below are prefixed **S3R** and numbered by the review's points; S3R11 covers the table and
+S3R12 the structural suggestion. Line numbers cite the outline at c02c905. *Specified; nothing
+applied.*
+
+**Status at a glance.**
+
+| Block | Point | Agent's check | Consequence for earlier rulings |
+|---|---|---|---|
+| S3R1 | 1, Gaussianity does not force the world coordinate | **Correct** | reverses R2-46's "forced"; row 3–4 of 13.2 |
+| S3R2 | 2, the two priors are over different domains | **Correct** | amends the wording applied under R2-51 |
+| S3R3 | 3, \(\mu_u\neq0\) is not forced, and is not the full condition | **Correct** | row 19 of 13.2: F becomes S |
+| S3R4 | 4, the literal-listener limit at line 306 | **Correct** (the notebook is already right) | none |
+| S3R5 | 5, zero utterance error needs the decoder too | **Correct** (appendix A already says so) | row 10 of 13.2 |
+| S3R6 | 6, endpoints: coordinate, resolution, representability | **Correct** | row 34 of 13.2 |
+| S3R7 | 7, the relay's locality | **Correct, and more serious than stated** | row 30 of 13.2; appendix_E's central claim |
+| S3R8 | 8, three scopes of convergence | **Correct** | none |
+| S3R9 | 9, determinacy of the target versus of learning | **Correct** | none |
+| S3R10 | 10, the peak needs a selection operation | **Correct** | refines the motivation of R2-55; the headline stands |
+| S3R11 | the table, five items | **Correct**, all five | the free-matrix wording of R2-44 |
+| S3R12 | structure: state the objective | **Agreed** in part | none |
+
+### S3R1. Section 3.1–3.2: Gaussianity is over field amplitudes, not over the world scale (point 1)
+
+**Check.** The construction's Gaussian densities are over the network's state variables:
+- the field amplitudes \(\varphi_S\in\mathbb R^K\);
+- the utility coordinates \(\varphi_u\in\mathbb R^m\).
+
+Their residuals are the three terms of Eq. (13). The proportion \(s\), or \(\zeta\), only labels the
+components of \(\varphi_S\). The outline already says so at line 303 ("\(s\) appears only as a
+unit's label"), and footnote `[^gauss]` rests on it ("the world quantity is not a state").
+Gaussianity therefore forces real-valued *amplitudes*. It does not constrain the *domain* that
+indexes them, which could be \([0,1]\), a set with its endpoints, or a finite set of categories.
+
+A further fact: the grid truncates \(\zeta\) at \(\pm Z\) in any case (nbtc 3 §1), so the
+implementation never uses an unbounded coordinate.
+
+**The agent's error.** The agent's framing of Q25 in §13.4 ("An unbounded coordinate is forced (row
+3)") was wrong. The ruling R2-46 was made on that framing, and the notebook's matching fix
+(S3-11, text cell 3 §1: "That the state needs an unbounded coordinate is forced by the construction,
+whose Gaussian machinery lives on \(\mathbb R\)") carries the same error. The fault is the agent's,
+not the user's.
+
+**What is forced and what is stipulated, corrected.**
+- Forced: the state variables are real-valued.
+- Stipulated: the world scale is continuous.
+- Stipulated: its coordinate is logit.
+
+The second stipulation gains the motivation the outline currently disclaims (line 299: "it is not
+why the representation was chosen"). Quantifiers and gradable adjectives both organize meaning over
+scales (§1.7), so one continuous representation serves both, and a counted predicate's \(n+1\)
+proportions are points of it.
+
+**Change, 3.1.** Forced commitment 3 becomes: "The generative densities are Gaussian, so the
+network's state variables, the field amplitudes and the utility coordinates, are real-valued
+(§3.2). Gaussianity constrains the values these variables take, not the domain that labels the
+field's components." Stipulated commitment 4 gains "a continuous world scale and" before "the
+log-odds coordinate".
+
+**Change, 3.2, first bullet** (line 299), replaced: "The construction's Gaussian densities are over
+the network's state variables, the field amplitudes \(\varphi_S\in\mathbb R^K\) and the utility
+coordinates \(\varphi_u\in\mathbb R^m\) (nbtc 3 §5, Eq. 13), and that these are real-valued is
+forced. The world scale is not a state variable: the proportion \(s\) labels the field's components,
+and the construction does not constrain the domain of those labels. That the scale is continuous is
+therefore stipulated. It is motivated by §1.7: quantifiers and gradable adjectives both organize
+meaning over scales, so one continuous representation serves both, and a counted predicate's
+\(n+1\) proportions are points of it (nb appdx. A)."
+
+**Change, 3.2, third bullet** (line 301), replaced: "The coordinate on the scale is stipulated as
+well: this paper carries it in log-odds, \(\zeta=\operatorname{logit}(s)\) (nbtc 3 §1, Eq. 1). Its
+unbounded range is not required by the construction, and the grid truncates it at \(\pm Z\) in any
+case (see below)." The rest of the bullet stands as applied, from "The choice matters" to "not to the
+scale", subject to Q35.
+
+**Footnote `[^neglight]`**, re-anchored to the default base world prior's bullet (S3R2), since the
+logit sentence no longer claims to repair a Gaussian's range: "Bogacz keeps a Gaussian over light
+intensity although it admits negative values, for simplicity (cf. Bogacz, 2017, §2). The one
+Gaussian over the world coordinate here is the default base world prior, which in \(\zeta\) puts no
+mass outside the scale."
+
+**Notebook (task S3R-NB1).**
+- Text cell 3 §1's sentence of S3-11 is corrected to the three-way split above.
+- Preamble item 2 ("The world state is continuous, \(s\in(0,1)\)") gains "stipulated".
+- §1's closing "All Gaussian machinery henceforth lives in \(\zeta\)" becomes "The quadrature, the
+  grid and the default base world prior live in \(\zeta\)".
+- `agent/decisions.md` I6 gains a dated finding.
+
+### S3R2. Section 3.2: the two priors are over different domains (point 2)
+
+**Check.** Line 307 calls the Gaussian centred on \(g_S(\varphi_u)\) the situation field's "prior
+in the generative model", under the heading "The Bayesian prior over the world state". That Gaussian
+is a distribution over *field configurations*, not over world states. \(p_0\), by contrast, is a
+distribution over the world coordinate. It remains a density when its log enters \(g_L\) as a
+constant; line 310's "because it is not the density of any state" should say "of any state
+variable". The review adds two qualifications, and both hold.
+- **Finiteness.** \(\ell_0\) must be finite at every grid node, so \(p_0\) must be positive on the
+  represented grid.
+- **The default's motivation.** Text cell 3 §3 item 4 motivates the default \(\mathcal N(0,1)\) as
+  "consistent with that assumption" (the construction's Gaussian assumption). That assumption is
+  about the latent fields, a different object, so the motivation fails.
+
+**Change, 3.2, line 307**, replaced: "The situation field \(\varphi_S\) carries the network's
+log-weights over world states; it is a variational quantity that settles jointly with \(\varphi_u\).
+The generative model's prior at the situation level is the Gaussian centred on the utility level's
+prediction \(g_S(\varphi_u)\) (nbtc 3 §4, Eqs. 7 and 11): a distribution over field configurations,
+not over world states. \(\ell_0\) enters the prediction of the lexical level, not this prior."
+
+**Change, 3.2, line 310**, replaced: "The construction's Gaussian assumption concerns the latent
+fields: the residuals of the three levels are Gaussian (nbtc 3 §5, Eq. 13). \(p_0\) is a
+distribution over the world coordinate, not over any state variable, and it enters as the constant
+of \(g_L\); the derivation therefore survives a non-Gaussian \(p_0\), and in the evaluation \(p_0\)
+is not Gaussian (§4.1.4). One requirement remains: \(\ell_0\) must be finite at every grid node, so
+\(p_0\) must be positive on the represented grid. Where no elicited \(p_0\) is supplied, the default
+is \(\mathcal N(0,1)\) in \(\zeta\), a stipulation [motivation per Q36] (nbtc 3 §3, item 4). The
+construction's Gaussian assumption does not motivate it, since that assumption concerns a different
+object.[^gauss][^neglight]"
+
+`[^gauss]` changes "the world quantity is not a state (see above)" to "the world quantity is not a
+state variable (see above)".
+
+**Notebook (task S3R-NB2).** In text cell 3 §3 item 4, the sentences "The default is Gaussian
+because the framework represents states with Gaussians … a Gaussian is the default consistent with
+that assumption" are replaced by the motivation Q36 settles and the positivity requirement.
+
+### S3R3. Section 3.3: the coupling condition, stipulated (point 3)
+
+**Check.**
+- *Appendix B states the stronger condition.* Its paragraph "The standing requirement, stated
+  exactly" requires \(\langle\mu_u,\sum_yc_y\rangle\neq0\). A nonzero \(\mu_u\) orthogonal to
+  \(\sum_yc_y\) violates it, and the coupling is reachable by varying \(n\) or \(\ell_0\) alone.
+- *Where the coupling vanishes, \(\theta_u=0\) varies in kind.* It is a maximizer, a minimizer or a
+  point of a constant \(\tilde{\mathcal F}\), depending on the linear coefficient (appendix B, same
+  paragraph). "Unidentifiable" describes only the case \(\mu_u=0\).
+- *The attribution to Bogacz is too strong.* His Eq. (25), \(\partial F/\partial\theta=\varepsilon_u\phi\),
+  is defined at \(v_p=0\). What fails there is a finite joint optimum of his linear example
+  (\(\theta^\ast=u/v_p\)), not the construction.
+
+The outline's "forced by the construction" (line 323) and the notebook's "by construction" (text
+cell 3 §3 item 5) both overstate.
+
+**Change, 3.3, line 323**, replaced: "The learning optimum this paper reports is established for
+configurations whose coupling \(\langle\mu_u,\sum_yc_y\rangle\) is nonzero (nb appdx. B). This
+implies \(\mu_u\neq0\), but is stronger: a nonzero \(\mu_u\) orthogonal to \(\sum_yc_y\) violates it,
+and varying \(n\) or \(\ell_0\) alone can reach that case. Where the coupling vanishes, the flow from
+\(\theta_u(0)=0\) does not move. \(\theta_u=0\) is then a maximum, a minimum or a point of a constant
+objective, depending on the remaining coefficient (nb appdx. B). The restriction is stipulated, not
+forced by the construction. Bogacz's learning rule remains defined at \(v_p=0\); what fails there is
+a finite optimum of his linear example (cf. Bogacz, 2017, §2.5, Eq. 25; nb appdx. B). The value
+\(\mu_u=\mathbf 1\) is stipulated.[^muu]"
+
+**Notebook (task S3R-NB3).**
+- Text cell 3 §3 item 5: "a standing requirement by construction" becomes "a standing requirement
+  of this implementation". "cf. the corresponding failure of Bogacz Eq. 25 at \(v_p=0\)" becomes
+  "cf. Bogacz's linear example, whose optimum \(\theta^\ast=u/v_p\) does not exist at \(v_p=0\)".
+- Appendix B, "This is **not** a departure from Bogacz": "\(v_p\neq0\) is an unstated premise of his
+  construction" becomes "… an unstated premise of his worked example's finite optimum".
+
+### S3R4. Section 3.2: the literal-listener limit at line 306 (point 4)
+
+**Check.** At \(\theta_u=0\) and unit variances, \(\varphi_S^\ast=\tfrac12(\ell_0-\varphi_L)\), the
+tempered control. The literal listener needs \(\sigma_S\to\infty\) as well. Line 306 ("when the
+utility prediction is removed") contradicts line 308 and text cell 3 §7, which state the limit
+correctly.
+
+**Change, line 306.** The clause "and because the network reaches the literal-listener field when the
+utility prediction is removed (nbtc 3 §4, item 2; nb appdx. D §5)" becomes "and because the network
+reaches the literal-listener field when the utility level is disconnected and the situation level's
+own error term is removed, \(\theta_u=0\) and \(\sigma_S\to\infty\); disconnecting the utility level
+alone gives the tempered control, \(\tfrac12(\ell_0-\varphi_L)\) (nbtc 3 §7; nb appdx. D §5)".
+
+### S3R5. Section 3.3: zero utterance error needs the decoder too (point 5)
+
+**Check.** Appendix A: "an \(A\) exists for which \(g_y\) returns the observed word form exactly at
+each clamp. Under it Eq. (8) is a *consequence*". The zero error therefore follows from the clamp
+*together with* the calibrated decoder \(A\). Appendix A also keeps \(\theta_L\)'s two roles apart,
+as the decoder's gain and as the threshold that builds \(\chi_y\) (*\(\theta_L\) enters twice*).
+Eq. (A4) is the partial through the gain alone.
+
+**Change, 3.3, line 319.** "As a consequence the utterance-level error is zero (Eq. 8)" becomes: "A
+fixed decoder \(A\) can be chosen so that the word form it predicts equals the observed one at each
+clamp; the utterance-level error is then zero (Eq. 8), a consequence of the clamp together with that
+decoder (nb appdx. A, Eq. A2)." After "…the map from the lexical field to the word form (nb appdx. A,
+Eqs. A2 and A4)", insert: "\(\theta_L\) enters that map twice, as the decoder's gain and as the
+threshold that builds \(\chi_y\), and Eq. (A4) is the gradient through the gain alone. It would not
+by itself show the boundary being learned."
+
+**Change, line 320.** "As \(\varphi_L\) is clamped, the gradient that would learn the lexical
+threshold vanishes (nb appdx. A, Eq. A4)" becomes "Since the error factor of that gradient is zero,
+the gradient vanishes (nb appdx. A, Eq. A4)".
+
+**Row 10 of 13.2:** C (of 9 and the decoder).
+
+**Notebook (task S3R-NB4).** In appendix A, "**\(\theta_L\) is therefore fixed because \(\varphi_L\)
+is clamped, not by stipulation**" becomes "… because \(\varphi_L\) is clamped and \(A\) is
+calibrated to the clamps, not by stipulation".
+
+### S3R6. Section 3.3: endpoints — coordinate, resolution, representability (point 6)
+
+**Check.** Two facts are fused in line 321.
+- Exact 0 and 1 have no logit coordinate, whatever \(n\) is.
+- At finite \(n\), the stipulated threshold makes each endpoint's region the cell of width
+  \(1/(2n)\), within which the architecture does not distinguish the endpoint from nearby
+  proportions.
+
+The count set \(k/n\) includes 0 and 1, so the endpoint is *in* the region, not excluded from it.
+"Unrepresentable" overstates what the architecture shows. The step to natural language, or to human
+representation, needs a further hypothesis: that the architecture's resolution is the language
+user's. Appendix A, in the user's voice, flags it as a prediction the reader may judge. The
+uniqueness of \(\theta_L=\log(2n-1)\) holds given three conditions: equally spaced counts, cells of
+nearest neighbours measured in \(s\), and the region's boundary at the cell boundary.
+
+**Change, line 320.** "That property fixes the function uniquely:" becomes "Given equally spaced
+counts \(s_k=k/n\) and cells of nearest neighbours measured in \(s\), that property fixes the function
+uniquely:".
+
+**Change, line 321**, replaced: "Two facts about the endpoints are kept apart. Exact 0 and exact 1
+have no logit coordinate, whatever \(n\) is (nb appdx. A). Separately, at finite \(n\), the region
+*no* leaves open is the cell of the count 0, of width \(1/(2n)\), and the architecture does not
+distinguish exact 0 from the rest of that cell; *all* is alike at the other end. This
+indistinguishability is a consequence of the stipulation, not a stipulation. That natural language
+cannot represent exact zero would need a further hypothesis, that the architecture's resolution
+limit is the language user's; this paper states it as a conjecture of the model and does not test it
+(nb appdx. A). In the present implementation the two ends are symmetric, because one \(\theta_L\)
+fixes both; the symmetry need not survive an alternatives level that fixes them separately (§5.2)."
+
+**Row 34 of 13.2:** "Exact 0 and 1 not distinguished from their endpoint cells", C (of 31). The
+missing coordinate is C (of 4).
+
+**Notebook (task S3R-NB5; Q38).** Appendix A's "this design predicts that **exact zero is
+unrepresentable** by natural language" is in the user's voice. The agent proposes no edit there
+without the user's word.
+
+### S3R7. Section 3.4: the relay's locality (point 7) — more serious than the review states
+
+**Check.** The review says the relay's update, \(\tau_\theta\dot\theta_u=\sum_kw_k\varepsilon_{S,k}r_k\)
+(Eq. E4), pools products across \(K\) relay/error pairs, and that "one projection" states an
+interpretation without a mechanism. The agent confirms this, and appendix B's own criterion makes
+it sharper.
+
+1. **Appendix B's defence at \(m=1\) rests on a pooled signal arriving at one site.** "It licenses
+   pooling across the \(K\) terminals of *one* projection, and it does so because Eq. (19) already
+   obliges \(\langle\varepsilon_S,b\rangle\) to exist as one signal at one site. Nothing obliges the
+   sum over \(j\) to exist anywhere" (appendix B, *What fails at \(m>1\)*). At \(m=1\) that site is
+   the one utility unit: it holds \(\varphi_u\) and receives \(\langle\varepsilon_S,b\rangle\), so
+   both factors of Eq. (20) are there.
+2. **At the relay, no unit receives \(\langle\varepsilon_S,r\rangle\).**
+   - The ascending path (Eq. E3) delivers \(\langle b_j,\varepsilon_S\rangle\) to each utility unit
+     \(j\).
+   - Eq. (E4) needs \(\langle\varepsilon_S,r\rangle=\sum_j\varphi_{u,j}\langle b_j,\varepsilon_S\rangle\)
+     (Eq. E4a).
+   - That is Eq. (B4)'s sum over \(j\), unchanged.
+
+   E.2's "Eq. (E3) obliges the pooled signals to exist for inference; Eq. (E4) reads one of them at
+   one synapse" is therefore not so: Eq. (E4) reads none of them.
+3. **The relay projection is not one neuron's.**
+   - Appendix B's "one projection" at \(m=1\) is one presynaptic unit's axon with terminal profile
+     \(b\).
+   - The \(r\to\varepsilon_S\) projection runs from \(K\) relay units to \(K\) error units.
+   - A gain shared across those \(K\) synapses is shared across synapses on different neurons, which
+     is appendix B's own definition of weight sharing ("reads products formed at synapses on several
+     different neurons").
+4. **What the relay does achieve.** It forms the prediction \(B\varphi_u\) in dendrites, so the
+   *forward* \(m\)-fold sum is local computation. Its fixed-point and equilibrium results stand
+   (E.1, E.3).
+
+**Consequence.** The outline's line 345 says "Appendix E's relay forms that sum in one neuron's
+dendrite". "That sum" is the sum of \(m\) Hebbian products; the relay forms a different sum, of \(m\)
+weighted activities. The claim that the shared gain's update is local at \(m>1\) is open. It holds
+only under a mechanism that delivers \(\langle\varepsilon_S,r\rangle\) to one plastic site, which
+neither notebook specifies. Appendix_E's "local at every \(m\)" and "The relay makes the architecture
+local" are affected, and so are:
+- appendix A's suggestion that a relay would make Eq. (A4) local (decision A17);
+- memory `relay-node-locality`.
+
+**Change, 3.4, line 345**, from "At \(m>1\) the scalar's gradient…" to the end of the bullet: "At
+\(m>1\) the scalar's gradient is a sum of \(m\) Hebbian products formed at \(m\) synapses, which no
+synapse can read (nb appdx. B, Eq. B4). Appendix E's relay forms the prediction \(B\varphi_u\) in
+the dendrites of \(K\) relay units, so the forward sum becomes local computation
+(appendix_E.ipynb, E.1). It does not make the gain's update local. That update is
+\(\langle\varepsilon_S,r\rangle\), a sum over the \(K\) relay synapses, and no unit receives it: the
+ascending path delivers \(\langle b_j,\varepsilon_S\rangle\) to each utility unit, and the update is
+Eq. (B4)'s sum over \(j\) again (E.1, Eq. E4a). Appendix B's defence at \(m=1\) does not carry over,
+since it rests on the pooled error arriving at the one presynaptic unit. Locality of the shared gain
+at \(m>1\) is therefore conditional on a mechanism that delivers \(\langle\varepsilon_S,r\rangle\) to
+one plastic site, which this paper does not specify. The relay must also be fast (E.1). It remains
+the one circuit-level proposal this paper makes, with that condition attached.[^relay]"
+
+The 3.1 forced commitment 2 is unaffected as a commitment. The architecture's compliance with it at
+\(m=2\) is what becomes conditional, and 3.1 gains: "At \(m=2\), compliance of the one plastic
+parameter's update is conditional (§3.4)."
+
+**Row 30 of 13.2:** "Relay at \(m>1\): forward sum local; gain update conditional", C (of 18, 29);
+open in part.
+
+**Notebook (task S3R-NB6, large; Q39).**
+- appendix_E E.0 ("resolves the violation"; "What is left in the rule is pooling across the \(K\)
+  terminals of one projection").
+- E.1 under Eq. (E4) ("This is a product of pre- and post-synaptic activity, and \(m\) does not appear
+  in it"; "Only the right side is nonlocal").
+- E.2 ("The obvious objection…"; "Eq. (E4) reads one of them at one synapse"; "The relay makes the
+  architecture local").
+- E.3's Revised and Reinforced tables.
+- Appendix B's last sentence of *What fails at \(m>1\)*.
+- Appendix A's relay suggestion under Eq. (A4).
+- `agent/decisions.md` A12, A17.
+- Memory `relay-node-locality`.
+
+None of this moves a number.
+
+### S3R8. Section 3.4: three scopes of convergence (point 8)
+
+**Check.** All three hold.
+- **Ascent needs instantaneous errors.** While the error units lag their residuals, the state units'
+  motion is not the gradient (text cell 3 §8.2(i): "\(\dot x\) is then not the gradient").
+- **The damping bound does not secure monotonicity.** Line 337's "secures monotonic ascent" conflicts
+  with line 338 and with the notebook's "a precondition of the *monotone* rise … and not
+  convergence" (preamble item 7). The bound makes every mode non-oscillatory, which is necessary and
+  not sufficient (§8.2(iii)).
+- **The relay's dynamics are covered only in part.** Eq. (E5) is a subsystem, "not a theorem about
+  the network with a lagging relay". At \(\tau_r=\tau_\varepsilon\), \(\mathcal F\) decreases under
+  *no* and *all* (E.1).
+
+**Changes, 3.4.**
+- Line 332: "state units ascend \(\mathcal F\)" becomes "state units follow the ascent dynamics of
+  \(\mathcal F\), which are its gradient only in the limit of instantaneous errors (nbtc 3 §8.2(i))".
+- 3.1 forced commitment 1: "State units ascend \(\mathcal F\)" becomes "State units follow the ascent
+  dynamics of \(\mathcal F\)".
+- Line 337: "and secures monotonic ascent under the implemented initial conditions, not convergence by
+  itself" becomes "and makes every mode non-oscillatory: a precondition of monotonic ascent under the
+  implemented start, not a guarantee of it, and not needed for convergence".
+- New bullet after line 338: "These results concern the network without the relay. With the relay at
+  equilibrium, \(r=B\varphi_u\), the objective, its Hessian and its fixed point are unchanged
+  (appendix_E.ipynb, E.1, E.3). With the relay lagging, only a subsystem's stability is analysed, at
+  the \(\theta_u\) tested; at \(\tau_r=\tau_\varepsilon\), \(\mathcal F\) does not decrease under
+  *some* but does under *no* and *all* (E.1). A shared fixed point does not establish a shared
+  transient."
+
+### S3R9. Section 3.0: determinacy of the target versus of learning (point 9)
+
+**Check.**
+- **The target.** \(\theta_u^\ast\) is the unique maximizer of \(\tilde{\mathcal F}\) wherever the
+  coupling is nonzero. Eq. (B2) has one root of each sign, one a maximum and one a minimum, and
+  \(\tilde{\mathcal F}\) has the same limit at \(\pm\infty\), so the maximum is global. The
+  *reporting target* is therefore fixed by the configuration.
+- **Reaching it.** That learning reaches \(\theta_u^\ast\) depends on three things:
+  - the start \(\theta_u(0)=0\), which lies on the maximizer's rising side (appendix B: a start of
+    \(+1\) "runs away to \(-\infty\)");
+  - equilibration between updates;
+  - the exposure ensemble.
+
+  \(\mathcal F\) is not jointly concave in \((\theta_u,\varphi_u)\) (§8.5).
+- **Choice 2's wording.** "concavity yields a unique fixed point and closed-form solution" is loose.
+  Uniqueness follows from a strictly concave, coercive quadratic, and the closed form from its linear
+  stationarity equations.
+
+**Changes, 3.0.**
+- Bullet 1: "…makes its predictions determinate from the configuration rather than from
+  initialization, integration path, learning history, or an arbitrary stopping time" becomes "…gives
+  its predictions a determinate reporting target: a value the configuration fixes, rather than one
+  set by initialization, integration path, or an arbitrary stopping time. That learning reaches this
+  target is conditional on the learning protocol: the start \(\theta_u(0)=0\), the exposure ensemble,
+  and equilibration of the fast subsystem between updates (§3.4; nb appdx. B)."
+- Choice 1: "Linear-Gaussian mappings make \(\mathcal F\), at fixed \(\theta_u\), a strictly concave
+  and coercive quadratic in the state. It therefore has a unique maximizer, which solving its linear
+  stationarity equations gives in closed form (nbtc 3 §§6, 8.1)."
+- Choice 2: "A field-valued situation level keeps the mappings affine, which choice 1 requires
+  (nbtc 3 §§1, 8.1)."
+- Choice 3 gains: "\(\mathcal F\) is not jointly concave in \((\theta_u,\varphi_u)\), and from other
+  starts the flow need not reach \(\theta_u^\ast\) (nb appdx. B)."
+
+### S3R10. Section 3.6: the peak needs a selection operation (point 10)
+
+**Check.** The review names three operations:
+- retaining the settled field;
+- finding its peak (argmax);
+- exponentiating and normalizing it into \(q\).
+
+Only the first is the settled activity itself. Line 359 already says the peak "is not local in
+general", but line 363 then motivates the delta read-out by its avoiding "a global normalization
+that the network never performs". The mode criterion needs a selection the network does not perform
+either. Two further points hold:
+- Elementwise exponentiation is local; only the normalization is not (line 361 lumps them).
+- The single-maximum audit covers *some* only ("reports whether, under *some*, that node can be
+  found", appendix A). Line 359's "every reported configuration" overstates it.
+
+The peaks agree only when \(q\) is a density in \(\zeta\) under the grid's measure. As a density in
+\(s\), its mode moves by the logit map's Jacobian.
+
+R2-55's ruling (the mode position criterion is the headline) is unaffected. What changes is its
+motivation: an evaluation by the peak, with the outstanding operation stated, and two real
+asymmetries with \(q\).
+
+**Changes, 3.6.**
+- Line 359, replaced: "One scalar can be read off the settled field without normalization: the
+  position of its peak, the node where \(\varphi_S^\ast\) is largest. Reading it requires a selection
+  operation, an argmax over the grid, which the network does not implement. Where the field has a
+  single local maximum, comparing neighbours suffices. Under *some*, every configuration the audit
+  covered has one (measured, not shown; nb appdx. A), but a network comparing neighbours would still
+  need lateral access it does not have (§5.6)."
+- Line 361, last sentence: "It requires exponentiation at every node, which is local, and a
+  normalization across the grid, which is not; neither is part of the architecture's dynamics."
+- Line 362: "Both read-outs share the same mode, taking \(q\) as a density in \(\zeta\) under the
+  grid's measure, because exponentiation and normalization preserve the position of the maximum; as
+  a density in \(s\), \(q\)'s mode would move by the logit map's Jacobian. They differ in their
+  sensitivity to tempering: halving \(\varphi_S\) changes normalized masses but not the mode."
+- Line 363, replaced: "The delta read-out is the object the dynamics settle to. The headline
+  criterion evaluates it by its peak, which needs a selection operation the network does not
+  implement, as \(q\) needs a normalization it does not implement. The two outstanding operations
+  differ in reach. Under a single local maximum, the peak can be found by comparing neighbours,
+  whereas normalization always needs a sum over the whole grid; and the peak is invariant to
+  tempering, where masses are not. On these grounds this paper takes the peak as the better-motivated
+  evaluation of the architecture's settled state."
+
+### S3R11. The table: five smaller qualifications
+
+**(a) Line 303, the scalar alternative.** Text cell 3 §1 examines one alternative, a single node for
+\(\zeta\) with a step-shaped log-likelihood. It does not show that every scalar encoding of a region
+loses concavity. Change: "An entry is a region of the scale. The single-unit alternative examined in
+nbtc 3 §1 takes the region in through a step-shaped log-likelihood, which leaves \(\mathcal F\)
+non-concave, with two maxima wherever the excluded region holds the base world prior's peak; other
+scalar encodings are not examined."
+
+**(b) Line 340, the entry's shape.** At fixed \(\theta_u\), the lexical field does not enter the
+Hessian. Through learning it does enter: \(\varphi_L\) fixes \(c_y\), and so \(\theta_u^\ast\), the
+conditioning and the required timescales. Change: "At fixed \(\theta_u\), the lexical field does not
+enter the Hessian, so convergence does not depend on the entry's shape (nbtc 3 §8.1). Through
+learning it does: the entries fix each \(c_y\), hence \(\theta_u^\ast\), and with it the conditioning
+and the timescales required (nb appdx. B, Eq. B2)."
+
+**(c) Line 344, the inventory.** "For any entry" is the model's stipulation. The evaluation's ensemble
+does not meet it for *all*, and appendix D §1 already says so: "The evaluation's ensemble instantiates
+the stipulation for *some* and *no* only … Appendix F's ensembles … meet the stipulation in full".
+Change (recommended, Q40): keep the stipulation and state the departure. "The quantifier inventory
+contains *some* and *no* as such a pair; *all* is an unpaired member" becomes "The evaluation's
+quantifier ensemble meets the stipulation for *some* and *no*, each the other's kernel, and not for
+*all*, whose kernel, the O corner, is left out (nb appdx. D §1); nb appdx. F's ensembles meet it in
+full."
+
+**(d) Line 345, the free matrix.** The substitution \((M,\varphi_u)\mapsto(MC^{-1},C\varphi_u)\)
+preserves predictions but lowers the prior cost, so it raises \(\tilde{\mathcal F}\) strictly. That
+is not a symmetry of the objective, so the right word is not "unidentified": \(\tilde{\mathcal F}\)
+has **no maximizer** in \(M\), and learning drives the weights off to infinity. Appendix B states the
+exception: "unless every settled \(\varphi_u\) lies on \(\mu_u\)'s ray". Change: "a free matrix,
+though local, is not identified, since \(\mu_u\) anchors only one of its \(m\) directions" becomes "a
+free matrix, though local, has no maximizer: \(\mu_u\) anchors only one of its \(m\) directions, and
+unless every settled \(\varphi_u\) lies on \(\mu_u\)'s ray, learning drives its weights off to
+infinity".
+
+**Notebook (task S3R-NB7).**
+- Appendix B's heading "A free matrix is local, but not identified" becomes "A free matrix is local,
+  but has no maximizer".
+- E.1's "a single projection and identifiability" becomes "a single projection and a maximizer".
+- Memory `matrix-theta-u` and decisions A4 follow.
+- Appendix B's two pointers "(Appendix D §2)" for the inventory stipulation become "(Appendix D §1)",
+  where the stipulation stands; §2 is "As sets, \(E\) and \(T\) are symmetric".
+- R2-44's wording is superseded in this respect.
+
+**(e) Lines 349–352, the basis.** Appendix C's statement: "Within bases whose columns have definite
+parity, \(m\ge2\) is forced exactly when the inventory contains two pairs whose differences have
+**opposite parity**, and with symmetric thresholds that requires three utterances". Line 352's
+"definite-parity bases containing three utterances at one level" garbles it. Line 351 says "width"
+controls movement between central and extreme interpretations; how far that movement goes depends on
+the coefficient and the rest of the field. Changes:
+- Line 351: "The even basis vector raises both tails relative to the centre. It is the width
+  coordinate; how far it moves normalized variance, or the preference between central and extreme
+  interpretations, depends on its coefficient and on the rest of the field (nbtc 5, Part A)."
+- Line 352: "Appendix C's result is narrower than a necessity claim. Within bases whose columns have
+  definite parity, on a grid symmetric about \(\zeta=0\), \(m\ge2\) is forced exactly when the
+  inventory contains two pairs of entries whose differences have opposite parity; with symmetric
+  thresholds that takes three utterances, as here (nb appdx. C). It does not show that every
+  separating architecture requires \(m=2\)."
+
+### S3R12. Structure: state the objective (structural suggestion)
+
+**Check.** Section 3 never writes \(\mathcal F\), although 3.0 and 3.4 rest on its form. The review's
+formula matches text cell 3 Eq. (13) at unit variances, with the utterance term zero at the clamp:
+\(r_L=\varphi_S-(\ell_0-\varphi_L)\), \(r_S=\varphi_S-\theta_uB\varphi_u\), \(r_u=\varphi_u-\mu_u\).
+Both conditions on \(B\) hold in the notebook:
+- \(B^{\mathsf T}WB=I\): the columns are orthonormalized under the quadrature inner product (text
+  cell 3 §1). The scalar form of Eqs. (B1)–(B2) rests on it (appendix A).
+- \(B^{\mathsf T}W\mathbf 1=0\): appendix D. It makes \(c_y\) blind to the field's constant
+  component, which is line 328's "invariant to the constant component".
+
+The review's reordering (representational commitments → objective → fixed-parameter result →
+learning conditions → implementation limits → read-outs) matches the present order except that 3.5
+follows 3.4.
+
+**Change (recommended, Q41).** The last bullet of 3.3 (lines 324–328) is replaced by two bullets:
+
+- "At the stipulated unit variances, with the utterance level's zero term dropped, the objective is
+  \[
+  \mathcal F=-\tfrac12\lVert\varphi_S-(\ell_0-\varphi_L)\rVert_W^2
+  -\tfrac12\lVert\varphi_S-\theta_uB\varphi_u\rVert_W^2
+  -\tfrac12\lVert\varphi_u-\mu_u\rVert^2+C
+  \]
+  (nbtc 3 §5, Eq. 13), where \(\lVert\cdot\rVert_W\) is the quadrature norm (nbtc 3 §1, Eq. 2). The
+  basis satisfies \(B^{\mathsf T}WB=I\), its columns orthonormal under the quadrature, which gives the
+  learning analysis its scalar form (nb appdx. B, Eqs. B1–B2), and \(B^{\mathsf T}W\mathbf 1=0\), no
+  constant component (nb appdx. D)."
+- "The utility level reads \(c_y=B^{\mathsf T}W(\ell_0-\varphi_L)\), a linear projection of the
+  softened \(\log L_0\) (nb appdx. C). By \(B^{\mathsf T}W\mathbf 1=0\) the projection is invariant to
+  the constant component, but the full architecture is not."
+
+Moving 3.5 before 3.4 is not recommended. The gain in order is small, and every "§3.4"/"§3.5"
+pointer in Sections 1–6 would change.
+
+### 15.1 Questions for the user
+
+- **Q34 (S3R1).** Correcting R2-46: the state variables are real-valued (forced); the continuity of
+  the world scale is stipulated and motivated by §1.7; logit is stipulated. The notebook fix follows
+  (S3R-NB1). Agree?
+- **Q35 (S3R1).** Of the three motivations for logit confirmed under R2-50, the reflection
+  \(s\mapsto1-s\) is also a reflection in \(s\) itself. It favours logit only over asymmetric
+  coordinates such as \(\log s\). Recommended: keep it with the clause "a property logit shares with
+  \(s\), and which excludes asymmetric coordinates". Alternatively drop it.
+- **Q36 (S3R2).** The default base world prior needs a motivation that does not appeal to the
+  construction's Gaussian assumption. Proposed:
+  - it is symmetric about the scale's midpoint, so it favours neither end;
+  - it is unimodal;
+  - it is positive at every node, so \(\ell_0\) is finite on the grid.
+
+  Confirm, or supply the motivation.
+- **Q37 (S3R3).** The coupling condition is marked (S), a restriction on the configurations for
+  which the reported optimum is established, and the Bogacz attribution is narrowed in the outline
+  and the notebook (S3R-NB3). Agree?
+- **Q38 (S3R6).** The endpoint consequence becomes indistinguishability within the endpoint cells,
+  with "natural language cannot represent exact zero" stated as an untested conjecture. Should
+  appendix A's sentence in your voice be hedged to match, or left as it is?
+- **Q39 (S3R7).** The relay finding: the relay makes the forward sum local but not the gain's update.
+  Recommended:
+  - apply the conditional wording to the outline now;
+  - open the notebook revision S3R-NB6 as a task, with no code change;
+  - update decisions A12 and A17 and the memory.
+
+  Do you accept the finding?
+- **Q40 (S3R11c).** Inventory: keep "for any entry" as the stipulation and state that the evaluation's
+  ensemble departs from it for *all* (recommended, matching appendix D §1), or weaken the stipulation
+  to what the ensemble meets?
+- **Q41 (S3R12).** Add the objective and the two conditions on \(B\) to 3.3 (recommended), and leave
+  3.5 where it is?
+- **Otherwise.** S3R2, S3R4, S3R5, S3R8, S3R9, S3R10, S3R11(a), (b), (d) and (e) are specified as
+  above and wait for your word.
