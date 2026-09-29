@@ -3525,3 +3525,31 @@ pointer in Sections 1–6 would change.
       and only a pair per level".
     - The row 25 wording of 13.2 follows.
 - **Q41: yes (R2-62).** S3R12 stands; 3.5 stays.
+
+### 15.3 Application log (2026-09-29)
+
+Applied at the user's instruction ("Now apply all changes to relevant places in section 1-3"),
+together with `revision 3.md`'s plan; see `revision 3.md` §11 for commits and checks.
+
+- **Applied to the outline (1eb0212):**
+  - S3R1 (Q34), with the reflection motivation dropped (Q35);
+  - S3R2, with Q36 held: "a stipulation (nbtc 3 §3, item 4)";
+  - S3R3 (Q37), S3R4, S3R5, S3R6 (Q38), S3R8 without its relay bullet, S3R9 and S3R10;
+  - S3R11(a), (b), (c) as amended by Q40, (d) and (e);
+  - S3R12 (Q41).
+  - The 3.2 heading becomes "Continuous scale, the base world prior, and the soft lexical field".
+- **Superseded:** S3R7, by `revision 3.md` O7, which was applied.
+- **Applied to `main.ipynb` (6554e93):** S3R-NB1 (Q34, Q35), NB3 (Q37), NB4, NB7 (the appendix B
+  heading), NB8 (Q40, in appendices B and D §1, with B's pointers corrected from D §2 to D §1).
+  NB5 was applied earlier (R2-64). NB6 is superseded by revision 3's M1–M9, and NB7's E.1 edit is
+  moot.
+- **Not applied:** S3R-NB2, pending Q36.
+- **Status ledger 13.2, rows as now applied:**
+  - rows 3–4: real-valued state variables (F); continuous world scale (S); logit (S);
+  - row 10: C (of 9 and the decoder);
+  - row 19: the coupling condition (S);
+  - row 25: at least one entry with its kernel (S);
+  - row 30: the relay, retired (revision 3);
+  - row 34: exact 0 and 1 not distinguished from their endpoint cells, C (of 31), and without a logit
+    coordinate, C (of 4);
+  - new: the gain of one projection (S, R3-3).

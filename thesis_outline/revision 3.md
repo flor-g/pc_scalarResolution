@@ -289,6 +289,8 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 |---|---|---|
 | R3-1 | 2026-09-29 | Option (i), §6.2: the departure is stated as it is. The user: "We want to state the departure as is." |
 | R3-2 | 2026-09-29 | Q-R3-1: the relay is retired. `appendix_E.ipynb` moves to `archive/`, outside the paper's materials, with a README saying why. The user: "The relay should be retired. Move it to an archive folder outside the paper's materials. Then plan what should be changed in main.ipynb and in the outline." **Applied** (`git mv`; `archive/README.md`) |
+| R3-3 | 2026-09-29 | Q-R3-2: the commitment of §10.0 is accepted: \(\theta_u\) is the gain of the one projection as a whole, applied at the utility unit after pooling, a commitment that extends Bogacz's synaptic statement of local plasticity |
+| R3-4 | 2026-09-29 | The user: "Now apply all changes to relevant places in section 1-3. Any changes that are to be made to sections 4-6 should be listed as pending tasks and applied when we move on to those sections." Applied (§11); Sections 4–6 listed as tasks R3-T1 to R3-T5 |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -563,3 +565,94 @@ et al. (2021) stay; the background cites them.
   complexity saving?
 - **Q-R3-4.** Apply the outline part (§10.2) together with the pending S3R round (recommended), or
   separately?
+
+## 11. Application log (2026-09-29)
+
+"Sections 1–3" is read to include Section 0 (the introduction and thesis), which precedes Section 1,
+together with the footnotes of Sections 2–3 and the reference list, which belong to no numbered
+section. It also covers the notebook changes the plan names, since the notebook is not divided into
+the paper's sections. The pending S3R round of `revision 2.md` was applied in the same pass (Q-R3-4,
+as recommended; its log is `revision 2.md` §15.3).
+
+**Checkpoint.** The tree was clean at fec4a68, which served as the checkpoint (agent.md §4.2,
+step 2). The agent also copied the two files into `backups/2026-09-29-pre-S3R/` and committed them.
+That was against agent.md §4.7 (new backup folders only for files outside the repository), so the
+folder was removed in 6ca4a7a.
+
+**Commits.**
+- 1eb0212: outline, Sections 0–3 and the reference list.
+- 6554e93: `main.ipynb`, markdown and comments only, not re-executed.
+- 6ca4a7a: agent records.
+
+**Outline (1eb0212).**
+- O1: line 24.
+- O2: the thesis gains the scope sentence.
+- O4: `[^terms]`.
+- O5: 3.1, forced commitment 2.
+- O6: 3.3, with R3-3's commitment written in.
+- O7: 3.4, superseding S3R7; the pointer is §5.1, *Binary branching and locality*.
+- O8: `[^relay]`.
+- O13: reference-list scope.
+- O14: five entries deleted. The doubled separator lines this left were collapsed.
+- O15: S3R8's relay bullet was not applied.
+- 3.1 stipulated item 4 also lists "the gain of one projection and the coupling condition (§3.3)",
+  so that both new stipulations are declared where the list promises.
+
+**`main.ipynb` (6554e93).**
+- M1–M9 as specified, with M4 per R3-3.
+- M3 is in text cell 3 §7.
+- M9 changed comments only. The agent checked that every code cell's non-comment lines and outputs
+  are identical to the previous commit.
+- The JSON round-trips.
+- No "Appendix E", "appendix_E" or "(E…)" remains. "relay" remains only in text cell 3 §7, appendix
+  A under Eq. (A4), and appendix B's new paragraph, as planned.
+
+**Agent records (6ca4a7a).**
+- `agent.md`:
+  - the file table row becomes `archive/`;
+  - the mirror notes on Code Cells 2 and 2b are marked retired;
+  - the appendix_E section is marked retired;
+  - couplings 1–4, 7 and 9 are marked retired;
+  - coupling 5's check reads main only;
+  - coupling 11 says two lists;
+  - the §4.3 example no longer names appendix_E.
+- Composition guide: the scope line and Entry 9's file-name rule.
+- `decisions.md`, dated findings:
+  - A12: status superseded;
+  - A17 and A4 (R3-3, and "no maximizer");
+  - A5 (Q37) and I6 (Q34, Q35);
+  - D5 and CF5 marked retired.
+- Memory: `relay-node-locality`, `appendix-e-is-a-bonus` and `b-single-projection-locality`.
+
+### 11.1 Pending tasks for Sections 4–6 (to be applied in those rounds)
+
+- **R3-T1 (§5.1, *Binary branching and locality*; O9).** "At \(m=1\), the plasticity rule is local
+  without Appendix E's relay. Binary branching therefore turns the locality problem into a structural
+  argument for one cut per level." becomes "At \(m=1\), the plasticity rule is local (nb appdx. B).
+  Binary branching is therefore the route this paper proposes to remove the departure of §3.4: one
+  cut, and one gain, per level." In the same pass, "a cascade of complementary pairs" is checked
+  against R2-61: each level holds a pair and only a pair, each the kernel of the other.
+- **R3-T2 (§5.6, *Architectural limits*; O10).** "The relay restores local plasticity at the cost of
+  an additional timescale." becomes "At \(m=2\) the update of the one plastic parameter is not local,
+  a departure from a forced commitment (§3.4); the relay tried as a repair does not remove it (nb
+  appdx. B)."
+- **R3-T3 (§6, item 1; O11).** "…creates the relay problem at \(m>1\)…" becomes "…it exposes a
+  departure at \(m>1\), where the update of the one plastic parameter is not local, which this paper
+  states rather than repairs; and it supports the proposal for binary branching at one dimension per
+  alternatives level, which would remove that departure."
+- **R3-T4 (§6, item 5; O12; Q-R3-3 open).** Whether conclusion 5 leads with removing the locality
+  departure, ahead of the complexity saving.
+- **R3-T5 (Sections 4–6, general).** A sweep for any claim resting on the relay, on "local at every
+  \(m\)", or on the retired wording of S3R (the endpoints as "unrepresentable", a forced \(\mu_u\neq0\),
+  a free matrix "not identified", "for any entry"). The agent's scan of 2026-09-29 found no such claim
+  beyond R3-T1 to R3-T3; the sweep repeats it on the text as it stands at that round.
+
+### 11.2 Still open
+
+- **Q36** (`revision 2.md`): the default base world prior's motivation. Held. The outline reads "a
+  stipulation (nbtc 3 §3, item 4)", and text cell 3 §3 item 4 still carries the old sentence (task
+  S3R-NB2).
+- **Q-R3-3**, with R3-T4.
+- **U2** (weight transport, E.2's claim) and **U3** (the literature on a shared projection gain) are
+  unexamined. U2 concerns an archived text, but the scalar's weight-transport advantage may be cited
+  again.
