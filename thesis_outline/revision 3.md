@@ -1,0 +1,288 @@
+# Revision 3: the relay does not make the update of \(\theta_u\) local
+
+Opened 2026-09-29. This file records what is known about one finding. It proposes no plan yet.
+Procedure as in `revision 2.md`: every change is specified here first, and nothing is applied
+without the user's word. Nothing has been applied under this file.
+
+## 0. The user's instruction (verbatim, 2026-09-29)
+
+> Start a new revision3.md for this new finding on relay. We wouldn't want to hide anything. List
+> what we currently know in it and we will figure out a plan from there.
+
+The file is named `revision 3.md`, following `revision 2.md`.
+
+## 1. How the finding arose
+
+- On 2026-09-29 the user pasted an external review of Section 3. Its point 7 said:
+  - the relay's learning rule, \(\tau_\theta\dot\theta_u=\sum_kw_k\varepsilon_{S,k}r_k\), pools
+    products across \(K\) relay/error pairs;
+  - calling the connection "one projection" states an interpretation without a mechanism.
+- The agent checked the claim against appendix B's own criterion for locality and found the problem
+  more serious than the review states (`revision 2.md` §15, S3R7).
+- The user asked what the violation implies for the commitment to locality, and what conditional
+  wording would cost. The agent's answer, given in chat, is summarized in §§4–6 below.
+- **S3R7 of `revision 2.md` is superseded by this file.** Its "conditional" wording is not to be
+  applied; the agent withdrew it (§6.1). Q39 moves here.
+
+## 2. The finding
+
+### 2.1 The equations involved
+
+Throughout, \(m=2\), \(B=[b_1,\dots,b_m]\in\mathbb R^{K\times m}\), and \(\langle\cdot,\cdot\rangle\)
+is the quadrature inner product (text cell 3, Eq. 2).
+
+- **Without the relay** (`main.ipynb`), the gradient of the one scalar gain is
+  \[
+  \frac{\partial\mathcal F}{\partial\theta_u}=\sum_{j=1}^m\varphi_{u,j}\langle\varepsilon_S,b_j\rangle
+  \qquad\text{(Eq. B4)}.
+  \]
+  Each summand is a Hebbian product at utility unit \(j\); the sum spans \(m\) units. Appendix B
+  states that this violates local plasticity, and `main.ipynb` implements it as such (decision A12).
+- **With the relay** (`appendix_E.ipynb`):
+  - relay units: \(\tau_r\dot r=B\varphi_u-r\), so \(r^\ast=B\varphi_u\) (Eq. E1);
+  - prediction: \(g_S=\theta_ur\) (Eq. E2);
+  - ascending path: \(\tau_\varphi\dot\varphi_u=-\varepsilon_u+\theta_u\big(\langle b_1,\varepsilon_S\rangle,\dots,\langle b_m,\varepsilon_S\rangle\big)^{\mathsf T}\) (Eq. E3);
+  - learning rule: \(\tau_\theta\dot\theta_u=\langle\varepsilon_S,r\rangle=\sum_kw_k\varepsilon_{S,k}r_k\) (Eq. E4);
+  - identity: \(\langle\varepsilon_S,B\varphi_u\rangle=\sum_j\varphi_{u,j}\langle\varepsilon_S,b_j\rangle\) (Eq. E4a).
+
+### 2.2 Why the relay does not make Eq. (E4) local
+
+1. **Appendix B's defence at \(m=1\) rests on a pooled signal present at one site.** In appendix B's
+   words (*What fails at \(m>1\)*), the single-projection commitment "licenses pooling across the
+   \(K\) terminals of *one* projection, and it does so because Eq. (19) already obliges
+   \(\langle\varepsilon_S,b\rangle\) to exist as one signal at one site. Nothing obliges the sum over
+   \(j\) to exist anywhere". At \(m=1\) the site is the one utility unit. It holds \(\varphi_u\) and
+   receives \(\langle\varepsilon_S,b\rangle\) through the ascending path, so both factors of Eq. (20)
+   are there (but see U1 in §7).
+2. **With the relay, no unit receives \(\langle\varepsilon_S,r\rangle\).**
+   - The ascending path, Eq. (E3), delivers \(\langle b_j,\varepsilon_S\rangle\) to utility unit
+     \(j\), one per unit.
+   - Eq. (E4) needs \(\langle\varepsilon_S,r\rangle\), which by Eq. (E4a) is
+     \(\sum_j\varphi_{u,j}\langle b_j,\varepsilon_S\rangle\).
+   - That is Eq. (B4)'s sum over \(j\), unchanged. The criterion appendix B applies at \(m>1\)
+     ("Nothing obliges the sum over \(j\) to exist anywhere") applies to Eq. (E4) as well.
+3. **The relay projection is not one neuron's projection.**
+   - Appendix B's "one projection" at \(m=1\) is the axon of one presynaptic unit, with terminal
+     profile \(b\).
+   - The \(r\to\varepsilon_S\) connection runs from \(K\) relay units to \(K\) error units.
+   - A gain shared across those \(K\) synapses is shared across synapses on different neurons. That
+     is appendix B's own definition of weight sharing: "the update of a single parameter reads
+     products formed at synapses on several different neurons".
+4. **The forward sum needed no relay.** Without the relay, error unit \(k\) receives
+   \(\theta_u\sum_jB_{kj}\varphi_{u,j}\) as a weighted sum of its own afferents from the \(m\)
+   utility units. That is already local computation. The relay therefore makes nothing local that
+   was not local before. Its only purpose was the learning rule (appendix_E, E.0: "It inserts one
+   node, and resolves the violation by relocating the sum"), and it does not achieve it.
+
+### 2.3 Where appendix_E's argument went wrong
+
+E.2 answers "the obvious objection" (that the nonlocality has been relabelled) for the *dendritic*
+sum \(\sum_jB_{kj}\varphi_{u,j}\), which local computation does permit. It does not address the
+*plasticity* sum, which is a sum of products across units. Two sentences carry the error.
+
+- **E.1, under Eq. (E4):** "\(r\) is the presynaptic activity at the \(\theta_u\) synapse and
+  \(\varepsilon_S\) the postsynaptic error; the sum runs over the \(K\) terminals of that one
+  projection." This treats a \(K\)-to-\(K\) population connection as one synapse.
+- **E.2 and E.3 (Reinforced):** "Eq. (E3) obliges the pooled signals to exist for inference; Eq. (E4)
+  reads one of them at one synapse." Eq. (E3)'s pooled signals are the \(m\) quantities
+  \(\langle b_j,\varepsilon_S\rangle\). Eq. (E4) reads none of them; it reads their
+  \(\varphi_u\)-weighted sum.
+
+The error dates from the relay's design (memory `relay-node-locality`, 2026-09-08; decision A12,
+settled by the user on the agent's argument). The agent made it. It was not caught by:
+- the proof-scope review of 2026-09-23, which checked the relay's *dynamics*;
+- the Bogacz audit, which classified the relay as a divergence (D5) and did not recheck its
+  locality.
+
+## 3. What stands
+
+- **Every number.** The relay changes no prediction, fixed point or learned parameter, and Code
+  Cell E3 checks this line by line. Nothing in `main.ipynb`'s results depends on the relay (A12).
+- **Inference is local at every \(m\).** Every state and error unit updates from its own afferents
+  (text cell 3 §7, Eqs. 18–19), with or without the relay.
+- **Plasticity is local at \(m=1\),** under appendix B's single-projection reading (the user's
+  decision, 2026-09-07), subject to U1 in §7.
+- **The relay's dynamical findings are true as findings.** They are the stability sweep, the bound
+  \(\tau_r\le\tau_\varepsilon\), and the monotonicity counts under *some*, *no* and *all* (E.1, E4).
+  What they no longer have is a purpose.
+- **Appendix B's fixed-point analysis**, Eqs. (B1)–(B3), \(\theta_u^\ast\), the coupling condition
+  and the free-matrix argument, is unaffected.
+- **The conventionalized-implicature argument** rests on \(\theta_u\) being a cross-trial average
+  shaped by exposure (appendix B, *Alternative spaces*), and it survives. The supporting phrase "one
+  synapse, one scalar, one pooled error signal" was literally true only at \(m=1\) before the relay,
+  and E.3 claimed the relay made it true at \(m=2\). That claim falls, and the phrase goes back to
+  holding at \(m=1\) only.
+
+## 4. What is now incorrect: every place the claim appears
+
+### 4.1 `appendix_E.ipynb`
+
+- **Cell 0 (introduction):**
+  - "It inserts one node, and resolves the violation by relocating the sum rather than by changing
+    the arithmetic."
+  - "What is left in the rule is pooling across the \(K\) terminals of one projection, at any \(m\),
+    which is exactly the pooling Appendix B already commits to and defends."
+  - "The relay buys locality and nothing else."
+- **E.1:**
+  - under Eq. (E4): "This is a product of pre- and post-synaptic activity, and \(m\) does not appear
+    in it";
+  - under Eq. (E4a): "Only the right side is nonlocal, so it is the architecture and not the
+    arithmetic that had to change".
+- **E.2:**
+  - "The obvious objection, and why it is not fatal";
+  - "Eq. (19) already obliged the pooled signals to exist … so the relay is cheaper than it looks";
+  - "The relay makes the architecture local; it does not make it cleverer";
+  - the weight-transport paragraph (U2 in §7);
+  - "Where this sits", which places the relay under Whittington and Bogacz's (2017) standard.
+- **E.3:**
+  - Revised table, row "Text cell 3 §7, Eq. (20)": "local at every \(m\)";
+  - Reinforced table: the four rows on appendix B's *Locality* and "The price", which cite the relay
+    as the defence;
+  - Reinforced table, row "Appendix B, Alternatives": "it is now literally true at the \(m=2\) the
+    model runs at".
+- **Code Cell E1** `relay()` docstring and **Code Cell E2** comment (decisions CF5 already flags them
+  as carrying an older reading).
+
+### 4.2 `main.ipynb`
+
+- **Table of contents:** "The fully local implementation is a separate notebook, `appendix_E.ipynb`".
+- **Text cell 3 §3 item 1:** "for an auxiliary node introduced on quite different grounds, Appendix E".
+  This one is neutral and may stand.
+- **Text cell 3 §7, closing note:** "see Appendix E for the resolution of this locality violation".
+- **Appendix A**, under Eq. (A4): "resolving it would take a relay of the kind Appendix E gives
+  \(\theta_u\)". By the same argument a relay would not resolve it (decision A17).
+- **Appendix B:**
+  - *What fails at \(m>1\)*, last sentence: "Appendix E forms the sum in a neuron rather than in the
+    rule, and reports what that costs".
+  - The paragraph's own argument, just before that sentence, is correct and is what §2.2 applies.
+- **Appendix G §3:** the relay's step cost, \(\Theta(Km)\) and \(\mathrm dt\le\tau_r\). The
+  arithmetic is correct; only its motivation goes.
+
+### 4.3 `thesis_outline/integrated_outline.md` (at c02c905)
+
+| Line | Text | Status |
+|---|---|---|
+| 24 | "generally not at the neural-circuit level; the exception is a relay node (see §3.4; appendix_E.ipynb, E.2)" | loses its example |
+| 31 | Q1: "The proposed answer is locality in Bogacz's (2017) two senses" | holds for inference; plasticity at \(m=2\) fails |
+| 35 | Thesis: "represented by a predictive coding network under the locality constraint … which then generates the structure of our present architecture" | the present architecture does not meet the constraint in one rule |
+| 265 | `[^terms]`: "Appendix E's relay belongs to both" | stands as a statement of membership |
+| 289 | 3.1, forced commitment 2: "Computation and plasticity are local in Bogacz's two senses" | the architecture departs from it at \(m=2\) |
+| 345 | 3.4: "Appendix E's relay forms that sum in one neuron's dendrite; the sum is relocated, not eliminated … The relay is the one circuit-level proposal this paper makes" | incorrect |
+| 382 | `[^relay]`: not Bogacz's §5 interneuron | true, but no longer does work |
+| 512 | 5.x: "At \(m=1\), the plasticity rule is local without Appendix E's relay. Binary branching therefore turns the locality problem into a structural argument for one cut per level" | stands; see §5 |
+| 594 | 5.x limits: "The relay restores local plasticity at the cost of an additional timescale" | incorrect |
+| 616 | 6, item 1: "creates the relay problem at \(m>1\)" | incomplete: the problem is created and not solved |
+| 620 | 6, item 5: "a conditional complexity and locality saving" | stands; see §5 |
+
+### 4.4 Agent records
+
+- **`agent/decisions.md`:**
+  - A12: "Appendix E, which makes it local with a descending relay";
+  - A17: the relay suggested for Eq. (A4);
+  - D5: "Its locality is argued from his statement of local computation";
+  - line 1202: "locality at \(m>1\) (A12, the relay)";
+  - line 2437: "Appendix E's relay supplies it (D5)".
+- **`agent/agent.md` line 34:** "the same model made fully local with a relay node".
+- **Memory:** `relay-node-locality` ("makes Eq. (18) local at m > 1"), `b-single-projection-locality`
+  (the relay "closes" the \(m\) case), `appendix-e-is-a-bonus`.
+
+## 5. What the finding implies for the commitment to locality
+
+- **The commitment is intact; the architecture's compliance is not.** 3.1 lists locality as forced
+  by the construction, "imposed before the architecture is built". At \(m=2\), the architecture's one
+  plastic parameter follows a rule that the commitment excludes. The departure is confined to one
+  learning rule on the slow timescale; inference is local.
+- **The instantiation chain is affected at one link.** By `[^terms]`, the architecture instantiates
+  the model and the model instantiates the construction. At \(m=2\), the architecture's learning rule
+  is not an instance of the construction under locality.
+- **The alternatives level becomes the only proposed route to compliance with scalar gains.** With one
+  opposition per level, \(m=1\) and each level's gain is local by appendix B's argument (outline line
+  512). Before this finding, the relay was a second route; now there is one. This strengthens the
+  motivation of §5's proposal and of conclusion item 5, but it remains a proposal: it is not
+  implemented.
+- **Nothing measured changes.** The finding concerns what the architecture can claim about its
+  learning rule, not what it computes.
+
+## 6. Options known so far (not a plan)
+
+### 6.1 Conditional wording, withdrawn
+
+"Local, conditional on a mechanism that delivers \(\langle\varepsilon_S,r\rangle\) to one plastic
+site" is not a middle position: any non-local rule is local on that condition. The agent withdrew it
+on 2026-09-29, and it should not be used to describe the finding.
+
+### 6.2 (i) State the departure
+
+- Scope the locality claims to inference at every \(m\), and to plasticity at \(m=1\).
+- State the \(m=2\) violation as a limitation of the present architecture.
+- Let the alternatives level carry the locality argument.
+- Appendix E stays as the record of a repair that does not succeed, with the reason stated.
+- **Cost:** prose only (§4's list); no code, no numbers. The paper loses its one circuit-level
+  proposal (line 24, line 345), and the thesis (line 35) needs its scope stated.
+
+### 6.3 (ii) A gain per column
+
+\(\theta_u=\operatorname{diag}(\theta_1,\dots,\theta_m)\), so that \(g_S=\sum_j\theta_jb_j\varphi_{u,j}\).
+
+- **Locality.** Each \(\theta_j\) sits on the projection of one utility unit, so appendix B's \(m=1\)
+  argument applies column by column (subject to U1).
+- **A maximizer.** The reparametrization that removes a free matrix's maximizer,
+  \((M,\varphi_u)\mapsto(MC^{-1},C\varphi_u)\) with \(C\mu_u=\mu_u\), must keep the gain diagonal.
+  That forces \(C\) diagonal, and with every \(\mu_{u,j}\neq0\), \(C=I\). This excludes that route
+  only; it does not prove a maximizer exists.
+- **What was measured.** On 2026-09-11, in scratch only (memory `matrix-theta-u`), diagonal gains gave
+  results within 0.003 of the scalar's on \(\Delta_{\textit{some}}\). This is not in either notebook
+  and has not been rechecked.
+- **Costs:**
+  - two plastic parameters instead of one;
+  - Appendix B's scalar quadratic, Eqs. (B1)–(B2), is replaced by an \(m\)-dimensional problem, with
+    no closed form established;
+  - every \(\theta_u^\ast\) is reprinted;
+  - the "one scalar" wording of the conventionalized-implicature argument is restated;
+  - weight transport covers \(m\) learned numbers instead of one;
+  - the relay is dropped.
+- The memory records that the agent once rejected this option as "a different model" (2026-09-08).
+  That judgement was made while the relay was believed to work.
+
+### 6.4 (iii) \(m=1\) per level through the alternatives level
+
+This is §5's binary-branching proposal. It is local by appendix B's argument, but it is not
+implemented, and appendix C shows that \(m=1\) is degenerate for the present three-member
+inventory. It is a direction for the next phase, not a repair of this one.
+
+### 6.5 Mechanisms outside the construction
+
+A neuromodulatory broadcast, or a unit forming \(\sum_j\varphi_{u,j}\langle b_j,\varepsilon_S\rangle\),
+would need either a signal outside Bogacz's scheme or a unit that multiplies two of its inputs.
+Bogacz's local computation is a weighted sum of inputs. Not researched.
+
+## 7. Open questions, not yet checked
+
+- **U1. Does appendix B's \(m=1\) defence itself hold?**
+  - Through the ascending path, the utility unit receives \(\theta_u\langle\varepsilon_S,b\rangle\):
+    the error pooled through synapses whose weights carry the gain (Eq. 19). The rule needs
+    \(\langle\varepsilon_S,b\rangle\) without the gain.
+  - At \(\theta_u(0)=0\), the start of every learning run, the dendritic input is zero while the
+    gradient is not.
+  - Whether the \(m=1\) argument needs the pooled signal before the gain, and whether Bogacz's own
+    argument for his \(\theta\) on two connections carries over to \(K\) terminals, has not been
+    examined. His \(\theta\) links one pair of neurons, and each of its synapses has the product
+    \(\varepsilon_u\phi\) locally.
+  - If U1 fails, the finding reaches \(m=1\) as well.
+- **U2. Weight transport.**
+  - With or without the relay, \(\theta_u\) also scales the ascending synapses, \(K\times m\) of
+    them.
+  - E.2 argues that the scalar makes weight transport cheaper. That is a separate claim from
+    locality and has not been rechecked.
+- **U3. The literature.** Whether predictive-coding work proposes a local mechanism for a gain shared
+  across a population projection has not been searched. Candidates to check include the
+  gain-modulation literature E.2 already cites (Ferguson & Cardin, 2020) and the locality survey of
+  Millidge et al. (2021).
+- **U4. Appendix A's \(\theta_L\).** Eq. (A4) pools over \(|\mathcal Y|\) word-form units. The same
+  argument applies, and decision A17's "a relay … would be required" becomes "a relay would not
+  suffice". Under the alternatives level with one log-odds unit per pair, Eq. (A4) has one term (A17),
+  subject to U1.
+
+## 8. Status
+
+Nothing applied. The user will set the plan.

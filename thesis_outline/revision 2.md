@@ -1448,6 +1448,9 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-60 | 2026-09-29 | Q37: the coupling condition \(\langle\mu_u,\sum_yc_y\rangle\neq0\) is a stipulated restriction, not forced; the Bogacz attribution is narrowed in the outline and the notebook | §15 S3R3 |
 | R2-61 | 2026-09-29 | Q40: the stipulated rule is that the inventory contains *at least one* entry together with its kernel, not every entry with its kernel; *all* is not an exception. Under the proposed alternatives level, each level contains a pair and only a pair of entries, each the kernel of the other | §15 S3R11(c) |
 | R2-62 | 2026-09-29 | Q41: the objective and the two conditions on \(B\) enter 3.3; 3.5 stays where it is | §15 S3R12 |
+| R2-63 | 2026-09-29 | Q37, reconfirmed: the coupling condition is marked as a stipulation, and the Bogacz attribution is narrowed | §15 S3R3 |
+| R2-64 | 2026-09-29 | Q38: appendix A's sentence reads "exact zero is not distinguished from proportions below half an atom; if the language user's resolution is the architecture's, natural language shares that limit" (applied) | §15 S3R6 |
+| R2-65 | 2026-09-29 | The relay finding moves to `revision 3.md`, which lists what is known; S3R7 and Q39 are superseded there; the plan is set later | §15 S3R7; revision 3 |
 
 ---
 
@@ -3483,11 +3486,21 @@ pointer in Sections 1–6 would change.
 - **Q36: held for later.** S3R2 is applied without the default's motivation. Its bracket reads "a
   stipulation (nbtc 3 §3, item 4)", and the notebook sentences stay until Q36 is answered.
 - **Q37: yes (R2-60).** S3R3 stands. The user asked for more on the condition; answered in chat on
-  2026-09-29.
-- **Q38: open.** The user asked what the problem with the wording is; answered in chat on
-  2026-09-29.
-- **Q39: open.** The user asked what the violation implies for the commitment to locality, and what
-  conditional wording costs; answered in chat on 2026-09-29. S3R7's wording waits on the answer.
+  2026-09-29. Reconfirmed after the answer: mark it as a stipulation and narrow the Bogacz attribution
+  (R2-63).
+- **Q38 (R2-64): the wording proposed in chat, applied.** After the agent's answer (the design
+  lumps exact zero with its cell rather than excluding it; part of the effect comes from the logit
+  coordinate; "by natural language" needs a further premise), the user ruled for the proposed
+  rewording. In appendix A, "First, this design predicts that **exact zero is unrepresentable** by
+  natural language." now reads "First, this design predicts that **exact zero is not distinguished**
+  from proportions below half an atom; if the language user's resolution is the architecture's,
+  natural language shares that limit." The rest of the paragraph is unchanged. Applied to
+  `main.ipynb` (markdown only) on 2026-09-29. S3R6's outline text already matches it.
+- **Q39: superseded (R2-65).** After the agent's answer, the user opened `revision 3.md` for the
+  relay finding: "We wouldn't want to hide anything. List what we currently know in it and we will
+  figure out a plan from there." S3R7's conditional wording is withdrawn and is not to be applied.
+  The outline's relay passages (lines 24, 345, 594, 616 and `[^relay]`) wait on the plan made
+  there.
 - **Q40 (R2-61): the rule is *at least one* pair, not closure.** The inventory contains at least one
   entry together with its kernel. The evaluation's ensemble meets the rule through *some* and *no*;
   *all* is a further member, not an exception. Under the proposed alternatives level, each level
