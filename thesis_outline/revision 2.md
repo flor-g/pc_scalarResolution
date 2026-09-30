@@ -4376,3 +4376,34 @@ round in which the sweep's results are read.
 ### 16.16 Questions still open
 - **Q64:** R1 (equal cells) or R2 (equally spaced images).
 - **Q65:** the within-cell spread of the elicited prior stays uniform in \(s\).
+
+### 16.17 What R1 does at \(n=4\) (probe, 2026-09-30)
+
+> can you probe what R1 would do to today's results at n=4?
+
+`agent/audits/2026-09-30-r1-partition/` runs Code Cell F's own functions (Code Cells 1 and F loaded
+unmodified, the final report call left out, the notebook not executed) under the present partition and
+under R1, with the partition in both of its roles (prior support and read-out bins). The present partition
+reproduces the stored F.3 and F.7 values exactly, which checks the probe. At the present fitted \(\Lambda\)
+(maximum 8, minimum 48):
+
+| | present | R1 |
+|---|---:|---:|
+| maximum class: model / tempered / \(q_{\mathrm{lit}}\) | 0.993 / 0.993 / 0.992 | 0.993 / 0.993 / 0.992 |
+| minimum class: model / tempered / \(q_{\mathrm{lit}}\) | 0.434 / 0.227 / 0.103 | 0.421 / 0.253 / 0.108 |
+| minimum class, mean position, model (shapes / artefacts) | 4.56 / 4.74 | 4.64 / 4.86 |
+| minimum class, best \(\Lambda\) on the present ladder | 32–48 (0.434) | 24 (0.456) |
+
+- **The maximum class does not change**, nor do its mean positions: its endpoint cell \([\tfrac78,1]\) is the same
+  under both, and the settled belief lies in it.
+- **The literal listener does not change** beyond quadrature, in either class: its mean positions are the
+  same to two decimals. When the entry's boundary is a cell boundary, the literal listener's five-cell
+  profile is the prior's cell masses restricted by the entry, whatever the other cells' widths (Entry 2c,
+  second kind; the residual 0.103 → 0.108 is the grid's quadrature within cells). So §4.2's H1, judged on
+  the literal listener (R2-80, R2-85), does not depend on R1 at \(n=4\).
+- **The tempered control and the full network change for the minimum class**, because tempering and the
+  projection onto \(B\) act on the density inside the cells: the utility level's share of \(R^2\) at \(\Lambda=48\)
+  falls from 0.207 to 0.168; refitted, the optimum moves down to about \(\Lambda=24\) (bracketed by 16 and 32)
+  with \(R^2=0.456\); and the model's overshoot of the data's mean position grows slightly (+0.08 and +0.12).
+- The qualitative picture is unchanged: the maximum class at ceiling, the minimum class misfit, and the full
+  network overshooting while the literal listener undershoots.
