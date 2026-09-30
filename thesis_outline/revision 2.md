@@ -1477,6 +1477,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-89 | 2026-09-30 | Q62: the degree-zero endpoint image takes its endpoint count's Voronoi cell at the given n; the other four positions are equally spaced (R1/R2 reading open, Q64) | §16.15 |
 | R2-90 | 2026-09-30 | Note: the striped/spotted sets are count scales, carrying an atomicity of their own; recorded for when the sweep is read | §16.15 |
 | R2-91 | 2026-09-30 | Q64: partition R1 (endpoint cell at n, four equal-width cells over the rest), in both roles, for the n × Λ sweep | §16.17 |
+| R2-92 | 2026-09-30 | Q65: the elicited prior stays uniform in s within each cell; round S4 fully specified, awaiting the word to apply | §16.17 |
 
 ---
 
@@ -4416,3 +4417,12 @@ Voronoi cell at the given \(n\) (maximum class \([1-\tfrac1{2n},1]\), minimum cl
 orientation), and the other four cells are of equal width over the rest of the scale. It carries both roles,
 the elicited prior's support and the read-out's bins, in Code Cell F. Applied with S4-11 when the round is
 applied. Q65 (the within-cell spread, uniform in \(s\)) remains open.
+
+**Q65 (R2-92, 2026-09-30).** > Q65 keep it uniform.
+
+The elicited prior stays uniform in \(s\) within each cell of R1 (times the Jacobian to \(\zeta\), as
+`elicited_prior` builds it now). With this, every question on S4-11's sweep is settled: \(n\) and \(\Lambda\) on
+\(2^2\) to \(2^7\) and \(2^2\) to \(2^{10}\) at \(Z=6\); partition R1; the fit located between the plane's points and reported
+apart from it; the literal listener and the full network reported, the tempered control where the
+decomposition needs it. Round S4 is fully specified apart from Q58's placement of the flip findings,
+held in the audit; it awaits the user's word to apply.
