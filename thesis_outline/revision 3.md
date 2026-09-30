@@ -920,7 +920,7 @@ is an alternatives level and \(m=1\)?
    prediction chain, which §5.1 leaves unspecified.
    - *Stacked in the chain:* only the topmost level carries a terminating prior, a weight on the
      tonic unit. Each lower level's anchor is the prediction of the level above, as in Bogacz's
-     hierarchy, where a level's prior mean is the prediction from the level above (Bogacz, 2017, §4).
+     hierarchy, where a level's expected value is the prediction from the level above (Bogacz, 2017, §4.2, Eqs. 51–52; checked in the tutorial).
    - *Parallel:* each level terminates on the tonic unit with its own scalar anchor.
    - Either way, every direction needs a finite-variance anchor (§5.1, "Affine maps preserve the
      concavity proof…").
