@@ -294,6 +294,7 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 | R3-5 | 2026-09-29 | Q-R3-3: yes. Conclusion 5 leads with removing the locality departure, the complexity saving second. R3-T4 is now specified as O12 and waits for the Section 6 round |
 | R3-6 | 2026-09-29 | The user: "Examine U2 and U3." (§12) |
 | R3-7 | 2026-09-29 | Q-R3-5 and Q-R3-6: both approved. The user: "both approved. The literature on gain shared across units is worth mentioning in a footnote." U3-1 and U3-2's outline text therefore go into one footnote, `[^sharedgain]`, rather than inline. Applied (§12.5); R3-T6 recorded for Section 5 |
+| R3-8 | 2026-09-29 | The user: "record it as a note for the section 5.1 round. We want to present this conjecture to the reader so that the prior discussion on tilt and width don't end abruptly. Also we would want to clarify whether mu_u, the terminating prior, would become a single real value once there is an alternative level and m=1." Recorded as R3-T7 and R3-T8 (§11.1); nothing applied |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -850,3 +851,110 @@ not a claim that nothing exists.
 - **R3-T6 (pending, Section 5 round).** §5.1 or §5.6 names untied per-unit gains (Millidge et al.,
   2022) and dynamic weight sharing (Pogodin et al., 2021) as further routes beside the alternatives
   level, pointing to `[^sharedgain]`.
+
+### 11.3 Notes for the Section 5.1 round (recorded 2026-09-29, R3-8)
+
+**R3-T7. Tilt and width at one dimension per level: a conjecture presented to the reader.**
+
+*Why.* Tilt and width are introduced in §3.5 and recur in:
+- §4.1 (line 448, the delta-like row's negative width coordinate);
+- §4.2 (line 504, the absolute entries differ only in width at \(n=4\));
+- §5.6 (line 605);
+- §6, item 4.
+
+§5.1 then proposes one dimension per level without saying what becomes of the two coordinates. The
+thread ends abruptly.
+
+*What is established* (nb appdx. C §§2, 5–6, 9), within one level holding three utterances at
+\(m=1\):
+- **An odd column** loses width. *Some* and *all* project to one point, and their field contrast is
+  independent of \(\theta_u\) (Eq. C3).
+- **An even column** loses tilt. *No* and *all* collapse.
+- **A column of no definite parity** separates all three, but fuses tilt and width in a ratio fixed by
+  the column.
+- **In a cascade of complementary pairs**, each level separates its pair with one column orthogonal
+  to its domain's indicator (Eq. C1 on a domain, nb appdx. C §2). No level needs a parity, so tilt and
+  width are not coordinates of any level.
+
+*The conjecture* (the agent's, 2026-09-29; in neither notebook). Tilt and width become patterns across
+levels.
+- A level cutting at \(-\theta_L\) and a level cutting at \(+\theta_L\) each move mass across their
+  own cut.
+- Moving mass across both towards the same end is a tilt. Moving it outwards across both, or inwards,
+  is a change of width.
+- Width would then be the relative sign of two levels' learned gains, not a fixed column. That would
+  remove the fixed ratio of the single-level case.
+- It is untested. No cascade is built, and whether the levels' effects compose this simply depends on
+  items 1–4 of "What remains to be derived".
+
+*Proposed text.*
+1. **§5.1, *Binary branching and locality*,** after "Each level then contains one opposition and
+   requires \(m=1\).", two bullets:
+   > - What becomes of tilt and width (§3.5) at one dimension per level is a conjecture, not a derived
+   >   result. Within a single level of three utterances, one column either loses a coordinate (an
+   >   odd column cannot separate *some* from *all*, an even one cannot separate *no* from *all*) or
+   >   fuses the two in a ratio the column fixes (nb appdx. C §§5–6, 9). In a cascade the question
+   >   changes: each level separates one complementary pair with one column (nb appdx. C §2), so no
+   >   level needs a parity, and tilt and width are coordinates of no level.
+   > - The conjecture is that they become patterns across levels. A level cutting at \(-\theta_L\)
+   >   and a level cutting at \(+\theta_L\) each move mass across their own cut. Moving mass across
+   >   both towards the same end is a tilt; moving it outwards across both, or inwards, is a change
+   >   of width. Width would then be the relative sign of two levels' learned gains rather than a
+   >   fixed column, which would remove the fixed ratio of the single-level case. Whether the levels'
+   >   effects compose this simply depends on the items below that remain to be derived.
+2. **Forward pointers, applied in the same round.**
+   - §3.5, last bullet: append "What becomes of the two coordinates at one dimension per level is
+     conjectured in §5.1."
+   - §5.6, line 605: append "; what becomes of the two coordinates in a cascade is conjectured in
+     §5.1".
+
+**R3-T8. \(\mu_u\) at one dimension per level: what can be said now, and what the round must decide.**
+
+*The user's question:* would \(\mu_u\), the terminating prior, become a single real value once there
+is an alternatives level and \(m=1\)?
+
+*What follows from the present construction.*
+1. **Per level, yes.** At \(m=1\) a level's utility coordinate is one real number, so its anchor is
+   one real value, not a vector in \(\mathbb R^m\).
+2. **How many anchors the cascade has is not settled.** It depends on how the levels sit in the
+   prediction chain, which §5.1 leaves unspecified.
+   - *Stacked in the chain:* only the topmost level carries a terminating prior, a weight on the
+     tonic unit. Each lower level's anchor is the prediction of the level above, as in Bogacz's
+     hierarchy, where a level's prior mean is the prediction from the level above (Bogacz, 2017, §4).
+   - *Parallel:* each level terminates on the tonic unit with its own scalar anchor.
+   - Either way, every direction needs a finite-variance anchor (§5.1, "Affine maps preserve the
+     concavity proof…").
+3. **The coupling condition becomes a condition on the base world prior.** At a terminating level with
+   anchor \(\mu\) and column \(b\), the condition \(\langle\mu_u,\sum_yc_y\rangle\neq0\) (§3.3) reads
+   \(\mu\sum_yc_y\neq0\).
+   - For a level whose ensemble is one complementary pair, the lexical term cancels. By Eq. (C1) on
+     the domain, \(c_y+c_{y'}=2\,b^{\mathsf T}W\ell_0\), as §4.2 (line 501) states for the pair
+     ensembles of nb appdx. F.
+   - The condition is therefore \(\mu\neq0\) **and** \(b^{\mathsf T}W\ell_0\neq0\). \(\mu\neq0\) is
+     not enough.
+   - The second factor vanishes whenever \(\ell_0\) is orthogonal to the level's column: for instance,
+     when the base world prior is constant in \(\zeta\) on the domain and the column is supported on
+     it and orthogonal to its indicator, or when the prior is symmetric about the domain's centre and
+     the column is odd about it.
+   - "Constant in \(\zeta\)" is not the evaluation's flat prior, which is uniform in \(s\).
+   - On such a level there is no finite learned gain. The flow from \(\theta_u(0)=0\) does not move
+     (nb appdx. B).
+   - The algebra is the agent's, from Eq. (C1) and Eq. (B2). It has not been checked numerically,
+     since no cascade is built.
+4. **\(\mu\)'s value then fixes only the scale and sign bookkeeping.** For a single level the sign of
+   the learned gain is \(\operatorname{sign}(\mu\,b^{\mathsf T}W\ell_0)\) (nb appdx. B, the root
+   structure of Eq. B2). With \(\mu=1\), as at present, it is the sign of the base world prior's
+   projection.
+
+*Proposed text* (§5.1, "What remains to be derived", as item 5 after item 4):
+> 5. the terminating prior. At one dimension per level each utility coordinate is one real number,
+>    so its anchor is one real value. Whether the cascade has one terminating prior, at its topmost
+>    level with each lower level anchored by the prediction from above, or one per level, depends on
+>    how the levels sit in the prediction chain. At any terminating level whose ensemble is one
+>    complementary pair, the lexical term cancels from the aggregate drive (§4.2), so a learned gain
+>    exists only if both the anchor and the base world prior's projection on the level's column are
+>    nonzero; a nonzero anchor is not enough.
+
+*Question for the 5.1 round (Q-5.1-a).* Stacked or parallel levels in the prediction chain? This fixes
+how many terminating priors there are. It interacts with items 1–4 (in particular the new \(g_L\)), so
+the agent recommends deciding it with them rather than now.
