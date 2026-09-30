@@ -296,6 +296,7 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 | R3-7 | 2026-09-29 | Q-R3-5 and Q-R3-6: both approved. The user: "both approved. The literature on gain shared across units is worth mentioning in a footnote." U3-1 and U3-2's outline text therefore go into one footnote, `[^sharedgain]`, rather than inline. Applied (§12.5); R3-T6 recorded for Section 5 |
 | R3-8 | 2026-09-29 | The user: "record it as a note for the section 5.1 round. We want to present this conjecture to the reader so that the prior discussion on tilt and width don't end abruptly. Also we would want to clarify whether mu_u, the terminating prior, would become a single real value once there is an alternative level and m=1." Recorded as R3-T7 and R3-T8 (§11.1); nothing applied |
 | R3-9 | 2026-09-29 | Q-5.1-a answered (a): \(m=1\) for the whole architecture. The user: "I thought we meant m=1 for the whole architecture. If m=1 per level, then the S level would also get its own. That doesn't sound right." R3-T8 settled; R3-T7 restated (§11.4) |
+| R3-10 | 2026-09-29 | The user: "record the new open item as task for section 5's turn." Recorded as R3-T9 (§11.1) |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -652,6 +653,16 @@ folder was removed in 6ca4a7a.
   \(m\)", or on the retired wording of S3R (the endpoints as "unrepresentable", a forced \(\mu_u\neq0\),
   a free matrix "not identified", "for any entry"). The agent's scan of 2026-09-29 found no such claim
   beyond R3-T1 to R3-T3; the sweep repeats it on the text as it stands at that round.
+
+- **R3-T9 (§5.1, "What remains to be derived", new item 6; R3-10).** What the one utility dimension
+  does in a cascade: on which domain its single column is defined, and which contrast it carries once
+  the oppositions are carried by the alternatives levels' log-odds units (R3-9, §11.4). Nb appdx.
+  C §2 establishes that one column separates one complementary pair on one domain; it does not say
+  how one column serves several domains. The round states the item. If it can be derived then, it
+  is derived; otherwise it is added to §5.1's list of unspecified elements.
+- **Also for Section 5's turn:** R3-T7 (tilt and width conjecture, restated in §11.4) and R3-T8
+  (\(\mu_u\) a single real value, with the coupling point, §11.4), together with R3-T1's wording
+  fix.
 
 ### 11.2 Still open
 
