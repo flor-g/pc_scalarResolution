@@ -1452,6 +1452,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-64 | 2026-09-29 | Q38: appendix A's sentence reads "exact zero is not distinguished from proportions below half an atom; if the language user's resolution is the architecture's, natural language shares that limit" (applied) | §15 S3R6 |
 | R2-65 | 2026-09-29 | The relay finding moves to `revision 3.md`, which lists what is known; S3R7 and Q39 are superseded there; the plan is set later | §15 S3R7; revision 3 |
 | R2-66 | 2026-09-29 | Q36: the default base world prior's motivation confirmed as proposed (symmetric about the midpoint; unimodal; positive at every node, so \(\ell_0\) is finite); applied to 3.2 and text cell 3 §3 item 4 (S3R-NB2) |
+| R2-67 | 2026-09-30 | Round S4 opened: carried tasks (T4-1 to T4-4, K19, R3-T5), the agent's review items recorded as tasks S4-a to S4-c, and the user's ten points S4-1 to S4-10; Q42–Q50 open | §16 |
 
 ---
 
@@ -3561,3 +3562,280 @@ together with `revision 3.md`'s plan; see `revision 3.md` §11 for commits and c
   "consistent with that assumption" sentences are replaced by the same motivation, and by the
   statement that the construction's Gaussian assumption neither requires nor motivates a Gaussian
   \(p_0\) (S3R-NB2). The S3R round is now fully applied in Sections 0–3.
+
+---
+
+## 16. Round S4: Section 4 (opened 2026-09-30)
+
+**Scope.** §4 of the outline (lines 398–505 as of b5f2c81), with the sites in other sections and in
+`main.ipynb` that the same changes reach. Nothing here is applied until the user's word (§1.1).
+Line numbers cite the outline at b5f2c81.
+
+### 16.0 The user's instruction (verbatim, 2026-09-30)
+
+> Good. record those as tasks. now in addition to the current tasks, i want to add several new points.
+>
+> 1. rename all q-criteria to mass-criteria. q denotes situational posterior (which is analogous to what in RSA), so it should not be reserved for the mass interpretation. The statistical read-out's names don't need to be changed. Just clarify with a footnote that the q there stands for the mass interpretation of the posterior.
+> 2. add pointers to the notebook where relevant.
+> 3. if peak is synonymous with mode, then we should consistently use mode instead of peak. If by peak we mean specifically the global maximum, then say global maximum instead of peak.
+> 4. when stating a criterion/a, never state it bare. For example, "...failure of (both the mode and mass / the mode / the mass) conjunction" instead of "failure of the conjunction"; "the (mode / mass) (shift / position) criterion".
+> 5. add sections 4.1.0 and 4.2.0 stating the H1 and H0 of each section and what which the results support. The H1 and H2 currently named in 4.2 are not the section's H1 or H0, they should be renamed to conjectures I and II instead. Nevertheless, the two conjectures should also be stated in 4.2.0 because they are the motivations(or stipulation) on which the current hypothesis stands.
+>    1. 4.1: H1 is scalar implicature is predicted by the current architecture. H0 is that scalar implicature is not predicted by the current architecture. This is a very rough sketch, and we should probably think about how we should specify it better so they capture what the section actually probes.
+>    2. 4.2: H1 is the model as instantiated by the present architecture predicts extreme-favouring behaviour in complete class adjectives, conditional on fitting Lambda.
+> 6. state explicitly in 4.1.2 what is required of the mode criteria(shift and position) and the mass criteria(shift and position).
+> 7. in 4.1.3, the wording "substansive truncation" is confusing, say "truncation that carries a substansive commitment". Add pointer back to section 3 or notebook if explicitly discussed anywhere.
+> 8. in 4.1.4, state explicitly what how the delta-like row is approximated by a beta distribution (specifically Beta(val, val)). In the table, it should be named Beta(val, val) and the Delta-like is stated a an interpretation in the text.
+> 9. add this to composition guide: when writing, we should always take care to be clear on whether a statement is a commitment/stipulation, a model prediction that is already apparent without the simulation, or a model behaviour (that is, prediction) that only becomes clear by simulation results. (Note: epistemologically, the model behaviour is what might be called emergent, but my position is that what we call emergent is stated on the present bound of knowabiliy rather than a known abscence of predictability in fact.)" For example:
+>    1. in 4.1.5, the last entry should be "The band is reached by manipulating an unelicited lexical parameter (i.e. \Lambda, lexical strength). Hence, the legality of this manipulation is and only is a consequence of the architecture's override stipulation (pointer to relevant subsection in section 3 that explicitly declares this stipulation)."
+>    2. in 4.1.6, the last entry should be "empirically, the implicature verdict therefore arrives ... "
+> 10. in section 4.2.3 last entry, the full-network improvement should be stated for maximum and minimum classes respectively. Pooling across class doesn't serve any interpretations that make sense, since we already know that 0 and 1 are asymmetric empirically.
+
+### 16.1 Carried tasks
+
+| Task | Source | What it asks | State of the text at b5f2c81 |
+|---|---|---|---|
+| T4-1 | R2-55 (§14.3 F7) | §4.1.2: the mode position criterion is the headline; the mass criteria are auxiliary, for comparison with RSA; the section ordered accordingly | §4.1.2 defines only the two mass criteria; the mode position criterion first appears in its last bullet (line 420) and is defined only in §3.6 (line 368). Line 416, "This paper uses the conjunction to identify an implicature reached by strengthening", contradicts R2-55. §4.1.1 lists only the mass comparison states |
+| T4-2 | R2-55 | §4.1.4 leads with the mode position criterion across the five base world priors at \(\Lambda=512\), and with the delta-like row (B12); the mass results follow as the comparison | The table's columns are all mass quantities; the delta read-out is in the last bullet (line 449). The mode results exist in nbtc 4b (*The delta read-out at this \(\Lambda\)*): the mode of \(\varphi_S^\ast\) under *some* at \(s=0.9072\), \(0.9168\), \(0.8966\), \(0.9168\) (Gaussian, flat, Beta(1,3), Beta(3,1)), five to seven nodes below the cell of *all*, and \(0.9468\) under Beta(64,1), one node below \(\theta_L\), against an \(\ell_0\) mode inside the cell at \(0.9852\); the mode position criterion is met in all eight rows of Code Cell 2b, the mode shift criterion in two (Beta(64,1)'s); in grid steps the mode lies 19, 20, 27 and 11 above the \(\ell_0\) mode under the four diffuse priors and 11 below it under Beta(64,1) |
+| T4-3 | R2-55 | §4.1.5 leads with the mode counts on the plane (66 → 9), the mode criteria's floors before the mass criteria's | Line 453 leads with the mass counts (77 → 15). The mode floors exist in nbtc 6 (*The same plane under the delta read-out*): the mode position criterion's floor is the mass position criterion's at every \(\alpha\); the mode shift criterion is never met at \(\alpha\le8\), and its floor is 256 at \(\alpha=16\), 16 at \(\alpha=32\), 2 from \(\alpha=64\); both mode criteria together: absent at \(\alpha\le8\), then 256, 256, 512, 1024 at \(\alpha=16,32,64,128\). The mode position criterion holds in the same 59 cells as the mass position criterion; the mode conjunction in 13, all inside the mass conjunction's 33 |
+| T4-4 | R2-55 | "conjunction" and "verdict" wording in §4.1; the §1.1 pointer (line 59) | Sites: lines 416, 418, 420, 440, 442, 449, 454, 455, 457, the §4.1.6 heading, 467, 470; §1.1 line 59 ("Their conjunction is the operational signature by which this paper identifies…", pointing to nbtc 4, Part C). §4.1.6's threshold \(\lvert\theta_u\rvert=2.126\) is the **mass** conjunction's (nbtc 4, Part C); whether the notebook prints the mode conjunction's threshold is to be checked. Merged with S4-4 below |
+| K19 | R2-29, R2-49 | "(cf. §2.5)" where §4 compares settled read-outs, at line 418, and in §4.1.3 | Form updated to "§" under CG7 |
+| R3-T5 | revision 3 §11.1 | Sweep for claims resting on the relay or on retired S3R wording | **Run on §4, 2026-09-30: clean.** No "relay", "local at every \(m\)", "unrepresentable", "not identified" or "for any entry"; the one "local" (line 424, "local messages versus finite differences") is correct. §§5–6 are swept in their rounds |
+
+### 16.2 Tasks from the agent's review (the user: "record those as tasks")
+
+- **S4-a. §4's opening states the configuration.** §4 never says the evaluation runs at \(m=2\), the
+  configuration at which \(\theta_u\)'s update departs from locality (§3.4). The \(\theta_u^\ast\)
+  values, the width coordinate of line 448 and the tilt/width parity of line 504 come from it. One
+  sentence in §4's opening paragraph states it, with the pointer (§3.4; §3.5).
+- **S4-b. The \(Z\)-dependence of 33 of 121 (line 455).** Line 454 says the conditioned counts are
+  specific to \(Z=6\); line 455's unconditioned count carries no such statement, though the agent's
+  record (memory, *grid half-width*) has it as \(Z\)-conditional. Verify against nbtc 6 and nb appdx.
+  A, then state it with the half-width it holds at. (nbtc 4, Part C, gives the 33 "at \(K=101\)", so
+  the count is also stated with its \(K\).)
+- **S4-c. §4.2.4 line 501 points back to the coupling condition.** "The sign of \(\theta_u^\ast\) is
+  therefore fixed by the base world prior" rests on Eq. (B2) and Eq. (F3) (nb appdx. F §6) and on
+  the coupling condition stipulated in §3.3. A pointer back (§3.3; nb appdx. F §6) is added. The
+  pair-ensemble form of the condition (\(\mu_u\neq0\) and \(b^{\mathsf T}W\ell_0\neq0\), revision 3
+  §11.4) stays with R3-T8 for Section 5's turn; it is unchecked numerically.
+
+### 16.3 The user's points, with what the agent found
+
+**S4-1. "q criteria" become "mass criteria".**
+- Names: the **mass shift criterion**, the **mass position criterion**, the **mass conjunction**.
+  \(q\), \(q_H\), \(q_{\mathrm{lit}}\) keep their names.
+- Answer to the user's parenthesis: \(q_H\) is the counterpart of RSA's pragmatic listener,
+  \(L_1(s\mid u)\), the posterior over world states given the utterance; \(q_{\mathrm{lit}}\) is the
+  counterpart of the literal listener \(L_0\) (§1.2; nbtc 4, Part C).
+- Footnote (proposed), at the first mass criterion in §4.1.2:
+  > [^qmass]: \(q\) names the posterior over situations, the counterpart of RSA's listeners:
+  > \(q_H\) of the pragmatic listener \(L_1\), \(q_{\mathrm{lit}}\) of the literal listener \(L_0\)
+  > (§1.2). Written as \(q\), the posterior is read out as mass, the normalized exponential of the
+  > settled field (§3.6; nbtc 3 §4, item 5, Eq. 12). The criteria on that read-out are called mass
+  > criteria here; the notebook calls them q criteria.
+  The last clause stands only if the notebook keeps "q criteria" (Q42).
+- Outline sites: §4 lines 419, 440, 455, 457 and every "conjunction" under S4-4; §3.6 line 372
+  already says "mass-based criteria on \(q\)" and becomes "mass criteria".
+- `main.ipynb`: "q shift/position criterion", "q conjunction" and "q criteria" occur in markdown (the table
+  of contents; text cells 3, 4, 4b, 5 and 6; appendices A and B), in code comments and print labels (Code Cells 1, 2,
+  2b, 4, and those of appendices A to C), and in stored outputs (Code Cells 2, 2b, 4, A, B, C). The
+  outputs change only if the cells are re-executed. See Q42.
+
+**S4-2. Pointers to the notebook.** Proposed map (Entry 9 forms):
+- §4.1.1: nbtc 4, Part C (the literal listener, the tempered control).
+- §4.1.2: nbtc 4, Part C (the all-region, the mass criteria); nbtc 4, Part D (the mode criteria,
+  *The delta read-out's two criteria*).
+- §4.1.3: nbtc 3 §§1 and 8; nb appdx. A (the plane at other node counts); nbtc 4, *Reporting
+  statistics*.
+- §4.1.4: nbtc 4b (table, *The delta read-out at this \(\Lambda\)*); nbtc 4, Part C (the
+  decomposition into tempering and utility).
+- §4.1.5: nbtc 6 (*Statistics*; *Where both of Part C's q criteria hold*; *The same plane under the
+  delta read-out*; Eqs. 40–41).
+- §4.1.6: nbtc 4, *Integration cost and conditioning*; nb appdx. G.
+- §4.2.1–4.2.4: nb appdx. F §§1–7, by bullet.
+The agent checks each pointer against the heading it names before applying.
+
+**S4-3. "Peak" and "mode".** What "peak" means, site by site:
+- **The settled field's peak** (§3.6 lines 367, 368, 371 ×4; §4.1.4 lines 441, 449; §5.1 line 541, §5.6
+  line 589, §6 line 628) is the grid node where \(\varphi_S^\ast\) is largest. That node is the mode
+  of \(q\) over \(\zeta\), since the exponential and the normalizer of Eq. (12) do not move a maximum
+  (nbtc 4, Part D). It is the global maximum; §3.2's note of "two maxima" (line 303) is the one place
+  a local maximum is meant. **So "peak" becomes "mode"**, and §3.6 defines the mode once as the node
+  where \(\varphi_S^\ast\) is largest (its global maximum).
+- **The base world prior's peak** (line 303; nbtc 4's "\(\ell_0\) peak") is the mode of \(\ell_0\) over
+  \(\zeta\), which is also the mode of the literal listener and of the tempered control under *some*
+  (nbtc 4, Part D; nbtc 6). It becomes "the mode of \(\ell_0\)".
+- **Not a mode** (§4.2): line 487, "Its fit peaks at \(R^2=0.434\)", is a maximum of \(R^2\) over
+  \(\Lambda\) and becomes "Its fit is greatest at \(R^2=0.434\)"; line 494, "the observed profile
+  peaks at position 3 while the network peaks at position 5", is the global maximum of a profile of
+  five cell masses (nb appdx. F §3), not the mode of the field, and becomes "the observed profile has
+  its global maximum at position 3, the network's at position 5".
+- Sites outside §4: see Q43.
+
+**S4-4. No bare criterion.** Every criterion is named with its read-out and its kind: the mode
+shift, mode position, mass shift or mass position criterion; the mode conjunction, the mass
+conjunction, or both conjunctions. "Verdict" is replaced by the criterion it reports. The sites are
+T4-4's. One of them is a substantive error the rule exposes:
+- **Line 420**, "Failure of the mode position criterion entails failure of the conjunction", is an
+  entailment only for the **mode** conjunction. For the **mass** conjunction it is an observed
+  agreement: the two position criteria agree in all 121 cells of the plane (nbtc 4, Part C; nbtc 6)
+  and in the five rows at \(\Lambda=512\) (nbtc 4b), but a mode inside the cell of *all* does not by itself put
+  half the mass there. Under S4-9 it is a simulation result. Proposed: "Failure of the mode position
+  criterion entails failure of the mode conjunction. On every configuration evaluated, the mode
+  position criterion and the mass position criterion agree (121 of 121 cells; nbtc 6), so its
+  failure also coincides with failure of the mass conjunction there."
+
+**S4-5. §4.1.0 and §4.2.0: hypotheses.**
+
+*§4.1.0, the agent's proposal for sharpening the user's sketch.* What §4.1 probes is narrower than
+"scalar implicature is predicted": it probes whether the architecture, with no alternatives and no
+within-trial competition, **changes** where the settled belief under *some* lies relative to the cell
+of *all*, against the literal listener it would otherwise be. Under the four diffuse priors at
+\(\Lambda=512\) the literal listener's mode already lies outside the cell, so the mode position
+criterion is met there before the utility level acts; a hypothesis stated on mode position alone is
+met trivially in those rows. The proposal therefore states it as a change against the baseline:
+- **Operational definition.** Under a configuration (base world prior, \(\Lambda\), and the stipulated
+  \(n\), \(Z\), \(K\)), the architecture predicts a scalar implicature when the mode of the settled
+  field under *some* lies outside the cell of *all* (the mode position criterion). The prediction is
+  the architecture's, not literal conditioning's, when the literal listener's mode lies inside the
+  cell.
+- **H1.** There are configurations at which every entry holds where the literal listener's mode under
+  *some* lies inside the cell of *all* and the settled mode lies outside it.
+- **H0.** At every configuration evaluated, the settled mode under *some* lies on the same side of
+  \(\theta_L\) as the literal listener's: the mode position outcome is literal conditioning's.
+- **What the results support.** H0 fails on the Beta(64,1) row at \(\Lambda=512\) and in 9 of the 66
+  plane cells where the literal listener's mode lies inside the cell; it holds in the other 57. The
+  results support H1 in its existential form, conditional on \(n\), \(Z\) and \(K\) (§4.1.2; cf.
+  §2.5). The model is deterministic, so H0 is refuted by a counterexample, not rejected at a
+  significance level; the section says so.
+- **Options for the user (Q44):** (a) as above, mode position only; (b) H1 adds the mode shift
+  criterion (the settled mode below the mode of \(\ell_0\)), so it tests the signature of
+  strengthening as well: Beta(64,1) meets both, and the plane's mode conjunction holds in 13 cells;
+  (c) a universal H1 ("wherever the literal listener's mode lies inside the cell, the settled mode
+  lies outside it"), which the results do not support (9 of 66). The agent recommends (a) as the
+  headline, with (b) reported beside it, because §1.1 already separates implicature (position) from
+  the signature of strengthening (shift).
+
+*§4.2.0.*
+- **H1 (the user's).** The model as instantiated by the present architecture predicts
+  extreme-favouring behaviour in complete-scale adjectives, conditional on fitting \(\Lambda\).
+- **H0.** It does not.
+- **Conjectures I and II** (renamed from H1 and H2, stated here as the motivations and stipulations
+  H1 stands on): Conjecture I, predicates with unstable atomicity have weaker lexical strength, is why
+  \(\Lambda\) is fitted per class; Conjecture II, the class-to-entry map (maximum-standard ↦
+  \(\chi_{\textit{all}}\), minimum-standard ↦ \(\chi_{\textit{some}}\); nb appdx. F Eq. F1), is what
+  H1's instantiation assigns each class. Line 477–480's "H1"/"H2" become "Conjecture I"/"Conjecture
+  II", and "Neither hypothesis is accepted or rejected" becomes "Neither conjecture is accepted or
+  rejected".
+- **What "extreme-favouring" means is the user's to fix (Q45)**, because the results differ by
+  reading: (i) the profile's global maximum lies at an endpoint cell; (ii) mass concentrates in the
+  endpoint cell the entry's threshold sits at; (iii) belief moves toward the scale's upper extreme
+  relative to the elicited prior. Under every reading the maximum class supports H1 (observed mass
+  0.960 and 0.929 in the top cell; \(R^2=0.993\) with no upper bound on \(\Lambda\)). The minimum class
+  differs: under (i) the model's global maximum is at position 5 in both conditions while the observed
+  one is at position 3 under shapes, so the model favours an extreme the data do not; under (iii) both
+  move upward, the model further (+3.37 against +2.40 under shapes, +2.43 against +2.11 under
+  artefacts; nb appdx. F §5).
+
+**S4-6. §4.1.2 states each criterion's requirement.** Proposed, under *some*, with \(k^\ast\) the node
+where \(\varphi_S^\ast\) is largest and \(k_0\) the node where \(\ell_0\) is (nbtc 4, Parts C and D):
+- **Mode position criterion** (headline): \(\zeta_{k^\ast}<\theta_L\), the settled mode lies outside
+  the cell of *all*.
+- **Mode shift criterion:** \(k^\ast<k_0\), the settled mode lies below the mode of \(\ell_0\), which
+  under *some* is also the literal listener's mode and the tempered control's.
+- **Mass position criterion** (auxiliary): \(q_H(\text{all}\mid\textit{some})<\tfrac12\).
+- **Mass shift criterion** (auxiliary): \(q_H(\text{all}\mid\textit{some})<q_{\mathrm{lit}}(\text{all}\mid\textit{some})\),
+  i.e. \(\Delta_{\textit{some}}<0\).
+- The mode conjunction is the first two together; the mass conjunction the last two.
+
+**S4-7. §4.1.3, the truncation.** "\(Z\) is a substantive truncation" becomes "\(Z\) is a truncation
+that carries a substantive commitment". What the commitment is, and where it is discussed: \(B\) is
+orthonormalized on the grid, so the truncation shapes \(\varphi_S^\ast\) itself and not only the
+all-region's far end (nbtc 4, Part C; nbtc 3 §1); §3.2 (line 301) states the truncation at \(\pm Z\)
+but not why it is substantive; §5.6 (line 589) states why. Pointer: (§§3.2 and 5.6; nbtc 3 §1; nbtc
+4, Part C). §3 has no explicit discussion of the commitment, so the pointer to §3.2 is to the
+truncation, and §5.6 carries the reason.
+
+**S4-8. The delta-like row is Beta(64,1).** The user's "Beta(val, val)" is read as the two shape
+parameters; the prior is \(\mathrm{Beta}(64,1)\) (nbtc 4b; Code Cell 2b, `DELTA_ALL_ALPHA = 64.0`),
+which is not symmetric.
+- Table row: "\(\mathrm{Beta}(64,1)\)".
+- Text (proposed): "The last row's prior, \(\mathrm{Beta}(64,1)\), is read here as delta-like: the family
+  \(\mathrm{Beta}(\alpha,1)\) approaches a point mass at \(s=1\) as \(\alpha\to\infty\), and a literal
+  point mass is not representable, since \(s\) lies in the open interval and \(\ell_0\) would be
+  \(-\infty\) off the point (nbtc 4b; nbtc 6, Eq. 36). At \(\alpha=64\) the mode of \(\ell_0\) lies at
+  \(\zeta=\log64=4.16\), inside the cell of *all* and clear of the grid ceiling, with 95.7 percent of
+  the prior mass in the all-region; \(\Lambda=8\alpha=512\) is about \(2.7\,\Lambda_{\mathrm{crit}}\)."
+- Q46: the flat row is \(\mathrm{Beta}(1,1)\) and could be named so; the Gaussian row is a Gaussian in
+  \(\zeta\) whose parameters the table does not give.
+
+**S4-9. Composition guide: the status of a statement.** Proposed as **Entry 2c** (it belongs with the
+assumption ledger of Entry 2, and the editing order keeps it there):
+> **c. Status of a statement.** For every statement about the model, make clear which of three kinds
+> it is:
+> 1. **a commitment or stipulation**: what the construction is built on or chooses (forced or
+>    stipulated);
+> 2. **a prediction apparent without simulation**: what follows from the commitments by derivation or
+>    inspection, so that a reader could state it before any run;
+> 3. **a model behaviour that becomes clear only through simulation results**: what the runs show and
+>    no available derivation gives. Mark it as such.
+>
+> A behaviour of the third kind is what is sometimes called emergent. This guide's position is that
+> "emergent" is stated against the present bound of what is knowable, not as a known absence of
+> predictability in fact: a behaviour of the third kind is one no derivation yet gives, and one that a
+> later derivation reaches moves to the second kind.
+>
+> *Examples.* The override law \(\Lambda_{\mathrm{crit}}\approx\alpha\log2n\) is of the second kind:
+> derived with the utility level severed, and confirmed within 4 percent (nbtc 6, Eq. 41). That
+> re-learning \(\theta_u^\ast\) raises its slope by 36–45 percent is of the third. That failure of the
+> mode position criterion entails failure of the mode conjunction is of the second; that it coincides
+> with failure of the mass conjunction is of the third.
+- The pass checklist gains "Entry 2c — each statement's status (commitment or stipulation; prediction
+  apparent without simulation; behaviour shown by simulation) clear".
+- High-risk change to a standard file: checkpoint first (`agent/agent.md` §4.1).
+- Applied in §4 now:
+  - **§4.1.5, last entry** (the user's wording, with the pointer): "The band is reached by manipulating
+    an unelicited lexical parameter (i.e. \(\Lambda\), lexical strength). Hence, the legality of this
+    manipulation is and only is a consequence of the architecture's override stipulation (§3.2; nbtc 3
+    §3, item 6)." §3.2 (line 305) declares it: "Lexical strength is finite, the stipulation that
+    implements the first stipulated commitment of §3.1 … Finite \(\Lambda\) makes the lexicon
+    defeasible: a sufficiently concentrated base world prior may override the entry." §3.2 does not
+    call it the override stipulation (Q47). The bullet's present claim, that the override law makes the
+    increase "a prediction rather than an arbitrary adjustment", is dropped; the override-law bullet
+    above it gains the status marking of the example (second kind; the 36–45 percent third).
+  - **§4.1.6, last entry:** "Empirically, the implicature verdict therefore arrives …", with "verdict"
+    named under S4-4 ("the mass conjunction", since 2.126 is its threshold; Q48 on the marker word).
+- Every other §4 bullet is checked for its status in the round and marked where it is not evident.
+
+**S4-10. §4.2.3's last entry, by class.** Per class (nb appdx. F §4): minimum class, the full network
+\(R^2=0.434\) against the tempered control's 0.227 (the utility level contributes 0.207); maximum class,
+all three at 0.992–0.993, so the full network does not improve on the tempered control and the entry
+alone accounts for the fit. Two consequences for the user (Q49): (a) neither class then shows the
+mismatch §4.2.3 lists, and §4.2.2 line 489 already states the same per-class figures, so the entry may
+be removed from §4.2.3 instead of restated; (b) line 488's "and the pooled fit from 0.762 to 0.827"
+and nb appdx. F §5's *Pooled over both classes* rest on the same pooling.
+
+### 16.4 Questions for the user
+
+- **Q42. Notebook scope of S4-1.** (a) Rename in the outline only, and the footnote says the notebook
+  calls them q criteria; (b) also rename in `main.ipynb` markdown and code comments, leaving print labels
+  and stored outputs, with a note where an output says "q"; (c) also print labels, re-executing the
+  affected cells. The agent recommends (b): (c) re-runs the whole evaluation for a label.
+- **Q43. Scope of S4-3 and S4-4 outside §4.** §3.6 (lines 367–372) and line 303 are closed sections;
+  §§5.1, 5.6 and 6 (lines 541, 589, 628) are later rounds. The agent recommends applying the
+  terminology in §3 now, since it changes names and not content, and carrying the §§5–6 sites as tasks;
+  the notebook follows Q42.
+- **Q44. §4.1.0's hypotheses:** option (a), (b) or (c) of S4-5, or another formulation.
+- **Q45. "Extreme-favouring"**: reading (i), (ii) or (iii) of S4-5, or another. Should `main.ipynb`
+  appendix F's "H1"/"H2" and §5's (lines 551, 620) also become Conjectures I and II? The agent
+  recommends yes, the §5 sites as Section 5 tasks.
+- **Q46.** Name the flat row \(\mathrm{Beta}(1,1)\)? State the Gaussian row's parameters?
+- **Q47.** "Override stipulation" is not §3.2's name for it. Either §4.1.5 says "the stipulation of
+  finite lexical strength, under which a concentrated base world prior may override the entry (§3.2)",
+  or §3.2 gains the name "override stipulation" so the two align (Entry 5).
+- **Q48. The marker for the third kind.** The paper uses "empirical" for human data and biological
+  plausibility (lines 72, 121, 186, 255, 263, 542, 567, 630) and, once, of results (line 516). "Empirically"
+  on a simulation result could be read as human data. The agent suggests "In simulation, …" or "The
+  runs show that …", but the user's "empirically" stands if the user prefers it.
+- **Q49.** §4.2.3's last entry restated per class, or removed (S4-10 (a))? Line 488's pooled range and nb
+  appdx. F §5's pooled paragraph removed too?
+- **Q50. Entry 2c's placement** as proposed, or a new Entry 10 in Section 1?
