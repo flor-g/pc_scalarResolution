@@ -1482,6 +1482,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-94 | 2026-09-30 | Point 7 needs numbers only the flip audit printed, so Code Cell F gains block F.12 (the antonym relation); S4-F4 is fixed in the same change; the flip audit's F2 and F5 move to §4.2 and nb appdx. F §8, F3 and F4 stay held (Q58) | §16.18 |
 | R2-95 | 2026-09-30 | §4.1.1 becomes the set-up: roles of q_lit and the tempered control, both baseline choices as stipulations, the name 'literal listener', the five priors (Gaussian as stipulated default, §3.2), why not Degen et al.'s priors; §4.1.4's set-up bullets move there (S4-25 to S4-30); Q66 open | §16.19 |
 | R2-96 | 2026-09-30 | Q66: the principled reason is how Degen et al.'s prior is collected (one slider response per participant; §2.5), so §4.1 is a model-primitive evaluation; R2 goes into the paper, in §1.3's wonky-world background, citing their repository, and §4.1.1 points there; numbers computed from another source's data need no notebook print (agent.md rule exception) | §16.19 |
+| R2-97 | 2026-09-30 | Q67: §4.2.1's stipulation (a) carries the caveat that Xiang et al.'s prior is also pooled from single responses; §4.2's results conditional on it | §16.19 |
 
 ---
 
@@ -4709,3 +4710,15 @@ paper reconciles using Xiang et al.'s priors in §4.2 with this reason for not u
 - **Q67 stays open.** Xiang et al.'s prior is pooled from single responses too, so §4.1.1's reason also
   touches §4.2's data. The agent recommends saying so in §4.2.1's stipulation (a), with §4.2's results
   conditional on it. Not applied.
+
+**Q67 answered (R2-97, 2026-09-30).**
+
+> yes, add the caveat to 4.2.1.
+
+Applied to §4.2.1's stipulation (a). It says:
+- the stipulation carries the doubt that led §4.1 to use no elicited prior (§4.1.1);
+- Xiang et al.'s prior is pooled from one response per participant, the most likely of the five images;
+- Xiang et al. raise this caveat themselves (their §2.1.2), and a slider task gave nearly uniform priors
+  on the same image sets;
+- §4.2 takes the prior as ℓ₀ because comparing with their posterior data requires their prior, and
+  every result is conditional on that identification.

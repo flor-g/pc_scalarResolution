@@ -80,7 +80,7 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
 - [x] T7c (2026-09-30, revision 2 §16.19, R2-95 and R2-96): §4.1.1 rebuilt as the set-up. §1.3 gains
   Degen et al.'s prior collection and their repository's second elicitation. §4.1.4's set-up bullets
   move to §4.1.1. The repository reference is added, and agent.md records the print-rule exception for
-  other sources' data. Q67 (the same caveat in §4.2.1) is open.
+  other sources' data. Q67 (the same caveat in §4.2.1) is applied (R2-97).
 - [ ] T8: `agent/decisions.md` (A20 superseded; dated findings); memory.
 - [ ] T9: close, and fold into `agent/history.md`.
 
