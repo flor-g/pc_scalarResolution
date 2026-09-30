@@ -1470,6 +1470,10 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-82 | 2026-09-30 | Q56: no principled answer on whether Experiment 3 is literal; §4.2 reports a fixed-θ_u result and the full network's | §16.11 |
 | R2-83 | 2026-09-30 | Q57: n and Λ swept on the same powers of two, 2^2 to 2^10; the fit located between the plane's points and stated apart from it | §16.11 |
 | R2-84 | 2026-09-30 | Q58: the flip findings belong in §4.2; held in the audit for now | §16.11 |
+| R2-85 | 2026-09-30 | Q59: §4.2 reports the literal listener beside the full network | §16.13 |
+| R2-86 | 2026-09-30 | Q60: the fit located between the plane's neighbouring points, reported apart from the plane | §16.13 |
+| R2-87 | 2026-09-30 | Q61: n from 2^2 to 2^7 at Z=6 (θ_L < Z), Λ from 2^2 to 2^10 | §16.13 |
+| R2-88 | 2026-09-30 | Q54 run: θ_u's growth does not move the mode (the field is at Eq. 24's limit); the utility field's re-projection on the wider grid does, through the basis's centring from Z=7 and the wider domain from Z=8 | §16.13 |
 
 ---
 
@@ -4249,3 +4253,83 @@ nature of the elicitation is not settled.
 - **Q60:** the reading of "searching between the critical point in the plan".
 - **Q61:** the range of \(n\) against \(\theta_L<Z\): options (a), (b), (c).
 - **Q62:** the measurement partition.
+
+### 16.13 The user's answers (2026-09-30, fourth set), Q54's separation, and Q62's options
+
+> Q59: approved. Q60: yes, that's exactly what I mean. Q61: go with option (a) then. Q62: let's look more into this and see what options there are; can you tell me about it? For Q54, yes we want to do that as well.
+
+**Q59 (R2-85).** §4.2 reports the literal listener \(q_{\mathrm{lit}}\) beside the full network; the tempered
+control stays where the decomposition needs it.
+
+**Q60 (R2-86).** The fit is located per class by searching between the neighbouring grid points of the
+plane's best cell (for \(n\), over the integers between neighbouring powers of two), and reported apart from
+the plane.
+
+**Q61 (R2-87).** \(n\in\{2^2,\dots,2^7\}\) at \(Z=6\); \(\Lambda\in\{2^2,\dots,2^{10}\}\). \(n=2^8\) to \(2^{10}\) are outside
+\(\theta_L<Z\), and the text says so. At \(n=2^7\) the cell of *all* is about four nodes wide.
+
+**Q54 (R2-88). What moves the mode at \(Z\ge7\)** (`agent/audits/2026-09-30-z-mechanism/`, closed form of
+Code Cell 1, the notebook not executed). Each configuration is read five ways at each \(Z\) (spacing 0.12):
+M0 the model; M1 \(\theta_u\) held at its \(Z=6\) value; M2 the large-gain limit of Eq. (24), which has no
+\(\theta_u\); M3 the \(Z=6\) utility field (same polynomials, same coefficients) extended onto the wider grid; M3b
+the \(Z=6\) basis polynomials, not re-orthonormalized, with the projection recomputed over the wider grid.
+Mode position criterion met, over the plane's cells where the entry for *no* holds:
+
+| \(Z\) | domain | M0 model | M1 \(\theta_u\) held | M2 limit | M3 \(Z=6\) field extended | M3b basis frozen, re-projected |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 50 | 50 | 50 | 50 | 47 | 4 |
+| 6 | 50 | 49 | 49 | 49 | 49 | 49 |
+| 7 | 50 | 16 | 16 | 16 | 50 | 50 |
+| 8 | 50 | 8 | 8 | 8 | 47 | 39 |
+| 10 | 46 | 5 | 5 | 5 | 46 | 10 |
+
+- **\(\theta_u^\ast\)'s growth is not what moves the mode.** M0, M1 and M2 agree in every configuration, the five
+  priors at \(\Lambda=512\) included: the settled field is at the large-gain limit, whose mode does not depend
+  on \(\theta_u\).
+- **Extending the grid alone does not move it** (M3: 50, 47, 46 of the domain): the new nodes and the tempered
+  control's tails leave a fixed utility field's mode outside the cell.
+- **What moves it is the utility field's re-projection on the wider grid**, in two parts. At \(Z=7\) the
+  whole change is the basis's re-orthonormalization (M3b 50 against M2 16): because the constant is excluded
+  from \(\operatorname{span}B\) (\(B^{\mathsf T}W\mathbf1=0\)), the width column is centred on the grid's own mean of
+  \(\zeta^2\), about \(Z^2/3\), and the projection's width coefficient moves with that centring. From \(Z=8\) the
+  wider domain entering the projection contributes as well (M3 → M3b: 47 → 39 at \(Z=8\), 46 → 10 at \(Z=10\)).
+- Status: shown by simulation (Entry 2c, third kind), except that M0 = M2 follows from Eq. (24) once
+  \(\lvert\theta_u^\ast\rvert\) is large. It bears on S4-7 (what the truncation's substantive commitment is): the
+  commitment runs through the basis conditions of §3.3, stated on the truncated grid.
+- At \(Z=5\), M3b falls to 4: the frozen basis is then off its own grid in the other direction; the M3b column
+  is a diagnostic at \(Z>6\) only.
+
+**Q62. The measurement partition: what it does and the options.** Code Cell F uses the five Voronoi cells
+of \(n=4\) in three roles: (1) the predicate's atoms, fixing \(\theta_L\); (2) the support of the elicited prior,
+which `elicited_prior` makes constant in \(s\) on each cell; (3) the read-out's bins, the five-cell profile
+compared with the data (`cell_masses`). The sweep moves (1) with \(n\); (2) and (3) belong to the measurement
+and need a partition that stays put. Options:
+- **P1. Five images at equally spaced degrees including the endpoints**, \(s=0,\tfrac14,\tfrac12,\tfrac34,1\),
+  each owning its nearest-neighbour cell in \(s\): \([0,\tfrac18]\), three of width \(\tfrac14\), \([\tfrac78,1]\).
+  The present cells, restated as the measurement's. The \(n=4\) row of the sweep reproduces the present
+  results. Positions 1 and 5 are the scale's endpoints, as degree semantics reads a closed scale's
+  extreme images.
+- **P2. Five equal bins in \(s\)**, \([0,0.2),\dots,[0.8,1]\), images at the bin centres. No image at an
+  endpoint, so position 5 is not the maximum degree; at \(n=4\) the results change.
+- **P3. Images as points, chosen by the density at each** (a choice rule over five candidates). The endpoint
+  images sit at \(s=0,1\), which the logit coordinates exclude; they would have to sit at the grid's edges
+  \(\pm Z\), putting the truncation into the measurement.
+- **P4. Unequal positions**, estimated from the data. Xiang et al. note that equal spacing is an
+  idealization (their footnote 6), but nothing in the data gives the images' physical degrees, so the
+  positions would be fitted.
+- **A second choice the sweep exposes (Q63): how the prior spreads within a cell.** At \(n=4\) the entries'
+  boundaries coincide with cell boundaries, so it did not matter. At \(n>4\) they fall inside the end cells:
+  *some* excludes \(s\le\tfrac1{2n}\), which is a fraction \(\tfrac4n\) of cell 1 under P1, and *all* keeps
+  \(s\ge1-\tfrac1{2n}\), a fraction \(\tfrac4n\) of cell 5. With the prior uniform in \(s\) within a cell (the
+  present choice), the minimum-class literal listener at \(n=2^7\) keeps about 97 percent of cell 1's prior mass
+  as true; the shape items put 0.92 of their prior there, and the data put 0.019 of the posterior there. The
+  maximum class barely moves, since everything outside the kept sliver of cell 5 is excluded either way.
+  Alternatives: uniform in \(\zeta\) within a cell (the end cells are then cut at \(\pm Z\)); or concentrated
+  near each image's degree (needs smoothing, since \(\ell_0\) must be finite at every node, §3.2).
+- **The agent's recommendation:** P1, because it keeps the present results as the \(n=4\) row and reads the
+  extreme images as the endpoints; Q63 stated as a separate stipulation, with its consequence for the
+  minimum class reported. Not applied.
+
+### 16.14 Questions still open
+- **Q62:** the measurement partition, P1 to P4.
+- **Q63:** the within-cell spread of the elicited prior.
