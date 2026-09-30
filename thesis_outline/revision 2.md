@@ -1453,6 +1453,15 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-65 | 2026-09-29 | The relay finding moves to `revision 3.md`, which lists what is known; S3R7 and Q39 are superseded there; the plan is set later | §15 S3R7; revision 3 |
 | R2-66 | 2026-09-29 | Q36: the default base world prior's motivation confirmed as proposed (symmetric about the midpoint; unimodal; positive at every node, so \(\ell_0\) is finite); applied to 3.2 and text cell 3 §3 item 4 (S3R-NB2) |
 | R2-67 | 2026-09-30 | Round S4 opened: carried tasks (T4-1 to T4-4, K19, R3-T5), the agent's review items recorded as tasks S4-a to S4-c, and the user's ten points S4-1 to S4-10; Q42–Q50 open | §16 |
+| R2-68 | 2026-09-30 | Q42: mass criteria renamed in main.ipynb markdown and comments; print labels and outputs later (S4-T1) | §16.5 |
+| R2-69 | 2026-09-30 | Q43: peak→mode and no bare criterion applied to §3 in this round; §§5–6 sites are T5-3, T6-2 | §16.5 |
+| R2-70 | 2026-09-30 | Q44: §4.1's hypothesis concerns implicature, stated globally; strengthening is an additional finding stated as a directional prediction; the agent's change-against-baseline H1 withdrawn | §16.5 |
+| R2-71 | 2026-09-30 | Q45: "extreme-favouring" is reading (iii), movement toward the upper extreme relative to the elicited prior; checked against our data and Xiang et al. | §16.5 |
+| R2-72 | 2026-09-30 | Q46: rows named Beta(1,1) and N(0,1) in ζ | §16.5 |
+| R2-73 | 2026-09-30 | Q47: §3.2 names the finite-Λ stipulation the override stipulation | §16.5 |
+| R2-74 | 2026-09-30 | Q48: "empirically" kept for simulation results, with a footnote: empirical = not knowable by reasoning alone, human data and simulation alike | §16.5 |
+| R2-75 | 2026-09-30 | Q49 suspended for further examination | §16.5 |
+| R2-76 | 2026-09-30 | Q50: composition guide Entry 2c as proposed | §16.5 |
 
 ---
 
@@ -3839,3 +3848,145 @@ and nb appdx. F §5's *Pooled over both classes* rest on the same pooling.
 - **Q49.** §4.2.3's last entry restated per class, or removed (S4-10 (a))? Line 488's pooled range and nb
   appdx. F §5's pooled paragraph removed too?
 - **Q50. Entry 2c's placement** as proposed, or a new Entry 10 in Section 1?
+
+### 16.5 The user's answers (2026-09-30), and the blocks as amended
+
+> Q42: do as you recommend for now and record open task that the print should be renamed later.
+> Q43: approved.
+> Q44: Your recommended H1 is not our hypothesis. The hypothesis is about implicature, not strengthening. The pattern with strengthening is a side-thing. Refer back to the thesis. The fact about strengthening can be stated as additional findings, but it should be stated as a directional prediction, not "at some configurations". The hypothesis needs to be global, otherwise it doesn't make sense.
+> Q45: I meant (iii). Check if it holds for our data. Also check if it is an accurate characterization of Xiang's findings.
+> Q46: yes and yes.
+> Q47: the latter.
+> Q48: keep empirically, add a footnote clarifying the confusion you named. Both human data and simulation data are empirical. They are things we couldn't have known just by reasoning.
+> Q49: let's suspend this and look more into it.
+> Q50: do as you proposed.
+
+**Q42 (R2-68).** Option (b): `main.ipynb` markdown and code comments are renamed to the mass
+criteria; print labels and stored outputs keep "q". Where prose quotes an output, a note says the
+output's "q shift/position" is the mass shift/position criterion. **Open task S4-T1:** rename the
+print labels, re-execute the affected cells (Code Cells 2, 2b, 4, A, B, C), and remove the note; not
+scheduled.
+
+**Q43 (R2-69).** S4-3 and S4-4 are applied to §3 in this round (line 303; §3.6 lines 367–372); the
+§§5.1, 5.6 and 6 sites (lines 541, 589, 628, and every bare criterion there) are Section 5 and 6
+tasks **T5-3** and **T6-2**.
+
+**Q44 (R2-70). §4.1.0 restated.** The agent's earlier H1 was about change against the literal
+listener, which is the strengthening pattern; it is withdrawn. The thesis (line 35) claims that
+"scalar implicature … can arise from that settlement as an algorithmic-level peculiarity, without
+explicit within-trial competition among alternatives". §4.1's hypothesis is about implicature,
+stated globally:
+- **H1.** In the present architecture, wherever the lexical entries hold against the base world prior,
+  the settled belief under *some* has its mode outside the cell of *all*: the architecture predicts the
+  scalar implicature.
+- **H0.** There are configurations at which the lexical entries hold and the settled mode under *some*
+  lies inside the cell of *all*: the architecture does not predict the implicature.
+- **The domain, "where the lexical entries hold".** Where the base world prior overrides an entry
+  (leak above one half; nbtc 6, Eq. 40) the utterance no longer fixes a literal meaning, so there is no
+  meaning for an implicature to enrich. The domain is therefore the configurations above the override
+  threshold. It is the agent's proposal and needs the user's confirmation (Q51).
+- **What the results show** (Code Cell 4, stored output; nbtc 4b):
+  - At \(\Lambda=512\), all five base world priors: the mode lies outside the cell in all five.
+  - On the plane, the entry for *no* holds in 50 of 121 cells (\(\Lambda\ge4\alpha\) for \(\alpha\le16\);
+    \(\Lambda\ge8\alpha\) for \(\alpha=32\) to \(256\); nowhere up to 2048 for \(\alpha=512,1024\)). The mode
+    lies outside the cell in **49 of the 50**. The exception is \((\alpha,\Lambda)=(256,2048)\), the most
+    concentrated prior at which the entry holds on the grid.
+  - Of the 49: in 40 (\(\alpha\le16\)) the literal listener's mode already lies outside the cell; in 9
+    (\(\alpha=32,64,128\), every entry-holding cell of those rows) the literal listener's mode lies inside
+    it and the settlement moves it outside. These 9 are the plane's 9 of 66.
+  - The mode position floor equals the override threshold at \(\alpha=16\) to \(128\) (64, 256, 512, 1024)
+    and lies below it at \(\alpha\le8\); at \(\alpha=256\) the entry holds from 2048 and the mode position
+    criterion does not hold on the grid.
+  - **Reading.** In a deterministic model a single configuration refutes a universal claim. On the
+    evaluated grid H1 holds everywhere in the domain except \((256,2048)\), so as stated it is **not
+    supported globally**; H0 holds at one configuration. Whether that cell is a property of the
+    architecture or of the grid is not established: nbtc 6's grid caveat reports that the top rows
+    "measure the grid as much as the model" (top-node prior mass 0.0445 at \(\alpha=300\)). A check at
+    larger \(Z\) and \(K\) for that one cell, in a scratch script on the closed form and without
+    re-executing the notebook, could settle it (Q52).
+- **Additional finding: strengthening, as a directional prediction.** Over all 121 cells and Part D's
+  priors, the utility level moves the settled mode under *some* **downward** (the mode shift criterion
+  met) where the literal listener's mode lies above \(s=0.9405\), and **upward** where it lies below; at
+  \(s=0.9405\) it leaves the mode in place (4 cells). The direction is the sign of the utility field's
+  slope at the literal listener's mode (a first-order displacement, derived; nb appdx. C §8); the
+  boundary at \(s=0.9405\), the grid node just below the cell of *all* (\(s=0.95\)), is shown by the
+  simulation. From either side, then, the settlement moves the mode toward the lower boundary of the
+  cell of *all*. The mass counterpart: the width part alone lowers the all-region mass in all 121 cells
+  (nb appdx. C §8). Stated as a finding beside H1, not as a second hypothesis.
+
+**Q45 (R2-71). "Extreme-favouring" is reading (iii):** belief moves toward the scale's upper extreme,
+in the adjective's own orientation, relative to the elicited prior.
+- **Our data** (Code Cell F, block F.7, mean scale position):
+
+  | Class | Image | Prior | Data | Model | Data − prior | Model − prior | Literal listener − prior |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | maximum | shape | 4.32 | 4.92 | 5.00 | +0.60 | +0.67 | +0.68 |
+  | maximum | artefact | 3.52 | 4.83 | 4.97 | +1.32 | +1.45 | +1.47 |
+  | minimum | shape | 1.19 | 3.59 | 4.56 | +2.40 | +3.37 | +2.25 |
+  | minimum | artefact | 2.31 | 4.42 | 4.74 | +2.11 | +2.43 | +1.05 |
+
+  (iii) holds in all four conditions, in the data and in the model; the model moves further than the
+  data in all four. The literal listener \(q_{\mathrm{lit}}\) also moves upward in all four, so the
+  lexical entry alone already produces (iii). The utility level's own displacement (model − tempered
+  control, F.9(d)) is also positive in all four: +0.03, +0.12, +0.92, +1.17.
+- **Xiang et al.'s own characterization** (checked against the published article, *Semantics and
+  Pragmatics* 15(9), 2022):
+  - They do not use "extreme-favouring". Their term is **"endpoint-oriented"**, applied to
+    **thresholds**, that is, to truth conditions: the thresholds reverse-engineered from Experiment 2's
+    truth-value judgements are close to what theories with "endpoint-oriented thresholds" expect,
+    maximum adjectives aligned with the maximum degree, and for minimum adjectives scale point 2 the
+    most likely threshold (their §4, Figure 16).
+  - Of Experiment 3 (posterior degrees) they report, by visual inspection, that maximum adjectives drew
+    the maximum degree consistently, minimum adjectives drew choices spread over all non-minimal degrees,
+    and relative adjectives clustered above the midpoint. They state that they have no a priori
+    prediction for how posteriors should update and report the statistics as descriptive. They note
+    that Experiment 3 differs from the elicited priors, but they do not describe the difference as a
+    movement toward the upper extreme.
+  - So (iii) is **consistent with their data** (the displacements above are computed from them) but is
+    **not their characterization**. For the minimum class it is not endpoint concentration either: under
+    shapes the measured posterior's global maximum is at position 3.
+- **Consequence for the text.** "Extreme-favouring" is this paper's term, defined as (iii) and applied
+  to Xiang et al.'s Experiment 3 data by this paper; "endpoint-oriented thresholds" is attributed to them
+  for the truth-conditional finding. Sites: §1.7 (heading, and line 178), the thesis (line 35), §0 item 3
+  (line 33), §4.2.0. §1.7 line 178's summary also needs checking against which experiment each clause
+  reports: the clauses on maximum and minimum adjectives match Experiment 3's description; "relative
+  adjectives produce an approximately constant increase across scale positions" was not found in the
+  text and may describe Experiment 2's Figure 5 (task **S4-d**, with Q53).
+- **Open (Q53):** whether §4.2's H1 is judged against the elicited prior (as (iii) says; then supported in
+  all four conditions, with the literal listener already meeting it) or against the literal listener
+  (the settlement's own contribution; then the model moves further in all four, and the data do so in the
+  two minimum conditions only: +0.15 and +1.06, against −0.08 and −0.16 for the maximum class). Q44's
+  ruling reads H1 as a claim about the architecture's belief as a whole, which suggests the first.
+  Also still open from Q45: whether nb appdx. F's "H1"/"H2" and §5's (lines 551, 620) become Conjectures
+  I and II.
+
+**Q46 (R2-72).** The flat row is named \(\mathrm{Beta}(1,1)\); the Gaussian row \(\mathcal N(0,1)\) in \(\zeta\),
+mean 0 and precision 1 (Code Cell 1, `gaussian_world_prior(0.0, 1.0)`), with "logit-normal in \(s\)" in
+the text.
+
+**Q47 (R2-73).** §3.2 (line 305) gains the name: "Lexical strength is finite, the stipulation that
+implements the first stipulated commitment of §3.1, hereafter the **override stipulation** (…)". §4.1.5
+uses it with the pointer (§3.2).
+
+**Q48 (R2-74).** "Empirically" stays. Footnote, at its first use on a simulation result (§4.1.6):
+> [^empirical]: "Empirical" in this paper qualifies what could not have been known by reasoning alone.
+> Human data (§4.2) and simulation results are empirical in this sense alike; where the difference
+> matters, the text says which.
+Entry 2c's marker for the third kind is "empirically", with this footnote's sense.
+
+**Q49 (R2-75). Suspended.** Found so far: Xiang et al. report \(R^2\) by class and over "All items",
+which pools all three classes, the relative one included (their Table 5: 0.78 and 0.82 for posterior
+degrees under LG and QF). Our pooled 0.819 covers the two absolute classes only, because the relative
+class is not modelled, so it is not comparable to their "All items" figure. The user's objection stands
+beside that: the two classes are known to be asymmetric, so a pooled figure serves no interpretation.
+
+**Q50 (R2-76).** Entry 2c as proposed in S4-9, with the marker of Q48.
+
+### 16.6 Questions still open
+
+- **Q51.** §4.1's domain: "wherever the lexical entries hold against the base world prior", i.e. above
+  the override threshold?
+- **Q52.** Run the one-cell check at \((256,2048)\) at larger \(Z\) and \(K\) (scratch script, closed form,
+  no notebook re-execution)?
+- **Q53.** §4.2's H1 against the elicited prior or against the literal listener; and the Conjectures
+  rename in nb appdx. F and §5.
