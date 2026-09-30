@@ -48,8 +48,25 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
   becomes mode or local maximum. Code Cell A's printed column codes become mas/map/mab and
   mos/mop/mob. Part C's note and the outline footnote's clause on the old labels are removed.
   Re-execution on a scratch copy.
-- [ ] T6: nb appdx. F's markdown rewritten against T4's outputs; H1/H2 → Conjectures I and II
-  (R2-78).
+- [x] T6 (2026-09-30): nb appdx. F's text (cell 22) rewritten against Code Cell F's outputs, and the
+  table of contents' three Appendix F entries renamed. Only cells 0 and 22 changed; code and outputs
+  identical (checked). Every decimal the text quotes is printed by Code Cell F (checked by script).
+  - H1/H2 → Conjectures I and II, in the title, §1 and the "Why" paragraph (R2-78). Code Cell F's
+    comments had no H1/H2.
+  - §2: n swept, with the ladder and the three n outside θ_L < Z (S4-11, R2-87); partition R1 in both
+    roles, with the degree-zero image's cell and the mirrored partition (R2-89, R2-91); prior uniform in
+    s within cells (R2-92). The old push-forward check's numbers are removed: no cell prints them now.
+  - §1 states that the endpoint orientation is the architecture's scale structure and that θ_L is not
+    a convention (S4-14). §2 says no LG/QF statistic is compared, and §3 drops "so the two are
+    comparable" (S4-13). T5-6 keeps §5.2's rewording.
+  - §3: the literal listener beside the full network, the tempered control where the decomposition
+    needs it, and the elicitation's nature stated as unsettled (R2-82, R2-85); the plane and the located
+    fit with its band and readings (R2-83, R2-86); F.11's half-width row.
+  - §§4–6 rewritten on the new numbers; §7 at every n (F.9).
+  - The pooled figures (F.5: 0.859, 0.831, 0.769) are kept as one neutral sentence in §4, no longer
+    under "does not match" since the utility level now improves on the tempered control there. Q49
+    (suspended) still decides whether they stay.
+  - The flip findings stay in the audit (Q58).
 - [~] T7 (2026-09-30, partial): §4 opening, §4.1 (4.1.0–4.1.6), §1.1 pointer, footnotes [^empirical] and [^qmass] applied; §4.2 waits for T5. Task: the outline's §4 (S4-a to S4-e, S4-1 to S4-14, T4-1 to T4-4, K19) and the §1.1 pointer.
 - [ ] T8: `agent/decisions.md` (A20 superseded; dated findings); memory.
 - [ ] T9: close, and fold into `agent/history.md`.
@@ -73,4 +90,7 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
 - **S4-F3 (T4).** §4.1.0 will quote numbers that only the audits printed: the domain counts per Z
   and K, and the Z-mechanism readings. The project's rule is that every quoted number is printed by
   a cell. Code Cell A gains `h1_domain_report`, which reproduces both audits exactly (0.3 s).
+- **S4-F4 (T6).** Block F.7's header prints `max - minartifact: max`, with no space between two column
+  labels (Code Cell F, the header tuple at source line 455). Cosmetic; not fixed, because the fix is a
+  code change and needs a re-run.
 

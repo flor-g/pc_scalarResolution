@@ -4434,3 +4434,12 @@ held in the audit; it awaits the user's word to apply.
 - Text cell 4 Part C's note and `[^qmass]`'s last clause are removed.
 
 Code Cells 2 and 2b also print where the mode criteria are first met; §4.1.6 quotes it.
+
+**Application note (2026-09-30).** T6 is applied (`agent/S4_application.md`): nb appdx. F's text is
+rewritten against Code Cell F's outputs.
+- H1/H2 are renamed Conjectures I and II (R2-78).
+- The text states that n is swept, describes partition R1, and reports the located fit.
+- The literal listener is reported beside the full network, and the elicitation's nature is stated as
+  unsettled.
+- S4-13 and S4-14 are carried into the appendix.
+- The pooled figures stay as one neutral sentence, pending Q49.
