@@ -293,6 +293,7 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 | R3-4 | 2026-09-29 | The user: "Now apply all changes to relevant places in section 1-3. Any changes that are to be made to sections 4-6 should be listed as pending tasks and applied when we move on to those sections." Applied (§11); Sections 4–6 listed as tasks R3-T1 to R3-T5 |
 | R3-5 | 2026-09-29 | Q-R3-3: yes. Conclusion 5 leads with removing the locality departure, the complexity saving second. R3-T4 is now specified as O12 and waits for the Section 6 round |
 | R3-6 | 2026-09-29 | The user: "Examine U2 and U3." (§12) |
+| R3-7 | 2026-09-29 | Q-R3-5 and Q-R3-6: both approved. The user: "both approved. The literature on gain shared across units is worth mentioning in a footnote." U3-1 and U3-2's outline text therefore go into one footnote, `[^sharedgain]`, rather than inline. Applied (§12.5); R3-T6 recorded for Section 5 |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -817,3 +818,35 @@ not a claim that nothing exists.
   inherited reciprocal weights in §3.3)?
 - **Q-R3-6 (U3).** Apply U3-1 (cite the known weight-sharing violation at the departure) and U3-2
   (precedent for R3-3's form, with its limit), and record R3-T6 for the Section 5 round?
+
+### 12.5 Application (2026-09-29, R3-7)
+
+- **U2-1, §2.3 (outline line 243).** Verified first against Whittington and Bogacz (2017), Discussion:
+  - "the mathematical formulation of the predictive coding model requires symmetric weights in the
+    recurrent network, while there is no evidence for such a strong symmetry in cortex";
+  - their weight updates "maintain the symmetry of the connections".
+
+  The sentence now reads: "predictive coding with local Hebbian plasticity approximates backpropagation
+  (Whittington & Bogacz, 2017). Its mathematical formulation still requires symmetric forward and
+  backward weights (Whittington & Bogacz, 2017), a version of backpropagation's weight-transport
+  problem (Lillicrap et al., 2016), and later work relaxes that requirement (Millidge et al., 2020)."
+  The citation is now to their own admission rather than only to Millidge et al.
+- **U2-2, §3.3.** Added as specified, as a new bullet after the single-projection bullet.
+- **U3-1 and U3-2, in the outline.** Merged into the footnote `[^sharedgain]`, attached to 3.4's
+  "stated and not repaired". It covers:
+  - Millidge, Tschantz and Buckley (2022, Appendix A);
+  - Pogodin et al. (2021), with its untested transfer;
+  - synaptic scaling and gain modulation as precedent in form, with the limit that neither supplies
+    the rule.
+- **U3-2, in `main.ipynb`.** Appendix B's commitment paragraph gains the sentence as specified.
+  Salinas and Thier (2000) and Turrigiano et al. (1998) are added to References cell 26, with en
+  dashes, as that list uses.
+- **Reference list (outline).** Five entries added:
+  - Millidge, Tschantz and Buckley (2022);
+  - Millidge, Tschantz, Seth and Buckley (2020);
+  - Pogodin et al. (2021), marked "[verify pages]";
+  - Salinas and Thier (2000) and Turrigiano et al. (1998), each marked "[verify issue number]". The
+    volumes and pages were confirmed on the web; the issue numbers are the agent's and were not.
+- **R3-T6 (pending, Section 5 round).** §5.1 or §5.6 names untied per-unit gains (Millidge et al.,
+  2022) and dynamic weight sharing (Pogodin et al., 2021) as further routes beside the alternatives
+  level, pointing to `[^sharedgain]`.
