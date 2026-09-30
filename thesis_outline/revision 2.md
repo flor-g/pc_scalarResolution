@@ -1480,6 +1480,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-92 | 2026-09-30 | Q65: the elicited prior stays uniform in s within each cell; round S4 fully specified, awaiting the word to apply | §16.17 |
 | R2-93 | 2026-09-30 | S4-F4 held as an open task until a code change; §4.2 states every new result and the pooled figure (Q49 resolved: stated with the results); §4.2.1 describes the set-up (S4-15 to S4-22) | §16.18 |
 | R2-94 | 2026-09-30 | Point 7 needs numbers only the flip audit printed, so Code Cell F gains block F.12 (the antonym relation); S4-F4 is fixed in the same change; the flip audit's F2 and F5 move to §4.2 and nb appdx. F §8, F3 and F4 stay held (Q58) | §16.18 |
+| R2-95 | 2026-09-30 | §4.1.1 becomes the set-up: roles of q_lit and the tempered control, both baseline choices as stipulations, the name 'literal listener', the five priors (Gaussian as stipulated default, §3.2), why not Degen et al.'s priors; §4.1.4's set-up bullets move there (S4-25 to S4-30); Q66 open | §16.19 |
 
 ---
 
@@ -4538,3 +4539,119 @@ rewritten against Code Cell F's outputs.
   The §4.2.5 bullet on the displacement no longer calls it insensitive to the image manipulation: it is
   now +0.58 and +0.83. So §5.2's hedged causal claim needs rereading against the new numbers, together
   with T5-4 and T5-6.
+
+### 16.19 §4.1.1, the set-up (2026-09-30)
+
+> good. Before you do T8 and T9, we want to revisit 4.1.1 a bit first. A similar explanation of our methodology should be given there. In particular:
+> 1. what are the roles that q_lit and the untempered control respectively serve in this evaluation and what stipulation choosing so stands on.
+> 2. what stipulation does calling q_lit "the literal listener" entails and how that contrasts with RSA/wRSA. How do we justify this choice.
+> 3. why we have chosen the particular five priors.
+> 4. why have we decided to not use the elicited priors in Degan et al.
+
+> Point 1: choosing between q_lit and the tempered control is a stipulation, but choosing between q_lit and raw prior is also a stipulation that needs to be justified. Add that as well.
+> Point3 is accurate, just change "default" to "stipulated default" with a pointer back to section 3 on why we have stipulated this as the default.
+> Point4: honestly I just found it a bit cumbersome and I don't trust elicitation that much, so there was no principled reason. So you should take a look at their paper to see if there is any principle reason. The reason we have used the elicited data from Xiang et al. was that their data carries more unexpected patterns.
+> The set-up bullets in 4.1.4 should be moved to 4.1.1.
+
+**Tasks (R2-95).**
+- **S4-25.** §4.1.1 becomes "Set-up".
+- **S4-26 (point 1).** State the roles of q_lit and of the tempered control, and the two baseline
+  choices, each of them a stipulation:
+  - q_lit rather than the tempered control;
+  - q_lit rather than the raw prior.
+- **S4-27 (point 2).** State what the name "literal listener" entails, how it contrasts with RSA and
+  wRSA, and how it is justified.
+- **S4-28 (point 3).** State the five priors with their reasons. The Gaussian is the "stipulated
+  default", with a pointer to §3.2, where the default is stipulated and motivated.
+- **S4-29 (point 4).** State why Degen et al.'s elicited priors are not used, and why Xiang et al.'s
+  data are used in §4.2.
+- **S4-30.** §4.1.4's two set-up bullets move to §4.1.1: Λ = 512, and what each row is.
+- The "untempered control" of point 1 is read as q_lit, which the old §4.1.1 called "the untempered
+  literal listener", set against the tempered control.
+
+**One correction to the agent's point-3 rationale.** It said that Beta(1,3) and Beta(3,1) "also serve
+the reflection check". That check (side quest O9, 7.11e-15) is printed by no cell, so the clause is
+dropped. The pair is described only as mirror images under s ↦ 1 − s, which follows from their
+definitions.
+
+**What Degen, Tessler & Goodman (2015) contain (point 4).** Read in full, from the CoCoLab copy of the
+CogSci paper. Their materials and data are public at github.com/thegricean/wonky_worlds.
+- **Items.** 90 event–object items, each about 15 objects, so the states are the counts s0 to s15.
+- **Experiment 1 (the prior).** Each participant gives one number, "How many of the marbles do you
+  think sank?", on a slider from 0 to 15. Each item received 12 to 29 ratings, which were smoothed into a
+  distribution. The items oversample high probabilities, the region of most interest for testing RSA.
+- **Experiments 2a and 2b.** After "Some of the X Yed", participants give the number (2a) or rate how
+  likely each of the bins 0%, 1–50%, 51–99% and 100% is (2b).
+- **Findings.**
+  - The prior's effect is far smaller than RSA predicts, and the implicature is not cancelled under
+    extreme priors.
+  - wRSA lets the pragmatic listener infer that the world is "wonky" and back off to a uniform prior.
+    Its λ and P(w) are fitted by mean squared error to Experiment 2, with optimum λ = 2 and P(w) = 0.5.
+  - Experiment 3's normality judgements follow wRSA's predicted U-shape under *some*.
+- **Their caveats.** What exactly listeners revise is open. The uniform fall-back prior is one choice
+  among several. Odd items can make participants revise their priors unpredictably.
+
+**Is there a principled reason not to use their priors?** The agent's reading; no position is taken.
+- **(R1) One reason specific to their data.** Their result is that the elicited prior is not the prior
+  listeners interpret with, when *some* meets an extreme prior. Those are the high-prior items where
+  §4.1's criteria are decided, the concentrated case of Beta(64,1). In this architecture ℓ₀ is fixed and
+  nothing revises it (§3.2). Entering their elicited prior as ℓ₀ would therefore stipulate, for exactly
+  those items, the identification their own data argue against. §2.5 suspends its stance on that
+  identification, and here it would be taken against the evidence. This is not a reason against
+  elicited priors in general, and it does not apply to Xiang et al.'s data.
+- **(R2) The quantity §4.1 turns on is the one the elicitation fixes least.** This rests on the
+  repository only, not on the paper (`agent/audits/2026-09-30-degen-priors/`). A second elicitation of
+  the same 90 items (a four-step task, not reported in the paper) nearly agrees with the paper's on the
+  expected count: the median difference is 0.91 of 15. It disagrees on the all-state mass: P(all 15)
+  exceeds 0.5 in 35 items under the paper's task and in 16 under the four-step task. §4.1's criteria are
+  about the mass on the cell of *all* and whether the mode lies in it. The numbers are printed by an
+  audit, not by a notebook cell, so the paper could state the fact only qualitatively. The agent
+  recommends keeping R2 in the record and out of the paper.
+- **Not an obstacle.**
+  - Their scale is a count of 15, which maps onto the architecture directly: n = 15, θ_L = log 29 < Z.
+  - The give-a-number prior is a spread of individual best guesses, not any individual's prior. Xiang
+    et al. raise the same caveat about their own aggregate, so it does not tell the two datasets apart.
+- **What leaving them out costs.**
+  - Their priors are not Beta, and §4.1's H1 is global over its domain. Whether H1 holds on those 90
+    priors is untested, which is outside the Beta(α,1) plane.
+  - Their comprehension data bear directly on §1.3's point about prior insensitivity, which §4.1.5's
+    override law addresses only qualitatively.
+  - Running them would need a code change: a new cell, and their data vendored as Xiang et al.'s are.
+- **The user's reason for Xiang et al.'s data:** they carry more unexpected patterns.
+
+**Proposed §4.1.1 text** (not applied; the Degen bullet depends on Q66):
+
+> ### 4.1.1 Set-up
+>
+> - **Two comparison states.**
+>   - \(q_{\mathrm{lit}}\), obtained from \(\varphi_S=\ell_0-\varphi_L\), is the baseline of both shift criteria. The mode shift criterion compares the settled mode with the mode of \(\ell_0\), which under *some* is \(q_{\mathrm{lit}}\)'s mode; the mass shift criterion compares \(q_H\)'s mass on the cell of *all* with \(q_{\mathrm{lit}}\)'s (§4.1.2; nbtc 4, Parts C and D). It is a state of this network: the field it settles to with the utility level disconnected and the situation level keeping no prior of its own, \(\theta_u=0\) and \(\sigma_S\to\infty\). That it is one rests on the stipulated placement of \(\ell_0\) in \(g_L\) (§3.2).
+>   - The tempered control, \(\tfrac12(\ell_0-\varphi_L)\) at \(\theta_u=0\) and the model's \(\sigma\), is the state from which learning starts, \(\theta_u(0)=0\), a stipulation (§3.4). It splits \(\Delta_{\textit{some}}\) into the tempering's share, from \(q_{\mathrm{lit}}\) to the tempered control, and the utility level's, from the tempered control to the settled field (nbtc 4, Part C). Its temperature, one half, follows from the stipulated unit variances (§3.3).
+> - **Two choices of baseline, both stipulated.**
+>   - *\(q_{\mathrm{lit}}\) rather than the tempered control.* The tempered control already includes the situation level's own prior term, part of this network's inference and of no RSA listener's. Measured from it, a shift would credit the network with the utility level's share only, and leave out the tempering's share, which takes either sign (§4.1.4). \(q_{\mathrm{lit}}\) is also the one comparison state with a counterpart in RSA (below).
+>   - *\(q_{\mathrm{lit}}\) rather than the base world prior.* The shift criteria ask what inference does beyond the literal meaning. Measured from the prior, a shift would include the entry's own exclusion, which literal conditioning produces with no pragmatic contribution. Under *some* the two baselines nearly coincide, since the entry excludes only the cell of the count 0: the mode of \(\ell_0\) is \(q_{\mathrm{lit}}\)'s mode, and their masses on the cell of *all* agree in the table of §4.1.4 to the fourth decimal under four of the five priors, and are 0.0479 against 0.0504 under \(\mathrm{Beta}(1,1)\). The choice matters where the entry excludes more. §4.2 judges its H1 against the elicited prior instead, because that H1 asks whether belief moves toward an extreme, and literal conditioning is part of that movement.
+> - **What calling \(q_{\mathrm{lit}}\) "the literal listener" entails.**
+>   - The name makes \(q_{\mathrm{lit}}\) the counterpart of RSA's literal listener \(L_0\) (§1.2), and carries three stipulations:
+>     - \(\ell_0\) plays the part of RSA's world state prior \(P(s)\) (§3.2).
+>     - "Literal" means the entry applied to the prior at finite \(\Lambda\): a softened truth set, which coincides with \(L_0\)'s hard one only as \(\Lambda\to\infty\) (nbtc 4, Parts B and C).
+>     - Through the override stipulation, the literal meaning is itself defeasible: a sufficiently concentrated prior overrides the entry (§3.2; §4.1.5).
+>   - Contrast with RSA and wRSA. \(L_0\) excludes the states outside the truth set outright, so no prior overrides a literal meaning. Wonky-world RSA makes the prior defeasible against the utterance, through a latent choice between the elicited prior and a uniform fall-back that only the pragmatic listener reasons about (§1.3; Degen et al., 2015). Here the direction is reversed: the entry is defeasible against a fixed prior, and nothing in the network revises the prior.
+>   - Justification. \(q_{\mathrm{lit}}\) is what this network computes with its pragmatic part removed, so shifts measured from it are the network's own contribution. It coincides with \(L_0\) in the limit, which keeps the mass criteria comparable with RSA's. And in every probabilistic account the literal listener is computed from a prior and a stipulated semantics, not measured; the baseline is a modelling construct, and a shift claim is relative to it (cf. §2.5).
+> - **The lexical strength.** \(\Lambda=512\), because all entries hold under all five base world priors there (nbtc 4b). At \(\Lambda=8\), diffuse base world priors override *no* and *all*, so a result there would combine lexical override with the criteria.
+> - **The five base world priors.**
+>   - \(\mathcal N(0,1)\) in \(\zeta\), that is, \(s\) logit-normal: the stipulated default, symmetric about the scale's midpoint, unimodal, and positive at every node (§3.2; nbtc 4, Part D).
+>   - \(\mathrm{Beta}(1,1)\), flat in \(s\), which is not flat in \(\zeta\) (nbtc 4, Part D).
+>   - \(\mathrm{Beta}(1,3)\) and \(\mathrm{Beta}(3,1)\), a pair of skewed priors, low and high, each the other's mirror image under \(s\mapsto1-s\).
+>   - \(\mathrm{Beta}(64,1)\), read as delta-like: [the existing bullet from §4.1.4, unchanged]. It is the case in which the literal listener's mode lies inside the cell of *all*, where RSA's prior insensitivity bites (§1.3), and the only row in which the architecture changes the mode position outcome that literal conditioning gives (§4.1.4).
+>   - §4.1.5's \(\mathrm{Beta}(\alpha,1)\) plane extends the last row along the axis of concentration.
+> - **Why no elicited priors here.** [Q66: R1 alone; R1 with the cost stated; or the user's own wording.] The elicited priors of Degen et al. (2015) are not used. Their own result is that listeners do not interpret with the elicited prior when *some* meets an extreme prior, and those high-prior items are where §4.1's criteria are decided. This architecture's \(\ell_0\) is fixed, so entering their prior as \(\ell_0\) would stipulate, for exactly those items, the identification their data argue against (cf. §2.5). Elicited priors enter only in §4.2, whose data, Xiang et al.'s (2022), carry more unexpected patterns, among them the asymmetry between the two absolute classes (§4.2.4). Whether H1 holds on elicited priors outside the \(\mathrm{Beta}(\alpha,1)\) family is not tested.
+> - The settled field \(\varphi_S^\ast\) is read two ways (§3.6) … [unchanged]
+> - RSA and wonky-world RSA are analytic baselines … [unchanged]
+
+§4.1.4 loses its first two bullets.
+
+**Q66.** Which reason for not using Degen et al.'s priors goes into the paper:
+- (a) R1 alone;
+- (b) R1 together with the cost: that H1 is not tested on elicited priors outside the Beta family;
+- (c) the user's own wording, including the practical reason.
+
+The draft uses (b).

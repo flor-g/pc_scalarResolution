@@ -1,0 +1,4 @@
+items: gan 90, four-step 90, common 90
+expected count: mean gan 10.21, four-step 10.07; |difference| median 0.91, max 3.94 (of 15)
+P(all 15): gan median 0.352 max 0.828; four-step median 0.189 max 0.943
+items with P(all 15) > 0.5: gan 35, four-step 16
