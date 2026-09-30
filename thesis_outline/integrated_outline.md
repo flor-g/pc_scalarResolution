@@ -56,7 +56,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 - Present the Gricean account: if an informed speaker could truthfully have uttered *all* but chose *some*, the listener may infer that *all* is not assertable.
 - Distinguish the ignorance inference, in which the speaker does not know that all, from the scalar inference, in which the speaker believes that not all. Grammatical accounts treat the latter as exhaustification rather than ordinary mind-reading.
 - Define the paper's explanandum as graded. The evaluation asks where belief mass settles relative to the *all* region and whether it moved away from that region.
-- Explain the two evaluation criteria (see §4.1.2; nbtc 4, Part C). The position criterion tests for implicature; the shift criterion tests for the signature of strengthening. Their conjunction is the operational signature by which this paper identifies an implicature reached through strengthening; it does not by itself establish the mechanism or the trajectory by which the implicature was reached.
+- Explain the evaluation criteria (see §4.1.2; nbtc 4, Parts C and D). Each read-out has a position criterion and a shift criterion. The mode position criterion, the headline, tests for implicature; the mode shift criterion tests for the signature of strengthening. The mass position and mass shift criteria are stated on the normalized read-out, for comparison with RSA. Meeting a criterion does not by itself establish the mechanism or the trajectory by which the implicature was reached.
 - Address the lexical alternative. A default meaning of *some but not all* is inadequate because cancellation and embedded readings require a mechanism that preserves the weak meaning and determines where enrichment applies.
 
 ## 1.2 RSA as a computational-level theory
@@ -397,77 +397,91 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 # 4. Evaluation
 
-§4 contains two evaluations under different configurations. §4.1 tests scalar implicature under *some* at \(n=10\). §4.2 tests the architecture's threshold semantics against Xiang et al.'s (2022) adjective judgements at \(n=4\), with \(\Lambda\) fitted by scale class.
+§4 contains two evaluations under different configurations. §4.1 tests scalar implicature under *some* at \(n=10\). §4.2 compares the architecture's threshold semantics with Xiang et al.'s (2022) adjective judgements, with \(n\) and \(\Lambda\) swept. Both run the architecture at two utility dimensions, \(m=2\), the configuration at which the update of \(\theta_u\) departs from locality (§§3.4–3.5); every \(\theta_u^\ast\) below is learned there.
 
 ## 4.1 Scalar implicature
 
+### 4.1.0 Hypotheses
+
+- **H1.** In the present architecture, wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all*: the architecture predicts the scalar implicature. The domain is the configurations above the override threshold (§3.2; nbtc 6, Eq. 40): where the base world prior overrides an entry, the utterance fixes no literal meaning for an implicature to enrich.
+- **H0.** At some configuration where the lexical entries hold, the settled mode under *some* lies inside the cell of *all*: the architecture does not predict the implicature.
+- The hypothesis concerns implicature, which the mode position criterion tests (§4.1.2). The signature of strengthening, which the mode shift criterion tests, is reported beside it as an additional finding, stated as a directional prediction.
+- **What the results support.** Empirically,[^empirical] H1 holds over its whole domain at the stipulated half-width \(Z=6\): under all five base world priors at \(\Lambda=512\) (§4.1.4), and in all 50 cells of the \(\mathrm{Beta}(\alpha,1)\) plane where the entries hold, once the grid resolves the cell boundary (\(K\ge201\); nb appdx. A). At the default \(K=101\) one cell, \((\alpha,\Lambda)=(256,2048)\), is not resolved: its mode lies one node inside the cell, by a margin of 0.0086 in \(\varphi_S^\ast\). In 40 of the 50 cells the literal listener's mode already lies outside the cell; in the other 10 the settlement moves it out.
+- The support is conditional on the truncation, as every result of §4.1 is (§4.1.2; cf. §2.5). From \(Z=7\), H0 holds over most of the domain: the settled mode lies outside the cell in 16, 8 and 5 of the domain's cells at \(Z=7\), 8 and 10, and the settlement moves no literal mode out of the cell (nb appdx. A). What moves the mode is the utility field's re-projection on the wider grid, not the growth of \(\theta_u^\ast\) (§4.1.3).
+- **Additional finding: strengthening, as a directional prediction.** Empirically, at \(Z=6\), over the plane and under the base world priors of nbtc 4, Part D, the utility level moves the settled mode under *some* downward, meeting the mode shift criterion, where the literal listener's mode lies above \(s=0.9405\), and upward where it lies below; at \(s=0.9405\), the grid node just below the cell of *all*, it leaves the mode in place (nb appdx. C §8). The direction is the sign of the utility field's slope at the literal listener's mode, a first-order displacement that follows from the construction; where the boundary node lies is shown by simulation. From either side, the settlement moves the mode toward the lower boundary of the cell of *all*.
+
 ### 4.1.1 Comparison states
 
-- \(q_{\mathrm{lit}}\) is the untempered literal listener obtained from \(\varphi_S=\ell_0-\varphi_L\). At finite \(\Lambda\), “literal” here differs from its hard-semantic use in RSA, although the two coincide as \(\Lambda\to\infty\).
-- The tempered control is \((\ell_0-\varphi_L)/2\) at \(\theta_u=0\). It isolates the effect of tempering and is the state from which learning begins.
-- \(q_H\) is the settled field interpreted through the normalized read-out.
+- \(q_{\mathrm{lit}}\) is the untempered literal listener obtained from \(\varphi_S=\ell_0-\varphi_L\), the counterpart of RSA's literal listener \(L_0\) (§1.2). At finite \(\Lambda\), "literal" here differs from its hard-semantic use in RSA, although the two coincide as \(\Lambda\to\infty\) (nbtc 4, Part C).
+- The tempered control is \((\ell_0-\varphi_L)/2\) at \(\theta_u=0\). It isolates the effect of tempering and is the state from which learning begins (nbtc 4, Part C).
+- The settled field \(\varphi_S^\ast\) is read two ways (§3.6): by its mode, the delta read-out's statistic, and through the normalized read-out as \(q_H\), the counterpart of RSA's pragmatic listener \(L_1\) (nbtc 4, Parts C and D). Both are read-outs of where inference settles, compared as evidence about that settled state (cf. §2.5).
 - RSA and wonky-world RSA are analytic baselines, not implemented competitors. §4.2, not §4.1, compares the architecture quantitatively with human data.
 
-### 4.1.2 Evaluation criterion
+### 4.1.2 Evaluation criteria
 
-- Let the all-region mass under *some* be the target statistic.
-- The **shift criterion**, \(q_H<q_{\mathrm{lit}}\), tests whether the network reduces that mass. With \(\Delta_{\textit{some}}=q_H-q_{\mathrm{lit}}\), the criterion is \(\Delta_{\textit{some}}<0\).
-- The **position criterion**, \(q_H<1/2\), tests whether the not-all interpretation becomes the majority outcome.
-- This paper uses the conjunction to identify an implicature reached by strengthening. Neither condition is sufficient alone: literal conditioning can satisfy the position criterion, and a downward shift can leave *all* dominant.
-- These criteria apply to \(q\)-masses after exponentiation. They do not automatically inherit linear invariances of the settled field.
-- Every verdict is conditional on the all-cell's boundaries. The lower boundary is fixed by \(n\) through \(\theta_L\); the upper boundary is the grid half-width \(Z\). Both are stipulated. At the default \(n=10\) and \(Z=6\), the all-region is \([\theta_L,Z]\).
-- The case of the flat base world prior illustrates the dependence on \(Z\): at \(\Lambda=512\), both \(q\) criteria hold at \(Z=5\) and \(6\), and neither holds from \(Z=7\).
-- Failure of the mode position criterion entails failure of the conjunction, but satisfying the mode criterion does not guarantee the conjunction because the shift may still fail.
+- The target region under *some* is the cell of *all*, \(\zeta\ge\theta_L\), the Voronoi cell of the count \(n\) (§3.3; nb appdx. A). The mode criteria place the settled mode against it; the mass criteria take \(q\)'s mass over it, where it is called the all-region (nbtc 4, Part C).
+- Write \(k^\ast\) for the grid node where \(\varphi_S^\ast\) is largest and \(k_0\) for the node where \(\ell_0\) is largest (nbtc 4, Part D).
+  - **Mode position criterion**, the headline criterion: \(\zeta_{k^\ast}<\theta_L\). The settled mode lies outside the cell of *all*. It tests for the implicature.
+  - **Mode shift criterion:** \(k^\ast<k_0\). The settled mode lies below the mode of \(\ell_0\), which under *some* is also the literal listener's mode and the tempered control's. It tests for the signature of strengthening.
+  - **Mass position criterion**, auxiliary: \(q_H(\text{all}\mid\textit{some})<\tfrac12\).[^qmass]
+  - **Mass shift criterion**, auxiliary: \(q_H(\text{all}\mid\textit{some})<q_{\mathrm{lit}}(\text{all}\mid\textit{some})\); with \(\Delta_{\textit{some}}=q_H-q_{\mathrm{lit}}\), the criterion is \(\Delta_{\textit{some}}<0\).
+- The mode conjunction is the two mode criteria together, and the mass conjunction the two mass criteria together. The mass criteria are kept for comparison with RSA and other probabilistic accounts (§3.6). Neither mass criterion is sufficient alone: literal conditioning can satisfy the mass position criterion, and a downward mass shift can leave *all* the most probable single state.
+- The mass criteria apply to \(q\)-masses after exponentiation. They do not inherit linear invariances of the settled field, and tempering changes them where it leaves the mode criteria unchanged (§3.6).
+- Every result is conditional on the cell of *all*'s boundaries (cf. §2.5). The lower boundary is fixed by \(n\) through \(\theta_L\); the upper boundary is the grid half-width \(Z\). Both are stipulated. At the default \(n=10\) and \(Z=6\), the cell is \([\theta_L,Z]\).
+- The flat base world prior, \(\mathrm{Beta}(1,1)\), illustrates the dependence on \(Z\): at \(\Lambda=512\) the mode position criterion and both mass criteria hold at \(Z=5\) and 6, and none of them holds from \(Z=7\) (nb appdx. A).
+- Failure of the mode position criterion entails failure of the mode conjunction. Empirically, the mode position criterion and the mass position criterion agree on every configuration evaluated (121 of 121 cells of the plane; nbtc 6), so there its failure also coincides with failure of the mass conjunction; that coincidence is shown by simulation, not entailed.
 
 ### 4.1.3 Specification checks
 
-- Report the numerical checks as a table: closed forms versus integrated dynamics, algebraic identities, Hessian and relaxation rates, local messages versus finite differences, and grid behaviour.
+- Report the numerical checks as a table: closed forms versus integrated dynamics, algebraic identities, Hessian and relaxation rates, local messages versus finite differences, and grid behaviour (nbtc 3 §8; nbtc 4, *Reporting statistics*).
 - Express agreement relative to the stopping tolerance rather than as an isolated absolute error.
-- Refining \(K\) stabilizes \(\mathbb E[s]\); widening \(Z\) at fixed spacing does not. This confirms that \(K\) is a resolution parameter and \(Z\) is a substantive truncation.
-- Results track the fine grid down to \(K=81\) and first differ at \(K=61\), but this does not establish a minimum node count because node placement and field resolution have not been separated.
+- Refining \(K\) stabilizes \(\mathbb E[s]\); widening \(Z\) at fixed spacing does not. \(K\) is therefore a resolution parameter, and \(Z\) a truncation that carries a substantive commitment (§§3.2 and 5.6; nbtc 3 §1; nbtc 4, Part C), both varied where they can be (cf. §2.5).
+- What the commitment is: \(B\) is orthonormalized under the truncated grid's measure (§3.3), so widening \(Z\) re-projects the utility field and moves the settled mode, the mode position criterion's own left-hand side. Empirically, the growth of \(\theta_u^\ast\) with \(Z\) plays no part: the settled field is at the large-gain limit of Eq. (24) at every \(Z\), and holding \(\theta_u\) at its \(Z=6\) value changes no mode position. Extending the \(Z=6\) utility field onto the wider grid leaves the mode outside the cell; re-orthonormalizing the basis on the wider grid moves it in, and from \(Z=8\) the wider domain entering the projection adds to that (nb appdx. A).
+- Results track the fine grid down to \(K=81\) and first differ at \(K=61\), but this does not establish a minimum node count because node placement and field resolution have not been separated (nb appdx. A).
 
 ### 4.1.4 Five base world priors at \(\Lambda=512\)
 
-| Base world prior | \(\theta_u^\ast\) | \(P_0\)(all) | \(q_{\mathrm{lit}}\) | \(q_H\) | \(\Delta_{\textit{some}}\) | Tempering | Utility | Shift | Position |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Gaussian | 1580.81 | 0.0016 | 0.0016 | 0.0088 | +0.0071 | +0.0175 | -0.0104 | No | Yes |
-| Flat | 1521.48 | 0.0479 | 0.0504 | 0.0357 | -0.0146 | +0.0857 | -0.1003 | Yes | Yes |
-| \(\mathrm{Beta}(1,3)\) | 1589.49 | 0.0001 | 0.0001 | 0.0091 | +0.0089 | +0.0065 | +0.0024 | No | Yes |
-| \(\mathrm{Beta}(3,1)\) | 1499.37 | 0.1367 | 0.1368 | 0.0413 | -0.0955 | +0.0989 | -0.1943 | Yes | Yes |
-| Delta-like | 1407.77 | 0.9568 | 0.9568 | 0.4351 | -0.5217 | -0.0586 | -0.4631 | Yes | Yes |
+| Base world prior | \(\theta_u^\ast\) | Mode of \(\ell_0\) (\(s\)) | Settled mode (\(s\)) | Mode position | Mode shift | \(P_0\)(all) | \(q_{\mathrm{lit}}\) | \(q_H\) | \(\Delta_{\textit{some}}\) | Tempering | Utility | Mass shift | Mass position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| \(\mathcal N(0,1)\) in \(\zeta\) | 1580.81 | 0.5000 | 0.9072 | Yes | No | 0.0016 | 0.0016 | 0.0088 | +0.0071 | +0.0175 | -0.0104 | No | Yes |
+| \(\mathrm{Beta}(1,1)\) | 1521.48 | 0.5000 | 0.9168 | Yes | No | 0.0479 | 0.0504 | 0.0357 | -0.0146 | +0.0857 | -0.1003 | Yes | Yes |
+| \(\mathrm{Beta}(1,3)\) | 1589.49 | 0.2535 | 0.8966 | Yes | No | 0.0001 | 0.0001 | 0.0091 | +0.0089 | +0.0065 | +0.0024 | No | Yes |
+| \(\mathrm{Beta}(3,1)\) | 1499.37 | 0.7465 | 0.9168 | Yes | No | 0.1367 | 0.1368 | 0.0413 | -0.0955 | +0.0989 | -0.1943 | Yes | Yes |
+| \(\mathrm{Beta}(64,1)\) | 1407.77 | 0.9852 | 0.9468 | Yes | Yes | 0.9568 | 0.9568 | 0.4351 | -0.5217 | -0.0586 | -0.4631 | Yes | Yes |
 
-- Use \(\Lambda=512\) because all entries hold under all five base world priors. At \(\Lambda=8\), diffuse base world priors override *no* and *all*, so the result combines lexical override with the criterion.
-- Under \(q\), the conjunction holds for the flat, \(\mathrm{Beta}(3,1)\), and delta-like base world priors. The position criterion holds for all five, and no base world prior satisfies the shift criterion alone.
-- The delta-like row carries the constructive claim. Its baseline gives the all-region a majority and places the peak inside the all-cell; the network moves the mass below one half and the peak outside the cell. Under the other four base world priors, both position criteria already hold before the network runs.
-- Decompose \(\Delta\) into tempering and utility contributions. Where the conjunction holds, the utility contribution outweighs tempering. The utility contribution is negative under four base world priors and positive under \(\mathrm{Beta}(1,3)\).
-- The positive shifts under the Gaussian and \(\mathrm{Beta}(1,3)\) base world priors parallel RSA's anti-exhaustive direction, but tempering, rather than the world state prior acting through RSA's speaker model, produces them here.
+- Use \(\Lambda=512\) because all entries hold under all five base world priors (nbtc 4b). At \(\Lambda=8\), diffuse base world priors override *no* and *all*, so the result combines lexical override with the criteria.
+- The Gaussian row is \(\mathcal N(0,1)\) in \(\zeta\), that is, \(s\) logit-normal (nbtc 4, Part D). The last row's prior, \(\mathrm{Beta}(64,1)\), is read here as delta-like: the family \(\mathrm{Beta}(\alpha,1)\) approaches a point mass at \(s=1\) as \(\alpha\to\infty\), and a literal point mass is not representable, since \(s\) lies in the open interval and \(\ell_0\) would be \(-\infty\) off the point (nbtc 4b; nbtc 6, Eq. 36). At \(\alpha=64\) the mode of \(\ell_0\) lies at \(\zeta=\log64=4.16\), inside the cell of *all* and clear of the grid ceiling, with 95.7 percent of the prior mass in the all-region; \(\Lambda=8\alpha=512\) is about \(2.7\,\Lambda_{\mathrm{crit}}\).
+- **Mode results, the headline.** The mode position criterion holds under all five. Under the four diffuse base world priors the mode of \(\ell_0\), which is the literal listener's mode under *some*, already lies outside the cell of *all*, and the settled mode lies 19, 20, 27 and 11 grid nodes above it, so the mode shift criterion fails. Under \(\mathrm{Beta}(64,1)\) the mode of \(\ell_0\) lies inside the cell and the settled mode outside it, 11 nodes below: the mode conjunction holds, and the network changes the mode position outcome that literal conditioning gives. The margin is one grid node; on grids of 201, 401 and 801 nodes the settled mode stays outside (nbtc 4b). The directions are those of §4.1.0's additional finding.
+- **Mass results, for comparison with RSA.** The mass position criterion holds under all five, and the mass shift criterion under \(\mathrm{Beta}(1,1)\), \(\mathrm{Beta}(3,1)\) and \(\mathrm{Beta}(64,1)\), so the mass conjunction holds under those three. No base world prior satisfies the mass shift criterion alone.
+- The two read-outs agree on position under all five and part on shift under \(\mathrm{Beta}(1,1)\) and \(\mathrm{Beta}(3,1)\), where the all-region mass falls while the mode moves up. The mode conjunction therefore holds under one base world prior and the mass conjunction under three.
+- Decompose \(\Delta_{\textit{some}}\) into tempering and utility contributions (nbtc 4, Part C). Where the mass conjunction holds, the utility contribution outweighs tempering. The utility contribution is negative under four base world priors and positive under \(\mathrm{Beta}(1,3)\).
+- The positive mass shifts under \(\mathcal N(0,1)\) and \(\mathrm{Beta}(1,3)\) parallel RSA's anti-exhaustive direction, but tempering, rather than the world state prior acting through RSA's speaker model, produces them here.
 - The mechanism is amplification. Relative to the tempered control,
   \[
   \varphi_S^\ast(\theta_u)-\varphi_S^\ast(0)=\frac{\theta_u}{2}B\varphi_u^\ast.
   \]
-  As \(|\theta_u|\) grows, the network doubles the control field's component in \(\operatorname{span}B\). Under the delta-like base world prior, doubling a negative width coordinate lowers both tails, including the all-region.
-- Under the delta read-out at the same lexical strength, the conjunction holds only for the delta-like base world prior. The diffuse base world priors' peaks move upward even when their normalized all-region mass falls. The change in read-out therefore preserves the central position result but narrows the conjunction from three base world priors to one.
+  As \(|\theta_u|\) grows, the network doubles the control field's component in \(\operatorname{span}B\) (nbtc 4, Part C, Eqs. 23–24; nb appdx. C §8). Under \(\mathrm{Beta}(64,1)\), doubling a negative width coordinate lowers both tails, including the all-region.
 
 ### 4.1.5 Lexical strength by the concentration of the base world prior
 
-- On the \(11\times11\) grid over \((\alpha,\Lambda)\), the baseline has at least half its mass in the all-region in 77 cells. The network moves 15 of those below one half. The mode of the base world prior lies inside the all-cell in 66 cells, and the network moves 9 of those outside. The 9 are a subset of the 15, and the shift criterion holds in all 15 and all 9.
-- These conditioned counts identify cases in which the network changes a verdict that the baseline fails. They are also specific to \(Z=6\) and become empty from \(Z=7\) because any carried position criterion entails a shift.
-- Without conditioning on the baseline, the \(q\) conjunction holds in 33 of 121 cells. The band runs from \((\alpha,\Lambda)=(1,512)\) to \((128,2048)\).
-- The shift and position criteria have opposing lexical-strength floors. As the base world prior sharpens, the shift floor falls because more all-region mass is available to remove. The position floor rises because a stronger entry is required to overcome the base world prior. The floors cross between \(\alpha=8\) and \(16\), and the position criterion becomes unreachable on the evaluated grid by \(\alpha=256\).
-- The least \(\Lambda\) satisfying both criteria forms a V across \(\alpha\). Under the delta read-out, the conjunction holds in 13 cells rather than 33. The delta conjunction remains a subset of the \(q\) conjunction across the tested half-widths.
+- On the \(11\times11\) grid over \((\alpha,\Lambda)\) of \(\mathrm{Beta}(\alpha,1)\) base world priors (nbtc 6), the mode of \(\ell_0\) lies inside the cell of *all* in 66 cells, and the settled mode lies outside it in 9 of those; the mode shift criterion holds in all 9. Over the whole grid the mode position criterion holds in 59 cells and the mode conjunction in 13.
+- For comparison, the literal listener holds at least half its mass in the all-region in 77 cells, and the network moves 15 of those below one half; the mass shift criterion holds in all 15, and the 9 are a subset of the 15. The mass conjunction holds in 33 of 121 cells, from \((\alpha,\Lambda)=(1,512)\) to \((128,2048)\), and the mode conjunction's 13 are a subset of the 33.
+- These counts are at \(Z=6\) and \(K=101\) (cf. §2.5). Across the half-widths \(Z=5\), 6, 7, 8 and 10 the mode position criterion holds in 77, 59, 26, 14 and 12 cells, the mode conjunction in 37, 13, 0, 0 and 0, and the mass conjunction in 68, 33, 0, 0 and 0 (nb appdx. A). The conditioned counts become empty from \(Z=7\), since a position criterion carried by the network entails its shift criterion.
+- **Floors, the mode criteria first.** The mode position criterion's floor coincides with the mass position criterion's at every \(\alpha\): \(\Lambda=2\) at \(\alpha\le8\), then 64, 256, 512 and 1024 at \(\alpha=16\), 32, 64 and 128, and unreachable on the evaluated grid from \(\alpha=256\). Empirically, from \(\alpha=16\) to 128 it equals the override threshold. The mode shift criterion never holds at \(\alpha\le8\); its floor is 256 at \(\alpha=16\), 16 at \(\alpha=32\), and 2 from \(\alpha=64\). The mode conjunction's floor is therefore absent at \(\alpha\le8\) and 256, 256, 512 and 1024 at \(\alpha=16\) to 128 (nbtc 6).
+- The mass shift and mass position criteria have opposing floors. As the base world prior sharpens, the mass shift criterion's floor falls because more all-region mass is available to remove, and the mass position criterion's floor rises because a stronger entry is required to overcome the base world prior. The two floors cross between \(\alpha=8\) and 16. The least \(\Lambda\) satisfying the mass conjunction forms a V across \(\alpha\); the mode conjunction keeps its right arm, set by the position criteria, and loses its left (nbtc 6).
 - The override threshold is approximately
   \[
   \Lambda_{\mathrm{crit}}\approx\alpha\log(2n).
   \]
-  Lexical strength must therefore rise approximately linearly with the concentration of the base world prior, with a slope determined by predicate granularity. Re-learning \(\theta_u^\ast\) increases the measured slope by 36–45 percent relative to the tempered control.
-- The band is reached by increasing an unelicited lexical parameter, but the override law makes the required increase a prediction rather than an arbitrary adjustment.
+  The law is derived with the utility level severed and confirmed there within 4 percent (nbtc 6, Eq. 41): lexical strength must rise approximately linearly with the concentration of the base world prior, with a slope determined by predicate granularity. Empirically, re-learning \(\theta_u^\ast\) increases the measured slope by 36–45 percent relative to the tempered control.
+- The band is reached by manipulating an unelicited lexical parameter (i.e. \(\Lambda\), lexical strength). Hence, the legality of this manipulation is and only is a consequence of the architecture's override stipulation (§3.2).
 
-### 4.1.6 Verdict threshold and integration cost
+### 4.1.6 Where the conjunctions first hold, and integration cost
 
-- Under the delta-like base world prior at \(\Lambda=512\), the conjunction first holds at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses this value in one update.
-- With the implemented tolerance, the slow flow halts at \(\theta_u=34.695\) after seven updates. The integrated dynamics satisfy both criteria there, with a required separation of 4,823.
-- The asymptotic value is \(\theta_u^\ast=1407.77\). An inference there would require approximately \(3.98\times10^8\) integration steps and a separation of \(7.9\times10^6\).
-- The implicature verdict therefore arrives much earlier than the parameter's asymptote. Later learning leaves the verdict unchanged while making each inference more expensive.
+- Under \(\mathrm{Beta}(64,1)\) at \(\Lambda=512\), the mass conjunction first holds at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses this value in one update (nbtc 4, *Integration cost and conditioning*; nbtc 4b).
+- With the implemented tolerance, the slow flow halts at \(\theta_u=34.695\) after seven updates. The integrated dynamics satisfy the mode conjunction and the mass conjunction there, with a required separation of 4,823 (nbtc 4b).
+- The asymptotic value is \(\theta_u^\ast=1407.77\). An inference there would require approximately \(3.98\times10^8\) integration steps and a separation of \(7.9\times10^6\) (nbtc 4, *Integration cost and conditioning*).
+- Empirically, the mass conjunction therefore holds much earlier than the parameter reaches its asymptote. Later learning leaves it unchanged while making each inference more expensive.
 
 ## 4.2 Scale classes and Xiang et al. (2022)
 
@@ -502,6 +516,11 @@ The claims bear on what human scalar processing need not contain to produce an e
 - The sign has little effect on the belief because the settled field lies within \(4.9\times10^{-3}\) of the large-gain limit, which is the same from either sign.
 - Relative to the tempered control, the utility level displaces the minimum-class read-out by +0.92 for shapes and +1.17 for artefacts. The corresponding observed displacements are -0.04 and +0.84. The architecture's nearly constant displacement is therefore insensitive to the experimental manipulation.
 - At \(n=4\), the maximum- and minimum-standard entries have identical tilt and differ only in the even width coordinate. This parity relation, rather than a fitted trend, links complete-scale orientation to the utility basis.
+
+
+[^empirical]: "Empirical" in this paper qualifies what could not have been known by reasoning alone. Human data (§4.2) and simulation results are empirical in this sense alike; where the difference matters, the text says which.
+
+[^qmass]: \(q\) names the posterior over situations, the counterpart of RSA's listeners: \(q_H\) of the pragmatic listener \(L_1\), \(q_{\mathrm{lit}}\) of the literal listener \(L_0\) (§1.2). Written as \(q\), the posterior is read out as mass, the normalized exponential of the settled field (§3.6; nbtc 3 §4, item 5, Eq. 12), and the criteria on that read-out are the mass criteria. The notebook's printed output labels them *q shift* and *q position*.
 
 ---
 

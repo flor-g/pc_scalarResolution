@@ -32,17 +32,28 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
   stipulation (R2-73).
 - [x] T3 (2026-09-30), **978fd10**: 66 targeted edits, 82 markdown q-names renamed; code lines and outputs byte-identical (checked); Text cell 4 Part C notes that printed labels keep "q". Task was: `main.ipynb` markdown and comments. q criteria → mass criteria (R2-68); peak → mode where
   it is the mode, "global maximum" where it is not (R2-69). Print labels untouched (S4-T1).
-- [ ] T4: Code Cell F. The n × Λ sweep on powers of two: n from 2^2 to 2^7 and Λ from 2^2 to 2^10 at
+- [x] T4 (2026-09-30): Code Cell F rewritten (n × Λ sweep, R1, located fit, literal listener and full network reported); Code Cell A gains `h1_domain_report` (S4-F3). Executed on a scratch copy with the §5.1 runner plus traceback: RUNNER OK, 0 errors, 8 figures, 15/15 specification checks, 923 s; every other cell's output identical to the previous run. Outputs carried into main.ipynb (sources identical). Task was: Code Cell F. The n × Λ sweep on powers of two: n from 2^2 to 2^7 and Λ from 2^2 to 2^10 at
   Z = 6. Partition R1 with the prior uniform in s within cells. The fit is located between the
   plane's neighbouring points and reported apart from it, for the literal listener and the full
   network. Then execute `main.ipynb` and verify it (§5.1).
 - [ ] T5: report the sweep's results to the user and stop (§5.4: headline numbers change).
 - [ ] T6: nb appdx. F's markdown rewritten against T4's outputs; H1/H2 → Conjectures I and II
   (R2-78).
-- [ ] T7: the outline's §4 (S4-a to S4-e, S4-1 to S4-14, T4-1 to T4-4, K19) and the §1.1 pointer.
+- [~] T7 (2026-09-30, partial): §4 opening, §4.1 (4.1.0–4.1.6), §1.1 pointer, footnotes [^empirical] and [^qmass] applied; §4.2 waits for T5. Task: the outline's §4 (S4-a to S4-e, S4-1 to S4-14, T4-1 to T4-4, K19) and the §1.1 pointer.
 - [ ] T8: `agent/decisions.md` (A20 superseded; dated findings); memory.
 - [ ] T9: close, and fold into `agent/history.md`.
 
 ## 4. Findings
 
 - **S4-F1 (T2).** §3.6 had the mode position criterion's direction reversed in words: "asks whether the peak lies in the cell of *all*", where the criterion is met when the mode lies outside it (nbtc 4, Part D: \(\zeta_{k^\ast}<\theta_L\)). Corrected in T2.
+- **S4-F2 (T4).** The first full run of `main.ipynb` with `runnb.py` (2026-09-30, after the new Code
+  Cell F was inserted) failed about 24 s in, during Code Cell 2, which is unchanged. It raised
+  `AssertionError` with an empty message from nbclient, recorded no error output in any cell, and wrote
+  the notebook back. Code Cell 2's outputs were cleared (8 → 0); every other cell's outputs were
+  intact. A small test notebook with long cells runs clean under the same nbclient, so the cause is
+  not established. The next run is on a scratch copy with a runner that prints the traceback;
+  `main.ipynb` takes its outputs only from a clean full run.
+- **S4-F3 (T4).** §4.1.0 will quote numbers that only the audits printed: the domain counts per Z
+  and K, and the Z-mechanism readings. The project's rule is that every quoted number is printed by
+  a cell. Code Cell A gains `h1_domain_report`, which reproduces both audits exactly (0.3 s).
+
