@@ -1481,6 +1481,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-93 | 2026-09-30 | S4-F4 held as an open task until a code change; §4.2 states every new result and the pooled figure (Q49 resolved: stated with the results); §4.2.1 describes the set-up (S4-15 to S4-22) | §16.18 |
 | R2-94 | 2026-09-30 | Point 7 needs numbers only the flip audit printed, so Code Cell F gains block F.12 (the antonym relation); S4-F4 is fixed in the same change; the flip audit's F2 and F5 move to §4.2 and nb appdx. F §8, F3 and F4 stay held (Q58) | §16.18 |
 | R2-95 | 2026-09-30 | §4.1.1 becomes the set-up: roles of q_lit and the tempered control, both baseline choices as stipulations, the name 'literal listener', the five priors (Gaussian as stipulated default, §3.2), why not Degen et al.'s priors; §4.1.4's set-up bullets move there (S4-25 to S4-30); Q66 open | §16.19 |
+| R2-96 | 2026-09-30 | Q66: the principled reason is how Degen et al.'s prior is collected (one slider response per participant; §2.5), so §4.1 is a model-primitive evaluation; R2 goes into the paper, in §1.3's wonky-world background, citing their repository, and §4.1.1 points there; numbers computed from another source's data need no notebook print (agent.md rule exception) | §16.19 |
 
 ---
 
@@ -4655,3 +4656,56 @@ CogSci paper. Their materials and data are public at github.com/thegricean/wonky
 - (c) the user's own wording, including the practical reason.
 
 The draft uses (b).
+
+**Q66 answered (2026-09-30).**
+
+> From what I see, I think the principled reason is that I don't agree with how their data for the prior is collected. If each participant gives one number on the slider, then that, under the reasons given in section 2, likely does not represent the true prior well. So instead of having to deal with the interpretations, we make a model-primitive evaluation instead.
+> Also, can you tell me more about R2?
+
+**R2, in more detail** (the repository's own files; `agent/audits/2026-09-30-degen-priors/`).
+- **The four-step task.** Its experiment file (`experiments/1c_prior_fourstep`) asks four questions per
+  item: the lowest number, the highest number, a best guess (each from 0 to 15), and a confidence
+  rating.
+- **What its smoothed prior is built from.** Its R script
+  (`analysis/1c_prior_fourstep/rscripts/sinking-marbles.r`) keeps the best guesses only and smooths
+  them exactly as the give-a-number prior is smoothed. The lowest, highest and confidence answers are
+  discarded.
+- **What the comparison therefore shows.** Both smoothed priors are the same kind of object: a
+  distribution of one best guess per participant, pooled across participants. They differ only in the
+  task that elicited the guess. The two agree on the expected count and disagree on the mass at the
+  all-state, 35 items against 16 above 0.5.
+- **Why, unknown.** One possibility is that a slider invites answers at its end, where a guess typed
+  after a stated highest does not. That is conjecture, and nothing in the repository tests it.
+- **What R2 bears on.** It is an instance, on Degen et al.'s own items, of §2.5's point that an elicited
+  prior varies with the method that elicits it. The instance falls on the quantity §4.1's criteria turn
+  on.
+
+**Found while answering: the objection applies to Xiang et al.'s prior too.** Their Experiment 1 asks
+each participant for one choice per image set, the most likely of the five images. The relative
+frequencies across participants are the prior (their §2.1.2). That is a pooled distribution of single
+responses, like Degen et al.'s, and Xiang et al. raise the pooling caveat themselves. **Q67:** how the
+paper reconciles using Xiang et al.'s priors in §4.2 with this reason for not using Degen et al.'s in
+§4.1.
+
+**The user's ruling (R2-96).**
+
+> We include R2 in our paper and we cite their repo for this. Our notebook doesn't need to print data that comes from elsewhere. We should add it to the background section on wRSA and add pointer to the background section for 4.1.1.
+
+**Applied (2026-09-30).**
+- **§1.3, *Wonky-world RSA*, two bullets after the definition.**
+  - How the elicited prior is collected, and how λ and P(w) are fitted.
+  - The repository's second elicitation: the task, the prior built from best guesses only, and the
+    numbers of R2, cited as Degen (2019), the repository at commit 827ba46.
+- **§4.1.1, now "Set-up",** as proposed above, with two changes:
+  - The last bullet, "No elicited prior", gives the user's reason. The evaluation is model-primitive;
+    Degen et al.'s priors are pooled from single responses, and an elicited prior varies with the task
+    (§§1.3, 2.5). Its closing sentence gives the user's reason for Xiang et al.'s data.
+  - "Agree to the fourth decimal" became "agree within 0.0001": Beta(3,1) reads 0.1367 against 0.1368.
+- **§4.1.4** loses its two set-up bullets, Λ = 512 and the prior rows. Beta(64,1)'s delta-like reading
+  moves into §4.1.1's prior list word for word.
+- **References.** Degen, J. (2019), the repository, is added, marked with the audit that computes the
+  quoted numbers.
+- **agent.md §3.3** records the exception to the print rule.
+- **Q67 stays open.** Xiang et al.'s prior is pooled from single responses too, so §4.1.1's reason also
+  touches §4.2's data. The agent recommends saying so in §4.2.1's stipulation (a), with §4.2's results
+  conditional on it. Not applied.

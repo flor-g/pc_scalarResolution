@@ -309,7 +309,10 @@ or use as a default, and to every number the prose quotes.
 **Rules.**
 
 - **Every number quoted in prose is computed by explicit code and printed by a code cell**
-  (decision C6). A number computed off-notebook, or only by a script in a change record, is class
+  (decision C6). **Exception (the user, 2026-09-30, revision 2 R2-96):** a number computed from
+  another source's data (a published repository, say) is not printed by the notebook. The prose cites
+  the source, and a committed audit script in `agent/audits/` computes the number and records its
+  output. Such a number is not a quantity of the model, and it is not class (e) either. A number computed off-notebook, or only by a script in a change record, is class
   (e) until a cell prints it. **A number that WAS printed can stop being printed** — when a
   constant is re-keyed or a block rewritten, prose that quoted the old value is now class (e) and
   factually wrong besides. Sweep for it rather than trusting the change record: three such numbers
