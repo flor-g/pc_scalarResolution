@@ -22,15 +22,15 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
 ## 3. Tasks, in order
 
 - [x] T0 (2026-09-30): checkpoint, a clean tree at **32afa32** (§4.2, step 2).
-- [ ] T1: `agent/composition guide.md` Entry 2c and its checklist line (Q50, R2-76; marker per Q48).
-- [x] T2 (2026-09-30): the outline's §3, applied as listed below; commit follows T2's line.
+- [x] T1 (2026-09-30): `agent/composition guide.md` Entry 2c and its checklist line (Q50, R2-76; marker per Q48). **75b67b8**.
+- [x] T2 (2026-09-30): the outline's §3, applied as listed below. **330d641**.
   Also corrected:
   - §3.6 said the mode position criterion "asks whether the peak lies in the cell of *all*". It is met when the mode lies *outside* the cell, and now says so.
   - Line 303's "The evaluation's criteria are statements about mass" now names the mode and the mass, since the headline criterion is the mode's.
   Original task: Peak → mode (line 303; §3.6 lines 367–372), with the mode defined once in
   §3.6. No bare criterion. §3.6's "mass-based criteria" → "mass criteria". §3.2 names the override
   stipulation (R2-73).
-- [ ] T3: `main.ipynb` markdown and comments. q criteria → mass criteria (R2-68); peak → mode where
+- [x] T3 (2026-09-30), **978fd10**: 66 targeted edits, 82 markdown q-names renamed; code lines and outputs byte-identical (checked); Text cell 4 Part C notes that printed labels keep "q". Task was: `main.ipynb` markdown and comments. q criteria → mass criteria (R2-68); peak → mode where
   it is the mode, "global maximum" where it is not (R2-69). Print labels untouched (S4-T1).
 - [ ] T4: Code Cell F. The n × Λ sweep on powers of two: n from 2^2 to 2^7 and Λ from 2^2 to 2^10 at
   Z = 6. Partition R1 with the prior uniform in s within cells. The fit is located between the
