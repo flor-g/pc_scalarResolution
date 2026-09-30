@@ -1476,6 +1476,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-88 | 2026-09-30 | Q54 run: θ_u's growth does not move the mode (the field is at Eq. 24's limit); the utility field's re-projection on the wider grid does, through the basis's centring from Z=7 and the wider domain from Z=8 | §16.13 |
 | R2-89 | 2026-09-30 | Q62: the degree-zero endpoint image takes its endpoint count's Voronoi cell at the given n; the other four positions are equally spaced (R1/R2 reading open, Q64) | §16.15 |
 | R2-90 | 2026-09-30 | Note: the striped/spotted sets are count scales, carrying an atomicity of their own; recorded for when the sweep is read | §16.15 |
+| R2-91 | 2026-09-30 | Q64: partition R1 (endpoint cell at n, four equal-width cells over the rest), in both roles, for the n × Λ sweep | §16.17 |
 
 ---
 
@@ -4407,3 +4408,11 @@ reproduces the stored F.3 and F.7 values exactly, which checks the probe. At the
   with \(R^2=0.456\); and the model's overshoot of the data's mean position grows slightly (+0.08 and +0.12).
 - The qualitative picture is unchanged: the maximum class at ceiling, the minimum class misfit, and the full
   network overshooting while the literal listener undershoots.
+
+**Q64 (R2-91, 2026-09-30).** > I see. go ahead with R1 then.
+
+R1 is the measurement partition for S4-11: the degree-zero endpoint image takes its endpoint count's
+Voronoi cell at the given \(n\) (maximum class \([1-\tfrac1{2n},1]\), minimum class \([0,\tfrac1{2n}]\), each in its own
+orientation), and the other four cells are of equal width over the rest of the scale. It carries both roles,
+the elicited prior's support and the read-out's bins, in Code Cell F. Applied with S4-11 when the round is
+applied. Q65 (the within-cell spread, uniform in \(s\)) remains open.
