@@ -65,6 +65,31 @@ assumptions are counted, and the reader should not be left to discover that.
 Both directions are corrected the same way — by making the assumption ledger explicit — so
 when a claim's strength is in doubt, write out what it rests on before choosing the verb.
 
+**c. Status of a statement.** *(Added 2026-09-30, the user's rule; `thesis_outline/revision 2.md`
+§16, S4-9.)* For every statement about the model, make clear which of three kinds it is:
+
+1. **a commitment or stipulation**: what the construction is built on or chooses (forced or
+   stipulated);
+2. **a prediction apparent without simulation**: what follows from the commitments by derivation
+   or inspection, so that a reader could state it before any run;
+3. **a model behaviour that becomes clear only through simulation results**: what the runs show
+   and no available derivation gives. Mark it as such, with "empirically". The paper's footnote
+   gives the sense: "empirical" qualifies what could not have been known by reasoning alone, and
+   human data and simulation results are empirical alike; where the difference matters, the text
+   says which.
+
+A behaviour of the third kind is what is sometimes called emergent. This guide's position is that
+"emergent" is stated against the present bound of what is knowable, not as a known absence of
+predictability in fact: a behaviour of the third kind is one no derivation yet gives, and one that
+a later derivation reaches moves to the second kind.
+
+*Examples.*
+- The override law \(\Lambda_{\mathrm{crit}}\approx\alpha\log2n\) is of the second kind. It is
+  derived with the utility level severed and confirmed within 4 percent (nbtc 6, Eq. 41).
+- That re-learning \(\theta_u^\ast\) raises its slope by 36–45 percent is of the third kind.
+- That failure of the mode position criterion entails failure of the mode conjunction is of the
+  second kind. That it coincides with failure of the mass conjunction is of the third.
+
 ---
 
 ## 3. Necessity of statements
@@ -229,6 +254,8 @@ Drafting:
 Editing, in order:
 
 - [ ] Entry 2 — assumption ledger written out for each load-bearing claim; verbs matched to it
+- [ ] Entry 2c — each statement's status clear: commitment or stipulation; prediction apparent
+      without simulation; behaviour shown only by simulation (marked "empirically")
 - [ ] Entry 3 — non-serving statements cut; reader-relevant non-essentials reduced to a
       noted fact with our position reserved
 - [ ] Entry 4a — demonstratives and pronouns with competing antecedents replaced by referents
