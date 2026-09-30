@@ -23,7 +23,11 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
 
 - [x] T0 (2026-09-30): checkpoint, a clean tree at **32afa32** (§4.2, step 2).
 - [ ] T1: `agent/composition guide.md` Entry 2c and its checklist line (Q50, R2-76; marker per Q48).
-- [ ] T2: the outline's §3. Peak → mode (line 303; §3.6 lines 367–372), with the mode defined once in
+- [x] T2 (2026-09-30): the outline's §3, applied as listed below; commit follows T2's line.
+  Also corrected:
+  - §3.6 said the mode position criterion "asks whether the peak lies in the cell of *all*". It is met when the mode lies *outside* the cell, and now says so.
+  - Line 303's "The evaluation's criteria are statements about mass" now names the mode and the mass, since the headline criterion is the mode's.
+  Original task: Peak → mode (line 303; §3.6 lines 367–372), with the mode defined once in
   §3.6. No bare criterion. §3.6's "mass-based criteria" → "mass criteria". §3.2 names the override
   stipulation (R2-73).
 - [ ] T3: `main.ipynb` markdown and comments. q criteria → mass criteria (R2-68); peak → mode where
@@ -41,4 +45,4 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
 
 ## 4. Findings
 
-(none yet)
+- **S4-F1 (T2).** §3.6 had the mode position criterion's direction reversed in words: "asks whether the peak lies in the cell of *all*", where the criterion is met when the mode lies outside it (nbtc 4, Part D: \(\zeta_{k^\ast}<\theta_L\)). Corrected in T2.
