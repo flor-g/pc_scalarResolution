@@ -36,7 +36,18 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
   Z = 6. Partition R1 with the prior uniform in s within cells. The fit is located between the
   plane's neighbouring points and reported apart from it, for the literal listener and the full
   network. Then execute `main.ipynb` and verify it (§5.1).
-- [ ] T5: report the sweep's results to the user and stop (§5.4: headline numbers change).
+- [x] T5 (2026-09-30): results reported. The user asked for three things:
+  - find why the first run failed (S4-F2, cause established);
+  - make Code Cell 2b print where the mode criteria are first met;
+  - rename the printed q labels (S4-T1).
+- [x] T4b (2026-09-30): done as below. Executed on a scratch copy: RUNNER OK, 0 errors, 8 figures, 15/15, 942 s. Every pre-existing number in Code Cells 2 and 2b is identical (607/607, 820/820). Code Cells 4, A, B and C changed labels only, and every number is identical. New rows under Beta(64,1): the mode position criterion and the mode conjunction are first met at |theta_u| = 2.024 (lambda 6.1), after 1 update, and hold to theta_u*. Under Part D's priors at Lambda 8, mode position is met at 0 and the mode conjunction never is. Text cell 4 Part C and outline §4.1.6 quote these. Task was: `criterion_for_some` gains a mode counterpart, `mode_criteria_for_some`.
+  `criterion_threshold` and `updates_to_criterion` take `which`: the mass conjunction, the mode
+  position criterion or the mode conjunction. `realizability_report` (Code Cell 2, called by Code
+  Cells 2 and 2b) prints where the mode criteria are first met.
+  S4-T1: printed q labels become mass labels in Code Cells 2, 2b, 4, A, B and C. Printed "peak"
+  becomes mode or local maximum. Code Cell A's printed column codes become mas/map/mab and
+  mos/mop/mob. Part C's note and the outline footnote's clause on the old labels are removed.
+  Re-execution on a scratch copy.
 - [ ] T6: nb appdx. F's markdown rewritten against T4's outputs; H1/H2 → Conjectures I and II
   (R2-78).
 - [~] T7 (2026-09-30, partial): §4 opening, §4.1 (4.1.0–4.1.6), §1.1 pointer, footnotes [^empirical] and [^qmass] applied; §4.2 waits for T5. Task: the outline's §4 (S4-a to S4-e, S4-1 to S4-14, T4-1 to T4-4, K19) and the §1.1 pointer.
@@ -53,6 +64,12 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
   intact. A small test notebook with long cells runs clean under the same nbclient, so the cause is
   not established. The next run is on a scratch copy with a runner that prints the traceback;
   `main.ipynb` takes its outputs only from a clean full run.
+  **Cause established (2026-09-30): the agent's own stop.** The run started at 16:30:14 and its log
+  was last written at 16:30:38. When the stop was issued, the tool reported the task still running,
+  so the stop coincides with the failure. Reproduced on a throwaway notebook: stopping `runnb.py`
+  mid-cell gives exactly `RUNNER FAILED: AssertionError:` with an empty message and 0 error outputs.
+  The interrupted cell's old outputs are replaced, and the notebook is written back. No defect in
+  the notebook or the environment. `agent/agent.md` §5.1 now records the signature.
 - **S4-F3 (T4).** §4.1.0 will quote numbers that only the audits printed: the domain counts per Z
   and K, and the Z-mechanism readings. The project's rule is that every quoted number is printed by
   a cell. Code Cell A gains `h1_domain_report`, which reproduces both audits exactly (0.3 s).

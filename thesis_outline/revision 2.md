@@ -4426,3 +4426,11 @@ The elicited prior stays uniform in \(s\) within each cell of R1 (times the Jaco
 apart from it; the literal listener and the full network reported, the tempered control where the
 decomposition needs it. Round S4 is fully specified apart from Q58's placement of the flip findings,
 held in the audit; it awaits the user's word to apply.
+
+**Application note (2026-09-30).** Open task **S4-T1** is applied (`agent/S4_application.md`, T4b):
+- printed q labels become mass labels in Code Cells 2, 2b, 4, A, B and C;
+- printed "peak" becomes mode, or local maximum where it is not a mode;
+- Code Cell A's column codes become mas/map/mab and mos/mop/mob;
+- Text cell 4 Part C's note and `[^qmass]`'s last clause are removed.
+
+Code Cells 2 and 2b also print where the mode criteria are first met; §4.1.6 quotes it.

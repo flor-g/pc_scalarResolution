@@ -478,10 +478,10 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 ### 4.1.6 Where the conjunctions first hold, and integration cost
 
-- Under \(\mathrm{Beta}(64,1)\) at \(\Lambda=512\), the mass conjunction first holds at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses this value in one update (nbtc 4, *Integration cost and conditioning*; nbtc 4b).
+- Under \(\mathrm{Beta}(64,1)\) at \(\Lambda=512\), the mode position criterion and the mode conjunction first hold at \(|\theta_u|=2.024\), where \(\lambda_{\max}(H)=6.1\), and the mass conjunction at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses both values in one update, and all three hold from there to \(\theta_u^\ast\) (nbtc 4, Part C and *Integration cost and conditioning*; nbtc 4b).
 - With the implemented tolerance, the slow flow halts at \(\theta_u=34.695\) after seven updates. The integrated dynamics satisfy the mode conjunction and the mass conjunction there, with a required separation of 4,823 (nbtc 4b).
 - The asymptotic value is \(\theta_u^\ast=1407.77\). An inference there would require approximately \(3.98\times10^8\) integration steps and a separation of \(7.9\times10^6\) (nbtc 4, *Integration cost and conditioning*).
-- Empirically, the mass conjunction therefore holds much earlier than the parameter reaches its asymptote. Later learning leaves it unchanged while making each inference more expensive.
+- Empirically, the mode conjunction and the mass conjunction therefore hold much earlier than the parameter reaches its asymptote. Later learning leaves them unchanged while making each inference more expensive.
 
 ## 4.2 Scale classes and Xiang et al. (2022)
 
@@ -520,7 +520,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 [^empirical]: "Empirical" in this paper qualifies what could not have been known by reasoning alone. Human data (§4.2) and simulation results are empirical in this sense alike; where the difference matters, the text says which.
 
-[^qmass]: \(q\) names the posterior over situations, the counterpart of RSA's listeners: \(q_H\) of the pragmatic listener \(L_1\), \(q_{\mathrm{lit}}\) of the literal listener \(L_0\) (§1.2). Written as \(q\), the posterior is read out as mass, the normalized exponential of the settled field (§3.6; nbtc 3 §4, item 5, Eq. 12), and the criteria on that read-out are the mass criteria. The notebook's printed output labels them *q shift* and *q position*.
+[^qmass]: \(q\) names the posterior over situations, the counterpart of RSA's listeners: \(q_H\) of the pragmatic listener \(L_1\), \(q_{\mathrm{lit}}\) of the literal listener \(L_0\) (§1.2). Written as \(q\), the posterior is read out as mass, the normalized exponential of the settled field (§3.6; nbtc 3 §4, item 5, Eq. 12), and the criteria on that read-out are the mass criteria.
 
 ---
 

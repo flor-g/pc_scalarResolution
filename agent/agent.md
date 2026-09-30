@@ -527,6 +527,14 @@ print(f"RUNNER {status}  {path}: error outputs {errors}, figures {figures}, runt
   later cells outputs stale from the previous run — with no error anywhere. After any interrupted
   run, check `execution_count` across the code cells and re-execute in full before trusting or
   committing anything. A full-file output diff against the last commit (§4.2) is what catches it.
+  **Its signature, when a run is stopped from outside** (reproduced 2026-09-30, `agent/S4_application.md`
+  S4-F2): the runner prints `RUNNER FAILED: AssertionError:` with an **empty** message and
+  `error outputs 0`. Stopping the task kills the kernel mid-cell, nbclient raises a bare
+  `AssertionError`, and `runnb.py`'s `except` branch writes the notebook back before exiting. The
+  interrupted cell loses its old outputs. No cell raised: do not look for the fault in the notebook.
+  When a run might have to be stopped, run it on a **scratch copy** (the working directory stays the
+  repository root, so Code Cell F still finds its data) and carry the outputs back only from a clean
+  run.
 - **Baseline as of 2026-09-22, after T0-T13:** `main.ipynb` 0 errors, 8 figures (2 in Code Cell 2,
   3 in Code Cell 2b, 3 in Code Cell 4), 14/14 specification checks, **about 855 s**;
   `appendix_E.ipynb` 0 errors, 5 figures, E2 18/18, E3 PASS on both cells (Code Cell 2: **220** lines
