@@ -1474,6 +1474,8 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-86 | 2026-09-30 | Q60: the fit located between the plane's neighbouring points, reported apart from the plane | §16.13 |
 | R2-87 | 2026-09-30 | Q61: n from 2^2 to 2^7 at Z=6 (θ_L < Z), Λ from 2^2 to 2^10 | §16.13 |
 | R2-88 | 2026-09-30 | Q54 run: θ_u's growth does not move the mode (the field is at Eq. 24's limit); the utility field's re-projection on the wider grid does, through the basis's centring from Z=7 and the wider domain from Z=8 | §16.13 |
+| R2-89 | 2026-09-30 | Q62: the degree-zero endpoint image takes its endpoint count's Voronoi cell at the given n; the other four positions are equally spaced (R1/R2 reading open, Q64) | §16.15 |
+| R2-90 | 2026-09-30 | Note: the striped/spotted sets are count scales, carrying an atomicity of their own; recorded for when the sweep is read | §16.15 |
 
 ---
 
@@ -4333,3 +4335,44 @@ and need a partition that stays put. Options:
 ### 16.14 Questions still open
 - **Q62:** the measurement partition, P1 to P4.
 - **Q63:** the within-cell spread of the elicited prior.
+
+### 16.15 Q62 answered (2026-09-30), and the count scales
+
+> You have a good point about the count. And for Q62, I think map the one end to the Voronoi cell of at given n, then equally space the others.
+
+**The stimuli (checked 2026-09-30 against the article's Figures 1, 4 and 7; 8 of the 48 image sets).**
+The five degrees are unlabelled images. On the absolute scales one extreme image is exactly degree zero
+(a straight nail or arrow, a plain circle or shirt): position 5 in the maximum adjective's orientation,
+position 1 in the minimum adjective's. The other extreme is not evidently the end of a closed scale (the
+most-bent nail), and the spacing is not stated and not visibly equal.
+
+**Q62 (R2-89).** The endpoint image, the degree-zero end, takes the Voronoi cell of its endpoint count at the
+given \(n\); the other four positions are equally spaced over the rest of the scale. In the maximum adjective's
+orientation the endpoint cell is \([1-\tfrac1{2n},1]\), the region *all* keeps; in the minimum adjective's it
+is \([0,\tfrac1{2n}]\), the region *some* excludes. Minimum items are their antonyms' images reversed (§16.9,
+F1), so the two are one physical partition, mirrored. Consequences:
+- The entry's boundary falls on a cell boundary at every \(n\), so how the elicited prior spreads within a
+  cell no longer decides how much of a cell an entry keeps. **Q63 is largely resolved**; the within-cell
+  spread still shapes \(\ell_0\) inside each cell, and the default stays uniform in \(s\) (Q65 confirms).
+- **Two readings of "equally space the others" (Q64).**
+  - **R1, equal cells.** The rest of the scale is cut into four cells of equal width. At \(n=4\): \([0,\tfrac7{32})\),
+    \([\tfrac7{32},\tfrac7{16})\), \([\tfrac7{16},\tfrac{21}{32})\), \([\tfrac{21}{32},\tfrac78)\), and \([\tfrac78,1]\). The
+    far image carries no endpoint status. The \(n=4\) row does not reproduce the present results.
+  - **R2, equally spaced images, nearest-neighbour cells.** The endpoint image sits at \(s=1\), the next at
+    \(1-\tfrac1n\) (so that the cell boundary between them is \(1-\tfrac1{2n}\)), and the remaining images are
+    equally spaced from \(s=0\) to \(1-\tfrac1n\). At \(n=4\) the images are \(0,\tfrac14,\tfrac12,\tfrac34,1\) and the
+    present partition is reproduced exactly. But the far image then sits at the other endpoint, \(s=0\),
+    which the stimuli do not support.
+  - The agent recommends R1: it follows the stimuli (one true endpoint, the other end not a closed-scale
+    maximum), and the loss of the present \(n=4\) numbers is a consequence of correcting the translation
+    (§16.9), not a cost.
+
+**Count scales (R2-90, a note; nothing decided).** On the *striped*/*plain* and *spotted*/*plain* sets the
+degrees are counts (0 stripes, then more), so the stimuli carry an atomicity of their own. This bears on
+the \(n\) sweep: for those items the stimuli, not only the predicate, might fix a count. The user's earlier
+caution applies (§16.9): the translation does not assume that elicitation options fix \(n\). Recorded for the
+round in which the sweep's results are read.
+
+### 16.16 Questions still open
+- **Q64:** R1 (equal cells) or R2 (equally spaced images).
+- **Q65:** the within-cell spread of the elicited prior stays uniform in \(s\).
