@@ -67,7 +67,16 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
     under "does not match" since the utility level now improves on the tempered control there. Q49
     (suspended) still decides whether they stay.
   - The flip findings stay in the audit (Q58).
-- [~] T7 (2026-09-30, partial): §4 opening, §4.1 (4.1.0–4.1.6), §1.1 pointer, footnotes [^empirical] and [^qmass] applied; §4.2 waits for T5. Task: the outline's §4 (S4-a to S4-e, S4-1 to S4-14, T4-1 to T4-4, K19) and the §1.1 pointer.
+- [x] T7 (2026-09-30; §4.2 completed under T7b): §4 opening, §4.1 (4.1.0–4.1.6), §1.1 pointer, footnotes [^empirical] and [^qmass] applied; §4.2 waits for T5. Task: the outline's §4 (S4-a to S4-e, S4-1 to S4-14, T4-1 to T4-4, K19) and the §1.1 pointer.
+- [x] T7b (2026-09-30, the user's instruction of revision 2 §16.18): the rest of T7, §4.2 rebuilt. Done as below. The scratch-copy run gave RUNNER OK, 0 errors, 8 figures, 15/15, 903 s. Every earlier number is identical: Code Cells 2b and G differ only in wall-clock timings, and Code Cell F only in F.7's header and the new F.12. Outputs are carried back. Every decimal quoted in §4.2 and nb appdx. F §8 is printed by Code Cell F (checked by script). T7 is now complete.
+  - §4.2.0: H1, H0, Conjectures I and II, and what the results support.
+  - §4.2.1: the set-up, the user's points 1 to 7 (S4-17 to S4-23).
+  - §4.2.2 to §4.2.5: where the fit lies, matches, mismatches, and the reach of the utility level.
+    Every result is stated, the pooled figure included (S4-15, S4-16).
+  - Point 7 needs a code change: Code Cell F gains block F.12, and nb appdx. F gains §8. S4-F4 is fixed
+    in the same change (R2-94).
+  - The notebook is executed on a scratch copy, and the outputs are carried back.
+  - The Qing & Franke (2014) reference is added, marked for verification.
 - [ ] T8: `agent/decisions.md` (A20 superseded; dated findings); memory.
 - [ ] T9: close, and fold into `agent/history.md`.
 
@@ -90,7 +99,7 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
 - **S4-F3 (T4).** §4.1.0 will quote numbers that only the audits printed: the domain counts per Z
   and K, and the Z-mechanism readings. The project's rule is that every quoted number is printed by
   a cell. Code Cell A gains `h1_domain_report`, which reproduces both audits exactly (0.3 s).
-- **S4-F4 (T6).** Block F.7's header prints `max - minartifact: max`, with no space between two column
+- **S4-F4 (T6; an open task by the user's instruction, taken up with T7b's code change).** Block F.7's header prints `max - minartifact: max`, with no space between two column
   labels (Code Cell F, the header tuple at source line 455). Cosmetic; not fixed, because the fix is a
   code change and needs a re-run.
 

@@ -1478,6 +1478,8 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-90 | 2026-09-30 | Note: the striped/spotted sets are count scales, carrying an atomicity of their own; recorded for when the sweep is read | §16.15 |
 | R2-91 | 2026-09-30 | Q64: partition R1 (endpoint cell at n, four equal-width cells over the rest), in both roles, for the n × Λ sweep | §16.17 |
 | R2-92 | 2026-09-30 | Q65: the elicited prior stays uniform in s within each cell; round S4 fully specified, awaiting the word to apply | §16.17 |
+| R2-93 | 2026-09-30 | S4-F4 held as an open task until a code change; §4.2 states every new result and the pooled figure (Q49 resolved: stated with the results); §4.2.1 describes the set-up (S4-15 to S4-22) | §16.18 |
+| R2-94 | 2026-09-30 | Point 7 needs numbers only the flip audit printed, so Code Cell F gains block F.12 (the antonym relation); S4-F4 is fixed in the same change; the flip audit's F2 and F5 move to §4.2 and nb appdx. F §8, F3 and F4 stay held (Q58) | §16.18 |
 
 ---
 
@@ -4443,3 +4445,96 @@ rewritten against Code Cell F's outputs.
   unsettled.
 - S4-13 and S4-14 are carried into the appendix.
 - The pooled figures stay as one neutral sentence, pending Q49.
+
+### 16.18 The user's instruction on §4.2 (2026-09-30)
+
+> mark S4-F4 as open task and wait for another task that needs code change.
+> The new results should all be stated in the evaluation in 4.2.
+> Pooled figure should be stated with the results in 4.2.
+> 4.2.1 should now describe how we set up the evaluation. In particular the following points should be covered:
+>
+> 1. why we sweep n and Lambda.
+> 2. a reminder of how threshold(theta_L) is defined in our architecture (with pointer back to section 3). That theta_L is primitive to the architecture and it coincides with the semantic convention in Xiang.
+> 3. a reminder of the major difference between our model and LG/QF as used in Xiang to the extent that is relevant for a reader's interpretation of the results.
+> 4. how the 5 measurements in Xiang's Experiment 3 are mapped and why we chose this mapping in particular.
+> 5. restate our position on elicitation as put forward in section 2. Mention Xiang et al's position regarding this problem. Given we use different models: in addition to apparent differences that the differences of model would entail, state how our methodology is different from Xiang et al.'s. State that the methodology we adopted above is conditional on our stipulation of how the elicited data should be interpreted.
+> 6. the existing kernel and exposure ensemble entry.
+> 7. State what the current architecture predicts about the relation of antonyms and state that this prediction is contradicted by the elicited data.
+> 8. reorganize the other subsections as appropriate and/or add more subsections if necessary.
+
+**Tasks recorded (R2-93).**
+- **S4-F4** (Code Cell F, block F.7's header) is an open task, to be done with the next task that needs a
+  code change.
+- **S4-15.** Every result Code Cell F prints that nb appdx. F reports is stated in §4.2. This covers the
+  results first reported after T6:
+  - the minimum class's fit by image type;
+  - the literal listener's opposite-signed image-type difference;
+  - the displacement pattern;
+  - where the fit is located;
+  - θ_u*'s sign pattern.
+- **S4-16.** The pooled figure (F.5) is stated with §4.2's results. This settles Q49 for §4.2; §4.2.3's
+  old pooled mismatch goes, since the utility level now improves on the tempered control there.
+- **S4-17 to S4-22, §4.2.1, the set-up.** Points 1 to 6 above.
+  - Point 2: the threshold, with a pointer to §3.3.
+  - Point 1: why n and Λ are swept.
+  - Point 3: the differences from LG and QF that bear on reading the results.
+  - Point 4: the mapping of Experiment 3's five positions, and why this mapping.
+  - Point 5: the positions on elicitation, §2.5's and Xiang et al.'s, how the methods differ, and that
+    the method is conditional on the stipulations about the elicited data.
+  - Point 6: the kernel and the exposure ensemble.
+- **S4-23. The antonym relation (point 7).**
+  - The architecture predicts that a maximum adjective and its minimum antonym have complementary truth
+    regions on one physical scale. Experiment 2 contradicts this.
+  - The numbers so far exist only in the flip audit, and every quoted number must be printed by a cell,
+    so this needs a code change (R2-94).
+- **S4-24.** Point 8: §4.2's other subsections are reorganized.
+
+**What was found in Xiang et al. (2022) for point 5** (the article, *Semantics and Pragmatics* 15(9)).
+- **Experiment 1** (their §2.1.2).
+  - They aggregate the participants' "most likely" choices, use them as a proxy for the prior, and enter
+    them as the models' prior.
+  - They acknowledge that the prompt was unnatural. They also acknowledge that an aggregate may not
+    correspond to an individual participant's prior.
+  - A slider task gave nearly uniform priors, and they leave open why.
+  - They leave the validity of prior elicitation methods to future work, but remain confident in their
+    task.
+- **Experiment 3.** They read it as a posterior update conditioned on the utterance (their footnote 7).
+- **Experiment 2.** They link truth judgements to the models by two linking hypotheses (their §3.2).
+  They reverse-engineer a threshold distribution from those judgements (their §4).
+- **Parameters.** λ and cost are first fixed at 3 and 2, then varied over 110 settings. The comparison is
+  by-item R² (their §§3, 3.2.1).
+- **Antonyms.** The LG model derives a minimum-standard reading from the same priors "given the
+  assumption that antonym pairs lexicalize inverse ordering relations" (their §1.2.2). Antonyms' priors
+  are mirror images because they come from the same images.
+
+**Code change (R2-94).**
+- Code Cell F's item loader also keeps Experiment 2's truth judgements, which only the new block reads.
+- New block F.12, the antonym relation:
+  - (a) that χ_some is the reflection of ker χ_all, node for node, at every n;
+  - (b) the predicted sums of a pair's truth values at the five positions of R1, at every n: maximum
+    with minimum, and full with empty;
+  - (c) Experiment 2's means over image sets.
+- S4-F4 is fixed in the same change.
+- Tested on a scratch script; F.12 reproduces the audit's F2 exactly. Then the notebook is executed on a
+  scratch copy.
+- nb appdx. F gains §8 for the block.
+
+**Application note (2026-09-30).** S4-15 to S4-24 are applied (`agent/S4_application.md`, T7b).
+- **§4.2 rebuilt.**
+  - §4.2.0: the hypotheses.
+  - §4.2.1: the set-up, points 1 to 7. The threshold point is placed before the sweep, so that the
+    definition comes first.
+  - §4.2.2: where the fit lies, with the pooled figure.
+  - §4.2.3 and §4.2.4: the matches and mismatches.
+  - §4.2.5: the reach of the utility level.
+- **Code Cell F:** block F.12 added and S4-F4 fixed. nb appdx. F gains §8, with a table-of-contents entry.
+- **References:** Qing & Franke (2014) is added, marked for verification.
+- **Carried to the Section 5 round (T5-8).** §5.2 still rests on the superseded numbers:
+  - n = 4;
+  - the overshoot of 0.97 and 0.32;
+  - "a grid search brackets an optimum";
+  - "nearly constant displacement".
+
+  The §4.2.5 bullet on the displacement no longer calls it insensitive to the image manipulation: it is
+  now +0.58 and +0.83. So §5.2's hedged causal claim needs rereading against the new numbers, together
+  with T5-4 and T5-6.
