@@ -295,6 +295,7 @@ Bogacz's local computation is a weighted sum of inputs. Not researched.
 | R3-6 | 2026-09-29 | The user: "Examine U2 and U3." (§12) |
 | R3-7 | 2026-09-29 | Q-R3-5 and Q-R3-6: both approved. The user: "both approved. The literature on gain shared across units is worth mentioning in a footnote." U3-1 and U3-2's outline text therefore go into one footnote, `[^sharedgain]`, rather than inline. Applied (§12.5); R3-T6 recorded for Section 5 |
 | R3-8 | 2026-09-29 | The user: "record it as a note for the section 5.1 round. We want to present this conjecture to the reader so that the prior discussion on tilt and width don't end abruptly. Also we would want to clarify whether mu_u, the terminating prior, would become a single real value once there is an alternative level and m=1." Recorded as R3-T7 and R3-T8 (§11.1); nothing applied |
+| R3-9 | 2026-09-29 | Q-5.1-a answered (a): \(m=1\) for the whole architecture. The user: "I thought we meant m=1 for the whole architecture. If m=1 per level, then the S level would also get its own. That doesn't sound right." R3-T8 settled; R3-T7 restated (§11.4) |
 
 ## 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
 
@@ -945,3 +946,51 @@ and the stacked-versus-parallel question drawn from it, are withdrawn.
 
 *Q-5.1-a (replaces the withdrawn question).* Does "\(m=1\) per level" mean one utility dimension in
 total (a), or one per cascade level (b)?
+
+### 11.4 After R3-9: \(m=1\) for the whole architecture (2026-09-29)
+
+**R3-T8, settled.** There is one utility level with one dimension, so the terminating prior
+\(\mu_u\) is a single real value.
+- The coupling point stands at that one dimension. If the exposure ensemble is one complementary
+  pair, the lexical term cancels from the aggregate drive, so a learned gain needs both
+  \(\mu_u\neq0\) and a nonzero projection of the base world prior on the one column. This is the
+  agent's algebra, unchecked numerically.
+- Proposed text (§5.1, "What remains to be derived", item 5): "the terminating prior. With one
+  utility dimension, \(\mu_u\) is a single real value. If the exposure ensemble is one complementary
+  pair, the lexical term cancels from the aggregate drive (§4.2), so a learned gain exists only if
+  both \(\mu_u\) and the base world prior's projection on the one column are nonzero; a nonzero
+  \(\mu_u\) is not enough."
+- **R3-T1 gains a wording fix.** "Each level then contains one opposition and requires \(m=1\)"
+  becomes "Each level then contains one opposition, and the utility level requires one dimension,
+  \(m=1\)". Otherwise it can be read as one utility dimension per level, the reading R3-9 rejects.
+
+**R3-T7, restated.** The conjecture of §11.3 relied on the rejected reading. It had two levels'
+*learned gains* moving mass across their own cuts, and it drew on appendix C §2's "one column per
+level". With \(m=1\) for the whole architecture, the cut-specific work cannot be done by utility
+columns.
+
+In §5.1's design it would be done by the alternatives levels themselves: each is one real-valued
+log-odds unit \(\varphi_a\) for one opposition, and its sign selects the domain. Restated:
+
+> What becomes of tilt and width (§3.5) is a conjecture, not a derived result. Within one level of
+> three utterances, a single utility dimension either loses one of the two coordinates or fuses them
+> in a ratio its column fixes (nb appdx. C §§5–6, 9). In a cascade, each opposition is carried by
+> the log-odds unit of its own alternatives level. The conjecture is that tilt and width become
+> patterns across those units: shifting the log-odds at the cut \(-\theta_L\) and at the cut
+> \(+\theta_L\) towards the same end is a tilt, and shifting both outwards, or both inwards, is a
+> change of width. Because the log-odds units are states inferred within the trial rather than
+> learned gains, width would then be settled within the trial rather than fixed by a column.
+> Whether the units' effects compose this simply depends on the items below that remain to be
+> derived.
+
+The two forward pointers of §11.3 (§3.5 and §5.6) are unchanged.
+
+**What this restatement changes, and one new open item.**
+- Width moves from a learned utility coordinate to within-trial states. That fits §5.1's secondary
+  motivation, that alternatives would be computed within the trial rather than conventionalized
+  across exposure (appendix B, *Alternative spaces*). The restated conjecture should therefore be
+  read alongside §5.1, *Status of the present gain*.
+- **New open item (for "What remains to be derived", item 6).** What the one utility dimension does
+  in a cascade: on which domain its column is defined, and which contrast it carries once the
+  oppositions are carried by the alternatives levels. Appendix C §2 establishes the one-column
+  result per pair on a domain. It does not say how one column serves several domains.
