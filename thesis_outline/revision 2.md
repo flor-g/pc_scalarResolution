@@ -1462,6 +1462,9 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-74 | 2026-09-30 | Q48: "empirically" kept for simulation results, with a footnote: empirical = not knowable by reasoning alone, human data and simulation alike | §16.5 |
 | R2-75 | 2026-09-30 | Q49 suspended for further examination | §16.5 |
 | R2-76 | 2026-09-30 | Q50: composition guide Entry 2c as proposed | §16.5 |
+| R2-77 | 2026-09-30 | Q51: §4.1's domain is where the lexical entries hold (above the override threshold) | §16.7 |
+| R2-78 | 2026-09-30 | Q53 (second item): H1/H2 become Conjectures I and II in nb appdx. F now and in §5 as T5-4 | §16.7 |
+| R2-79 | 2026-09-30 | Q52: the (256, 2048) check run; at Z=6 the counterexample is a resolution effect (H1 holds over the whole domain at K≥201), and from Z=7 H1 fails over most of the domain; §4.1.0 states H1's support conditional on Z | §16.7 |
 
 ---
 
@@ -3954,8 +3957,11 @@ in the adjective's own orientation, relative to the elicited prior.
   text and may describe Experiment 2's Figure 5 (task **S4-d**, with Q53).
 - **Open (Q53):** whether §4.2's H1 is judged against the elicited prior (as (iii) says; then supported in
   all four conditions, with the literal listener already meeting it) or against the literal listener
-  (the settlement's own contribution; then the model moves further in all four, and the data do so in the
-  two minimum conditions only: +0.15 and +1.06, against −0.08 and −0.16 for the maximum class). Q44's
+  (the settlement's own contribution; then the model moves further in the two minimum conditions,
+  +1.12 and +1.38, and not in the maximum class, 0.00 and −0.02, where the literal listener already sits
+  at 5.00 and 4.99; the data move further in the two minimum conditions, +0.15 and +1.06, and lie
+  below it in the maximum class, −0.08 and −0.16). *(Corrected 2026-09-30, §16.7: the text first said
+  the model moves further "in all four".)* Q44's
   ruling reads H1 as a claim about the architecture's belief as a whole, which suggests the first.
   Also still open from Q45: whether nb appdx. F's "H1"/"H2" and §5's (lines 551, 620) become Conjectures
   I and II.
@@ -3990,3 +3996,87 @@ beside that: the two classes are known to be asymmetric, so a pooled figure serv
   no notebook re-execution)?
 - **Q53.** §4.2's H1 against the elicited prior or against the literal listener; and the Conjectures
   rename in nb appdx. F and §5.
+
+### 16.7 The user's answers (2026-09-30, second set), and the check of Q52
+
+> Q51: yes, your reasoning is approved.
+> Q52: yes. Also can you tell me more about why you proposed the check?
+> Q53: can you tell me more about the first item? For the second item, yes.
+
+**Q51 (R2-77).** §4.1's domain is the configurations at which the lexical entries hold against the
+base world prior: above the override threshold, leak of the entry for *no* below one half (nbtc 6,
+Eq. 40). Where the prior overrides the entry there is no literal meaning for an implicature to enrich.
+
+**Q53, second item (R2-78).** "H1"/"H2" become Conjectures I and II in nb appdx. F (markdown and
+comments; print labels under S4-T1) in this round, and at §5 lines 551 and 620 as Section 5 task
+**T5-4**.
+
+**Q52 (R2-79). The check, and what it found.** Why it was proposed: a universal H1 in a deterministic
+model falls to one counterexample, and the one counterexample, \((\alpha,\Lambda)=(256,2048)\), sat at
+the edge of what the grid resolves in two ways. (1) **Resolution:** its settled mode lay at \(s=0.9526\),
+one node above \(\theta_L\) (\(s=0.95\)), and the largest value outside the cell fell short of the largest
+inside by only 0.0086: a node-level decision. nb appdx. A's \(K\) ladder already lists that cell as the one
+whose mode position status changes at finer \(K\). (2) **Truncation:** \(\alpha=256\) is in the rows nbtc 6
+says "measure the grid as much as the model", and \(Z\) is a truncation that carries a substantive
+commitment (S4-7); the agent's record has the criteria tracking \(Z-\theta_L\). The check separates the
+two by varying \(K\) at \(Z=6\) and \(Z\) at the fixed spacing 0.12, as nb appdx. A's ladders do. Scratch
+script on the closed form (Eqs. 15–16 and B2) of Code Cell 1, imported from `main.ipynb` unmodified; the
+notebook was not executed. Results, (256, 2048):
+
+| \(Z\) | \(K\) | \(\theta_u^\ast\) | mode \(s\) | mode position | \(P(\text{all}\mid\textit{some})\) |
+|---:|---:|---:|---:|---|---:|
+| 6 | 101 | 5602 | 0.9526 | not met (gap −0.0086) | 0.5051 |
+| 6 | 201 | 5577 | 0.9498 | met | 0.3558 |
+| 6 | 401 | 5589 | 0.9498 | met | 0.4274 |
+| 6 | 801 | 5596 | 0.9498 | met | 0.4640 |
+| 5 | 84 | 4464 | 0.9028 | met | 0.0000 |
+| 7 | 118 | 6667 | 0.9747 | not met | 1.0000 |
+| 8 | 134 | 7828 | 0.9891 | not met | 1.0000 |
+| 10 | 168 | 10025 | 0.9979 | not met | 1.0000 |
+
+H1 over its whole domain (the entry for *no* holding), \(\mathrm{Beta}(\alpha,1)\) plane, 121 cells:
+
+| \(Z\) | \(K\) | domain | mode outside the cell | literal mode inside / moved out | failures |
+|---:|---:|---:|---:|---:|---|
+| 5 | 84 | 50 | 50 | 10 / 10 | none |
+| 6 | 101 | 50 | 49 | 10 / 9 | (256, 2048) |
+| 6 | 201 | 50 | 50 | 10 / 10 | none |
+| 6 | 401 | 50 | 50 | 10 / 10 | none |
+| 7 | 118 | 50 | 16 | 10 / 0 | 34 cells, from \(\alpha=1\) at \(\Lambda\ge256\) |
+| 8 | 134 | 50 | 8 | 10 / 0 | 42 cells |
+| 10 | 168 | 46 | 5 | 10 / 0 | 41 cells |
+
+- **At \(Z=6\) the counterexample is a resolution effect.** At \(K\ge201\) the mode lies outside the cell in
+  all 50 domain cells, and H1 holds over the whole domain; at \(Z=5\) too.
+- **From \(Z=7\) H1 fails over most of the domain**, the flat prior at strong \(\Lambda\) included, and the
+  settlement never moves a literal mode out of the cell. This is the whole-domain form of nb appdx. A's
+  half-width ladder (mode position criterion met in 77, 59, 26, 14, 12 of 121 cells at \(Z=5,6,7,8,10\)),
+  and of §4.1.2's flat-prior example, now for the headline criterion.
+- **Consequence for §4.1.0.** H1's support is conditional on the truncation: it is supported over the
+  whole domain at \(Z\le6\) with the resolution adequate, and H0 holds over most of the domain from \(Z=7\).
+  §4.1.0 states H1's result with \(Z\) (and \(n\), which fixes \(\theta_L\)) named, and says that \(K=101\)
+  leaves one cell unresolved. §4.1.2's "Every verdict is conditional on the all-cell's boundaries" and
+  S4-7's commitment carry the weight; the thesis's claim that implicature "can arise from that
+  settlement" inherits the condition (task **S4-e**: the thesis and §6 state it; Section 6 round for §6).
+- The mechanism is not established here. \(\theta_u^\ast\) grows with \(Z\), and \(B\) is orthonormalized on the
+  truncated grid (nbtc 3 §1), so each \(Z\) changes the basis the utility level acts through; which of the
+  two moves the mode is not separated by this check (Q54).
+
+**Q53, first item.** Explained in chat on 2026-09-30; the user's ruling is awaited (Q55).
+- Against the **elicited prior**, (iii) is guaranteed by the lexical entry for every prior: the literal
+  listener reweights the prior by \(e^{-\Lambda\chi}\), which is smaller on the excluded low region than
+  elsewhere, and a reweighting that does not decrease along the scale moves the mean up (first-order
+  stochastic dominance). It is a prediction apparent without simulation (Entry 2c, second kind), which
+  any account with the same threshold entry shares, RSA's literal listener and Xiang et al.'s semantic
+  threshold convention included; and \(\Lambda\)'s fit plays no part in it.
+- Against the **literal listener**, (iii) is what the settlement adds to the entry, which is what the
+  thesis (line 35: "arise from that settlement as an algorithmic-level peculiarity") and §0 item 3 (the
+  width coordinate) claim. Model: 0.00, −0.02, +1.12, +1.38; data: −0.08, −0.16, +0.15, +1.06
+  (maximum shape, maximum artefact, minimum shape, minimum artefact).
+
+### 16.8 Questions still open
+
+- **Q54.** Separate what moves the mode at \(Z\ge7\) (\(\theta_u^\ast\)'s growth, or the basis
+  orthonormalized on a wider grid), e.g. by holding \(\theta_u\) at its \(Z=6\) value? Not needed for §4.1.0,
+  which reports the dependence either way.
+- **Q55.** §4.2's H1: against the elicited prior, or against the literal listener (§16.7)?
