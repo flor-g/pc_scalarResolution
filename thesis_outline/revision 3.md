@@ -908,53 +908,40 @@ levels.
    - §5.6, line 605: append "; what becomes of the two coordinates in a cascade is conjectured in
      §5.1".
 
-**R3-T8. \(\mu_u\) at one dimension per level: what can be said now, and what the round must decide.**
+**R3-T8. \(\mu_u\) at \(m=1\): corrected 2026-09-29 after the user's objection.**
 
-*The user's question:* would \(\mu_u\), the terminating prior, become a single real value once there
-is an alternatives level and \(m=1\)?
+The user: "There is only one mu_u in the architecture, which is the terminating prior. What do you mean
+by per level?" The agent's first note (168f3fd) read §5.1's "Each level then contains one opposition
+and requires \(m=1\)" as giving each alternatives level a utility level of its own, each with its own
+terminating prior. The architecture has one utility level and one terminating prior, so that reading,
+and the stacked-versus-parallel question drawn from it, are withdrawn.
 
-*What follows from the present construction.*
-1. **Per level, yes.** At \(m=1\) a level's utility coordinate is one real number, so its anchor is
-   one real value, not a vector in \(\mathbb R^m\).
-2. **How many anchors the cascade has is not settled.** It depends on how the levels sit in the
-   prediction chain, which §5.1 leaves unspecified.
-   - *Stacked in the chain:* only the topmost level carries a terminating prior, a weight on the
-     tonic unit. Each lower level's anchor is the prediction of the level above, as in Bogacz's
-     hierarchy, where a level's expected value is the prediction from the level above (Bogacz, 2017, §4.2, Eqs. 51–52; checked in the tutorial).
-   - *Parallel:* each level terminates on the tonic unit with its own scalar anchor.
-   - Either way, every direction needs a finite-variance anchor (§5.1, "Affine maps preserve the
-     concavity proof…").
-3. **The coupling condition becomes a condition on the base world prior.** At a terminating level with
-   anchor \(\mu\) and column \(b\), the condition \(\langle\mu_u,\sum_yc_y\rangle\neq0\) (§3.3) reads
-   \(\mu\sum_yc_y\neq0\).
-   - For a level whose ensemble is one complementary pair, the lexical term cancels. By Eq. (C1) on
-     the domain, \(c_y+c_{y'}=2\,b^{\mathsf T}W\ell_0\), as §4.2 (line 501) states for the pair
-     ensembles of nb appdx. F.
-   - The condition is therefore \(\mu\neq0\) **and** \(b^{\mathsf T}W\ell_0\neq0\). \(\mu\neq0\) is
-     not enough.
-   - The second factor vanishes whenever \(\ell_0\) is orthogonal to the level's column: for instance,
-     when the base world prior is constant in \(\zeta\) on the domain and the column is supported on
-     it and orthogonal to its indicator, or when the prior is symmetric about the domain's centre and
-     the column is odd about it.
-   - "Constant in \(\zeta\)" is not the evaluation's flat prior, which is uniform in \(s\).
-   - On such a level there is no finite learned gain. The flow from \(\theta_u(0)=0\) does not move
-     (nb appdx. B).
-   - The algebra is the agent's, from Eq. (C1) and Eq. (B2). It has not been checked numerically,
-     since no cascade is built.
-4. **\(\mu\)'s value then fixes only the scale and sign bookkeeping.** For a single level the sign of
-   the learned gain is \(\operatorname{sign}(\mu\,b^{\mathsf T}W\ell_0)\) (nb appdx. B, the root
-   structure of Eq. B2). With \(\mu=1\), as at present, it is the sign of the base world prior's
-   projection.
+*What holds.*
+1. There is one \(\mu_u\): the weights from the tonic unit to the one utility level, one weight per
+   utility dimension, so \(\mu_u\in\mathbb R^m\).
+2. It is a single real value exactly when the utility level has one dimension. Whether it does under
+   an alternatives level depends on what "\(m=1\) per level" means (Q-5.1-a):
+   - **(a)** The utility level has one dimension in total. Then \(\mu_u\) is one real value.
+   - **(b)** The utility level has one dimension for each level of the cascade. Then \(\mu_u\) is still
+     one prior, with one component per cascade level, so it is not a single real value.
+     - Locality then needs each dimension to have its own gain. One scalar \(\theta_u\) shared across
+       them would be the departure of §3.4 again (Eq. B4).
+3. **The coupling point stands in either reading.** For a dimension whose exposure ensemble is one
+   complementary pair, the lexical term cancels from the aggregate drive (§4.2, line 501), leaving
+   \(2\,b^{\mathsf T}W\ell_0\). A learned gain on that dimension therefore needs both a nonzero
+   \(\mu_u\) component and a nonzero projection of the base world prior on its column.
+   - A nonzero \(\mu_u\) is not enough.
+   - The projection vanishes when \(\ell_0\) is orthogonal to the column. Examples: a prior constant
+     in \(\zeta\) on the domain, which is not the evaluation's flat prior, uniform in \(s\); or a prior
+     symmetric about the domain's centre with a column odd about it.
+   - This is the agent's algebra from Eqs. (C1) and (B2), unchecked numerically.
 
-*Proposed text* (§5.1, "What remains to be derived", as item 5 after item 4):
-> 5. the terminating prior. At one dimension per level each utility coordinate is one real number,
->    so its anchor is one real value. Whether the cascade has one terminating prior, at its topmost
->    level with each lower level anchored by the prediction from above, or one per level, depends on
->    how the levels sit in the prediction chain. At any terminating level whose ensemble is one
->    complementary pair, the lexical term cancels from the aggregate drive (§4.2), so a learned gain
->    exists only if both the anchor and the base world prior's projection on the level's column are
->    nonzero; a nonzero anchor is not enough.
+*Proposed text* (§5.1, "What remains to be derived", item 5), to be fixed once Q-5.1-a is answered:
+> 5. the dimension of the utility level, and with it of the terminating prior \(\mu_u\): one real value
+>    if the utility level has one dimension, one component per cascade level otherwise, each with its
+>    own gain if the update is to stay local. For a dimension whose ensemble is one complementary
+>    pair, the lexical term cancels from the aggregate drive (§4.2), so a learned gain exists only if
+>    both its \(\mu_u\) component and the base world prior's projection on its column are nonzero.
 
-*Question for the 5.1 round (Q-5.1-a).* Stacked or parallel levels in the prediction chain? This fixes
-how many terminating priors there are. It interacts with items 1–4 (in particular the new \(g_L\)), so
-the agent recommends deciding it with them rather than now.
+*Q-5.1-a (replaces the withdrawn question).* Does "\(m=1\) per level" mean one utility dimension in
+total (a), or one per cascade level (b)?
