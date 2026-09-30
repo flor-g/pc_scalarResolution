@@ -1466,6 +1466,10 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-78 | 2026-09-30 | Q53 (second item): H1/H2 become Conjectures I and II in nb appdx. F now and in §5 as T5-4 | §16.7 |
 | R2-79 | 2026-09-30 | Q52: the (256, 2048) check run; at Z=6 the counterexample is a resolution effect (H1 holds over the whole domain at K≥201), and from Z=7 H1 fails over most of the domain; §4.1.0 states H1's support conditional on Z | §16.7 |
 | R2-80 | 2026-09-30 | Q55: §4.2's H1 is judged against the elicited prior with the literal listener as the model quantity (a qualitative decision); Appendix F to sweep n and Λ (S4-11); no statistic compared with LG/QF (S4-13); the endpoint convention is the architecture's scale structure (S4-14); flip probe recorded; Q56–Q58 open | §16.9 |
+| R2-81 | 2026-09-30 | Candidate (b) corrected: it asks where a mechanism not yet in the architecture would act (at the flip); (a) may instantiate it; presented to the reader as a conjecture (T5-7) | §16.11 |
+| R2-82 | 2026-09-30 | Q56: no principled answer on whether Experiment 3 is literal; §4.2 reports a fixed-θ_u result and the full network's | §16.11 |
+| R2-83 | 2026-09-30 | Q57: n and Λ swept on the same powers of two, 2^2 to 2^10; the fit located between the plane's points and stated apart from it | §16.11 |
+| R2-84 | 2026-09-30 | Q58: the flip findings belong in §4.2; held in the audit for now | §16.11 |
 
 ---
 
@@ -4159,7 +4163,7 @@ whether its satisfaction is apparent from the set-up does not matter.
   the reflection of its antonym's item under the complementary entry; the asymmetric elements are
   \(\mu_u\) (reflection is otherwise exact; side quest O9) and the per-class fitted \(\Lambda\). With one
   \(\theta_L\) the architecture cannot produce F2's gap.
-- **What bears on the two candidates** (the agent's reading; no position is taken):
+- **What bears on the two candidates** (the agent's reading; no position is taken). *Amended 2026-09-30, §16.11: this reading treats (a) and (b) as competing explanations, which misreads (b); (b) asks where a mechanism not yet in the architecture would sit, and (a) may be that mechanism. The sentence "It does not reach F3" is withdrawn with it: it holds only for thresholds acting as static truth conditions, not for a dynamic separation.*
   - **(a) Separated thresholds at 0 and 1** (§5.2's \(\theta_L\) and \(\theta_A\)): in each adjective's own
     orientation the maximum cut is at the 1-end and the minimum cut at the 0-end, which on the shared
     physical scale are two cuts at the same end. That produces F2's gap without appeal to the flip. It
@@ -4185,3 +4189,63 @@ whether its satisfaction is apparent from the set-up does not matter.
   own, with \(n\) setting \(\theta_L\) only? And the range of \(n\)?
 - **Q58.** What to do with the flip findings: record them in nb appdx. F (as findings, no position), carry
   them to §5.2 beside the \(\theta_L\)/\(\theta_A\) proposal, or hold them in the audit only for now?
+
+### 16.11 The user's answers (2026-09-30, third set)
+
+> You've presented some useful findings and they are worth reporting to the reader. But you might have also misread my candidate (b), my question was about the location of a mechanism that is not yet present in the current architecture. It could turn out that the mechanism that (b) asks is exactly instantiated by (a). We wouldn't know that until we actually build the next implementation, but if the conjecture sounds reasonable, they are worth presenting to the reader.
+>
+> Q56: honestly, I don't think we have a principled answer to whether Experiment 3's task maps to literal or not. That a degree modifier being present does not by itself motivate a variational theta_u. My intuition is that the task is still more akin to literal judgment, and eliciting utility-motivated judgment require a different experiment set up. That being said, we should report both fixed theta_u=0 and full-network results because we cannot give a principled conclusion on the nature of this elicitation.
+>
+> Q57: partition should be powers of 2, range from 2^2 to 2^10. This should be coupled with the same partition and range for Lambda if the Lambda sweep does not already have the same partition. The fitted result should be searched for by searching between the critical point in the plan and stated separate from the plane.
+>
+> Q58: I think they should go to 4.2. But let's withold it in the audit for now and decide later.
+
+**Candidate (b), corrected (R2-81).** (b) asks *where* a mechanism not yet present in the architecture
+would act: at the flip, the step by which a minimum-standard entry is the complement of an endpoint read
+in reverse. (a), the dynamic separation of the thresholds at 0 and 1 (§5.2, \(\theta_L\) and \(\theta_A\)),
+is a candidate *for* that mechanism, and may instantiate it exactly. Which it is cannot be known before the
+next implementation is built. **Task T5-7 (Section 5 round):** present to the reader, as a conjecture, that
+the minimum-class asymmetry may arise at the flip, and that the separation of the 0 and 1 thresholds is a
+candidate mechanism for it; where the findings F1–F5 are placed follows Q58.
+
+**Q56 (R2-82).** No principled answer is available on whether Experiment 3's task is literal: a degree
+modifier's presence does not by itself motivate a variable \(\theta_u\). The user's intuition is that the
+task is closer to literal judgement, and that eliciting a utility-motivated judgement needs a different
+experimental set-up. §4.2 reports both a fixed-\(\theta_u\) result and the full network's, and states that the
+nature of the elicitation is not settled.
+- **One naming point (Q59).** In this architecture \(\theta_u=0\) is the *tempered control*,
+  \(\tfrac12(\ell_0-\varphi_L)\), not the literal listener \(q_{\mathrm{lit}}=\ell_0-\varphi_L\): the literal
+  listener also needs \(\sigma_S\to\infty\) (nbtc 4, Part C). The two differ by the temperature one half.
+  Q55 named the literal listener. Code Cell F prints all three (F.2, F.3). Which is the fixed-\(\theta_u\)
+  result §4.2 reports: the literal listener, the tempered control, or both beside the full network? The
+  agent recommends the literal listener, which is the one Q55 names and the one that corresponds to a
+  literal judgement, with the tempered control kept where the decomposition needs it.
+
+**Q57 (R2-83). The sweep.**
+- \(n\in\{2^2,\dots,2^{10}\}\) and \(\Lambda\in\{2^2,\dots,2^{10}\}\), the same powers-of-two partition and
+  range. Code Cell F's present ladder, \(\Lambda\in\{2,4,6,8,12,16,24,32,48,64,96,128,256,512,2048\}\), is
+  replaced.
+- **The fitted result is located, not bracketed, and stated apart from the plane.** The agent's reading of
+  "searching between the critical point in the plan": the plane locates the best cell per class; the fit is
+  then searched between that cell's neighbouring grid points, and the located optimum is reported separately
+  from the plane. The same for \(n\), over the integers between the neighbouring powers of two. Q60 asks
+  whether this reading is right.
+- **Feasibility (Q61).** Code Cell 1 rejects \(\theta_L\ge Z\). At \(Z=6\), \(n=2^8, 2^9, 2^{10}\) give
+  \(\theta_L=\log511=6.24\), \(\log1023=6.93\), \(\log2047=7.62\), all rejected; \(n=2^7\) gives
+  \(\theta_L=\log255=5.54\), leaving the cell of *all* 0.46 wide in \(\zeta\), about four nodes at \(K=101\).
+  Options: (a) \(n\) from \(2^2\) to \(2^7\) at \(Z=6\); (b) raise \(Z\) for the whole sweep, which changes every
+  result (§16.7: the criteria track \(Z-\theta_L\)); (c) raise \(Z\) per \(n\) to hold \(Z-\theta_L\) fixed, which
+  makes \(Z\) a function of \(n\) and is a new stipulation.
+- **Still open from Q57 (Q62): the measurement partition.** With \(n\) varying, the five positions need a
+  partition that does not move with \(n\). The agent's proposal stands: the five cells \(n=4\) gives
+  (\(s\le\tfrac18\), three of width \(\tfrac14\), \(s\ge\tfrac78\)), stipulated as the measurement's own.
+
+**Q58 (R2-84).** The flip findings (§16.9, F1–F5) belong in §4.2; they stay in
+`agent/audits/2026-09-30-antonym-flip/` for now, and the placement is decided later.
+
+### 16.12 Questions still open
+- **Q54** (§16.8): separate what moves the mode at \(Z\ge7\).
+- **Q59:** the fixed-\(\theta_u\) result in §4.2: literal listener, tempered control, or both.
+- **Q60:** the reading of "searching between the critical point in the plan".
+- **Q61:** the range of \(n\) against \(\theta_L<Z\): options (a), (b), (c).
+- **Q62:** the measurement partition.
