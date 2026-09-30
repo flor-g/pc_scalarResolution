@@ -1,0 +1,7 @@
+Z= 5 K= 84: domain  50; mode outside in  50; literal mode inside in 10, moved out in 10; failures []
+Z= 6 K=101: domain  50; mode outside in  49; literal mode inside in 10, moved out in  9; failures [(256, 2048)]
+Z= 6 K=201: domain  50; mode outside in  50; literal mode inside in 10, moved out in 10; failures []
+Z= 6 K=401: domain  50; mode outside in  50; literal mode inside in 10, moved out in 10; failures []
+Z= 7 K=118: domain  50; mode outside in  16; literal mode inside in 10, moved out in  0; failures 34 cells, e.g. [(1, 256), (1, 512), (1, 1024), (1, 2048), (2, 256), (2, 512), (2, 1024), (2, 2048)]
+Z= 8 K=134: domain  50; mode outside in   8; literal mode inside in 10, moved out in  0; failures 42 cells, e.g. [(1, 64), (1, 128), (1, 256), (1, 512), (1, 1024), (1, 2048), (2, 64), (2, 128)]
+Z=10 K=168: domain  46; mode outside in   5; literal mode inside in 10, moved out in  0; failures 41 cells, e.g. [(1, 64), (1, 128), (1, 256), (1, 512), (1, 1024), (1, 2048), (2, 32), (2, 64)]

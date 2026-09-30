@@ -1,0 +1,27 @@
+antonym pairs max-min on shared images: 24 ; max-max (full/empty): 4
+prior mirror max|prior_max(k)-prior_min(6-k)| over max-min pairs: median 0.000 max 0.000
+max+min (straight vs bent, reflected)    shape    n=12  mean TVJ_a(k)+TVJ_b(6-k) by position of a: 0.93 0.87 0.84 0.80 1.01
+max+min (straight vs bent, reflected)    artifact n=12  mean TVJ_a(k)+TVJ_b(6-k) by position of a: 0.96 0.76 0.63 0.56 1.01
+full+empty (reflected)                   shape    n= 2  mean TVJ_a(k)+TVJ_b(6-k) by position of a: 1.00 0.18 0.00 0.00 1.00
+full+empty (reflected)                   artifact n= 2  mean TVJ_a(k)+TVJ_b(6-k) by position of a: 0.99 0.34 0.05 0.00 1.01
+L0_emp = prior x own TVJ   absolute_max  shape    items=15  R2 vs posterior 0.995   mean pos: prior 4.32  L0_emp 5.00  data 4.92
+L0_emp = prior x own TVJ   absolute_max  artifact items=16  R2 vs posterior 0.960   mean pos: prior 3.52  L0_emp 4.93  data 4.83
+L0_emp = prior x own TVJ   absolute_max  both     items=31  R2 vs posterior 0.978   mean pos: prior 3.91  L0_emp 4.96  data 4.88
+L0_emp = prior x own TVJ   absolute_min  shape    items=11  R2 vs posterior 0.196   mean pos: prior 1.19  L0_emp 3.29  data 3.59
+L0_emp = prior x own TVJ   absolute_min  artifact items=12  R2 vs posterior 0.261   mean pos: prior 2.31  L0_emp 3.64  data 4.42
+L0_emp = prior x own TVJ   absolute_min  both     items=23  R2 vs posterior 0.217   mean pos: prior 1.78  L0_emp 3.47  data 4.02
+shape    pairs=11  min posterior: R2 own-TVJ L0 0.196 | flipped max-TVJ L0 0.244     max posterior: own-TVJ L0 0.996 | flipped min-TVJ L0 0.996
+artifact pairs=12  min posterior: R2 own-TVJ L0 0.261 | flipped max-TVJ L0 0.062     max posterior: own-TVJ L0 0.949 | flipped min-TVJ L0 0.655
+both     pairs=23  min posterior: R2 own-TVJ L0 0.217 | flipped max-TVJ L0 0.111     max posterior: own-TVJ L0 0.973 | flipped min-TVJ L0 0.828
+by adjective full      items= 4  R2 L0_emp vs posterior 0.987   mean pos: prior 3.46  L0_emp 4.95  data 4.90
+by adjective empty     items= 4  R2 L0_emp vs posterior 0.997   mean pos: prior 2.54  L0_emp 5.00  data 4.91
+by adjective straight  items= 7  R2 L0_emp vs posterior 0.923   mean pos: prior 4.35  L0_emp 4.91  data 4.84
+by adjective closed    items= 4  R2 L0_emp vs posterior 0.996   mean pos: prior 4.49  L0_emp 4.99  data 4.95
+by adjective plain     items= 8  R2 L0_emp vs posterior 0.993   mean pos: prior 4.01  L0_emp 4.97  data 4.84
+by adjective smooth    items= 4  R2 L0_emp vs posterior 0.992   mean pos: prior 4.15  L0_emp 5.00  data 4.88
+by adjective bent      items= 4  R2 L0_emp vs posterior 0.002   mean pos: prior 1.25  L0_emp 3.08  data 3.78
+by adjective curved    items= 3  R2 L0_emp vs posterior 0.010   mean pos: prior 2.18  L0_emp 3.33  data 3.97
+by adjective open      items= 4  R2 L0_emp vs posterior 0.068   mean pos: prior 1.51  L0_emp 3.25  data 3.87
+by adjective striped   items= 4  R2 L0_emp vs posterior 0.545   mean pos: prior 1.88  L0_emp 3.67  data 4.23
+by adjective spotted   items= 4  R2 L0_emp vs posterior 0.571   mean pos: prior 2.09  L0_emp 3.85  data 4.14
+by adjective bumpy     items= 4  R2 L0_emp vs posterior 0.348   mean pos: prior 1.85  L0_emp 3.63  data 4.14

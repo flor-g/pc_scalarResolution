@@ -1465,6 +1465,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-77 | 2026-09-30 | Q51: §4.1's domain is where the lexical entries hold (above the override threshold) | §16.7 |
 | R2-78 | 2026-09-30 | Q53 (second item): H1/H2 become Conjectures I and II in nb appdx. F now and in §5 as T5-4 | §16.7 |
 | R2-79 | 2026-09-30 | Q52: the (256, 2048) check run; at Z=6 the counterexample is a resolution effect (H1 holds over the whole domain at K≥201), and from Z=7 H1 fails over most of the domain; §4.1.0 states H1's support conditional on Z | §16.7 |
+| R2-80 | 2026-09-30 | Q55: §4.2's H1 is judged against the elicited prior with the literal listener as the model quantity (a qualitative decision); Appendix F to sweep n and Λ (S4-11); no statistic compared with LG/QF (S4-13); the endpoint convention is the architecture's scale structure (S4-14); flip probe recorded; Q56–Q58 open | §16.9 |
 
 ---
 
@@ -4080,3 +4081,107 @@ H1 over its whole domain (the entry for *no* holding), \(\mathrm{Beta}(\alpha,1)
   orthonormalized on a wider grid), e.g. by holding \(\theta_u\) at its \(Z=6\) value? Not needed for §4.1.0,
   which reports the dependence either way.
 - **Q55.** §4.2's H1: against the elicited prior, or against the literal listener (§16.7)?
+
+### 16.9 The user's points on Appendix F's setup, Q55, and the antonym flip (2026-09-30)
+
+> I see. I should have looked at the set up more closely. There several incorrect things in the current translation to our model. First, we should have swept both n and Lambda. The measurement doesn't say anything about n, since n is atomicity of the predicate, in which case it is unstable for gradable adjectives. Our current architecture clamp L and therefore cannot model variational n yet, so we should sweep n as a remedy and check against the obtained result once we unclamp L for future implementation. Although when atomicity is unstable, it is plausible to ask whether it might be affected by measurement options given in elicitation, but we should not have assume that it is such when we translate the setting to our architecture. Secondly, for the reason I explained above, our threshold is not conventional and is very different from either LG or QF RSA, so they are not directly comparable by the same statistics anyhow. Coincidentally, the said semantic convention is not external to our architecture at all, it IS the scale structure of our architecture, so that is worth mentioning.
+>
+> That being said, my understanding is that the hypothesis should be compared against the elicited prior, and what is compared is the literal listener, not the full network. The reasoning is as follows: it does not matter whether satisfaction is apparent from the set-up or not since this is a qualitative decision. Given that the elicitation task is truth-conditional judgement, this maps to a fixed theta_L, namely the literal listener, not the full-network.
+>
+> Another point I want to mention but am not yet sure what to do with is that, the minimum class maps 1(true) to 0 on the scale, while the maximum class does not involve this flip. Besides the possibility that 0 and 1 's threshold are dynamically separated as proposed in section 5, it is also possible that the asymmetry comes from some mechanism that took place during this flip. Can you look more into this?
+
+**Tasks recorded.**
+- **S4-11. Appendix F sweeps \(n\) and \(\Lambda\)** (Code Cell F, nb appdx. F, §4.2). \(n\) is the predicate's
+  atomicity, which the measurement does not fix and which is unstable for gradable adjectives; the
+  present architecture clamps \(\varphi_L\) and cannot yet model a variable \(n\), so the sweep stands in
+  for it. A20's "n = 4 is a setting" is withdrawn as a translation of the measurement. **Design point
+  (Q57):** at present the five positions *are* the Voronoi cells of \(n=4\); with \(n\) swept, the five
+  positions need a partition of their own that does not move with \(n\). The agent's proposal: keep the
+  partition \(n=4\) gives (\(s\le\tfrac18\), three cells of width \(\tfrac14\), \(s\ge\tfrac78\)) as the
+  measurement's partition, stipulated as such, and let \(n\) set \(\theta_L=\log(2n-1)\) alone. A code change
+  and a re-execution of Code Cell F; checkpoint first (`agent/agent.md` §4.1).
+- **S4-12. Future work:** compare the \((n,\Lambda)\) sweep against the result once \(\varphi_L\) is unclamped
+  and \(n\) can vary within the model (Section 5 round, §5.6 or §5.1's list; task **T5-5**).
+- **S4-13. No statistic is compared with LG's or QF's.** The architecture's threshold is not a
+  convention: \(\theta_L\) is a function of atomicity, which is unstable here, so the models are not
+  comparable by the same statistics. The outline cites no LG/QF \(R^2\) at present; the Section 5 round
+  checks §5.2 and nb appdx. F for any comparison (T5-6).
+- **S4-14. The semantic convention is the architecture's scale structure.** The endpoint-oriented
+  thresholds that Xiang et al. attribute to a semantic convention tied to closed scales are, in the
+  architecture, its scale structure: entries anchored at the ends of the closed proportion scale, as the
+  Voronoi cells of the counts \(0\) and \(n\). §5.2 line 554 ("the present architecture already combines a
+  fixed semantic threshold \(\theta_L\) with free-energy inference") is reworded to say this, and that
+  \(\theta_L\) itself is not conventional (T5-6).
+
+**Q55 (R2-80, the user's ruling).** §4.2's H1 is judged against the elicited prior, and the model
+quantity compared is the literal listener, not the full network: the decision is qualitative, so
+whether its satisfaction is apparent from the set-up does not matter.
+- **A factual point on the premise (Q56).** The human side of (iii) is Experiment 3, a posterior-degree
+  task ("Make a guess: how ADJ was the X that the speaker saw?"; Xiang et al. §2.3), measured against
+  Experiment 1's priors. The truth-conditional task is Experiment 2 (click every image the sentence
+  "appropriately describes"), which is also in our data file (`tvj`) and which Appendix F has not used.
+  So the mapping "truth-conditional task → fixed \(\theta_L\) → literal listener" fits Experiment 2; for
+  Experiment 3 the measured quantity is a listener's posterior, literal or pragmatic.
+- Under the ruling, as the numbers stand: the literal listener moves toward the upper extreme in all four
+  conditions (+0.68, +1.47, +2.25, +1.05 over the prior), and so do the human posteriors (+0.60, +1.32,
+  +2.40, +2.11), and so does the empirical literal listener below (prior × the participants' own truth
+  judgements).
+
+**The antonym flip (the agent's probe, `agent/audits/2026-09-30-antonym-flip/`, data only, no model).**
+- **F1. The flip is a reversal of one physical scale.** Every minimum item shares its image set with its
+  maximum antonym (bent/straight, curved/straight, open/closed, striped/plain, spotted/plain,
+  bumpy/smooth), and Xiang et al. order positions in each adjective's own orientation, so the minimum
+  item's prior is its antonym's reversed, exactly (largest difference 0.000). The minimum adjective's
+  zero point is its antonym's maximum. full/empty (both maximum-standard) reverse orientation without a
+  change of class and serve as a control.
+- **F2. Truth conditions are not complementary across the flip.** If *bent* were *not straight*,
+  \(\mathrm{TVJ}_{\max}(k)+\mathrm{TVJ}_{\min}(6-k)=1\) at every position. By position in the maximum
+  adjective's orientation (1 → 5): shapes 0.93, 0.87, 0.84, 0.80, 1.01; artefacts 0.96, 0.76, 0.63, 0.56,
+  1.01. Complementary at the shared endpoint, with a gap below it (images judged neither), widest next to
+  the endpoint for artefacts. full/empty sum to 1 at both ends and near 0 in the middle, as contraries.
+- **F3. The minimum class departs from its own literal listener; the maximum class does not.** The
+  empirical literal listener, the elicited prior times the participants' own truth judgements,
+  normalized, against the Experiment 3 posterior: \(R^2\) 0.995 and 0.960 for the maximum class (shapes,
+  artefacts), 0.196 and 0.261 for the minimum class. By adjective: every maximum adjective 0.92–1.00,
+  full and empty included (0.987, 0.997); every minimum adjective 0.00–0.57. Mean positions: for every
+  minimum adjective the human posterior lies above its literal listener (by +0.29 to +0.70); for every
+  maximum adjective slightly below it. The architecture's minimum-class numbers bracket the data: literal
+  listener 3.44 and 3.36, data 3.59 and 4.42, full network 4.56 and 4.74.
+- **F4. The flipped antonym's truth conditions do worse.** Building the minimum class's literal listener
+  from the antonym's judgements through the flip, \(1-\mathrm{TVJ}_{\max}(6-k)\): \(R^2\) 0.244 (shapes;
+  own 0.196) and 0.062 (artefacts; own 0.261). The reverse for the maximum class: 0.996 and 0.655 (own
+  0.996 and 0.949).
+- **F5. The architecture's flip is exact.** At \(n=4\), \(\chi_{\textit{some}}=R\circ\ker\chi_{\textit{all}}\),
+  \(R\) the reflection \(s\mapsto1-s\): complement, then reflection, under one \(\theta_L\). In the basis the
+  complement changes both coordinates' signs (\(B^{\mathsf T}W\mathbf1=0\)) and the reflection the odd one, so
+  the two entries share their tilt and differ in the sign of their width (F.8). The ensembles
+  \(\{\chi,\ker\chi\}\) are each other's reflections and the priors are mirrored (F1), so a minimum item is
+  the reflection of its antonym's item under the complementary entry; the asymmetric elements are
+  \(\mu_u\) (reflection is otherwise exact; side quest O9) and the per-class fitted \(\Lambda\). With one
+  \(\theta_L\) the architecture cannot produce F2's gap.
+- **What bears on the two candidates** (the agent's reading; no position is taken):
+  - **(a) Separated thresholds at 0 and 1** (§5.2's \(\theta_L\) and \(\theta_A\)): in each adjective's own
+    orientation the maximum cut is at the 1-end and the minimum cut at the 0-end, which on the shared
+    physical scale are two cuts at the same end. That produces F2's gap without appeal to the flip. It
+    does not reach F3: the empirical literal listener already uses the participants' own truth
+    judgements, whatever thresholds they reflect, and the minimum posterior still lies beyond it.
+  - **(b) A mechanism at the flip:** F3's departure is bound to the minimum standard, the class whose
+    truth region is the complement of an endpoint, and not to the orientation reversal: full and empty
+    reverse orientation and both sit at their literal listeners. F4 says that if a minimum adjective is
+    computed from its antonym, the computation is not an exact complement.
+  - The data cannot separate (a) from (b) further: every minimum adjective in the set has a maximum
+    antonym on the same images, so there is no minimum item without a flip. F3's direction, upward beyond
+    the literal listener for the minimum class and none for the maximum class, is what the architecture's
+    utility level produces (+1.12 and +1.38; 0.00 and −0.02), with the magnitude overshot.
+  - Caveats: 3 to 8 items per adjective; Experiments 2 and 3 come from different participants; the
+    averaged truth judgement treated as a soft truth function is itself a literal listener marginalized
+    over the population's thresholds.
+
+### 16.10 Questions still open
+- **Q54** (§16.8), unchanged.
+- **Q56.** Given that the human side of (iii) is Experiment 3 (posterior degrees), does the Q55 ruling
+  stand, or should §4.2 also compare the literal listener's truth region with Experiment 2?
+- **Q57.** The measurement partition for S4-11: the five cells of \(n=4\), stipulated as the measurement's
+  own, with \(n\) setting \(\theta_L\) only? And the range of \(n\)?
+- **Q58.** What to do with the flip findings: record them in nb appdx. F (as findings, no position), carry
+  them to §5.2 beside the \(\theta_L\)/\(\theta_A\) proposal, or hold them in the audit only for now?
