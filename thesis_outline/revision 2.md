@@ -7518,3 +7518,79 @@ corner is not definable from the primitives of the lexicon without added complex
 (2021): a decision-theoretic account of the gap. The candidate above is closest to Horn's: both make the
 O corner recoverable. They differ in the source: Horn's from an implicature of *some*, this one from the
 kernel of *all*. Horn (1972) is in the reference list; the others would enter with **[verify]**.
+
+### 17.40 Three questions on §17.39: Horn, Katzir and Singh's primitives, and where the O corner's cut lies (the user, 2026-10-01; a discussion, nothing specified)
+
+> Horn's account doesn't seem to explain why it is "some" that is lexicalized instead of the O corner. Also, can you tell me what is "the lexicon's primitive" referred to by Katzir and Singh? Also, can you justify your claim that the O corner's theta A approaches 1 instead of 0?
+
+**Source read for this section.** Katzir and Singh, "Constraints on the lexicalization of logical
+operators", the authors' manuscript dated 24 April 2013, from `carleton.ca/singhr`. Published in
+*Linguistics and Philosophy* 36, 1–29 (the journal's record, not read). Page numbers below are the
+manuscript's. Not in `agent/literature/`. A new citation: **[verify]** against the published version.
+Horn's own texts were not read; what follows on Horn is Katzir and Singh's report of him.
+
+**1. Horn.** The user is right, and Katzir and Singh say the same.
+- Horn's first condition keeps an inventory small: a corner that another corner implicates need not be
+  lexicalized. With \(\{A,I,E\}\), *some* implicates *not all*, so the O corner is superfluous.
+- That condition "does not choose a unique three-corner winner" (ms. p. 6). With \(\{A,E,O\}\), the O corner
+  implicates *not no*, which is *some*, "so lexicalizing I (= ¬E) is superfluous" on the same reasoning.
+- Horn breaks the tie with a second condition, their (9), the *Negation Condition* (ms. p. 7): of two
+  inventories that cover the same ground, the one with more instances of negation cannot be lexicalized.
+  \(\{A,I,E\}\) has one, in E; \(\{A,E,O\}\) has two.
+- So in Horn the choice of *some* over the O corner rests on the premiss that E and O are the negative,
+  marked corners and A and I the positive ones. Katzir and Singh grant that this is hard to ground: "In
+  what sense, for example, is the truth table for *and* basic and positive, and in what sense is the table
+  for *nor* non-basic and negative?" (ms. p. 11).
+- Their own version drops the second condition and puts markedness into the alternatives: an item's
+  alternatives are at most as marked as it is. Then *some* has *all* as an alternative and not the O corner,
+  while the O corner has both *no* and *some*. Denying both contradicts, so the O corner yields no
+  implicature, and only the inventory built on *some* survives (ms. pp. 21–23). The asymmetry still enters
+  as the premiss that the O corner is a positive corner plus negation.
+
+**2. The primitives.** Two, and negation beside them.
+- Their constraint (17), ms. p. 11: "The only simplex operators in C are A (the rule-based extension of ⊓
+  in C) and I (the rule-based extension of ⊔ in C)." The negative corners "must be derived structurally, by
+  combining a node for ¬ … with a node for A or I: E := ¬I and O := ¬A".
+- §3, ms. pp. 16–17: ⊓ is the infimum, the greatest lower bound, and ⊔ the supremum, the least upper bound,
+  on a domain ordered by \(0<1\). *And*, *every* and *must* are infima; *or*, *some* and *may* are suprema.
+  "inf and sup are duals" (fn. 42): one becomes the other when the ordering of the truth values is
+  reversed.
+- **A correction to §17.39.** It said that for Katzir and Singh "the O corner is not definable from the
+  primitives of the lexicon without added complexity". That is misleading. In their system the E corner
+  and the O corner are equally complex, each one negation over a primitive. The restriction to two
+  primitives explains why operators off the square, such as exclusive *or* and *all-or-none*, are not
+  lexicalized. The O corner is excluded by the Gricean condition, as in Horn.
+
+**3. Where the O corner's \(\theta_A\) lies.** The claim of §17.39, that it approaches one, cannot be
+justified and is withdrawn.
+- *Some* is resolved as \([-\theta_L,\theta_A]\): the lexical cut at the zero end, and the alternative cut
+  as the inclusive upper end, towards one (R2-117).
+- The O corner is the reflection of *some*. The reflection carries the lexical cut to \(+\theta_L\), the
+  *all* end, and the alternative cut to the lower end, towards zero. The O corner is \([\theta_A,\theta_L]\)
+  with \(\theta_A\) near zero: the form R2-118 gives the minimum adjective.
+- The agent's error: it gave the O corner an ordering of its own, running from *all* to *none*, and then
+  applied "the cut just above its own zero is the alternative cut". That made the O corner's cut at the
+  *all* end the alternative cut. Under the reflection of *some* that cut is the lexical one. Nothing
+  motivated the reversed ordering.
+- So the user's characterization stands as stated: the O corner has the minimum adjective's form, with its
+  alternative cut near zero. §17.39's item 5 and its candidate cause are withdrawn. The candidate had the
+  cut resting at one for the O corner; it is *some* whose alternative cut is towards one.
+
+**What the corrected placement suggests (the agent's speculation; nothing is derived).**
+- *Some* and the O corner cover the same ground with the roles of the two cuts exchanged. In *some* the
+  exclusion of *none* is lexical and the exclusion of *all* is settled at the alternatives level. In the O
+  corner the exclusion of *all* is lexical and the exclusion of *none* is settled.
+- Each has a literal reading that admits the far endpoint: *some* admits *all* when \(\theta_A\) sits at
+  \(+\theta_L\); the O corner admits *none* when \(\theta_A\) sits at \(-\theta_L\).
+- On the conjecture of §5.1 these are not alike. \(\theta_A\) can sit at \(+\theta_L\), where it is inclusive.
+  It hovers near zero without resting on it. *Some* can therefore reach its literal reading, and the O
+  corner cannot reach its own. An entry whose literal reading requires the cut to rest on zero would not
+  be a stable entry.
+- A minimum adjective has the O corner's form and no such requirement: it is false at its zero (0.01 in
+  Experiment 2), so its cut never has to rest there. On this reading a flipped *some* can be lexicalized
+  only as an item that excludes its zero for good, which is a minimum-standard adjective and not *not all*.
+- This would supply what Horn's account takes as a premiss: the choice of *some* over the O corner would
+  follow from the asymmetry between zero and one, not from counting negations.
+- Open on this candidate: the dynamics (item 7 of §5.1); a criterion for which end is zero; why complex
+  forms such as *not all* are unproblematic. The E corner is not a difficulty here: *no* is the zero cell
+  by a lexical cut and needs no alternative cut to rest anywhere.
