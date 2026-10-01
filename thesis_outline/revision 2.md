@@ -1487,6 +1487,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-99 | 2026-09-30 | The agent's eight findings from reading §§5–6 as they stand are recorded as tasks S5-3 to S5-10 (the user: "yes, record those as tasks") | §17.2 |
 | R2-100 | 2026-09-30 | The new discussion is §5.0, *Locating the asymmetry between zero and one by elimination*, so §§5.1–5.7 keep their numbers (S5-12 withdrawn); both candidates listed, no position; Q72 confirmed (one candidate suffices, with the width qualification); Q74 confirmed and the two citations verified; Q71 agreed (the O-corner sentence sits beside the μ_u sentence); §5.1 introduces the alternatives level as one resolution (S5-13) | §§17.5–17.6 |
 | R2-101 | 2026-09-30 | Q68: §5.2 reports the difference between the classes and reads it neither way, mentions §5.0's observation on the minimum adjective's cut with a pointer, and suspends a conclusion until φ_L is unclamped and the difference is viewed with the relative class. Q69: option (c), the pattern by image type, the prior named as the suspect, and no causal claim, the evidence being insufficient | §17.8 |
+| R2-102 | 2026-10-01 | §5.1's primary motivation is both locality and the asymmetry between antonyms (the user); §5.1 specified on that basis; the agent's observation on the reference point c is withdrawn as stated; Q75–Q78 open | §17.9 |
 
 ---
 
@@ -5169,3 +5170,145 @@ full network under artefacts, so that "the task is closer to literal judgement" 
 Q56) cannot be said of Experiment 3 as a whole. It was offered and not taken up.
 
 **§5.2's specification is complete.** Q68, Q69, Q70 and Q71 are closed.
+
+### 17.9 §5.1, *Specification of an alternatives level* (specified 2026-10-01; not applied)
+
+**The user's ruling (verbatim, R2-102).**
+
+> for 5.1, now the primary motivation should include both locality and asymmetry.
+
+**Tasks covered:** S5-13, R3-T1, R3-T6, R3-T7, R3-T8, R3-T9, T5-1, T5-3 (the §5.1 sites), K12, K15,
+K16, and R3-T5's sweep on §5.1. Lines 608–646 at commit 97f300d.
+
+**The agent's observation on \(c\) (§17.5) is withdrawn as stated.**
+- §17.5 said that the alternatives level's map \(x\mapsto c-x\) with \(c\ne0\) "is the second
+  candidate", because the scale's reflection is \(\zeta\mapsto-\zeta\), the case \(c=0\).
+- That conflates two coordinates. In §5.1, \(x\) is the log-odds *state* of an alternatives-level unit,
+  the belief in one member of the pair against the other. \(\zeta\) is the log-odds *coordinate of the
+  scale*. The level's map exchanges an entry with its kernel, so it is the level's counterpart of
+  negation, not of the reflection \(R\).
+- What stands: the flip is \(\neg\circ\chi\circ R\), and an alternatives level could break its symmetry
+  on either factor: through its own threshold \(\theta_A\) (the second candidate), or through how its
+  involution acts on truth values. Neither is derived. The proposed text therefore names \(\theta_A\)
+  only, and adds a seventh item to *What remains to be derived*.
+
+**Structure.** The five present subsections become six. *Binary branching and locality* is split: its
+locality bullets go to the primary motivation, and the rest stay under a heading of their own.
+
+| Present | Proposed |
+|---|---|
+| Primary motivation: a conditional complexity saving | **Primary motivation: locality and the asymmetry between antonyms** (new; R3-T1, R3-T6, S5-13) |
+| Binary branching and locality | **Binary branching: one log-odds unit per level** (the remaining bullets; T5-3; R3-T7) |
+| — | **What the proposal answers about alternatives** (new; K16) |
+| Secondary motivation: consistent strengthening | **Secondary motivations** (the complexity saving, unchanged; consistent strengthening, T5-1) |
+| What remains to be derived | the same, items 5 to 7 added (R3-T8, R3-T9, S5-13) |
+| Status of the present gain | the same, with K15 and K12 |
+
+**Proposed text.**
+
+> ## 5.1 Specification of an alternatives level
+>
+> ### Primary motivation: locality and the asymmetry between antonyms
+>
+> - **The design.** Replace the flat three-member inventory with a cascade of complementary pairs. Each level holds a pair, and only a pair, of entries, each the kernel of the other (§3.4). Each level then contains one opposition, and the utility level requires one dimension, \(m=1\).
+> - **Locality.** At \(m=1\), the plasticity rule is local (nb appdx. B). Binary branching is therefore the route this paper proposes to remove the departure of §3.4: one cut per level, and one gain for the architecture. Two further routes stand beside it: giving each utility unit its own gain (Millidge et al., 2022), and approximating a shared weight by local means (Pogodin et al., 2021), whose transfer to units with different profiles is untested (§3.4).
+> - **The asymmetry.** §5.0 locates the asymmetry between antonyms in structure the flip does not preserve. Its second candidate is that the cuts of a maximum adjective and its minimum antonym are fixed separately. An alternatives level is one resolution of that kind: it would separate the lexical threshold from an alternatives-level threshold, with \(\theta_L\) fixing one endpoint and \(\theta_A\) the other. This is a design intuition, not a derived commitment. The reflection would then no longer leave the architecture unchanged, and the equal representability of \(\{0\}\) and \(\{1\}\) need not survive (§5.0).
+>
+> ### Binary branching: one log-odds unit per level
+>
+> - A binary opposition can be represented by one log-odds coordinate. Complementation becomes an affine, order-reversing map \(x\mapsto c-x\), so no softmax normalization over alternatives is required.
+> - Affine maps preserve the concavity proof if every new direction has a finite-variance anchor. An unanchored direction would remain flat.
+> - The mass position criterion is already binary: \(q_H(\textit{all}\mid\textit{some})<1/2\) is equivalent to negative log-odds for the all-region against its complement. A level representing that opposition could report the criterion through the sign of one unit rather than through a global normalization.
+> - This saving is partial. The cell log-odds still requires sums within the two regions unless the level directly represents the aggregate. The mass shift criterion also remains a comparison between two normalized beliefs and has no corresponding one-unit form.
+> - What becomes of tilt and width (§3.5) is a conjecture, not a derived result. Within one level of three utterances, a single utility dimension either loses one of the two coordinates or fuses them in a ratio its column fixes (nb appdx. C §§5–6, 9). In a cascade, each opposition is carried by the log-odds unit of its own alternatives level. The conjecture is that tilt and width become patterns across those units: shifting the log-odds at the cut \(-\theta_L\) and at the cut \(+\theta_L\) towards the same end is a tilt, and shifting both outwards, or both inwards, is a change of width. Because the log-odds units are states inferred within the trial rather than learned gains, width would then be settled within the trial rather than fixed by a column. Whether the units' effects compose this simply depends on the items below that remain to be derived.
+>
+> ### What the proposal answers about alternatives
+>
+> - §1.6 puts four questions to any account that uses an alternatives set. The proposal's answers:
+>   1. *Cardinality.* Exactly two members per level, an entry and its kernel. Two is both the minimum and the maximum.
+>   2. *Every entry on the scale?* No. A level holds one pair, and the scale's other entries belong to other levels of the cascade.
+>   3. *Selection.* By structure, not by context. The pair at a level is fixed by the level's domain, and the domain by the sign of the unit above it. What fixes the order of the cascade and the place of its cuts is not specified.
+>   4. *Motivation.* The set is computed because one opposition per level is what a local learning rule supports, and, under the conditional argument below, because a cascade of binary cuts is the cheaper search.
+> - [The comparison with Katzir (2007): Q78.]
+>
+> ### Secondary motivations
+>
+> - **A conditional complexity saving.**
+>   - Treat scalar resolution as a negative search over the scale. Semantic content excludes a region, and pragmatic strengthening would exclude again within the remaining domain.
+>   - The search space contains \(n+1\) distinguishable states. The inventory at a level determines the branching factor.
+>   - A cascade of balanced binary cuts would resolve the scale in \(O(\log n)\) levels, provided that each level performs bounded work and cuts remain balanced at every depth. This is a conditional design argument, not a derived bound or an empirical result.
+>   - The current inventory \(\langle\textit{no},\textit{some},\textit{all}\rangle\) does not demonstrate the logarithmic saving because its two cuts remove endpoint cells and leave the interior unresolved. An inventory containing *most*, whose threshold lies at the log-odds midpoint, is the first relevant test of a balanced interior cut.
+> - **Consistent strengthening.**
+>   - The mode position criterion is what the present architecture supplies: at \(Z=6\), H1 holds over its whole domain (§4.1.0). The settled field already determines a mode, subject to the further operation of locating it (§3.6). The shift criteria compare the settled belief with a constructed literal baseline and therefore require more machinery.
+>   - The shift criteria are not met consistently. The utility level moves the settled mode downward only where the literal listener's mode lies near the cell of *all*, and upward elsewhere (§4.1.0). Across the concentration plane, sharpening the base world prior lowers the floor of the shift criteria and raises the floor of the position criteria, for the mode and for the mass read-out alike (§4.1.5). A drain keyed to an alternative rather than to the base world prior's mass could lower the first without raising the second. This is an inference from the measured floors, not a result from an implemented alternatives level.
+>   - The working conjecture is relative to the present architecture: consistent shift is what the present architecture cannot supply and an alternatives level might supply. One architecture cannot establish that within-trial competition is necessary in general.
+>   - The literal listener cannot be directly observed as a behavioural condition. It is computed from an elicited world state prior and stipulated semantics in every account that uses it. Empirical claims about strengthening are therefore relative to those assumptions (§4.1.1).
+>
+> ### What remains to be derived
+>
+> - Let \(\varphi_a\) be the real-valued log-odds state of the alternatives level, and let \(\chi_D\) identify the domain selected by its sign. The following elements remain unspecified:
+>   1. the reference point of the affine involution on the restricted domain;
+>   2. the new form and Jacobian of \(g_L\);
+>   3. whether the exclusion-coding argument re-anchors at the new level;
+>   4. the new error unit, variance, and proof that the composed maps remain affine and strictly concave;
+>   5. the terminating prior. With one utility dimension, \(\mu_u\) is a single real value. If the exposure ensemble is one complementary pair, the lexical term cancels from the aggregate drive (§4.2.5), so a learned gain exists only if both \(\mu_u\) and the base world prior's projection on the one column are nonzero; a nonzero \(\mu_u\) is not enough;
+>   6. what the one utility dimension does in a cascade: on which domain its single column is defined, and which contrast it carries once the oppositions are carried by the alternatives levels' log-odds units. One column separates one complementary pair on one domain (nb appdx. C §2); how one column serves several domains is not established; and
+>   7. how the level breaks the symmetry of the flip (§5.0): where \(\theta_A\) is fixed relative to \(\theta_L\), and whether the involution of item 1 plays a part.
+> - The alternatives level is therefore a specification with a proposed design, not an implemented result. No evaluation result depends on it.
+>
+> ### Status of the present gain
+>
+> - The learned gain \(\theta_u^\ast\) depends on the exposure ensemble, but it is shared across trials and consulted identically for each current utterance. Any implicature produced through this route is conventionalized across exposure rather than computed through current alternatives.
+> - Within a trial, the lexical field depends only on the observed utterance, the utility level reaches the belief only through \(\varphi_u\), and the objective contains no unobserved utterance. These facts establish the absence of explicit within-trial competition in the present architecture, not in human processing.
+> - Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024; §1.6). The present architecture can encode exposure across trials in a learned weight but cannot encode contextual relevance within a trial.
+> - Levinson's (2000) default generalized conversational implicatures are the nearest precedent for an inference that is not recomputed from scratch. They still differ from the present gain, because they remain keyed to an alternative set at the utterance and are defeasible within the trial.
+
+**Notes on the text, by task.**
+- **R3-T1.** The task's wording was "one cut, and one gain, per level". Under R3-9 there is one utility
+  level with one dimension, so "one gain per level" could be read as the rejected reading. The draft
+  says "one cut per level, and one gain for the architecture" (Q76). "Without Appendix E's relay" is
+  gone, as the task requires, and "a cascade of complementary pairs" carries R2-61's "a pair, and only
+  a pair".
+- **R3-T6.** Both routes are named in the locality bullet and point to §3.4, where `[^sharedgain]` sits.
+- **R3-T7.** The restated conjecture of revision 3 §11.4, verbatim. Its two forward pointers are applied
+  with it: §3.5's last bullet gains "What becomes of the two coordinates at one dimension per level is
+  conjectured in §5.1", and §5.6's *m = 2* bullet gains "; what becomes of the two coordinates in a
+  cascade is conjectured in §5.1".
+- **R3-T8.** Item 5, revision 3 §11.4's text, with its pointer moved from "§4.2" to §4.2.5, where the
+  cancellation now sits. The coupling point is the agent's algebra and is unchecked numerically; the
+  item says "if", not "since".
+- **R3-T9.** Item 6. It is not derived in this round, so it is listed as unspecified, as the task allows.
+- **T5-1 and T5-3.** Every criterion in §5.1 is named. "Position is the result the present architecture
+  comes closest to supplying" was written when the criterion was met under one prior of five. §4.1.0 now
+  supports H1 over its whole domain at \(Z=6\), so the bullet says "supplies", with the half-width named.
+  "Locating its peak" becomes "locating it", the mode. "Lowers the shift floor but raises the position
+  floor" is restated for both read-outs, as §4.1.5 reports them.
+- **K12.** "Differ from the present proposal" becomes "differ from the present gain": the sentence
+  contrasts Levinson's defaults with the conventionalized gain, not with the alternatives level.
+- **K16.** Answers 1 and 2 are the user's (R2-21). Answers 3 and 4 are the agent's drafts (Q78).
+- **T5-5** (the sweep against a model in which \(n\) varies) is placed in §5.6, not here.
+- **R3-T5 on §5.1.** No sentence of the proposed text rests on the relay, on "local at every \(m\)", or
+  on S3R's retired wording.
+
+**Consequence for §6 (R3-T4).** "Its primary motivation is that it would remove the locality departure of
+§3.4, with a conditional complexity saving besides" becomes: "Its primary motivations are that it would
+remove the locality departure of §3.4 and that it offers one resolution of the asymmetry between
+antonyms; a conditional complexity saving and the conjecture that an explicit alternative could supply
+consistent shift are secondary."
+
+**Questions.**
+- **Q75.** The observation on \(c\) is withdrawn as stated above. Does the user accept item 7 as the
+  place where the open question is recorded?
+- **Q76.** "One cut per level, and one gain for the architecture", in place of R3-T1's "one cut, and one
+  gain, per level"?
+- **Q77.** The complexity saving, formerly the primary motivation, is placed with consistent
+  strengthening under *Secondary motivations*. Or should it keep a heading of its own between the two?
+- **Q78. K16.**
+  - Are answers 3 and 4 the proposal's answers?
+  - The comparison with Katzir (2007): the record says only that "the user notes elements of Section 5.1
+    that are quite similar to Katzir's proposal on this point", the point being how each reaches its
+    asymmetry. The agent can see one parallel and one difference. Parallel: both bound the set by
+    structure, Katzir by complexity relative to the prejacent, the proposal by one pair per level.
+    Difference: Katzir's bound removes the symmetric alternative, whereas a level's pair is symmetric by
+    construction, an entry and its kernel, and the choice between them falls to the sign of the unit.
+    Which similarity did the user mean?
