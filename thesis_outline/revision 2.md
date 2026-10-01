@@ -1495,6 +1495,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-107 | 2026-10-01 | Zero and one in §5.0's title are the two endpoints of a scale: a minimum-class adjective is truer towards zero, a maximum-class adjective truer towards one; the agent's gloss (one endpoint taken as false and as true) is withdrawn. The point about Vickers is not whether affirmability causes the asymmetry but whether §5.0's two candidates are essentially the same solution; R2-106's sentence on a causal claim is replaced, the rest of R2-106 stands | §17.19 |
 | R2-108 | 2026-10-01 | Q88: antonyms share one scale, whose two endpoints are zero and one; sharing does not make the pair a partition, which always rests on an entry and its kernel, not on antonymy; the user's conjecture is that the pair shares the scale without partitioning it; sharing is defined on the scale's identity, not on the pair's presence in one ensemble during inference. Q89: 'What the conjecture connects' stays. Q87: the conjecture is its own subsection of §5.1 | §17.20 |
 | R2-109 | 2026-10-01 | Q90: in §5.0 'scale' means the degrees and the dimension under one order, orientation belonging to the entry; the well-definedness of that identity is to be examined (S5-24). Q92: the conjecture that an antonym pair shares a scale without partitioning it carries a number; its wording waits on S5-24 | §17.21 |
+| R2-110 | 2026-10-01 | Degree semantics is a source of inspiration, not the ground of scale identity: well-definedness is an algebraic property, and several definitions of identity can each be well defined (S5-24 restated). The user rejects 'not open' = 'closed': a half-shut door is neither. Affirmability is the user's own notion: not being false does not suffice to affirm as true; it maps to Boolean logic and is not reduced to it; Vickers is a comparison, not the definition (S5-26). The user: affirming *empty* rests on affirming absence, the zero of the scale | §17.22 |
 
 ---
 
@@ -6229,3 +6230,138 @@ specification (p. 351). The mark can be removed, with the pages, when the user s
 - **Q95.** For S5-24, is the comparative test the criterion of identity the paper states, with its limit
   (identity per interpretation, not per adjective)? Or should the examination go further first: Kennedy
   (2007), Cresswell (1976) and measurement theory are not yet read.
+
+### 17.22 Identity as an algebraic property; the half-shut door; affirmability; why *empty* is maximum-class (the user, 2026-10-01; not applied)
+
+> The dergree-semantics literature are worth looking into for inspiration. But the well-definedness of an identity is an algebraic property, and in fact there could be multiple ways to define the identity of a scale and each is well-defined.
+> Secondly, I disagree that "the door is not open" is equivalent to "the door is closed". The door can be left half-shut, at which the door is neither closed nor open.
+> Thirdly, on non-affirmability. Boolean logic has that everything that is not false is true, so we have statements that are vacuously true. But if we take a step back and examine our intuition, we cannot comfortably affirm that a statement that is not false to be true. So affirmability can be mapped to Boolean logic, but it should not be reduced to Boolean logic. That being said, I have not looked closely at what Vickers suggests about affirmability, so I understand affirmable as what I know.
+> Fourthly, check Xiang et al. to see why they classified empty as maximum class. Is their decision based on the pattern of the result fitting better with maximum-class? Epistemologically, I do not feel comfortable asserting that empty is minimum-class, because its affirmation rests on the affirmation of absence of the substance in question, namely the zero of the scale.
+
+**Rulings (R2-110).**
+- The degree-semantics literature is a source of inspiration. It is not what makes scale identity well
+  defined. Well-definedness is an algebraic property, and there can be several definitions of a scale's
+  identity, each well defined. §17.21's framing of S5-24 (one criterion, taken from Kennedy and McNally)
+  is withdrawn, and Q95 with it.
+- The user rejects the equivalence of "the door is not open" and "the door is closed": a door left
+  half-shut is neither.
+- Affirmability is used in the user's own sense: that a statement is not false does not suffice to affirm
+  it as true. Affirmability can be mapped to Boolean logic and is not reduced to it. The user has not
+  looked closely at Vickers, so the paper's notion is not Vickers's by definition.
+
+**S5-24, restated algebraically (the agent's articulation; to be confirmed).**
+- *What well-definedness is.* An identity for scales is fixed by naming the maps that count as "the same
+  scale": its isomorphisms. They must include the identity maps and be closed under composition and
+  inverse, so that "the same scale" is an equivalence. Any class of maps with those properties gives a
+  well-defined identity. A notion stated on a scale (an endpoint, a cut, a kernel, a class) is well
+  defined under that identity exactly when every isomorphism carries it to itself.
+- *Several identities, each well defined.* For a scale on a set of degrees, from coarse to fine:
+
+  | identity | isomorphisms | what becomes well defined at this level |
+  |---|---|---|
+  | 1. set | all bijections | an entry's truth region and its kernel; a partition; whether an antonym pair partitions the scale |
+  | 2. unoriented order | monotone bijections, increasing or decreasing | betweenness; the two endpoints as a pair; whether a region is open or closed; a cut as a point; whether two cuts coincide |
+  | 3. oriented order | increasing bijections | which endpoint is zero and which is one; "truer towards zero"; the classes |
+  | 4. metric | isometries | distance and midpoint; the reflection \(R\); "mirror image" of a cut |
+  | 5. coordinate | the identity map alone | everything; this is the architecture's grid |
+
+  Level 2 is also the topological identity: every homeomorphism of an interval onto itself is monotone.
+  It is Kennedy and McNally's "same dimension and degrees" with the ordering left to the adjective.
+- *Where the paper's notions sit.*
+  - "A partition rests on an entry and its kernel" and "the pair does not partition the scale" are well
+    defined at level 1, hence under every identity. The conjecture does not depend on which is chosen.
+  - §5.0's first candidate (open against closed truth regions) is well defined from level 2. So is the
+    second, stated on the shared scale: the two cuts are two points. As "not mirror images" it needs
+    level 4.
+  - "The asymmetry between zero and one" needs level 3. At level 2 a decreasing map is an isomorphism and
+    exchanges the endpoints, so nothing can be said of zero that is not said of one. That is §5.0's
+    elimination argument in these terms: an asymmetry between zero and one exists only under an identity
+    for which the reversal is not an isomorphism.
+- *The truth values have an identity too.* An entry is a map from the scale to the truth values, and the
+  flip acts on both. With \(\{0,1\}\) a Boolean algebra, negation is the dual isomorphism (§17.6). If true
+  is distinguished from false by something negation does not carry over, negation is no longer an
+  isomorphism of the truth values. The first candidate is a statement about the identity of the truth
+  values. The second is a statement about the pair of entries on the scale.
+
+**Affirmability in the user's sense, and what was read in Vickers.**
+- The user's distinction is between a statement that is not false and a statement that can be affirmed as
+  true. On the pages the agent read (§17.7) Vickers draws the same line. Counting borderline cases as
+  false, "'true' means 'affirmably true'" (p. 6); counting them as true, "'true' means 'irrefutable'"
+  (p. 7). Irrefutable is the user's "not false". Vickers grounds the distinction in observation in finite
+  time; the user grounds it in intuition about what can be affirmed. Whether the two notions coincide
+  beyond these pages is not established, and the user has not adopted Vickers's.
+- "Mapped to Boolean logic, not reduced to it", made precise on what was read: affirmative assertions are
+  closed under any disjunction and under finite conjunction (p. 9), and negation takes an affirmative
+  assertion to a refutative one (p. 8). So the affirmative assertions do not contain their own negations
+  and are not a Boolean algebra. Each still has a truth region, a subset of the circumstances, and the
+  subsets do form one. Sending an assertion to its truth region maps affirmability into Boolean logic.
+  The map is not onto, and the Boolean negation of a truth region is in general not the truth region of
+  any affirmative assertion.
+- The half-shut door is the case. Read in Boolean terms, "not open" is everything outside the region where
+  "open" holds, so the half-shut door is closed, vacuously. Read by affirmability, the door is neither
+  affirmed open nor affirmed closed.
+
+**Task S5-26: §5.0's first candidate states affirmability in the paper's own terms.** The bullet's opening
+is redrafted; from "On this reading" it continues as in §17.7.
+
+> - **First candidate: truth and falsity are not interchangeable.** In Boolean logic whatever is not false is true, and some statements are true only vacuously. To affirm a statement asks for more: that it is not false does not suffice to affirm it as true. Affirmability can be mapped to Boolean logic and is not reduced to it. Negation is a dual isomorphism only if truth and falsity are treated alike, and on this view they are not. Vickers (1989, pp. 6–8) gives one formal account of such a distinction, for assertions judged on finite observations. An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse. …
+
+The suspension of §17.19 stands: whether the two candidates are essentially one solution is decided only
+after the dynamics are derived and compared with Vickers.
+
+**The half-shut door in the data.** Mean truth judgements for *closed* and *open*, positions 1 to 5 in
+*closed*'s orientation (`agent/audits/2026-10-01-pair-tvj/`; class (e), two items per cell, not quoted in
+the paper):
+- shapes: *closed* 0.00, 0.00, 0.00, 0.01, 1.00; *open* 0.92, 0.83, 0.82, 0.81, 0.01; sums 0.92, 0.83,
+  0.82, 0.82, 1.01.
+- artefacts: *closed* 0.00, 0.00, 0.00, 0.14, 1.00; *open* 0.99, 0.68, 0.64, 0.55, 0.01; sums 0.99, 0.68,
+  0.64, 0.69, 1.01.
+
+At the image next to the closed one under artefacts, about three judgements in ten call the door neither
+open nor closed. Kennedy and McNally's (39) is the position the conjecture denies.
+
+**Why Xiang et al. class *empty* as maximum: read in the article.** The article was fetched from the
+journal (`semprag.org`, *Semantics and Pragmatics, 15*(9)) and read as text.
+- The classification is made before any experiment, on semantic grounds. §1.1, p. 9:5: "The adjectives
+  *straight*, *empty* and *flat* in (4) … have uses in which they are true of their arguments just in case
+  the objects in question have maximal degrees of the relevant property, and false otherwise." §1.2.1,
+  p. 9:7, gives the modifier test: "completely straight/empty/flat" against "slightly bent/open/striped".
+  The materials are then built from the classes, p. 9:21: "6 maximum adjectives (*straight*, *closed*,
+  *plain*, *smooth*, *empty*, *full*), 6 minimum adjectives (*curved*, *open*, *striped*, *spotted*,
+  *bent*, *bumpy*)", in pairs that include "full-empty".
+- So the decision is not based on how the results fall. It follows the literature they cite there (Rotstein
+  & Winter 2004; Kennedy & McNally 2005; Kennedy 2007).
+- "Maximal degrees of the relevant property" is said in the adjective's own ordering. For *empty* the
+  property is emptiness, and its maximum is the absence of content. On the scale of content *empty* lies at
+  zero.
+- The data (same audit): *empty* is judged true at the zero image at 1.00 and at 0.00 at every other
+  position, in both image types. *Full* is judged true at its endpoint at 1.00 and 0.99, and at the
+  neighbouring image at 0.18 and 0.34.
+
+**The user's epistemological point, and where it leads (the agent's observation; Q93 restated).**
+- The user: affirming *empty* rests on affirming the absence of the substance, which is the zero of the
+  scale. That fixes zero by content: zero is the absence of the substance in question. It is an
+  orientation of the scale (level 3) given by the substance, not by either adjective's own ordering.
+- The agent reads the user's last sentence as written: *empty* is truer towards zero, and the user would
+  still not call it minimum-class, because what it affirms is an absence. To be corrected if
+  "maximum-class" was meant.
+- If zero is the absence of the substance, *empty* is not alone. *Straight* affirms the absence of bend,
+  *plain* of pattern, *closed* of aperture, *smooth* of bumps. Of Xiang et al.'s six maximum adjectives
+  only *full* affirms a presence. This is Rotstein and Winter's description of total adjectives, which
+  "describe lack of danger, dirt, malady" (abstract). It is labelling K of §17.21.
+- On that labelling "a maximum-class adjective is truer towards one" holds of *full* alone, and R2-107's
+  sentence would be restated: five of the six maximum adjectives are affirmed at zero, and the minimum
+  adjectives are affirmed above it.
+- The alternative keeps R2-107's sentence and takes the substance of *straight* to be straightness. Then
+  zero is not "absence of the substance" in one sense across adjectives, since for *empty* the user takes
+  it to be the absence of content.
+
+**Questions.**
+- **Q93, restated.** Is zero, for every scale, the absence of the substance in question (no bend, no
+  pattern, no aperture, no content)? If so, R2-107's sentence about the classes is reworded and S5-22 is
+  withdrawn.
+- **Q96.** Is the table of identities the examination of well-definedness the user has in mind, and should
+  §5.0 state at which level its notions are defined?
+- **Q97.** Is S5-26's opening the right statement of affirmability in the paper's own terms, with Vickers
+  as one formal account?
+- **Q94** (Rotstein and Winter as a precedent) stays open.
