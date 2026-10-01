@@ -7099,3 +7099,92 @@ ordered as the minimum adjective orders it, so that zero is the endpoint the pai
   cut, so that only the wording of Conjecture II changes and the class-to-entry map stays as what was run?
 - **Q104.** Should the revision be applied in §4.2 and the notebook's prose together with §§5.0–5.1, as one
   step?
+
+### 17.34 Which class-to-form maps are available, and which fits (the user, 2026-10-01; an evaluation, no ruling)
+
+> hold on. We want to think more about this. Can you evaluate what maps are available and which would be the most fit?
+
+§17.33's revision of Conjecture II is on hold. Q102 to Q104 are suspended with it.
+
+**How the maps were evaluated.** Audit `agent/audits/2026-10-01-class-maps/` (`class_maps.py`,
+`output.txt`). Class (e): data against data, no model, and nothing from it is quoted in the paper unless
+a notebook block prints it.
+- A *form* is an interval of the five scale positions, in the adjective's own orientation. There are 15,
+  and every candidate map assigns each class one of them or a family of them.
+- Each form is scored twice: against Experiment 2, by the mean squared distance between its indicator and
+  the mean truth judgement; and against Experiment 3, by \(R^2\) of a literal listener built from it (the
+  elicited prior times the indicator, normalized).
+- One image set has no truth judgements and is left out of the first score.
+
+**The maps available.**
+- **A, the present map.** Minimum ↦ *some*, maximum ↦ *all*, each a single lexical cut in the adjective's
+  own orientation. The relative class is not modelled.
+- **B, the user's revision (§17.33).** On the scale an antonym pair shares: maximum ~ *some*,
+  \([-\theta_L,\theta_A]\); minimum ~ a flipped *some*, \([\theta_A,\theta_L]\); relative probably ~ *most*.
+- **C, one form in the adjective's own ordering.** Every class is true from a cut up to the top of its
+  scale, \([\theta_A,\theta_L]\), and the classes differ in where the cut lies: near zero (minimum), in the
+  interior (relative), at one (maximum).
+- **D, an upper-bounded minimum class.** Minimum ~ *some* resolved as at the quantifier,
+  \([-\theta_L,\theta_A]\) in its own ordering: true above zero and cut off below the top.
+- **E, a mixed map.** Maximum ↦ *all* by a lexical cut alone; minimum ~ a flipped *some* with its zero-end
+  cut at the alternatives level. This is Rotstein and Winter's division: the total adjective's standard
+  fixed, the partial adjective's free.
+
+**What the data show** (positions 1 to 5, own orientation; shapes, then artefacts).
+
+| class | mean truth judgement | share of judgements whose cut lies just below each position |
+|---|---|---|
+| maximum | 0.00, 0.00, 0.00, 0.03, 1.00 · 0.00, 0.00, 0.01, 0.12, 1.00 | at position 5: 0.97 · 0.88 |
+| minimum | 0.01, 0.80, 0.84, 0.86, 0.92 · 0.01, 0.46, 0.62, 0.76, 0.96 | at position 2: 0.79 · 0.45; the rest spread to the top |
+| relative | 0.01, 0.01, 0.05, 0.46, 0.98 · 0.05, 0.04, 0.16, 0.44, 0.94 | at position 4: 0.42 · 0.27; at position 5: 0.52 · 0.50 |
+
+1. **Every class is true from a cut up to the top.** In its own orientation each class's mean truth
+   judgement rises with position. The best interval is of the form \([k,5]\) for every class and for every
+   one of the 21 adjectives.
+2. **No class is cut off below its top.** For the minimum class \([2,4]\) scores 0.192 and 0.305 against
+   0.022 and 0.120 for \([2,5]\). Map D is not available.
+3. **The maximum class's cut is at the top and tight.** \([5,5]\) scores 0.001 and 0.007, and its literal
+   listener reaches \(R^2=0.995\) and 0.990. By adjective, the judgement at the neighbouring position is
+   0.26 for *full*, 0.08 for *closed* and *straight*, 0.06 for *plain*, and 0.00 for *empty* and *smooth*.
+4. **The minimum class's cut is just above zero and loose.** The best hard form is \([2,5]\) under shapes
+   (0.022). Under artefacts \([3,5]\) (0.104) and \([2,5]\) (0.120) are close, because the cut is spread.
+5. **The relative class's cut is in the interior and high.** \([5,5]\) scores 0.049 and 0.073, \([4,5]\)
+   0.063 and 0.097, and a cut at the scale's middle, \([3,5]\), 0.244 and 0.231. The spacing of the images
+   is not stated, so "the middle" is the stipulated partition's.
+6. **The posteriors lie above every cut the truth judgements support.** For the minimum class no hard form
+   gives a literal listener above \(R^2=0.32\) under shapes, and under artefacts the best is \([5,5]\), at
+   0.775. This is §4.2.6's departure. For the relative class \([5,5]\) gives 0.797 and 0.715, and the
+   empirical literal listener of block F.13, computed here for that class, 0.524 and 0.546.
+
+**What that says of each map.**
+- **On the regions, A, B, C and E agree and D is excluded.** All four give the maximum class its endpoint
+  and the minimum class everything from a cut near zero up to the top. C says it most generally: one form,
+  three places for the cut. A is C with each cut fixed at a lexical cut. B is C read on the scale an
+  antonym pair shares.
+- **They differ in which cut is fixed and which is a state.** The maximum class's cut is tight, as a
+  lexical cut is. The minimum class's cut varies across judgements and with the image type, and the
+  architecture's fit pushes \(n\) to the end of its ladder to move it (§4.2.2). That is what a cut settled
+  within the trial would look like, and it is what R2-118 states. On this B and E fit and A does not.
+- **Whether the maximum class has an alternative cut too** separates B from E. The slack at the
+  neighbouring position is small and differs by adjective. E is enough to a first approximation; B allows
+  the slack.
+- **"Maximum ~ *some*" holds on the shared scale only, and of the form only.** In its own ordering a
+  maximum adjective has the same form as a minimum adjective, \([\theta_A,\theta_L]\), with the cut at one.
+  Read on the scale it shares with a minimum antonym, from the absence end, that region has the form of
+  *some* with the endpoint kept (Q102). *Full* and *empty* are both maximum-class on one scale: one has
+  the form of *some* there and the other the flipped form. So the statement that holds of all six maximum
+  adjectives is the one in the adjective's own ordering.
+- **"Relative ~ *most*" holds of the form.** The cut is interior. In these data it lies between the fourth
+  and fifth positions and not at the middle.
+
+**The agent's assessment.** Map C is the most fit as a statement of the regions: it covers all three
+classes, it is true of every adjective in its own ordering, and it contains the user's revision as its
+description on a shared scale. On which cut is a state, the data favour treating the minimum class's
+zero-end cut as the alternative cut (R2-118). A wording that combines the two, for the user's
+consideration and not proposed for application:
+
+> Conjecture II. In its own ordering, an adjective of any class is true from a cut up to the top of its scale, the form \([\theta_A,\theta_L]\) of a flipped *some*. The classes differ in where the cut lies: just above zero for the minimum class, in the interior for the relative class, probably as for *most*, and at one for the maximum class, where the form coincides with *all*. On the scale an antonym pair shares, the minimum adjective then has the form of a flipped *some* and its maximum antonym the form of *some*.
+
+**Limits of the evaluation.** Five positions; hard intervals; a mean judgement read as a truth value, with
+different participants in Experiments 2 and 3 (§4.2.6's caveats); no alternatives level is implemented, so
+no map that uses \(\theta_A\) is tested as a model.
