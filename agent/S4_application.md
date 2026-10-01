@@ -81,8 +81,28 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
   Degen et al.'s prior collection and their repository's second elicitation. §4.1.4's set-up bullets
   move to §4.1.1. The repository reference is added, and agent.md records the print-rule exception for
   other sources' data. Q67 (the same caveat in §4.2.1) is applied (R2-97).
-- [ ] T8: `agent/decisions.md` (A20 superseded; dated findings); memory.
-- [ ] T9: close, and fold into `agent/history.md`.
+- [x] T8 (2026-09-30): `agent/decisions.md`.
+  - A20 is superseded by the new **A23**, Appendix F's configuration.
+  - New **B14** (§4.1's hypothesis: global, about implicature) and **B15** (§4.2's hypothesis:
+    extreme-favouring, judged on q_lit).
+  - Dated findings added to B1 (both baseline choices), C6 (the exception for other sources' data), C7
+    (mass criteria, mode), A15 (§4.1 is model-primitive), A18 (the antonym relation, F.12), I6 (Z and
+    H1's domain) and O13 (Conjectures I and II, the sweep).
+  - Memory: revision-2, xiang-2022-comparison and the index are updated; a new feedback memory records
+    that set-up sections state their stipulations.
+- [x] T9 (2026-09-30): closed and folded into `agent/history.md` §23.
+  - Instructions given after the first "go ahead" are quoted verbatim in revision 2 §§16.18–16.19:
+    the rest of T7 (T7b, §4.2), §4.1.1 (T7c), and Q66 and Q67.
+  - Carried to the Sections 5–6 round:
+    - T5-3 to T5-8 (T5-8: §5.2 rests on the superseded n = 4 numbers);
+    - T6-2;
+    - R3-T1 to R3-T4 and R3-T6 to R3-T9;
+    - T5-1, T5-2, K12, K15, K16 and T6-1.
+  - Still open:
+    - Q58: the flip audit's F3 and F4 stay held;
+    - S4-d: §1.7 line 178 to be checked against Xiang et al.'s experiments;
+    - S4-e: the thesis inherits the Z condition;
+    - R2-90: the count-scale note.
 
 ## 4. Findings
 

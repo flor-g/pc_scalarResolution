@@ -329,6 +329,11 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   `base_prior` is given.
 - Bogacz status: not an operation.
 - Depends on it: every result reported "under the default Gaussian prior".
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.19, R2-96; the user).** §4.1 is a model-primitive evaluation and uses no
+  elicited prior. Degen et al.'s (2015) priors are pooled from one slider response per participant
+  (§2.5), and their repository's second task disagrees at the all-state (§1.3). Elicited priors enter
+  only in §4.2, under a stated stipulation that carries the same caveat (R2-97). The outline now calls
+  the Gaussian the stipulated default, pointing to §3.2.
 
 ### A14. Implicature through θ_u is conventionalized, not computed within the trial
 - Status: Settled
@@ -614,9 +619,16 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Evidence: F20 and F1 in `agent/history.md` §12; the ensemble probes of
   `agent/audits/2026-09-13-scale-structure/` (|θ\*| 4.6 to 91 across candidate ensembles, verdicts
   unchanged in what was tested). Tasks: `agent/history.md` §15 X6–X8.
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.18, R2-94; Code Cell F, block F.12).** The architecture predicts the
+  relation between a maximum adjective and its minimum antonym: χ_some is the reflection of ker χ_all,
+  node for node, at every n. Their truth regions on one physical scale are therefore complementary,
+  and at the five positions their truth values sum to 1. Experiment 2 contradicts this. The sums fall
+  below 1 beneath the shared endpoint: 0.80 at position 4 under shapes, 0.56 under artefacts. Full and
+  empty, predicted to be contraries, are near their prediction. Stated in outline §4.2.1. The flip
+  audit's F3 and F4 stay held (Q58).
 
 ### A20. Appendix F's configuration: n = 4, a fitted Λ, and one data file
-- Status: **Settled 2026-09-22**, implementing S-1, S-3, S-4, S-5 and S-7 of
+- Status: **Superseded by A23 (2026-09-30).** Was: Settled 2026-09-22, implementing S-1, S-3, S-4, S-5 and S-7 of
   `agent/history.md` §12 §8. Printed by **Code Cell F**; nothing in it
   reaches any other cell.
 - Decided by: the **user** (2026-09-17 for S-1 to S-7; 2026-09-22 for the data file's form).
@@ -647,6 +659,37 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   are cited in §5.2's prose.
 - **One item is scored nowhere.** The image set `curved_greenline` drew no Experiment 3 response at
   all, for both of its adjectives — 2 of the 56 modelled items, 10 of the 280 rows. See **E16**.
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.9, R2-80; the user).** "n = 4 is a setting" is withdrawn as a translation
+  of the measurement. n is the predicate's atomicity, which the five-point measurement does not fix and
+  which is unstable for gradable adjectives, so n is swept with Λ. "A ladder brackets an optimum" is
+  replaced by a fit located between the plane's points. The data file, the scope (O14), the unscored
+  image set (E16) and the policy on published statistics carry over into A23 unchanged, the last
+  tightened (no statistic compared, S4-13). See **A23**.
+
+### A23. Appendix F's configuration: n × Λ swept on powers of two, partition R1, a located fit, and both read-outs
+- Status: **Settled 2026-09-30.** Supersedes A20. Printed by **Code Cell F**, blocks F.1–F.12.
+- Decided by: the **user** (2026-09-30; `thesis_outline/revision 2.md` §16.9–16.18, R2-80 to R2-94).
+- **n and Λ are swept, on the same powers of two** (R2-83, R2-87). n ∈ {2^2,…,2^7} and
+  Λ ∈ {2^2,…,2^10}, at Z = 6. n = 2^8 and above give θ_L ≥ Z and are outside the ladder. The sweep
+  stands in for a variable n, which the architecture cannot represent while φ_L is clamped (S4-11).
+  Comparing it with the unclamped architecture is future work (T5-5).
+- **The fit is located, not bracketed, and stated apart from the plane** (R2-86). Integer n runs from
+  half to twice the plane's best cell, with a golden-section search in log Λ for each n. The band holds
+  the points within 0.005 of the maximum. Each located coordinate is read as interior, at the ladder's
+  end, flat over the searched range, or with its band reaching the searched range's edge. There is one
+  (n, Λ) per class, never one per image type (O8, S-9 carried).
+- **The five positions are partition R1** (R2-89, R2-91, R2-92). The degree-zero image takes the
+  Voronoi cell of its endpoint count at the given n. The other four cells are of equal width. The
+  partition is both the elicited prior's support (uniform in s within each cell) and the read-out's bins.
+- **Both read-outs are reported** (R2-82, R2-85): the literal listener q_lit beside the full network,
+  with the tempered control where the decomposition needs it. Whether Experiment 3 elicits a literal or
+  a pragmatic judgement is not settled.
+- **No statistic of LG's or QF's is printed or compared** (S4-13). θ_L is fixed by atomicity, not by
+  convention. The endpoint convention Xiang et al. name is the architecture's scale structure (S4-14).
+- **Experiment 2 is read once,** by block F.12, the antonym relation (R2-94).
+- Carried over from A20 unchanged: the data file and its provenance (class (d)); the relative class
+  not modelled (O14); `curved_greenline` scored nowhere (E16); Λ and n fitted here and nowhere else.
+- Depends on it: nb appdx. F §§1–8; outline §4.2 (rebuilt 2026-09-30).
 
 ### A21. The situation level is field-valued: the hidden variables are log-weights over the world state
 - Status: Settled; the reasons below are reconstructed, and confirmed by the user 2026-09-24
@@ -740,6 +783,10 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   differential, is the statistic that isolates θ_u.
 - Depends on it: Parts C and D, Text cell 6, the verdict.
 - Findings added later: 2026-09-13, the prose no longer calls q_lit a posterior (A16, C3).
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.19, R2-95; the user).** Outline §4.1.1 states both choices of baseline as
+  stipulations, with their reasons: q_lit rather than the tempered control, and q_lit rather than the
+  raw base world prior. Under *some* the latter two nearly coincide on the cell of *all*. §4.2 judges
+  its H1 against the elicited prior instead (B15).
 
 ### B2. The criterion is the conjunction of two conditions
 - Status: Superseded in part by B10 (2026-09-14): the two conditions stand as defined; the notebooks take no position that their conjunction is what counts
@@ -917,6 +964,31 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Depends on it: B7, B8, B11, B12; Text cell 4's paragraph; outline §3.6 ("the mode is shared, read
   over ζ").
 - Evidence: `agent/audits/2026-09-23-mode-coordinate/` (output.txt, z_dependence_output.txt).
+
+### B14. §4.1's hypothesis is global and concerns implicature; strengthening is an additional, directional finding
+- Status: Settled 2026-09-30
+- Decided by: the **user** (Q44, Q51; R2-70, R2-77, R2-79)
+- Decision: H1 states the architecture's claim over its whole domain. Wherever the lexical entries
+  hold against the base world prior, above the override threshold (nbtc 6, Eq. 40), the settled mode
+  under *some* lies outside the cell of *all*; this is the mode position criterion. One counterexample
+  refutes it, since the model is deterministic. The signature of strengthening, the mode shift
+  criterion, is reported beside H1 as a directional prediction, not as a second hypothesis.
+- Evidence: Code Cell A, `h1_domain_report`. H1 holds over its 50-cell domain at Z = 6 once the grid
+  resolves the cell boundary (K ≥ 201); at K = 101, (256, 2048) is a one-node resolution effect. From
+  Z = 7 it fails over most of the domain (16, 8 and 5 cells at Z = 7, 8 and 10). What moves the mode is
+  the utility field's re-projection, not θ_u's growth (R2-88; see I6).
+
+### B15. §4.2's hypothesis: extreme-favouring, judged on the literal listener against the elicited prior
+- Status: Settled 2026-09-30
+- Decided by: the **user** (Q45, Q55; R2-71, R2-80)
+- Decision:
+  - "Extreme-favouring" is this paper's term: movement toward the upper extreme, in the adjective's own
+    orientation, relative to the elicited prior. Xiang et al.'s own term is "endpoint-oriented", which
+    they apply to thresholds.
+  - H1 is judged on q_lit, a qualitative decision, in every condition and at every n of the ladder.
+  - Conjectures I and II (formerly H1 and H2, R2-78) motivate the set-up and are not tested.
+- Evidence: Code Cell F, block F.8. H1 holds in all four conditions at every n. This is apparent without
+  simulation, since q_lit reweights the prior away from a low-end region.
 
 ### B10. The notebooks report the conditions and take no position on what counts as strengthening
 - Status: Settled
@@ -1174,6 +1246,11 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     "neither".)
 - Depends on it: every site of `agent/history.md` §8 §2; printed lines of Code Cells
   2, 2b and 4 and of E2, E2b; decisions B2, B8 keep their historical wording.
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.3–16.5, R2-68, R2-69; S4-T1).** "q criteria" became **mass criteria**:
+  the mass shift criterion, the mass position criterion and the mass conjunction. This holds in the
+  outline, the notebook's markdown and comments, and, since 45fea0e, its printed labels. "Peak"
+  became **mode**, or "global maximum" or "local maximum" where it is not the field's mode. No
+  criterion or conjunction is named bare (S4-4).
 
 ### C8. "Control" names a manipulation of the model; an algebraic one is a counterfactual manipulation
 - Status: Settled
@@ -1331,6 +1408,10 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Decided by: user (2026-09-13)
 - A number computed off-notebook, or only by a script recorded in a change record, does not count
   as sourced. Supersedes the allowance of I8.
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.19, R2-96; the user).** Exception: a number computed from another source's
+  data (Degen et al.'s repository, in §1.3) is not printed by the notebook. The prose cites the source,
+  and a committed audit script computes the number (`agent/audits/2026-09-30-degen-priors/`). Recorded
+  in `agent/agent.md` §3.3.
 
 ### C5. Reader-facing text
 - Decided by: not recorded (set 2026-09-07); punctuation 2026-09-08; spacing and numbering chosen by
@@ -1534,6 +1615,11 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     with K = 801 in 30 to 32 of its 32 statuses per rung, although the all-region holds 26 nodes
     at n = 10 and 1 at n = 201; holding 21 nodes in it would need K = 39747 at n = 201, which is
     why the proposal is joint. The constants stay as this entry states them.
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.7, §16.13; R2-79, R2-88).** Z = 6 is not a safe constant for §4.1's
+  global H1, which holds over its domain only at Z ≤ 6. At Z = 6 it needs K ≥ 201 for one cell. The
+  mode moves through the utility field's re-projection on the wider grid. At Z = 7 that is the basis's
+  re-orthonormalization; from Z = 8 the wider domain enters the projection as well. θ_u*'s growth plays
+  no part. Printed by Code Cell A (`h1_domain_report`); stated in outline §§4.1.0 and 4.1.3.
 
 ### I7. Appendix E's E2 mirrors main's Code Cell 2, verified by E3
 - Status: Settled
@@ -2331,6 +2417,12 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   the model) are the two that reach back into this entry. **Both are now answered** (same record, §8): Λ is
   fitted for H1 and nowhere else, and *t* does not enter — the relative class is not modelled, so
   H2's open-scale half is stated and left untested (**O14**).
+- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.7–16.18; R2-78, R2-80 to R2-94).** H1 and H2 are renamed **Conjectures I and
+  II** in nb appdx. F and outline §4.2 (§5 under T5-4). They motivate the set-up and are not tested.
+  - n is now swept with Λ (A23), so Conjecture I's variable varies across runs, though not within one.
+  - The maximum class fixes neither n nor Λ from above.
+  - The minimum class's full-network fit lies at n = 4, the ladder's end, with Λ = 23.11.
+  - No position is taken on the conjecture; §5.2's reading of it is carried as T5-8.
 
 ### O14. Are the two endpoints symmetric, or does the 1 boundary belong to another level?
 - Status: **Addressed 2026-09-21** (user), in the same sense as O13: the treatment is settled and
