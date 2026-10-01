@@ -4910,8 +4910,10 @@ says; §4.2.1 already states it as future work.
   the judgement the paper should make, or should §5.2 state the numbers and make no causal judgement?
 - **Q70. "of the four located coordinates of the full network, only the minimum class's \(\Lambda\) is
   interior".** This is the agent's count from §4.2.2 (maximum: \(n\) flat, \(\Lambda\) band at the edge;
-  minimum: \(n\) at the ladder's end, \(\Lambda\) interior). To be checked against block F.3's labels when
-  the text is applied.
+  minimum: \(n\) at the ladder's end, \(\Lambda\) interior). *Checked 2026-09-30 against block F.3's labels: correct for the full network
+  (maximum: \(n\) flat, \(\Lambda\) band at the edge; minimum: \(n\) at the ladder's end, \(\Lambda\) interior). The
+  literal listener's \(n\) in the minimum class is also interior (9, band 9 to 11), which the sentence does
+  not cover. Closed; no ruling needed.*
 - **Q71. The O-corner sentence** says the reflection "leaves the architecture unchanged". Side quest O9
   found the reflection exact with \(\mu_u\) the one asymmetry. Keep the sentence as it is (it was placed by
   S3-7), or add "apart from \(\mu_u\)"?
