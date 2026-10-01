@@ -4937,3 +4937,87 @@ says; §4.2.1 already states it as future work.
 > I have a vague idea about what I want to say, but I am not fluent in topology enough to articulate clearly, so I will need your aid on that. My rough idea is that, given we know the both the truth-conditional ({0,1} and {1,0}) and the scale([0,1] and [1,0]) are homeomorphic by complementation, we can locate the observed asymmetry to a structure that is not preserved by the homeomorphism.
 
 The agent's articulation is given in the conversation and is not yet a specification.
+
+### 17.5 The new §5.1 specified (2026-09-30; not applied)
+
+**The user's instruction (verbatim).**
+
+> include both framings; list the candidates, take no position in section 5.1.  My understanding is that a model only needs one to predict the asymmetry, but nothing stop a model from having both.In section 5.2(the current section 5.1), we introduce the alternatives level proposal and identify it as one resolution to the asymmetry mentioned in 5.1.
+
+**Tasks.**
+- **S5-11.** The new §5.1, as proposed below.
+- **S5-12.** Renumbering: the present §§5.1–5.7 become §§5.2–5.8. Every pointer into §5 in the outline
+  is moved with them (among them §4.2.2's "(§5.2)", §4.2.6's "taken up as a conjecture in §5.2", and
+  §0's "(see §5.5)"), and so are the task labels of §§17.0–17.3.
+- **S5-13.** The alternatives-level section (the present §5.1, to be §5.2) is introduced as one
+  resolution of §5.1's asymmetry. Specified with that section's block.
+- **T5-7 is absorbed by S5-11.** The conjecture that the asymmetry arises at the flip, and the
+  \(\theta_L\)/\(\theta_A\) separation as a candidate, are now the new §5.1's argument and its second
+  candidate. §17.3's sixth bullet shrinks to one sentence pointing to §§5.1–5.2.
+- **The O-corner sentence** moves from the scale-class section to the new §5.1, where the symmetry is
+  stated. Q71 moves with it.
+
+**Terms the proposed text fixes.**
+- *Negation*, \(\neg\): the map on truth values exchanging 0 and 1.
+- *Reflection*, \(R\): \(s\mapsto1-s\) on the scale.
+- *The flip*: the map on entries, \(\chi\mapsto\neg\circ\chi\circ R\). §4.2.6 already uses the word
+  this way.
+- "Complementation" is not used for any of the three, because it would name all of them.
+
+**Proposed text.**
+
+> ## 5.1 The antonym asymmetry and what the flip preserves
+>
+> - **Two reversals.** The truth values and the scale each have a reversal. On \(\{0,1\}\) it is negation, \(\neg\), which exchanges 0 and 1. On \([0,1]\) it is the reflection \(R\colon s\mapsto1-s\). \(\{0,1\}\) is the two-element Boolean algebra, and negation is the one map that carries it onto its dual, in which conjunction and disjunction change places, as do 0 and 1 (Givant & Halmos, 2009). The scale is not a Boolean algebra: it is a chain in which only 0 and 1 have complements. Many maps reverse its order, and \(R\) is the one among them that also preserves distances and midpoints. Each reversal is a homeomorphism, a map continuous in both directions, provided that every set of truth values counts as open.
+> - **The flip.** A lexical entry assigns a truth value to each degree, so it is a map \(\chi\) from the scale to the truth values. The flip sends \(\chi\) to \(\neg\circ\chi\circ R\): reverse the scale, then negate. In the architecture, a minimum adjective's entry is its maximum antonym's entry, flipped, at every \(n\) (§4.2.1).
+> - **The architecture is symmetric under the flip.** The grid and its measure are unchanged by \(R\), the two columns of the utility basis have definite parity (nb appdx. C), one \(\theta_L\) fixes both endpoints, and a minimum item's elicited prior is its antonym's reversed (§4.2.6). A minimum item is therefore its antonym's item, reflected, under the complementary entry. One consequence is that the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\). Two things are not mirrored. One is \(\mu_u\), the terminating prior, whose sign does not reach the belief here (§4.2.5). The other is the pair \((n,\Lambda)\) fitted per class, which belongs to the comparison and not to the architecture (§4.2.2).
+> - **The argument.** Whatever a model computes from structure the flip preserves, it computes for a flipped item as the flip of what it computes for the original. A model symmetric under the flip therefore cannot treat a maximum adjective and its minimum antonym differently, except in ways the flip itself carries over. An asymmetry observed between the two is thereby located: it rests on some structure the flip does not preserve. That the flip is a homeomorphism says little by itself, because a homeomorphism preserves only which sets are open. The argument's force comes from how much more \(R\) preserves: distance, midpoints, uniform measure, and the order up to a consistent reversal. Few structures are left to look at.
+> - **Which asymmetry.** §4.2 found two.
+>   - The minimum class's posterior departs from its own truth judgements, and the maximum class's does not (§4.2.6). This asymmetry does not require a broken symmetry. The flip does not preserve the size of a truth region: it sends a region of measure \(m\) to one of measure \(1-m\). A maximum adjective keeps the endpoint's cell, and literal conditioning leaves nothing further to settle. Its flip keeps everything but one cell. The architecture, whose flip is exact, produces the direction of this asymmetry (§§4.2.4–4.2.5).
+>   - The truth regions of a maximum adjective and its minimum antonym are not complementary: some images are judged neither (§4.2.1). A model symmetric under the flip cannot produce this. It is the asymmetry the argument locates.
+> - **First candidate: truth and falsity are not interchangeable.** Negation is a homeomorphism only if truth and falsity are treated alike. Suppose instead that only truth can be affirmed on finite evidence, so that \(\{\text{true}\}\) is an open set of truth values and \(\{\text{false}\}\) is not (Vickers, 1989 **[verify]**). A continuous entry then has an open truth region, and negation is not continuous, because the complement of an open region is closed. What can be affirmed as the negation of a region is the interior of its complement, and a region and that interior together omit the boundary between them. On a continuous scale, a maximum adjective, true at the endpoint alone, has a closed truth region with no interior, and its minimum antonym, true everywhere else, has an open one: the two are regions of different kinds. At a finite resolution the endpoint's region has a width, and so does the boundary that belongs to neither adjective. The architecture's grid makes every cell both open and closed. That erases the distinction, which is why its flip is exact.
+> - **Second candidate: the two cuts are not mirror images.** \(R\) sends a cut at \(t\) to a cut at \(1-t\). With one \(\theta_L\), a maximum adjective's cut and its minimum antonym's are reflections of each other, so on one physical scale they are the same cut seen from its two sides. If the two cuts are fixed separately they need not coincide, and the degrees between them belong to neither adjective. This candidate changes nothing about truth values.
+> - **How the candidates relate.** Either suffices for a gap between antonyms. The first places the gap at the boundary and gives it the width of the resolution. The second gives it whatever width separates the cuts. Nothing prevents a model from having both: two separate cuts are two open regions with a region of positive width between them.
+> - **What the data add.** The gap comes from the minimum adjective, whose judged truth falls off toward the shared endpoint, while the maximum adjective is judged true at the endpoint image only. The gap spans several positions and is wider under artefacts (§4.2.1). Neither candidate predicts its width. *Full* and *empty*, both maximum-standard, are related by \(R\) alone, without negation, and they lie near the contraries the architecture predicts (§4.2.1). Every minimum adjective in the data has a maximum antonym on the same images, so the data cannot separate the flip from the minimum standard (§4.2.6).
+> - **No position is taken** between the candidates. §5.2 introduces an alternatives level and identifies it as one resolution of the asymmetry.
+
+**Status of each claim.**
+- *Standard mathematics, no simulation needed:* negation as the isomorphism of the two-element Boolean
+  algebra onto its dual; the unit interval as a chain with only 0 and 1 complemented; \(R\) as the one
+  order-reversing map that is also an isometry; continuous maps into the two-point space with only
+  \(\{\text{true}\}\) open being exactly the indicators of open sets; an open set and the interior of
+  its complement omitting exactly the boundary.
+- *The architecture's symmetry:* the entries' flip is printed (block F.12 (a)); the mirrored priors are
+  printed (block F.13 (a)); the sign of \(\theta_u^\ast\) not reaching the belief is printed (block F.10
+  (c)). The basis columns' parity is decision O9's finding 1 (\(Rb_1=-b_1\), \(Rb_2=+b_2\)); its pointer
+  to nb appdx. C is to be checked at application. O9's \(7.11\times10^{-15}\) is class (e) and is not
+  quoted.
+- *"The architecture produces the direction of this asymmetry":* §4.2.5's displacements (block F.10
+  (d)).
+- *The data sentences:* §4.2.1's sums and block F.12 (c).
+
+**New citation.** Vickers, S. (1989). *Topology via logic*. Cambridge University Press. It is the
+agent's candidate for the reading of open sets as affirmable properties, from the agent's knowledge of
+the literature and not checked against the source. Under §1.6 it enters the outline with **[verify]**
+visible and enters the reference list only after the check. Givant and Halmos (2009) is already in the
+list (the duality principle; the page is to be found at application).
+
+**For the alternatives-level block (S5-13), the agent's observation.** The present §5.1 already says
+that at one log-odds unit per level "complementation becomes an affine, order-reversing map
+\(x\mapsto c-x\)", and lists "the reference point of the affine involution on the restricted domain" as
+the first element that remains to be derived. In the log-odds coordinate \(R\) is \(\zeta\mapsto-\zeta\),
+the case \(c=0\). An involution with \(c\ne0\) is a reflection about a point other than the scale's
+midpoint, so the cut it produces is not \(R\)'s image of the original cut: this is the second candidate.
+The alternatives level's unspecified reference point is therefore the place where its resolution of the
+asymmetry would be fixed. To be confirmed by the user before it is written into S5-13.
+
+**Questions.**
+- **Q72. The user's understanding, made precise.** "A model only needs one to predict the asymmetry":
+  the second candidate alone gives a gap of any width. The first alone gives a gap at the boundary whose
+  width is the resolution's; on a continuous scale that is a single point. The draft says so under *How
+  the candidates relate*. Is that the statement the paper should make?
+- **Q73. The title.** "The antonym asymmetry and what the flip preserves", or another?
+- **Q74. The citation** of Vickers (1989) for the first candidate: accept it as a **[verify]** entry, or
+  state the first candidate without a citation?
+- **Q71, restated.** The O-corner sentence now sits in the symmetry bullet, beside the sentence that
+  \(\mu_u\) is not mirrored. That answers Q71 without a separate clause, if the user agrees.
