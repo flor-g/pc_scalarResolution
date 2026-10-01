@@ -1511,6 +1511,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-123 | 2026-10-01 | What separates *not all* from a minimum adjective is the type, not an observation at zero: an entry of the type of quantification requires a settled literal reading to be lexicalized; an adjective does not. §17.41's sentence on the minimum adjective is withdrawn; §17.26 amended in place | §17.42 |
 | R2-124 | 2026-10-01 | The pointer from Conjecture IV's open point to Conjecture I is kept. Chierchia (2010) is read for comparison; five points of comparison found, none specified (Q106) | §17.43 |
 | R2-125 | 2026-10-01 | Conjecture I is taken from Chierchia (2010) and cites it where it is stated (S5-34). Of §17.43's candidates: (b) the counting precedent is a footnote to Conjecture IV's open point; (c) is not carried; (d) supervaluation is a footnote in §5.0 (S5-35) | §17.44 |
+| R2-126 | 2026-10-01 | Conjecture I's citation is worded "Atomicity here follows the definition by Chierchia (2010, pp. 120–122)"; §17.44's draft amended in place | §17.45 |
 
 ---
 
@@ -7786,13 +7787,13 @@ taken from Chierchia?
 **Task S5-34: Conjecture I cites its source.** Three places.
 - *§5.2*, the opening of the Conjecture I bullet (replaces S5-31's):
 
-> - **Conjecture I.** Conjecture I holds that predicates with unstable atomicity have weaker lexical strength. Its notion of atomicity is taken from Chierchia (2010, pp. 120–122), for whom a property's atoms are stable when they are its atoms in every precisification of the context, and unstable otherwise. In the architecture's quantities, atomicity is \(n\), the number of atoms a predicate resolves (§3.3), and lexical strength is \(\Lambda\). No position is taken on it. …
+> - **Conjecture I.** Conjecture I holds that predicates with unstable atomicity have weaker lexical strength. Atomicity here follows the definition by Chierchia (2010, pp. 120–122): a property's atoms are stable when they are its atoms in every precisification of the context, and unstable otherwise. In the architecture's quantities, the atoms a predicate resolves number \(n\) (§3.3), and lexical strength is \(\Lambda\). No position is taken on it. …
 
 - *§4.2.1*, the clause in *Why \(n\) and \(\Lambda\) are swept* (replaces S5-30's): "Conjecture I, that
   predicates with unstable atomicity (Chierchia, 2010) have weaker lexical strength (§5.2), is a claim about
   \(n\) and \(\Lambda\) together, …".
-- *`main.ipynb`*, appendix F §1 (extends S5-32): the Conjecture I paragraph gains "The notion of unstable
-  atomicity is Chierchia's (2010)", and the notebook's References cell gains the entry. Prose only.
+- *`main.ipynb`*, appendix F §1 (extends S5-32): the Conjecture I paragraph gains "Atomicity here follows
+  the definition by Chierchia (2010)", and the notebook's References cell gains the entry. Prose only.
 
 **What the citation is made to carry.** The agent read pp. 99–101 and 116–124. Stable and unstable
 atomicity are defined there. "Weaker lexical strength" was not found on those pages, and lexical strength,
@@ -7819,3 +7820,15 @@ copy: "Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synt
 https://doi.org/10.1007/s11229-009-9686-6". No issue number is printed on the copy.
 
 **Q106 is closed.**
+
+### 17.45 The wording of Conjecture I's citation (the user, 2026-10-01; §17.44's draft amended)
+
+> For conjecture I, say "atmoicity here follows the definition by Chierchia...""
+
+**Ruling (R2-126).** The sentence reads "Atomicity here follows the definition by Chierchia (2010,
+pp. 120–122): …". §17.44's draft for §5.2 is amended in place, and the notebook's sentence takes the same
+wording. "Its notion of atomicity is taken from Chierchia" is withdrawn.
+
+**One change beside it.** The draft's next sentence said "atomicity is \(n\), the number of atoms a
+predicate resolves". Beside a definition on which atomicity is a matter of which atoms are stable, that
+read as a second definition. It now says "the atoms a predicate resolves number \(n\)".
