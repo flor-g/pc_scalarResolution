@@ -1508,6 +1508,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-120 | 2026-10-01 | Conjecture II takes §17.34's wording: in its own ordering an adjective of any class is true from a cut up to the top, the form [θ_A, θ_L] of a flipped *some*; the cut lies just above zero (minimum), in the interior, probably as *most* (relative), at one, coinciding with *all* (maximum); on a shared scale the minimum adjective has the form of a flipped *some* and its maximum antonym that of *some*. Relocation to Section 5 under consideration | §17.35 |
 | R2-121 | 2026-10-01 | Q103: the map §4.2 ran is the case of Conjecture II in which each class's cut rests on a lexical cut. Q105: Conjecture II is stated without figures. Notebook appendix F: not 'the data show' but 'what the data also suggest'. The split of §17.35 (map as a stipulation in §4.2.1; conjectures in Section 5) is the specification | §17.36 |
 | R2-122 | 2026-10-01 | The O corner enters Section 5 as a conjecture (Conjecture IV, §5.1): an entry whose literal reading requires the alternative cut to rest on zero is not lexicalized; *some* reaches its literal reading at +θ_L, *not all* would need −θ_L. What remains to be derived for it is stated with it | §17.41 |
+| R2-123 | 2026-10-01 | What separates *not all* from a minimum adjective is the type, not an observation at zero: an entry of the type of quantification requires a settled literal reading to be lexicalized; an adjective does not. §17.41's sentence on the minimum adjective is withdrawn; §17.26 amended in place | §17.42 |
 
 ---
 
@@ -6644,8 +6645,8 @@ not ruled or drafted above, except the four points listed under *Changes made in
 this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
 contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; by §17.30 (R2-116): the upper cut
 is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17.32 (R2-118): a minimum adjective is true on
-\([\theta_A,\theta_L]\); by §17.36 (R2-121): Conjecture II heads the conjecture subsection; and by §17.41 (R2-122): a conjecture on
-the O corner is added.
+\([\theta_A,\theta_L]\); by §17.36 (R2-121): Conjecture II heads the conjecture subsection; by §17.41 (R2-122): a conjecture on
+the O corner is added; and by §17.42 (R2-123): what separates *not all* from a minimum adjective is the type.
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6730,11 +6731,12 @@ the O corner is added.
 >
 > - **The gap.** Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013 **[verify]**).
 > - **What the corner is here.** *Not all* is the reflection of *some*, and the kernel of *all* (§5.0). *Some* is resolved as \([-\theta_L,\theta_A]\), with the lexical cut at the zero end and the alternative cut, inclusive, towards one. Its reflection is \([\theta_A,\theta_L]\): the lexical cut at the *all* end, and the alternative cut towards zero. That is the form of a minimum adjective (Conjecture II). In the present architecture the two are equally representable (§5.0), so the gap is not produced by it.
-> - **Conjecture IV.** *Some* and *not all* differ in what their literal readings require. *Some* admits *all* when \(\theta_A\) sits at \(+\theta_L\), and the cut can sit there. *Not all* admits *none* only when \(\theta_A\) sits at \(-\theta_L\). If the alternative cut hovers near zero without resting on it, as conjectured above, *some* can reach its literal reading and *not all* cannot reach its own. The conjecture is that an entry whose literal reading requires the cut to rest on zero is not lexicalized. A minimum adjective has the form of *not all* without that requirement: it is not judged true at its zero (§4.2.1), so its cut never has to rest there.
+> - **Conjecture IV.** *Some* and *not all* differ in what their literal readings require. *Some* admits *all* when \(\theta_A\) sits at \(+\theta_L\), and the cut can sit there. *Not all* admits *none* only when \(\theta_A\) sits at \(-\theta_L\). If the alternative cut hovers near zero without resting on it, as conjectured above, the literal reading of *some* can be settled and that of *not all* cannot. The conjecture is that an entry of the type of a quantifier requires a settled literal reading to be lexicalized, and that an adjective does not. A minimum adjective has the form of *not all*, and its cut hovers in the same way. Being an adjective, it is lexicalized all the same.
 > - **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013 **[verify]**). That takes as given which corners are the negative ones. On Conjecture IV the choice of *some* over the O corner would follow from the asymmetry between zero and one.
 > - **What remains to be derived for it.**
 >   - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\). This is the dynamics of the alternative cut, which are not derived (item 7 below).
->   - What it is for an entry to be lexicalized. In the present architecture the inventory is stipulated and the lexical level is clamped (§3.3), so nothing in it says which entries a lexicon holds. The conjecture needs an account of how an entry is acquired, in which an entry that cannot reach its literal reading fails to be acquired.
+>   - Why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture does not distinguish the two types: under Conjecture II a quantifier and an adjective take entries of one form on a scale. Conjecture I, on which predicates with unstable atomicity have weaker lexical strength (§5.2), may bear on the difference; the link is not derived.
+>   - What it is for an entry to be lexicalized. In the present architecture the inventory is stipulated and the lexical level is clamped (§3.3), so nothing in it says which entries a lexicon holds. The conjecture needs an account of how an entry is acquired, in which a quantifier whose literal reading cannot be settled fails to be acquired.
 >   - A criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.0 takes zero to be the absence of the substance the scale measures; what fixes the substance is not specified.
 >   - Why the complex form *not all* is available while a single word is not.
 >   - Whether the conjecture carries over to the connectives and the modal verbs, which have the same gap and are not scales of degrees in the architecture.
@@ -7646,3 +7648,37 @@ Horn's account; what remains to be derived for it.
 **Also affected, at application.** The applied §5.2 has the O-corner sentence ("In the present
 implementation the reflected O corner …"). §17.8 already moves it to §5.0, where it now carries the
 pointer.
+
+### 17.42 What separates *not all* from a minimum adjective is the type (the user, 2026-10-01; §17.26 amended)
+
+> I have an objection. You claimed that minimum-class adjective does not have the same requirement because it is evaluated to be true at its scale's zero. But the same can be said of not all. My understanding is that notall is problematic because it has the type quantification and thus requires a settle literal reading to be lexicalized. Adjectives, in contrast, do not require a settled literal reading.
+
+**What the agent had written, and why it fails.** §17.41's Conjecture IV separated the minimum adjective
+from *not all* by an observation: the adjective "is not judged true at its zero, so its cut never has to
+rest there". The user's objection holds. The same can be said of *not all*, which in use is not taken to
+be true of *none* either. And within the proposal the two cases are one: by R2-118 the minimum
+adjective's cut at its zero end is the alternative cut, exactly as the cut of *not all* towards *none* is.
+Neither excludes its zero by a lexical cut, so the observation cannot separate them. The sentence is
+withdrawn.
+
+**Ruling (R2-123).** *Not all* is problematic because it has the type of quantification, and an entry of
+that type requires a settled literal reading to be lexicalized. An adjective does not require a settled
+literal reading.
+
+**Changes to §17.26, made in place.**
+- *Conjecture IV* now ends: "… the literal reading of *some* can be settled and that of *not all* cannot.
+  The conjecture is that an entry of the type of a quantifier requires a settled literal reading to be
+  lexicalized, and that an adjective does not. A minimum adjective has the form of *not all*, and its cut
+  hovers in the same way. Being an adjective, it is lexicalized all the same."
+- *What remains to be derived for it* gains a point, placed second: "Why an entry of the type of a
+  quantifier requires a settled literal reading and an adjective does not. The architecture does not
+  distinguish the two types: under Conjecture II a quantifier and an adjective take entries of one form on
+  a scale. Conjecture I, on which predicates with unstable atomicity have weaker lexical strength (§5.2),
+  may bear on the difference; the link is not derived."
+- The point on lexicalization now ends "in which a quantifier whose literal reading cannot be settled
+  fails to be acquired".
+
+**One sentence in that text is the agent's and not the user's.** The pointer to Conjecture I. Its ground:
+the user said in §17.39 that a lexicalized O corner would behave like a minimum adjective "except with
+harder lexical strength", and Conjecture I ties weaker lexical strength to unstable atomicity, which §4.2.1
+attributes to gradable adjectives. To be struck if the user does not want the link suggested.
