@@ -7353,3 +7353,56 @@ removed in both places when the user says so; until then both carry it.
 **Status.** §§5.0, 5.1 and 5.2 and the Section 4 changes are fully specified: §17.26 (as amended), §17.8
 with S5-31, and S5-30. The notebook's prose is S5-32. Nothing is applied. §§5.3–5.7 and Section 6 are not
 yet specified.
+
+### 17.37 Kennedy and McNally (2005) read in the user's copy (2026-10-01; S5-25 ready, not applied)
+
+> The Kennedy and MacNally 2005 paper is added.
+
+The user added `agent/literature/Kennedy-ScaleStructureDegree-2005.pdf` (the JSTOR copy, 38 pages with a
+cover sheet; untracked, as every file in that directory is). It supersedes the copy fetched for §17.21.
+
+**Record, from the cover sheet and the first page.** Christopher Kennedy and Louise McNally, "Scale
+Structure, Degree Modification, and the Semantics of Gradable Predicates", *Language*, Vol. 81, No. 2
+(June 2005), pp. 345–381. Linguistic Society of America. Stable URL `https://www.jstor.org/stable/4489896`.
+No DOI is printed on the copy, and none is entered until it is checked.
+
+**Every passage cited in this round, found on the page given.**
+- **p. 351.** Scales "have three crucial parameters, each of which must be specified in the lexical entry
+  of any particular gradable adjective: a set of degrees …; a dimension …; and an ordering relation".
+  Antonym pairs "make use of the same dimension and degrees … but express inverse ordering relations".
+  Example (15), the Sears Tower and the Empire State Building.
+- **p. 354.** (23), "A typology of scale structures": totally open, lower closed, upper closed, totally
+  closed. "if a cup is maximally full, then it is minimally empty". "we find pairs of antonyms that share
+  the same scale".
+- **p. 355.** (26a) "The pipe is fully ??bent/straight" (lower closed). (28a) "The room was 100%
+  full/empty" and (28b) "The flower was fully open/closed" (closed).
+- **p. 356.** (29) minimum standards: *awake*, *visible*, *open*, *bent*; "a nonzero level of awakeness".
+  (30) maximum standards: *full*, *flat*, *closed*, *straight*. Footnote 10: "what we are really classifying
+  are adjectives on a given interpretation or interpretations".
+- **p. 359.** (37a) "Your glass is empty". (39) "negation of one form entails the assertion of the other";
+  "a minimal positive degree corresponds to a maximal negative degree on the same scale".
+- **p. 361.** "gradable adjectives associated with totally open scales have relative standards; gradable
+  adjectives that use totally or partially closed scales have absolute standards".
+
+The page numbers agree with those given in §§17.21–17.36. Nothing cited from the paper needs correcting.
+
+**§2's row, checked claim by claim.** "A scale is a triple of a set of degrees, an ordering relation, and
+a dimension, and scales can differ in any of the three: *tall* and *short* share degrees and dimension and
+differ in ordering" (p. 351). "By whether the degrees have a minimum and a maximum, scales are totally
+open, lower closed, upper closed, or totally closed, represented as (0, 1), [0, 1), (0, 1] and [0, 1]"
+((23), p. 354). "Membership is lexical: the entry of a gradable adjective specifies its scale" (p. 351).
+All three are in the source as the row reports them.
+
+**Task S5-25, ready to apply.**
+- §2's row: "Kennedy and McNally (2005) [verify]; Kennedy (2007)" becomes "Kennedy and McNally (2005,
+  pp. 351, 354); Kennedy (2007)".
+- The new §4.2.1 bullet (S5-30) cites "(Kennedy & McNally, 2005, p. 356; Xiang et al., 2022, §1.1)", with
+  no mark. §5.0's lead bullet and footnote cite pp. 351 and 359, with no mark.
+- Reference list, a new entry, after Keller and Mrsic-Flogel and before Kennedy (2007): "Kennedy, C., &
+  McNally, L. (2005). Scale structure, degree modification, and the semantics of gradable predicates.
+  *Language, 81*(2), 345–381."
+- `main.ipynb` does not cite the paper, so its References cell is unchanged.
+
+**Still marked.** Rotstein and Winter (2004) was read in the authors' manuscript only, and keeps
+**[verify]** until the journal's pages are checked. Xiang et al. (2022) was read in the journal's PDF
+(§17.22) and is already in the list.
