@@ -1507,6 +1507,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-119 | 2026-10-01 | Q101: the flip is the difference at the alternatives level between *some*, [−θ_L, θ_A], and a minimum adjective, [θ_A, θ_L]. Conjecture II is to be revised: a minimum-class adjective is comparable to a flipped *some*, a maximum-class adjective to *some*, a relative adjective probably to *most* | §17.33 |
 | R2-120 | 2026-10-01 | Conjecture II takes §17.34's wording: in its own ordering an adjective of any class is true from a cut up to the top, the form [θ_A, θ_L] of a flipped *some*; the cut lies just above zero (minimum), in the interior, probably as *most* (relative), at one, coinciding with *all* (maximum); on a shared scale the minimum adjective has the form of a flipped *some* and its maximum antonym that of *some*. Relocation to Section 5 under consideration | §17.35 |
 | R2-121 | 2026-10-01 | Q103: the map §4.2 ran is the case of Conjecture II in which each class's cut rests on a lexical cut. Q105: Conjecture II is stated without figures. Notebook appendix F: not 'the data show' but 'what the data also suggest'. The split of §17.35 (map as a stipulation in §4.2.1; conjectures in Section 5) is the specification | §17.36 |
+| R2-122 | 2026-10-01 | The O corner enters Section 5 as a conjecture (Conjecture IV, §5.1): an entry whose literal reading requires the alternative cut to rest on zero is not lexicalized; *some* reaches its literal reading at +θ_L, *not all* would need −θ_L. What remains to be derived for it is stated with it | §17.41 |
 
 ---
 
@@ -6643,7 +6644,8 @@ not ruled or drafted above, except the four points listed under *Changes made in
 this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
 contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; by §17.30 (R2-116): the upper cut
 is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17.32 (R2-118): a minimum adjective is true on
-\([\theta_A,\theta_L]\); and by §17.36 (R2-121): Conjecture II heads the conjecture subsection.
+\([\theta_A,\theta_L]\); by §17.36 (R2-121): Conjecture II heads the conjecture subsection; and by §17.41 (R2-122): a conjecture on
+the O corner is added.
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6667,7 +6669,7 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17
 >   - The reflection \(R\) and the mirror image of a cut need the metric, which the architecture's grid supplies.
 > - **Two reversals.** The truth values and the scale each have a reversal. On \(\{0,1\}\) it is negation, \(\neg\), which exchanges 0 and 1. On \([0,1]\) it is the reflection \(R\colon s\mapsto1-s\). \(\{0,1\}\) is the two-element Boolean algebra. Its dual is the algebra in which conjunction and disjunction change places, as do 0 and 1, and negation is a dual isomorphism: it carries the algebra onto its dual (Givant & Halmos, 2009, pp. 20–22, 100). It is the only map that does, since the one other bijection of \(\{0,1\}\) is the identity. The scale is not a Boolean algebra: it is a chain in which only 0 and 1 have complements. Many maps reverse its order, and \(R\) is the one among them that also preserves distances and midpoints. Each reversal is a homeomorphism, a map continuous in both directions, provided that every set of truth values counts as open.
 > - **The flip.** A lexical entry assigns a truth value to each degree, so it is a map \(\chi\) from the scale to the truth values. The flip sends \(\chi\) to \(\neg\circ\chi\circ R\): reverse the scale, then negate. In the architecture, a minimum adjective's entry is its maximum antonym's entry, flipped, at every \(n\) (§4.2.1).
-> - **The architecture is symmetric under the flip.** The grid and its measure are unchanged by \(R\), the two columns of the utility basis have definite parity (nb appdx. C), one \(\theta_L\) fixes both endpoints, and a minimum item's elicited prior is its antonym's reversed (§4.2.6). A minimum item is therefore its antonym's item, reflected, under the kernel of its antonym's entry. On the shared scale the flip leaves negation alone, so in the architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints (§4.2.1), not a property of antonymy, and it is what Conjecture III denies. One consequence is that the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\). Two things are not mirrored. One is \(\mu_u\), the terminating prior, whose sign does not reach the belief here (§4.2.5). The other is the pair \((n,\Lambda)\) fitted per class, which belongs to the comparison and not to the architecture (§4.2.2).
+> - **The architecture is symmetric under the flip.** The grid and its measure are unchanged by \(R\), the two columns of the utility basis have definite parity (nb appdx. C), one \(\theta_L\) fixes both endpoints, and a minimum item's elicited prior is its antonym's reversed (§4.2.6). A minimum item is therefore its antonym's item, reflected, under the kernel of its antonym's entry. On the shared scale the flip leaves negation alone, so in the architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints (§4.2.1), not a property of antonymy, and it is what Conjecture III denies. One consequence is that the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\); why no language has a word for that corner is the subject of a conjecture in §5.1. Two things are not mirrored. One is \(\mu_u\), the terminating prior, whose sign does not reach the belief here (§4.2.5). The other is the pair \((n,\Lambda)\) fitted per class, which belongs to the comparison and not to the architecture (§4.2.2).
 > - **The argument.** Whatever a model computes from structure the flip preserves, it computes for a flipped item as the flip of what it computes for the original. A model symmetric under the flip therefore cannot treat a maximum adjective and its minimum antonym differently, except in ways the flip itself carries over. An asymmetry observed between the two is thereby located: it rests on some structure the flip does not preserve. That the flip is a homeomorphism says little by itself, because a homeomorphism preserves only which sets are open. The argument's force comes from how much more \(R\) preserves: distance, midpoints, uniform measure, and the order up to a consistent reversal. Few structures are left to look at.
 > - **Which asymmetry.** §4.2 found two.
 >   - The minimum class's posterior departs from its own truth judgements, and the maximum class's does not (§4.2.6). This asymmetry does not require a broken symmetry. The flip does not preserve the size of a truth region: it sends a region of measure \(m\) to one of measure \(1-m\). A maximum adjective keeps the endpoint's cell, and literal conditioning leaves nothing further to settle. Its flip keeps everything but one cell. The architecture, whose flip is exact, produces the direction of this asymmetry (§§4.2.4–4.2.5).
@@ -6724,6 +6726,19 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17
 > - **What is suspended.** Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability.
 > - **What it leaves open.** If the cut is such a state, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. The proposal is that at high lexical strength a crossing of either cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half of the proposal is derived (item 7 below).
 >
+> ### A conjecture on the O corner
+>
+> - **The gap.** Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013 **[verify]**).
+> - **What the corner is here.** *Not all* is the reflection of *some*, and the kernel of *all* (§5.0). *Some* is resolved as \([-\theta_L,\theta_A]\), with the lexical cut at the zero end and the alternative cut, inclusive, towards one. Its reflection is \([\theta_A,\theta_L]\): the lexical cut at the *all* end, and the alternative cut towards zero. That is the form of a minimum adjective (Conjecture II). In the present architecture the two are equally representable (§5.0), so the gap is not produced by it.
+> - **Conjecture IV.** *Some* and *not all* differ in what their literal readings require. *Some* admits *all* when \(\theta_A\) sits at \(+\theta_L\), and the cut can sit there. *Not all* admits *none* only when \(\theta_A\) sits at \(-\theta_L\). If the alternative cut hovers near zero without resting on it, as conjectured above, *some* can reach its literal reading and *not all* cannot reach its own. The conjecture is that an entry whose literal reading requires the cut to rest on zero is not lexicalized. A minimum adjective has the form of *not all* without that requirement: it is not judged true at its zero (§4.2.1), so its cut never has to rest there.
+> - **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013 **[verify]**). That takes as given which corners are the negative ones. On Conjecture IV the choice of *some* over the O corner would follow from the asymmetry between zero and one.
+> - **What remains to be derived for it.**
+>   - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\). This is the dynamics of the alternative cut, which are not derived (item 7 below).
+>   - What it is for an entry to be lexicalized. In the present architecture the inventory is stipulated and the lexical level is clamped (§3.3), so nothing in it says which entries a lexicon holds. The conjecture needs an account of how an entry is acquired, in which an entry that cannot reach its literal reading fails to be acquired.
+>   - A criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.0 takes zero to be the absence of the substance the scale measures; what fixes the substance is not specified.
+>   - Why the complex form *not all* is available while a single word is not.
+>   - Whether the conjecture carries over to the connectives and the modal verbs, which have the same gap and are not scales of degrees in the architecture.
+>
 > ### What the proposal answers about alternatives
 >
 > - §1.6 puts four questions to any account that uses an alternatives set. The proposal's answers:
@@ -6751,7 +6766,7 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17
 >   3. whether the alternatives level carries exclusion as the lexical level does, that is, whether the exclusion-coding argument re-anchors at the new level;
 >   4. the new error unit, variance, and proof that the composed maps remain affine and strictly concave;
 >   5. the terminating prior. With one utility dimension, \(\mu_u\) is a single real value. If the exposure ensemble is one complementary pair, the lexical term cancels from the aggregate drive (§4.2.5), so a learned gain exists only if both \(\mu_u\) and the base world prior's projection on the one column are nonzero; a nonzero \(\mu_u\) is not enough;
->   6. what the one utility dimension does in a cascade: on which domain its single column is defined, and which contrast it carries once the oppositions are carried by the alternatives levels' log-odds units. One column separates one complementary pair on one domain (nb appdx. C §2); how one column serves several domains is not established; and
+>   6. what the one utility dimension does in a cascade: on which domain its single column is defined, and which contrast it carries once the oppositions are carried by the alternatives levels' log-odds units. One column separates one complementary pair on one domain (nb appdx. C §2); how one column serves several domains is not established;
 >   7. the dynamics of the alternative cut \(\theta_A\), on which the conjecture above depends:
 >      - the term of the free energy that \(\theta_A\) enters, and what anchors it;
 >      - where \(\theta_A\) is placed relative to \(\theta_L\), in either of the two placements above;
@@ -6759,7 +6774,8 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17
 >      - whether \(\pm\theta_L\) bound it: the proposal is that a crossing of either is resisted at high lexical strength and possible at low lexical strength;
 >      - whether the utility level resists the solution in which \(\theta_A\) sits at \(-\theta_L\) and the resolved region is empty;
 >      - whether the involution of item 1 plays a part in breaking the symmetry of the flip (§5.0);
->      - whether the derived dynamics are what Vickers (1989) proposes about affirmability, that is, whether §5.0's two candidates are essentially one solution.
+>      - whether the derived dynamics are what Vickers (1989) proposes about affirmability, that is, whether §5.0's two candidates are essentially one solution; and
+>   8. for Conjecture IV, the points listed with it above.
 > - The alternatives level is therefore a specification with a proposed design, not an implemented result. No evaluation result depends on it.
 >
 > ### Status of the present gain
@@ -7594,3 +7610,39 @@ justified and is withdrawn.
 - Open on this candidate: the dynamics (item 7 of §5.1); a criterion for which end is zero; why complex
   forms such as *not all* are unproblematic. The E corner is not a difficulty here: *no* is the zero cell
   by a lexical cut and needs no alternative cut to rest anywhere.
+
+### 17.41 The O corner framed as a conjecture (the user, 2026-10-01; §17.26 amended, not applied)
+
+> Good. In section 5, frame this as conjecture and state what remains to be derived for this conjecture.
+
+**Ruling (R2-122).** The account of §17.40 enters Section 5 as a conjecture, with what remains to be derived
+for it stated.
+
+**Task S5-33.** §5.1 gains a subsection, *A conjecture on the O corner*, after *A conjecture on the
+alternative cut* and before *What the proposal answers about alternatives*. Its text is in §17.26, in
+place. Five bullets: the gap; what the corner is in the proposal; the conjecture; how it stands beside
+Horn's account; what remains to be derived for it.
+
+**Choices the agent made in drafting, each open to correction.**
+- *A number.* The conjecture is called Conjecture IV, after I (§5.2), II (§5.1) and III (§5.0).
+- *Placement.* §5.1 and not §5.0, because the conjecture uses \(\theta_A\). §5.0's sentence on the O corner
+  gains a pointer to it.
+- *The statement.* "An entry whose literal reading requires the cut to rest on zero is not lexicalized."
+  It is conditional on the conjecture on the alternative cut, and says so.
+- *No figure.* §17.40 cited 0.01 for the minimum adjective at its zero. The text says "is not judged true
+  at its zero (§4.2.1)" and quotes no number.
+- *What remains to be derived* has five points. Two were in §17.40 (the dynamics; a criterion for zero;
+  the complex form). Two are added: what lexicalization is in an architecture whose inventory is
+  stipulated and whose lexical level is clamped, and whether the conjecture carries over to connectives
+  and modal verbs. Item 8 of §5.1's list points to them.
+
+**Citations.**
+- Horn (1972) is in the reference list, and the generalization is cited "as reported by Katzir & Singh",
+  because Horn's text was not read.
+- Katzir and Singh (2013) is new and carries **[verify]**: the authors' manuscript of 24 April 2013 was
+  read (§17.40), and the published version, *Linguistics and Philosophy* 36, 1–29, was not. It joins
+  S5-16's list. The reference-list entry waits for the check.
+
+**Also affected, at application.** The applied §5.2 has the O-corner sentence ("In the present
+implementation the reflected O corner …"). §17.8 already moves it to §5.0, where it now carries the
+pointer.
