@@ -1492,6 +1492,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-104 | 2026-10-01 | Q80 confirmed. Q81/Q84: the precedent for locality as a bound on computation goes in a footnote to §5.1, referring to two lines of literature, syntax and cognitive science; whether to promote it to text in Section 2 is decided later (S5-15) | §§17.13–17.14 |
 | R2-105 | 2026-10-01 | The footnote also carries the probabilistic-inference line; it no longer says the cited senses of 'local' differ from Bogacz's, because the user's intuition is that several are the same sense or its predecessors; the concept of locality across these papers is examined later (S5-17) | §17.15 |
 | R2-106 | 2026-10-01 | No derivation of θ_A's dynamics: outside this paper's scope. §5 states the conjecture on θ_A as it is, with what remains to be derived listed explicitly. On affirmability the paper makes no causal claim and no claim of its absence; that could be established only after the dynamics are derived in full and compared with Vickers; the suspension is stated explicitly. The probe of §17.17 is not used in the paper | §17.18 |
+| R2-107 | 2026-10-01 | Zero and one in §5.0's title are the two endpoints of a scale: a minimum-class adjective is truer towards zero, a maximum-class adjective truer towards one; the agent's gloss (one endpoint taken as false and as true) is withdrawn. The point about Vickers is not whether affirmability causes the asymmetry but whether §5.0's two candidates are essentially the same solution; R2-106's sentence on a causal claim is replaced, the rest of R2-106 stands | §17.19 |
 
 ---
 
@@ -5923,3 +5924,85 @@ closing sentence, and the last bullet of §5.0 is extended.
 - **Q86.** Should the conjecture's text gloss "zero" and "one" (the shared endpoint as the place where the
   adjective is false, and as the place where it is true), or keep the two words as the user stated them?
 - **Q87.** Is the placement right: the conjecture as its own subsection of §5.1, after *Motivations*?
+
+### 17.19 Two corrections by the user: what zero and one are, and what is suspended about Vickers (2026-10-01; not applied)
+
+> Q86: that is not what I mean by zero and one in the 5.0 title. I meant it as the two endpoints of a scale. A minimum-class adjective is truer towards zero, and a maximum-class is truer towards one.
+> Secondly, the point about Vickers is not whether affirmability causes the asymmetry, but whether the two solutions pointed to in 5.0 are essentially the same solution.
+
+**What is withdrawn (R2-107).**
+- **The agent's gloss of zero and one.** §17.16's first and third assumptions (Q85) and §17.18's note read
+  zero and one as one physical endpoint taken twice: as the place where the adjective is false and as the
+  place where it is true. That is not the user's meaning. Zero and one are the two endpoints of a scale.
+  The asymmetry between zero and one is the asymmetry between the two classes: the minimum class is
+  truer towards zero and the maximum class truer towards one.
+- **The suspension as §17.18 drafted it.** S5-18's second bullet and S5-20's two sentences said that no
+  claim is made on whether non-affirmability causes the asymmetry. That is not the question. The question
+  is whether the two candidates of §5.0 are essentially the same solution. R2-106's sentence on a causal
+  claim is replaced accordingly; the rest of R2-106 stands (no derivation; the conjecture stated as it is;
+  what remains to be derived listed; the probe not used).
+
+**Task S5-21: §5.0 says what zero and one are.** A lead bullet, before *Two reversals*, in the user's
+words:
+
+> - **Zero and one.** Zero and one are the two endpoints of a scale. A minimum-class adjective is truer towards zero, and a maximum-class adjective truer towards one. The reflection \(R\) exchanges the two endpoints, so an asymmetry between the two classes is an asymmetry between zero and one.
+
+The third sentence is the agent's, and ties the title to the argument that follows. The second sentence
+is the user's and depends on Q88.
+
+**Task S5-18, redrafted** (replaces §17.18's text; the placement is still Q87).
+
+> ### A conjecture on the alternative cut
+>
+> - **The conjecture.** The alternative cut \(\theta_A\) is a state settled within the trial, and the non-affirmable character of zero may be realized in it: a \(\theta_A\) that hovers near zero without resting on it. The minimum class involves a flip and the maximum class does not (§5.0). On this conjecture, how \(\theta_A\) approaches zero may differ from how it approaches one, because zero cannot be affirmed.
+> - **What the conjecture connects.** §5.0 lists two candidates: that truth and falsity are not interchangeable, and that the two cuts are not mirror images. The conjecture has the first candidate's non-affirmability realized in the second candidate's cut.
+> - **What is suspended.** Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability.
+> - **What it leaves open.** If the conjecture holds, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved.
+
+*What the conjecture connects* is the agent's articulation of why the Vickers question arises from the
+conjecture; to be confirmed (Q89).
+
+**Task S5-19, amended.** Item 3 stands. Item 7's last sub-bullet is joined by one more:
+
+> 7. the dynamics of the alternative cut \(\theta_A\), on which the conjecture above depends:
+>    - the term of the free energy that \(\theta_A\) enters, and what anchors it;
+>    - where \(\theta_A\) is placed relative to \(\theta_L\), in either of the two placements above;
+>    - whether its approach to zero differs from its approach to one;
+>    - whether \(\pm\theta_L\) bound it, or it may cross them while it is being resolved;
+>    - whether the involution of item 1 plays a part in breaking the symmetry of the flip (§5.0);
+>    - whether the derived dynamics are what Vickers (1989) proposes about affirmability, that is, whether §5.0's two candidates are essentially one solution.
+
+**Task S5-20, redrafted** (replaces §17.18's two sentences).
+- The first candidate's bullet keeps §17.7's wording and gains no closing sentence.
+- *How the candidates relate* gains a closing sentence:
+
+> - **How the candidates relate.** Either suffices for a gap between antonyms. The first places the gap at the boundary and gives it the width of the resolution. The second gives it whatever width separates the cuts. Nothing prevents a model from having both: two separate cuts are two open regions with a region of positive width between them. Whether the two are essentially the same solution is left open (§5.1).
+
+- The last bullet:
+
+> - **No position is taken** between the candidates, and none on whether they are essentially one solution. §5.1 introduces an alternatives level, identifies it as one resolution of the asymmetry, and states a conjecture that connects the two candidates.
+
+**A point the correction raises (Q88).** "A minimum-class adjective is truer towards zero" can be read on
+two scales, and the paper's present wording fits only one of them.
+- *Reading A, one scale for an antonym pair.* Take *bent* and *straight* on the scale of straightness.
+  One is the perfectly straight end, where *straight* is true. *Bent* is true everywhere else, and is
+  judged truer the nearer the image lies to zero. Zero and one are opposite ends of one physical scale.
+  This is the literal reading of the user's sentence, and it is what the judgements show: the maximum
+  class's mean judgements rise to 1.00 at one, and the minimum class's rise towards zero (block F.12 (c),
+  read on the pair's scale).
+- *Reading B, each adjective on its own scale.* Zero is the adjective's own lowest degree. *Bent*'s
+  standard lies at its zero (no bend) and *straight*'s at its one. For a pair, *bent*'s zero and
+  *straight*'s one are the same image.
+- §4.2.6, as applied, orders positions on reading B: "its degree zero is the image at which its antonym is
+  maximal", and under Conjecture II "a minimum adjective's truth region is everything but its own zero
+  point". On reading A that image is one, not zero, and §4.2.6's two uses of "zero" would be reworded so
+  that the word means one thing throughout Sections 4 and 5.
+- The conjecture's text depends on the reading too. On A, a \(\theta_A\) near zero lies at the end away
+  from the pair's shared endpoint. On B it lies just above the image of no bend. §17.16's remark "exact
+  zero cannot be affirmed", and its link to the cell of the count 0, assumed B.
+
+**Questions.**
+- **Q88.** Reading A or reading B?
+- **Q89.** Is *What the conjecture connects* the right statement of why the Vickers question arises, or
+  should the conjecture and the suspension stand without it?
+- **Q87** stays open.
