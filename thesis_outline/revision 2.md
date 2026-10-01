@@ -1503,6 +1503,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-115 | 2026-10-01 | No readmission holds at high lexical strength, where the framing denies a crossing of −θ_L; at soft lexical strength a crossing may still happen. Answers Q100; §17.26 amended in place | §17.28 |
 | R2-116 | 2026-10-01 | Q99: the upper bound is answered as the lower. The proposal is that at high lexical strength a crossing of either lexical cut is resisted, and at low lexical strength it is possible; the bound stays ±θ_L. §17.26 amended in place | §17.30 |
 | R2-117 | 2026-10-01 | θ_A is inclusive: the resolved region contains the degree at which the cut sits, so at +θ_L it admits the *all* reading. §17.30's consequence (all excluded at high lexical strength) is withdrawn; the user's [−θ_L, θ_L] is restored; §17.26 amended in place | §17.31 |
+| R2-118 | 2026-10-01 | The point of the flip: a minimum adjective is evaluated as true on [θ_A, θ_L], the alternative cut at its zero end and the lexical cut at the other. It had not been framed so; §17.26's conjecture bullet, first placement and *some* bullet are amended in place | §17.32 |
 
 ---
 
@@ -6638,7 +6639,8 @@ This section collects what §§17.5–17.25 specify into one text for each secti
 not ruled or drafted above, except the four points listed under *Changes made in consolidating*. Where
 this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
 contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; by §17.30 (R2-116): the upper cut
-is treated as the lower; and by §17.31 (R2-117): \(\theta_A\) is inclusive.
+is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; and by §17.32 (R2-118): a minimum adjective is true on
+\([\theta_A,\theta_L]\).
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6684,7 +6686,7 @@ is treated as the lower; and by §17.31 (R2-117): \(\theta_A\) is inclusive.
 > - **The design.** Replace the flat three-member inventory with a cascade of complementary pairs. Each level holds a pair, and only a pair, of entries, each the kernel of the other (§3.4). Each level then contains one opposition, and the utility level requires one dimension, \(m=1\).
 > - **Binarity: two examples.** An alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. The set is binary by construction. What varies is how \(\neg u'\) is solved.
 >   - *Mary came.* This is not a case of scalar resolution. It shows that a compound expression admits several solutions. With negation on the predicate, the alternative is *Mary did not come*, or *Mary left*. With negation on the subject, it is *someone else came*. With negation on both, it is *someone else did not come*. Each solution is still a single alternative.
->   - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\), the upper end of the resolved region. The cut is inclusive: the region contains the degree at which the cut sits. If the alternative is *all*, \(\theta_A\) lies below \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_A]\), with *all* excluded. If it is *not all*, \(\theta_A\) sits at \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_L]\), with *all* admitted. Both are valid interpretations of *some*.
+>   - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\), which for *some* is the upper end of the resolved region. The cut is inclusive: the region contains the degree at which the cut sits. If the alternative is *all*, \(\theta_A\) lies below \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_A]\), with *all* excluded. If it is *not all*, \(\theta_A\) sits at \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_L]\), with *all* admitted. Both are valid interpretations of *some*.
 >   - *A third solution.* The alternative can also be solved so that the negation takes in both *all* and *not all*, as the third solution for *Mary came* negates both constituents. The cut then sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. This is not a contradiction: at high lexical strength, whatever the solution of \(\theta_A\), the alternatives level does not readmit the region below \(-\theta_L\), which the lexical level excludes. The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (item 7 below).
 >   - *Where the cut sits.* The structure does not force the negation to cut at *all*. It could cut at any point of the domain on which the entry is true. Cuts that are not lexicalized are hard to obtain in inference, so the cut usually falls at a lexicalized one. There are exceptions: with some effort, *some* can be read as not (*most* and *all*), a cut at *most*. How accessible a cut is belongs with exposure (*Status of the present gain*), and what anchors the cut within a trial is not derived (item 7). The cut as a state is the subject of *A conjecture on the alternative cut*.
 > - A binary opposition can be represented by one log-odds coordinate. Complementation becomes an affine, order-reversing map \(x\mapsto c-x\), so no softmax normalization over alternatives is required.
@@ -6703,7 +6705,7 @@ is treated as the lower; and by §17.31 (R2-117): \(\theta_A\) is inclusive.
 >   - A cascade of balanced binary cuts would resolve the scale in \(O(\log n)\) levels, provided that each level performs bounded work and cuts remain balanced at every depth.
 >   - *How far it holds:* this is not a derived bound or an empirical result. The current inventory \(\langle\textit{no},\textit{some},\textit{all}\rangle\) does not demonstrate the logarithmic saving, because its two cuts remove endpoint cells and leave the interior unresolved. An inventory containing *most*, whose threshold lies at the log-odds midpoint, is the first relevant test of a balanced interior cut.
 > - **The asymmetry between antonyms.** *Ground: an observation and an argument.* Experiment 2's truth judgements leave a gap between antonyms (§4.2.1), and §5.0 shows that no model symmetric under the flip can produce it. An alternatives level brings a threshold of its own, \(\theta_A\), and two ways of placing it are open.
->   - In the first, \(\theta_L\) fixes one endpoint and \(\theta_A\) the other. The two cuts are then fixed separately, which is §5.0's second candidate, and the asymmetry is resolved. The reflection no longer leaves the architecture unchanged, so the equal representability of \(\{0\}\) and \(\{1\}\) need not survive. Whether this option also gives consistent strengthening is not established.
+>   - In the first, \(\theta_L\) fixes one endpoint and \(\theta_A\) the other: a minimum adjective is true on \([\theta_A,\theta_L]\), with \(\theta_A\) at its zero end. The two cuts are then fixed separately, which is §5.0's second candidate, and the asymmetry is resolved. The reflection no longer leaves the architecture unchanged, so the equal representability of \(\{0\}\) and \(\{1\}\) need not survive. Whether this option also gives consistent strengthening is not established.
 >   - In the second, both lexical cuts are kept, at \(-\theta_L\) and \(+\theta_L\), and \(\theta_A\) is a further cut between them. The cut then lies inside the domain the entry leaves open, whatever the base world prior, so this option would give consistent strengthening. The flip remains a symmetry, and the asymmetry is not resolved.
 >   - The choice between them is left open. *How far the ground holds:* the argument is exact. The observation depends on reading a mean judgement as a truth value and rests on 11 and 12 image sets (§4.2.1). Neither placement is derived.
 > - **Consistent strengthening.** *Ground: an inference from measured floors.*
@@ -6713,7 +6715,7 @@ is treated as the lower; and by §17.31 (R2-117): \(\theta_A\) is inclusive.
 >
 > ### A conjecture on the alternative cut
 >
-> - **The conjecture.** The alternative cut \(\theta_A\) is a state settled within the trial, and the non-affirmable character of zero may be realized in it: a \(\theta_A\) that hovers near zero without resting on it. The minimum class involves a flip and the maximum class does not (§5.0). On this conjecture, how \(\theta_A\) approaches zero may differ from how it approaches one, because zero cannot be affirmed.
+> - **The conjecture.** The alternative cut \(\theta_A\) is a state settled within the trial. The minimum class involves a flip and the maximum class does not (§5.0), and the point of the flip is that a minimum adjective is evaluated as true on \([\theta_A,\theta_L]\): the alternative cut lies at its zero end, and the lexical cut at the other. The non-affirmable character of zero may be realized in that cut: a \(\theta_A\) that hovers near zero without resting on it. On this conjecture, how \(\theta_A\) approaches zero may differ from how it approaches one, because zero cannot be affirmed.
 > - **What the conjecture connects.** §5.0 lists two candidates: that truth and falsity are not interchangeable, and that the two cuts are not mirror images. The conjecture has the first candidate's non-affirmability realized in the second candidate's cut.
 > - **What is suspended.** Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability.
 > - **What it leaves open.** If the conjecture holds, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. The proposal is that at high lexical strength a crossing of either cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half of the proposal is derived (item 7 below).
@@ -6969,3 +6971,58 @@ there are corrected to the table above.
 **A note for the notebook, not for this round.** In the architecture's present coordinates the cell of
 *all* is \(\zeta\ge+\theta_L\), so "inclusive at \(+\theta_L\)" means that a cut at \(+\theta_L\) keeps that
 cell. Nothing is implemented at the alternatives level, so no code or printed number is affected.
+
+### 17.32 The point of the flip: a minimum adjective is true on \([\theta_A,\theta_L]\) (the user, 2026-10-01; §17.26 amended)
+
+> I thought the point about the flip is that a minimum adjective is evaluated to true between [theta_A,theta_L]. Tell me is it was not framed as such.
+
+**It was not framed as such.** The interval \([\theta_A,\theta_L]\) appears nowhere in §§17.5–17.31. What the
+record had instead:
+- The flip is defined on entries, \(\chi\mapsto\neg\circ\chi\circ R\) (§17.5), and "the minimum class involves
+  a flip and the maximum class does not" (§17.19), with no statement of where a minimum adjective is true
+  once \(\theta_A\) is in play.
+- The only interval written with \(\theta_A\) was the user's for *some*, \([-\theta_L,\theta_A]\) (§17.12), and
+  §17.31 then called \(\theta_A\) "the upper end of the resolved region" without restricting that to
+  *some*. For a minimum adjective that is the wrong end.
+- The first placement of *Motivations* said "\(\theta_L\) fixes one endpoint and \(\theta_A\) the other"
+  without saying which.
+- The nearest statement was the agent's in §17.16: "\(\theta_L\) fixes the cut where the adjective is true
+  at the endpoint, and \(\theta_A\) is the cut where it is false at the endpoint, hovering". It was an
+  articulation under discussion and was not carried into the text.
+- The agent's reply before this one described the minimum class with *some*'s orientation: it said a
+  \(\theta_A\) at \(-\theta_L\) leaves a region that is false everywhere. On \([\theta_A,\theta_L]\) a
+  \(\theta_A\) at \(-\theta_L\) leaves the whole lexical domain. That description is withdrawn.
+
+**Ruling (R2-118).** The point of the flip is that a minimum adjective is evaluated as true on
+\([\theta_A,\theta_L]\): the alternative cut at its zero end, the lexical cut at the other.
+
+**What this settles.**
+- It is the first placement of *Motivations*, now stated: \(\theta_L\) fixes one endpoint and \(\theta_A\)
+  the other.
+- It closes the link the agent could not state. The gap between antonyms lies at the zero end of the
+  minimum adjective, and that end is \(\theta_A\). The maximum antonym is true at the shared endpoint by
+  its lexical cut. The minimum adjective is true from \(\theta_A\) up. If \(\theta_A\) does not rest on the
+  lexical zero cut, the degrees between belong to neither adjective. This is §5.0's second candidate, and
+  it is stated as the design's consequence, not as the cause of the data's gap (R2-106, R2-107).
+- "Hovers near zero without resting on it" then reads: resting on \(-\theta_L\) would make the minimum
+  adjective true of everything above the lexical zero, which is the partition with its antonym. The
+  agent's reading; to be corrected if wrong.
+- The lower bound: a \(\theta_A\) below \(-\theta_L\) would readmit what the lexical level excludes. R2-115
+  and R2-116 stand.
+
+**Changes to §17.26, made in place.**
+- *The conjecture*: "… The minimum class involves a flip and the maximum class does not (§5.0), and the
+  point of the flip is that a minimum adjective is evaluated as true on \([\theta_A,\theta_L]\): the
+  alternative cut lies at its zero end, and the lexical cut at the other. The non-affirmable character of
+  zero may be realized in that cut: …"
+- *Motivations*, the first placement: "… a minimum adjective is true on \([\theta_A,\theta_L]\), with
+  \(\theta_A\) at its zero end."
+- *Some*: "the upper end of the resolved region" becomes "which for *some* is the upper end of the resolved
+  region".
+
+**A question the ruling raises (Q101).** *Some* is resolved as \([-\theta_L,\theta_A]\), with the lexical
+cut below and the alternative cut above. A minimum adjective is true on \([\theta_A,\theta_L]\), with the
+alternative cut below and the lexical cut above. Under Conjecture II both have the entry
+\(\chi_{\textit{some}}\) at the lexical level. Is the flip exactly this difference at the alternatives
+level, so that the text should say the two are mirror cases? And for a maximum adjective, which involves
+no flip, is there an alternative cut at all, or only the lexical one?
