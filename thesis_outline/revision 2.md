@@ -5780,3 +5780,93 @@ outline.**
   where it settles relative to \(\pm\theta_L\) at large and at finite \(\Lambda\). It would be an audit in
   `agent/audits/`, off the notebook, and no result of it could be quoted in the paper (class (e)).
 - The data reading above could be added to §4.2.6 or §5.0, with its numbers already printed.
+
+### 17.17 The model probe on \(\theta_A\) (2026-10-01; an audit, not a result)
+
+> That sounds right. Thank you. Go ahead with a model probe.
+
+The user confirmed the three assumptions of §17.16 (Q85 closed). The probe is
+`agent/audits/2026-10-01-theta-A-probe/` (`probe.py`, `output.txt`). It loads Code Cell 1 unmodified and
+does not touch the notebook. Nothing in it may be quoted in the paper: it is class (e), and its set-up
+contains stipulations the paper has not made.
+
+**What the probe stipulates.**
+- Level A carries one exclusion field, \(\varphi_A=\Lambda_A\cdot\) a soft step at \(\theta_A\) of width
+  0.05, either "lower" (excluding \(\zeta<\theta_A\)) or "upper" (excluding \(\zeta>\theta_A\)).
+  \(\theta_A\) is a state, with no anchor.
+- Two placements, because the paper leaves it open where A enters the chain:
+  - **P1, stacked with L** on the clamped side: \(r_L=(\varphi_L+\varphi_A)-(\ell_0-\varphi_S)\). This is
+    "A carries exclusion like L does" in the most literal sense.
+  - **P2, a top-down prediction of \(\varphi_S\)**: \(r_S=\varphi_S-(\theta_uB\varphi_u-\varphi_A)\).
+- Both placements lower the settled belief by \(\varphi_A/2\) on A's excluded region. They differ in the
+  energy: with \(f=\ell_0-\varphi_L\), the reduced free energy depends on \(D=f-\varphi_A\) under P1 and
+  on \(D=f+\varphi_A\) under P2.
+- \(K=601\), \(Z=6\), \(n=10\) (\(\theta_L=2.944\)); priors \(\mathcal N(0,1)\), \(\mathrm{Beta}(1,1)\),
+  \(\mathrm{Beta}(64,1)\); \(\Lambda\in\{8,512\}\); \(\Lambda_A\in\{4,16\}\); \(\theta_u\) held at 0 or at
+  the base network's learned value. 144 configurations.
+
+**Checks.** With \(\varphi_A=0\) the reduction reproduces `closed_form_fixed_point` and `free_energy`
+exactly. With \(\varphi_A\) on, the reduced \(F^\ast\) equals the three residual terms written out, to
+\(2.8\times10^{-14}\). At \(\theta_u=0\) a sharp-cut formula for the slope matches the sweep (for example
+\(-6.838\) against \(-6.849\)).
+
+**Findings.**
+1. **The agent's expectation in §17.16 was wrong.** It said that inside the region L excludes the energy
+   would be flat in \(\theta_A\), because the belief holds almost no mass there. The architecture's free
+   energy is quadratic in the fields under a uniform measure and is not weighted by belief mass. The slope
+   of \(F^\ast\) in \(\theta_A\) is not zero inside L's region: it jumps there, by
+   \(\Lambda\Lambda_A/S\) (formula 1024.0 at \(\Lambda=512\), \(\Lambda_A=4\); the sweep goes from
+   \(\mp1030\) below the cut to \(\mp16.5\) and \(+8.5\) above it). The lexical cut is not a bound of
+   indifference. It is where the force on \(\theta_A\) changes.
+2. **Stacked with L (P1), at \(\theta_u=0\): no resting point.** In all 36 configurations \(F^\ast\) has no
+   interior maximum. Exclusion by A is costly everywhere, more so inside L's region, and \(\theta_A\) runs
+   until A excludes nothing. The lexical cut does not hold it.
+3. **As a top-down prediction (P2), at \(\theta_u=0\): the lexical cut is a one-sided bound.**
+   - Under *some* with a lower cut, \(\theta_A\) is driven out of L's excluded region and rests where
+     \(f\) rises through \(-\Lambda_A/2\): at the lexical cut when \(\ell_0\) there is already above
+     \(-\Lambda_A/2\), and above it otherwise. For \(\mathcal N(0,1)\): \(-1.47\) at \(\Lambda_A=4\), and
+     the lexical cut at \(\Lambda_A=16\) (the sweep's \(-2.70\) at \(\Lambda=512\) is the soft cut's width:
+     it moves to \(-2.84\) and \(-2.89\) as the width goes to 0.02 and 0.01).
+   - The resting point above the cut does not depend on \(\Lambda\): \(-1.47\) at \(\Lambda=8\) and at 512.
+     It depends on the prior and on \(\Lambda_A\) (\(-1.65\) under \(\mathrm{Beta}(1,1)\)).
+   - **The cut crosses the bound at weak lexical strength.** With \(\Lambda_A=16\), it rests below
+     \(-\theta_L\) at \(\Lambda=0.5\), 1 and 2 (\(-3.63\), \(-3.49\), \(-3.19\)), and at or above it from
+     \(\Lambda=4\). The condition is \(\Lambda<\Lambda_A/2+\ell_0(-\theta_L)\), here 2.76.
+4. **Only the cut of the entry uttered acts.** Under *some*, nothing in the energy marks \(+\theta_L\). P2's
+   upper cut rests at \(+1.47\) (\(\Lambda_A=4\)) and at \(+3.76\) (\(\Lambda_A=16\)), beyond
+   \(+\theta_L=2.944\). The pair \(\{-\theta_L,\theta_L\}\) is not a bound on \(\theta_A\).
+5. **The two ends differ (the user's second thought), and the grid has no affirmability in it.** Under P2
+   at \(\theta_u=0\):
+   - for *some*, false at the zero end, the cut hovers above \(-\theta_L\) by an amount the prior sets,
+     and is tight only for a strong \(\Lambda_A\);
+   - for *all*, true at the top, the cut sits at \(+\theta_L\) when the prior supports the top cell
+     (\(\mathrm{Beta}(64,1)\): \(+2.90\) to \(+3.28\)) or when \(\Lambda_A\) is strong; otherwise there is
+     no resting point and A excludes the whole cell (4 of 12 configurations).
+   - The source is the size of the region the entry leaves open, a wide domain against one cell, which is
+     §5.0's first asymmetry again. The probe does not test non-affirmability: on a grid every cell is both
+     open and closed.
+6. **With the learned \(\theta_u\) the landscape changes, and no single pattern holds.** For example, at
+   \(\mathcal N(0,1)\), \(\Lambda=512\) (\(\theta_u^\ast=1578\)), P1's lower cut gains a resting point at
+   \(-1.90\) and P2's rests at \(-2.88\); at \(\Lambda=8\) (\(\theta_u^\ast=-28.4\)) P2 has none at
+   \(\Lambda_A=4\). Findings 2 to 5 are for the tempered control. What the utility level does to
+   \(\theta_A\) needs a derivation, not a sweep.
+
+**A caution on reading finding 3 against Experiment 2** (reasoning only; not computed with the elicited
+priors). The resting rule puts the cut farther from zero where the prior just above zero is lower. The
+minimum class's prior under shapes holds 0.923 of its mass at position 1, so the rule would put the cut
+farther from zero under shapes than under artefacts. Experiment 2 has it closer under shapes (0.80
+against 0.46 at position 2). In this form P2 would get the image-type difference the wrong way round.
+
+**What the probe bears on.**
+- **Thought 1** (should A carry exclusion like L?): literally stacked with L, an exclusion at A cannot be
+  held without an anchor. Placed as a prediction from above, it is held, and it agrees with L where both
+  exclude. The placement of A in the chain decides the answer, and that placement is items 2 to 4 of
+  *What remains to be derived*.
+- **Thought 3** (is \(\{-\theta_L,\theta_L\}\) a tight bound?): no. Under P2 the cut of the entry in play is
+  a one-sided bound at adequate \(\Lambda\), tight for strong \(\Lambda_A\), and it is crossed at weak
+  \(\Lambda\). The other lexical cut plays no part.
+- **Thought 2**: the hovering-against-tight difference appears under P2, from the size of the open region.
+  Whether non-affirmability adds to it cannot be probed on a grid.
+
+**Not done.** No anchor on \(\theta_A\) was tried, no sharpness other than a soft step, and no derivation
+of the learned-\(\theta_u\) case. No elicited prior was used.
