@@ -1488,6 +1488,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-100 | 2026-09-30 | The new discussion is §5.0, *Locating the asymmetry between zero and one by elimination*, so §§5.1–5.7 keep their numbers (S5-12 withdrawn); both candidates listed, no position; Q72 confirmed (one candidate suffices, with the width qualification); Q74 confirmed and the two citations verified; Q71 agreed (the O-corner sentence sits beside the μ_u sentence); §5.1 introduces the alternatives level as one resolution (S5-13) | §§17.5–17.6 |
 | R2-101 | 2026-09-30 | Q68: §5.2 reports the difference between the classes and reads it neither way, mentions §5.0's observation on the minimum adjective's cut with a pointer, and suspends a conclusion until φ_L is unclamped and the difference is viewed with the relative class. Q69: option (c), the pattern by image type, the prior named as the suspect, and no causal claim, the evidence being insufficient | §17.8 |
 | R2-102 | 2026-10-01 | §5.1's primary motivation is both locality and the asymmetry between antonyms (the user); §5.1 specified on that basis; the agent's observation on the reference point c is withdrawn as stated; Q75–Q78 open | §17.9 |
+| R2-103 | 2026-10-01 | Q75 approved (item 7). Q76: one cut per level and one gain for the architecture; two options for θ_A are left open, each with its consequence stated. Q77: the four motivations are stated together, each with its ground and the robustness of that ground, with no primary/secondary split. Q78: the Katzir comparison is to be looked into further (findings in §17.11) | §17.11 |
 
 ---
 
@@ -5395,3 +5396,138 @@ some (∃)   →  ¬u' { ¬∀
 - **(d) Placement:** in the primary motivation, after *The design*, as drafted?
 - Q78's second part (the comparison with Katzir) is still open; Q79's earlier item 4 lapses with the
   agent's first reading.
+
+### 17.11 §5.1: the user's rulings on Q75–Q78, and the comparison with Katzir (2026-10-01; not applied)
+
+> Q75: approved.
+> Q76: right. Nevertheless, we also have the option to retain the {-chi,chi} cut and formulate the theta_A cut as a cut within [-chi,chi]; however, this option would guarantee consistent strengthening but not asymmetry. So maybe let's leave that part open with the consequences for the to options stated.
+> Q77: I think complexity and locality are two features of the same problem. My understanding is that locality was proposed to put an upper bound on complexity. Given that, we might want to state all four motivations together and not separate them with different entries. Just be clear with on what ground each motivation is founded and the robustness of that ground.
+> Q78: we want to look more into the Katzir comparison.
+
+**Q76: two options for \(\theta_A\), both left open.** The agent reads "the {-chi, chi} cut" as the two
+lexical cuts at \(-\theta_L\) and \(+\theta_L\), and "[-chi, chi]" as the region between them (Q80).
+- **(i) \(\theta_L\) fixes one endpoint and \(\theta_A\) the other.** The two cuts are fixed separately,
+  which is §5.0's second candidate. This option resolves the asymmetry. Whether it also gives consistent
+  strengthening is not established.
+- **(ii) Both lexical cuts are kept, and \(\theta_A\) is a further cut between them.** The cut lies inside
+  the domain the entry leaves open, whatever the base world prior, so this option would give consistent
+  strengthening. One \(\theta_L\) still fixes both endpoints, so the flip stays a symmetry, and the
+  asymmetry is not resolved.
+
+**Q77: one subsection for the four motivations.** This supersedes §17.9's split into primary and
+secondary motivations, and with it R2-102's "primary". §17.9's structure becomes:
+
+| §17.9 | Now |
+|---|---|
+| Primary motivation (design, locality, asymmetry) | **The design: one opposition per level** (the design bullet, the two examples of S5-14, the log-odds bullets, the tilt-and-width conjecture) |
+| Binary branching: one log-odds unit per level | folded into *The design* |
+| Secondary motivations | **Motivations** (locality, complexity, the asymmetry, consistent strengthening; each with its ground and the robustness of that ground) |
+| What the proposal answers about alternatives | the same, with the comparison with Katzir |
+| What remains to be derived; Status of the present gain | the same |
+
+**Proposed text of *Motivations*.**
+
+> ### Motivations
+>
+> - Four considerations motivate the design. They rest on grounds of unequal strength, and each is stated with its ground and with how far that ground can be relied on.
+> - **Locality.** *Ground: a derived result.* With one opposition per level, the utility level requires one dimension, and at \(m=1\) the plasticity rule is local (nb appdx. B). Binary branching is therefore the route this paper proposes to remove the departure of §3.4: one cut per level, and one gain for the architecture. *How far it holds:* the result is about the present learning rule at \(m=1\). That a cascade's composed maps preserve it is not derived (items 2 to 4 and 6 below). Two further routes stand beside this one: giving each utility unit its own gain (Millidge et al., 2022), and approximating a shared weight by local means (Pogodin et al., 2021), whose transfer to units with different profiles is untested (§3.4).
+> - **Complexity.** *Ground: a conditional design argument.* It is the same problem as locality, seen from its other side. Locality limits what a unit computes to its own afferents, and so bounds the work done at a level; the complexity argument asks how many such levels a resolution needs.
+>   - Treat scalar resolution as a negative search over the scale. Semantic content excludes a region, and pragmatic strengthening would exclude again within the remaining domain.
+>   - The search space contains \(n+1\) distinguishable states. The inventory at a level determines the branching factor.
+>   - A cascade of balanced binary cuts would resolve the scale in \(O(\log n)\) levels, provided that each level performs bounded work and cuts remain balanced at every depth.
+>   - *How far it holds:* this is not a derived bound or an empirical result. The current inventory \(\langle\textit{no},\textit{some},\textit{all}\rangle\) does not demonstrate the logarithmic saving, because its two cuts remove endpoint cells and leave the interior unresolved. An inventory containing *most*, whose threshold lies at the log-odds midpoint, is the first relevant test of a balanced interior cut.
+> - **The asymmetry between antonyms.** *Ground: an observation and an argument.* Experiment 2's truth judgements leave a gap between antonyms (§4.2.1), and §5.0 shows that no model symmetric under the flip can produce it. An alternatives level brings a threshold of its own, \(\theta_A\), and two ways of placing it are open.
+>   - In the first, \(\theta_L\) fixes one endpoint and \(\theta_A\) the other. The two cuts are then fixed separately, which is §5.0's second candidate, and the asymmetry is resolved. The reflection no longer leaves the architecture unchanged, so the equal representability of \(\{0\}\) and \(\{1\}\) need not survive. Whether this option also gives consistent strengthening is not established.
+>   - In the second, both lexical cuts are kept, at \(-\theta_L\) and \(+\theta_L\), and \(\theta_A\) is a further cut between them. The cut then lies inside the domain the entry leaves open, whatever the base world prior, so this option would give consistent strengthening. The flip remains a symmetry, and the asymmetry is not resolved.
+>   - The choice between them is left open. *How far the ground holds:* the argument is exact. The observation depends on reading a mean judgement as a truth value and rests on 11 and 12 image sets (§4.2.1). Neither placement is derived.
+> - **Consistent strengthening.** *Ground: an inference from measured floors.*
+>   - The mode position criterion is what the present architecture supplies: at \(Z=6\), H1 holds over its whole domain (§4.1.0). The settled field already determines a mode, subject to the further operation of locating it (§3.6). The shift criteria compare the settled belief with a constructed literal baseline and therefore require more machinery.
+>   - The shift criteria are not met consistently. The utility level moves the settled mode downward only where the literal listener's mode lies near the cell of *all*, and upward elsewhere (§4.1.0). Across the concentration plane, sharpening the base world prior lowers the floor of the shift criteria and raises the floor of the position criteria, for the mode and for the mass read-out alike (§4.1.5). A drain keyed to an alternative rather than to the base world prior's mass could lower the first without raising the second.
+>   - *How far it holds:* this is an inference from the measured floors, at \(Z=6\), and not a result from an implemented alternatives level. The working conjecture is relative to the present architecture: consistent shift is what the present architecture cannot supply and an alternatives level might supply. One architecture cannot establish that within-trial competition is necessary in general. The literal listener cannot be directly observed as a behavioural condition: it is computed from an elicited world state prior and stipulated semantics in every account that uses it, so empirical claims about strengthening are relative to those assumptions (§4.1.1).
+
+**A point for the user on Q77 (Q81).** The user's understanding is that locality was proposed to put an
+upper bound on complexity. The outline grounds locality differently: §0, §2.2 and §3.1 give it as
+Bogacz's (2017) condition of biological plausibility, and nothing in Sections 0–3 says it bounds
+complexity. The draft therefore states the link as this paper's own: locality limits a unit to its own
+afferents, which is the "bounded work per level" that the complexity argument assumes. If the paper is to
+say that locality was *proposed* for that purpose, it needs a source.
+
+**Consequence for §6 (R3-T4), replacing §17.9's.** Item 5 would read: "The proposed alternatives level is
+a next-step specification. Four considerations motivate it, on grounds of unequal strength: locality,
+derived at \(m=1\); a conditional complexity saving; one resolution of the asymmetry between antonyms; and
+the conjecture that an explicit alternative could supply consistent shift. Its algebra and empirical
+consequences remain to be developed."
+
+**Q78: Katzir (2007), read in `agent/literature/katzir07.pdf`.**
+
+*What Katzir does.*
+- **The symmetry problem (pp. 672–674).** For an utterance \(\phi\) and a stronger alternative \(\phi'\),
+  "there is another alternative, \(\phi''=\phi\wedge\neg\phi'\), which is also stronger than \(\phi\), and
+  which would license an inference in the opposite direction" (p. 673). His example: \(\phi\) = *John ate
+  some of the cake*, \(\phi'\) = *all* (8), \(\phi''\) = *some but not all* (9). "Fixing (6), then, will
+  require excluding (9) from the reasoning process" (p. 674).
+- **Structural complexity (pp. 678–679).** \(\psi\lesssim\phi\) if \(\phi\) can be transformed into
+  \(\psi\) "by a finite series of deletions, contractions, and replacements of constituents in \(\phi\) with
+  constituents of the same category taken from \(L(\phi)\)" (19). The alternatives are
+  \(A_{str}(\phi)=\{\phi':\phi'\lesssim\phi\}\) (20). The substitution source \(L(\phi)\) is at first the
+  lexicon (18).
+- **How the asymmetry is reached (p. 681).** *All* and *some* are of the same category and both in the
+  lexicon, so \(\phi'\sim\phi\) and \(\phi'\in A_{str}(\phi)\). \(\phi''\) "is strictly more complex than
+  \(\phi\)" and is not considered, "so no inference is made".
+- **What the lexicon is for (p. 678, fn. 9).** "The use of the lexicon under the current proposal is done
+  only for obtaining a set of easily accessible constituents for substitution."
+- **The exception (pp. 685–686).** For Matsumoto's *It was warm yesterday, and it is a little bit more
+  than warm today*, the more complex alternative is licensed because "its building blocks are already
+  present in \(\phi\)". The substitution source becomes "the union of the lexicon of the language with the
+  set of all subtrees of \(\phi\)" (41), and nearby discourse also serves (fn. 16). Speakers may differ in
+  whether they allow substitutions outside the lexicon, "possibly subject to the requirement that
+  substitutions outside the lexicon be prosodically marked" (fn. 15).
+- **Scales and monotonicity are abandoned** (pp. 675, 688): "The only relevant factor, it seems, is
+  structure."
+
+*Where the proposal is close to Katzir.*
+1. **It is the same pair.** Katzir's \(\phi'\) and \(\phi''\) for *some* are \(\forall\) and
+   \(\neg\forall\) within the domain of *some*: exactly the pair the user's second example produces with
+   the cut at *all*.
+2. **Both reach the asymmetry through lexicalization.** For Katzir, *all* is an alternative because it is
+   in the lexicon, and *some but not all* is not because no operation from the lexicon produces it. For
+   the user, a cut is readily obtained only if it is lexicalized. Katzir's own gloss of the lexicon, "a set
+   of easily accessible constituents", is the user's "hard to obtain in inference" from the other side.
+3. **Both allow exceptions at a cost.** Katzir admits non-lexical alternatives when the material is
+   present in the utterance or nearby, perhaps with prosodic marking. The user admits a non-default cut
+   "with some effort".
+4. **Neither takes a scale's membership as given.** Katzir abandons scales. The proposal keeps a scale as
+   the one axis along which negation is resolved, but its alternative set is a binary cut, not a Horn
+   scale.
+
+*Where it differs.*
+5. **Rivals or one cut.** For Katzir, \(\phi'\) and \(\phi''\) are two competing alternatives, and one must
+   be excluded. In the proposal they are the two members of one set: \(\neg u'=\forall\) is the
+   alternative, and \(u'=\neg\forall\) is what the utterance is resolved to. The symmetric partner is not
+   excluded; it is the outcome. (This rests on Q79 (a).)
+6. **Cardinality.** \(A_{str}\) has no fixed size. With the lexicon as source it holds *all*, *most*,
+   *many* and every other determiner at once. The proposal has exactly one alternative per level.
+7. ***Most*.** In Katzir's system *most* is in \(A_{str}(\textit{some})\) by default, by the same
+   substitution that admits *all*, so *some* implicates *not most* without special effort. On the user's
+   account a cut at *most* takes effort. The two accounts differ here in what they predict.
+8. **Categorical or graded.** Katzir's bound is a definition: a structure is in the set or not. The
+   user's is graded: a non-lexicalized cut is hard to obtain, not impossible.
+9. **The operation.** Katzir substitutes any constituent of the same category and lets strength filter at
+   use (21). The proposal negates along an axis, so the alternative is the complement on that axis; in
+   *Mary came*, *Mary left* is one lexicalization of the negated predicate, where Katzir would admit any
+   verb.
+10. **Compound expressions.** Katzir's set contains all substitutions at all constituents together. In
+    the user's first example each way of solving \(\neg u'\) is one alternative, and they are not
+    considered together.
+11. **What is compared.** Katzir compares parse trees; the grammar supplies the set, and the conversational
+    principle uses it. The proposal cuts a domain of a scale by a threshold, in a level of a network.
+
+**Questions.**
+- **Q80.** Is the agent's reading of "{-chi, chi}" and "[-chi, chi]" right: the two lexical cuts at
+  \(\pm\theta_L\), and the region between them?
+- **Q81.** Locality and complexity: state the link as this paper's own, as drafted, or is there a source
+  for "locality was proposed to bound complexity"?
+- **Q82. Katzir.** Which of points 1 to 11 should §5.1 carry? In particular: is point 2, lexicalization,
+  the similarity the user had in mind (K16)? And is point 7 a divergence the user accepts, or should the
+  cut at *most* be described differently?
+- **Q79 (a) to (d)** remain open.
