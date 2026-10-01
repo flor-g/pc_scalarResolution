@@ -1498,6 +1498,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-110 | 2026-10-01 | Degree semantics is a source of inspiration, not the ground of scale identity: well-definedness is an algebraic property, and several definitions of identity can each be well defined (S5-24 restated). The user rejects 'not open' = 'closed': a half-shut door is neither. Affirmability is the user's own notion: not being false does not suffice to affirm as true; it maps to Boolean logic and is not reduced to it; Vickers is a comparison, not the definition (S5-26). The user: affirming *empty* rests on affirming absence, the zero of the scale | §17.22 |
 | R2-111 | 2026-10-01 | The user withdraws R2-107's sentence on the classes (a misremembered meaning of minimum-class); the rest of R2-107 stands. Full and empty occupy the same scale and have different orderings: the scale is the degrees and the dimension, the ordering belongs to the adjective (corrects R2-109's 'under one order'). S5-22 is withdrawn, so §4.2's 'degree zero' stands. Q97: S5-26 approved | §17.23 |
 | R2-112 | 2026-10-01 | Q98: in §5.0's title zero and one are the minimum and maximum of an adjective's own ordering. Q96: the table of identities is the examination of well-definedness, and §5.0 states at which level its notions are defined (S5-28; S5-24 closed). Q94: Rotstein and Winter (2004) cited in a footnote as a precedent (S5-27) | §17.24 |
+| R2-113 | 2026-10-01 | Q83 (a): reading A, the second interpretation of *some* is the whole domain its entry leaves open. Q83 (b): all three reasons accepted (cardinality, kernel, affirmability). A third solution: the negation takes in both *all* and *not all*, θ_A sits at −θ_L and the resolved region is false everywhere; the user's conjecture is that utility resists it, to be verified when the dynamics are derived. Q82, Q79 (c), Q79 (d) approved | §17.25 |
 
 ---
 
@@ -6546,3 +6547,83 @@ mark is removed (S5-16's list gains it).
   stated as a prediction?
 - **Q79 (c).** The pointer without a claim of mechanism?
 - **Q79 (d).** The three-way placement?
+
+### 17.25 Reading A; a third solution for *some*; Q82 and Q79 approved (the user, 2026-10-01; not applied)
+
+> 1. Reading A sounds good. But I have one question: if we take Reading A, what would be the status of the locality claim? Can we still have m=1 by this reading? For the three reasons you gave on why the symmetry problem doesn't arise, I agree. For the first reason on cardinality, I want to say that it is possible to resolve the cut such that the negation include the conjunction of both all and not all (just like the third entry of the Mary came example in my handwritten note, but I forgot to add it to the some example), in which case theta_A would sit at -theta_L, making the resolved region universally false on the scale. My conjecture is that this outcome would be resisted by utility; this needs to be verified when the dynamics is explicitly derived
+> 2. approved.
+> 3. approved.
+
+**Rulings (R2-113).**
+- **Q83 (a): reading A.** The second interpretation is the whole domain *some* leaves open, with *all* not
+  excluded.
+- **Q83 (b): all three reasons** (cardinality, kernel, affirmability) are accepted, the first with a
+  qualification.
+- **A third solution for *some*.** The alternative can be solved so that the negation takes in both *all*
+  and *not all*, as the third line of the *Mary came* example negates both constituents. \(\theta_A\) then
+  sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. The user's conjecture
+  is that the utility level resists this outcome. It is to be verified when the dynamics are derived.
+- **Q82:** the selection of Katzir's points is approved, with the kernel point added and *most* stated as a
+  difference in prediction.
+- **Q79 (c):** the pointer to exposure, with no claim of mechanism. **Q79 (d):** the three-way placement.
+
+**The user's question: on reading A, is \(m=1\) still available, and what is the status of the locality
+claim?**
+- *What \(m\) counts.* \(m\) is the number of utility dimensions needed to separate the entries a level
+  holds. One column separates one complementary pair on one domain (nb appdx. C §2). A second dimension is
+  forced when the inventory contains two pairs of entries whose differences have opposite parity, which
+  with symmetric thresholds takes three utterances (§3.5).
+- *What reading A adds.* The three solutions for *some* are three positions of the one cut \(\theta_A\): at
+  the top of the domain (*not all*, nothing excluded), at *all* (*all* excluded), and at \(-\theta_L\)
+  (everything excluded). At each position the level holds one pair, the region below the cut and its
+  kernel above. The number of oppositions at the level is one. So \(m=1\) is still available.
+- *The condition.* The solutions must be positions that one cut takes, one at a time. If *all*, *not all*
+  and their conjunction were held at one level together, as three entries, the level would have a
+  three-member inventory, and the argument that forces \(m=2\) on the present inventory would apply to
+  it. The user's wording carries the condition: \(\neg u'\) is *the* alternative, and it is solved in one
+  way or another.
+- *The status of the claim.* It is unchanged, and it is no stronger than before. The locality of the
+  plasticity rule is derived at \(m=1\) for the present rule and a fixed pair of entries. That it holds
+  when the pair's cut is a state settled within the trial is not derived. It falls under items 6 and 7 of
+  *What remains to be derived*: one fixed column separates one pair on one domain, and whether it serves
+  the pair at every position of the cut is not established.
+- **Task S5-29.** *Motivations*, *Locality*, *How far it holds* gains: "The result is for a fixed pair. The
+  alternative of an entry can be solved in more than one way (the examples above), and the claim requires
+  that the solutions be positions of one cut, taken one at a time, not entries held together at a level.
+  That one column serves the pair at every position of the cut is not derived (items 6 and 7 below)."
+
+**A point of notation that reading A raises (Q99).** In the architecture's coordinates \(+\theta_L\) is the
+lower edge of the cell of *all*, not the top of the scale. On reading A the *not all* solution gives the
+whole domain, so its upper end is the top of the scale, above \(+\theta_L\). The text will therefore write
+the second interpretation as "the whole domain *some* leaves open" and not as \([-\theta_L,\theta_L]\).
+The conjecture's last bullet asks whether \(-\theta_L\) and \(+\theta_L\) "form a tight bound on
+\(\theta_A\)". On reading A the three solutions run from \(-\theta_L\) to the top of the scale. Q99 asks
+whether that bullet's upper bound should be the top of the scale too.
+
+**The *some* example, with the third solution** (replaces §17.12's two sub-bullets).
+
+> - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\).
+>   - If the alternative is *all*, the cut sits at *all*, and *some* is interpreted as \([-\theta_L,\theta_A]\): *some*, with *all* excluded.
+>   - If it is *not all*, *some* keeps the whole domain its entry leaves open, with *all* not excluded.
+>   - Both are valid interpretations of *some*.
+>   - The alternative can also be solved so that the negation takes in both *all* and *not all*, as the third solution for *Mary came* negates both constituents. The cut then sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (item 7 below).
+
+**The symmetry-problem bullet, with the three reasons** (replaces §17.12's; placed in *What the proposal
+answers about alternatives*).
+
+> - **The symmetry problem** (Katzir, 2007, pp. 672–674) takes a different form here. For Katzir, *all* and *some but not all* are two alternatives of *some*. Denying both contradicts the utterance, only an ignorance inference follows, and one of the two has to be excluded from the set.
+>   - *Cardinality.* The set here has two members, the meaning the utterance is resolved to and its negation, so the two are not two alternatives. The contradictory outcome is still a possible solution: the one in which the cut sits at \(-\theta_L\). It is not excluded by the structure. The conjecture is that the utility level resists it.
+>   - *Kernel.* Katzir's two alternatives are *all* and its kernel within the domain of *some*. Here that pair is the alternative set itself.
+>   - *Affirmability.* The contradiction is Boolean: denying *not all* is taken to affirm *all*. If denying a statement does not affirm its negation (§5.0), denying *not all* leaves *all* not excluded and does not affirm it. This is stated and not derived.
+
+**Task S5-19, amended again.** Item 7 gains a sub-bullet:
+
+>    - whether the utility level resists the solution in which \(\theta_A\) sits at \(-\theta_L\) and the resolved region is empty;
+
+**The comparison with Katzir, as approved (Q82).** Point 5 of §17.12 is amended by the above: the
+contradictory outcome is not excluded by the structure, and what resists it is conjectured.
+
+**Questions.**
+- **Q99.** In the conjecture's last bullet, is the upper bound in question the top of the scale?
+- Every other question on §5.0 and §5.1 is closed. The specification is spread over §§17.5–17.25, and a
+  consolidated text of the two sections follows as §17.26 for the user's word to apply.
