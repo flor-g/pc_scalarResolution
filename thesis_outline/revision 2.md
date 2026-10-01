@@ -7455,3 +7455,66 @@ cited in the text.
   "Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scale structure and
   higher-order modifiers. *Natural Language Semantics, 12*, 259–288."
 - S5-16's list no longer includes it. The eight citations of `[^localcomplexity]` are still marked.
+
+### 17.39 The O corner (the user, 2026-10-01; a discussion, nothing specified)
+
+> Now let's return to the problem of O corner which we had promised to be a consequence of the asymmetry. My understanding is the the O corner is exactly the flip of some that we conjected to be comparable to adjectives. In particular, if it were lexicalized, then it would probably have a dynamics similar to the minimum-class adjective except with harder lexical strength. But if so, what would be a possible cause that stops it from being lexicalized in any known language? What do you think about my characterization of the O corner and the question I raised?
+
+**What the outline now says.** §5.2, as applied: "the reflected O corner, \(\{1\}\), is as representable as
+\(\{0\}\) … That symmetry … need not survive a next phase in which \(\theta_L\) and \(\theta_A\) fix the two
+endpoints separately." §17.26 moves the first clause to §5.0. No consequence for the O corner has been
+derived.
+
+**The agent's assessment of the characterization.**
+1. *Which flip.* The O corner, *not all*, is the reflection of *some* (\(R\) alone), and equally the kernel
+   of *all* (negation alone). Under §5.0's flip, \(\neg\circ\chi\circ R\), the flip of *some* is *all*. The
+   text should say "the reflection of *some*" or "the kernel of *all*".
+2. *The form.* In its own ordering the O corner is true above its zero, and its zero is *all*. That is the
+   minimum-class form of Conjecture II, so the comparison with the minimum class holds of the form. *Some*
+   has the same form with its zero at *none*. On a shared scale the two are a *some* and a flipped *some*.
+3. *What the minimum adjectives of the data are.* Their zero is the absence of the substance (no bend, no
+   aperture, no pattern). On such a scale one endpoint is distinguished, and the I corner and the O corner
+   coincide: "some bend" and "not straight" are one region. Rotstein and Winter state the partial
+   adjective as the I corner of its substance: "dirty ≈ has some degree of dirtiness", "clean ≈ has no
+   degree of dirtiness" ((8), p. 264). So these adjectives do not tell the O corner from the I corner.
+4. *Where the O corner is distinct.* On a scale with two distinguished endpoints: the quantifiers, and
+   *full*/*empty*. There the adjectival O corner, "not full", is not lexicalized either. *Full* and *empty*
+   are both maximum-class (§17.22), and Rotstein and Winter note that the pair "seems to act like a pair
+   of total antonyms" (fn. 4, p. 265). The gap is therefore not peculiar to quantifiers.
+5. *"Harder lexical strength."* Within the proposal a cut is tight at high lexical strength (R2-116), so
+   the statement is coherent. On the user's own conjecture strength is not the only difference. A
+   minimum adjective's alternative cut approaches zero. The O corner's would approach one.
+
+**A candidate cause from the proposal's own terms (the agent's speculation; nothing is derived).**
+- The conjecture of §5.1: \(\theta_A\) hovers near zero without resting on it, and how it approaches one may
+  differ. R2-117: at \(+\theta_L\) the cut is inclusive and can sit there.
+- If at one the cut rests on the lexical cut of *all*, the O corner is exactly the kernel of *all*. The
+  pair partitions the scale. The alternatives level supplies the kernel of an entry as \(\neg u'\), whether
+  or not a word names it (§5.1). A word for it would add nothing.
+- If at zero the cut cannot rest, *some* is not the kernel of *no*. The pair does not partition the scale
+  (Conjecture III), and each member carries content the other does not determine. Both need an entry.
+- On this account the lexicon lists both members of a pair anchored at zero and one member of a pair
+  anchored at one. The first is the pattern of *no*/*some* and of the maximum–minimum adjective pairs; the
+  second is the pattern of *all* and of *full*.
+- *A fit, with a caveat.* Rotstein and Winter judge "complete and incomplete" to be "clearly a pair of
+  complementary adjectives" while "wet and dry is not necessarily complementary" (p. 265). Whether
+  *complete* is anchored at one or at the absence of what is missing depends on what is taken as the
+  substance, so the fit is not independent evidence.
+
+**What the candidate does not answer.**
+- *Which endpoint is zero.* The account needs a criterion for the absence end that does not presuppose the
+  lexical pattern it explains.
+- *The E corner.* *No*, *empty* and *straight* affirm an absence and are lexicalized (the user's point about
+  *empty*, §17.22). Affirmability by itself does not separate the E corner from the O corner.
+- *Complex forms.* "Incomplete", "impure" and "not all" exist. The generalization in the literature
+  concerns single morphemes.
+- *The dynamics.* Whether the cut rests at one and hovers at zero is item 7 of *What remains to be
+  derived*.
+
+**Accounts in the literature, from the agent's knowledge; none checked against its source in this round.**
+Horn (1972; 1989, *A natural history of negation*): the I corner implicates the O corner, so a word for the
+O corner would convey what *some* already conveys, and negation is marked. Katzir and Singh (2013): the O
+corner is not definable from the primitives of the lexicon without added complexity. Enguehard and Spector
+(2021): a decision-theoretic account of the gap. The candidate above is closest to Horn's: both make the
+O corner recoverable. They differ in the source: Horn's from an implicature of *some*, this one from the
+kernel of *all*. Horn (1972) is in the reference list; the others would enter with **[verify]**.
