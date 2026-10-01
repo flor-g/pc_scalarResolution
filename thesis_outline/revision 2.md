@@ -1493,6 +1493,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-105 | 2026-10-01 | The footnote also carries the probabilistic-inference line; it no longer says the cited senses of 'local' differ from Bogacz's, because the user's intuition is that several are the same sense or its predecessors; the concept of locality across these papers is examined later (S5-17) | §17.15 |
 | R2-106 | 2026-10-01 | No derivation of θ_A's dynamics: outside this paper's scope. §5 states the conjecture on θ_A as it is, with what remains to be derived listed explicitly. On affirmability the paper makes no causal claim and no claim of its absence; that could be established only after the dynamics are derived in full and compared with Vickers; the suspension is stated explicitly. The probe of §17.17 is not used in the paper | §17.18 |
 | R2-107 | 2026-10-01 | Zero and one in §5.0's title are the two endpoints of a scale: a minimum-class adjective is truer towards zero, a maximum-class adjective truer towards one; the agent's gloss (one endpoint taken as false and as true) is withdrawn. The point about Vickers is not whether affirmability causes the asymmetry but whether §5.0's two candidates are essentially the same solution; R2-106's sentence on a causal claim is replaced, the rest of R2-106 stands | §17.19 |
+| R2-108 | 2026-10-01 | Q88: antonyms share one scale, whose two endpoints are zero and one; sharing does not make the pair a partition, which always rests on an entry and its kernel, not on antonymy; the user's conjecture is that the pair shares the scale without partitioning it; sharing is defined on the scale's identity, not on the pair's presence in one ensemble during inference. Q89: 'What the conjecture connects' stays. Q87: the conjecture is its own subsection of §5.1 | §17.20 |
 
 ---
 
@@ -6006,3 +6007,84 @@ two scales, and the paper's present wording fits only one of them.
 - **Q89.** Is *What the conjecture connects* the right statement of why the Vickers question arises, or
   should the conjecture and the suspension stand without it?
 - **Q87** stays open.
+
+### 17.20 The shared scale, and the partition by kernel (the user, 2026-10-01; not applied)
+
+> Q88: Sharing one scale does not entail "bent" and "straight" are partitions of the scale. The partition always rest on ker, not antonymy. My conjecture is that they share the same scale but the pair is not a partition of the scale. Also, antonyms sharing the same scale is defined on the scale's identity, not the antonym pair's presence in the same ensemble during inference.
+> Q89: agreed.
+> Q87: yes, as its own subsection.
+
+**Rulings (R2-108).**
+- **Q88.** Antonyms share one scale. Zero and one are that scale's two endpoints.
+  - Sharing a scale does not make the pair a partition of it. A partition of the scale always rests on an
+    entry and its kernel, \(\{\chi,\ker\chi\}\), not on antonymy.
+  - The user's conjecture: an antonym pair shares the scale, and the pair is not a partition of it.
+  - What makes the scale shared is the scale's identity, not the presence of both adjectives in one
+    ensemble during inference.
+- **Q89.** *What the conjecture connects* stays in S5-18 as §17.19 drafted it.
+- **Q87.** The conjecture is its own subsection of §5.1, after *Motivations*.
+
+**What is withdrawn.**
+- §17.19's reading A said "*Bent* is true everywhere else". That is the partition, which the user does not
+  assume. Reading B, each adjective on its own scale, is not the user's meaning either.
+- §17.16's remark "exact zero cannot be affirmed", its comparison with Vickers's "exactly six feet", and
+  its link to the cell of the count 0 assumed reading B. They are not carried into any text.
+
+**Task S5-21, redrafted: §5.0's lead bullet.**
+
+> - **Zero and one.** Zero and one are the two endpoints of a scale. An adjective and its antonym share one scale. What makes it shared is the scale's identity, not the presence of both adjectives in one ensemble during inference. In a pair of a minimum-class and a maximum-class adjective, the minimum-class adjective is truer towards zero and the maximum-class adjective truer towards one. The conjecture of this section is that the pair shares the scale without partitioning it: a partition of the scale rests on an entry and its kernel, \(\{\chi,\ker\chi\}\) (§3.4), not on antonymy. The reflection \(R\) exchanges the two endpoints, so an asymmetry between the two classes is an asymmetry between zero and one.
+
+- "In a pair of a minimum-class and a maximum-class adjective" is the agent's qualifier (Q91). The last
+  sentence is the agent's, as in §17.19.
+
+**Task S5-23: §5.0's symmetry bullet says where the architecture's partition comes from.** In *The
+architecture is symmetric under the flip*, the sentence "A minimum item is therefore its antonym's item,
+reflected, under the complementary entry." is replaced by:
+
+> A minimum item is therefore its antonym's item, reflected, under the kernel of its antonym's entry. On the shared scale the flip leaves negation alone, so in the architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints (§4.2.1), not a property of antonymy, and it is what the conjecture above denies.
+
+This restates §4.2.1's *exposure ensemble* bullet, which already says that the antonym's coinciding with
+the kernel is "a consequence of one \(\theta_L\) fixing both endpoints, not a general claim about
+antonymy", and that "the ensemble is the inventory's, not the experiment's".
+
+**Task S5-22: "zero" means one thing in Sections 4 and 5.** Three applied passages call the shared
+endpoint image (a straight nail, a plain circle) "degree zero" or the minimum adjective's "own zero
+point". On the shared scale that image is one, where the maximum adjective is true. Proposed rewordings;
+no number changes.
+- **§4.2.1, the linking stipulations.** "On the absolute scales one extreme image is exactly degree zero,
+  a straight nail or a plain circle." becomes "On the absolute scales one extreme image is an exact
+  endpoint of the scale, a straight nail or a plain circle, at which the maximum adjective is true."
+- **§4.2.6, *The flip*.**
+  - "so a minimum item's scale is its antonym's read in reverse, and its degree zero is the image at which
+    its antonym is maximal" becomes "so a minimum item's positions are its antonym's read in reverse, and
+    its position 1 is the image at which its antonym is maximal".
+  - "Under Conjecture II, a minimum adjective's truth region is everything but its own zero point, the
+    endpoint at which its antonym is true." becomes "Under Conjecture II, a minimum adjective's truth
+    region is everything but the endpoint at which its antonym is true."
+- **`main.ipynb`.** Cell 22 has the same two phrases ("exactly degree zero", "the minimum adjective's
+  degree zero is the image at which its antonym is maximal"), and Code Cell F has one comment ("The
+  degree-zero image takes the…"). They are reworded the same way. No output changes.
+
+**Two points the ruling raises.**
+- **The background's definition of a scale (Q90).** §2's table reports Kennedy and McNally (2005) and
+  Kennedy (2007): a scale is a triple of degrees, ordering and dimension, and "*tall* and *short* share
+  degrees and dimension and differ in ordering". On that definition antonyms lie on two scales that
+  differ in ordering. The user's shared scale has one order, from zero to one, and the adjective's
+  orientation belongs to its entry. Section 2 reports its sources and is not changed. §5.0 would say in
+  one sentence that "scale" there means the degrees and the dimension under one order, and point to §2's
+  row.
+- **Full and empty (Q91).** Both are maximum-class and share one scale, so *empty* is a maximum-class
+  adjective that is truer towards zero. "A maximum-class adjective is truer towards one" therefore holds
+  within a pair of a minimum and a maximum adjective, which is how the lead bullet is scoped. On that
+  pair's scale both endpoints are images of exact degree. On the mixed pairs' scales only the shared
+  endpoint is: §4.2.1 says the other extreme "is not evidently the end of a closed scale". Whether that is
+  what the non-affirmable character of zero refers to is the user's to say; the agent does not write it
+  in.
+
+**Questions.**
+- **Q90.** Should §5.0 carry the one sentence on what "scale" means there, against §2's triple?
+- **Q91.** Is the scoping to a minimum–maximum pair right, with *full* and *empty* as the case in which a
+  maximum-class adjective is truer towards zero?
+- **Q92.** Should the conjecture that an antonym pair shares the scale without partitioning it carry a
+  number, beside Conjectures I and II, or stay unnumbered in §5.0?
+- **Still open on §5.1:** Q79 (c) and (d), Q82, Q83 (a) and (b).
