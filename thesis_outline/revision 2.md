@@ -5531,3 +5531,47 @@ consequences remain to be developed."
   the similarity the user had in mind (K16)? And is point 7 a divergence the user accepts, or should the
   cut at *most* be described differently?
 - **Q79 (a) to (d)** remain open.
+
+### 17.12 The user's correction on the *some* example and on Katzir (2026-10-01)
+
+> Your understanding is mostly correct, but you have misread something here. The Katzir problem does not arise here, whether the alternative cut sits at (all) or (not all), both are valid interpretations of [[some]], with the former giving [-theta_L, theta_A] and the second giving [-theta_L, theta_L].
+
+**What the agent had misread.**
+- In the note, \(\neg\forall\) and \(\forall\) under \(\neg u'\) are **two solutions** of \(\neg u'\), as
+  the three lines under *Mary came* are. The agent had read them as the two members of the pair a single
+  cut produces (Q79 (a), §17.10). That reading is withdrawn.
+- **The symmetry problem does not arise.** Whether the alternative cut sits at *all* or at *not all*, the
+  result is a valid interpretation of *some*: \([-\theta_L,\theta_A]\) in the first case and
+  \([-\theta_L,\theta_L]\) in the second.
+
+**What this settles.**
+- **Q79 (a):** answered. \(\neg u'\) is the one alternative, and for *some* it can be solved as *all* or as
+  *not all*.
+- **Q79 (b):** answered in the user's notation. The alternative cut is \(\theta_A\), and the
+  interpretation it gives is \([-\theta_L,\theta_A]\).
+
+**What changes in §17.11's comparison with Katzir.**
+- **Point 1 stands in a weaker form.** The two solutions are Katzir's \(\phi'\) and \(\phi''\), *all* and
+  *some but not all*. They are the same two candidates. They are not "the pair one cut produces".
+- **Point 2 is withdrawn.** The proposal does not break a tie between *all* and *not all* by
+  lexicalization, because it has no tie to break. Lexicalization bears on which cut points are obtainable
+  (*all*, *most*, against an arbitrary point), which is the user's separate remark.
+- **Point 5 is rewritten.** For Katzir the two are rivals: negating both contradicts the utterance, only
+  ignorance follows, and one of them must be excluded. In the proposal each is a solution of the one
+  alternative, and each yields an interpretation of *some*. Nothing has to be excluded.
+- K16's "how the proposal reaches its asymmetry" is therefore answered: it does not need one here.
+- Points 3, 4 and 6 to 11 are unaffected.
+
+**The *some* sub-bullet of §17.10's draft, rewritten.**
+
+> - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution. If it is *all*, the alternative cut \(\theta_A\) sits at *all*, and *some* is interpreted as \([-\theta_L,\theta_A]\). If it is *not all*, *some* is interpreted as \([-\theta_L,\theta_L]\). Both are valid interpretations of *some*.
+> - The symmetry problem (Katzir, 2007, pp. 672–674) does not arise. There, *all* and *some but not all* are two alternatives negated together, which contradicts the utterance and leaves only an ignorance inference, so one of them has to be excluded. Here there is one alternative, and each way of solving it gives an interpretation.
+
+**Questions (Q83).**
+- **(a)** The agent reads \([-\theta_L,\theta_L]\) as the whole region between the two lexical cuts, with
+  the upper end included, so that the second interpretation is *some* with *all* not excluded, and the
+  first, \([-\theta_L,\theta_A]\), is *some but not all*. Is that right? In the architecture's
+  coordinates the cell of *all* lies above \(+\theta_L\), so the text needs to say whether
+  \([-\theta_L,\theta_L]\) contains it.
+- **(b)** "Here there is one alternative, and each way of solving it gives an interpretation" is the
+  agent's gloss of why the problem does not arise. Is that the user's reason?
