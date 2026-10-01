@@ -1505,6 +1505,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-117 | 2026-10-01 | θ_A is inclusive: the resolved region contains the degree at which the cut sits, so at +θ_L it admits the *all* reading. §17.30's consequence (all excluded at high lexical strength) is withdrawn; the user's [−θ_L, θ_L] is restored; §17.26 amended in place | §17.31 |
 | R2-118 | 2026-10-01 | The point of the flip: a minimum adjective is evaluated as true on [θ_A, θ_L], the alternative cut at its zero end and the lexical cut at the other. It had not been framed so; §17.26's conjecture bullet, first placement and *some* bullet are amended in place | §17.32 |
 | R2-119 | 2026-10-01 | Q101: the flip is the difference at the alternatives level between *some*, [−θ_L, θ_A], and a minimum adjective, [θ_A, θ_L]. Conjecture II is to be revised: a minimum-class adjective is comparable to a flipped *some*, a maximum-class adjective to *some*, a relative adjective probably to *most* | §17.33 |
+| R2-120 | 2026-10-01 | Conjecture II takes §17.34's wording: in its own ordering an adjective of any class is true from a cut up to the top, the form [θ_A, θ_L] of a flipped *some*; the cut lies just above zero (minimum), in the interior, probably as *most* (relative), at one, coinciding with *all* (maximum); on a shared scale the minimum adjective has the form of a flipped *some* and its maximum antonym that of *some*. Relocation to Section 5 under consideration | §17.35 |
 
 ---
 
@@ -7188,3 +7189,95 @@ consideration and not proposed for application:
 **Limits of the evaluation.** Five positions; hard intervals; a mean judgement read as a truth value, with
 different participants in Experiments 2 and 3 (§4.2.6's caveats); no alternatives level is implemented, so
 no map that uses \(\theta_A\) is tested as a model.
+
+### 17.35 The map approved; where Conjectures I and II should be stated (the user, 2026-10-01; an evaluation, not applied)
+
+> Good, your map is approved. Now we should consider relocating this conjecture to section 5. Can you evaluate what part of the conjecture I and II need to be stated in 4.0 and what part is better moved to section 5?
+
+**Ruling (R2-120).** Conjecture II takes the wording of §17.34: in its own ordering, an adjective of any
+class is true from a cut up to the top of its scale, the form \([\theta_A,\theta_L]\) of a flipped *some*;
+the cut lies just above zero for the minimum class, in the interior for the relative class, probably as
+for *most*, and at one for the maximum class, where the form coincides with *all*; on the scale an
+antonym pair shares, the minimum adjective has the form of a flipped *some* and its maximum antonym the
+form of *some*. Q102 lapses: stated in the adjective's own ordering, the form keeps the endpoint.
+Relocating the conjecture to Section 5 is under consideration, and what follows is the evaluation asked
+for. "4.0" is read as §4.2.0, *Hypotheses*.
+
+**What each conjecture does in §4.2 at present.**
+- *Conjecture I* ("predicates with unstable atomicity have weaker lexical strength") is used three times,
+  each time as the reason for a design choice: why \(n\) and \(\Lambda\) are swept (§4.2.0, §4.2.1), and why
+  \((n,\Lambda)\) is fitted per class (§4.2.1). §4.2.2 defers what the fit means for it to §5.2. No run
+  tests it: the architecture clamps \(\varphi_L\), so no run varies a predicate's atomicity.
+- *Conjecture II* is used three times, each time for the class-to-entry map it is said to become "in the
+  architecture": the statement (§4.2.0), "the entry Conjecture II assigns it" (§4.2.2), and "under
+  Conjecture II, a minimum adjective's truth region is everything but its own zero point" (§4.2.6). The
+  conjecture's own sentence, on open-scale and complete-scale adjectives, is used nowhere after §4.2.0.
+
+**Three considerations.**
+1. *§4.2.0 is headed* Hypotheses*, and neither conjecture is one.* The subsection itself says they "are
+   not tested". What H1 needs there is what it is conditional on: the map that was run, and the fitted
+   lexical strength.
+2. *The set-up states stipulations.* What §4.2 ran is a stipulated map, maximum-standard ↦
+   \(\chi_{\textit{all}}\) and minimum-standard ↦ \(\chi_{\textit{some}}\). By the standard the other
+   set-ups follow, it belongs in §4.2.1 with its ground and with the contrast to Xiang et al.'s method. It
+   is not in §4.2.1 now; it enters only through Conjecture II.
+3. *The approved Conjecture II cannot motivate §4.2.* It is stated with \(\theta_A\), which the evaluated
+   architecture does not have, and it was formed after the comparison, from the antonym asymmetry and the
+   discussion of this round. Stated in §4.2.0 as what "motivates the set-up", it would misreport the
+   order of events. In Section 5 it can be said plainly to follow the results and not to be tested by
+   them.
+
+**The agent's evaluation.**
+
+| part | where | why |
+|---|---|---|
+| the class-to-entry map that was run | **§4.2.1**, as a stipulation | it is what the evaluation ran; H1 and every figure of §4.2 are conditional on it |
+| the ground of that map | **§4.2.1** | the two classes' standards, as the literature states them, meet the architecture's two endpoint entries; no conjecture is needed for it |
+| Conjecture I as the reason for the sweep and the per-class fit | **§4.2.1**, one clause, with a pointer | a design choice has to carry its reason where it is made |
+| what H1 is conditional on, and that two conjectures stand behind the set-up | **§4.2.0**, one bullet | the reader of the hypotheses needs the conditions and the pointers, not the conjectures' content |
+| Conjecture I's statement, its status and the suspension | **§5.2** | §17.8's bullet already holds the status; the statement joins it |
+| Conjecture II in its approved form | **§5.1**, heading the conjecture on the alternative cut | it needs \(\theta_A\); it follows the results |
+| how the map that was run relates to Conjecture II | **§5.1** | the bridge between what was run and what is conjectured (Q103) |
+| Conjecture III | **§5.0**, as specified | unchanged |
+| "the entry Conjecture II assigns it" (§4.2.2); "under Conjecture II" (§4.2.6) | **Section 4**, reworded to "the class-to-entry map" | they are statements about the map |
+| the old sentence on open-scale adjectives behaving like *some* | dropped | superseded by R2-120; nothing in §4.2 uses it |
+
+**Drafts, to make the evaluation concrete. None is applied.**
+
+*§4.2.0, replacing the bullet on Conjectures I and II.*
+
+> - **What H1 is conditional on.** The class-to-entry map, which is a stipulation of the set-up (§4.2.1), and a lexical strength fitted per class. Two conjectures stand behind the set-up and neither is tested here. Conjecture I is the reason \(n\) and \(\Lambda\) are swept and fitted per class (§4.2.1; discussed in §5.2). Conjecture II concerns what form the classes' truth regions take; it is stated in §5.1, in the form the discussion arrives at. Neither is accepted or rejected.
+
+*§4.2.1, a new bullet after* Scope*.*
+
+> - **The class-to-entry map.** Stipulated: maximum-standard ↦ \(\chi_{\textit{all}}\), minimum-standard ↦ \(\chi_{\textit{some}}\), each in the adjective's own orientation (nb appdx. F §1, Eq. F1). The ground is the two classes' standards. A maximum-standard adjective is true of what has the maximal degree of its property, and a minimum-standard adjective of what has a non-zero degree of it (Kennedy & McNally, 2005, p. 356 **[verify]**; Xiang et al., 2022, §1.1). In the architecture these are the two entries anchored at the ends of the closed scale (*The threshold*, below). Xiang et al. assign no entry to a class: they reverse-engineer a threshold distribution from Experiment 2 (their §4). How this map relates to the form each class's truth region takes is taken up in §5.1.
+
+*§4.2.1,* Why \(n\) and \(\Lambda\) are swept*, the second sub-bullet.*
+
+> - \(\Lambda\) is lexical strength. Conjecture I, that predicates with unstable atomicity have weaker lexical strength (§5.2), is a claim about \(n\) and \(\Lambda\) together, so a comparison that did not vary both could not bear on it. That \(\Lambda\) may be varied at all rests on the override stipulation (§3.2).
+
+*§4.2.2 and §4.2.6.* "**The class-to-entry map (Conjecture II).** … the entry Conjecture II assigns it"
+becomes "**The class-to-entry map.** … the entry the map assigns it". "Under Conjecture II, a minimum
+adjective's truth region" becomes "Under the class-to-entry map, a minimum adjective's truth region".
+
+*§5.2, the Conjecture I bullet (§17.8) opens with the statement.*
+
+> - **Conjecture I.** Conjecture I holds that predicates with unstable atomicity have weaker lexical strength. No position is taken on it. …
+
+*§5.1,* A conjecture on the alternative cut*, a new lead bullet.*
+
+> - **Conjecture II.** In its own ordering, an adjective of any class is true from a cut up to the top of its scale, the form \([\theta_A,\theta_L]\) of a flipped *some*. The classes differ in where the cut lies: just above zero for the minimum class, in the interior for the relative class, probably as for *most*, and at one for the maximum class, where the form coincides with *all*. On the scale an antonym pair shares, the minimum adjective then has the form of a flipped *some* and its maximum antonym the form of *some*. The conjecture follows the comparison of §4.2 and is not tested by it. What §4.2 ran is the class-to-entry map (§4.2.1), which has no alternatives level. [The bridge sentence, on Q103.]
+
+The bullet that follows it in §17.26, *The conjecture*, already says that a minimum adjective is true on
+\([\theta_A,\theta_L]\). The two are merged at application so that the interval is stated once.
+
+**What the evaluation does not settle.**
+- **Q103, still open.** Is the map that was run the case of Conjecture II in which each class's cut rests
+  on a lexical cut? If so, that is the bridge sentence.
+- **Evidence for Conjecture II in the paper (Q105).** The audit of §17.34 is class (e). If §5.1 is to say
+  that each class's judged truth rises to the top in its own orientation, a notebook block has to print
+  it, the relative class included. Without that the conjecture is stated with no figures.
+- **The order of the numbers.** Read in order, Section 5 would meet Conjecture III (§5.0), then II (§5.1),
+  then I (§5.2). §4.2.0's pointer names I and II in order. The numbers can stay.
+- **The notebook.** Appendix F §1 states Conjecture II with Eq. F1, and §4 says the map "is the one the data
+  show". Its prose would follow the outline: the map as a stipulation. No output changes.
