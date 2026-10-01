@@ -1496,6 +1496,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-108 | 2026-10-01 | Q88: antonyms share one scale, whose two endpoints are zero and one; sharing does not make the pair a partition, which always rests on an entry and its kernel, not on antonymy; the user's conjecture is that the pair shares the scale without partitioning it; sharing is defined on the scale's identity, not on the pair's presence in one ensemble during inference. Q89: 'What the conjecture connects' stays. Q87: the conjecture is its own subsection of §5.1 | §17.20 |
 | R2-109 | 2026-10-01 | Q90: in §5.0 'scale' means the degrees and the dimension under one order, orientation belonging to the entry; the well-definedness of that identity is to be examined (S5-24). Q92: the conjecture that an antonym pair shares a scale without partitioning it carries a number; its wording waits on S5-24 | §17.21 |
 | R2-110 | 2026-10-01 | Degree semantics is a source of inspiration, not the ground of scale identity: well-definedness is an algebraic property, and several definitions of identity can each be well defined (S5-24 restated). The user rejects 'not open' = 'closed': a half-shut door is neither. Affirmability is the user's own notion: not being false does not suffice to affirm as true; it maps to Boolean logic and is not reduced to it; Vickers is a comparison, not the definition (S5-26). The user: affirming *empty* rests on affirming absence, the zero of the scale | §17.22 |
+| R2-111 | 2026-10-01 | The user withdraws R2-107's sentence on the classes (a misremembered meaning of minimum-class); the rest of R2-107 stands. Full and empty occupy the same scale and have different orderings: the scale is the degrees and the dimension, the ordering belongs to the adjective (corrects R2-109's 'under one order'). S5-22 is withdrawn, so §4.2's 'degree zero' stands. Q97: S5-26 approved | §17.23 |
 
 ---
 
@@ -6365,3 +6366,60 @@ journal (`semprag.org`, *Semantics and Pragmatics, 15*(9)) and read as text.
 - **Q97.** Is S5-26's opening the right statement of affirmability in the paper's own terms, with Vickers
   as one formal account?
 - **Q94** (Rotstein and Winter as a precedent) stays open.
+
+### 17.23 The class sentence withdrawn by the user; Q97 approved (2026-10-01; not applied)
+
+> I see. That makes sense. I mis-remembered what a minimum-class adjective means. In this case then, I agree that full and empty occupy the same scale and that they have different orderings.
+> Q97: approved.
+
+**Rulings (R2-111).**
+- **R2-107's sentence on the classes is withdrawn by the user.** "A minimum-class adjective is truer
+  towards zero, and a maximum-class is truer towards one" rested on a misremembered meaning of
+  minimum-class. The rest of R2-107 stands: zero and one are the two endpoints of a scale, and what is
+  suspended about Vickers is whether §5.0's two candidates are one solution.
+- **Full and empty occupy the same scale and have different orderings.** This is Kennedy and McNally's
+  statement of antonymy (p. 351), and it holds of every antonym pair in the data. The scale is the
+  degrees and the dimension; the ordering belongs to the adjective. R2-109's "under one order" is
+  corrected to this.
+- **Q97.** S5-26's opening of the first candidate is approved.
+
+**What follows.**
+- **S5-22 is withdrawn.** §§4.2.1 and 4.2.6 as applied use "degree zero" for the absence of the property
+  (a straight nail, a plain circle), and that is the labelling that stands (labelling K of §17.21). No
+  applied text changes, in the outline or in `main.ipynb`.
+- **Q93 is taken as answered yes**, on the user's "that makes sense" and the user's own words in §17.22
+  ("absence of the substance in question, namely the zero of the scale"): the scale's zero is the absence
+  of the substance. To be corrected if that is not what was meant.
+- **Q91's scoping** ("in a pair of a minimum-class and a maximum-class adjective") is no longer needed.
+- **§17.16's remark** that exact zero cannot be affirmed is no longer withdrawn on grounds of labelling.
+  It stays out of the conjecture's text all the same, which keeps the user's wording (§17.19).
+
+**The facts the lead bullet can now state, none of them a choice.**
+- A scale is a set of degrees along a dimension. Its zero is the absence of the substance it measures.
+- An adjective and its antonym occupy the same scale and order it in opposite directions.
+- A minimum-class adjective is true of whatever exceeds the minimum of its own ordering. A maximum-class
+  adjective is true of what reaches the maximum of its own ordering.
+- For *bent*/*straight*, *curved*/*straight*, *striped*/*plain*, *spotted*/*plain*, *open*/*closed* and
+  *bumpy*/*smooth*, the minimum adjective's minimum and the maximum adjective's maximum are one degree:
+  the scale's zero. For *full*/*empty*, *empty*'s maximum is the scale's zero and *full*'s is its other
+  end.
+
+**Task S5-21, redrafted (replaces §17.20's).**
+
+> - **Zero and one.** Zero and one are the two endpoints of a scale. An adjective and its antonym occupy the same scale, the same degrees along the same dimension, and order it in opposite directions (Kennedy & McNally, 2005, p. 351). What makes the scale shared is its identity, not the presence of both adjectives in one ensemble during inference. In its own ordering, a minimum-class adjective is true above zero and a maximum-class adjective is true at one. The reflection \(R\) exchanges the two, so an asymmetry between the two classes is an asymmetry between zero and one. For a minimum adjective and its maximum antonym, the one's zero and the other's one are the same degree, the absence of the substance the scale measures. The conjecture of this section is that such a pair occupies the scale without partitioning it: a partition of the scale rests on an entry and its kernel, \(\{\chi,\ker\chi\}\) (§3.4), not on antonymy.
+
+- "In its own ordering … true at one" reads the title's zero and one as the minimum and the maximum of an
+  adjective's own ordering. That is how §5.0's argument uses them: the architecture's \(R\) exchanges the
+  cell \(\chi_{\textit{some}}\) excludes with the cell \(\chi_{\textit{all}}\) keeps. It is the agent's
+  reading of the title after the withdrawal, to be confirmed (Q98).
+- Kennedy and McNally (2005) is cited with **[verify]** removed for p. 351 only if S5-25 is approved.
+
+**The numbered conjecture, a proposed wording (waits on Q96).**
+
+> **Conjecture III.** An adjective and its antonym occupy the same scale, with opposite orderings, and their truth regions need not partition it. A partition of a scale is an entry's truth region and its kernel.
+
+**Questions.**
+- **Q98.** In §5.0's title, are zero and one the minimum and the maximum of an adjective's own ordering,
+  as the redraft has it?
+- **Still open:** Q94 (Rotstein and Winter as a precedent), Q96 (the table of identities, and whether
+  §5.0 states the level of its notions); on §5.1, Q79 (c) and (d), Q82, Q83 (a) and (b).
