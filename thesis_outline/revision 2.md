@@ -1489,6 +1489,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-101 | 2026-09-30 | Q68: §5.2 reports the difference between the classes and reads it neither way, mentions §5.0's observation on the minimum adjective's cut with a pointer, and suspends a conclusion until φ_L is unclamped and the difference is viewed with the relative class. Q69: option (c), the pattern by image type, the prior named as the suspect, and no causal claim, the evidence being insufficient | §17.8 |
 | R2-102 | 2026-10-01 | §5.1's primary motivation is both locality and the asymmetry between antonyms (the user); §5.1 specified on that basis; the agent's observation on the reference point c is withdrawn as stated; Q75–Q78 open | §17.9 |
 | R2-103 | 2026-10-01 | Q75 approved (item 7). Q76: one cut per level and one gain for the architecture; two options for θ_A are left open, each with its consequence stated. Q77: the four motivations are stated together, each with its ground and the robustness of that ground, with no primary/secondary split. Q78: the Katzir comparison is to be looked into further (findings in §17.11) | §17.11 |
+| R2-104 | 2026-10-01 | Q80 confirmed. Q81/Q84: the precedent for locality as a bound on computation goes in a footnote to §5.1, referring to two lines of literature, syntax and cognitive science; whether to promote it to text in Section 2 is decided later (S5-15) | §§17.13–17.14 |
 
 ---
 
@@ -5651,3 +5652,27 @@ read. The paper should not say that Bogacz's locality "was proposed" to bound co
 
 **Q84.** Does the user accept that recommendation, and which of the sources should be pursued (read and
 verified)?
+
+### 17.14 The footnote on locality and complexity (the user, 2026-10-01; not applied)
+
+> This should be in a footnote. We want to decide later whether we want to promote this content to text in section 2. For the footnote, refer to the two lines of literature from both syntax and from cognitive science.
+
+**Where it attaches.** §5.1, *Motivations*, the complexity bullet (§17.11), on the sentence that states
+the link:
+
+> Locality limits what a unit computes to its own afferents, and so bounds the work done at a level;[^localcomplexity] the complexity argument asks how many such levels a resolution needs.
+
+**The footnote.**
+
+> [^localcomplexity]: That a locality condition serves to bound computation has precedent in two lines of literature, each with a sense of "local" other than this paper's. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984 **[verify]**). Chomsky (2008 **[verify]**) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and attributes binary Merge to a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983 **[verify]**). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962 **[verify]**). Cognitive models are required to be tractable (van Rooij, 2008 **[verify]**), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020 **[verify]**). This paper's locality is Bogacz's (2017), whose stated ground is biological plausibility (§2.2). The link to complexity drawn in the text is this paper's own.
+
+**Notes.**
+- The third line the survey found, local computation in probabilistic inference (Pearl, 1988; Lauritzen &
+  Spiegelhalter, 1988), is left out: the user asked for the two lines.
+- All six citations are new and enter with **[verify]** visible (§1.6). Only Chomsky (2008) has been read,
+  and only in an online copy whose pagination was not checked. None enters the reference list until it is
+  checked against its source.
+- **S5-15 (open).** Decide whether this content is promoted from the footnote to text in Section 2, where
+  locality is introduced (§2.2 and §2.4). Not for this round unless the user says so.
+- **S5-16 (open).** Verify the six citations against their sources; the user may add PDFs to
+  `agent/literature/`.
