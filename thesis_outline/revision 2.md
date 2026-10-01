@@ -1494,6 +1494,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-106 | 2026-10-01 | No derivation of θ_A's dynamics: outside this paper's scope. §5 states the conjecture on θ_A as it is, with what remains to be derived listed explicitly. On affirmability the paper makes no causal claim and no claim of its absence; that could be established only after the dynamics are derived in full and compared with Vickers; the suspension is stated explicitly. The probe of §17.17 is not used in the paper | §17.18 |
 | R2-107 | 2026-10-01 | Zero and one in §5.0's title are the two endpoints of a scale: a minimum-class adjective is truer towards zero, a maximum-class adjective truer towards one; the agent's gloss (one endpoint taken as false and as true) is withdrawn. The point about Vickers is not whether affirmability causes the asymmetry but whether §5.0's two candidates are essentially the same solution; R2-106's sentence on a causal claim is replaced, the rest of R2-106 stands | §17.19 |
 | R2-108 | 2026-10-01 | Q88: antonyms share one scale, whose two endpoints are zero and one; sharing does not make the pair a partition, which always rests on an entry and its kernel, not on antonymy; the user's conjecture is that the pair shares the scale without partitioning it; sharing is defined on the scale's identity, not on the pair's presence in one ensemble during inference. Q89: 'What the conjecture connects' stays. Q87: the conjecture is its own subsection of §5.1 | §17.20 |
+| R2-109 | 2026-10-01 | Q90: in §5.0 'scale' means the degrees and the dimension under one order, orientation belonging to the entry; the well-definedness of that identity is to be examined (S5-24). Q92: the conjecture that an antonym pair shares a scale without partitioning it carries a number; its wording waits on S5-24 | §17.21 |
 
 ---
 
@@ -6088,3 +6089,143 @@ no number changes.
 - **Q92.** Should the conjecture that an antonym pair shares the scale without partitioning it carry a
   number, beside Conjectures I and II, or stay unnumbered in §5.0?
 - **Still open on §5.1:** Q79 (c) and (d), Q82, Q83 (a) and (b).
+
+### 17.21 The user's four replies; scale identity examined against two sources (2026-10-01; not applied)
+
+> 1. I do not see why the remark "exact zero cannot be affirmed" have to go. Can you explain more?
+> 2. Q90: that's what I mean. However, we have not examined the well-definedness of this identity. So maybe we should look more into that.
+> 3. Q91: can you say more? By what source are full and empty both maximum-classes? Is it by Xiang et al.?
+> 4. Q92: yes, refer back to my answer to Q90 above.
+
+**Rulings (R2-109).**
+- **Q90.** In §5.0 "scale" means the degrees and the dimension under one order, and the adjective's
+  orientation belongs to its entry. The well-definedness of that identity has not been examined and is to
+  be looked into (task S5-24, begun below).
+- **Q92.** The conjecture that an antonym pair shares a scale without partitioning it carries a number,
+  beside Conjectures I and II. Its wording waits on S5-24.
+
+**Sources read for this section.** Both were fetched from their authors' pages on 2026-10-01 and read as
+text. Neither is in `agent/literature/`.
+- **Kennedy and McNally (2005)**, *Language, 81*(2), the published pages, from
+  `semantics.uchicago.edu/kennedy/docs/km-scales05.pdf`. Pages read: 351, 354–359, 361.
+- **Rotstein and Winter (2004)**, the authors' manuscript, from
+  `phil.uu.nl/~yoad/papers/RotsteinWinter.pdf`. Its page numbers are the manuscript's, not those of
+  *Natural Language Semantics, 12*. A new citation: **[verify]**, journal pages not checked.
+
+**Reply 3: the source of the classes.**
+- The class of every adjective in `data/xiang_2022/xiang_items.csv` is taken from Xiang et al.'s own file
+  `Expt1.priors/adj_info.csv` in their OSF repository (`data/xiang_2022/README.md`). It gives
+  `absolute_max` to *closed*, *empty*, *full*, *plain*, *smooth*, *straight* and `absolute_min` to *bent*,
+  *bumpy*, *curved*, *open*, *spotted*, *striped*. So yes: *full* and *empty* are both maximum-class by
+  Xiang et al. The article's text was not reread for this in the present session.
+- Kennedy and McNally (2005) agree. *Full* is among their maximum standards ((30a), p. 356). Their (37a),
+  p. 359, treats "Your glass is empty" as entailing a glass that is 100% empty. *Full*/*empty* is their
+  example of a totally closed scale ((28a), p. 355), and of polarity: "if a cup is maximally full, then it
+  is minimally empty" (p. 354).
+- Of the mixed pairs, they place *bent*/*straight* on a lower closed scale ((26a), p. 355: "The pipe is
+  fully ??bent/straight") and *open*/*closed* on a totally closed one ((28b)), with *open* a minimum
+  standard ((29c)) and *closed* and *straight* maximum standards ((30c), (30d), p. 356).
+- **What follows for Q91.** The agent suggested that zero's non-affirmable character might be the open
+  end of a scale closed at one end only. That cannot be general: *open* is a minimum adjective on a scale
+  closed at both ends. The suggestion is withdrawn as a reading of the user's words.
+
+**Reply 2: is scale identity well defined (S5-24)? What the two sources give.**
+- **A criterion exists, and it uses neither truth regions nor an ensemble.** Kennedy and McNally, p. 351:
+  a scale has "a set of degrees", "a dimension" and "an ordering relation", each "specified in the lexical
+  entry". Antonym pairs "make use of the same dimension and degrees … but express inverse ordering
+  relations", which "explains why examples like (15) are tautologous": the Sears Tower is taller than the
+  Empire State Building if and only if the latter is shorter than the former. The test is on comparatives.
+  It does not mention where either positive form is true, so sharing a scale and partitioning it are
+  independent, as the user holds. It is a fact about lexical entries, so it does not depend on which
+  utterances are in an ensemble during inference.
+- **The user's wording has the source's own precedent.** The same paper speaks of "pairs of antonyms that
+  share the same scale" (p. 354) and of "a minimal positive degree" corresponding "to a maximal negative
+  degree on the same scale" (p. 359). So §2's row (antonyms differ in ordering) and "antonyms share a
+  scale" are both Kennedy and McNally's, the second in a looser sense. §5.0 can say so.
+- **What the identity does not fix.**
+  1. *Which end is zero.* Kennedy and McNally orient the scale by the positive member of the pair. For
+     *bent*/*straight* that is *bent*, and the scale is \(D_{[0,1)}\): the straight end is 0. Rotstein and
+     Winter likewise speak of "the zero degree of danger" for *safe* (ms. p. 2). Under the user's
+     sentence, the maximum adjective is truer towards one, so the straight end is 1. Two labellings of
+     one scale are in play (reply 1).
+  2. *Whether an end is a degree.* The typology of p. 354 turns on it: an open end has degrees that
+     "approach the limit" and no extreme degree.
+  3. *A metric.* The criterion is an order on objects. The reflection \(s\mapsto1-s\) needs a coordinate,
+     which the architecture has and the adjective's scale, so defined, does not. On a shared scale this
+     matters less than it did: the flip there is negation alone (S5-23), and the second candidate reads
+     "the two cuts are two different points of one order", with no reflection needed. That is the agent's
+     observation.
+- **Where identity is not well defined per adjective.**
+  - In the data *plain* is paired with *striped* and with *spotted*, and *straight* with *bent* and with
+    *curved*. The comparative test cannot hold for *plain* against both partners over objects that have
+    stripes and objects that have spots. Identity holds per image set, on which one property varies.
+  - Kennedy and McNally allow for it: "what we are really classifying are adjectives on a given
+    interpretation or interpretations, because it is possible for an adjective to be interpreted with
+    respect to more than one kind of scale and standard" (fn. 10, p. 356).
+  - "Dimension" is a primitive with no stated criterion of identity. On a small domain two dimensions can
+    order the objects alike.
+- **An alternative in the literature: two scales that meet.** Rotstein and Winter do not put a total
+  adjective and its partial antonym on one scale. The partial adjective's scale is "an interval that is
+  open on both sides, bounded by \(P_{\min}\) from below", and the total adjective has its own, with the
+  inverse order (ms. p. 15). A clean dress "is no longer located on the scale of dirtiness" (ms. p. 16).
+- **In the architecture** the question does not arise: every entry is a field on the one grid of the
+  situation level.
+
+**Two sources on whether the pair partitions the scale. Both bear on the conjecture.**
+- *For the partition.* Kennedy and McNally, (39), p. 359: "The door is not open ⊨ The door is closed",
+  and the reverse, because "a minimal positive degree corresponds to a maximal negative degree on the same
+  scale". This is the architecture's prediction (§4.2.1), and Experiment 2 contradicts it.
+- *Against it, and close to the conjecture.* Rotstein and Winter:
+  - "we do not claim that all total/partial adjective pairs are complementary … in some contexts a moist
+    towel may be considered neither wet nor dry" (ms. p. 8);
+  - "the standard value of a total adjective is always fixed as the lower bound of the corresponding
+    partial adjective. By contrast, the standard value of partial adjectives can take any point on the
+    relative scale" (abstract);
+  - the pairs are complementary by default: "any partial adjective \(P\) has a default standard value
+    \(P_{\min}\), identical to the standard of its total antonym. This default standard value can be
+    overridden by the context" (ms. p. 23).
+  So the maximum (total) adjective's cut is fixed at the shared endpoint, the minimum (partial)
+  adjective's cut is free to lie away from it, and the gap comes from the minimum adjective. §4.2.1
+  reports the same of Experiment 2: "the gap comes from the minimum adjective". Whether this is the
+  user's conjecture, or a precedent for it, is the user's to say (Q94).
+
+**Reply 1: why the remark was withdrawn, and why it need not be.**
+- The fact stands. Vickers's point (p. 7) covers any exact degree: an assertion that a quantity has
+  exactly one value can be refuted and never affirmed. It holds at zero and at one alike.
+- What the agent could not keep was both the word and the image. §17.16 made the remark about the image of
+  the straight nail and called that image zero. Under R2-107 the maximum adjective is truer towards one,
+  so that image is one. Kept about the image, the remark reads "exact one cannot be affirmed", and it is
+  §5.0's first candidate as drafted (the maximum adjective as Vickers's "exactly six feet"). Kept about
+  the word, it is about the far end.
+- The two labellings, for *bent* and *straight*:
+
+  | | the straight nail is | *straight* is true | *bent* is true | both standards lie |
+  |---|---|---|---|---|
+  | **Labelling K** (Kennedy & McNally; Rotstein & Winter; §§4.2.1 and 4.2.6 as applied) | zero: no bend | at zero | above zero, truer towards one | at zero |
+  | **Labelling U** (the user's sentence, R2-107) | one | at one | below one, truer towards zero | at one |
+
+- On labelling K the user's second thought (§17.16) reads directly: exact zero cannot be affirmed, and the
+  minimum adjective's cut hovers above zero without resting on it. It is then close to Rotstein and
+  Winter, whose partial scale is open at \(P_{\min}\). But on K "a maximum-class adjective is truer towards
+  one" is false of *straight*.
+- On labelling U the user's sentence of R2-107 holds, and the hovering cut is near one, not near zero.
+- The user's two statements therefore fit different labellings as the agent reads them. Which labelling
+  the paper uses decides S5-21's lead bullet, S5-22's rewordings and the conjecture's "near zero" (Q93).
+
+**S5-22, corrected.** §4.2.1 has two more uses of "the degree-zero image" (the mapping bullet and *Why
+this mapping*), beside the one §17.20 listed. If labelling K is chosen, S5-22 is withdrawn and the applied
+text stands.
+
+**Task S5-25.** §2's row cites "Kennedy and McNally (2005) [verify]". The row's three claims are on the
+pages read: the triple and the antonyms (p. 351), the four scale types ((23), p. 354), and the lexical
+specification (p. 351). The mark can be removed, with the pages, when the user says so.
+
+**Questions.**
+- **Q93.** Labelling K or labelling U? On K, zero is the endpoint the pair shares, as in the two sources
+  and in §4.2 as applied, and R2-107's sentence would become "a minimum-class adjective's standard lies
+  at zero, and a maximum-class adjective is true at it". On U, the conjecture's cut hovers near one.
+- **Q94.** Is Rotstein and Winter's proposal (the total adjective's standard fixed at the bound, the
+  partial adjective's free, complementary only by default) to be cited in §5.0 or §5.1 as a precedent?
+- **Q95.** For S5-24, is the comparative test the criterion of identity the paper states, with its limit
+  (identity per interpretation, not per adjective)? Or should the examination go further first: Kennedy
+  (2007), Cresswell (1976) and measurement theory are not yet read.
