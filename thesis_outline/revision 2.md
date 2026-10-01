@@ -1501,6 +1501,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-113 | 2026-10-01 | Q83 (a): reading A, the second interpretation of *some* is the whole domain its entry leaves open. Q83 (b): all three reasons accepted (cardinality, kernel, affirmability). A third solution: the negation takes in both *all* and *not all*, θ_A sits at −θ_L and the resolved region is false everywhere; the user's conjecture is that utility resists it, to be verified when the dynamics are derived. Q82, Q79 (c), Q79 (d) approved | §17.25 |
 | R2-114 | 2026-10-01 | A θ_A at −θ_L is not contradictory: the structure forbids the region below −θ_L from being readmitted at the alternatives level, whatever the solution of θ_A; this is where the proposal differs from Katzir. §17.25's 'contradictory outcome' is withdrawn; §17.26 amended in place | §17.27 |
 | R2-115 | 2026-10-01 | No readmission holds at high lexical strength, where the framing denies a crossing of −θ_L; at soft lexical strength a crossing may still happen. Answers Q100; §17.26 amended in place | §17.28 |
+| R2-116 | 2026-10-01 | Q99: the upper bound is answered as the lower. The proposal is that at high lexical strength a crossing of either lexical cut is resisted, and at low lexical strength it is possible; the bound stays ±θ_L. §17.26 amended in place | §17.30 |
 
 ---
 
@@ -6635,7 +6636,8 @@ contradictory outcome is not excluded by the structure, and what resists it is c
 This section collects what §§17.5–17.25 specify into one text for each section. It adds nothing that is
 not ruled or drafted above, except the four points listed under *Changes made in consolidating*. Where
 this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
-contradiction; and by §17.28 (R2-115): no readmission holds at high lexical strength.
+contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; and by §17.30 (R2-116): the upper cut
+is treated as the lower.
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6713,7 +6715,7 @@ contradiction; and by §17.28 (R2-115): no readmission holds at high lexical str
 > - **The conjecture.** The alternative cut \(\theta_A\) is a state settled within the trial, and the non-affirmable character of zero may be realized in it: a \(\theta_A\) that hovers near zero without resting on it. The minimum class involves a flip and the maximum class does not (§5.0). On this conjecture, how \(\theta_A\) approaches zero may differ from how it approaches one, because zero cannot be affirmed.
 > - **What the conjecture connects.** §5.0 lists two candidates: that truth and falsity are not interchangeable, and that the two cuts are not mirror images. The conjecture has the first candidate's non-affirmability realized in the second candidate's cut.
 > - **What is suspended.** Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability.
-> - **What it leaves open.** If the conjecture holds, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. On this design a crossing of \(-\theta_L\) is denied at high lexical strength: the region below it is not readmitted at the alternatives level. At soft lexical strength a crossing may still happen. [Q99: the upper bound.]
+> - **What it leaves open.** If the conjecture holds, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. The proposal is that at high lexical strength a crossing of either cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half of the proposal is derived (item 7 below).
 >
 > ### What the proposal answers about alternatives
 >
@@ -6724,7 +6726,7 @@ contradiction; and by §17.28 (R2-115): no readmission holds at high lexical str
 >   4. *Motivation.* The set is computed because one opposition per level is what a local learning rule supports, and, under the conditional argument above, because a cascade of binary cuts is the cheaper search.
 > - **The symmetry problem** (Katzir, 2007, pp. 672–674) does not arise here. For Katzir, *all* and *some but not all* are two alternatives of *some*. Denying both contradicts the utterance, only an ignorance inference follows, and one of the two has to be excluded from the set.
 >   - *Cardinality.* The set here has two members, the meaning the utterance is resolved to and its negation, so the two are not two alternatives.
->   - *No readmission.* The solution that denies both exists here too: the cut sits at \(-\theta_L\). It is not a contradiction. The alternatives level cuts only within the domain the lexical level leaves open, and at high lexical strength, whatever the solution of \(\theta_A\), the region below \(-\theta_L\) is not readmitted. In Katzir's case the contradiction arises because denying *some but not all* reaches outside *some*, into what the utterance excludes. Here the denial stays inside the domain, and the outcome is a resolved region that is false everywhere on the scale. The conjecture is that the utility level resists that outcome. At soft lexical strength the lexical exclusion is itself defeasible (§3.2), and the cut may still cross \(-\theta_L\).
+>   - *No readmission.* The solution that denies both exists here too: the cut sits at \(-\theta_L\). It is not a contradiction. The alternatives level cuts only within the domain the lexical level leaves open, and at high lexical strength, whatever the solution of \(\theta_A\), the region below \(-\theta_L\) is not readmitted. In Katzir's case the contradiction arises because denying *some but not all* reaches outside *some*, into what the utterance excludes. Here the denial stays inside the domain, and the outcome is a resolved region that is false everywhere on the scale. The conjecture is that the utility level resists that outcome. At low lexical strength the lexical exclusion is itself defeasible (§3.2), and the cut may still cross \(-\theta_L\).
 >   - *Kernel.* Katzir's two alternatives are *all* and its kernel within the domain of *some*. Here that pair is the alternative set itself.
 >   - *Affirmability.* The contradiction is Boolean: denying *not all* is taken to affirm *all*. If denying a statement does not affirm its negation (§5.0), denying *not all* leaves *all* not excluded and does not affirm it. This is stated and not derived.
 > - **Beside Katzir's structural alternatives.** Katzir (2007, pp. 678–679) builds the alternatives of an utterance by deleting constituents and by replacing them with items of the same category from the lexicon.
@@ -6747,7 +6749,7 @@ contradiction; and by §17.28 (R2-115): no readmission holds at high lexical str
 >      - the term of the free energy that \(\theta_A\) enters, and what anchors it;
 >      - where \(\theta_A\) is placed relative to \(\theta_L\), in either of the two placements above;
 >      - whether its approach to zero differs from its approach to one;
->      - whether \(\pm\theta_L\) bound it, or it may cross them while it is being resolved, as it may at soft lexical strength;
+>      - whether \(\pm\theta_L\) bound it: the proposal is that a crossing of either is resisted at high lexical strength and possible at low lexical strength;
 >      - whether the utility level resists the solution in which \(\theta_A\) sits at \(-\theta_L\) and the resolved region is empty;
 >      - whether the involution of item 1 plays a part in breaking the symmetry of the flip (§5.0);
 >      - whether the derived dynamics are what Vickers (1989) proposes about affirmability, that is, whether §5.0's two candidates are essentially one solution.
@@ -6894,3 +6896,31 @@ scale and has two readings at a finite \(n\).
   the domain the entry leaves open". The user's ruling R2-103 used the first wording.
 - Item 7's sub-bullet: "whether \(\pm\theta_L\) bound it" becomes "whether the edges of the entry's domain
   bound it".
+
+### 17.30 The upper bound is answered as the lower (the user, 2026-10-01; §17.26 amended)
+
+> This question can be answered similarly as the previous one about the lower bound. The proposal is that at high lexical strength, crossing is resisted. At low lexical strength, it is possible.
+
+**Ruling (R2-116).** Q99 is closed. The bound in the conjecture's last bullet stays the two lexical cuts,
+\(-\theta_L\) and \(+\theta_L\). For both, the proposal is that a crossing is resisted at high lexical
+strength and possible at low lexical strength. §17.29's option 2 and the agent's recommendation of it are
+not taken. The second placement of \(\theta_A\) in *Motivations* keeps R2-103's wording.
+
+**Changes to §17.26, made in place.**
+- *What it leaves open* now reads: "… The proposal is that at high lexical strength a crossing of either
+  cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's
+  refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted
+  at the alternatives level. Neither half of the proposal is derived (item 7 below)."
+- Item 7's sub-bullet on the bound states the proposal for both cuts.
+- "Soft lexical strength" becomes "low lexical strength" throughout §5.1, to pair with "high".
+
+**One consequence, stated and not written into the text.** In the architecture's coordinates \(+\theta_L\)
+is the lower edge of the cell of *all* (§17.29). A \(\theta_A\) held at or below \(+\theta_L\) excludes that
+cell. On R2-116, then, at high lexical strength *some* resolves with *all* excluded, and the reading that
+keeps *all* (reading A's second interpretation) is the one that needs low lexical strength. This agrees
+with the second placement of *Motivations*, where a cut between the lexical cuts "would give consistent
+strengthening". The consolidated text does not say this in so many words. If the user's \(+\theta_L\) is
+instead the top of the scale, the consequence does not follow, and the text as it stands is neutral
+between the two.
+
+**Status.** Every question on §5.0 and §5.1 is closed. §17.26 is the text to apply, on the user's word.
