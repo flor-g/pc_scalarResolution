@@ -1499,6 +1499,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-111 | 2026-10-01 | The user withdraws R2-107's sentence on the classes (a misremembered meaning of minimum-class); the rest of R2-107 stands. Full and empty occupy the same scale and have different orderings: the scale is the degrees and the dimension, the ordering belongs to the adjective (corrects R2-109's 'under one order'). S5-22 is withdrawn, so §4.2's 'degree zero' stands. Q97: S5-26 approved | §17.23 |
 | R2-112 | 2026-10-01 | Q98: in §5.0's title zero and one are the minimum and maximum of an adjective's own ordering. Q96: the table of identities is the examination of well-definedness, and §5.0 states at which level its notions are defined (S5-28; S5-24 closed). Q94: Rotstein and Winter (2004) cited in a footnote as a precedent (S5-27) | §17.24 |
 | R2-113 | 2026-10-01 | Q83 (a): reading A, the second interpretation of *some* is the whole domain its entry leaves open. Q83 (b): all three reasons accepted (cardinality, kernel, affirmability). A third solution: the negation takes in both *all* and *not all*, θ_A sits at −θ_L and the resolved region is false everywhere; the user's conjecture is that utility resists it, to be verified when the dynamics are derived. Q82, Q79 (c), Q79 (d) approved | §17.25 |
+| R2-114 | 2026-10-01 | A θ_A at −θ_L is not contradictory: the structure forbids the region below −θ_L from being readmitted at the alternatives level, whatever the solution of θ_A; this is where the proposal differs from Katzir. §17.25's 'contradictory outcome' is withdrawn; §17.26 amended in place | §17.27 |
 
 ---
 
@@ -6632,7 +6633,8 @@ contradictory outcome is not excluded by the structure, and what resists it is c
 
 This section collects what §§17.5–17.25 specify into one text for each section. It adds nothing that is
 not ruled or drafted above, except the four points listed under *Changes made in consolidating*. Where
-this text and an earlier subsection differ, this text is the later one.
+this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
+contradiction.
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6679,7 +6681,7 @@ this text and an earlier subsection differ, this text is the later one.
 > - **Binarity: two examples.** An alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. The set is binary by construction. What varies is how \(\neg u'\) is solved.
 >   - *Mary came.* This is not a case of scalar resolution. It shows that a compound expression admits several solutions. With negation on the predicate, the alternative is *Mary did not come*, or *Mary left*. With negation on the subject, it is *someone else came*. With negation on both, it is *someone else did not come*. Each solution is still a single alternative.
 >   - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\). If the alternative is *all*, the cut sits at *all*, and *some* is interpreted as \([-\theta_L,\theta_A]\): *some*, with *all* excluded. If it is *not all*, *some* keeps the whole domain its entry leaves open, with *all* not excluded. Both are valid interpretations of *some*.
->   - *A third solution.* The alternative can also be solved so that the negation takes in both *all* and *not all*, as the third solution for *Mary came* negates both constituents. The cut then sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (item 7 below).
+>   - *A third solution.* The alternative can also be solved so that the negation takes in both *all* and *not all*, as the third solution for *Mary came* negates both constituents. The cut then sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. This is not a contradiction: whatever the solution of \(\theta_A\), the alternatives level does not readmit the region below \(-\theta_L\), which the lexical level excludes. The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (item 7 below).
 >   - *Where the cut sits.* The structure does not force the cut to sit at *all*. It could be any point of the domain on which the entry is true. Cuts that are not lexicalized are hard to obtain in inference, so the cut usually falls at a lexicalized one. There are exceptions: with some effort, *some* can be read as not (*most* and *all*), a cut at *most*. How accessible a cut is belongs with exposure (*Status of the present gain*), and what anchors the cut within a trial is not derived (item 7). The cut as a state is the subject of *A conjecture on the alternative cut*.
 > - A binary opposition can be represented by one log-odds coordinate. Complementation becomes an affine, order-reversing map \(x\mapsto c-x\), so no softmax normalization over alternatives is required.
 > - Affine maps preserve the concavity proof if every new direction has a finite-variance anchor. An unanchored direction would remain flat.
@@ -6719,8 +6721,9 @@ this text and an earlier subsection differ, this text is the later one.
 >   2. *Every entry on the scale?* No. A level holds one pair, and the scale's other entries belong to other levels of the cascade.
 >   3. *Selection.* By where negation cuts the domain on which the entry is true. The structure does not fix the cut. A lexicalized cut is readily obtained, and others only with effort.
 >   4. *Motivation.* The set is computed because one opposition per level is what a local learning rule supports, and, under the conditional argument above, because a cascade of binary cuts is the cheaper search.
-> - **The symmetry problem** (Katzir, 2007, pp. 672–674) takes a different form here. For Katzir, *all* and *some but not all* are two alternatives of *some*. Denying both contradicts the utterance, only an ignorance inference follows, and one of the two has to be excluded from the set.
->   - *Cardinality.* The set here has two members, the meaning the utterance is resolved to and its negation, so the two are not two alternatives. The contradictory outcome is still a possible solution: the one in which the cut sits at \(-\theta_L\). It is not excluded by the structure. The conjecture is that the utility level resists it.
+> - **The symmetry problem** (Katzir, 2007, pp. 672–674) does not arise here. For Katzir, *all* and *some but not all* are two alternatives of *some*. Denying both contradicts the utterance, only an ignorance inference follows, and one of the two has to be excluded from the set.
+>   - *Cardinality.* The set here has two members, the meaning the utterance is resolved to and its negation, so the two are not two alternatives.
+>   - *No readmission.* The solution that denies both exists here too: the cut sits at \(-\theta_L\). It is not a contradiction. The alternatives level cuts only within the domain the lexical level leaves open, and whatever the solution of \(\theta_A\), the region below \(-\theta_L\) is not readmitted. In Katzir's case the contradiction arises because denying *some but not all* reaches outside *some*, into what the utterance excludes. Here the denial stays inside the domain, and the outcome is a resolved region that is false everywhere on the scale. The conjecture is that the utility level resists that outcome.
 >   - *Kernel.* Katzir's two alternatives are *all* and its kernel within the domain of *some*. Here that pair is the alternative set itself.
 >   - *Affirmability.* The contradiction is Boolean: denying *not all* is taken to affirm *all*. If denying a statement does not affirm its negation (§5.0), denying *not all* leaves *all* not excluded and does not affirm it. This is stated and not derived.
 > - **Beside Katzir's structural alternatives.** Katzir (2007, pp. 678–679) builds the alternatives of an utterance by deleting constituents and by replacing them with items of the same category from the lexicon.
@@ -6773,3 +6776,41 @@ this text and an earlier subsection differ, this text is the later one.
 
 **Not in these texts, by ruling:** the probe of §17.17; the data reading of §17.16; any claim on what
 causes the asymmetry; any derivation of \(\theta_A\)'s dynamics.
+
+### 17.27 The solution at \(-\theta_L\) is not a contradiction (the user, 2026-10-01; §17.26 amended)
+
+> Another correction, theta_A sitting at -theta_L is not contradictory at all. Unlike Katzir, our structure forbids the region below -theta_L to be readmitted at the A level whatsoever the solution of theta_A is.
+
+**Ruling (R2-114).**
+- A \(\theta_A\) at \(-\theta_L\) is not contradictory. The structure forbids the region below \(-\theta_L\)
+  from being readmitted at the alternatives level, whatever the solution of \(\theta_A\). This is where
+  the proposal differs from Katzir.
+
+**What was wrong.** §17.25 called this solution "the contradictory outcome" and said "it is not excluded by
+the structure". Both phrases are withdrawn. §17.25's amendment to point 5 of the comparison with Katzir is
+withdrawn with them.
+
+**The agent's articulation of the user's point, to be corrected if wrong.** In Katzir's case the
+utterance is \(\phi\) = *some*, and the two alternatives are \(\phi'\) = *all* and \(\phi''\) = *some but
+not all*. Denying \(\phi''\) gives *none or all*. With *all* denied too, what is left is *none*, which
+\(\phi\) itself excludes: the contradiction comes from a denial that reaches outside the utterance's own
+content. Here negation at the alternatives level is taken within the domain the lexical level leaves
+open. Denying both yields no part of that domain, and never the region below \(-\theta_L\). The outcome is
+a resolved region that is false everywhere on the scale, which is an outcome and not a clash between
+levels.
+
+**Changes to §17.26, made in place.**
+- *A third solution* (in *The design*) gains: "This is not a contradiction: whatever the solution of
+  \(\theta_A\), the alternatives level does not readmit the region below \(-\theta_L\), which the lexical
+  level excludes."
+- *The symmetry problem* opens "does not arise here" in place of "takes a different form here". Its
+  *Cardinality* reason loses the sentences on a contradictory outcome, and a fourth reason, *No
+  readmission*, is added between *Cardinality* and *Kernel*.
+- The user's conjecture that the utility level resists the outcome stands, and so does item 7's
+  sub-bullet on it.
+
+**A consequence for the conjecture's last bullet** (*What it leaves open*; Q99 is still open). The bullet
+asks whether \(\theta_A\) may cross the lexical cuts while it is being resolved. By R2-114, a \(\theta_A\)
+below \(-\theta_L\) would admit nothing more than a \(\theta_A\) at \(-\theta_L\): the crossing is open as a
+question about the state, and closed as a question about what is admitted. The bullet can say so in one
+clause, if the user wants it (Q100).
