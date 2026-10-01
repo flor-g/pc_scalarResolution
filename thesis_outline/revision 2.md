@@ -4766,6 +4766,7 @@ antonym relation; nb appdx. F §8, block F.12). F1, F3 and F4 form the new subse
     - the caveats.
   - §4.2.1's antonym-relation entry gains a third sub-bullet pointing to §4.2.6.
   - A bracketed marker heads §4.2.6 until S5-2 is applied.
+  - §4.2.4's antonym-relation bullet gains a pointer to §4.2.6 (the user, 2026-09-30: "yes, add the pointer in 4.2.4 too").
 - **Not carried over from the audit.**
   - F3's architecture-side numbers (literal listener 3.44 and 3.36, full network 4.56 and 4.74) and
     the utility level's +1.12 and +1.38 come from the \(n=4\) Code Cell F, which A23 superseded.

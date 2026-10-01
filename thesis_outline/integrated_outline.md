@@ -576,7 +576,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 - **The image-type difference in the minimum class.** The data give \(-0.83\). The full network gives \(-0.20\), the right sign and about a quarter of the magnitude. The literal listener gives \(+0.08\), the opposite sign. The elicited priors differ by \(-1.12\) (nb appdx. F §5).
 - **The gap between the classes.** Measured, the maximum class sits \(+1.33\) above the minimum under shapes and \(+0.41\) under artefacts. The literal listener gives \(+1.56\) and \(+1.61\), nearly the same in both conditions, and the full network \(+0.75\) and \(+0.50\). The elicited priors are \(+3.13\) and \(+1.21\) apart. All four orderings agree; the spans do not (nb appdx. F §5).
 - **The minimum class's displacement from the prior.** The literal listener stays short of the data in both conditions: \(+2.24\) against \(+2.40\) under shapes, and \(+1.05\) against \(+2.11\) under artefacts. The full network overshoots them under shapes, \(+3.05\) (nb appdx. F §5).
-- **The antonym relation.** The complementary truth regions the architecture predicts for a maximum adjective and its minimum antonym are contradicted by Experiment 2 (§4.2.1).
+- **The antonym relation.** The complementary truth regions the architecture predicts for a maximum adjective and its minimum antonym are contradicted by Experiment 2 (§4.2.1). Beyond the truth regions, the minimum class's posterior departs from its own truth judgements, and the maximum class's does not (§4.2.6).
 
 ### 4.2.5 Reach of the utility level
 
