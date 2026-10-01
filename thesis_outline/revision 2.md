@@ -4855,3 +4855,63 @@ Found on reading §§5–6 at commit 402f77e. Line numbers are that commit's.
   the user when §6 is specified.
 - **S5-10. §0 item 3's pointer** (line 33): "see §§3.5 and 4.2.4" for the parity link. Parity now sits
   in §4.2.5. A pointer fix outside §§5–6, applied with this round.
+
+### 17.3 §5.2, *Interpretation of the scale-class comparison* (specified 2026-09-30; not applied)
+
+**Tasks covered:** T5-4, T5-6, T5-7, T5-8. Lines 636–644 at commit 97f300d.
+
+**What is wrong with the current text.**
+- Bullet 1 (line 638): "No position is taken on H1. The comparison uses one value of \(n\)…". "H1" is
+  now Conjecture I (T5-4), and \(n\) is swept (T5-8).
+- Bullet 3 (line 640): "nearly constant displacement… overshoots the observed displacement by 0.97 for
+  shapes and 0.32 for artefacts". Both figures are from the \(n=4\) Code Cell F that A23 superseded.
+  The displacement is now \(+0.58\) and \(+0.83\), so it is not nearly constant, and the full network
+  lies \(+0.65\) and \(+0.03\) from the data (block F.10 (d)). The causal judgement has to be
+  rewritten, not renumbered (T5-8).
+- Bullet 4 (line 641): "already combines a fixed semantic threshold \(\theta_L\) with free-energy
+  inference" presents \(\theta_L\) as a convention the architecture carries (T5-6).
+- Bullet 5 (line 642): "stipulated \(n=4\)… A grid search brackets an optimum rather than locating it
+  exactly" (T5-8).
+- Bullet 6 (line 643): the \(\theta_L\)/\(\theta_A\) separation stands alone; T5-7 attaches the flip
+  conjecture to it, and §4.2.6 already points here.
+
+**Proposed text** (replaces lines 638–644; seven bullets become six, each with a lead).
+
+> - **Conjecture I.** No position is taken on it. The comparison sweeps \(n\), but only across runs: the architecture clamps \(\varphi_L\), so no run varies a predicate's atomicity, and how stably a predicate fixes \(n\), which is what Conjecture I concerns, is not a quantity of any run (§4.2.1). What the sweep reports is where each class's fit lies in \((n,\Lambda)\). The maximum class is bounded from above in neither. The minimum class's full-network fit lies at the smallest \(n\) of the ladder, with a finite \(\Lambda\) of 23.11 (§4.2.2). This difference between the classes is reported and is not read for or against the conjecture, for three reasons. The minimum class is poorly fitted, at \(R^2=0.456\). Its literal listener, the read-out on which H1 is judged, leaves \(\Lambda\) flat over the searched range. And the result depends on commitments a later phase may revise, among them the one \(\theta_L\) that fixes both endpoints.
+> - **The maximum class.** Both read-outs reach \(R^2=0.993\), and every \(\Lambda\ge16\) reads 0.992 at every \(n\) (§4.2.2). The data are consistent with the hard entry of the \(\Lambda\to\infty\) limit. They put a lower bound on \(\Lambda\) and do not fix \(n\). The result does not independently show that the threshold is anchored at an endpoint: partition R1 gives the degree-zero image the endpoint's cell by stipulation (§4.2.1).
+> - **The minimum class.** The misfit is concentrated under shapes. Under artefacts the full network reaches \(R^2=0.879\) and lies \(+0.03\) from the data in mean scale position. Under shapes it reaches 0.094 and lies \(+0.65\) above them (§4.2.4; nb appdx. F §6). The utility level's displacement from the tempered control is \(+0.58\) under shapes and \(+0.83\) under artefacts, where the data lie \(-0.08\) and \(+0.80\) from that control (§4.2.5). The current interpretation is that the utility level's displacement accounts for the data under artefacts and overshoots them under shapes, where the elicited prior is concentrated at degree zero: 0.923 of its mass at position 1, against 0.461 under artefacts (nb appdx. F §4). The data's own departure from their truth judgements is likewise smaller under shapes, \(+0.30\) against \(+0.78\) (§4.2.6). This is a qualified causal judgement about the present implementation, not an established result.
+> - **Semantic convention and scale structure.** Xiang et al. argue that Bayesian reasoning must be combined with semantic conventions about thresholds. In the architecture, the endpoint orientation they attribute to convention is not an addition: it is the scale structure, whose entries are anchored at the two ends of the closed scale as the Voronoi cells of the counts \(0\) and \(n\) (§§3.2–3.3, 4.2.1). \(\theta_L\) itself is not a convention; it is fixed by the atomicity \(n\). The models set their thresholds by different means, so no statistic of theirs is set beside these (§4.2.1). The broader value of the comparison is architectural: it locates what the scale structure reproduces without a threshold being inferred, the maximum class's profile, and what it does not, the minimum class and the relation between antonyms.
+> - **What limits the inference.** \((n,\Lambda)\) are fitted per class and are the only fitted quantities in the paper. Every result is conditional on stipulations (a) to (c) and on partition R1 (§4.2.1). The fit is located to a band of 0.005 in \(R^2\), and only an interior coordinate is bounded on both sides by the data: of the four located coordinates of the full network, only the minimum class's \(\Lambda\) is interior, and its \(n\) lies at the ladder's end (§4.2.2). The minimum class's fit also depends on the grid half-width below \(Z=6\): 0.418 at \(Z=5\), and 0.456 to 0.460 from \(Z=6\) to 10 (§4.2.2).
+> - **The flip, and a separation of thresholds.** With one \(\theta_L\), the architecture's flip is exact: a minimum adjective's truth region is exactly its maximum antonym's excluded region. Experiment 2 contradicts this, and the minimum class's posterior departs from its own truth judgements where the maximum class's does not (§§4.2.1, 4.2.6). The conjecture offered here is that the minimum-class asymmetry arises at the flip, the step by which a minimum-standard entry is the complement of an endpoint read in reverse, through a mechanism the present architecture does not contain. A candidate for that mechanism is a next phase that separates the lexical threshold from an alternatives-level threshold, with \(\theta_L\) for one endpoint and \(\theta_A\) for the other. On one physical scale, a maximum adjective's cut and its minimum antonym's are then two cuts at the same end, and a region between them, judged neither, becomes representable. This is a design intuition, not a derived commitment. Whether the separation is the mechanism the flip calls for cannot be known before that implementation is built, and the data cannot separate the flip from the minimum standard (§4.2.6). In the present implementation the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\): one \(\theta_L\) fixes both endpoints, and the reflection \(s\mapsto1-s\) leaves the architecture unchanged. That symmetry need not survive the separation.
+
+**Where each number is printed.**
+- 0.456, 0.993, 0.992, 23.11, the flat \(\Lambda\) of the minimum class's literal listener, the band of
+  0.005, the half-width figures: §4.2.2 (nb appdx. F §§3–5).
+- 0.879 and 0.094: §4.2.4 (block F.10 (c)).
+- \(+0.58\), \(+0.83\), \(-0.08\), \(+0.80\): §4.2.5 (block F.10 (d)).
+- \(+0.65\), \(+0.03\) ("model − data"): block F.10 (d). New to the outline.
+- 0.923 and 0.461 (the prior's mass at position 1): block F.4. New to the outline.
+- \(+0.30\), \(+0.78\): §4.2.6 (block F.13 (b)).
+
+**Not placed here.** T5-5 (the sweep against a model in which \(n\) varies) stays with §5.6, as its task
+says; §4.2.1 already states it as future work.
+
+**Questions.**
+- **Q68. Conjecture I.** The draft reports the difference between the classes (no upper bound on
+  \(\Lambda\) in the maximum class; a finite \(\Lambda\) in the minimum class) and does not read it for or
+  against the conjecture. §5.7's last bullet calls a finite \(\Lambda\) a prediction of the conjecture for
+  "predicates whose thresholds depend on information not supplied by the scale". A minimum-standard
+  adjective's threshold is at its own zero point, which the scale does supply. Should §5.2 say (a) nothing
+  more than the draft does (the agent's recommendation), or (b) that the direction is the one Conjecture I
+  would lead one to expect?
+- **Q69. The minimum class.** The old causal judgement (a nearly constant displacement causes the misfit)
+  no longer holds. The draft's replacement is narrower: the utility level's displacement accounts for the
+  data under artefacts and overshoots under shapes, where the prior is concentrated at degree zero. Is that
+  the judgement the paper should make, or should §5.2 state the numbers and make no causal judgement?
+- **Q70. "of the four located coordinates of the full network, only the minimum class's \(\Lambda\) is
+  interior".** This is the agent's count from §4.2.2 (maximum: \(n\) flat, \(\Lambda\) band at the edge;
+  minimum: \(n\) at the ladder's end, \(\Lambda\) interior). To be checked against block F.3's labels when
+  the text is applied.
+- **Q71. The O-corner sentence** says the reflection "leaves the architecture unchanged". Side quest O9
+  found the reflection exact with \(\mu_u\) the one asymmetry. Keep the sentence as it is (it was placed by
+  S3-7), or add "apart from \(\mu_u\)"?
