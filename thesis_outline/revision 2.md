@@ -7631,7 +7631,7 @@ Horn's account; what remains to be derived for it.
   It is conditional on the conjecture on the alternative cut, and says so.
 - *No figure.* §17.40 cited 0.01 for the minimum adjective at its zero. The text says "is not judged true
   at its zero (§4.2.1)" and quotes no number.
-- *What remains to be derived* has five points. Two were in §17.40 (the dynamics; a criterion for zero;
+- *What remains to be derived* has five points. Three were in §17.40 (the dynamics; a criterion for zero;
   the complex form). Two are added: what lexicalization is in an architecture whose inventory is
   stipulated and whose lexical level is clamped, and whether the conjecture carries over to connectives
   and modal verbs. Item 8 of §5.1's list points to them.
