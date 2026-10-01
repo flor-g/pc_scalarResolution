@@ -6678,7 +6678,7 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17
 > - **What the data add.** The gap comes from the minimum adjective, whose judged truth falls off toward the shared endpoint, while the maximum adjective is judged true at the endpoint image only. The gap spans several positions and is wider under artefacts (§4.2.1). Neither candidate predicts its width. *Full* and *empty*, both maximum-standard, are related by \(R\) alone, without negation, and they lie near the contraries the architecture predicts (§4.2.1). Every minimum adjective in the data has a maximum antonym on the same images, so the data cannot separate the flip from the minimum standard (§4.2.6).
 > - **No position is taken** between the candidates, and none on whether they are essentially one solution. §5.1 introduces an alternatives level, identifies it as one resolution of the asymmetry, and states a conjecture that connects the two candidates.
 >
-> [^totalpartial]: Rotstein and Winter (2004) **[verify]** propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be considered neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
+> [^totalpartial]: Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
 
 **§5.1.**
 
@@ -6779,8 +6779,8 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17
 - R3-T7's two forward pointers (§3.5's last bullet; §5.6's *m = 2* bullet), as §17.9 lists them.
 - The present §5.1's text and the O-corner sentence of the present §5.2 are replaced by the above. §5.2's
   own text is §17.8's and is applied with it or separately, on the user's word.
-- Reference list: Vickers (1989) enters, verified (§17.7). Rotstein and Winter (2004) appears in the
-  footnote with **[verify]** and does not enter the list until its journal pages are checked. The eight
+- Reference list: Vickers (1989) enters, verified (§17.7). Rotstein and Winter (2004) and Kennedy and
+  McNally (2005) enter, verified in the user's copies (§§17.37–17.38). The eight
   citations of `[^localcomplexity]` likewise (S5-16).
 - §6's item 5 is R3-T4's, in §17.11's wording, and is applied with §6.
 
@@ -7409,3 +7409,49 @@ All three are in the source as the row reports them.
 **Still marked.** Rotstein and Winter (2004) was read in the authors' manuscript only, and keeps
 **[verify]** until the journal's pages are checked. Xiang et al. (2022) was read in the journal's PDF
 (§17.22) and is already in the list.
+
+### 17.38 Rotstein and Winter (2004) read in the published version (2026-10-01; §17.26's footnote amended)
+
+> Rotstein&Winter is also added.
+
+The user added `agent/literature/Rotstein&Winter_2004.pdf` (untracked): the published article, 30 pages.
+It supersedes the authors' manuscript read for §17.21, whose page numbers were the manuscript's.
+
+**Record, from the first page's footer and the running heads.** Carmen Rotstein and Yoad Winter, "Total
+Adjectives vs. Partial Adjectives: Scale Structure and Higher-Order Modifiers", *Natural Language
+Semantics* 12: 259–288, 2004. © 2004 Kluwer Academic Publishers. Neither an issue number nor a DOI is
+printed on the copy, and neither is entered until checked.
+
+**Each passage cited in this round, with its journal page.**
+
+| passage | manuscript (§17.21) | published |
+|---|---|---|
+| the total adjective "describes lack of danger, dirt, malady, etc." | abstract | p. 259 |
+| "the standard value of a total adjective is always fixed as the lower bound of the corresponding partial adjective. By contrast, the standard value of partial adjectives can take any point on the partial scale." | abstract | p. 259 |
+| "the 'zero degree of danger' in the given context" | p. 2 | p. 260 |
+| "we do not claim that all total/partial adjective pairs are complementary … in some contexts a moist towel may be deemed neither wet nor dry" | p. 8 | p. 265 |
+| total/partial pairs "are complementary by default, although this default can be overridden by context" (fn. 5) | p. 8 | p. 265 |
+| the partial adjective's scale "is an interval that is open on both sides, bounded by \(P_{\min}\) from below" | p. 15 | p. 271 |
+| "the \(d_T\) standard of total adjectives is fixed to the lower bound \(P_{\min}\) of the respective partial scale" (24) | p. 16 | p. 272 |
+| "At this stage it is no longer located on the scale of dirtiness." | p. 16 | p. 273 |
+| "any partial adjective \(P\) has a default standard value \(P_{\min}\), identical to the standard \(d_T\) of its total antonym. This default standard value can be overridden by the context" | p. 23 | p. 280 |
+
+**Two wordings differ between the manuscript and the published version**, and §17.21 quoted the
+manuscript:
+- the abstract's last words are "on the partial scale", not "on the relative scale";
+- the towel "may be deemed neither wet nor dry", not "may be considered".
+
+The substance is unchanged. Quotations from here on follow the published version.
+
+**One passage not noticed before, on a point of this round.** Footnote 4, p. 265: "The pair *full/empty*
+seems to act like a pair of total antonyms, but its exact treatment goes beyond the scope of this paper."
+It agrees with Xiang et al.'s and Kennedy and McNally's classing of both as maximum (§17.22), and it is not
+cited in the text.
+
+**Changes made.**
+- §17.26's footnote `[^totalpartial]`, in place: "(2004) **[verify]**" becomes "(2004, pp. 259, 265, 280)",
+  and "may be considered" becomes "may be deemed".
+- Reference list, a new entry, between Ronai and Xiang (2024) and Rooth (1985), applied with §5.0:
+  "Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scale structure and
+  higher-order modifiers. *Natural Language Semantics, 12*, 259–288."
+- S5-16's list no longer includes it. The eight citations of `[^localcomplexity]` are still marked.
