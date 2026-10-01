@@ -1506,6 +1506,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-118 | 2026-10-01 | The point of the flip: a minimum adjective is evaluated as true on [θ_A, θ_L], the alternative cut at its zero end and the lexical cut at the other. It had not been framed so; §17.26's conjecture bullet, first placement and *some* bullet are amended in place | §17.32 |
 | R2-119 | 2026-10-01 | Q101: the flip is the difference at the alternatives level between *some*, [−θ_L, θ_A], and a minimum adjective, [θ_A, θ_L]. Conjecture II is to be revised: a minimum-class adjective is comparable to a flipped *some*, a maximum-class adjective to *some*, a relative adjective probably to *most* | §17.33 |
 | R2-120 | 2026-10-01 | Conjecture II takes §17.34's wording: in its own ordering an adjective of any class is true from a cut up to the top, the form [θ_A, θ_L] of a flipped *some*; the cut lies just above zero (minimum), in the interior, probably as *most* (relative), at one, coinciding with *all* (maximum); on a shared scale the minimum adjective has the form of a flipped *some* and its maximum antonym that of *some*. Relocation to Section 5 under consideration | §17.35 |
+| R2-121 | 2026-10-01 | Q103: the map §4.2 ran is the case of Conjecture II in which each class's cut rests on a lexical cut. Q105: Conjecture II is stated without figures. Notebook appendix F: not 'the data show' but 'what the data also suggest'. The split of §17.35 (map as a stipulation in §4.2.1; conjectures in Section 5) is the specification | §17.36 |
 
 ---
 
@@ -6641,8 +6642,8 @@ This section collects what §§17.5–17.25 specify into one text for each secti
 not ruled or drafted above, except the four points listed under *Changes made in consolidating*. Where
 this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
 contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; by §17.30 (R2-116): the upper cut
-is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; and by §17.32 (R2-118): a minimum adjective is true on
-\([\theta_A,\theta_L]\).
+is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17.32 (R2-118): a minimum adjective is true on
+\([\theta_A,\theta_L]\); and by §17.36 (R2-121): Conjecture II heads the conjecture subsection.
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6717,10 +6718,11 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; and by 
 >
 > ### A conjecture on the alternative cut
 >
-> - **The conjecture.** The alternative cut \(\theta_A\) is a state settled within the trial. The minimum class involves a flip and the maximum class does not (§5.0), and the point of the flip is that a minimum adjective is evaluated as true on \([\theta_A,\theta_L]\): the alternative cut lies at its zero end, and the lexical cut at the other. The non-affirmable character of zero may be realized in that cut: a \(\theta_A\) that hovers near zero without resting on it. On this conjecture, how \(\theta_A\) approaches zero may differ from how it approaches one, because zero cannot be affirmed.
-> - **What the conjecture connects.** §5.0 lists two candidates: that truth and falsity are not interchangeable, and that the two cuts are not mirror images. The conjecture has the first candidate's non-affirmability realized in the second candidate's cut.
+> - **Conjecture II.** In its own ordering, an adjective of any class is true from a cut up to the top of its scale, the form \([\theta_A,\theta_L]\) of a flipped *some*. The classes differ in where the cut lies: just above zero for the minimum class, in the interior for the relative class, probably as for *most*, and at one for the maximum class, where the form coincides with *all*. On the scale an antonym pair shares, the minimum adjective then has the form of a flipped *some* and its maximum antonym the form of *some*. The conjecture follows the comparison of §4.2 and is not tested by it. What §4.2 ran is the class-to-entry map (§4.2.1), which has no alternatives level: it is the case of the conjecture in which each class's cut rests on a lexical cut.
+> - **The cut as a state.** The alternative cut \(\theta_A\) is a state settled within the trial. For a minimum adjective it lies at the zero end, with the lexical cut at the other: that is the point of the flip (§5.0), which the minimum class involves and the maximum class does not. The non-affirmable character of zero may be realized in that cut: a \(\theta_A\) that hovers near zero without resting on it. How \(\theta_A\) approaches zero may then differ from how it approaches one, because zero cannot be affirmed.
+> - **What this connects.** §5.0 lists two candidates: that truth and falsity are not interchangeable, and that the two cuts are not mirror images. A cut that hovers has the first candidate's non-affirmability realized in the second candidate's cut.
 > - **What is suspended.** Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability.
-> - **What it leaves open.** If the conjecture holds, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. The proposal is that at high lexical strength a crossing of either cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half of the proposal is derived (item 7 below).
+> - **What it leaves open.** If the cut is such a state, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. The proposal is that at high lexical strength a crossing of either cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half of the proposal is derived (item 7 below).
 >
 > ### What the proposal answers about alternatives
 >
@@ -6772,8 +6774,8 @@ is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; and by 
 **What is applied with these two sections.**
 - §4.2.6's last sentence of *What it means for the architecture*: "is taken up as a conjecture in §5.2"
   becomes "is taken up in §5.0".
-- §4.2.0's sentence on the conjectures gains Conjecture III: "Conjecture III, that an antonym pair
-  occupies one scale without partitioning it, is stated in §5.0."
+- Section 4's changes are those of §17.36 (the class-to-entry map as a stipulation; the conjectures
+  moved to Section 5). §4.2.0 does not name Conjecture III, which stands behind no part of the set-up.
 - R3-T7's two forward pointers (§3.5's last bullet; §5.6's *m = 2* bullet), as §17.9 lists them.
 - The present §5.1's text and the O-corner sentence of the present §5.2 are replaced by the above. §5.2's
   own text is §17.8's and is applied with it or separately, on the user's word.
@@ -7281,3 +7283,73 @@ The bullet that follows it in §17.26, *The conjecture*, already says that a min
   then I (§5.2). §4.2.0's pointer names I and II in order. The numbers can stay.
 - **The notebook.** Appendix F §1 states Conjecture II with Eq. F1, and §4 says the map "is the one the data
   show". Its prose would follow the outline: the map as a stipulation. No output changes.
+
+### 17.36 Q103 and Q105 ruled; the split between Sections 4 and 5, as text (the user, 2026-10-01; not applied)
+
+> Q103: yes.
+> Q105: conjecture stated without figures.
+> For nb appdxF., don't claim "show", say it is what the data also suggests.
+
+**Rulings (R2-121).**
+- **Q103.** The map that §4.2 ran is the case of Conjecture II in which each class's cut rests on a lexical
+  cut. That is the bridge sentence in §5.1.
+- **Q105.** Conjecture II is stated without figures. No notebook block is added for it, and the audit of
+  §17.34 stays an audit.
+- **The notebook.** Appendix F does not say the map is the one the data "show". It says the map is what the
+  data also suggest.
+- The split evaluated in §17.35 is taken as the specification: the user answered its open questions and
+  raised no objection to it. It is applied only on the user's word.
+
+**Task S5-30: Section 4** (applied text of a closed round; the user's word reopens it).
+- *§4.2.0*: the bullet on Conjectures I and II is replaced by *What H1 is conditional on*, as §17.35 drafts
+  it.
+- *§4.2.1*: the bullet *The class-to-entry map* is added after *Scope*, as §17.35 drafts it, and the second
+  sub-bullet of *Why \(n\) and \(\Lambda\) are swept* names Conjecture I with its one clause and a pointer
+  to §5.2.
+- *§4.2.2*: "**The class-to-entry map (Conjecture II).** Each absolute class's measured profile is the
+  profile of the entry Conjecture II assigns it." becomes "**The class-to-entry map.** The map is what the
+  data also suggest: each absolute class's measured profile is the profile of the entry the map assigns
+  it." The softening follows the user's instruction for the notebook, so that the two say the same.
+- *§4.2.6*: "Under Conjecture II, a minimum adjective's truth region" becomes "Under the class-to-entry
+  map, a minimum adjective's truth region".
+- *§4.2.6*, last sentence of *What it means for the architecture*: "§5.2" becomes "§5.0" (§17.6).
+
+**Task S5-31: §5.2.** §17.8's Conjecture I bullet opens with the statement: "**Conjecture I.** Conjecture I
+holds that predicates with unstable atomicity have weaker lexical strength. No position is taken on it. …"
+
+**§5.1, changed in §17.26 in place.** The conjecture subsection now opens with **Conjecture II**, in the
+approved wording, followed by: "The conjecture follows the comparison of §4.2 and is not tested by it.
+What §4.2 ran is the class-to-entry map (§4.2.1), which has no alternatives level: it is the case of the
+conjecture in which each class's cut rests on a lexical cut." The former bullet *The conjecture* becomes
+*The cut as a state*, and states the interval once: "For a minimum adjective it lies at the zero end, with
+the lexical cut at the other: that is the point of the flip (§5.0), which the minimum class involves and
+the maximum class does not."
+
+**Task S5-32: `main.ipynb`, appendix F, prose only.**
+- *§1*, now "The two conjectures". Conjecture I's paragraph stays. The Conjecture II paragraph is replaced:
+
+> **The class-to-entry map.** Each scale class is given an entry of Eq. (A1), read in that adjective's own orientation, by stipulation:
+>
+> (Eq. F1, unchanged)
+>
+> A maximum-standard adjective is true of what has the maximal degree of its property, and a minimum-standard adjective of what has a non-zero degree of it; these are the two entries anchored at the ends of the closed scale. The relative class's entry is written for completeness and is not modelled (§2).
+
+  The heading of §1 becomes "Conjecture I and the class-to-entry map". The old sentence "Open-scale
+  adjectives behave like *some*; complete-scale adjectives behave like endpoint(s) + *some*" is removed.
+  The notebook does not state the approved Conjecture II, which uses a cut the notebook's architecture
+  does not have.
+- *§4*: "**The class-to-entry map of Eq. (F1) is the one the data show.** Each absolute class's measured
+  profile is the profile of the entry Conjecture II assigns it:" becomes "**The class-to-entry map of
+  Eq. (F1) is what the data also suggest.** Each absolute class's measured profile is the profile of the
+  entry the map assigns it:".
+- The table of contents in cell 0 follows the new heading of §1. No code changes and no output changes.
+  The notebook is edited on a copy and run once before it replaces the original, as the procedure
+  requires.
+
+**Still to be ruled, from earlier.** S5-25: §2's row cites "Kennedy and McNally (2005) [verify]", and the
+new §4.2.1 bullet cites the same paper at p. 356. The pages were read on 2026-10-01 (§17.21). The mark is
+removed in both places when the user says so; until then both carry it.
+
+**Status.** §§5.0, 5.1 and 5.2 and the Section 4 changes are fully specified: §17.26 (as amended), §17.8
+with S5-31, and S5-30. The notebook's prose is S5-32. Nothing is applied. §§5.3–5.7 and Section 6 are not
+yet specified.
