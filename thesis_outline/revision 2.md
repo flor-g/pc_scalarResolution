@@ -5347,3 +5347,51 @@ some (∃)   →  ¬u' { ¬∀
   an operation on constituents, his substitution and deletion, here negation.
 
 **Task S5-14.** Add the two examples to §5.1. Placement and wording follow Q79.
+
+**The user's clarification (verbatim, 2026-10-01).**
+
+> Firstly, neg(u') is THE alternative of the two-member alternative set, but there are sometimes multiple ways to solve neg(u'). I want to clarify that the Mary came example isn' a scalar resolution case. It is mainly there to demonstrate that there can be multiple possible alternatives when u is a compounded expression. In terms of scalar resolution, we only need to resolve negation along one axis. That being said, this structure doesn't force "all" to be the cut point of negation.  The cut point could have been some arbitrary number on the domain that L evaluates to 1. However, there are no lexicalized such cuts, so such cuts are usually hard to obtain in inference. There are exceptions nevertheless: with some effort, we might interpret some as not(most and all).
+
+**The agent's first reading is corrected.**
+- The alternative set always has two members, and \(\neg u'\) is *the* alternative. The agent had read
+  \(\neg u'\) as a set of alternatives; it is one alternative that can be solved in more than one way.
+- *Mary came* is not a case of scalar resolution. It shows that a compound expression admits several
+  solutions of \(\neg u'\), one for each way negation can fall on its constituents. The agent had read
+  it as one opposition per constituent, each a level; that is not what it shows.
+- *Some.* Scalar resolution resolves negation along one axis, the scale. On the domain where the lexical
+  entry evaluates to 1, a cut point divides the domain in two, and the two parts are the pair. With the
+  cut at *all*, the pair is \(\{\neg\forall,\forall\}\).
+- The structure does not force the cut to sit at *all*. It could be any point of that domain. Cuts that
+  are not lexicalized are hard to obtain in inference. An exception, with effort: *some* read as not
+  (*most* and *all*), a cut at *most*.
+
+**Draft for §5.1** (S5-14), a bullet group in the primary motivation, after *The design*:
+
+> - **Binarity: two examples.** An alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. The set is binary by construction. What varies is how \(\neg u'\) is solved.
+>   - *Mary came.* This is not a case of scalar resolution. It shows that a compound expression admits several solutions. With negation on the predicate, the alternative is *Mary did not come*, or *Mary left*. With negation on the subject, it is *someone else came*. With negation on both, it is *someone else did not come*. Each solution is still a single alternative.
+>   - *Some.* Scalar resolution needs negation along one axis only, the scale. On the domain where the lexical entry is true, a cut point divides the domain in two, and the two parts are the pair. With the cut at *all*, the pair is \(\{\neg\forall,\forall\}\).
+>   - The structure does not force the cut to sit at *all*. It could be any point of the domain on which the entry is true. Cuts that are not lexicalized are hard to obtain in inference, so the cut usually falls at a lexicalized one. There are exceptions: with some effort, *some* can be read as not (*most* and *all*), a cut at *most*.
+
+**Consequence for K16's answers** (§17.9's *What the proposal answers about alternatives*).
+- Answer 1 becomes: "Exactly two members: a meaning of the utterance and its negation. Two is both the
+  minimum and the maximum."
+- Answer 3 becomes: "By where negation cuts the domain on which the entry is true. The structure does not
+  fix the cut. A lexicalized cut is readily obtained, and others only with effort."
+- §17.9's sentence "What fixes the order of the cascade and the place of its cuts is not specified" is
+  replaced by that answer.
+
+**Questions (Q79, restated).**
+- **(a) The notation.** Is \(u'\) the meaning the utterance is resolved to, so that the pair is
+  \(\{u',\neg u'\}\): for *some* with the cut at *all*, \(u'=\neg\forall\) and \(\neg u'=\forall\)? The
+  note lists both \(\neg\forall\) and \(\forall\) under \(\neg u'\), which the agent reads as the pair the
+  cut produces, not as two solutions.
+- **(b) The cut point and \(\theta_A\).** Is the cut point of negation the alternatives-level threshold
+  \(\theta_A\) of the asymmetry bullet (§17.9)? If so, "the structure does not force the cut to sit at
+  *all*" is also why \(\theta_A\) need not be the reflection of \(\theta_L\), and item 7 of *What remains
+  to be derived* can say that \(\theta_A\) is a cut point within the entry's domain.
+- **(c) Lexicalization and exposure.** "Hard to obtain unless lexicalized" reads as an effect of exposure:
+  §5.1's *Status of the present gain* says accessibility is exposure-sensitive (Ronai & Xiang, 2024).
+  Should the last sub-bullet point there?
+- **(d) Placement:** in the primary motivation, after *The design*, as drafted?
+- Q78's second part (the comparison with Katzir) is still open; Q79's earlier item 4 lapses with the
+  agent's first reading.
