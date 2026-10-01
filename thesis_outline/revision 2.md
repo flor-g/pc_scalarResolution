@@ -1490,6 +1490,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-102 | 2026-10-01 | §5.1's primary motivation is both locality and the asymmetry between antonyms (the user); §5.1 specified on that basis; the agent's observation on the reference point c is withdrawn as stated; Q75–Q78 open | §17.9 |
 | R2-103 | 2026-10-01 | Q75 approved (item 7). Q76: one cut per level and one gain for the architecture; two options for θ_A are left open, each with its consequence stated. Q77: the four motivations are stated together, each with its ground and the robustness of that ground, with no primary/secondary split. Q78: the Katzir comparison is to be looked into further (findings in §17.11) | §17.11 |
 | R2-104 | 2026-10-01 | Q80 confirmed. Q81/Q84: the precedent for locality as a bound on computation goes in a footnote to §5.1, referring to two lines of literature, syntax and cognitive science; whether to promote it to text in Section 2 is decided later (S5-15) | §§17.13–17.14 |
+| R2-105 | 2026-10-01 | The footnote also carries the probabilistic-inference line; it no longer says the cited senses of 'local' differ from Bogacz's, because the user's intuition is that several are the same sense or its predecessors; the concept of locality across these papers is examined later (S5-17) | §17.15 |
 
 ---
 
@@ -5676,3 +5677,30 @@ the link:
   locality is introduced (§2.2 and §2.4). Not for this round unless the user says so.
 - **S5-16 (open).** Verify the six citations against their sources; the user may add PDFs to
   `agent/literature/`.
+
+### 17.15 The footnote, amended (the user, 2026-10-01; not applied)
+
+> include the probabilistic inference line too. We will later examine the concept of locality mentioned in all these papers. My intuition is that a good number of these are pretty much the same sense as (or predecessors of) the locality that Bogacz names.
+
+**What changes in §17.14's footnote.**
+- The third line, local computation in probabilistic inference, is added.
+- "each with a sense of 'local' other than this paper's" is removed, and so is "The link to complexity
+  drawn in the text is this paper's own". §17.13's finding 2 had said the cited senses are other senses
+  than Bogacz's. That was the agent's judgement from secondary sources, and it is withdrawn as a claim of
+  the paper: how the senses relate is left open until the sources are examined. The agent notes that the
+  probabilistic-inference line is the closest in form: a node that computes from its neighbours' messages
+  is local computation in Bogacz's first sense.
+
+**The footnote, as amended** (replaces §17.14's):
+
+> [^localcomplexity]: That a locality condition serves to bound computation has precedent in three lines of literature. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984 **[verify]**). Chomsky (2008 **[verify]**) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and attributes binary Merge to a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983 **[verify]**). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962 **[verify]**). Cognitive models are required to be tractable (van Rooij, 2008 **[verify]**), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020 **[verify]**). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988 **[verify]**; Lauritzen & Spiegelhalter, 1988 **[verify]**). Bogacz (2017) states his two locality constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here.
+
+**The sentence in the text** (§17.11's complexity bullet) is unchanged: "Locality limits what a unit
+computes to its own afferents, and so bounds the work done at a level;[^localcomplexity] the complexity
+argument asks how many such levels a resolution needs."
+
+**Tasks.**
+- **S5-17 (open, for later).** Examine the concept of locality in each of these sources against Bogacz's
+  two constraints: which are the same sense, which are predecessors, and which differ. Its result decides
+  S5-15 (promotion to Section 2) and the footnote's last sentence.
+- **S5-16** now covers eight citations.
