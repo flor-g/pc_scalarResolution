@@ -1504,6 +1504,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-116 | 2026-10-01 | Q99: the upper bound is answered as the lower. The proposal is that at high lexical strength a crossing of either lexical cut is resisted, and at low lexical strength it is possible; the bound stays ±θ_L. §17.26 amended in place | §17.30 |
 | R2-117 | 2026-10-01 | θ_A is inclusive: the resolved region contains the degree at which the cut sits, so at +θ_L it admits the *all* reading. §17.30's consequence (all excluded at high lexical strength) is withdrawn; the user's [−θ_L, θ_L] is restored; §17.26 amended in place | §17.31 |
 | R2-118 | 2026-10-01 | The point of the flip: a minimum adjective is evaluated as true on [θ_A, θ_L], the alternative cut at its zero end and the lexical cut at the other. It had not been framed so; §17.26's conjecture bullet, first placement and *some* bullet are amended in place | §17.32 |
+| R2-119 | 2026-10-01 | Q101: the flip is the difference at the alternatives level between *some*, [−θ_L, θ_A], and a minimum adjective, [θ_A, θ_L]. Conjecture II is to be revised: a minimum-class adjective is comparable to a flipped *some*, a maximum-class adjective to *some*, a relative adjective probably to *most* | §17.33 |
 
 ---
 
@@ -7026,3 +7027,75 @@ alternative cut below and the lexical cut above. Under Conjecture II both have t
 \(\chi_{\textit{some}}\) at the lexical level. Is the flip exactly this difference at the alternatives
 level, so that the text should say the two are mirror cases? And for a maximum adjective, which involves
 no flip, is there an alternative cut at all, or only the lexical one?
+
+### 17.33 Q101 confirmed; Conjecture II to be revised (the user, 2026-10-01; not applied)
+
+> Q101: yes, that is what is entailed by our conjecture as stated. With that, I think we would need to revise our conjecture in 4.0 on minimum-class being comparable to zero. The comparison should be instead that minimum-class is comparable to a flipped some. Maximum-class is comparable to some. Relative is probably comparable to most.
+
+**Rulings (R2-119).**
+- **Q101.** The flip is exactly the difference at the alternatives level between *some*,
+  \([-\theta_L,\theta_A]\), and a minimum adjective, \([\theta_A,\theta_L]\). The two are mirror cases.
+- **Conjecture II is to be revised.** A minimum-class adjective is comparable to a flipped *some*. A
+  maximum-class adjective is comparable to *some*. A relative adjective is probably comparable to *most*.
+- It follows that a maximum adjective has an alternative cut, as *some* does (Q101's second part).
+
+**The conjecture as it now stands in the outline** (§4.2.0; there is no §4.0): "Conjecture II holds that
+open-scale adjectives behave like *some* and complete-scale adjectives like an endpoint plus *some*. In
+the architecture it is the class-to-entry map: maximum-standard ↦ \(\chi_{\textit{all}}\), minimum-standard
+↦ \(\chi_{\textit{some}}\), each in the adjective's own orientation (nb appdx. F §1, Eq. F1)." It does not
+say that the minimum class is comparable to zero. It gives the minimum class the entry of *some* and the
+maximum class the entry of *all*.
+
+**The agent's reading of the three comparisons, to be confirmed.** On the scale an antonym pair shares,
+ordered as the minimum adjective orders it, so that zero is the endpoint the pair shares:
+- *Some* is resolved as \([-\theta_L,\theta_A]\): a lexical cut at one end, and an inclusive alternative cut
+  at the other.
+- A maximum adjective has that form: \([-\theta_L,\theta_A]\), from the shared endpoint up to its
+  alternative cut.
+- A minimum adjective has the flipped form: \([\theta_A,\theta_L]\), from its alternative cut up to the
+  lexical cut at the far end. On the shared scale the flip is negation alone (§17.20), and the negation of
+  \([-\theta_L,\theta_A]\) is the region above the cut.
+- Each adjective has its own \(\theta_A\). If the maximum adjective's lies below the minimum adjective's,
+  the degrees between belong to neither: Conjecture III. If the two coincide, the pair partitions the
+  scale, which is the architecture's present case.
+- In each adjective's own ordering, the minimum adjective's \(\theta_A\) lies near its zero and the maximum
+  adjective's near its one. That is the conjecture's "how \(\theta_A\) approaches zero may differ from how
+  it approaches one" (§17.26), with zero and one as R2-112 fixed them.
+- *Most* has its cut in the interior of the scale (§5.1's complexity bullet). A relative adjective's
+  threshold is likewise at neither endpoint. "Probably" is kept, and the relative class stays unmodelled
+  (§4.2.0).
+
+**Two points on which the reading is not safe.**
+- **The endpoint (Q102).** The lexical cut of *some* at \(-\theta_L\) excludes the cell below it, the cell
+  of *none*. A maximum adjective is true at the shared endpoint itself. So "comparable to *some*" holds of
+  the form (one lexical cut, one inclusive alternative cut on the other side) and not of the entry: the
+  maximum adjective keeps the endpoint cell that *some* excludes. In the user's interval notation
+  \([-\theta_L,\theta_A]\) is closed at \(-\theta_L\), which fits the maximum adjective.
+- **What §4.2 ran (Q103).** The evaluation has no alternatives level. It gave the maximum class
+  \(\chi_{\textit{all}}\) and the minimum class \(\chi_{\textit{some}}\), each in its own orientation. On the
+  revised conjecture these are the two forms with the alternative cut resting on a lexical cut: the
+  minimum adjective true on the whole of \([-\theta_L,\theta_L]\), and the maximum adjective true of the
+  endpoint cell alone. The evaluation would then stand as the test of that case, and no number changes.
+  This is the agent's articulation.
+
+**Where Conjecture II is used, all of it applied text (round S4 is closed; changes need the user's word).**
+- §4.2.0: the statement, quoted above.
+- §4.2.2: "**The class-to-entry map (Conjecture II).** Each absolute class's measured profile is the profile
+  of the entry Conjecture II assigns it."
+- §4.2.6: "Under Conjecture II, a minimum adjective's truth region is everything but its own zero point".
+- `main.ipynb`, appendix F §1 ("**Conjecture II. Open-scale adjectives behave like *some*; complete-scale
+  adjectives behave like endpoint(s) + *some*.**", with Eq. F1) and §4 ("The class-to-entry map of Eq. (F1)
+  is the one the data show"). Prose only; no output changes.
+- §§5.0–5.2 as specified in this round, where they name Conjecture II or the entries.
+
+**A proposed wording for §4.2.0, depending on Q102 and Q103.**
+
+> Conjecture II holds that the three classes are comparable to quantifiers: a maximum-class adjective to *some*, a minimum-class adjective to a flipped *some*, and a relative adjective probably to *most* (§5.1). The present architecture has no alternatives level, so the conjecture enters it as the class-to-entry map: maximum-standard ↦ \(\chi_{\textit{all}}\), minimum-standard ↦ \(\chi_{\textit{some}}\), each in the adjective's own orientation (nb appdx. F §1, Eq. F1). That map is the case in which each adjective's alternative cut rests on a lexical cut.
+
+**Questions.**
+- **Q102.** Is "comparable to *some*" said of the form, with the maximum adjective keeping the shared
+  endpoint that *some*'s lexical cut excludes?
+- **Q103.** Does the evaluation of §4.2 stand as the case in which the alternative cut rests on a lexical
+  cut, so that only the wording of Conjecture II changes and the class-to-entry map stays as what was run?
+- **Q104.** Should the revision be applied in §4.2 and the notebook's prose together with §§5.0–5.1, as one
+  step?
