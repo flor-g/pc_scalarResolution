@@ -5575,3 +5575,79 @@ consequences remain to be developed."
   \([-\theta_L,\theta_L]\) contains it.
 - **(b)** "Here there is one alternative, and each way of solving it gives an interpretation" is the
   agent's gloss of why the problem does not arise. Is that the user's reason?
+
+### 17.13 Q80 confirmed; Q81, a survey of the literature on locality and complexity (2026-10-01)
+
+> Q80 is correct interpretation. Q81: can you survey the literature to see if there is anything relevant?
+
+**Q80: closed.** "{-chi, chi}" is the two lexical cuts at \(\pm\theta_L\), and "[-chi, chi]" the region
+between them. §17.11's two options for \(\theta_A\) stand as written.
+
+**Q81: the survey.** The question was whether any literature says that locality was proposed in order to
+bound complexity. Nothing below is in the reference list. Each entry states how it was checked.
+
+*A. Linguistics: locality conditions motivated by efficient computation.*
+- **Chomsky (2008), "On Phases".** Read in the text of a PDF of the chapter (a copy hosted at Caltech;
+  page numbers of the printed volume not checked). Two passages:
+  - On the Phase Impenetrability Condition: "For minimal computation, as soon as the information is
+    transferred it will be forgotten, not accessed in subsequent stages of derivation: the computation will
+    not have to look back at earlier phases as it proceeds, and cyclicity is preserved in a very strong
+    sense."
+  - On binarity: "arguably restriction of computational resources limits n for Merge to two, as Luigi
+    Rizzi suggests, thus yielding the 'unambiguous paths' structure postulated by Kayne (1981)."
+  - Record, from the agent's knowledge and to be checked: in R. Freidin, C. P. Otero, & M. L. Zubizarreta
+    (Eds.), *Foundational issues in linguistic theory: Essays in honor of Jean-Roger Vergnaud*
+    (pp. 133–166). MIT Press.
+- **Chomsky (2000, 2001).** Secondary sources only (search summaries of papers that quote him): derivation
+  proceeds by phase to ensure a "reduction of computational burden", and probe–goal relations are local
+  "to minimise search". Not read.
+- **Berwick and Weinberg (1984), *The grammatical basis of linguistic performance*.** Secondary sources
+  only: Subjacency, a locality condition, is given a functional source in the parsing mechanism. Not read.
+
+*B. Cognitive science: restricted access as the condition of tractable computation.*
+- **Fodor (1983), *The modularity of mind*.** Secondary source only (the Stanford Encyclopedia's entry):
+  informational encapsulation reduces a system's informational load, which is why modules are fast, and
+  unencapsulated central processes resist computational explanation. Not read; the wording attributed to
+  Fodor there was not confirmed.
+- **Simon (1962), "The architecture of complexity".** Secondary sources only: in a nearly decomposable
+  hierarchy, interactions within a subsystem are stronger than those between subsystems, so each
+  subsystem's short-run behaviour is approximately independent of the others'. Not read.
+- **van Rooij (2008), "The tractable cognition thesis"; Kwisthout, Wareham and van Rooij (2011).**
+  Secondary sources only: cognitive models must be tractable, and intractable Bayesian models are made
+  tractable by restricting their domains, not by approximation.
+- **Kwisthout and van Rooij (2020), "Computational resource demands of a predictive Bayesian brain".**
+  Abstract seen in a search summary only: the properties that make predictive processing tractable are
+  partly topological, concerning the structure of the causal models, and partly the number of competing
+  hypotheses per level of the hierarchy. This is the entry closest to this paper's setting. Not read.
+
+*C. Probabilistic inference.*
+- **Pearl (1988); Lauritzen and Spiegelhalter (1988), "Local computations with probabilities on graphical
+  structures".** Secondary sources only: inference by local message passing exploits local structure for
+  efficient computation.
+- **Predictive coding as a learning algorithm.** Search summaries of the machine-learning literature:
+  layer-local updates make the algorithm parallelizable. Millidge et al. (2022) is already in the reference
+  list for another purpose; what it claims on this point was not re-read.
+
+**What the survey finds.**
+1. The claim that a locality condition is there to bound computation has clear precedent, in syntax
+   (Chomsky; Berwick and Weinberg) and in the modularity and tractability literatures (Fodor; van Rooij).
+2. Those are other senses of "local": a bounded domain for syntactic operations, or restricted access to
+   information. This paper's locality is Bogacz's (2017): a unit computes from its own afferents, and a
+   synapse changes from the activities it connects. Bogacz gives biological plausibility as its ground
+   (§2.2). **No source was found that grounds Bogacz's locality in a bound on complexity.** The outline
+   already separates its sense of "local" from the grammatical one (`[^local]`, §1.4).
+3. Chomsky's (2008) remark that limited computational resources restrict Merge to two is a direct precedent
+   for binarity as a consequence of a resource bound, which is the heading of the user's note, "binarity
+   and locality".
+4. Kwisthout and van Rooij (2020) say that the tractability of predictive processing depends on the
+   number of hypotheses per level. One opposition per level is the smallest such number.
+
+**The agent's recommendation.** Keep §17.11's sentence, which states the link as this paper's own
+(locality limits a unit to its own afferents, which is the bounded work per level the complexity argument
+assumes). Add one sentence of precedent after it, citing Chomsky (2008) for locality and binarity as
+consequences of minimal computation, and Kwisthout and van Rooij (2020) for hypotheses per level, and
+saying that these concern other senses of locality. Both citations enter as **[verify]** under §1.6 until
+read. The paper should not say that Bogacz's locality "was proposed" to bound complexity.
+
+**Q84.** Does the user accept that recommendation, and which of the sources should be pursued (read and
+verified)?
