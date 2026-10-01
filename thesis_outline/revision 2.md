@@ -5085,3 +5085,48 @@ asymmetry would be fixed. To be confirmed by the user before it is written into 
 
 **Still open:** Q68 and Q69 (§17.3), and the agent's observation on the reference point \(c\) for S5-13
 (§17.5). §5.0 is not applied.
+
+### 17.7 Vickers (1989) read in the book (2026-09-30)
+
+The user added `agent/literature/Vickers1989TopologyViaLogic.pdf` (a scan with no text layer, 211 pages;
+untracked, as every file in that directory is). The agent read the title page, the copyright page, the
+contents and pp. 6–9. This supersedes §17.6's "the book's own text was not read".
+
+**Record.** Title page: *Topology via Logic*, Steven Vickers, Cambridge University Press. Copyright page:
+"© Cambridge University Press 1989. First published 1989." ISBN 0 521 36062 5. Chapter 2, "Affirmative
+and refutative assertions", begins on p. 5 and chapter 3 on p. 12.
+
+**Content, each item read on the page.**
+- **p. 6.** "An observation must be made in finite time, after a finite amount of work." On borderline
+  cases: "If we say that for all borderline cases the assertion is false, then 'true' means 'affirmably
+  true'. In the Venn diagram, this means that sets corresponding to truth are open." The definition: "An
+  assertion is affirmative iff it is true precisely in the circumstances when it can be affirmed."
+- **p. 7.** "On the other hand, we may count all the borderline cases as true, so that 'true' means
+  'irrefutable' and the sets corresponding to truth are closed." The definition: "An assertion is
+  refutative iff it is false precisely in the circumstances when it can be refuted." The example "Smith
+  … is exactly six feet tall": "This is not affirmable, because we can never measure accurately enough…
+  it is a refutative assertion".
+- **pp. 7–8.** The example "Jones is between five foot eleven inches and six foot one": if Jones is
+  exactly five foot eleven, "we shall never be able to do either. This is a boundary case. We can make
+  the assertion affirmative or refutative by excluding or including the boundary cases, in other words by
+  specifying whether 'between' means strictly or non-strictly between."
+- **p. 8.** "negation transforms affirmative assertions into refutative ones and vice versa."
+- **p. 9.** "Any disjunction, even an infinite one, of affirmative assertions is still affirmative", and
+  "Any finite conjunction of affirmative assertions is still affirmative."
+
+**What follows for §5.0.**
+- Both points §17.6 listed as "not checked in the book" are now checked: the negation statement is on
+  p. 8, and the open and closed sets are on pp. 6–7. The two-point space with one open point was not
+  looked for, and the text does not attribute it to Vickers.
+- The "exactly six feet" example is the case of a maximum adjective, true at one point of a continuous
+  scale: refutative and not affirmable. The boundary-case passage is the strictness of a cut.
+- **Reference-list entry, with no note:** "Vickers, S. (1989). *Topology via logic*. Cambridge University
+  Press." The in-text citation carries pages: "(Vickers, 1989, pp. 6–8)".
+
+**The first candidate's bullet, final wording** (replaces §17.6's):
+
+> - **First candidate: truth and falsity are not interchangeable.** Negation is a homeomorphism only if truth and falsity are treated alike. Vickers (1989, pp. 6–8) distinguishes two readings of an assertion that is judged on finite observations. An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse, and an assertion with a boundary case becomes affirmative or refutative as the boundary is excluded or included. On this reading a maximum adjective and its minimum antonym are assertions of different kinds. On a continuous scale a maximum adjective is true at the endpoint alone. Like Vickers's example of a height of exactly six feet, it can be refuted and never affirmed, and its truth region is closed, with no interior. Its minimum antonym, true everywhere else, is affirmative, with an open truth region. In topological terms, only \(\{\text{true}\}\) is then an open set of truth values, and negation is not continuous. If each adjective is read affirmatively, what can be affirmed of each is an open region, and the two regions omit the boundary between them. At a finite resolution the endpoint's region has a width, and so does the boundary that belongs to neither adjective. The architecture's grid makes every cell both open and closed. That erases the distinction, which is why its flip is exact.
+
+**Attribution in that bullet.** The first five sentences after the lead report Vickers. From "On this
+reading" onward the application to adjectives, the two-point topology and the omitted boundary are this
+paper's, and the last two are standard facts about open sets.
