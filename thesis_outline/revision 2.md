@@ -4722,3 +4722,18 @@ Applied to §4.2.1's stipulation (a). It says:
   on the same image sets;
 - §4.2 takes the prior as ℓ₀ because comparing with their posterior data requires their prior, and
   every result is conditional on that identification.
+
+**Round S4 closed (2026-09-30).**
+- The working record is folded into `agent/history.md` §23.
+- The decisions are A23 (which supersedes A20) and B14 and B15, with dated findings on B1, C6, C7, A15,
+  A18, I6 and O13.
+- **Carried to the Sections 5–6 round:**
+  - T5-3 to T5-8;
+  - T6-2;
+  - R3-T1 to R3-T4 and R3-T6 to R3-T9;
+  - T5-1, T5-2, K12, K15, K16 and T6-1.
+- **Still open:**
+  - Q58: the flip audit's F3 and F4;
+  - S4-d;
+  - S4-e;
+  - R2-90.
