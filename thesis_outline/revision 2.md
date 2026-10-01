@@ -1497,6 +1497,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-109 | 2026-10-01 | Q90: in §5.0 'scale' means the degrees and the dimension under one order, orientation belonging to the entry; the well-definedness of that identity is to be examined (S5-24). Q92: the conjecture that an antonym pair shares a scale without partitioning it carries a number; its wording waits on S5-24 | §17.21 |
 | R2-110 | 2026-10-01 | Degree semantics is a source of inspiration, not the ground of scale identity: well-definedness is an algebraic property, and several definitions of identity can each be well defined (S5-24 restated). The user rejects 'not open' = 'closed': a half-shut door is neither. Affirmability is the user's own notion: not being false does not suffice to affirm as true; it maps to Boolean logic and is not reduced to it; Vickers is a comparison, not the definition (S5-26). The user: affirming *empty* rests on affirming absence, the zero of the scale | §17.22 |
 | R2-111 | 2026-10-01 | The user withdraws R2-107's sentence on the classes (a misremembered meaning of minimum-class); the rest of R2-107 stands. Full and empty occupy the same scale and have different orderings: the scale is the degrees and the dimension, the ordering belongs to the adjective (corrects R2-109's 'under one order'). S5-22 is withdrawn, so §4.2's 'degree zero' stands. Q97: S5-26 approved | §17.23 |
+| R2-112 | 2026-10-01 | Q98: in §5.0's title zero and one are the minimum and maximum of an adjective's own ordering. Q96: the table of identities is the examination of well-definedness, and §5.0 states at which level its notions are defined (S5-28; S5-24 closed). Q94: Rotstein and Winter (2004) cited in a footnote as a precedent (S5-27) | §17.24 |
 
 ---
 
@@ -6423,3 +6424,125 @@ journal (`semprag.org`, *Semantics and Pragmatics, 15*(9)) and read as text.
   as the redraft has it?
 - **Still open:** Q94 (Rotstein and Winter as a precedent), Q96 (the table of identities, and whether
   §5.0 states the level of its notions); on §5.1, Q79 (c) and (d), Q82, Q83 (a) and (b).
+
+### 17.24 Q98, Q96, Q94 ruled; the three open questions on §5.1, elaborated (2026-10-01; not applied)
+
+> Q98: approved. Q96: yes. Q94: cite as footnote. Can you elaborate the three open questions on 5.1 given our current theoretical stance?
+
+**Rulings (R2-112).**
+- **Q98.** In §5.0's title, zero and one are the minimum and the maximum of an adjective's own ordering.
+  S5-21's lead bullet stands as §17.23 drafted it.
+- **Q96.** The table of identities (§17.22) is the examination of well-definedness, and §5.0 states at
+  which level its notions are defined (task S5-28). S5-24 is closed by it. Conjecture III's wording
+  (§17.23) no longer waits.
+- **Q94.** Rotstein and Winter (2004) is cited in a footnote, as a precedent (task S5-27).
+
+**Task S5-28: §5.0 states the identity of a scale and the level of each notion.** A bullet after *Zero and
+one*:
+
+> - **What a scale's identity is.** A scale can be identified in more than one way, and each way is well defined once it names the maps under which two scales count as the same. As a set of degrees, they are the bijections. As an order without a direction, the monotone bijections, increasing or decreasing; for an interval these are also the homeomorphisms. As an order with a direction, the increasing ones. With a metric, the isometries. A notion is well defined under an identity when those maps preserve it.
+>   - An entry's truth region, its kernel, and whether two entries partition the scale need only the set. The conjecture above is therefore independent of which identity is chosen.
+>   - Whether a truth region is open or closed, and whether two cuts coincide, need the order without a direction.
+>   - Which endpoint is zero needs the direction. Under the order without a direction the reversal is an isomorphism and exchanges the endpoints, so nothing can be said of zero that is not said of one.
+>   - The reflection \(R\) and the mirror image of a cut need the metric, which the architecture's grid supplies.
+
+**Task S5-27: the footnote**, attached to the conjecture's sentence in *Zero and one*.
+
+> [^totalpartial]: Rotstein and Winter (2004) **[verify]** propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be considered neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
+
+Rotstein and Winter was read in the authors' manuscript; the journal's pages are to be checked before the
+mark is removed (S5-16's list gains it).
+
+**The three open questions, on the present stance.** The stance, in five lines:
+- an alternative set has two members, \(u'\) and \(\neg u'\); \(\neg u'\) is the alternative, and it can
+  have several solutions (§17.10);
+- a partition of a scale rests on an entry and its kernel, never on antonymy (R2-108);
+- affirming a statement asks for more than its not being false (R2-110);
+- \(\theta_A\) is a state settled within the trial, and whether \(\pm\theta_L\) bound it is open (§17.19);
+- two placements of \(\theta_A\) are left open (R2-103).
+
+*Question 1 (Q83): what \([-\theta_L,\theta_L]\) covers, and why the symmetry problem does not arise.*
+- **(a), the coordinates.** In the architecture the cell of the count 0 is \(\zeta\le-\theta_L\) and the
+  cell of *all* is \(\zeta\ge+\theta_L\). \(\chi_{\textit{some}}\) excludes only the first, so its open
+  domain runs from \(-\theta_L\) to the top of the scale and contains the cell of *all*. Two readings of
+  the user's second interval follow.
+  - **Reading A, the top included.** \([-\theta_L,\theta_L]\) is the whole domain *some* leaves open. The
+    two solutions then give *some* with *all* excluded and *some* with *all* not excluded: strengthened
+    and unstrengthened. The present stance offers a ground for this reading. Solving the alternative as
+    *not all* and denying it yields "not not all". In Boolean logic that is *all*. On the user's notion
+    of affirmability it does not affirm *all*; it only fails to exclude it. *Some* would then keep its
+    whole domain. This is the agent's suggestion, not the user's statement.
+  - **Reading B, the architecture's coordinates.** \([-\theta_L,\theta_L]\) stops at the lower edge of the
+    cell of *all*. Both solutions then exclude *all*, and they differ in which cut does it: the lexical
+    cut \(+\theta_L\), fixed by \(n\), or the alternative cut \(\theta_A\), settled within the trial. On
+    this reading the two solutions are the two placements of *Motivations*: both lexical cuts kept, or
+    \(\theta_L\) fixing one endpoint and \(\theta_A\) the other. The conjecture's open point, whether
+    \(\theta_A\) may cross \(+\theta_L\), then decides whether \([-\theta_L,\theta_A]\) lies inside
+    \([-\theta_L,\theta_L]\), equals it, or reaches into the cell of *all*.
+  - **What R2-108 adds.** *All* and *not all* are an entry and its kernel, so they do partition the scale.
+    At one level, "the cut at *all*" and "the cut at *not all*" are one point. Two different intervals can
+    therefore come only from reading A, or from two cuts at two levels, which is reading B.
+- **(b), the reason.** Three reasons are now available, and they are not the same reason.
+  - *Cardinality.* The set has two members, so *all* and *some but not all* are never denied together.
+    This was the agent's gloss.
+  - *Kernel.* Katzir's \(\phi'\) and \(\phi''\) are *all* and its kernel within the domain of *some*. In
+    his account both are alternatives of *some*. Here the pair is the alternative set itself, so his
+    symmetric partner is not a rival to be excluded.
+  - *Affirmability.* Katzir's problem is Boolean: denying both alternatives contradicts the utterance. If
+    denying a statement does not affirm its negation, the contradiction is not reached in the same way.
+    This is the agent's suggestion and is not derived.
+  The text of §17.12 gives the first. Which is the user's?
+
+*Question 2 (Q82): which of Katzir's eleven points §5.1 carries.*
+- **What the stance changes.**
+  - *A new point: the alternative is a kernel, not a lexical item.* Katzir's alternatives are built from
+    the lexicon. Here the alternative of an entry is its kernel, whether or not a word names it. The
+    alternative of *bent* is *not bent*, and by R2-108 that is not *straight*. §4.2.1 already notes that
+    the kernel of \(\chi_{\textit{all}}\) "is a field that no utterance of the inventory names". In
+    Katzir's system *straight*, a lexical item of the same category, is an alternative of *bent*.
+  - *Point 9 is reworded.* It said the alternative is "the complement on that axis". On the present stance
+    it is the kernel, and whether what can be affirmed of the two covers the domain is suspended (§5.0).
+  - *Point 7, most, is stated without a second alternative.* In Katzir's system *most* enters the set by
+    the substitution that admits *all*, so *some* implicates *not most* by default. Here a cut at *most*
+    is a position of the one cut \(\theta_A\), obtained with effort because it is not the default. The
+    difference in prediction stands. The paper has no data on it, so it would be stated and not
+    evaluated.
+- **The agent's proposal for what §5.1 carries**, in *What the proposal answers about alternatives*:
+  - similarities: point 1 in its weak form (the two solutions are Katzir's \(\phi'\) and \(\phi''\)),
+    and point 3 (both allow a non-default alternative at a cost);
+  - differences: point 5 as rewritten (nothing has to be excluded), point 6 with point 10 (one
+    alternative, not a set of substitutions), the new kernel point with point 9, point 7 as a stated
+    difference in prediction, and point 8 (graded, not categorical);
+  - left out: points 4 and 11, which describe the frameworks and not the proposal; point 2 is withdrawn.
+
+*Question 3 (Q79 (c) and (d)): the examples, exposure, and placement.*
+- **(c), the pointer to exposure.** The user's remark has two parts: non-lexicalized cuts "are usually hard
+  to obtain in inference", and some are obtained "with some effort".
+  - *Status of the present gain* says accessibility "behaves like an exposure-sensitive quantity" (Ronai
+    & Xiang, 2024) and that the present architecture encodes exposure across trials, in \(\theta_u\).
+    Katzir's gloss of the lexicon, "a set of easily accessible constituents" (fn. 9), is the same notion.
+  - The present stance puts the cut on two time scales. Which cut points are available is a matter of
+    exposure, across trials. Where \(\theta_A\) settles is within the trial, and "with effort" belongs
+    there. What anchors \(\theta_A\) is item 7 of *What remains to be derived*.
+  - A pointer is therefore consistent, provided it claims no mechanism: the sentence would point to
+    *Status of the present gain* for accessibility and to item 7 for the anchor. Saying that lexicalized
+    cut points *are* the anchors exposure supplies would be a new claim, and R2-106 rules out deriving it
+    here.
+  - One observation. The two solutions for *some* differ in lexicalization: *all* is a word, and *not all*
+    is the O corner, which §5.1 mentions. The user holds that both are valid interpretations, so
+    lexicalization bears on how readily a cut is obtained and not on whether a solution is valid.
+- **(d), placement.** The examples now carry three things, and they belong in three places.
+  - Binarity and the several solutions (*Mary came*, *some*): in *The design: one opposition per level*,
+    after the design bullet, as drafted.
+  - That the cut is not forced to sit at *all*: the same place, with a pointer forward to *A conjecture on
+    the alternative cut*, since it is the cut that the conjecture makes a state.
+  - That the symmetry problem does not arise: in *What the proposal answers about alternatives*, with the
+    comparison with Katzir.
+
+**Questions, as they now stand.**
+- **Q83 (a).** Reading A or reading B?
+- **Q83 (b).** Cardinality, kernel or affirmability?
+- **Q82.** Is the proposed selection right, with the kernel point added and the difference on *most*
+  stated as a prediction?
+- **Q79 (c).** The pointer without a claim of mechanism?
+- **Q79 (d).** The three-way placement?
