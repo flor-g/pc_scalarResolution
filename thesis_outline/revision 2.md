@@ -6841,3 +6841,56 @@ probe of §17.17 is not cited for it.
 - Item 7's sub-bullet on the bound gains "as it may at soft lexical strength".
 
 **Still open:** Q99, the upper bound in *What it leaves open*.
+
+### 17.29 Q99 elaborated (2026-10-01; no ruling yet)
+
+> Can you say more about Q99?
+
+**Where the question comes from.** At a finite \(n\) the cell of *all* has a width. In the architecture's
+coordinates it runs from \(+\theta_L\), its lower edge, to the top of the scale. On a continuous scale the
+two coincide: *all* is the endpoint itself. "The cut sits at *all*" is therefore exact on a continuous
+scale and has two readings at a finite \(n\).
+
+**The two lexical cuts are not of one kind for *some*.**
+- \(-\theta_L\) is the cut of *some*'s own entry: below it lies what the entry excludes.
+- \(+\theta_L\) is the cut of another entry, *all*. *Some*'s own entry excludes nothing there; its open
+  domain runs on to the top of the scale.
+
+**The three solutions as positions of \(\theta_A\)** (reading A, R2-113):
+
+| solution | position of \(\theta_A\) | what *some* keeps |
+|---|---|---|
+| both denied | \(-\theta_L\) | nothing |
+| the alternative is *all* | the lower edge of the cell of *all*, \(+\theta_L\) | everything below the cell of *all* |
+| the alternative is *not all* | the top of the scale | its whole open domain, the cell of *all* included |
+
+**The two options for the bullet's upper bound.**
+- **Option 1: the upper bound is \(+\theta_L\)**, as the bullet now reads.
+  - The *not all* solution then lies above the bound. Every reading of *some* that does not exclude *all*
+    counts as a crossing, so on the upper side the bullet's question is already answered: \(\theta_A\)
+    does cross.
+  - The two sides then mean different things. Crossing \(-\theta_L\) would readmit what the lexical level
+    excludes, which the design denies at high lexical strength (R2-115). Crossing \(+\theta_L\) only
+    leaves *all* not excluded, which reading A allows as a valid interpretation.
+- **Option 2: the upper bound is the top of the scale.**
+  - The bound is the domain the entry leaves open, at both ends, and the three solutions are its two ends
+    and one interior point.
+  - Nothing lies above the top, so the upper side is tight by construction. What stays open is the lower
+    side at soft lexical strength (R2-115), and whether, in the *all* solution, \(\theta_A\) rests on
+    \(+\theta_L\) or hovers near it.
+  - This matches the user's own statement that the cut "could have been some arbitrary number on the
+    domain that L evaluates to 1" (§17.10), and it keeps both of the user's interpretations inside the
+    bound, as the user's notation \([-\theta_L,\theta_L]\) had them.
+
+**The agent's recommendation: option 2, with the bound named by what it is.** The bullet would read:
+
+> - **What it leaves open.** If the conjecture holds, it is unclear whether the edges of the domain the entry leaves open form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. For *some* the lower edge is the lexical cut \(-\theta_L\). On this design a crossing of it is denied at high lexical strength: the region below it is not readmitted at the alternatives level. At soft lexical strength a crossing may still happen. The upper edge is the top of the scale, and the lexical cut of *all*, \(+\theta_L\), lies inside the domain: it is where the cut sits when *all* is excluded.
+
+**What option 2 would change elsewhere, if chosen.**
+- *Motivations*, the second placement of \(\theta_A\): "both lexical cuts are kept, at \(-\theta_L\) and
+  \(+\theta_L\), and \(\theta_A\) is a further cut between them" would need the same care. As written, a
+  \(\theta_A\) confined below \(+\theta_L\) always excludes *all*, and the *not all* solution is not
+  available in that placement. Either the sentence stays and says so, or "between them" becomes "within
+  the domain the entry leaves open". The user's ruling R2-103 used the first wording.
+- Item 7's sub-bullet: "whether \(\pm\theta_L\) bound it" becomes "whether the edges of the entry's domain
+  bound it".
