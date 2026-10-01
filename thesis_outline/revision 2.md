@@ -1502,6 +1502,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-114 | 2026-10-01 | A θ_A at −θ_L is not contradictory: the structure forbids the region below −θ_L from being readmitted at the alternatives level, whatever the solution of θ_A; this is where the proposal differs from Katzir. §17.25's 'contradictory outcome' is withdrawn; §17.26 amended in place | §17.27 |
 | R2-115 | 2026-10-01 | No readmission holds at high lexical strength, where the framing denies a crossing of −θ_L; at soft lexical strength a crossing may still happen. Answers Q100; §17.26 amended in place | §17.28 |
 | R2-116 | 2026-10-01 | Q99: the upper bound is answered as the lower. The proposal is that at high lexical strength a crossing of either lexical cut is resisted, and at low lexical strength it is possible; the bound stays ±θ_L. §17.26 amended in place | §17.30 |
+| R2-117 | 2026-10-01 | θ_A is inclusive: the resolved region contains the degree at which the cut sits, so at +θ_L it admits the *all* reading. §17.30's consequence (all excluded at high lexical strength) is withdrawn; the user's [−θ_L, θ_L] is restored; §17.26 amended in place | §17.31 |
 
 ---
 
@@ -6636,8 +6637,8 @@ contradictory outcome is not excluded by the structure, and what resists it is c
 This section collects what §§17.5–17.25 specify into one text for each section. It adds nothing that is
 not ruled or drafted above, except the four points listed under *Changes made in consolidating*. Where
 this text and an earlier subsection differ, this text is the later one. Amended in place by §17.27 (R2-114): the solution at \(-\theta_L\) is not a
-contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; and by §17.30 (R2-116): the upper cut
-is treated as the lower.
+contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; by §17.30 (R2-116): the upper cut
+is treated as the lower; and by §17.31 (R2-117): \(\theta_A\) is inclusive.
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6683,9 +6684,9 @@ is treated as the lower.
 > - **The design.** Replace the flat three-member inventory with a cascade of complementary pairs. Each level holds a pair, and only a pair, of entries, each the kernel of the other (§3.4). Each level then contains one opposition, and the utility level requires one dimension, \(m=1\).
 > - **Binarity: two examples.** An alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. The set is binary by construction. What varies is how \(\neg u'\) is solved.
 >   - *Mary came.* This is not a case of scalar resolution. It shows that a compound expression admits several solutions. With negation on the predicate, the alternative is *Mary did not come*, or *Mary left*. With negation on the subject, it is *someone else came*. With negation on both, it is *someone else did not come*. Each solution is still a single alternative.
->   - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\). If the alternative is *all*, the cut sits at *all*, and *some* is interpreted as \([-\theta_L,\theta_A]\): *some*, with *all* excluded. If it is *not all*, *some* keeps the whole domain its entry leaves open, with *all* not excluded. Both are valid interpretations of *some*.
+>   - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\), the upper end of the resolved region. The cut is inclusive: the region contains the degree at which the cut sits. If the alternative is *all*, \(\theta_A\) lies below \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_A]\), with *all* excluded. If it is *not all*, \(\theta_A\) sits at \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_L]\), with *all* admitted. Both are valid interpretations of *some*.
 >   - *A third solution.* The alternative can also be solved so that the negation takes in both *all* and *not all*, as the third solution for *Mary came* negates both constituents. The cut then sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. This is not a contradiction: at high lexical strength, whatever the solution of \(\theta_A\), the alternatives level does not readmit the region below \(-\theta_L\), which the lexical level excludes. The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (item 7 below).
->   - *Where the cut sits.* The structure does not force the cut to sit at *all*. It could be any point of the domain on which the entry is true. Cuts that are not lexicalized are hard to obtain in inference, so the cut usually falls at a lexicalized one. There are exceptions: with some effort, *some* can be read as not (*most* and *all*), a cut at *most*. How accessible a cut is belongs with exposure (*Status of the present gain*), and what anchors the cut within a trial is not derived (item 7). The cut as a state is the subject of *A conjecture on the alternative cut*.
+>   - *Where the cut sits.* The structure does not force the negation to cut at *all*. It could cut at any point of the domain on which the entry is true. Cuts that are not lexicalized are hard to obtain in inference, so the cut usually falls at a lexicalized one. There are exceptions: with some effort, *some* can be read as not (*most* and *all*), a cut at *most*. How accessible a cut is belongs with exposure (*Status of the present gain*), and what anchors the cut within a trial is not derived (item 7). The cut as a state is the subject of *A conjecture on the alternative cut*.
 > - A binary opposition can be represented by one log-odds coordinate. Complementation becomes an affine, order-reversing map \(x\mapsto c-x\), so no softmax normalization over alternatives is required.
 > - Affine maps preserve the concavity proof if every new direction has a finite-variance anchor. An unanchored direction would remain flat.
 > - The mass position criterion is already binary: \(q_H(\textit{all}\mid\textit{some})<1/2\) is equivalent to negative log-odds for the all-region against its complement. A level representing that opposition could report the criterion through the sign of one unit rather than through a global normalization.
@@ -6924,3 +6925,47 @@ instead the top of the scale, the consequence does not follow, and the text as i
 between the two.
 
 **Status.** Every question on §5.0 and §5.1 is closed. §17.26 is the text to apply, on the user's word.
+
+### 17.31 \(\theta_A\) is inclusive (the user, 2026-10-01; §17.26 amended)
+
+> I don't think that is accurate. theta_A is inclusive, so it admits the all reading when it sits at theta_L.
+
+**Ruling (R2-117).** \(\theta_A\) is inclusive: the resolved region contains the degree at which the cut
+sits. At \(+\theta_L\) it admits the *all* reading.
+
+**What is withdrawn.**
+- §17.30's "one consequence": that a \(\theta_A\) at or below \(+\theta_L\) excludes *all*, so that at high
+  lexical strength *some* resolves with *all* excluded. It is inaccurate. With an inclusive cut, both of
+  the user's interpretations lie within the bound: \(\theta_A\) below \(+\theta_L\) excludes *all*, and
+  \(\theta_A\) at \(+\theta_L\) admits it. Neither needs low lexical strength.
+- §17.29's table and its two options, which placed the *not all* solution at "the top of the scale", above
+  \(+\theta_L\). The solution sits at \(+\theta_L\).
+- §17.25's replacement of the user's \([-\theta_L,\theta_L]\) by "the whole domain *some* leaves open". The
+  user's notation is restored.
+
+**The three solutions for *some*, as positions of \(\theta_A\).**
+
+| solution | position of \(\theta_A\) | resolved region |
+|---|---|---|
+| the negation takes in both | \(-\theta_L\) | false everywhere on the scale |
+| the alternative is *all* | below \(+\theta_L\) | \([-\theta_L,\theta_A]\), *all* excluded |
+| the alternative is *not all* | \(+\theta_L\) | \([-\theta_L,\theta_L]\), *all* admitted |
+
+All three lie within \([-\theta_L,+\theta_L]\). A crossing is a \(\theta_A\) outside that interval, and R2-116
+stands as ruled: resisted at high lexical strength, possible at low.
+
+**Changes to §17.26, made in place.**
+- *Some*: "… each is a position of the alternative cut \(\theta_A\), the upper end of the resolved region.
+  The cut is inclusive: the region contains the degree at which the cut sits. If the alternative is *all*,
+  \(\theta_A\) lies below \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_A]\), with *all*
+  excluded. If it is *not all*, \(\theta_A\) sits at \(+\theta_L\), and *some* is interpreted as
+  \([-\theta_L,\theta_L]\), with *all* admitted."
+- *Where the cut sits*: "the cut to sit at *all*" becomes "the negation to cut at *all*", so that "cut at"
+  is said of what the negation removes and \(\theta_A\) of the inclusive end of what is kept.
+
+**On the user's question about \(m=1\) (§17.25).** The answer is unchanged. The three positions listed
+there are corrected to the table above.
+
+**A note for the notebook, not for this round.** In the architecture's present coordinates the cell of
+*all* is \(\zeta\ge+\theta_L\), so "inclusive at \(+\theta_L\)" means that a cut at \(+\theta_L\) keeps that
+cell. Nothing is implemented at the alternatives level, so no code or printed number is affected.
