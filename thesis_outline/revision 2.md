@@ -1486,6 +1486,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-98 | 2026-09-30 | Q58 settled: the flip findings go to §4.2 now; §4.2.6 *The antonym flip* added (F1, F3, F4; F2 and F5 already in §4.2.1), pointer in §4.2.1 (S5-1); the notebook prints them under open task S5-2 (block F.13, nb appdx. F §9); R2-96's exception does not apply | §17.1 |
 | R2-99 | 2026-09-30 | The agent's eight findings from reading §§5–6 as they stand are recorded as tasks S5-3 to S5-10 (the user: "yes, record those as tasks") | §17.2 |
 | R2-100 | 2026-09-30 | The new discussion is §5.0, *Locating the asymmetry between zero and one by elimination*, so §§5.1–5.7 keep their numbers (S5-12 withdrawn); both candidates listed, no position; Q72 confirmed (one candidate suffices, with the width qualification); Q74 confirmed and the two citations verified; Q71 agreed (the O-corner sentence sits beside the μ_u sentence); §5.1 introduces the alternatives level as one resolution (S5-13) | §§17.5–17.6 |
+| R2-101 | 2026-09-30 | Q68: §5.2 reports the difference between the classes and reads it neither way, mentions §5.0's observation on the minimum adjective's cut with a pointer, and suspends a conclusion until φ_L is unclamped and the difference is viewed with the relative class. Q69: option (c), the pattern by image type, the prior named as the suspect, and no causal claim, the evidence being insufficient | §17.8 |
 
 ---
 
@@ -5130,3 +5131,41 @@ and refutative assertions", begins on p. 5 and chapter 3 on p. 12.
 **Attribution in that bullet.** The first five sentences after the lead report Vickers. From "On this
 reading" onward the application to adjectives, the two-point topology and the omitted boundary are this
 paper's, and the last two are standard facts about open sets.
+
+### 17.8 §5.2: the user's rulings on Q68 and Q69, and the final text (2026-09-30; not applied)
+
+> Q68: do as you recommend. Mention the point about 5.0 with a pointer. However, a conclusion should be suspended until L is unlamped and this difference is viewed together with relative-class adjective.
+>
+> Q69: take (c) as you recommended. State the suspect but clarify that we do not have evidence to establish a causal claim.
+
+**What the agent had put to the user on Q69, option (c):** state the pattern by image type, and that the
+architecture has no means of making the utility level's contribution depend on the image type, without
+saying that the prior's concentration is the cause.
+
+**Final text of §5.2** (replaces lines 638–644 at commit 97f300d, and supersedes §17.3's proposal). Bullets
+2, 4 and 5 are §17.3's, unchanged. Bullets 1 and 3 follow R2-101. Bullet 6 is shortened, because §5.0 now
+carries the argument.
+
+> - **Conjecture I.** No position is taken on it. The comparison sweeps \(n\), but only across runs: the architecture clamps \(\varphi_L\), so no run varies a predicate's atomicity, and how stably a predicate fixes \(n\), which is what Conjecture I concerns, is not a quantity of any run (§4.2.1). What the sweep reports is where each class's fit lies in \((n,\Lambda)\). The maximum class is bounded from above in neither. The minimum class's full-network fit lies at the smallest \(n\) of the ladder, with a finite \(\Lambda\) of 23.11 (§4.2.2). This difference is reported and is read neither for nor against the conjecture. The minimum class is poorly fitted, at \(R^2=0.456\), and the finite \(\Lambda\) appears only in the full network: the literal listener, the read-out on which H1 is judged, leaves \(\Lambda\) flat over the searched range. One observation may bear on the conjecture. Judged truth for a minimum adjective falls off toward the endpoint it shares with its antonym, which suggests that its cut does not sit at its own zero point (§5.0). A conclusion is suspended until \(\varphi_L\) is unclamped, so that \(n\) can vary within the model, and until this difference can be viewed together with the relative class, which the present inventory does not model (§4.2.1).
+> - **The maximum class.** Both read-outs reach \(R^2=0.993\), and every \(\Lambda\ge16\) reads 0.992 at every \(n\) (§4.2.2). The data are consistent with the hard entry of the \(\Lambda\to\infty\) limit. They put a lower bound on \(\Lambda\) and do not fix \(n\). The result does not independently show that the threshold is anchored at an endpoint: partition R1 gives the degree-zero image the endpoint's cell by stipulation (§4.2.1).
+> - **The minimum class.** The misfit is concentrated under shapes. Under artefacts the full network reaches \(R^2=0.879\) and lies \(+0.03\) from the data in mean scale position. Under shapes it reaches 0.094 and lies \(+0.65\) above them (§4.2.4; nb appdx. F §6). Measured from the tempered control, the utility level's displacement is \(+0.58\) under shapes and \(+0.83\) under artefacts, where the data lie \(-0.08\) and \(+0.80\) (§4.2.5). Under artefacts the data therefore lie at the full network. Under shapes they lie near the tempered control, as if the utility level contributed nothing. The architecture has no means of making the utility level's contribution depend on the image type. The suspect is the elicited prior, the one input of the model that differs between the two conditions. Under shapes it is concentrated at degree zero, with 0.923 of its mass at position 1 against 0.461 under artefacts (nb appdx. F §4), and the data's own departure from their truth judgements is likewise smaller there, \(+0.30\) against \(+0.78\) (§4.2.6). The comparison holds no evidence that establishes the prior as the cause. It rests on one contrast between two conditions, and the image types may differ in ways the prior does not record.
+> - **Semantic convention and scale structure.** Xiang et al. argue that Bayesian reasoning must be combined with semantic conventions about thresholds. In the architecture, the endpoint orientation they attribute to convention is not an addition: it is the scale structure, whose entries are anchored at the two ends of the closed scale as the Voronoi cells of the counts \(0\) and \(n\) (§§3.2–3.3, 4.2.1). \(\theta_L\) itself is not a convention; it is fixed by the atomicity \(n\). The models set their thresholds by different means, so no statistic of theirs is set beside these (§4.2.1). The broader value of the comparison is architectural: it locates what the scale structure reproduces without a threshold being inferred, the maximum class's profile, and what it does not, the minimum class and the relation between antonyms.
+> - **What limits the inference.** \((n,\Lambda)\) are fitted per class and are the only fitted quantities in the paper. Every result is conditional on stipulations (a) to (c) and on partition R1 (§4.2.1). The fit is located to a band of 0.005 in \(R^2\), and only an interior coordinate is bounded on both sides by the data: of the four located coordinates of the full network, only the minimum class's \(\Lambda\) is interior, and its \(n\) lies at the ladder's end (§4.2.2). The minimum class's fit also depends on the grid half-width below \(Z=6\): 0.418 at \(Z=5\), and 0.456 to 0.460 from \(Z=6\) to 10 (§4.2.2).
+> - **The asymmetry between antonyms.** With one \(\theta_L\) the architecture's flip is exact, and Experiment 2 contradicts the complementary truth regions it predicts (§4.2.1). §5.0 locates that asymmetry and lists two candidates for it, and §5.1 proposes one resolution.
+
+**What leaves §5.2.**
+- The sentence on separating \(\theta_L\) from \(\theta_A\) ("A possible next phase would separate the
+  lexical threshold from an alternatives-level threshold…") goes to §5.1 with S5-13, where the
+  alternatives level is introduced as one resolution. §5.0's second candidate names no \(\theta_A\).
+- The O-corner sentence goes to §5.0 (R2-100).
+
+**Carried to the §5.7 block.** §5.7's last bullet ("Predicates anchored at their scale's endpoint should
+behave like hard entries… This is a prediction of H1, on which this paper remains neutral") is renamed to
+Conjecture I (T5-4) and is brought into line with the suspension above: as worded, it expects both
+absolute classes to be hard, which the minimum class's finite \(\Lambda\) does not show.
+
+**Not included.** The agent's remark that the data sit at the tempered control under shapes and at the
+full network under artefacts, so that "the task is closer to literal judgement" (the user's intuition,
+Q56) cannot be said of Experiment 3 as a whole. It was offered and not taken up.
+
+**§5.2's specification is complete.** Q68, Q69, Q70 and Q71 are closed.
