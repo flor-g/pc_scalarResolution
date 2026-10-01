@@ -1485,6 +1485,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-97 | 2026-09-30 | Q67: §4.2.1's stipulation (a) carries the caveat that Xiang et al.'s prior is also pooled from single responses; §4.2's results conditional on it | §16.19 |
 | R2-98 | 2026-09-30 | Q58 settled: the flip findings go to §4.2 now; §4.2.6 *The antonym flip* added (F1, F3, F4; F2 and F5 already in §4.2.1), pointer in §4.2.1 (S5-1); the notebook prints them under open task S5-2 (block F.13, nb appdx. F §9); R2-96's exception does not apply | §17.1 |
 | R2-99 | 2026-09-30 | The agent's eight findings from reading §§5–6 as they stand are recorded as tasks S5-3 to S5-10 (the user: "yes, record those as tasks") | §17.2 |
+| R2-100 | 2026-09-30 | The new discussion is §5.0, *Locating the asymmetry between zero and one by elimination*, so §§5.1–5.7 keep their numbers (S5-12 withdrawn); both candidates listed, no position; Q72 confirmed (one candidate suffices, with the width qualification); Q74 confirmed and the two citations verified; Q71 agreed (the O-corner sentence sits beside the μ_u sentence); §5.1 introduces the alternatives level as one resolution (S5-13) | §§17.5–17.6 |
 
 ---
 
@@ -5021,3 +5022,66 @@ asymmetry would be fixed. To be confirmed by the user before it is written into 
   state the first candidate without a citation?
 - **Q71, restated.** The O-corner sentence now sits in the symmetry bullet, beside the sentence that
   \(\mu_u\) is not mirrored. That answers Q71 without a separate clause, if the user agrees.
+
+### 17.6 The user's rulings on §17.5, and the citations verified (2026-09-30)
+
+> Q72: confirmed.
+> Q73: number this new section 5.0 instead and name it "locating the asymmetry between zero and one by elimination"
+> Q74: confirmed. Citations looks good. Verify now.
+> Q71: agreed.
+
+**Amendments to §17.5 (R2-100).**
+- **Number and title.** The new section is **§5.0, *Locating the asymmetry between zero and one by
+  elimination***, headed as §3.0 is ("## 5.0 …"). The present §§5.1–5.7 keep their numbers.
+- **S5-12 is withdrawn:** nothing is renumbered, and the task labels of §§17.0–17.3 stand as written.
+- **Pointers that do change:**
+  - §4.2.6's "is taken up as a conjecture in §5.2" becomes "§5.0";
+  - the proposed text's last bullet reads "§5.1 introduces an alternatives level and identifies it as
+    one resolution of the asymmetry";
+  - §17.3's sixth bullet shrinks to a pointer to §§5.0–5.1.
+- **S5-13** now names §5.1, the alternatives-level section, under its present number.
+- **Q72:** *How the candidates relate* stands as drafted.
+- **Q71:** closed. The O-corner sentence sits in §5.0's symmetry bullet, beside the sentence that
+  \(\mu_u\) is not mirrored, and gains no further clause.
+
+**Citations verified.**
+- **Givant and Halmos (2009)**, read in `agent/literature/Halmos&Givant_2009.pdf`.
+  - Chapter 4, "The Principle of Duality", pp. 20–22: the dual of a Boolean polynomial "results from
+    interchanging 0 and 1, and at the same time interchanging ∧ and ∨", and the axioms come in dual
+    pairs.
+  - Chapter 12, Exercise 12, p. 100: a *dual isomorphism* is a bijection with
+    \(f(p\wedge q)=f(p)\vee f(q)\), \(f(p\vee q)=f(p)\wedge f(q)\) and \(f(p')=f(p)'\).
+  - The book does not state in one place that complementation is a dual isomorphism of an algebra onto
+    itself. That follows from the De Morgan laws and the double-complement law, which it does state.
+    That negation is the only such map on the two-element algebra is elementary: the only other
+    bijection is the identity.
+  - The in-text citation becomes "(Givant & Halmos, 2009, pp. 20–22, 100)".
+- **Vickers (1989).**
+  - *Bibliographic record:* verified against the publisher's title page and contents (the scan held by
+    GBV, `gbv.de/dms/ilmenau/toc/21309293X.PDF`) and against the record of P. T. Johnstone's review in
+    *The Journal of Symbolic Logic, 56*(3), 1101–1102: Steven Vickers, *Topology via logic*, Cambridge
+    Tracts in Theoretical Computer Science, no. 5, Cambridge University Press, 1989, xiii + 200 pp.
+    Chapter 2, "Affirmative and refutative assertions", runs from p. 5 to p. 11, under the summary "In
+    which we see a Logic of Finite Observations and take this as the notion we want to study."
+  - *Content:* **the book's own text was not read; no copy is available to the agent.** The claim is
+    checked through a quotation in a secondary source (arXiv:cs/0007038, *Modal Logics for Topological
+    Spaces*): Vickers defines "an assertion is affirmative iff it is true precisely in the circumstances
+    when it can be affirmed"; affirmative and refutative assertions "are represented by opens and closed
+    subsets, respectively"; affirmative assertions are closed under infinite disjunctions and refutative
+    ones under infinite conjunctions.
+  - *Not checked in the book:* whether Vickers states that the negation of an affirmative assertion is
+    refutative, and whether he uses the two-point space with one open point. Both are standard facts
+    (the complement of an open set is closed), so the proposed text no longer attributes them to him.
+  - *Reference-list entry:* "Vickers, S. (1989). *Topology via logic* (Cambridge Tracts in Theoretical
+    Computer Science, No. 5). Cambridge University Press. **[Record checked 2026-09-30 against the
+    publisher's contents pages; chapter 2's content checked through a secondary quotation, the book's
+    text not read.]**" The note is removed when the book itself is read (`agent/literature/`).
+
+**Two bullets of the proposed text, reworded to cite only what was verified.**
+
+> - **Two reversals.** The truth values and the scale each have a reversal. On \(\{0,1\}\) it is negation, \(\neg\), which exchanges 0 and 1. On \([0,1]\) it is the reflection \(R\colon s\mapsto1-s\). \(\{0,1\}\) is the two-element Boolean algebra. Its dual is the algebra in which conjunction and disjunction change places, as do 0 and 1, and negation is a dual isomorphism: it carries the algebra onto its dual (Givant & Halmos, 2009, pp. 20–22, 100). It is the only map that does, since the one other bijection of \(\{0,1\}\) is the identity. The scale is not a Boolean algebra: it is a chain in which only 0 and 1 have complements. Many maps reverse its order, and \(R\) is the one among them that also preserves distances and midpoints. Each reversal is a homeomorphism, a map continuous in both directions, provided that every set of truth values counts as open.
+
+> - **First candidate: truth and falsity are not interchangeable.** Negation is a homeomorphism only if truth and falsity are treated alike. Suppose instead that an entry is affirmative in the sense of Vickers (1989, chap. 2): true precisely in the circumstances in which it can be affirmed on finite evidence. Affirmative assertions correspond to open sets, and refutative ones, those that can be refuted whenever they fail, to closed sets. Of the two truth values, then, only \(\{\text{true}\}\) is open. An affirmative entry has an open truth region, and negation is no longer continuous, because the complement of an open region is closed. What can be affirmed as the negation of a region is the interior of its complement, and a region and that interior together omit the boundary between them. On a continuous scale, a maximum adjective, true at the endpoint alone, has a closed truth region with no interior, and its minimum antonym, true everywhere else, has an open one: the two are regions of different kinds. At a finite resolution the endpoint's region has a width, and so does the boundary that belongs to neither adjective. The architecture's grid makes every cell both open and closed. That erases the distinction, which is why its flip is exact.
+
+**Still open:** Q68 and Q69 (§17.3), and the agent's observation on the reference point \(c\) for S5-13
+(§17.5). §5.0 is not applied.
