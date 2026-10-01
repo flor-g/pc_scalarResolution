@@ -4917,3 +4917,17 @@ says; §4.2.1 already states it as future work.
 - **Q71. The O-corner sentence** says the reflection "leaves the architecture unchanged". Side quest O9
   found the reflection exact with \(\mu_u\) the one asymmetry. Keep the sentence as it is (it was placed by
   S3-7), or add "apart from \(\mu_u\)"?
+
+### 17.4 A new §5.1 (the user, 2026-09-30; opened, not yet specified)
+
+> Before I answer your Q68, 69, and 71, I want to specify a discussion we want include in section 5. This new discussion should take numbering 5.1 and move every current subsections backward. To start, I want to first ask three questions:
+>
+> 1. are {0,1} and {1,0} isopmorphic and homeomorphic in Boolean space? If yes, what map(s) are they isomorphic on?
+> 2. are [0,1] and [1,0] isomorphic and homeomorphic in Real number space? If yes, what map(s)?
+> 3. what is the algebraic relationship between {0,1} and [0,1]?
+
+- **Consequence for numbering.** The present §§5.1–5.7 become §§5.2–5.8. Every task in §§17.0–17.3 names
+  the present numbers; they are renumbered, with the outline's pointers into §5, when the new §5.1 is
+  applied. Until then this record keeps the present numbers.
+- **Q68, Q69 and Q71 stay open** until the new §5.1 is specified.
+- The three questions are answered in the conversation; the content of the new §5.1 awaits the user.
