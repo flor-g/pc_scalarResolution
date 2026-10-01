@@ -7396,6 +7396,9 @@ All three are in the source as the row reports them.
 **Task S5-25, ready to apply.**
 - §2's row: "Kennedy and McNally (2005) [verify]; Kennedy (2007)" becomes "Kennedy and McNally (2005,
   pp. 351, 354); Kennedy (2007)".
+- §3.2's bullet on the complete scale: "a totally closed scale in Kennedy and McNally's (2005) [verify]
+  typology" becomes "a totally closed scale in Kennedy and McNally's (2005, p. 354) typology". The type is
+  (23d) on that page. This second mark was found when the outline was searched for the citation.
 - The new §4.2.1 bullet (S5-30) cites "(Kennedy & McNally, 2005, p. 356; Xiang et al., 2022, §1.1)", with
   no mark. §5.0's lead bullet and footnote cite pp. 351 and 359, with no mark.
 - Reference list, a new entry, after Keller and Mrsic-Flogel and before Kennedy (2007): "Kennedy, C., &
