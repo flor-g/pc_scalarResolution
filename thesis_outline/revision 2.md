@@ -1484,6 +1484,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-96 | 2026-09-30 | Q66: the principled reason is how Degen et al.'s prior is collected (one slider response per participant; §2.5), so §4.1 is a model-primitive evaluation; R2 goes into the paper, in §1.3's wonky-world background, citing their repository, and §4.1.1 points there; numbers computed from another source's data need no notebook print (agent.md rule exception) | §16.19 |
 | R2-97 | 2026-09-30 | Q67: §4.2.1's stipulation (a) carries the caveat that Xiang et al.'s prior is also pooled from single responses; §4.2's results conditional on it | §16.19 |
 | R2-98 | 2026-09-30 | Q58 settled: the flip findings go to §4.2 now; §4.2.6 *The antonym flip* added (F1, F3, F4; F2 and F5 already in §4.2.1), pointer in §4.2.1 (S5-1); the notebook prints them under open task S5-2 (block F.13, nb appdx. F §9); R2-96's exception does not apply | §17.1 |
+| R2-99 | 2026-09-30 | The agent's eight findings from reading §§5–6 as they stand are recorded as tasks S5-3 to S5-10 (the user: "yes, record those as tasks") | §17.2 |
 
 ---
 
@@ -4822,3 +4823,35 @@ antonym relation; nb appdx. F §8, block F.12). F1, F3 and F4 form the new subse
     had 0.04). Both are corrected.
   - Every other number in §4.2.6 was checked against F.13's print, and the bracketed marker is
     removed.
+
+### 17.2 Tasks from the agent's reading of §§5–6 (the user, 2026-09-30: "yes, record those as tasks")
+
+Found on reading §§5–6 at commit 402f77e. Line numbers are that commit's.
+
+- **S5-3. "Verdict" in §§5.3 and 5.5.** Three sites: line 664 ("The implicature verdict arrives
+  early"), line 665 ("a verdict that does not depend on an increasingly costly gain") and line 679
+  ("the early verdict and the costly asymptote"). §4 no longer uses the word. Each is restated with
+  the criterion it means, named (with T5-3).
+- **S5-4. "Commitment 7" in §5.3** (line 664) is a stale reference. The only item 7 in the outline is
+  §2's "Learning a relationship between levels" (line 217). The sentence means the growth of the cost
+  of inference with the learned gain; the specification finds the place that now states it (§3.4, or
+  nb appdx. G) and points there.
+- **S5-5. §5.6, *Numerical substrate*: the scale-class \(R^2\) and \(Z\)** (line 688). "Less
+  sensitive" is replaced by §4.2.2's half-width figures: the maximum class reads 0.992 to 0.993 at
+  every \(Z\) from 5 to 10; the minimum class 0.418 at \(Z=5\), 0.456 at \(Z=6\) and 7, and
+  0.459 and 0.460 at \(Z=8\) and 10 (nb appdx. F §3).
+- **S5-6. §5.6, *Numerical substrate*: the criteria and \(Z\)** (line 688). "The position criteria
+  and the conjunction therefore depend on \(Z\)" is restated with §4.1's finding: H1 is supported
+  over its whole domain only at \(Z\le6\), and H0 holds over most of the domain from \(Z=7\)
+  (§16.8). "The conjunction" goes with T5-3. To be specified together with S4-e.
+- **S5-7. §5.6: "a useful lower range near \(K=61\)–81 at \(Z=6\)"** (line 689) is checked against
+  what `main.ipynb` prints, and gets its pointer. If no cell prints it, the sentence is class (e).
+- **S5-8. §6 item 4** (line 727). "At \(n=4\), the two absolute entries differ only on the even width
+  coordinate" becomes "at every \(n\) of the ladder" (§4.2.5, parity). "The maximum class is fit by a
+  hard entry, whereas the minimum class requires finite lexical strength and remains poorly fit" is
+  restated with the located fit of §4.2.2. With T6-1.
+- **S5-9. §6 does not mention the antonym relation or the flip.** Whether the conclusion should (the
+  contradicted prediction of §4.2.1, and §4.2.6's departure of the minimum class) is a question for
+  the user when §6 is specified.
+- **S5-10. §0 item 3's pointer** (line 33): "see §§3.5 and 4.2.4" for the parity link. Parity now sits
+  in §4.2.5. A pointer fix outside §§5–6, applied with this round.
