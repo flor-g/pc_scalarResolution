@@ -1509,6 +1509,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-121 | 2026-10-01 | Q103: the map §4.2 ran is the case of Conjecture II in which each class's cut rests on a lexical cut. Q105: Conjecture II is stated without figures. Notebook appendix F: not 'the data show' but 'what the data also suggest'. The split of §17.35 (map as a stipulation in §4.2.1; conjectures in Section 5) is the specification | §17.36 |
 | R2-122 | 2026-10-01 | The O corner enters Section 5 as a conjecture (Conjecture IV, §5.1): an entry whose literal reading requires the alternative cut to rest on zero is not lexicalized; *some* reaches its literal reading at +θ_L, *not all* would need −θ_L. What remains to be derived for it is stated with it | §17.41 |
 | R2-123 | 2026-10-01 | What separates *not all* from a minimum adjective is the type, not an observation at zero: an entry of the type of quantification requires a settled literal reading to be lexicalized; an adjective does not. §17.41's sentence on the minimum adjective is withdrawn; §17.26 amended in place | §17.42 |
+| R2-124 | 2026-10-01 | The pointer from Conjecture IV's open point to Conjecture I is kept. Chierchia (2010) is read for comparison; five points of comparison found, none specified (Q106) | §17.43 |
 
 ---
 
@@ -7682,3 +7683,85 @@ literal reading.
 the user said in §17.39 that a lexicalized O corner would behave like a minimum adjective "except with
 harder lexical strength", and Conjecture I ties weaker lexical strength to unstable atomicity, which §4.2.1
 attributes to gradable adjectives. To be struck if the user does not want the link suggested.
+
+### 17.43 The pointer to Conjecture I kept; Chierchia (2010) read for comparison (the user, 2026-10-01; nothing specified)
+
+> Yes, the pointer to Conjecture I should be made.  Given this, Chierchia's paper on mass noun and vagueness might be worth looking into and see if any thing is worth comparing to.
+
+**Ruling (R2-124).** The pointer to Conjecture I in §17.42's text stays. Chierchia's paper is to be looked
+into for anything worth comparing.
+
+**The source.** `agent/literature/Chierchia_2010_massnoun.pdf` (untracked), the published article, 51 pages
+with a text layer. Record from its first page: G. Chierchia, "Mass nouns, vagueness and semantic
+variation", *Synthese* (2010) 174:99–149, DOI 10.1007/s11229-009-9686-6. PDF page \(k\) is journal page
+\(98+k\). Read: pp. 99–101, 116–124.
+
+**What the paper says, on the pages read.**
+- *The thesis* (abstract, p. 99): "the mass/count distinction is a matter of vagueness. While every
+  noun/concept may in a sense be vague, mass nouns/concepts are vague in a way that systematically impairs
+  their use in counting."
+- *Supervaluation* (pp. 118–119). A vague predicate is a partial function into truth values, with a
+  positive extension, a negative extension, and a gap, "P's vagueness band". A context \(c'\) is a
+  precisification of \(c\) when every band in it is smaller or equal. A formula is "definitely true" when it
+  is "true relative to every total precisification". What is in the positive extension "will remain stable
+  no matter how we make \(c\) more precise", and tautologies "come out as definitely true … even if P(a)
+  does not have a stable value".
+- *Stable and unstable atoms* (pp. 120–121). Being atomic "becomes a vague and context dependent notion".
+  Unstable individuals "may fall on either side of the atom/sum divide in different precisifications".
+  (39): "The stable atoms of a property are the atoms of that property in every precisification of the
+  original context", and "stable atomicity will differentiate count from mass nouns".
+- *Two bands* (p. 122). "The vagueness band of a count noun can be viewed as 'horizontal': it takes place
+  at the level of the stable atoms; the vagueness band of a mass noun is 'vertical': the generating
+  elements may be split into components more than one way."
+- *Counting requires stability* (pp. 116, 118, 122, 124). "In the case of mass nouns such 'smallest things'
+  are too vaguely specified to be counted." "We don't know what to count, not even in principle (although
+  we will of course be able to measure)." "The property used for counting must have stable minimal
+  entities (i.e., the same ones in every precisification)." (47d) builds "into numbers a presupposition
+  that makes them defined only relative to properties that have stable atoms".
+- *His own comparison with adjectives* (pp. 117–118). For an absolute adjective like *dry* "there is a
+  natural cut off point … (even though its exact characterization might still be vague)", and for *tall*
+  it "is much more elusive. The same, I suggest, applies to the mass/count contrast."
+
+**What is worth comparing (the agent's assessment).**
+1. *Conjecture I's term.* The outline speaks of "unstable atomicity" (§4.2.0, §4.2.1) and cites no source
+   for it. Chierchia defines stable atomicity exactly, as sameness of atoms across precisifications. His
+   is a property of a noun's denotation. Ours is the number \(n\) of atoms a predicate resolves on a scale,
+   which fixes \(\theta_L\). The comparison would give the term its precedent and state the extension from
+   nouns to scalar predicates as this paper's.
+2. *Conjecture IV's open point.* R2-123 has an entry of the type of quantification require a settled
+   literal reading and an adjective not. Chierchia's nearest claim: counting requires stable atoms, and
+   measuring does not. A quantifier counts atoms, and an adjective measures a degree. That would be a
+   ground for the difference between the two types. His claim is a presupposition of numerals on the noun
+   they combine with. It is not a condition on which quantifiers are lexicalized, and he does not discuss
+   the O corner. It is a precedent, not the same claim.
+3. *The two bands, and what the architecture conflates.* His horizontal band is vagueness about where a
+   predicate's boundary lies; his vertical band is vagueness about what its atoms are. In the architecture
+   the place of the lexical cut is a function of the atomicity, \(\theta_L=\log(2n-1)\), so the two are one
+   parameter. §4.2.2 reports the consequence: the minimum class's fit goes to the smallest \(n\) of the
+   ladder, which is the only way the architecture can move the cut. An alternative cut \(\theta_A\) would
+   separate the place of the cut from \(n\). This is the agent's observation.
+4. *A second formal account of affirmability.* The user's distinction between what is not false and what
+   can be affirmed (R2-110) has Vickers as one formal account in §5.0. Supervaluation is another: the
+   positive extension is what is definitely true, and the band is what is neither. The half-shut door lies
+   in the band between *open* and *closed*. The two accounts differ on one point. Under supervaluation "the
+   door is open or it is not open" is definitely true although neither disjunct is. On Vickers's account a
+   disjunction is affirmed only by affirming a disjunct. Which the user's notion follows is not settled by
+   anything said so far.
+5. *His adjective analogy against our data.* He groups the absolute adjectives together as having a natural
+   cut-off. In Experiment 2 the maximum class's cut is tight and the minimum class's is loose (§4.2.1), so
+   within the absolute adjectives the two classes differ in just the respect he uses to tell count from
+   mass.
+
+**Candidate changes, none specified.**
+- (a) §5.2's Conjecture I bullet and §4.2.1's clause cite Chierchia (2010, pp. 120–121) for stable
+  atomicity, and say that the notion is extended here from a noun's atoms to the atoms a scalar predicate
+  resolves.
+- (b) Conjecture IV's second open point gains the precedent of comparison 2.
+- (c) §5.1 or §5.2 states comparison 3: what a separate alternative cut would disentangle.
+- (d) §5.0's first candidate names supervaluation beside Vickers, with the difference of comparison 4.
+- Reference-list entry, when any of these is applied: "Chierchia, G. (2010). Mass nouns, vagueness and
+  semantic variation. *Synthese, 174*, 99–149. https://doi.org/10.1007/s11229-009-9686-6". The issue
+  number is not printed on the copy and is left out until checked.
+
+**Question (Q106).** Which of (a) to (d) should be carried, and is "unstable atomicity" in Conjecture I
+taken from Chierchia?
