@@ -4931,3 +4931,9 @@ says; §4.2.1 already states it as future work.
   applied. Until then this record keeps the present numbers.
 - **Q68, Q69 and Q71 stay open** until the new §5.1 is specified.
 - The three questions are answered in the conversation; the content of the new §5.1 awaits the user.
+
+**The user's idea for the new §5.1 (2026-09-30, verbatim).**
+
+> I have a vague idea about what I want to say, but I am not fluent in topology enough to articulate clearly, so I will need your aid on that. My rough idea is that, given we know the both the truth-conditional ({0,1} and {1,0}) and the scale([0,1] and [1,0]) are homeomorphic by complementation, we can locate the observed asymmetry to a structure that is not preserved by the homeomorphism.
+
+The agent's articulation is given in the conversation and is not yet a specification.
