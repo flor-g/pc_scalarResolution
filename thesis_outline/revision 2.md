@@ -5704,3 +5704,79 @@ argument asks how many such levels a resolution needs."
   two constraints: which are the same sense, which are predecessors, and which differ. Its result decides
   S5-15 (promotion to Section 2) and the footnote's last sentence.
 - **S5-16** now covers eight citations.
+
+### 17.16 Three loose thoughts on level A, exclusion and \(\theta_A\) (the user, 2026-10-01; under discussion)
+
+> good. I have some new thoughts that are worth looking into now. I will state them loosely because I am not sure how to articulate them yet:
+>
+> 1. returning to the left unspecified point on whether level A should also carry exclusion like L does:
+> 2. I wonder the non-affirmable quality of 0 can be realized as the variational theta_A that hovers near 0. Returning to my earlier point that the minimum class involves a flip: how theta_A approaches 0 may be different from how theta_A approaches 1 due to 0's non-affirmability.
+> 3. if so, it is unclear whether {-theta_L, theta_L} forms a tight bound on theta_A or that theta_A might cross the bound when being resolved.
+
+**The agent's articulation, to be confirmed. Nothing here is derived, and none of it is specified for the
+outline.**
+
+*Terms the agent assumes (Q85).*
+- "0" is the shared endpoint of an antonym pair: the minimum adjective's zero degree, where the minimum
+  adjective is false and its maximum antonym is true. It is not \(\zeta=0\), the scale's midpoint.
+- "Variational \(\theta_A\)" is a cut that is a state settled within the trial, as the alternatives
+  level's log-odds unit is (revision 3 §11.4), not a fixed or learned constant.
+- "Approaching 0" and "approaching 1" are approaches to that one physical endpoint in the two
+  orientations: as the place where the adjective is false (minimum) and as the place where it is true
+  (maximum).
+
+*Thought 1: does level A carry exclusion as L does?* This is item 3 of *What remains to be derived*.
+- L codes an entry by the region it excludes, \(\varphi_L=\Lambda\chi\). If A does the same, A is a second
+  exclusion inside the domain L leaves open: §17.11's second placement of \(\theta_A\), and the "negative
+  search" of the complexity argument.
+- **A link to §5.0's first candidate.** Coding an entry by what it excludes specifies where it is refuted
+  and leaves every borderline case unpenalized. That is Vickers's refutative reading ("we may count all
+  the borderline cases as true", p. 7). Coding it by what it affirms would be his affirmative reading
+  (p. 6). So "should A carry exclusion like L?" is also the question whether A is read refutatively or
+  affirmatively. Two levels of the same polarity agree on the boundary. Two levels of opposite polarity
+  leave the boundary to neither, or to both. This is one way the first candidate could be realized in the
+  architecture. It is the agent's suggestion and is not derived.
+
+*Thought 2: the non-affirmability of 0 as a variational \(\theta_A\) near 0.*
+- Exact zero cannot be affirmed (Vickers's "exactly six feet", p. 7). A cut that separates zero from
+  nonzero therefore cannot sit at zero; at a finite resolution it sits at some distance from it.
+- The architecture already has such a distance, fixed: \(\theta_L=\log(2n-1)\) is the boundary of the
+  Voronoi cell of the count 0, set by the atomicity \(n\). A variational \(\theta_A\) near 0 would let
+  that distance be settled within the trial. On this reading it is \(n\) varying within the model for the
+  cut at the zero end, which is what §5.2's Conjecture I bullet says is awaited, and what Conjecture I's
+  "unstable atomicity" would look like.
+- This refines §17.11's first placement: \(\theta_L\) fixes the cut where the adjective is true at the
+  endpoint, and \(\theta_A\) is the cut where it is false at the endpoint, hovering.
+- **What the data already show** (block F.12 (c); no new computation). Read each mean truth judgement as
+  the share of participants whose cut lies below that position. In each adjective's own orientation,
+  positions 1 to 5:
+  - maximum adjectives: 0.00, 0.00, 0.00, 0.01, 1.00 (shapes) and 0.00, 0.00, 0.01, 0.10, 1.00
+    (artefacts). The cut sits against the endpoint for nearly everyone.
+  - minimum adjectives: 0.01, 0.80, 0.84, 0.86, 0.92 (shapes) and 0.01, 0.46, 0.62, 0.76, 0.96
+    (artefacts). The cut lies above the zero image and is spread over the whole scale, more widely under
+    artefacts.
+  - So the two approaches to the endpoint do differ in the data: tight where the adjective is true at the
+    endpoint, hovering where it is false there. Reading a mean judgement as a distribution of cuts assumes
+    each participant has one sharp cut, which is the caveat §4.2.6 already states.
+- **What this does not explain.** The images next to the endpoint are judged not to be at zero (the maximum
+  adjective is false there at 0.90 to 0.99), so their nonzero degree is affirmable, and still the minimum
+  adjective is true of them only at 0.46 to 0.80. Non-affirmability of exact zero does not by itself give
+  a cut that far from zero.
+
+*Thought 3: is \(\theta_A\) bounded by the lexical cuts?*
+- In the data, at the zero end: the minimum adjective is true of the zero image at 0.01, so its cut
+  essentially never falls below the zero image's cell. On partition R1 that cell is the lexical zero cell.
+  The cut respects \(-\theta_L\) there and lies above it by a variable amount. The other end cannot be
+  tested: the far image has no endpoint status (§4.2.1).
+- In a model, the agent's expectation, to be derived: inside the region L excludes, the belief holds
+  almost no mass when \(\Lambda\) is large, so moving \(\theta_A\) within that region changes almost
+  nothing, and the energy is flat in \(\theta_A\) there. The lexical cut would then be a bound of
+  indifference, not a barrier: \(\theta_A\) could cross it without consequence, unless it has an anchor of
+  its own. At a finite \(\Lambda\) the crossing would have consequences. §5.1 already says that "an
+  unanchored direction would remain flat".
+
+**What could be done now.**
+- A model probe: add a soft cut \(\theta_A\) with an anchor as a state of a small test network, and see
+  where it settles relative to \(\pm\theta_L\) at large and at finite \(\Lambda\). It would be an audit in
+  `agent/audits/`, off the notebook, and no result of it could be quoted in the paper (class (e)).
+- The data reading above could be added to §4.2.6 or §5.0, with its numbers already printed.
