@@ -1483,6 +1483,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-95 | 2026-09-30 | §4.1.1 becomes the set-up: roles of q_lit and the tempered control, both baseline choices as stipulations, the name 'literal listener', the five priors (Gaussian as stipulated default, §3.2), why not Degen et al.'s priors; §4.1.4's set-up bullets move there (S4-25 to S4-30); Q66 open | §16.19 |
 | R2-96 | 2026-09-30 | Q66: the principled reason is how Degen et al.'s prior is collected (one slider response per participant; §2.5), so §4.1 is a model-primitive evaluation; R2 goes into the paper, in §1.3's wonky-world background, citing their repository, and §4.1.1 points there; numbers computed from another source's data need no notebook print (agent.md rule exception) | §16.19 |
 | R2-97 | 2026-09-30 | Q67: §4.2.1's stipulation (a) carries the caveat that Xiang et al.'s prior is also pooled from single responses; §4.2's results conditional on it | §16.19 |
+| R2-98 | 2026-09-30 | Q58 settled: the flip findings go to §4.2 now; §4.2.6 *The antonym flip* added (F1, F3, F4; F2 and F5 already in §4.2.1), pointer in §4.2.1 (S5-1); the notebook prints them under open task S5-2 (block F.13, nb appdx. F §9); R2-96's exception does not apply | §17.1 |
 
 ---
 
@@ -4737,3 +4738,59 @@ Applied to §4.2.1's stipulation (a). It says:
   - S4-d;
   - S4-e;
   - R2-90.
+
+---
+
+## 17. Round S5: Sections 5–6 (opened 2026-09-30)
+
+### 17.0 Carried tasks
+The tasks carried by §16's closing note: T5-1 to T5-8, T6-1, T6-2, R3-T1 to R3-T9 (R3-T5 on §§5–6 only),
+K12, K15, K16, and the §6 half of S4-e. Still open beside them: S4-d and R2-90. The line numbers in the
+older task texts are from earlier baselines; each site is re-anchored when its task is specified.
+
+### 17.1 The flip audit in §4.2 (the user, 2026-09-30)
+
+> Add a subsection to 4.2 reporting the flip audit results. Then add a pointer to this new subsection in 4.2.1 under the entry relevant. If the notebook needs to print it, then open a task for the notebook.
+
+**Q58 settled (R2-98).** The flip findings go to §4.2 now. F2 and F5 are already there (§4.2.1, the
+antonym relation; nb appdx. F §8, block F.12). F1, F3 and F4 form the new subsection.
+
+- **S5-1 (outline; applied 2026-09-30).**
+  - §4.2.6, *The antonym flip*, is appended after §4.2.5, so no subsection is renumbered. It covers:
+    - the flip and its control: F1, with the prior mirror;
+    - each class against its own truth judgements: F3, with \(R^2\) by class and by adjective;
+    - the direction of the departure: F3's mean positions;
+    - the flip read through the antonym: F4;
+    - what the departure is bound to, and that the data cannot separate it further;
+    - what it means for the architecture: F5's exact flip, direction only;
+    - the caveats.
+  - §4.2.1's antonym-relation entry gains a third sub-bullet pointing to §4.2.6.
+  - A bracketed marker heads §4.2.6 until S5-2 is applied.
+- **Not carried over from the audit.**
+  - F3's architecture-side numbers (literal listener 3.44 and 3.36, full network 4.56 and 4.74) and
+    the utility level's +1.12 and +1.38 come from the \(n=4\) Code Cell F, which A23 superseded.
+    §4.2.6 compares only directions and points to §§4.2.4–4.2.5, whose numbers are current.
+  - The reading of candidates (a) and (b) stays with T5-7: §4.2.6 points to §5.2 and takes no position.
+- **S5-2 (notebook; OPEN).** The notebook must print these numbers. R2-96's exception does not apply
+  here:
+  - the empirical literal listener and the flipped complement are this paper's constructions;
+  - they are built on data that Code Cell F already loads;
+  - R2-94 set the precedent, when F.12 was added for F2.
+
+  The task:
+  - Code Cell F gains block F.13, `flip_report()`, called after `antonym_report()`; the docstring
+    becomes "thirteen blocks". It prints:
+    - (a) the prior mirror over the maximum–minimum pairs (largest difference);
+    - (b) the empirical literal listener against Experiment 3, by class and image type and by
+      adjective: \(R^2\), the mean positions (prior, empirical literal listener, data), and the
+      posterior minus the empirical literal listener;
+    - (c) \(R^2\) through the flip, both ways, over the antonym pairs, beside each class's own.
+  - The audit script `agent/audits/2026-09-30-antonym-flip/flip.py` is the reference: F.13 must
+    reproduce its output.
+  - The mean data positions must agree with those F §4 already prints.
+  - nb appdx. F gains §9, *The antonym flip*, with findings only and no position, and a
+    table-of-contents entry in cell 0.
+  - Run on a scratch copy with `runnb_tb.py`. Every earlier output must stay identical.
+  - Check every number in §4.2.6 against F.13's print, then remove §4.2.6's bracketed marker.
+  - Until then, §4.2.6's numbers are class (e) (`agent/agent.md`).
+  - Done together with the next code change, as S4-F4 was.
