@@ -1491,6 +1491,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-103 | 2026-10-01 | Q75 approved (item 7). Q76: one cut per level and one gain for the architecture; two options for θ_A are left open, each with its consequence stated. Q77: the four motivations are stated together, each with its ground and the robustness of that ground, with no primary/secondary split. Q78: the Katzir comparison is to be looked into further (findings in §17.11) | §17.11 |
 | R2-104 | 2026-10-01 | Q80 confirmed. Q81/Q84: the precedent for locality as a bound on computation goes in a footnote to §5.1, referring to two lines of literature, syntax and cognitive science; whether to promote it to text in Section 2 is decided later (S5-15) | §§17.13–17.14 |
 | R2-105 | 2026-10-01 | The footnote also carries the probabilistic-inference line; it no longer says the cited senses of 'local' differ from Bogacz's, because the user's intuition is that several are the same sense or its predecessors; the concept of locality across these papers is examined later (S5-17) | §17.15 |
+| R2-106 | 2026-10-01 | No derivation of θ_A's dynamics: outside this paper's scope. §5 states the conjecture on θ_A as it is, with what remains to be derived listed explicitly. On affirmability the paper makes no causal claim and no claim of its absence; that could be established only after the dynamics are derived in full and compared with Vickers; the suspension is stated explicitly. The probe of §17.17 is not used in the paper | §17.18 |
 
 ---
 
@@ -5870,3 +5871,55 @@ against 0.46 at position 2). In this form P2 would get the image-type difference
 
 **Not done.** No anchor on \(\theta_A\) was tried, no sharpness other than a soft step, and no derivation
 of the learned-\(\theta_u\) case. No elicited prior was used.
+
+### 17.18 The conjecture on \(\theta_A\), stated as it is; the suspension on affirmability (2026-10-01; not applied)
+
+> No need for the derivation. It is outside the scope of this paper. Our conjecture should be stated as is in section 5, with things that still need to be derived stated explicitly.
+> For affirmability, my understanding is that we do not want to establish any causal claim nor lack of any thereof. A claim on this can only be established after we derived the dynamics in full and compare it to what Vickers proposes about affirmability. Our suspension of position regarding this should also be explicitly stated in the paper.
+
+**What follows for the record.**
+- **The probe (§17.17) is not used in the paper.** It stays an audit. In particular its finding 5, that the
+  hovering-against-tight difference comes "from the size of the region the entry leaves open", is a
+  statement about the probe's stipulated model only. It is not a claim about what causes the asymmetry in
+  the data, and it does not enter the outline.
+- **No derivation of \(\theta_A\)'s dynamics is undertaken.** S5-18 below lists what the paper says remains
+  to be derived.
+- **The data reading of §17.16** (mean judgements as a distribution of cuts) was offered and not taken up.
+  It is not added.
+
+**Task S5-18: §5.1 gains a subsection for the conjecture**, placed after *Motivations* and before *What
+the proposal answers about alternatives*.
+
+> ### A conjecture on the alternative cut
+>
+> - **The conjecture.** The alternative cut \(\theta_A\) is a state settled within the trial, and the non-affirmable character of zero (§5.0) may be realized in it: a \(\theta_A\) that hovers near zero without resting on it. The minimum class involves a flip and the maximum class does not (§5.0). On this conjecture, how \(\theta_A\) approaches zero may differ from how it approaches one, because zero cannot be affirmed.
+> - **What is suspended.** No claim is made here that non-affirmability causes the asymmetry between antonyms, and no claim that it does not. Either could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability. Until then the conjecture is stated and not assessed.
+> - **What it leaves open.** If the conjecture holds, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved.
+
+**"Zero" and "one" in that text.** Per Q85, zero is the shared endpoint taken as the place where the
+adjective is false, and one the same endpoint taken as the place where it is true. The draft keeps the
+user's own words, "zero" and "one", which are §5.0's title. Q86 asks whether a gloss is wanted.
+
+**Task S5-19: *What remains to be derived* states the open derivations explicitly.** Items 3 and 7 of
+§17.9 are rewritten, and the list's closing bullet is kept.
+
+> 3. whether the alternatives level carries exclusion as the lexical level does, that is, whether the exclusion-coding argument re-anchors at the new level;
+>
+> 7. the dynamics of the alternative cut \(\theta_A\), on which the conjecture above depends:
+>    - the term of the free energy that \(\theta_A\) enters, and what anchors it;
+>    - where \(\theta_A\) is placed relative to \(\theta_L\), in either of the two placements above;
+>    - whether its approach to zero differs from its approach to one;
+>    - whether \(\pm\theta_L\) bound it, or it may cross them while it is being resolved;
+>    - whether the involution of item 1 plays a part in breaking the symmetry of the flip (§5.0).
+
+**Task S5-20: §5.0 states the suspension too.** The first candidate's bullet (§17.7's wording) gains a
+closing sentence, and the last bullet of §5.0 is extended.
+
+> … That erases the distinction, which is why its flip is exact. Whether non-affirmability is what produces the asymmetry is not claimed here, and neither is its absence (§5.1).
+
+> - **No position is taken** between the candidates, and none on whether either is the cause of the asymmetry. §5.1 introduces an alternatives level, identifies it as one resolution, and states a conjecture on how the first candidate might be realized in it.
+
+**Questions.**
+- **Q86.** Should the conjecture's text gloss "zero" and "one" (the shared endpoint as the place where the
+  adjective is false, and as the place where it is true), or keep the two words as the user stated them?
+- **Q87.** Is the placement right: the conjecture as its own subsection of §5.1, after *Motivations*?
