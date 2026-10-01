@@ -4767,12 +4767,13 @@ antonym relation; nb appdx. F §8, block F.12). F1, F3 and F4 form the new subse
   - §4.2.1's antonym-relation entry gains a third sub-bullet pointing to §4.2.6.
   - A bracketed marker heads §4.2.6 until S5-2 is applied.
   - §4.2.4's antonym-relation bullet gains a pointer to §4.2.6 (the user, 2026-09-30: "yes, add the pointer in 4.2.4 too").
+  - §4.2.6 gains pointers to nb appdx. F §9 on the four bullets that quote numbers (the user, 2026-09-30: "now add pointer to the nb in 4.2.6").
 - **Not carried over from the audit.**
   - F3's architecture-side numbers (literal listener 3.44 and 3.36, full network 4.56 and 4.74) and
     the utility level's +1.12 and +1.38 come from the \(n=4\) Code Cell F, which A23 superseded.
     §4.2.6 compares only directions and points to §§4.2.4–4.2.5, whose numbers are current.
   - The reading of candidates (a) and (b) stays with T5-7: §4.2.6 points to §5.2 and takes no position.
-- **S5-2 (notebook; OPEN).** The notebook must print these numbers. R2-96's exception does not apply
+- **S5-2 (notebook; applied 2026-09-30, see the note below).** The notebook must print these numbers. R2-96's exception does not apply
   here:
   - the empirical literal listener and the flipped complement are this paper's constructions;
   - they are built on data that Code Cell F already loads;
@@ -4795,3 +4796,29 @@ antonym relation; nb appdx. F §8, block F.12). F1, F3 and F4 form the new subse
   - Check every number in §4.2.6 against F.13's print, then remove §4.2.6's bracketed marker.
   - Until then, §4.2.6's numbers are class (e) (`agent/agent.md`).
   - Done together with the next code change, as S4-F4 was.
+
+**S5-2 application note (2026-09-30).**
+- **Code Cell F.**
+  - Gains `empirical_literal_listener()` and block F.13, `flip_report()`, called after
+    `antonym_report()`.
+  - The docstring now says "thirteen blocks", and the loader's comment names F.12 and F.13.
+  - One departure from the specification: F.13 prints no prior mean positions. Nothing quotes them,
+    and the cell prints only what is quoted.
+- **nb appdx. F.**
+  - Gains §9, *The antonym flip*: findings only, ending "This appendix offers no account of it."
+  - Cell 0's table of contents gains §9's entry.
+  - §8's "Block F.12 is the one place…" becomes "Blocks F.12 and F.13 are the only places…".
+- **Run** on a scratch copy with `runnb.py` from the repository root: RUNNER OK, 0 error outputs,
+  8 figures, 15/15 checks, 915 s.
+  - Against HEAD, cells 9 and 25 differ in timings only.
+  - Code Cell F gains F.13's 35 lines and changes no earlier line.
+  - The run was carried back to `main.ipynb`.
+- **Checks.**
+  - F.13 reproduces the audit's output to every printed digit.
+  - Its data positions (4.92, 4.83, 3.59, 4.42) agree with F.4's.
+- **Corrections to §4.2.6.**
+  - Two numbers in the draft were differences of rounded values. F.13 prints +0.30 for *spotted*
+    (the draft had +0.29) and −0.03 for *closed*, so the maximum range is 0.03 to 0.13 (the draft
+    had 0.04). Both are corrected.
+  - Every other number in §4.2.6 was checked against F.13's print, and the bracketed marker is
+    removed.
