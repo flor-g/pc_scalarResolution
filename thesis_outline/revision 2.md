@@ -1510,6 +1510,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-122 | 2026-10-01 | The O corner enters Section 5 as a conjecture (Conjecture IV, §5.1): an entry whose literal reading requires the alternative cut to rest on zero is not lexicalized; *some* reaches its literal reading at +θ_L, *not all* would need −θ_L. What remains to be derived for it is stated with it | §17.41 |
 | R2-123 | 2026-10-01 | What separates *not all* from a minimum adjective is the type, not an observation at zero: an entry of the type of quantification requires a settled literal reading to be lexicalized; an adjective does not. §17.41's sentence on the minimum adjective is withdrawn; §17.26 amended in place | §17.42 |
 | R2-124 | 2026-10-01 | The pointer from Conjecture IV's open point to Conjecture I is kept. Chierchia (2010) is read for comparison; five points of comparison found, none specified (Q106) | §17.43 |
+| R2-125 | 2026-10-01 | Conjecture I is taken from Chierchia (2010) and cites it where it is stated (S5-34). Of §17.43's candidates: (b) the counting precedent is a footnote to Conjecture IV's open point; (c) is not carried; (d) supervaluation is a footnote in §5.0 (S5-35) | §17.44 |
 
 ---
 
@@ -6647,7 +6648,8 @@ this text and an earlier subsection differ, this text is the later one. Amended 
 contradiction; by §17.28 (R2-115): no readmission holds at high lexical strength; by §17.30 (R2-116): the upper cut
 is treated as the lower; by §17.31 (R2-117): \(\theta_A\) is inclusive; by §17.32 (R2-118): a minimum adjective is true on
 \([\theta_A,\theta_L]\); by §17.36 (R2-121): Conjecture II heads the conjecture subsection; by §17.41 (R2-122): a conjecture on
-the O corner is added; and by §17.42 (R2-123): what separates *not all* from a minimum adjective is the type.
+the O corner is added; by §17.42 (R2-123): what separates *not all* from a minimum adjective is the type;
+and by §17.44 (R2-125): two footnotes citing Chierchia (2010).
 
 **Changes made in consolidating.**
 1. *Zero and one* names the conjecture "Conjecture III", and §17.23's separate statement of it is folded
@@ -6676,13 +6678,15 @@ the O corner is added; and by §17.42 (R2-123): what separates *not all* from a 
 > - **Which asymmetry.** §4.2 found two.
 >   - The minimum class's posterior departs from its own truth judgements, and the maximum class's does not (§4.2.6). This asymmetry does not require a broken symmetry. The flip does not preserve the size of a truth region: it sends a region of measure \(m\) to one of measure \(1-m\). A maximum adjective keeps the endpoint's cell, and literal conditioning leaves nothing further to settle. Its flip keeps everything but one cell. The architecture, whose flip is exact, produces the direction of this asymmetry (§§4.2.4–4.2.5).
 >   - The truth regions of a maximum adjective and its minimum antonym are not complementary: some images are judged neither (§4.2.1). A model symmetric under the flip cannot produce this. It is the asymmetry the argument locates.
-> - **First candidate: truth and falsity are not interchangeable.** In Boolean logic whatever is not false is true, and some statements are true only vacuously. To affirm a statement asks for more: that it is not false does not suffice to affirm it as true. Affirmability can be mapped to Boolean logic and is not reduced to it. Negation is a dual isomorphism only if truth and falsity are treated alike, and on this view they are not. Vickers (1989, pp. 6–8) gives one formal account of such a distinction, for assertions judged on finite observations. An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse, and an assertion with a boundary case becomes affirmative or refutative as the boundary is excluded or included. On this reading a maximum adjective and its minimum antonym are assertions of different kinds. On a continuous scale a maximum adjective is true at the endpoint alone. Like Vickers's example of a height of exactly six feet, it can be refuted and never affirmed, and its truth region is closed, with no interior. A minimum adjective, true of whatever exceeds its zero, is affirmative, with an open truth region. In topological terms, only \(\{\text{true}\}\) is then an open set of truth values, and negation is not continuous. If each adjective is read affirmatively, what can be affirmed of each is an open region, and the two regions omit the boundary between them. At a finite resolution the endpoint's region has a width, and so does the boundary that belongs to neither adjective. The architecture's grid makes every cell both open and closed. That erases the distinction, which is why its flip is exact.
+> - **First candidate: truth and falsity are not interchangeable.** In Boolean logic whatever is not false is true, and some statements are true only vacuously. To affirm a statement asks for more: that it is not false does not suffice to affirm it as true. Affirmability can be mapped to Boolean logic and is not reduced to it. Negation is a dual isomorphism only if truth and falsity are treated alike, and on this view they are not. Vickers (1989, pp. 6–8) gives one formal account of such a distinction, for assertions judged on finite observations.[^supervaluation] An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse, and an assertion with a boundary case becomes affirmative or refutative as the boundary is excluded or included. On this reading a maximum adjective and its minimum antonym are assertions of different kinds. On a continuous scale a maximum adjective is true at the endpoint alone. Like Vickers's example of a height of exactly six feet, it can be refuted and never affirmed, and its truth region is closed, with no interior. A minimum adjective, true of whatever exceeds its zero, is affirmative, with an open truth region. In topological terms, only \(\{\text{true}\}\) is then an open set of truth values, and negation is not continuous. If each adjective is read affirmatively, what can be affirmed of each is an open region, and the two regions omit the boundary between them. At a finite resolution the endpoint's region has a width, and so does the boundary that belongs to neither adjective. The architecture's grid makes every cell both open and closed. That erases the distinction, which is why its flip is exact.
 > - **Second candidate: the two cuts are not mirror images.** \(R\) sends a cut at \(t\) to a cut at \(1-t\). With one \(\theta_L\), a maximum adjective's cut and its minimum antonym's are reflections of each other, so on the scale they share they are the same cut seen from its two sides. If the two cuts are fixed separately they need not coincide, and the degrees between them belong to neither adjective. This candidate changes nothing about truth values.
 > - **How the candidates relate.** Either suffices for a gap between antonyms. The first places the gap at the boundary and gives it the width of the resolution. The second gives it whatever width separates the cuts. Nothing prevents a model from having both: two separate cuts are two open regions with a region of positive width between them. Whether the two are essentially the same solution is left open (§5.1).
 > - **What the data add.** The gap comes from the minimum adjective, whose judged truth falls off toward the shared endpoint, while the maximum adjective is judged true at the endpoint image only. The gap spans several positions and is wider under artefacts (§4.2.1). Neither candidate predicts its width. *Full* and *empty*, both maximum-standard, are related by \(R\) alone, without negation, and they lie near the contraries the architecture predicts (§4.2.1). Every minimum adjective in the data has a maximum antonym on the same images, so the data cannot separate the flip from the minimum standard (§4.2.6).
 > - **No position is taken** between the candidates, and none on whether they are essentially one solution. §5.1 introduces an alternatives level, identifies it as one resolution of the asymmetry, and states a conjecture that connects the two candidates.
 >
 > [^totalpartial]: Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
+>
+> [^supervaluation]: Supervaluation gives another. A vague predicate has a positive extension, a negative extension and a gap between them, and a statement is definitely true when it is true on every way of making the context fully precise (Chierchia, 2010, pp. 118–119). What is not false is then not thereby definitely true, and a case in the gap is neither. The two accounts treat negation differently. Under supervaluation negation is classical on each way of making the context precise, so a tautology is definitely true even where the predicate has no stable value. On Vickers's account negation turns an affirmative assertion into a refutative one (1989, p. 8), so the negation of what can be affirmed is not itself something that can be affirmed. No choice is made between the two here.
 
 **§5.1.**
 
@@ -6736,7 +6740,7 @@ the O corner is added; and by §17.42 (R2-123): what separates *not all* from a 
 > - **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013 **[verify]**). That takes as given which corners are the negative ones. On Conjecture IV the choice of *some* over the O corner would follow from the asymmetry between zero and one.
 > - **What remains to be derived for it.**
 >   - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\). This is the dynamics of the alternative cut, which are not derived (item 7 below).
->   - Why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture does not distinguish the two types: under Conjecture II a quantifier and an adjective take entries of one form on a scale. Conjecture I, on which predicates with unstable atomicity have weaker lexical strength (§5.2), may bear on the difference; the link is not derived.
+>   - Why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture does not distinguish the two types: under Conjecture II a quantifier and an adjective take entries of one form on a scale. Conjecture I, on which predicates with unstable atomicity have weaker lexical strength (§5.2), may bear on the difference; the link is not derived.[^countmeasure]
 >   - What it is for an entry to be lexicalized. In the present architecture the inventory is stipulated and the lexical level is clamped (§3.3), so nothing in it says which entries a lexicon holds. The conjecture needs an account of how an entry is acquired, in which a quantifier whose literal reading cannot be settled fails to be acquired.
 >   - A criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.0 takes zero to be the absence of the substance the scale measures; what fixes the substance is not specified.
 >   - Why the complex form *not all* is available while a single word is not.
@@ -6789,6 +6793,8 @@ the O corner is added; and by §17.42 (R2-123): what separates *not all* from a 
 > - Levinson's (2000) default generalized conversational implicatures are the nearest precedent for an inference that is not recomputed from scratch. They still differ from the present gain, because they remain keyed to an alternative set at the utterance and are defeasible within the trial.
 >
 > [^localcomplexity]: (the text of §17.15.)
+>
+> [^countmeasure]: A precedent for a difference of this kind is Chierchia (2010). Counting requires a property with stable minimal entities, "the same ones in every precisification" (p. 122), and numerals presuppose such a property (p. 124). Measuring does not: with a property whose atoms are vaguely specified, "we don't know what to count, not even in principle (although we will of course be able to measure)" (p. 118). The comparison takes a quantifier to count atoms and an adjective to measure a degree, which is this paper's reading. Chierchia's claim concerns which nouns combine with numerals, not which quantifiers are lexicalized, and he does not discuss the O corner.
 
 **What is applied with these two sections.**
 - §4.2.6's last sentence of *What it means for the architecture*: "is taken up as a conjecture in §5.2"
@@ -7765,3 +7771,51 @@ variation", *Synthese* (2010) 174:99–149, DOI 10.1007/s11229-009-9686-6. PDF p
 
 **Question (Q106).** Which of (a) to (d) should be carried, and is "unstable atomicity" in Conjecture I
 taken from Chierchia?
+
+### 17.44 Conjecture I cites Chierchia (2010); two footnotes (the user, 2026-10-01; §17.26 amended, not applied)
+
+> Yes, my conjecture I is exactly taken from Chierchia, so this paper should be cited there. Regarding what should be carried to the paper, (b) should be added as footnote, (c) is not needed, and (d) should also be footnote.
+
+**Rulings (R2-125).**
+- Conjecture I is taken from Chierchia (2010), and the paper is cited where the conjecture is stated.
+- (b), the precedent that counting requires stable atoms and measuring does not, is a footnote to
+  Conjecture IV's open point.
+- (c), on the architecture tying the place of the cut to atomicity, is not carried.
+- (d), supervaluation beside Vickers, is a footnote in §5.0.
+
+**Task S5-34: Conjecture I cites its source.** Three places.
+- *§5.2*, the opening of the Conjecture I bullet (replaces S5-31's):
+
+> - **Conjecture I.** Conjecture I holds that predicates with unstable atomicity have weaker lexical strength. Its notion of atomicity is taken from Chierchia (2010, pp. 120–122), for whom a property's atoms are stable when they are its atoms in every precisification of the context, and unstable otherwise. In the architecture's quantities, atomicity is \(n\), the number of atoms a predicate resolves (§3.3), and lexical strength is \(\Lambda\). No position is taken on it. …
+
+- *§4.2.1*, the clause in *Why \(n\) and \(\Lambda\) are swept* (replaces S5-30's): "Conjecture I, that
+  predicates with unstable atomicity (Chierchia, 2010) have weaker lexical strength (§5.2), is a claim about
+  \(n\) and \(\Lambda\) together, …".
+- *`main.ipynb`*, appendix F §1 (extends S5-32): the Conjecture I paragraph gains "The notion of unstable
+  atomicity is Chierchia's (2010)", and the notebook's References cell gains the entry. Prose only.
+
+**What the citation is made to carry.** The agent read pp. 99–101 and 116–124. Stable and unstable
+atomicity are defined there. "Weaker lexical strength" was not found on those pages, and lexical strength,
+\(\Lambda\), is a quantity of this architecture. The draft therefore attributes the notion of atomicity to
+Chierchia and states the rest in the architecture's quantities. If the conjecture's second half also has a
+passage in the paper, the user is to say where, and the sentence will cite it.
+
+**Task S5-35: the two footnotes.** Both are in §17.26, in place.
+- `[^countmeasure]`, on the second open point of Conjecture IV, after "the link is not derived". It quotes
+  pp. 118, 122 and 124, says that taking a quantifier to count and an adjective to measure is this paper's
+  reading, and says that Chierchia's claim is about numerals and nouns and not about the O corner.
+- `[^supervaluation]`, on §5.0's first candidate, after the sentence that introduces Vickers. It cites
+  pp. 118–119 for the positive extension, the negative extension, the gap and "definitely true".
+  - §17.43 stated the difference between the two accounts through a disjunction, and said that on
+    Vickers's account "a disjunction is affirmed only by affirming a disjunct". That was not on the pages
+    of Vickers that were read. The footnote states the difference through negation, which is: Vickers,
+    p. 8, read in §17.7; Chierchia, p. 119, "tautologies … come out as definitely true … even if P(a) does
+    not have a stable value".
+  - Chierchia's own references for supervaluation (van Fraassen, Fine, Kamp; his fn. 2, p. 100) were not
+    read and are not cited.
+
+**Reference list.** A new entry between Chierchia (2004) and Chierchia (2017), verified in the user's
+copy: "Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synthese, 174*, 99–149.
+https://doi.org/10.1007/s11229-009-9686-6". No issue number is printed on the copy.
+
+**Q106 is closed.**
