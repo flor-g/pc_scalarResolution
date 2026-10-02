@@ -1529,6 +1529,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-141 | 2026-10-01 | The user: "drop Bruineberg then. I added Bott and Hirschbeg but I can't find Krantz DH." Bruineberg et al. (2022) dropped from §2.3. Bott and Noveck (2004) verified, both marks removed. Hirschberg (1985, p. 125) verified in the ProQuest scan. Krantz et al. (1971) cannot be found by the user; its mark stands (Q114). 17 marks on 16 works | §17.60 |
 | R2-142 | 2026-10-01 | The user: "drop Krantz(1971) then. For the section 2.5 citations, I can't find Duhem." Krantz et al. (1971) dropped. Tomlinson et al. (2013), Anderson (1978, p. 263), Popper (1959/2002, p. 18) and Lakatos (1970) verified in the user's files. Duhem (1954) cannot be found; two marks stand (Q115). 12 marks on 11 works | §17.61 |
 | R2-143 | 2026-10-02 | The user supplied the sources of the footnote of §5.2.4. Chomsky (2008, pp. 138, 143), Fodor (1983, p. 70), Simon (1962, p. 474) and Pearl (1988, pp. 145–146) verified. The Berwick and Weinberg file is Smith's (1986) review, so that claim is cited at second hand. Chomsky's sentence on binary Merge takes his hedge. 7 marks on 6 works | §17.62 |
+| R2-144 | 2026-10-02 | The user supplied the sources of §§2.1–2.3 except Doya et al. (2007). Amari and Nagaoka (1993/2000, p. vii), Amari (2016, p. vi) and Gershman (2019) verified. The file named for Richmond is the *Encyclopedia of computational neuroscience* (2nd ed., 2022); Doya et al. is cited as reported by Wimmer (2022, p. 163), or may be dropped (Q116). 3 marks on 2 works | §17.63 |
 
 ---
 
@@ -9548,3 +9549,43 @@ user's copy.
 
 **Status of the marks.** 7 stand, on 6 works: Stalnaker (1978), suspended; Duhem (1954), twice, Q115;
 Gershman (2019), Amari and Nagaoka (2000), Amari (2016) and Doya et al. (2007), awaiting their texts.
+
+### 17.63 The sources of §§2.1–2.3, read in the user's copies (the user, 2026-10-02)
+
+> I couldn't find Doya et al. but I added a book called Neural Coding by Richmonda which hopefully might have cited Doya et al. Besides that, all literature for 2.1-2.3 are added.
+
+**Ruling (R2-144).** Applied at commit 3836c6e.
+
+| File | The work it holds | Passage | The outline now cites |
+|---|---|---|---|
+| `2000_Amari&Nagaoka_MethodsOfInformationGeometry.pdf` | Amari & Nagaoka, *Methods of information geometry*, translated by D. Harada, Translations of Mathematical Monographs 191, American Mathematical Society and Oxford University Press, 2000; originally published in Japanese by Iwanami Shoten, 1993. A scan of the whole book as two-page spreads, read as images | Preface, p. vii: the set of normal distributions "may be viewed as a 2-dimensional space (manifold) which has (μ, σ) as a coordinate system … when S is a family of normal distributions, it is a space of constant negative curvature" | Amari & Nagaoka, 1993/2000, p. vii |
+| `Amari_2016_InfoGeometry.pdf` | Amari, *Information geometry and its applications*, Springer, 2016 | Preface, p. vi: the manifold of Gaussian distributions "is a manifold of constant curvature, which is no different from the famous Poincaré half-plane"; p. 67: a location-scale model "has a constant negative curvature" | Amari, 2016, p. vi |
+| `Gershman_2019.pdf` | Gershman (2019), the arXiv copy of the article (version 5, 2 October 2019), 10 pages | pp. 1–2: the principle's generality "raises a concern: what exactly does FEP predict, and what does it not predict?", because "the assumptions underlying applications of FEP are malleable"; and the argument "that FEP is not a theory at all, in the sense that a theory constitutes a set of falsifiable claims about empirical phenomena" | Gershman, 2019 |
+| `Richmonda_2022_NeuralCoding.pdf` | **not a book by that name**: Jaeger & Jung (Eds.), *Encyclopedia of computational neuroscience*, 2nd ed., Springer, 2022, the whole work, 3,703 pages of file | four entries list Doya et al. (2007) in their references; two cite it in their text | see below |
+
+- *Gershman.* The file's text layer is damaged (capitals are replaced by other characters); the wording
+  above is restored from it and the sense is not in doubt. The copy is the arXiv version, whose pages need
+  not match the journal's, so no page is cited. The journal record is confirmed (§17.56).
+- *Amari and Nagaoka.* The book is a translation, so it is cited in APA's form for one, 1993/2000, as the
+  outline cites Popper (1959/2002).
+- *Both Amari books* say "constant (negative) curvature"; "a hyperbolic plane", the outline's gloss, is
+  Amari's "Poincaré half-plane" (2016, p. vi).
+
+**Doya et al. (2007).** The user cannot find the book. The encyclopedia confirms its record (Doya, Ishii,
+Pouget & Rao, Eds., 2007, MIT Press) and reports it twice in running text.
+- Wimmer, "Adaptation in sensory cortices, models of" (pp. 161–165), p. 163: adaptation "has also been
+  linked to Bayesian inference, tackling questions such as how to optimally combine sensory observations
+  with prior knowledge about the stimulus distribution (Doya et al. 2007)".
+- An entry ending on p. 1041: "Bayesian inference is a major topic in contemporary computational
+  neuroscience (Doya et al. 2007)".
+
+The first matches the outline's sentence, "the brain represents uncertainty and combines a prior with a
+likelihood". The citation is therefore given at second hand, in the form the outline already uses:
+"Doya et al., 2007, as reported by Wimmer, 2022, p. 163". The reference list takes Wimmer (2022), the
+entry that was read. **The alternative is to drop Doya et al.**: Knill and Pouget (2004) and Friston (2010)
+carry the sentence without it, and the list would not need an encyclopedia entry on adaptation. This is
+the user's to choose (Q116).
+
+**Status of the marks.** 3 stand, on 2 works: Stalnaker (1978), suspended; Duhem (1954), twice, Q115. Every
+other citation of the outline is either verified against its own text or given at second hand with the
+reporting work named.
