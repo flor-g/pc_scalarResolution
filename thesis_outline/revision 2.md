@@ -1515,6 +1515,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-127 | 2026-10-01 | The present Section 5 is broken into two sections. Section 5 keeps §§5.0–5.2. From *Realizability, halting, and plausibility* on, the subsections belong to Section 6: §§5.3–5.7 become §§6.1–6.5, and the Conclusion becomes §6.6, the last subsection of Section 6. The two section titles are open (Q107) | §17.46 |
 | R2-128 | 2026-10-01 | Section 5 is named "Conjectures regarding an additional level" and Section 6 "Limitations and conclusion" (Q107 closed). The subsections of Section 5 as drafted are too long and are to be reorganized; a structure is proposed in §17.47 and awaits the user (Q108–Q110) | §17.47 |
 | R2-129 | 2026-10-01 | Q108: the gathered structure is taken (§5.0 the conjectures; §5.1 the problem; §5.2 the proposal; §5.3 the four conjectures; §5.4 what remains). Q109: the part of the old §5.2 that is not Conjecture I goes to Section 6 as its first subsection, so §§6.1–6.6 of R2-127 become §§6.2–6.7. Q110: §5.1 is "The problem of asymmetry between zero and one" and §5.2 is "The proposal: an additional level representing alternatives" | §17.48 |
+| R2-130 | 2026-10-01 | The user has nothing in particular to change in §§6.2–6.7; they are brought into line with Sections 1–5 and nothing else is changed. The aligned text and the list of every change are §17.49 | §17.49 |
 
 ---
 
@@ -8362,3 +8363,163 @@ with its footnote (§5.3.4). §6.1 is about 550.
 
 **Status.** Section 5 and §6.1 are fully specified here. §§6.2–6.7 are not yet specified. Nothing is
 applied.
+
+### 17.49 §§6.2–6.7 aligned with Sections 1–5 (the user, 2026-10-01; not applied; awaits the user's word)
+
+> I don't have anything in particular to change for 6.2-6.7, so let's just make sure they are aligned with the current sections1-5. That would be all.
+
+**Ruling (R2-130).** §§6.2–6.7 are brought into line with Sections 1–5. Nothing else in them is changed.
+
+**What "aligned" was checked against.** Each bullet of the present §§5.3–5.7 and of the Conclusion was read
+against the applied text of Sections 0–4, against Section 5 as §17.48 specifies it, against the carried
+tasks, and, where a bullet states a fact, against the notebook cell that prints or states it. A bullet
+with no entry in the table below is unchanged, apart from pointers added.
+
+**Every change, with its ground.**
+
+| # | Where | What changes | Ground |
+|---|---|---|---|
+| 1 | §6.2, bullets 3 and 4 | The tolerance rule was called "locally readable by the slow unit", and the slow rule was said not to share the fast loop's locality problem. Both are now said of \(m=1\). At \(m=2\) the update is a sum no unit receives, so its magnitude is not locally readable either | §3.4; R3-T5's sweep (a claim that held only if the update were local at every \(m\)) |
+| 2 | §6.2, bullet 6 | "The implicature verdict arrives early, whereas commitment 7 makes later inference increasingly expensive" names the criteria and the bound | S5-3, S5-4. "Commitment 7" was the notebook's preamble item 7, the critical-damping bound, which §3.4 states |
+| 3 | §6.2, bullet 7 | "verdict" becomes "criteria whose outcome"; §4.1.6's two figures are quoted | S5-3 |
+| 4 | §6.3 | Pointers only: \(\kappa(H)=\theta_u^2+2\) to nb appdx. G, Eq. (G1); the halting signal to §6.2 | — |
+| 5 | §6.4, bullets 1 and 2 | "The normalized distribution \(q\) and the delta over \((\varphi_S,\varphi_u)\)" takes §3.6's names for the two read-outs. "The early verdict" becomes "where the criteria first hold" | §3.6; S5-3 |
+| 6 | §6.5, *Numerical substrate*, bullet 1 | "moves its peak" becomes "re-projects the utility field and moves the settled mode" | R2-69 (peak → mode); §4.1.3 |
+| 7 | §6.5, *Numerical substrate*, bullet 2 | "The position criteria and the conjunction therefore depend on \(Z\)" is restated with §4.1.0's and §4.1.5's findings. "Less sensitive because it evaluates profile shape" is replaced by §4.2.2's half-width figures; the reason is dropped, since no cell establishes it | S5-5, S5-6, the §6 half of S4-e |
+| 8 | §6.5, *Numerical substrate*, bullet 3 | "A useful lower range near \(K=61\)–81" becomes what §4.1.0 and §4.1.3 report: one cell unresolved at \(K=101\); results track the fine grid to \(K=81\) and first differ at \(K=61\) | S5-7. Nb appdx. A states the \(K=81\) and \(K=61\) agreement counts |
+| 9 | §6.5, *Numerical substrate*, bullets 4 to 6 | "the all-region's width" becomes "the width of the cell of *all*"; "granularity \(n\)" becomes "\(n\)", with §4.2.1's ladder limit as an instance; the cost formula gains its pointer, nb appdx. G, Eq. (G3) | §4.1.2's terms |
+| 10 | §6.5, *Architectural limits*, bullet 1 | "Only local convergence to a stationary point is guaranteed for the reduced slow objective" is replaced by §3.0's statement: \(\mathcal F\) is not jointly concave, and reaching \(\theta_u^\ast\) is conditional on the learning protocol | §§3.0, 3.3; nbtc 3 §8.5. The outline nowhere establishes the replaced sentence |
+| 11 | §6.5, *Architectural limits*, bullet 3 | "The relay restores local plasticity at the cost of an additional timescale" is replaced | R3-T2, verbatim |
+| 12 | §6.5, *Architectural limits*, bullet 4 | The *m = 2* bullet gains R3-T7's forward pointer | R3-T7 |
+| 13 | §6.5, *Architectural limits*, bullet 5 | "multidimensional semantics **and** sharp lexical boundaries" becomes "**with**". The notebook declares one corner, not two: the entry's boundary is sharp in the present architecture | nbtc 3 §9.3; §4.2.1 ("a finite \(\Lambda\) softens the penalty, not the boundary's location") |
+| 14 | §6.5, *Architectural limits*, bullet 6 | The list of what is not learned gains \(\ell_0\) and the variances. Two sentences are added: the clamp keeps \(n\) from varying within the model, and the relative class is not modelled | §§3.1–3.3; T5-5; §4.2.1 |
+| 15 | §6.5, *Open read-out question* | "unimodal" becomes "has a single local maximum", §3.6's wording | §3.6 |
+| 16 | §6.6, bullet 1 | "Nonuniform exposure … should shift \(\theta_u^\ast\) and therefore change scalar interpretations" is weakened. See *The one change of substance* below | §§3.4, 4.1.3, 4.1.6, 4.2.5 |
+| 17 | §6.6, bullet 2 | The override law gains its two conditions from §4.1.5 | §4.1.5 |
+| 18 | §6.6, bullet 3 | The *most* prediction gains its pointer and its condition | §5.2.4 |
+| 19 | §6.6, bullet 4 | "A prediction of H1" becomes Conjecture I, restated so that it does not expect both absolute classes to be hard | T5-4; §17.8's carried note; §5.3.1 |
+| 20 | §6.6, new bullet 5 | Conjectures II to IV are not predictions of the present architecture | §§5.0, 5.4 |
+| 21 | §6.7, item 1 | "creates the relay problem at \(m>1\)" is replaced. "One dimension per alternatives level" becomes "one opposition per level, with one utility dimension" | R3-T3; R3-9 (\(m=1\) for the whole architecture) |
+| 22 | §6.7, item 2 | "In the present architecture" and two pointers are added | §0, answer 2; §3.4 |
+| 23 | §6.7, item 3 | Leads with the mode position criterion; states the condition on \(Z\); "peak" and "all-cell" renamed; the sentence on strengthening follows §4.1.0 | T6-1, T6-2, the §6 half of S4-e |
+| 24 | §6.7, item 4 | "At \(n=4\)" becomes "at every \(n\) of the ladder"; the two classes' fits are restated with §4.2.2's located fit; H1 of §4.2 is stated; one sentence on the antonym relation is added | S5-8; S5-9 (see *Two additions*) |
+| 25 | §6.7, item 5 | R3-T4, in §17.11's wording, with its pointers and one sentence on the four conjectures | R3-T4; R2-128 |
+
+**The one change of substance (row 16).** The present bullet predicts that non-uniform exposure changes
+scalar interpretations. Section 4 says otherwise for every configuration it evaluates: the settled field
+is at its large-gain limit (§§4.1.3, 4.2.5), and under \(\mathrm{Beta}(64,1)\) the criteria hold from
+\(|\theta_u|\) near 2 to \(\theta_u^\ast\) (§4.1.6). A change in \(\theta_u^\ast\) inside that range changes no criterion. The
+aligned bullet keeps the prediction about \(\theta_u^\ast\) and limits the prediction about
+interpretation to the case in which exposure brings the gain down to where the criteria first hold.
+
+**Two additions, each one sentence, which the user may strike.**
+- §6.7, item 4: "The complementary truth regions the architecture predicts for a maximum adjective and
+  its minimum antonym are contradicted by Experiment 2 (§4.2.1)." This answers S5-9. Item 5 names "the
+  asymmetry between antonyms" as a motivation, and without this sentence the conclusion would not have
+  said what that asymmetry is.
+- §6.7, item 5: "Four conjectures are stated beside it, and none is tested (§5.0)." Section 5 is now named
+  for them.
+
+**The text.**
+
+> ## 6.2 Realizability, halting, and plausibility
+>
+> - The halting issue concerns the slow plasticity rule across exposures, not the termination of one fast inference.
+> - The slow objective flattens towards \(\theta_u^\ast\), so its flow approaches the asymptote without reaching it in finite time. Nothing in the objective supplies an earlier stopping event (§3.0; nbtc 3 §8.5).
+> - The implementation halts when the update magnitude falls below a tolerance (nbtc 3 §8.5). At \(m=1\) this rule is locally readable where the gain is applied. At the \(m=2\) the architecture runs, the update is a sum that no unit receives (§3.4), so its magnitude is not locally readable either. In both cases the chosen tolerance is ad hoc. This paper therefore proposes tolerance-based halting as a direction rather than a commitment.
+> - The fast loop's tolerance is keyed to the global spectral quantity \(\lambda_{\max}(H)\), which creates an unresolved locality problem. At \(m=1\) the slow rule \(|\Delta\theta_u|<\mathrm{tol}\) does not share that problem; at \(m=2\) it inherits the departure of §3.4.
+> - Bogacz's setting has no analogous halting problem because parameters receive nonidentical observations and need not converge (cf. Bogacz, 2017, §2.4). Batching a uniform ensemble makes the present flow monotonic and creates the issue (§3.4; nbtc 3 §8.5).
+> - The mode position criterion and both conjunctions first hold early and hold from there to \(\theta_u^\ast\) (§4.1.6), whereas the critical-damping bound tightens as \(\theta_u^2\) and makes each later inference more expensive (§3.4). This paper reports \(\theta_u^\ast\) because the asymptote is fixed by the configuration and carries no tolerance (§3.0), not because the dynamics reach it.
+> - The empirical plausibility cost lies in the required timescale separation and the resulting integration steps: at \(\theta_u^\ast=1407.77\), a separation of \(7.9\times10^6\) and approximately \(3.98\times10^8\) steps for one inference (§4.1.6). An alternatives level (§5.2) would need either a reachable slow optimum or criteria whose outcome does not depend on an increasingly costly gain.
+>
+> ## 6.3 Cost in the dynamics
+>
+> - Neo-Gricean pragmatics, Relevance Theory, and RSA all assign a role to cost. The relevant question here is what cost could mean inside the architecture's dynamics.
+> - The true cost is a functional of the completed trajectory. Given the start, dynamics, and stopping rule, an external analyst can compute it in advance, but the network contains no mechanism that computes or reads that cost while inference is running.
+> - Making the present state depend on the completed trajectory would require an anticipated future state. The system contains no such anticipatory mechanism.
+> - A cost term inserted into the dynamics is therefore a proxy rather than the true cost of the modified system, except at a fixed point satisfying \(C=\mathrm{cost}(\text{dynamics given }C)\).
+> - Two proxy forms are available but unimplemented. A configuration-level proxy such as \(\kappa(H)=\theta_u^2+2\) (nb appdx. G, Eq. G1) is fixed before inference. A cross-trial proxy could feed the realized cost of completed inferences into the slow timescale, provided that a halting signal is available (§6.2).
+> - Bounded optimality and resource-rational analysis optimize a computation against externally represented costs. They do not show that a running computation computes its own completed cost.
+>
+> ## 6.4 What the algorithm specifies
+>
+> - A computational goal does not settle which variables are represented or how they are read. The normalized read-out \(q\) over the world coordinate and the delta at the settled state \((\varphi_S^\ast,\varphi_u^\ast)\) concern different variables and impose different operations (§3.6).
+> - A computational goal fixes the optimum but not the time required to approach it. The gap between where the criteria first hold and the costly asymptote is therefore algorithmic (§4.1.6).
+> - A computational goal specifies no running computation and hence no stopping condition. Halting becomes a question only once an algorithm is supplied (§6.2).
+> - Resource-rational analysis does not contradict this point. It incorporates the costs of a computation only by specifying a computation to be priced.
+>
+> ## 6.5 Limitations
+>
+> ### Numerical substrate
+>
+> - The grid truncates \(\zeta\in\mathbb R\) to \([-Z,Z]\). Because the basis \(B\) is orthonormalized under the grid's measure, changing \(Z\) re-projects the utility field and moves the settled mode. The dependence is not merely a clipped tail (§4.1.3; nb appdx. A).
+> - Every criterion of §4.1 therefore depends on \(Z\). H1 holds over its whole domain at \(Z=6\). From \(Z=7\), H0 holds over most of the domain, and neither conjunction holds anywhere on the plane (§§4.1.0, 4.1.5). In the scale-class comparison, the maximum class reads 0.992 to 0.993 at every \(Z\) from 5 to 10, and the minimum class 0.418 at \(Z=5\), 0.456 at \(Z=6\) and 7, and 0.459 and 0.460 at \(Z=8\) and 10 (§4.2.2).
+> - Refining \(K\) stabilizes the fields (§3.2), but cut-based criteria can change when a grid node crosses \(\theta_L\): at the default \(K=101\) one cell of the plane is not resolved, and from \(K=201\) it is (§4.1.0). Results track the fine grid down to \(K=81\) and first differ at \(K=61\). This does not establish a minimum node count, because node placement and field resolution have not been separated (§4.1.3; nb appdx. A).
+> - Future work should separate node placement from resolution, express minimum resolution relative to \(n\) and the width of the cell of *all*, and use smooth statistics where possible.
+> - A principled grid could make \((K,Z)\) a function of \(n\). This would replace two stipulated constants with a representational rule, but the present phase does not implement it. On the present grid, from \(n=2^8\) the threshold \(\theta_L\) is no longer below \(Z=6\) (§4.2.1).
+> - The simulation cost of one integrated inference is
+>   \[
+>   O\!\left(Km\left[m+(\theta_u^2+2)\log(a/\mathrm{tol})\right]\right)
+>   \]
+>   (nb appdx. G, Eq. G3). This is the complexity of one implementation of the architecture, not a general complexity bound for the architecture itself.
+>
+> ### Architectural limits
+>
+> - At fixed \(\theta_u\) the state objective has a unique maximizer, and the fast subsystem converges to it (§3.4). \(\mathcal F\) is not jointly concave in \((\theta_u,\varphi_u)\). That learning reaches \(\theta_u^\ast\) is conditional on the start \(\theta_u(0)=0\), the exposure ensemble, the coupling condition and equilibration of the fast subsystem between updates; from other starts the flow need not reach it (§§3.0, 3.3; nb appdx. B).
+> - The linear-Gaussian design makes the recurrent dynamics testable but also makes them an implementation claim rather than a computational necessity (§3.0).
+> - At \(m=2\) the update of the one plastic parameter is not local, a departure from a forced commitment (§3.4); the relay tried as a repair does not remove it (nb appdx. B).
+> - The choice \(m=2\) is motivated by independent tilt and width coordinates; its sufficiency is not established (§3.5); what becomes of the two coordinates in a cascade is conjectured in §5.2.2.
+> - The architecture is not compatible with multidimensional semantics with sharp lexical boundaries in its current form (nbtc 3 §9.3).
+> - The architecture does not learn \(\Lambda\), \(\theta_L\), \(B\), \(\mu_u\), \(\ell_0\), the variances, or the inventory (§§3.1–3.3). The lexical field is clamped, so \(n\) cannot vary within the model. The sweep of §4.2 stands in for that variation and is to be compared with a model in which \(n\) varies (§4.2.1).
+> - The inventory has no context threshold, so the relative class is not modelled (§4.2.1).
+>
+> ### Open read-out question
+>
+> - It remains unclear whether a read-out is part of the system and must therefore satisfy locality.
+> - Computing \(q\) requires a global sum. Finding the mode may require only neighbour comparisons when the field has a single local maximum, as it has in every configuration under *some* that the audit covered (§3.6; nb appdx. A), but it requires a grid-wide comparison when several local maxima exist.
+> - A locally implemented mode read-out could assume a single local maximum and compare neighbouring state units. This reproduces the reported *some* results but is stipulated, requires new lateral access, and fails to guarantee the global mode for fields with several local maxima.
+>
+> ## 6.6 Predictions
+>
+> - Non-uniform exposure to scalar entries would move \(\theta_u^\ast\); how far is not tested (§3.4). In the configurations evaluated, the settled field lies at its large-gain limit (§§4.1.3, 4.2.5), and in the one configuration where it was measured the criteria hold from \(|\theta_u|\) near 2 to \(\theta_u^\ast\) (§4.1.6). A change of interpretation is therefore predicted only if exposure brings \(|\theta_u^\ast|\) down to where the criteria first hold. Whether any exposure does is not tested.
+> - Predicate granularity should shift the lexical override threshold according to \(\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)\). The law is derived with the utility level severed, for \(\mathrm{Beta}(\alpha,1)\) base world priors; with \(\theta_u^\ast\) re-learned, the measured slope is 36–45 percent higher (§4.1.5).
+> - Scales with interior cuts should partition log-odds space approximately uniformly. *Most* at \(\zeta=0\) is the first test of the proposed balanced search. The prediction rests on the conditional complexity argument, which is not a derived bound (§5.2.4).
+> - Under Conjecture I, predicates with unstable atomicity should require a finite \(\Lambda\), where predicates with stable atomicity place no upper bound on it (§5.3.1). The comparison of §4.2 does not test this, since no run varies a predicate's atomicity. What it reports is read neither for nor against the conjecture: the maximum class places no upper bound on \(\Lambda\), and the minimum class's full-network fit has a finite \(\Lambda\) (§4.2.2). This paper takes no position on the conjecture.
+> - Conjectures II to IV concern an alternatives level that is not implemented. They are not predictions of the present architecture, and what each would predict depends on what remains to be derived (§5.4).
+>
+> ## 6.7 Conclusion
+>
+> 1. **Locality structures the architecture.** It motivates local error-driven inference. It exposes a departure at \(m>1\), where the update of the one plastic parameter is not local, which this paper states rather than repairs (§3.4). And it supports the proposal of one opposition per level, with one utility dimension, which would remove that departure (§5.2.4).
+> 2. **Scalar resolution is jointly settled after the lexical entry is clamped.** In the present architecture, the situation and utility states reach one jointly determined optimum rather than forming a literal interpretation that is subsequently revised (§3.4). The model does not yet resolve how the lexical entry itself should be divided between semantics and pragmatics, because the entry is supplied rather than inferred (§3.3).
+> 3. **Scalar implicature does not require explicit within-trial competition in this implementation.** At the stipulated half-width \(Z=6\), wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all* (§4.1.0). Under the delta-like base world prior, the literal listener's mode lies inside the cell and the settlement moves it out, and the normalized mass on the cell falls below one half (§4.1.4). The result is conditional on the truncation: from \(Z=7\) it fails over most of the domain (§4.1.0). The effect arises by amplifying the observed entry's projection under a gain learned from earlier exposure, and the objective contains no unobserved utterance (§§4.1.4, 5.2.1). Strengthening is not consistent. Where the network changes the position outcome that literal conditioning gives, the corresponding shift criterion holds (§4.1.5). But the utility level moves the settled mode downward only where the literal listener's mode lies above the node just below the cell of *all*, and upward where it lies below (§4.1.0), and the two read-outs part on shift under two of the five base world priors (§4.1.4).
+> 4. **Complete-scale orientation is linked to the utility basis.** At every \(n\) of the ladder, the maximum and minimum entries have identical tilt and differ only in the sign of the even, width coordinate (§4.2.5). The literal listener moves toward the upper extreme relative to the elicited prior in both absolute classes and under both image types, as do the data and the full network (§4.2.0). The maximum class is consistent with a hard entry: both read-outs reach \(R^2=0.993\), and the data put only a lower bound on \(\Lambda\). The minimum class's full-network fit reaches 0.456, at the smallest \(n\) of the ladder and a finite \(\Lambda\) (§4.2.2). The complementary truth regions the architecture predicts for a maximum adjective and its minimum antonym are contradicted by Experiment 2 (§4.2.1). These results are conditional on the stipulations of §4.2.1.
+> 5. **The proposed alternatives level is a next-step specification.** Four considerations motivate it, on grounds of unequal strength: locality, derived at \(m=1\); a conditional complexity saving; one resolution of the asymmetry between antonyms; and the conjecture that an explicit alternative could supply consistent shift (§§5.2.4–5.2.5). Four conjectures are stated beside it, and none is tested (§5.0). Its algebra and empirical consequences remain to be developed (§5.4).
+
+**Outside §§6.2–6.7: three sites found while aligning.** Each is one phrase, and each is the user's to
+approve.
+- **S5-10** (carried). §0, item 3: "see §§3.5 and 4.2.4" becomes "see §§3.5 and 4.2.5", where the parity
+  relation now sits.
+- **S5-37, new.** §3.4's last sentence reads "One opposition per level, \(m=1\) at each, would remove the
+  departure". R3-9 ruled that \(m=1\) is for the whole architecture, and §5.2.2 says "the utility level
+  requires one dimension". "\(m=1\) at each" becomes "with one utility dimension, \(m=1\),". The notebook
+  has the same phrase in Appendix B, *The departure, stated* ("one opposition per level, \(m=1\) at
+  each"), and takes the same change, as prose, with S5-32.
+- **S4-e, the thesis's half** (open since round S4). The thesis in §0 says implicature "can arise from that
+  settlement" and does not name the truncation on which §4.1.0 makes the result conditional. Proposed, as
+  the paragraph's last sentence: "The implicature result is conditional on the stipulated grid half-width
+  (§4.1.0)." §6.7's item 3 states the condition whether or not the thesis does.
+
+**One observation, nothing proposed.** The notebook's text cell 3, §8.5, says the stopping rule "reads the
+size of the step the unit has just taken". At \(m=2\) Appendix B says no unit receives that update. The
+outline's §6.2 now says so. Whether §8.5 should is a question for the notebook, and it is not touched
+here.
+
+**Tasks closed by this text, once applied:** S5-3 to S5-9, T5-2, T5-3, T5-4, T5-5, T6-1, T6-2, R3-T2, R3-T3,
+R3-T4, R3-T5 (on §§6.2–6.7), R3-T7's second pointer, and the §6 half of S4-e. S5-10, S5-37 and the
+thesis's half of S4-e close on the user's word. **Still open and outside this round's text:** S4-d, R2-90,
+S5-15, S5-16, S5-17, and the **[verify]** marks on Katzir and Singh (2013), Qing and Franke (2014),
+Pogodin et al. (2021) and the eight citations of `[^localcomplexity]`.
+
+**Status of round S5.** Sections 5 and 6 are fully specified: Section 5 and §6.1 in §17.48, §§6.2–6.7
+here, the headings and pointers in §17.48's restated S5-36, Section 4's changes in S5-30, the notebook's
+prose in S5-32 and S5-34. Nothing is applied.
