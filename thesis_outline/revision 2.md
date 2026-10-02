@@ -1518,6 +1518,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-130 | 2026-10-01 | The user has nothing in particular to change in §§6.2–6.7; they are brought into line with Sections 1–5 and nothing else is changed. The aligned text and the list of every change are §17.49 | §17.49 |
 | R2-131 | 2026-10-01 | The user: "apply the section 4 changes and reference-list entries first." Applied at commit e281ddc: S5-30 with S5-34's clause, Section 4's pointers into Sections 5–6, and four reference-list entries. Sections 5 and 6, S5-25, S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.50 |
 | R2-132 | 2026-10-01 | The user: "Update the setion 2 and 3.2 things." S5-25 applied at commit 18a7bd0: §2's row cites Kennedy and McNally (2005, pp. 351, 354) and §3.2 cites (2005, p. 354), both without the mark | §17.51 |
+| R2-133 | 2026-10-01 | The user: "now go ahead with the Section 5 and 6 text with its headings and remaining pointers", in academic English, complete sentences, concise and without redundancy. §17.48's and §17.49's text applied after a language pass of 49 listed edits, none changing a claim; S5-36's headings, seven pointers in Sections 0–3, R3-T7's pointers and the word table applied (commit 70c030d). S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.52 |
 
 ---
 
@@ -8591,3 +8592,234 @@ once before the edit.
 
 The pages are those read in the user's copy (§17.37). No **[verify]** now stands beside this citation
 anywhere in the outline, and S5-25 is closed. §17.50's list of what is not applied loses its first item.
+
+### 17.52 Sections 5 and 6 applied, after a language pass (the user, 2026-10-01)
+
+> now go ahead with the Section 5 and 6 text with its headings and remaining pointers.
+> Remember to use academic English and complete grammatical sentences as exemplified by that in the literature folder.
+> Keep language as concise and matter-of-fact as possible and avoid any redundancy.
+
+**Ruling (R2-133).** The text of §17.48 (Section 5 and §6.1) and of §17.49 (§§6.2–6.7) is applied to
+`integrated_outline.md`, with the headings, the remaining pointers and the word table of S5-36. Before it
+is applied, the text is passed once for language, on the user's three criteria: academic English,
+complete grammatical sentences, and no redundancy.
+
+**How the scope was read.** "Remaining pointers" is S5-36's list: the seven pointers in Sections 0–3 that
+§17.50 left unapplied, and R3-T7's two forward pointers. The three one-phrase sites of §17.49 (S5-10,
+S5-37, the thesis's half of S4-e) and the notebook's prose (S5-32, S5-34) were named apart from this item
+when the user was last asked, and are not applied.
+
+**The language pass.** 49 edits, each listed below with the sentence as §17.48 or §17.49 has it and as it
+is applied. No edit changes what a sentence claims. They are of four kinds.
+- *Fragment* (19): a bullet or list item that was not a sentence is made one. The run-in labels, in bold
+  or italics, are headings and stay (composition guide, Entry 6). The italic labels *Ground* and *How far
+  it holds* are now followed by sentences.
+- *Redundancy* (15): a statement made in full elsewhere in the section is cut or reduced to a pointer
+  (Entries 3 and 9). The three that recur most were each kept in one place: no readmission below
+  \(-\theta_L\) in §5.2.3; the bound \(\pm\theta_L\) on the alternative cut in §5.3.2; whether the two
+  candidates are one solution in §5.3.2, with one pointer from §5.1.5.
+- *Wording* (12): an imperative made a statement, a pronoun or demonstrative with more than one candidate
+  antecedent replaced by its referent (Entry 4a), a sentence opened with "And" or "But" reworded, and
+  "Section 4" written "§4" (Entry 9).
+- *Notation* (3): \(R\) is defined where it is first used, in §5.1.1, and not again in §5.1.2. The measure
+  of a truth region was written \(m\), which is the utility dimension everywhere else; it is \(r\).
+
+Section 5 goes from 6,743 to 6,628 words of outline, and §§6.2–6.7 from 2,068 to 2,050. §6.1 is unchanged.
+
+**Section 5.**
+
+1. *§5.0; wording.*
+   - Was: None is tested by the evaluations of Section 4.
+   - Now: None is tested by the evaluations of §4.
+2. *§5.1.1; notation.*
+   - Was: The reflection \(R\) exchanges the two, so an asymmetry
+   - Now: The reflection \(R\colon s\mapsto1-s\) exchanges the two, so an asymmetry
+3. *§5.1.1; fragment.*
+   - Was: As a set of degrees, they are the bijections. As an order without a direction, the monotone bijections, increasing or decreasing; for an interval these are also the homeomorphisms. As an order with a direction, the increasing ones. With a metric, the isometries.
+   - Now: For a set of degrees the maps are the bijections; for an order without a direction, the monotone bijections, increasing or decreasing, which for an interval are also the homeomorphisms; for an order with a direction, the increasing bijections; and for a scale with a metric, the isometries.
+4. *§5.1.2; notation.*
+   - Was: On \([0,1]\) it is the reflection \(R\colon s\mapsto1-s\).
+   - Now: On \([0,1]\) it is the reflection \(R\).
+5. *§5.1.2; wording.*
+   - Was: It is the only map that does, since
+   - Now: Negation is the only map that does, since
+6. *§5.1.3; redundancy.*
+   - Was: That is a consequence of one \(\theta_L\) fixing both endpoints (§4.2.1), not a property of antonymy, and it is what Conjecture III denies (§5.3.3).
+   - Now: The partition follows from the single \(\theta_L\) (§4.2.1), not from antonymy, and Conjecture III denies it (§5.3.3).
+7. *§5.1.3; notation.*
+   - Was: it sends a region of measure \(m\) to one of measure \(1-m\).
+   - Now: it sends a region of measure \(r\) to one of measure \(1-r\).
+8. *§5.1.5; redundancy.*
+   - Was: **No position is taken** between the candidates, and none on whether they are essentially one solution. §5.2
+   - Now: **No position is taken** between the candidates. §5.2
+9. *§5.2.2; wording.*
+   - Was: Replace the flat three-member inventory with a cascade of complementary pairs.
+   - Now: The flat three-member inventory is replaced by a cascade of complementary pairs.
+10. *§5.2.3; redundancy.*
+   - Was: An alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. The set is binary by construction. What varies
+   - Now: By construction an alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. What varies
+11. *§5.2.3; wording.*
+   - Was: *Mary came.* This is not a case of scalar resolution. It shows that a compound expression admits several solutions.
+   - Now: *Mary came.* The example is not a case of scalar resolution; it shows that a compound expression admits several solutions.
+12. *§5.2.3; wording.*
+   - Was: The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (§5.4, item 7).
+   - Now: The conjecture is that the utility level resists this outcome, to be verified when the dynamics of the alternatives level are derived (§5.4, item 7).
+13. *§5.2.4; wording.*
+   - Was: Four considerations motivate the design. They rest on grounds of unequal strength, and each is stated with its ground and with how far that ground can be relied on. Two are properties of the design and are stated here. Two are findings of the evaluation (§5.2.5).
+   - Now: Four considerations motivate the design, on grounds of unequal strength. Each is stated with its ground and with how far that ground can be relied on. Two are properties of the design and are stated here; two are findings of the evaluation (§5.2.5).
+14. *§5.2.4; redundancy.*
+   - Was: **Locality.** *Ground: a derived result.* With one opposition per level, the utility level requires one dimension, and at \(m=1\) the plasticity rule is local (nb appdx. B).
+   - Now: **Locality.** *Ground.* The result is derived: one opposition per level requires one utility dimension (§5.2.2), and at \(m=1\) the plasticity rule is local (nb appdx. B).
+15. *§5.2.4; fragment.*
+   - Was: *How far it holds:* the result is about the present learning rule at \(m=1\), for a fixed pair.
+   - Now: *How far it holds.* The result concerns the present learning rule at \(m=1\), for a fixed pair.
+16. *§5.2.4; fragment.*
+   - Was: **Complexity.** *Ground: a conditional design argument.* It is the same problem as locality, seen from its other side.
+   - Now: **Complexity.** *Ground.* The ground is a conditional design argument. Complexity is the same problem as locality, seen from its other side.
+17. *§5.2.4; wording.*
+   - Was: - Treat scalar resolution as a negative search over the scale.
+   - Now: - Scalar resolution is treated as a negative search over the scale.
+18. *§5.2.4; fragment.*
+   - Was: *How far it holds:* this is not a derived bound or an empirical result.
+   - Now: *How far it holds.* The argument is neither a derived bound nor an empirical result.
+19. *§5.2.5; fragment.*
+   - Was: **The asymmetry between antonyms.** *Ground: an observation and an argument.* Experiment 2's
+   - Now: **The asymmetry between antonyms.** *Ground.* The ground is an observation and an argument. Experiment 2's
+20. *§5.2.5; fragment.*
+   - Was: *How far the ground holds:* the argument is exact.
+   - Now: *How far the ground holds.* The argument is exact.
+21. *§5.2.5; fragment.*
+   - Was: **Consistent strengthening.** *Ground: an inference from measured floors.*
+   - Now: **Consistent strengthening.** *Ground.* The ground is an inference from measured floors.
+22. *§5.2.5; redundancy.*
+   - Was: *How far it holds:* this is an inference from the measured floors, at \(Z=6\), and not a result from an implemented alternatives level.
+   - Now: *How far it holds.* The inference is drawn at \(Z=6\), not from an implemented alternatives level.
+23. *§5.2.6; fragment.*
+   - Was: The proposal's answers:
+   - Now: The proposal answers them as follows.
+24. *§5.2.6; fragment.*
+   - Was: *Cardinality.* Exactly two members: a meaning of the utterance and its negation. Two is both the minimum and the maximum.
+   - Now: *Cardinality.* The set has exactly two members, a meaning of the utterance and its negation. Two is both the minimum and the maximum.
+25. *§5.2.6; fragment.*
+   - Was: *Every entry on the scale?* No. A level holds one pair, and
+   - Now: *Every entry on the scale?* The set does not contain every entry: a level holds one pair, and
+26. *§5.2.6; fragment.*
+   - Was: *Selection.* By where negation cuts the domain on which the entry is true. The structure does not fix the cut. A lexicalized cut is readily obtained, and others only with effort.
+   - Now: *Selection.* The alternative is selected by where negation cuts the domain on which the entry is true. The structure does not fix the cut: a lexicalized cut is readily obtained, and others only with effort (§5.2.3).
+27. *§5.2.6; redundancy.*
+   - Was: - *No readmission.* The solution that denies both exists here too: the cut sits at \(-\theta_L\). It is not a contradiction. The alternatives level cuts only within the domain the lexical level leaves open, and at high lexical strength, whatever the solution of \(\theta_A\), the region below \(-\theta_L\) is not readmitted. In Katzir's case the contradiction arises because denying *some but not all* reaches outside *some*, into what the utterance excludes. Here the denial stays inside the domain, and the outcome is a resolved region that is false everywhere on the scale. The conjecture is that the utility level resists that outcome. At low lexical strength the lexical exclusion is itself defeasible (§3.2), and the cut may still cross \(-\theta_L\).
+   - Now: - *No readmission.* The solution that denies both exists here too, as the third solution of §5.2.3, and it is not a contradiction. In Katzir's case the contradiction arises because denying *some but not all* reaches outside *some*, into what the utterance excludes. Here, at high lexical strength, the denial stays inside the domain the lexical level leaves open. At low lexical strength the lexical exclusion is itself defeasible (§3.2), and the cut may still cross \(-\theta_L\).
+28. *§5.3.1; redundancy.*
+   - Was: **Conjecture I.** Conjecture I holds that predicates with unstable atomicity have weaker lexical strength.
+   - Now: **Conjecture I.** Predicates with unstable atomicity have weaker lexical strength.
+29. *§5.3.1; wording.*
+   - Was: and until this difference can be viewed together with the relative class
+   - Now: and until the difference between the classes can be viewed together with the relative class
+30. *§5.3.2; redundancy.*
+   - Was: §5.1 lists two candidates (§§5.1.4–5.1.5): that truth and falsity are not interchangeable, and that the two cuts are not mirror images. A cut that hovers has the first candidate's non-affirmability realized in the second candidate's cut.
+   - Now: A cut that hovers has the non-affirmability of the first candidate (§5.1.4) realized in the cut of the second (§5.1.5).
+31. *§5.3.2; redundancy.*
+   - Was: Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after
+   - Now: This paper claims neither that the two candidates are essentially one solution nor that they are distinct. Which holds could be established only after
+32. *§5.3.2; redundancy.*
+   - Was: At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half
+   - Now: At the lower cut this is the design's refusal to readmit (§5.2.3). Neither half
+33. *§5.3.3; redundancy.*
+   - Was: **What it denies.** In the present architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints, not a property of antonymy (§5.1.3).
+   - Now: **What it denies.** In the present architecture an antonym pair partitions the scale, because one \(\theta_L\) fixes both endpoints (§5.1.3).
+34. *§5.3.4; fragment.*
+   - Was: - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\). This is the dynamics of the alternative cut, which are not derived (§5.4, item 7).
+   - Now: - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\) belongs to the dynamics of the alternative cut, which are not derived (§5.4, item 7).
+35. *§5.3.4; fragment.*
+   - Was: - Why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture
+   - Now: - It is not derived why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture
+36. *§5.3.4; redundancy.*
+   - Was: Conjecture I, on which predicates with unstable atomicity have weaker lexical strength (§5.3.1), may bear on the difference; the link is not derived.[^countmeasure]
+   - Now: Conjecture I (§5.3.1) may bear on the difference; the link is not derived either.[^countmeasure]
+37. *§5.3.4; fragment.*
+   - Was: - What it is for an entry to be lexicalized. In the present architecture
+   - Now: - What it is for an entry to be lexicalized is not specified. In the present architecture
+38. *§5.3.4; fragment.*
+   - Was: - A criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.1.1 takes zero
+   - Now: - The conjecture needs a criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.1.1 takes zero
+39. *§5.3.4; fragment.*
+   - Was: - Why the complex form *not all* is available while a single word is not.
+   - Now: - It is not explained why the complex form *not all* is available while a single word is not.
+40. *§5.3.4; fragment.*
+   - Was: - Whether the conjecture carries over to the connectives
+   - Now: - It is open whether the conjecture carries over to the connectives
+41. *§5.4, item 5; fragment.*
+   - Was: 5. the terminating prior. With one utility dimension, \(\mu_u\) is a single real value. If the exposure ensemble is one complementary pair, the lexical term cancels from the aggregate drive (§4.2.5), so a learned gain exists only if both \(\mu_u\) and the base world prior's projection on the one column are nonzero; a nonzero \(\mu_u\) is not enough;
+   - Now: 5. the terminating prior: with one utility dimension, \(\mu_u\) is a single real value, and if the exposure ensemble is one complementary pair, the lexical term cancels from the aggregate drive (§4.2.5), so that a learned gain exists only if both \(\mu_u\) and the base world prior's projection on the one column are nonzero;
+42. *§5.4, item 6; redundancy.*
+   - Was: log-odds units. One column separates one complementary pair on one domain (nb appdx. C §2); how one column serves several domains is not established;
+   - Now: log-odds units, given that one column separates one complementary pair on one domain (nb appdx. C §2);
+43. *§5.4, item 7; redundancy.*
+   - Was: - whether \(\pm\theta_L\) bound it: the proposal is that a crossing of either is resisted at high lexical strength and possible at low lexical strength;
+   - Now: - whether \(\pm\theta_L\) bound it (§5.3.2);
+44. *§5.4, item 7; wording.*
+   - Was: and the resolved region is empty;
+   - Now: and the resolved region is empty (§5.2.3);
+45. *[^supervaluation]; fragment.*
+   - Was: [^supervaluation]: Supervaluation gives another.
+   - Now: [^supervaluation]: Supervaluation gives another account.
+
+**§§6.2–6.7.**
+
+46. *§6.2; wording.*
+   - Was: At the \(m=2\) the architecture runs, the update is a sum that no unit receives (§3.4), so its magnitude is not locally readable either.
+   - Now: At \(m=2\), which the architecture runs, the update is a sum that no unit receives (§3.4), so its magnitude is not locally readable.
+47. *§6.2; redundancy.*
+   - Was: which creates an unresolved locality problem. At \(m=1\) the slow rule \(|\Delta\theta_u|<\mathrm{tol}\) does not share that problem; at \(m=2\) it inherits the departure of §3.4.
+   - Now: which creates a separate and unresolved locality problem.
+48. *§6.7, item 1; wording.*
+   - Was: rather than repairs (§3.4). And it supports the proposal
+   - Now: rather than repairs (§3.4). It also supports the proposal
+49. *§6.7, item 3; wording.*
+   - Was: (§4.1.5). But the utility level moves
+   - Now: (§4.1.5). However, the utility level moves
+
+**What the pass left alone, and why.**
+- §5.0 states each conjecture in one sentence and §5.3 states it again with its grounds. The repetition
+  is the structure the user took (R2-129).
+- R3-T7's conjecture on tilt and width (§5.2.2) and R3-T2's and R3-T4's sentences (§§6.5, 6.7) are
+  verbatim rulings.
+- Constructions of the form "is … rather than …" in §§6.2–6.4 stand as they stood in the applied outline;
+  R2-130 limited the changes there to alignment.
+- The list of §5.4 stays a list of noun phrases after a lead sentence, which is grammatical as a list.
+
+**One departure from a specified wording.** R3-T7's first forward pointer was specified as "What becomes
+of the two coordinates at one dimension per level is conjectured in §5.1" (§17.9). "One dimension per
+level" is the reading R3-9 rejected. §3.5's last bullet gains instead: "What becomes of the two
+coordinates under one utility dimension is conjectured in §5.2.2."
+
+**Applied to `integrated_outline.md`, at commit 70c030d.**
+
+| Site | Change |
+|---|---|
+| Section 5 | "# 5. Discussion" and its seven subsections are replaced by "# 5. Conjectures regarding an additional level", §§5.0–5.4, with the four footnotes at the section's end |
+| Section 6 | "# 6. Limitations and conclusion", §§6.1–6.7; the old "# 6. Conclusion" is "## 6.7 Conclusion" |
+| Word table | the rows for Sections 5 and 6 become one row, "Sections 5–6", 2,810 words; the total stands |
+| §0, item 3 | "(see §5.5)" → "(see §6.4)" |
+| §1.2 | "(see §5.1, *Status of the present gain*; …)" → "(see §5.2.1; …)" |
+| §1.7 | "§§4.2 and 5.2" → "§§4.2 and 6.1" |
+| §3.3 | "an alternatives level that fixes them separately (§5.2)" → "(§5.2.5)". §17.48's table named this site §3.2; the sentence is in §3.3 |
+| §3.4 | "Under the alternatives level of §5.1" → "of §5.2.2" |
+| §3.4 | "would remove the departure (§5.1)" → "(§5.2.4)" |
+| §3.5 | the last bullet gains R3-T7's pointer, as worded above |
+| §3.6 | "lateral access it does not have (§5.6)" → "(§6.5)" |
+
+Every pattern was counted once before the file was written. In the result each of the fourteen headings
+occurs once, every footnote cited is defined and every footnote defined is cited (21), and every section
+number cited in Sections 5 and 6 is a heading of the outline.
+
+**Tasks closed.** S5-36, and the tasks that §§17.26, 17.48 and 17.49 list as covered by their text.
+
+**Not applied.** S5-10 (§0, "§§3.5 and 4.2.4" → "§§3.5 and 4.2.5"); S5-37 (§3.4 and nb appdx. B, "\(m=1\) at
+each"); the thesis's half of S4-e; the notebook's prose (S5-32, S5-34, and Chierchia (2010) in its
+References cell). Until S5-32 is applied the notebook's appendix F §4 says "the data show" where §4.2.3
+says "what the data also suggest".
+
+**Still marked [verify] in the applied text.** Katzir and Singh (2013), twice in §5.3.4, and the eight
+citations of `[^localcomplexity]`. None of the nine works is in the reference list, as `agent.md`
+requires until each is checked against its source.
