@@ -1528,6 +1528,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-140 | 2026-10-01 | The user: "drop Franke." Franke et al. (2016) removed from §§1.3 and 2.5; §2.5's clause now rests on §1.3's computation and is limited to the one set of items (the agent's wording, open to the user). 21 marks stand on 19 works | §17.59 |
 | R2-141 | 2026-10-01 | The user: "drop Bruineberg then. I added Bott and Hirschbeg but I can't find Krantz DH." Bruineberg et al. (2022) dropped from §2.3. Bott and Noveck (2004) verified, both marks removed. Hirschberg (1985, p. 125) verified in the ProQuest scan. Krantz et al. (1971) cannot be found by the user; its mark stands (Q114). 17 marks on 16 works | §17.60 |
 | R2-142 | 2026-10-01 | The user: "drop Krantz(1971) then. For the section 2.5 citations, I can't find Duhem." Krantz et al. (1971) dropped. Tomlinson et al. (2013), Anderson (1978, p. 263), Popper (1959/2002, p. 18) and Lakatos (1970) verified in the user's files. Duhem (1954) cannot be found; two marks stand (Q115). 12 marks on 11 works | §17.61 |
+| R2-143 | 2026-10-02 | The user supplied the sources of the footnote of §5.2.4. Chomsky (2008, pp. 138, 143), Fodor (1983, p. 70), Simon (1962, p. 474) and Pearl (1988, pp. 145–146) verified. The Berwick and Weinberg file is Smith's (1986) review, so that claim is cited at second hand. Chomsky's sentence on binary Merge takes his hedge. 7 marks on 6 works | §17.62 |
 
 ---
 
@@ -9511,3 +9512,39 @@ citation and give the second at second hand, "which Duhem rejects (1954, p. 188,
 Gershman (2019), Amari and Nagaoka (2000), Amari (2016) and Doya et al. (2007) in §§2.1–2.3; and the five
 of the locality footnote, Berwick and Weinberg (1984), Chomsky (2008), Fodor (1983), Simon (1962) and
 Pearl (1988).
+
+### 17.62 The sources of the footnote of §5.2.4, read in the user's copies (the user, 2026-10-02)
+
+> All literature needed for the 5.2.4 footnote are now added.
+
+**Ruling (R2-143).** The five files are read against `[^localcomplexity]`. Applied at commit 6f3834b.
+The footnote now carries no mark.
+
+| File | The work it holds | Passage | The footnote now cites |
+|---|---|---|---|
+| `Chomsky_2008_foundIssuesInLing.pdf` | the whole volume, Freidin, Otero & Zubizarreta (Eds.), *Foundational issues in linguistic theory* (MIT Press, 2008); "On phases" is chapter 6, pp. 133–166 | p. 143: "For minimal computation, as soon as the information is transferred it will be forgotten, not accessed in subsequent stages of derivation: the computation will not have to look back at earlier phases … we try to formulate a phase-impenetrability condition PIC". p. 138: "arguably restriction of computational resources limits *n* for Merge to two, as Luigi Rizzi suggests" | Chomsky (2008, pp. 138, 143) |
+| `Fodor_1983.pdf` | *The modularity of mind*, Part III, "Input systems as modules", pp. 47–101 | p. 70: "speed is purchased for input systems by permitting them to ignore lots of the facts"; p. 80: "what encapsulation buys is speed" | Fodor, 1983, p. 70 |
+| `SimonHA_1962_ArchitectureOfComplexity.pdf` | the article, *Proceedings of the American Philosophical Society, 106*(6), 467–482 (JSTOR copy) | p. 474: "in a nearly decomposable system, the short-run behavior of each of the component subsystems is approximately independent of the short-run behavior of the other components" | Simon, 1962, p. 474 |
+| `PearlJ_1988_Chap4.pdf` | *Probabilistic reasoning in intelligent systems*, chapter 4, "Belief updating by network propagation", from p. 143 | p. 145: each node has "a separate processor, which … manages the communication links to and from neighboring … variables"; p. 146: the paradigm "automatically exploits the independencies embodied in the network … to gain a substantial reduction in complexity" | Pearl, 1988, pp. 145–146 |
+| `Berwick&Weinberg_1984.pdf` | **not the book**: N. V. Smith's review of it, *Journal of Linguistics, 22*(1), 222–229 (1986) | p. 224: "they follow Marcus in claiming that subjacency follows from the structure of PARSIFAL"; p. 225: "Subjacency follows from the structure of the parser in virtue of the limitation of left context of two nodes" | Berwick & Weinberg, 1984, as reported by Smith, 1986, pp. 224–225 |
+
+**Three points on what was applied.**
+1. *Berwick and Weinberg (1984)* is cited at second hand, in the form the outline already uses in §5.3.4
+   ("Horn, 1972, as reported by Katzir & Singh, 2013"). The reference list takes Smith (1986), the work
+   that was read, and not the book. The review also records an objection: the parser's bound of two nodes
+   of left context is "at least in part, an ad hoc stipulation", so that the direction of the explanation
+   is open to doubt (p. 225). The footnote says the book gives Subjacency a functional source in the
+   parser, which the review confirms it does; it does not say the derivation succeeds. **If the user
+   supplies the book, the citation becomes direct.**
+2. *Chomsky on binary Merge.* The footnote said he "attributes binary Merge to a restriction of
+   computational resources". His sentence is hedged and credits Rizzi. It now reads "takes binary Merge to
+   follow, arguably, from a restriction of computational resources".
+3. *Chomsky's pages.* The chapter runs from p. 133 to p. 166 in the volume, as it is usually cited. The
+   DOI's registration record gives 132, which is the chapter's title leaf.
+
+**Records.** Fodor (1983), Pearl (1988), Chomsky (2008) and Smith (1986) are confirmed against their DOI
+registrations (§17.56). Simon (1962) has no DOI; its record is taken from the JSTOR cover page of the
+user's copy.
+
+**Status of the marks.** 7 stand, on 6 works: Stalnaker (1978), suspended; Duhem (1954), twice, Q115;
+Gershman (2019), Amari and Nagaoka (2000), Amari (2016) and Doya et al. (2007), awaiting their texts.
