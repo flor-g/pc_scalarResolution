@@ -1546,6 +1546,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-158 | 2026-10-02 | The user asks for more on BL-18. The term *contraries* is used three times in the outline and never defined, beside two other vocabularies for the same distinction. A held source defines both terms and presents the square: Levinson (2000, pp. 64–70), who also reports the unlexicalized O corner across quantifiers, modals and connectives. Five edits proposed in §18.8; nothing is applied (Q127) | §18.8 |
 | R2-159 | 2026-10-02 | The user: "Q127: all approved. Then look at the undeclared change of vocab starting from 4.2.1 and see if the language should be aligned or that there are better reasons for keeping the current switch." BL-18a to BL-18e applied at a8f1587. The agent's finding on the vocabulary: keep both, and declare the correspondence once. The set vocabulary is the architecture's own and is neutral between the two candidates of §5.1, which the logical one is not. Three edits proposed in §18.9; nothing further is applied (Q128) | §18.9 |
 | R2-160 | 2026-10-02 | The user: "Approved, but V-3 should be a footnote." Q128 closed: V-1 and V-2 applied to §4.2.1 as proposed, V-3 as footnote `regions` on Conjecture III (§5.3.3), at 08aa35e | §18.10 |
+| R2-161 | 2026-10-02 | The user asks, for BL-19, whether anything in the uncited entries should have been cited; whether Chierchia (2017) adds arguments to his earlier work; and whether ignorance implicature is relevant and should be mentioned. Findings: two entries were cited at the user's instruction and lost in the consolidation (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015); the claims once cited to Chierchia (2017) are all in the held 2012 chapter, and one of them now has no citation; Chierchia (2017) could not be read beyond its abstract; ignorance inference is relevant as a boundary of the architecture and not as an explanandum. Six edits proposed in §18.11; nothing is applied (Q129–Q131) | §18.11 |
 
 ---
 
@@ -10746,3 +10747,93 @@ Section 4 is 7,781 words, Section 5 is 6,025, and the outline 32,741.
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-19 (four entries cited
 nowhere). BL-20 (Franke et al., 2016). The eight **[verify]** marks.
+
+### 18.11 BL-19: the uncited entries; Chierchia (2017); the ignorance inference (the user, 2026-10-02)
+
+> Now let's look at BL-19. Can you look at these uncited entries and see if there is anything in them that should have been cited? Also, regarding Chierchia 2017, look at whether there are arguments he made in addition to his earlier work on scalar implicature. Then tell me if the concept of ignorance implicature is relevant to and should be mentioned in our paper.
+
+**Ruling (R2-161).** The agent's findings, with wording proposed. Nothing is applied (Q129–Q131).
+
+**What was read.** None of the four works is held. For each, the record and the abstract (OpenAlex or
+PubMed), and the passages of `background_sections.md` that once cited it. Chierchia (2017) could not be
+read: the publisher's page, SSRN and the author's own copy all refuse automated access, and no way round
+the refusal was tried. The held sources were read for the ignorance inference: Sauerland (2004, pp.
+382–385), Chierchia et al. (2012, pp. 2299–2302, 2306–2307, 2317, 2326–2327), Geurts (2010, pp. 15, 19),
+Katzir (2007, pp. 672–674), Levinson (2000, p. 36).
+
+**The four entries.**
+
+| Entry | What it was cited for | What its abstract says | Finding |
+|---|---|---|---|
+| Bogacz & Gurney (2007) | Bogacz's remark that circuits in the basal ganglia have been proposed to compute the normalization for discrete distributions. Added to the background at the user's instruction on 2026-09-23 (`agent/review_2026-09-23_proof_scope.md`), because the grid makes \(q\)'s normalizer a sum over a discrete set | The cortex and basal ganglia implement a multihypothesis sequential probability ratio test | **Should be cited.** The sentence was lost in the consolidation. The remark is Bogacz's (tutorial §2.1, held), so the citation is at second hand. It bears on §3.6 and on §6.5's open read-out question |
+| Lewis & Bastiaansen (2015) | Language-focused work relating predictive coding to beta and gamma dynamics in sentence comprehension, labelled a circuit-level claim the paper does not make | Beta activity may reflect maintenance of the sentence-level representation and the top-down propagation of predictions; gamma the matching of predictions with input and the propagation of errors | **Should be cited.** It is the only work in the list on predictive coding in language, and Section 2 at present names none. From the abstract alone, so marked |
+| Franke (2011) | Named in a note on terminology as the reference for game-theoretic Quantity reasoning; cited for no claim | A game-theoretic derivation of quantity implicatures as rational behaviour, covering "various epistemic varieties" and free choice | **Not needed.** The outline says nothing of game-theoretic models. It would become relevant only as a source for a pragmatic derivation of the ignorance inference, and the held sources cover that |
+| Chierchia (2017) | Five claims in the old §§1.1 and 1.4: the two inferences; selection among logical forms; the preference for parses that add information; the conditional example; weakening licensed for coherence | A review of the debate between the pragmatic and the grammatical approach, concluding that conceptual and empirical reasons favour the grammatical one | **Nothing is owed to it as the outline stands.** Each of the five is in Chierchia et al. (2012), held, and §§1.1 and 1.4 cite that chapter with pages. One of the five, the conditional, has lost its citation altogether (BL-19a) |
+
+Goodman and Stuhlmüller (2013), listed with these at §18.1, is cited since BL-16g.
+
+**Chierchia (2017) against the earlier work.** This cannot be answered from an abstract. What can be said:
+the article is a review, its stated conclusion is the 2012 chapter's, and its keywords, by the search
+record, are alternatives, exhaustification, free choice, maxim of quantity, *only* and scalarity. The 2012
+chapter already gives the arguments from implicatures embedded under downward-entailing and non-monotonic
+operators (§2), Hurford's constraint (§3), obligatory and context-blind implicatures (§§4.1–4.2), the
+intervention of scalar items in the licensing of negative polarity items (§4.3) and free choice (§4.4),
+and the Strongest Meaning Hypothesis (p. 2327). Whether the review adds an argument to these, or revises
+one, needs its text (Q129).
+
+**The ignorance inference.**
+
+- *What it is, from the held sources.* The Gricean reasoning yields, for a stronger alternative \(\psi\),
+  only that the speaker is not certain of it, \(\neg K\psi\): Sauerland's primary implicature (2004, p. 383).
+  The strong inference \(K\neg\psi\) needs the further assumption that the speaker is opinionated,
+  \(K\psi\vee K\neg\psi\) (p. 384). Where the strong inference would contradict the assertion and the
+  primary implicatures, it is not drawn, and what is left is that the speaker holds both \(\psi\) and its
+  negation possible. Disjunction is the standard case: from *A or B*, \(\neg KA\) and \(\neg KB\), hence
+  \(PA\) and \(PB\) (p. 384); "the speaker neither knows whether Harry is in Antwerp nor whether he is in
+  Brussels" (Geurts, 2010, p. 15). Symmetric alternatives give the same result: with both *all* and *some
+  but not all* in the set, a hearer can conclude only that the speaker is ignorant (Katzir, 2007, pp.
+  673–674; Chierchia et al., 2012, p. 2301). Levinson's clausal implicature, "there may or may not be life
+  on Mars" (2000, p. 36), is of this kind.
+- *Where the outline already touches it.* §1.1 says that the weak inference is "compatible with the
+  speaker's ignorance" and does not say what an ignorance inference is. §1.6 item 1 states the symmetry
+  problem as leaving a hearer able to infer "only that the speaker is ignorant of both".
+- *Is it relevant?* Yes, in one way and not in another.
+  - *Not as an explanandum.* An ignorance inference is a belief about the speaker's epistemic state. The
+    paper's explanandum is where the listener's belief about the world settles (§1.0), and the
+    architecture has no state for what the speaker knows: its states are the situation field and the
+    utility coordinates, and "no speaker is modelled within a trial" (§4.2.1). The quantifiers and the
+    adjectives of §4 are also not where the inference is characteristic; disjunction is, and the
+    connectives are outside the architecture (§5.3.4).
+  - *As a boundary.* Because nothing represents the speaker's knowledge, the architecture cannot
+    distinguish the weak inference from the strong one, cannot yield an ignorance inference, and cannot
+    follow the finding that the implicature depends on what the speaker knows (Goodman & Stuhlmüller, 2013,
+    as §1.2 reports). The outline nowhere says so. §6.5 lists what the architecture does not learn and
+    does not model, and this belongs there.
+- *One resemblance not to be drawn on.* §5.2.6 says that denying *not all* leaves *all* neither excluded
+  nor affirmed. That is a state of the listener's resolution, not an attribution of ignorance to the
+  speaker, and the paper should not call it an ignorance inference.
+- *Recommendation.* Mention it twice, briefly: define it in §1.1 where the two inferences are
+  distinguished (IG-1), and state the boundary in §6.5 (IG-2). No more than that.
+
+**Proposed edits.** Anchors checked against the outline at 08aa35e.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-19a | §1.4.1, the conditional (a citation it lacks) | Context can nevertheless force a locally exhaustified interpretation when the unexhaustified interpretation is contradictory.[^local] | Context can nevertheless force a locally exhaustified interpretation when the unexhaustified interpretation is contradictory (Chierchia et al., 2012, pp. 2306–2307, their (19)–(22); pp. 2326–2327 for strength under a downward-entailing operator).[^local] |
+| BL-19b | §2.2 step 3 (Bogacz & Gurney, restored) | The exact posterior requires the normalizing integral \(p(u)\), which is what makes exact inference hard. | The exact posterior requires the normalizing integral \(p(u)\), which is what makes exact inference hard. For a discrete distribution, circuits in the basal ganglia have been proposed to compute the normalization (Bogacz & Gurney, 2007, as reported by Bogacz, 2017, §2.1). |
+| BL-19c | §6.5, the open read-out question | - Computing \(q\) requires a global sum. | - Computing \(q\) requires a global sum, over a discrete set (cf. §2.2, step 3). |
+| BL-19d | §2.4, circuit-level proposals (Lewis & Bastiaansen, restored) | and the distance between theory and implementation remains (Spratling, 2013). | and the distance between theory and implementation remains (Spratling, 2013). For language, a predictive-coding account has been proposed of the beta and gamma oscillations observed during sentence-level comprehension (Lewis & Bastiaansen, 2015) **[verify]**. |
+| IG-1 | §1.1, the two inferences | which is compatible with the speaker's ignorance. | which is compatible with the speaker's ignorance. Where the strong inference is not available, what remains is an ignorance inference, that the speaker is certain neither of the alternative nor of its negation, as with each disjunct of *p or q* (Sauerland, 2004, pp. 383–384; Geurts, 2010, p. 15). |
+| IG-2 | §6.5, architectural limits, a new entry | - The inventory has no context threshold, so the relative class is not modelled (§4.2.1). | - The inventory has no context threshold, so the relative class is not modelled (§4.2.1). ⏎ - The architecture represents no state of the speaker's knowledge: its states are the situation field and the utility coordinates (§3.2). It therefore does not distinguish the weak inference from the strong one, yields no ignorance inference, and cannot follow the dependence of the implicature on what the speaker knows (§§1.1–1.2). |
+
+**The reference list, if the edits are applied.** Bogacz and Gurney (2007) and Lewis and Bastiaansen (2015)
+are cited again. Franke (2011) leaves the list. Chierchia (2017) leaves it too unless the user supplies the
+article and something in it is used.
+
+**Questions.**
+
+- **Q129.** Will the user supply Chierchia (2017), *Annual Review of Linguistics, 3*, 245–264, so that the
+  comparison with the earlier work can be made? Until then the question stands unanswered.
+- **Q130.** Are BL-19a to BL-19d applied, and are Franke (2011) and, pending Q129, Chierchia (2017) removed
+  from the list?
+- **Q131.** Are IG-1 and IG-2 applied?
