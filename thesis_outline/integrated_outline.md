@@ -7,13 +7,13 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 | Part | Outline now | Share | Target |
 |---|---:|---:|---:|
 | Section 0. Introduction | 830 words | 2.5% | 510 words |
-| Section 1. Scalar resolution and the limits of the existing division | 7,088 words | 21.7% | 4,340 words |
-| Section 2. Predictive coding under the free-energy principle | 3,343 words | 10.2% | 2,050 words |
+| Section 1. Scalar resolution and the limits of the existing division | 7,088 words | 21.6% | 4,330 words |
+| Section 2. Predictive coding under the free-energy principle | 3,343 words | 10.2% | 2,040 words |
 | Section 3. Proposed architecture | 4,805 words | 14.7% | 2,940 words |
-| Section 4. Evaluation | 7,757 words | 23.7% | 4,740 words |
-| Section 5. Conjectures regarding an additional level | 5,971 words | 18.3% | 3,660 words |
-| Section 6. Limitations and conclusion | 2,869 words | 8.8% | 1,760 words |
-| **Total** | **32,663 words** | **100%** | **20,000 words** |
+| Section 4. Evaluation | 7,781 words | 23.8% | 4,750 words |
+| Section 5. Conjectures regarding an additional level | 6,025 words | 18.4% | 3,680 words |
+| Section 6. Limitations and conclusion | 2,869 words | 8.8% | 1,750 words |
+| **Total** | **32,741 words** | **100%** | **20,000 words** |
 
 *Outline metadata, not part of the paper. Re-derived on 2026-10-02 (`revision 2.md` §18.4; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 61 per cent of the outline's present length.*
 
@@ -601,7 +601,7 @@ The claims bear on what human scalar processing need not contain to produce an e
   - Everything in this section is conditional on stipulations (a) to (c) about how the elicited data are interpreted.
 - **The exposure ensemble.** Each entry is paired with its kernel, \(\{\chi,\ker\chi\}\), as §3.4 stipulates for any entry (nb appdx. D §1). For \(\chi_{\textit{some}}\) the kernel is \(\chi_{\textit{no}}\); for \(\chi_{\textit{all}}\) it is a field that no utterance of the inventory names. The ensemble is the inventory's, not the experiment's: in Xiang et al.'s design no participant saw both adjectives of an image set (§1.7.4). For the two absolute classes, the antonym paired with each item in the experiment coincides with that kernel. This is a consequence of one \(\theta_L\) fixing both endpoints, not a general claim about antonymy (nb appdx. F §2).
 - **The antonym relation.**
-  - What the architecture predicts: at every \(n\) of the ladder, \(\chi_{\textit{some}}\) is the reflection \(s\mapsto1-s\) of \(\ker\chi_{\textit{all}}\), node for node. On one physical scale, a minimum adjective's truth region is therefore exactly its maximum antonym's excluded region, and every degree falls in exactly one of the two. Read at the five positions of R1, the truth values of a maximum adjective and its minimum antonym sum to 1 at every position. The prediction is apparent without simulation. Both full and empty are maximum-standard, so for that pair the architecture predicts contraries (§1.7.2): a sum of 1 at the two ends and 0 between (nb appdx. F §8).
+  - What the architecture predicts: at every \(n\) of the ladder, \(\chi_{\textit{some}}\) is the reflection \(s\mapsto1-s\) of \(\ker\chi_{\textit{all}}\), node for node. On one physical scale, a minimum adjective's truth region is therefore exactly its maximum antonym's excluded region, and every degree falls in exactly one of the two. The two regions are complementary; in the terms of §1.7.2 the pair are contradictories, as *all* and *not all* are. Read at the five positions of R1, the truth values of a maximum adjective and its minimum antonym sum to 1 at every position. The prediction is apparent without simulation. Both full and empty are maximum-standard, so for that pair the architecture predicts contraries, as *all* and *no* are: a sum of 1 at the two ends and 0 between (nb appdx. F §8).
   - Experiment 2 contradicts it. Mean truth judgements, read as the truth value of the image's cell (a linking stipulation), sum to 1.01 at the shared endpoint but fall below 1 beneath it. In the maximum adjective's orientation, positions 1 to 4 sum to 0.93, 0.87, 0.84 and 0.80 under shapes, and 0.96, 0.76, 0.63 and 0.56 under artefacts. Images there are judged neither: at position 4 under artefacts, the maximum adjective is judged true at 0.10 and the minimum at 0.46. The gap comes from the minimum adjective, whose truth falls off toward the shared endpoint. The full–empty pairs are within 0.05 of their prediction except at position 4, where they sum to 0.18 (shapes) and 0.34 (artefacts) (nb appdx. F §8).
   - Whether each class's posterior follows its own truth judgements, and how a minimum adjective's judgements fare when read through its antonym, are reported in §4.2.6.
 
@@ -798,7 +798,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 ### 5.3.3 Conjecture III: antonyms share a scale without partitioning it
 
-- **Conjecture III.** A minimum adjective and its maximum antonym occupy the same scale without partitioning it: a partition of the scale rests on an entry and its kernel, \(\{\chi,\ker\chi\}\) (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3).
+- **Conjecture III.** A minimum adjective and its maximum antonym occupy the same scale without partitioning it: a partition of the scale rests on an entry and its kernel, \(\{\chi,\ker\chi\}\) (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3).[^regions]
 - **What it denies.** In the present architecture an antonym pair partitions the scale, because one \(\theta_L\) fixes both endpoints (§5.1.3).
 - **What it follows.** Experiment 2's truth judgements leave some images judged neither (§4.2.1). The conjecture follows that observation and is not tested by it.
 - **What it does not depend on.** Whether two entries partition a scale needs only the scale as a set of degrees (§5.1.1). The conjecture is therefore independent of which identity of the scale is chosen.
@@ -837,6 +837,8 @@ The claims bear on what human scalar processing need not contain to produce an e
      - whether the derived dynamics are what Vickers (1989) proposes about affirmability, that is, whether §5.1's two candidates are essentially one solution; and
   8. for Conjecture IV, the points listed with it (§5.3.4).
 - The alternatives level is therefore a specification with a proposed design, not an implemented result. No evaluation result depends on it.
+
+[^regions]: The conjecture is stated of truth regions and does not call the pair contraries: contraries can both be false (§1.7.2), and whether a degree that neither adjective is true of is one of which both are false, or one of which neither can be affirmed, is where the two candidates of §5.1 differ.
 
 [^countmeasure]: A precedent for a difference of this kind is Chierchia's (2010) contrast between counting, which requires stable atoms, and measuring, which does not (§1.8). The comparison takes a quantifier to count atoms and an adjective to measure a degree, which is this paper's reading. Chierchia's claim concerns which nouns combine with numerals, not which quantifiers are lexicalized, and he does not discuss the O corner.
 
