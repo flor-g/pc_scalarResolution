@@ -1523,6 +1523,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-135 | 2026-10-01 | The user: "can you review the indicative word allocation and update it?" The table is re-derived, one row per section: the outline's present words (30,751), each section's share, and a target that applies the share to the previous total of 11,045. The previous targets predate revision 2 and total 36 per cent of the outline's length. The total itself is left to the user (Q111) | §17.54 |
 | R2-136 | 2026-10-01 | The user: "its unlikely that we can fit all these content into a 10000ish words paper. So let's aim at 20000 words for now." Q111 answered for now: the allocation is each section's share applied to 20,000 words (530, 3,400, 1,830, 3,100, 5,140, 4,310, 1,690). §0, item 3 declares the appendix acronym with the file's name | §17.55 |
 | R2-137 | 2026-10-01 | The user: "now verify the citations that need to be verified." 61 marks on 56 works checked against each work's registration record and its own text. 31 works verified: 33 marks removed, 31 entries added. 25 works keep 28 marks: 22 whose text could not be read, and three findings awaiting a ruling (Franke et al., 2016, concludes the reverse of what it is cited for; Spohn's 1988 term; Bruineberg et al., 2022) | §17.56 |
+| R2-138 | 2026-10-01 | The user supplied the sources of §1.4 except Stalnaker (1978). Kratzer (1981, pp. 47–48) and Spohn (1988, p. 115) verified and applied; Spohn's term is "ordinal conditional functions". The Yalcin file is "Bayesian expressivism" and carries the claim more exactly than the outline states it; Lassiter's chapter 4 does not concern the context; the Rizzi file is the 2001 handbook chapter (Q112, Q113 open) | §17.57 |
 
 ---
 
@@ -9319,3 +9320,73 @@ change, and statistics*, Vol. 2, Kluwer, pp. 105–134.
 **Files.** The fetching tool kept a copy of two open PDFs it was pointed at, the authors' copies of Katzir
 and Singh (2013) and of Franke et al. (2016). They are in the session's own cache, outside the repository,
 and nothing was added to `agent/literature/`. No other file was fetched.
+
+### 17.57 The sources of §1.4, read in the user's copies (the user, 2026-10-01)
+
+> I cannot obtain Stalnaker. But beside that, all literature for section 1.4 are added to the folder. Verify them.
+
+**Ruling (R2-138).** The five files added to `agent/literature/` are read against the sentences of §1.4 that
+cite them. Two citations are verified and applied (commit 2c3f423). Two files are not the works the
+outline names, and one chapter does not carry the claim it is cited for; those three wait for the user
+(Q112, Q113). Stalnaker (1978) keeps its mark.
+
+**What each file is.**
+
+| File | The work it holds | Pages |
+|---|---|---|
+| `Kratzer_1981.pdf` | Kratzer, "The notional category of modality", in Eikmeyer & Rieser (Eds.), *Words, worlds, and contexts* | 38–74, the whole chapter |
+| `Spohn_1988.pdf` | Harper & Skyrms (Eds.), *Causation in decision, belief change, and statistics*, Vol. 2, the whole volume | Spohn's chapter is pp. 105–134 |
+| `Yalcin_2012_VIBayesianExpressivism.pdf` | Yalcin, "Bayesian expressivism", *Proceedings of the Aristotelian Society, 112*(2). **Not** "Context probabilism" (LNCS 7218, pp. 12–21), the work §17.56 took the outline's "Yalcin, 2012" to be | 123–160 |
+| `Lassiter_2017.pdf` | Lassiter, *Graded modality*, chapter 4, "Epistemic adjectives: *likely* and *probable*" | 80–122 |
+| `Rizzi_1990.pdf` | Rizzi, "Relativized minimality effects", in Baltin & Collins (Eds.), *The handbook of contemporary syntactic theory* (2001). **Not** the 1990 monograph | 89–110 |
+
+Each record is confirmed against the DOI's registration, as in §17.56.
+
+**Verified and applied.**
+- **Kratzer (1981).** A second conversational background "induces an ordering on the set of accessible
+  worlds, thereby functioning as ordering source", and a set of propositions can induce an ordering "on the
+  set of all possible worlds" (p. 47). The modal relations defined on a modal base and an ordering source
+  follow (pp. 47–48). No probability is assigned. The outline's "an ordering of worlds that assigns no
+  probabilities … as with Kratzer's (1981) ordering source" stands and gains its pages.
+- **Spohn (1988).** Definition 4 (p. 115) makes an ordinal conditional function "a function from W into the
+  class of ordinals", and Spohn adds: "an OCF is not only an ordering, but a grading of disbelief in
+  possible worlds". The chapter sets it against probability (pp. 105–106, 116). The word "ranking" does not
+  occur in the chapter; the volume has it only in other chapters. The outline's "ranking functions"
+  becomes "ordinal conditional functions", the chapter's own term (finding 2 of §17.56).
+- The sentence now reads: "as with Kratzer's (1981, pp. 47–48) ordering source or Spohn's (1988, p. 115)
+  ordinal conditional functions". Both entries are in the reference list.
+
+**Read, and waiting for the user.**
+1. **Yalcin (2012), as supplied, carries the claim, and more exactly than the outline states it.** His §IV
+   is headed "Context probabilism": "conversational states admit of probabilistic structural character … I
+   call this further commitment context probabilism. It is the view that the common ground admits of
+   probabilistic landscaping" (p. 135). The elementary picture has the common ground "modelled merely as a
+   set of propositions" (p. 131). His model represents a conversational state by sets of probability
+   spaces, each with a domain of worlds, an algebra and a measure, and he calls it "a fairly conservative
+   extension of the Stalnakerian picture" (pp. 135–137). The outline says such treatments "take the context
+   to be a measure rather than a set". In Yalcin's model the set stays, as the domain, and structure is
+   added to it.
+2. **Lassiter (2017), chapter 4, does not concern the context.** It argues that the scales of *likely* and
+   *probable* are fully closed ratio scales and therefore equivalent to a finitely additive probability
+   measure over propositions (pp. 86–87, 121). "Common ground" and "information state" do not occur in the
+   chapter. It supports a claim about the scale of two adjectives, not the claim it is cited for.
+3. **Rizzi, as supplied, carries the claim in its first paragraph.** "[T]he core of syntactic processes is
+   inherently local, in that such processes are bound to apply within limited structural domains. The
+   search for the relevant locality principles is one of the central topics of generative grammar" (p. 89).
+   That is the 2001 chapter, which presents the principle "as in Rizzi (1990)". The 1990 monograph was not
+   read.
+
+**Questions.**
+- **Q112.** For the sentence of §1.4 on context and measure, the agent proposes: "probabilistic treatments
+  of context add probabilistic structure to the common ground: Yalcin (2012, pp. 131, 135–136) represents a
+  conversational state by sets of probability spaces, where the elementary picture has a set of
+  propositions." Lassiter (2017) is dropped from the sentence. The reference entry would be Yalcin, S.
+  (2012). Bayesian expressivism. *Proceedings of the Aristotelian Society, 112*(2), 123–160. Approve, or
+  reword?
+- **Q113.** Footnote `[^local]` cites "Rizzi, 1990". Cite the chapter that was read, "(e.g. Rizzi, 2001,
+  p. 89)", or supply the 1990 monograph?
+
+**Status.** 26 marks stand, on 23 works. Stalnaker (1978) is among them: the user cannot obtain it. Its
+record is confirmed (§17.56) and its text is unread. Yalcin (2012) reports the view in passing: "we could
+follow Stalnaker (1978) and say that the characteristic effect of successful assertion is to update the
+common ground by adding to it a proposition" (p. 131). That is a report of the paper and not the paper.
