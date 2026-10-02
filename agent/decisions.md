@@ -2656,6 +2656,13 @@ same review found background §§2.2 and 2.4 and `appendix_E.ipynb` E.2 saying R
 did not impose locality; the tutorial (line 37) says their model fully satisfied it and Friston's
 (2005) did not. Corrected at all three sites.
 
+**CF1 resolved 2026-10-02** (the user, R2-150; `thesis_outline/revision 2.md` §17.69). Text cell 3 §7 now says
+that Eqs. (25) and (29) "are stated for his single-node example (§2.5)". The same check of the
+notebook's citations corrected five other attributions (Friston's variance minimum, as Bogacz reports
+it; Gazdar's scalar implicature, the strong one; Katzir (2007), not a grammatical account; Grice, who
+requires that an implicature be capable of being worked out; Danskin's theorem, which needs a compact
+set) and is recorded in §§17.66–17.69 there.
+
 ---
 
 ## E. Quantity trace register
