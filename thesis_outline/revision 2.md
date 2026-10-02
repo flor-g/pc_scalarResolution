@@ -1513,6 +1513,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-125 | 2026-10-01 | Conjecture I is taken from Chierchia (2010) and cites it where it is stated (S5-34). Of §17.43's candidates: (b) the counting precedent is a footnote to Conjecture IV's open point; (c) is not carried; (d) supervaluation is a footnote in §5.0 (S5-35) | §17.44 |
 | R2-126 | 2026-10-01 | Conjecture I's citation is worded "Atomicity here follows the definition by Chierchia (2010, pp. 120–122)"; §17.44's draft amended in place | §17.45 |
 | R2-127 | 2026-10-01 | The present Section 5 is broken into two sections. Section 5 keeps §§5.0–5.2. From *Realizability, halting, and plausibility* on, the subsections belong to Section 6: §§5.3–5.7 become §§6.1–6.5, and the Conclusion becomes §6.6, the last subsection of Section 6. The two section titles are open (Q107) | §17.46 |
+| R2-128 | 2026-10-01 | Section 5 is named "Conjectures regarding an additional level" and Section 6 "Limitations and conclusion" (Q107 closed). The subsections of Section 5 as drafted are too long and are to be reorganized; a structure is proposed in §17.47 and awaits the user (Q108–Q110) | §17.47 |
 
 ---
 
@@ -7916,6 +7917,147 @@ second-level heading, "## 6.6 Conclusion". No bullet's text is changed by the sp
   the scale-class comparison in §5.2 with Conjecture I. Section 6 holds what concerns the architecture as
   a whole: realizability, cost, what an algorithm specifies, limitations, predictions, and the conclusion.
 - Until the user rules, S5-36 is written with those two titles as placeholders.
+- *Ruled in §17.47 (R2-128):* "5. Conjectures regarding an additional level" and "6. Limitations and
+  conclusion". The proposal above is withdrawn, and S5-36 takes the ruled titles.
 
 **Status.** S5-36 touches only headings, three pointers and the metadata table. It does not depend on the
 text of §§5.0–5.2 and can be applied before it or with it, on the user's word. Nothing is applied.
+
+### 17.47 The two titles; Section 5's subsections to be reorganized (the user, 2026-10-01; a proposal, not applied)
+
+> Currently, the section 5 subsections are all too long. We should look at how to better organize the content in this section into subsections.
+> Section 5 should be named "Conjectures regarding an additional level"
+> Section 6 should be named "limitations and conclusion"
+
+**Ruling (R2-128).** Section 5 is "Conjectures regarding an additional level". Section 6 is "Limitations
+and conclusion". Q107 is closed, and S5-36 takes these titles. The subsections of Section 5 are to be
+reorganized; what follows is the agent's evaluation and proposal, on which the user has not ruled.
+
+**How long the drafted subsections are.** Words of outline text, counted in §17.26 and §17.8.
+
+| Drafted subsection | Words | Of which |
+|---|---:|---|
+| §5.0 Locating the asymmetry | 1,600, and 230 in two footnotes | twelve bullets under no sub-heading; the first candidate alone is 330 |
+| §5.1 Specification of an alternatives level | 3,810, and 110 in a footnote | design 740 · motivations 860 · Conjecture II 420 · Conjecture IV 590 · alternatives and Katzir 650 · what remains 370 · present gain 170 |
+| §5.2 Interpretation of the scale-class comparison | 760, about 820 with S5-34 | Conjecture I 210 · the rest 550 |
+
+For comparison, the subsections of Section 4 run from 150 to 780 words, apart from the two set-ups.
+
+**What is wrong beside the length.**
+- §5.0 does three things under one heading: it defines the scale and the flip, it makes the argument by
+  elimination, and it lists two candidates.
+- §5.1 does five: a design, its motivations, two conjectures, a comparison with Katzir, and a list of what
+  is not derived.
+- The section is now named for its conjectures, and they are stated in four different places: III inside
+  §5.0's first bullet, II and IV in the middle of §5.1, and I in §5.2.
+- 550 words of §5.2 are not about a conjecture or about an additional level. They interpret the comparison
+  of §4.2.
+
+**Proposed structure.** Three second-level subsections, each divided as §4.1 and §4.2 are, with a §5.0
+that states the four conjectures as §4.1.0 and §4.2.0 state the hypotheses. No bullet is cut. Each
+subsection is a set of the drafted bullets, moved whole, except where *New or changed text* says
+otherwise.
+
+| New | Title | Drafted bullets it holds | Words |
+|---|---|---|---:|
+| §5.0 | The conjectures | new: the four conjectures, one sentence each | 200 |
+| **§5.1** | **The asymmetry between zero and one** | | |
+| §5.1.1 | Zero, one, and a scale's identity | *Zero and one*; *What a scale's identity is* | 300 |
+| §5.1.2 | Two reversals and the flip | *Two reversals*; *The flip* | 205 |
+| §5.1.3 | Locating the asymmetry by elimination | *The architecture is symmetric under the flip*; *The argument*; *Which asymmetry* | 425 |
+| §5.1.4 | First candidate: truth and falsity are not interchangeable | *First candidate*, with `[^supervaluation]` | 330 |
+| §5.1.5 | Second candidate, and how the two relate | *Second candidate*; *How the candidates relate*; *What the data add*; *No position is taken* | 290 |
+| **§5.2** | **The additional level** | | |
+| §5.2.1 | The present gain | *Status of the present gain* | 170 |
+| §5.2.2 | Design: one opposition per level | *The design*; the four bullets on the log-odds coordinate; tilt and width | 325 |
+| §5.2.3 | The alternative as a cut | *Binarity: two examples* (*Mary came*, *Some*, *A third solution*, *Where the cut sits*) | 410 |
+| §5.2.4 | Motivations from the design: locality and complexity | *Locality*; *Complexity*, with `[^localcomplexity]` | 395 |
+| §5.2.5 | Motivations from the evaluation: the asymmetry and consistent strengthening | *The asymmetry between antonyms*; *Consistent strengthening* | 470 |
+| §5.2.6 | The four questions about alternatives, and the symmetry problem | the four answers; *The symmetry problem* | 385 |
+| §5.2.7 | Beside Katzir's structural alternatives | *Beside Katzir's structural alternatives* | 270 |
+| **§5.3** | **The four conjectures** | | |
+| §5.3.1 | Conjecture I: atomicity and lexical strength | §5.2's *Conjecture I* bullet, with S5-34 | 270 |
+| §5.3.2 | Conjecture II: the alternative cut and the scale classes | *Conjecture II*; *The cut as a state*; *What this connects*; *What is suspended*; *What it leaves open* | 425 |
+| §5.3.3 | Conjecture III: antonyms share a scale without partitioning it | gathered from §5.0, with `[^totalpartial]` | 200 |
+| §5.3.4 | Conjecture IV: the O corner | *The gap*; *What the corner is here*; *Conjecture IV*; *Beside Horn's account*; *What remains to be derived for it*, with `[^countmeasure]` | 590 |
+| **§5.4** | **What remains to be derived** | items 1 to 8, and the closing bullet | 375 |
+
+The longest subsection falls from 3,810 words to 590. Sixteen of the eighteen are under 430.
+
+**Why this order.**
+- §5.1 is the problem, §5.2 the proposal, §5.3 what is conjectured about it, and §5.4 what is owed.
+- The conjectures are gathered because the section is named for them. The cost is that §5.1 and §5.2 use
+  Conjecture III by name before §5.3.3 develops it (the architecture's partition, in §5.1.3; *bent* and
+  *straight*, in §5.2.7). §5.0 pays that cost: each conjecture is stated once at the head of the section.
+- Within §5.3 the conjectures keep their numbers. The order also follows what depends on what: IV uses
+  II's form and points to I.
+- *The present gain* opens §5.2 instead of closing it. It says what the present architecture has in place
+  of alternatives within a trial, which is what the level is proposed to add.
+- The motivations divide by their ground. Locality and complexity are properties of the design. The
+  asymmetry and consistent strengthening are findings of §4.2 and §4.1.
+
+**The alternative considered.** Keep each conjecture where its context is: III in §5.1.1, II after
+§5.2.3, IV after II, I last. That needs no §5.0 and moves no sentence. It leaves the conjectures spread
+over three subsections of a section named for them. The agent recommends the gathered structure.
+
+**New or changed text the proposal needs.** Everything else is a move.
+1. *§5.0*, new. Draft:
+
+> ## 5.0 The conjectures
+>
+> - This section states four conjectures. None is tested by the evaluations of Section 4. Each is stated with what it rests on and with what remains to be derived for it.
+> - **Conjecture I.** Predicates with unstable atomicity have weaker lexical strength (§5.3.1).
+> - **Conjecture II.** In its own ordering, an adjective of any class is true from a cut up to the top of its scale, and the classes differ in where the cut lies (§5.3.2).
+> - **Conjecture III.** An adjective and its antonym occupy the same scale without partitioning it (§5.3.3).
+> - **Conjecture IV.** An entry of the type of a quantifier requires a settled literal reading to be lexicalized, and an adjective does not; the O corner, *not all*, has no such reading (§5.3.4).
+> - Conjecture I concerns the lexical level of the present architecture. Conjecture III is denied by the present architecture, in which an antonym pair partitions the scale (§5.1.3). Conjectures II and IV are stated in terms of an additional level, the alternatives level, which §5.2 specifies and which is not implemented. §5.1 locates the asymmetry that this level is one way of resolving.
+
+2. *§5.3.3*, gathered. The statement of Conjecture III leaves *Zero and one*, with its footnote. The
+   sentence "Conjecture III is therefore independent of which identity is chosen" leaves *What a scale's
+   identity is*; the fact it rests on (a partition needs only the set) stays there. The subsection adds
+   two pointers and no claim: that the architecture's partition is what the conjecture denies (§5.1.3),
+   and that the gap in Experiment 2's truth judgements is what it follows (§4.2.1). Draft:
+
+> ### 5.3.3 Conjecture III: antonyms share a scale without partitioning it
+>
+> - **Conjecture III.** A minimum adjective and its maximum antonym occupy the same scale without partitioning it: a partition of the scale rests on an entry and its kernel, \(\{\chi,\ker\chi\}\) (§3.4), not on antonymy.[^totalpartial]
+> - **What it denies.** In the present architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints, not a property of antonymy (§5.1.3).
+> - **What it follows.** Experiment 2's truth judgements leave some images judged neither (§4.2.1). The conjecture follows that observation and is not tested by it.
+> - **What it does not depend on.** Whether two entries partition a scale needs only the scale as a set of degrees (§5.1.1). The conjecture is therefore independent of which identity of the scale is chosen.
+> - **What remains.** Either candidate of §5.1 gives a pair that does not partition the scale. Which one does, and with what width, is not derived (§5.4, item 7).
+
+3. *§5.1.1*, *Zero and one*: its last sentence becomes a pointer, "Whether such a pair partitions the
+   scale is the subject of Conjecture III (§5.3.3)."
+4. *Pointers inside the text.* "item 7 below", "the examples above", "conjectured above", "§5.0", "§5.1"
+   and "§5.2" are rewritten to the new numbers when the consolidated text is re-issued under the
+   structure the user approves. The same holds for the pointers into Section 5 from applied text: §1's
+   "(see §5.1, *Status of the present gain*)", §3.4's "the alternatives level of §5.1", and those S5-30
+   writes into §4.2.
+
+**Three questions.**
+- **Q108.** Is the gathered structure taken, or the alternative, or another?
+- **Q109.** Where do the 550 words of the present §5.2 that are not Conjecture I go: *The maximum class*,
+  *The minimum class*, *Semantic convention and scale structure*, *What limits the inference*? They
+  interpret §4.2 and belong under neither new title as it stands.
+  - *(a) Section 6, as its first subsection*, "Interpretation of the scale-class comparison", with
+    §§6.1–6.6 of §17.46 becoming §§6.2–6.7. Three of the four bullets say what the comparison does not
+    establish, which is what Section 6's new title names. The agent recommends this.
+  - *(b) §4.2.7.* Nearest to the data. It would undo the separation of measurement from discussion that
+    put this text in §5.2.
+  - *(c) A fifth subsection of Section 5.* It keeps the text where it is and sits least well under the
+    title.
+  - The sixth bullet, *The asymmetry between antonyms*, is a pointer to §§5.0–5.1 and goes with the rest,
+    repointed.
+- **Q110.** The section's title says "an additional level", and the text calls the level "the
+  alternatives level" throughout. The draft of §5.0 names both once ("an additional level, the
+  alternatives level"), and §5.2 is headed "The additional level". Should the text keep "alternatives
+  level", or change to the title's term?
+
+**Two remarks, not questions.**
+- Conjecture I is not about the additional level. It concerns \(n\) and \(\Lambda\), quantities of the
+  lexical level. §5.0's last bullet says so.
+- Section 6, "Limitations and conclusion", would hold a subsection headed "Limitations" (§6.4 of §17.46).
+  That heading is looked at when Section 6 is specified.
+
+**Status.** The titles are ruled. The structure is a proposal. §17.26 and §17.8 are not rewritten until
+the user rules on Q108 to Q110. Nothing is applied.
