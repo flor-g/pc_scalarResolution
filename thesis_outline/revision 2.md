@@ -1512,6 +1512,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-124 | 2026-10-01 | The pointer from Conjecture IV's open point to Conjecture I is kept. Chierchia (2010) is read for comparison; five points of comparison found, none specified (Q106) | §17.43 |
 | R2-125 | 2026-10-01 | Conjecture I is taken from Chierchia (2010) and cites it where it is stated (S5-34). Of §17.43's candidates: (b) the counting precedent is a footnote to Conjecture IV's open point; (c) is not carried; (d) supervaluation is a footnote in §5.0 (S5-35) | §17.44 |
 | R2-126 | 2026-10-01 | Conjecture I's citation is worded "Atomicity here follows the definition by Chierchia (2010, pp. 120–122)"; §17.44's draft amended in place | §17.45 |
+| R2-127 | 2026-10-01 | The present Section 5 is broken into two sections. Section 5 keeps §§5.0–5.2. From *Realizability, halting, and plausibility* on, the subsections belong to Section 6: §§5.3–5.7 become §§6.1–6.5, and the Conclusion becomes §6.6, the last subsection of Section 6. The two section titles are open (Q107) | §17.46 |
 
 ---
 
@@ -7832,3 +7833,89 @@ wording. "Its notion of atomicity is taken from Chierchia" is withdrawn.
 **One change beside it.** The draft's next sentence said "atomicity is \(n\), the number of atoms a
 predicate resolves". Beside a definition on which atomicity is a matter of which atoms are stable, that
 read as a second definition. It now says "the atoms a predicate resolves number \(n\)".
+
+### 17.46 Section 5 broken into two sections (the user, 2026-10-01; not applied)
+
+> Good. Now we want to break the current section 5 into two sections. Starting from the realizability subsection, the contents belong to section 6 instead. Then, the conclusion should be the last subsection of section 6.
+
+**Ruling (R2-127).** The present Section 5 is broken into two sections. Section 5 keeps §§5.0–5.2. From
+*Realizability, halting, and plausibility* on, the subsections belong to Section 6, and the Conclusion is
+the last subsection of Section 6.
+
+**The map.**
+
+| Present | After the split | Title |
+|---|---|---|
+| §5.0 (specified in §17.26, not applied) | §5.0 | Locating the asymmetry between zero and one by elimination |
+| §5.1 | §5.1 | Specification of an alternatives level |
+| §5.2 | §5.2 | Interpretation of the scale-class comparison |
+| §5.3 | §6.1 | Realizability, halting, and plausibility |
+| §5.4 | §6.2 | Cost in the dynamics |
+| §5.5 | §6.3 | What the algorithm specifies |
+| §5.6 | §6.4 | Limitations |
+| §5.7 | §6.5 | Predictions |
+| Section 6 | §6.6 | Conclusion |
+
+The unnumbered groups of the present §5.6 (*Numerical substrate*, *Architectural limits*, *Open read-out
+question*) keep their headings under §6.4. The Conclusion keeps its five numbered items under a
+second-level heading, "## 6.6 Conclusion". No bullet's text is changed by the split.
+
+**Task S5-36: the split, in the applied outline.** Each pattern below was counted in
+`integrated_outline.md` at commit 7f3c740 and occurs once.
+
+1. *Headings.* A rule and a new first-level heading for Section 6 are inserted before the present
+   "## 5.3 Realizability, halting, and plausibility". The five headings "## 5.3 …" to "## 5.7 …" become
+   "## 6.1 …" to "## 6.5 …". The rule before "# 6. Conclusion" is removed, and that heading becomes
+   "## 6.6 Conclusion".
+2. *Pointers in applied text.* Three sites point into the moved subsections.
+   - §0, item 3: "(see §5.5)" becomes "(see §6.3)".
+   - §3.6, the bullet on the mode: "(§5.6)" becomes "(§6.4)".
+   - §4.1.3, the specification check on the grid: "(§§3.2 and 5.6; …)" becomes "(§§3.2 and 6.4; …)".
+   - Every other pointer into Section 5 in the applied outline is to §5.1 or §5.2 and stands.
+3. *Word allocation table* (outline metadata). The two rows "Section 5. Discussion | 2,460 words" and
+   "Section 6. Conclusion | 350 words" no longer describe the sections that carry those names. They are
+   merged into one row, "Sections 5–6 | 2,810 words", and the total stays 11,045. The division between
+   the two sections is left to the re-derivation the table's note already promises (Q10).
+4. *Reference list.* Its scope paragraph says "Sections 3–6". That stands.
+
+**Consequences for what this round has specified and not applied.**
+- §17.26's text of §5.0 and §5.1, and §17.8's text of §5.2, contain no pointer into the moved subsections.
+  They are unchanged.
+- The tasks keep their identifiers. Their sites move as follows.
+
+| Task | Site as recorded | Site after the split |
+|---|---|---|
+| S5-3 | "verdict" in §§5.3 and 5.5 | §§6.1 and 6.3 |
+| S5-4 | "commitment 7" in §5.3 | §6.1 |
+| S5-5, S5-6, S5-7 | §5.6, *Numerical substrate* | §6.4, *Numerical substrate* |
+| T5-5 | §5.6 | §6.4 |
+| R3-T7 | §5.6's *m = 2* bullet | §6.4's *m = 2* bullet |
+| §17.8's carried note | §5.7's last bullet | §6.5's last bullet |
+| S5-8, S5-9 | §6 item 4; §6 | §6.6 item 4; §6.6 |
+| R3-T4 | §6 item 5 | §6.6 item 5 |
+| T6-1, T6-2, the §6 half of S4-e | §6 | §6.6 |
+
+- Earlier subsections of this file are not rewritten. They keep the numbers of their day, and this table
+  is the map. Where §17.36 says "§§5.3–5.7 and Section 6 are not yet specified", read "§§6.1–6.6".
+
+**Outside the outline.**
+- *`main.ipynb`.* No cell cites an outline subsection of Section 5 or 6 by number. The one "§5.1" in the
+  notebook is Bogacz's (2017). Nothing changes.
+- *`agent/decisions.md`.* Its header already carries two notes of this kind (OR9, CX7). A third is added
+  with the map above. The entries' own lines name `sections_3-6.md` with the numbers of their day and are
+  not rewritten.
+- *`agent/agent.md`.* No pointer into the moved subsections. Nothing changes.
+- *`thesis_outline/sections_3-6.md`.* It is the superseded source of the integrated outline and is not
+  touched.
+
+**Question (Q107): the two section titles.** The user's instruction gives no titles. "5. Discussion" and
+"6. Conclusion" no longer fit: Section 6 would hold five subsections that are not the conclusion.
+- *The agent's proposal.* "5. Discussion: the asymmetry and an alternatives level" and "6. General
+  discussion and conclusion". After the split, Section 5 holds what the two evaluations lead to: the
+  asymmetry located in §5.0, the level proposed in §5.1 with Conjectures II and IV, and the reading of
+  the scale-class comparison in §5.2 with Conjecture I. Section 6 holds what concerns the architecture as
+  a whole: realizability, cost, what an algorithm specifies, limitations, predictions, and the conclusion.
+- Until the user rules, S5-36 is written with those two titles as placeholders.
+
+**Status.** S5-36 touches only headings, three pointers and the metadata table. It does not depend on the
+text of §§5.0–5.2 and can be applied before it or with it, on the user's word. Nothing is applied.
