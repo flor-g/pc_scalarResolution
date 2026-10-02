@@ -1544,6 +1544,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-156 | 2026-10-02 | The user: "BL-14a, BL-14-b are approved. c is not needed. Can you survey the literature to see if there is anything relevant to BL-15a?" Q125 closed: BL-14a and BL-14b applied at 1624c90, BL-14c dropped. The survey finds an established literature on multidimensional adjectives (Sassoon, 2013; D'Ambrosio & Hedden, 2024) and one on conceptual spaces (Gärdenfors, 2000; Douven et al., 2013); none of it is held, and each claim is from an abstract. BL-15a is redrafted; two leads beyond it are listed as BL-21 and BL-22 (Q126) | §18.6 |
 | R2-157 | 2026-10-02 | The user: "BL-15a's discussion should be a footnote. For the text, just revise the stated limit so that it's not too wide. BL-21 and BL-22 are not needed." Q126 closed: §6.5 states the narrowed limit in one sentence and the discussion is footnote `multidim`, applied at bb56811; Sassoon (2013) enters the reference list and carries [verify]. BL-21 and BL-22 are closed, not pursued | §18.7 |
 | R2-158 | 2026-10-02 | The user asks for more on BL-18. The term *contraries* is used three times in the outline and never defined, beside two other vocabularies for the same distinction. A held source defines both terms and presents the square: Levinson (2000, pp. 64–70), who also reports the unlexicalized O corner across quantifiers, modals and connectives. Five edits proposed in §18.8; nothing is applied (Q127) | §18.8 |
+| R2-159 | 2026-10-02 | The user: "Q127: all approved. Then look at the undeclared change of vocab starting from 4.2.1 and see if the language should be aligned or that there are better reasons for keeping the current switch." BL-18a to BL-18e applied at a8f1587. The agent's finding on the vocabulary: keep both, and declare the correspondence once. The set vocabulary is the architecture's own and is neutral between the two candidates of §5.1, which the logical one is not. Three edits proposed in §18.9; nothing further is applied (Q128) | §18.9 |
 
 ---
 
@@ -10654,3 +10655,74 @@ BL-18a is the task. BL-18b adds Levinson's own version of the account. BL-18c sa
 vocabularies name one distinction. BL-18d and BL-18e are pointers. About 150 words are added to §1.7.2.
 
 **Question (Q127).** Which are applied? The agent recommends all five.
+
+### 18.9 BL-18 applied; the two vocabularies for an antonym pair (the user, 2026-10-02)
+
+> Q127: all approved. Then look at the undeclared change of vocab starting from 4.2.1 and see if the language should be aligned or that there are better reasons for keeping the current switch.
+
+**Rulings (R2-159).**
+
+- **Q127, closed.** BL-18a to BL-18e are applied to `integrated_outline.md` at commit a8f1587, with the
+  table of word allocation re-derived (Section 1 goes from 6,924 to 7,088 words, the outline to 32,663).
+  BL-18 is closed.
+- **The vocabulary** is examined below. Nothing is applied for it (Q128).
+
+**What the outline does.** Every use was listed from the outline at a8f1587.
+
+| Vocabulary | Terms | Where | Said of |
+|---|---|---|---|
+| Sets | truth region, excluded region, kernel, \(\{\chi,\ker\chi\}\), complementary, partition | §§3.4, 4.2.1, 4.2.4, 4.2.6, 5.0, 5.1.1, 5.1.3, 5.2.2, 5.3.3, 5.4, 6.1, 6.7 | Entries in general; a maximum adjective and its minimum antonym; Conjecture III |
+| Logic | contraries (contradictories only since BL-18) | §§4.2.1, 4.2.3, 5.1.5 | *Full* and *empty*, and nothing else |
+| Description | judged neither, belong to neither, the gap | §§4.2.1, 5.1.3, 5.1.5, 5.3.3 | Experiment 2's data; the two candidates |
+
+The switch is inside one bullet of §4.2.1. The architecture's prediction for a maximum adjective and its
+minimum antonym is given in sets ("every degree falls in exactly one of the two"), and its prediction for
+*full* and *empty*, two sentences on, in logic ("contraries"). The word "complementary" then appears in
+§4.2.4 without having been introduced.
+
+**Why the two should not be merged into the logical vocabulary.**
+
+1. *The set vocabulary is the architecture's own.* An entry is a region and its partner is its kernel
+   (§3.4). Conjecture III is stated in it, and its independence from the identity of the scale rests on
+   it: whether two entries partition a scale "needs only the scale as a set of degrees" (§§5.1.1, 5.3.3).
+2. *It is the adjective literature's word.* Rotstein and Winter say "complementary" (§1.7.3). The logical
+   terms belong to the literature on the square, which is about quantifiers (§1.7.2).
+3. *The logical vocabulary takes a side that the paper does not take.* Contraries "can both be False"
+   (Levinson, 2000, p. 64). To call a minimum adjective and its maximum antonym contraries is to say that
+   at an image judged neither, both adjectives are false. The second candidate of §5.1 grants that: the
+   degrees between two separate cuts belong to neither adjective, and it "changes nothing about truth
+   values" (§5.1.5). The first does not: there a statement that is not false is not thereby affirmed, and
+   the boundary is where neither adjective can be affirmed (§5.1.4). The paper takes no position between
+   the candidates, and "does not partition the scale", "not complementary" and "judged neither" let it
+   keep none. This is the substantive reason.
+4. *A clash of words.* The outline says that Experiment 2 "contradicts" the prediction (§§4.2.1, 4.2.4, 6.1,
+   6.7). "Experiment 2 contradicts the contradictories the architecture predicts" would not read.
+
+**Why the logical vocabulary should stay where it is.** For *full* and *empty* the statement is a
+prediction of the architecture, which is Boolean: each entry excludes the middle of the scale, so both
+adjectives are false there. "Contraries" is then exact, and it names the relation in the square: *full*
+takes \(\chi_{\textit{all}}\), and *empty*, maximum-standard in the reverse orientation, keeps the cell
+that *no* keeps, so the pair stand as *all* and *no* do, at the A and E corners. On the same reading the
+predicted relation of a maximum adjective to its minimum antonym is that of *all* to *not all*, the A and
+O corners, which are contradictories; §5.3.4 already says that a minimum adjective has the form of *not
+all*. The logical vocabulary therefore does work that the set vocabulary does not: it places the two
+antonym relations on the square that Conjecture IV is about.
+
+**The finding.** The switch should be kept and declared. Three edits do it:
+
+| | Site | Was | Now |
+|---|---|---|---|
+| V-1 | §4.2.1, the antonym relation | and every degree falls in exactly one of the two. Read at the five positions of R1, | and every degree falls in exactly one of the two. The two regions are complementary; in the terms of §1.7.2 the pair are contradictories, as *all* and *not all* are. Read at the five positions of R1, |
+| V-2 | §4.2.1, the antonym relation | so for that pair the architecture predicts contraries (§1.7.2): a sum of 1 at the two ends and 0 between | so for that pair the architecture predicts contraries, as *all* and *no* are: a sum of 1 at the two ends and 0 between |
+| V-3 | §5.3.3, Conjecture III | (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3). | (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3). The conjecture is stated of truth regions and does not call the pair contraries: contraries can both be false (§1.7.2), and whether a degree that neither adjective is true of is one of which both are false, or one of which neither can be affirmed, is where the two candidates of §5.1 differ. |
+
+V-1 introduces "complementary" where it is first needed and gives the logical name once. V-2 completes the
+parallel, and the pointer to §1.7.2 moves to V-1, which now comes first. V-3 says why Conjecture III keeps
+the set vocabulary. Anchors checked against the outline at a8f1587.
+
+**Two smaller collisions, noted and left.** "Partition" names two objects in §4.2.1: partition R1, the
+five cells of the position mapping, and the two regions of an antonym pair. R1 is always called by its
+name, so the two are not confused. "Contradictory" in §1.4.1 means self-contradictory; it stands far from
+§1.7.2 and is left.
+
+**Question (Q128).** Are V-1 to V-3 applied?
