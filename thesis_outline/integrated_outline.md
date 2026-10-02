@@ -6,16 +6,16 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 
 | Part | Outline now | Share | Target |
 |---|---:|---:|---:|
-| Section 0. Introduction | 830 words | 2.6% | 510 words |
-| Section 1. Scalar resolution and the limits of the existing division | 6,924 words | 21.3% | 4,260 words |
-| Section 2. Predictive coding under the free-energy principle | 3,343 words | 10.3% | 2,060 words |
-| Section 3. Proposed architecture | 4,805 words | 14.8% | 2,960 words |
-| Section 4. Evaluation | 7,756 words | 23.9% | 4,770 words |
-| Section 5. Conjectures regarding an additional level | 5,970 words | 18.4% | 3,670 words |
-| Section 6. Limitations and conclusion | 2,869 words | 8.8% | 1,770 words |
-| **Total** | **32,497 words** | **100%** | **20,000 words** |
+| Section 0. Introduction | 830 words | 2.5% | 510 words |
+| Section 1. Scalar resolution and the limits of the existing division | 7,088 words | 21.7% | 4,340 words |
+| Section 2. Predictive coding under the free-energy principle | 3,343 words | 10.2% | 2,050 words |
+| Section 3. Proposed architecture | 4,805 words | 14.7% | 2,940 words |
+| Section 4. Evaluation | 7,757 words | 23.7% | 4,740 words |
+| Section 5. Conjectures regarding an additional level | 5,971 words | 18.3% | 3,660 words |
+| Section 6. Limitations and conclusion | 2,869 words | 8.8% | 1,760 words |
+| **Total** | **32,663 words** | **100%** | **20,000 words** |
 
-*Outline metadata, not part of the paper. Re-derived on 2026-10-02 (`revision 2.md` §18.4; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 62 per cent of the outline's present length.*
+*Outline metadata, not part of the paper. Re-derived on 2026-10-02 (`revision 2.md` §18.4; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 61 per cent of the outline's present length.*
 
 ---
 
@@ -208,13 +208,14 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 ### 1.7.2 The square of opposition and its unlexicalized corner
 
-- Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013).
-- For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013).
+- The square of opposition is in essence a pair of scales, ⟨*all*, *some*⟩ and ⟨*none*, *not all*⟩, with the strong members at its A and E corners and the weak ones at I and O (Levinson, 2000, p. 65; his *none* is the *no* of this paper's inventory). Two statements are *contraries* if they cannot both be true and can both be false, and *contradictories* if they can neither both be true nor both be false (pp. 64–65). *All* and *none* are contraries; *all* and *not all* are contradictories, as are *none* and *some* (pp. 65–66). The modals and the connectives map onto the same square (pp. 66–67).
+- The O corner, *not all*, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013; Levinson, 2000, p. 69, reporting Horn, 1989). English has no *nall*, *nand* or *noth* beside *none*, *nor* and *neither*.
+- For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013). Levinson (2000, p. 70) gives the account in two steps: what a generalized implicature conveys is not lexicalized, and of two terms that carry the same load the positive one is taken as basic, negation being the more complex.
 
 ### 1.7.3 Degree semantics: standards, classes and antonym pairs
 
 - In degree semantics, a gradable predicate relates a degree to a threshold. Maximum-standard absolute adjectives have closed scales and conventional endpoint standards; relative adjectives have open scales and context-dependent thresholds (Kennedy, 2007). A maximum-standard adjective is true of what has the maximal degree of its property, and a minimum-standard adjective of what has a non-zero degree of it (Kennedy & McNally, 2005, p. 356; Xiang et al., 2022, §1.1).
-- Whether a pair of antonymous absolute adjectives divides its scale without remainder is disputed. Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
+- Whether a pair of antonymous absolute adjectives divides its scale without remainder is disputed: in the terms of §1.7.2, whether the pair are contradictories or contraries. Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
 
 ### 1.7.4 Xiang et al. (2022): materials, models and findings
 
@@ -600,7 +601,7 @@ The claims bear on what human scalar processing need not contain to produce an e
   - Everything in this section is conditional on stipulations (a) to (c) about how the elicited data are interpreted.
 - **The exposure ensemble.** Each entry is paired with its kernel, \(\{\chi,\ker\chi\}\), as §3.4 stipulates for any entry (nb appdx. D §1). For \(\chi_{\textit{some}}\) the kernel is \(\chi_{\textit{no}}\); for \(\chi_{\textit{all}}\) it is a field that no utterance of the inventory names. The ensemble is the inventory's, not the experiment's: in Xiang et al.'s design no participant saw both adjectives of an image set (§1.7.4). For the two absolute classes, the antonym paired with each item in the experiment coincides with that kernel. This is a consequence of one \(\theta_L\) fixing both endpoints, not a general claim about antonymy (nb appdx. F §2).
 - **The antonym relation.**
-  - What the architecture predicts: at every \(n\) of the ladder, \(\chi_{\textit{some}}\) is the reflection \(s\mapsto1-s\) of \(\ker\chi_{\textit{all}}\), node for node. On one physical scale, a minimum adjective's truth region is therefore exactly its maximum antonym's excluded region, and every degree falls in exactly one of the two. Read at the five positions of R1, the truth values of a maximum adjective and its minimum antonym sum to 1 at every position. The prediction is apparent without simulation. Both full and empty are maximum-standard, so for that pair the architecture predicts contraries: a sum of 1 at the two ends and 0 between (nb appdx. F §8).
+  - What the architecture predicts: at every \(n\) of the ladder, \(\chi_{\textit{some}}\) is the reflection \(s\mapsto1-s\) of \(\ker\chi_{\textit{all}}\), node for node. On one physical scale, a minimum adjective's truth region is therefore exactly its maximum antonym's excluded region, and every degree falls in exactly one of the two. Read at the five positions of R1, the truth values of a maximum adjective and its minimum antonym sum to 1 at every position. The prediction is apparent without simulation. Both full and empty are maximum-standard, so for that pair the architecture predicts contraries (§1.7.2): a sum of 1 at the two ends and 0 between (nb appdx. F §8).
   - Experiment 2 contradicts it. Mean truth judgements, read as the truth value of the image's cell (a linking stipulation), sum to 1.01 at the shared endpoint but fall below 1 beneath it. In the maximum adjective's orientation, positions 1 to 4 sum to 0.93, 0.87, 0.84 and 0.80 under shapes, and 0.96, 0.76, 0.63 and 0.56 under artefacts. Images there are judged neither: at position 4 under artefacts, the maximum adjective is judged true at 0.10 and the minimum at 0.46. The gap comes from the minimum adjective, whose truth falls off toward the shared endpoint. The full–empty pairs are within 0.05 of their prediction except at position 4, where they sum to 0.18 (shapes) and 0.34 (artefacts) (nb appdx. F §8).
   - Whether each class's posterior follows its own truth judgements, and how a minimum adjective's judgements fare when read through its antonym, are reported in §4.2.6.
 
@@ -815,7 +816,7 @@ The claims bear on what human scalar processing need not contain to produce an e
   - What it is for an entry to be lexicalized is not specified. In the present architecture the inventory is stipulated and the lexical level is clamped (§3.3), so nothing in it says which entries a lexicon holds. The conjecture needs an account of how an entry is acquired, in which a quantifier whose literal reading cannot be settled fails to be acquired.
   - The conjecture needs a criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.1.1 takes zero to be the absence of the substance the scale measures; what fixes the substance is not specified.
   - It is not explained why the complex form *not all* is available while a single word is not.
-  - It is open whether the conjecture carries over to the connectives and the modal verbs, which have the same gap and are not scales of degrees in the architecture.
+  - It is open whether the conjecture carries over to the connectives and the modal verbs, which have the same gap (§1.7.2) and are not scales of degrees in the architecture.
 
 ## 5.4 What remains to be derived
 
