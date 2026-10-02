@@ -1519,6 +1519,8 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-131 | 2026-10-01 | The user: "apply the section 4 changes and reference-list entries first." Applied at commit e281ddc: S5-30 with S5-34's clause, Section 4's pointers into Sections 5–6, and four reference-list entries. Sections 5 and 6, S5-25, S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.50 |
 | R2-132 | 2026-10-01 | The user: "Update the setion 2 and 3.2 things." S5-25 applied at commit 18a7bd0: §2's row cites Kennedy and McNally (2005, pp. 351, 354) and §3.2 cites (2005, p. 354), both without the mark | §17.51 |
 | R2-133 | 2026-10-01 | The user: "now go ahead with the Section 5 and 6 text with its headings and remaining pointers", in academic English, complete sentences, concise and without redundancy. §17.48's and §17.49's text applied after a language pass of 49 listed edits, none changing a claim; S5-36's headings, seven pointers in Sections 0–3, R3-T7's pointers and the word table applied (commit 70c030d). S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.52 |
+| R2-134 | 2026-10-01 | The user: "Now apply the four items left"; the notebook carries different information than the paper, its conjectures are pointers to the paper, and it holds implementation specifications and mathematical details the paper leaves out. S5-10, S5-37 and the thesis's half of S4-e applied to the outline; the notebook's prose applied with S5-32 and S5-34 revised under the rule (appendix F no longer states a conjecture) | §17.53 |
+| R2-135 | 2026-10-01 | The user: "can you review the indicative word allocation and update it?" The table is re-derived, one row per section: the outline's present words (30,751), each section's share, and a target that applies the share to the previous total of 11,045. The previous targets predate revision 2 and total 36 per cent of the outline's length. The total itself is left to the user (Q111) | §17.54 |
 
 ---
 
@@ -8823,3 +8825,339 @@ says "what the data also suggest".
 **Still marked [verify] in the applied text.** Katzir and Singh (2013), twice in §5.3.4, and the eight
 citations of `[^localcomplexity]`. None of the nine works is in the reference list, as `agent.md`
 requires until each is checked against its source.
+
+### 17.53 The four items left: three sites in the outline, and the notebook's prose (the user, 2026-10-01)
+
+> Now apply the four items left. Remember that the notebook text needs to carry different information than the paper. The conjectures in the notebook should be pointers to the paper. The notebook focuses on implementation specifications and mathematical details that the paper leaves out.
+
+**Rulings (R2-134).**
+- The four items of §17.52's *Not applied* are applied: S5-10, S5-37, the thesis's half of S4-e, and the
+  notebook's prose.
+- **The notebook and the paper carry different information.** The notebook holds implementation
+  specifications and the mathematical details the paper leaves out. A conjecture is stated in the paper;
+  in the notebook it is a pointer to the paper.
+
+**What the second ruling changes in S5-32 and S5-34.** Both were specified before it and kept a
+statement of Conjecture I in appendix F §1.
+- *S5-32* kept "Conjecture I's paragraph" and renamed §1 "Conjecture I and the class-to-entry map". The
+  paragraph is now removed and §1 is "The class-to-entry map". What the paragraph said in the model's
+  quantities (atomicity is \(n\), lexical strength is \(\Lambda\)) is an implementation fact and moves into
+  the paragraph on why both are fitted. The appendix's title no longer says "two conjectures".
+- *S5-32* gave the map's ground in the notebook ("A maximum-standard adjective is true of what has the
+  maximal degree of its property …"). The ground is the paper's (§4.2.1, with its citation). The notebook
+  states the stipulation and Eq. (F1) and points to §4.2.1.
+- *S5-34* added "Atomicity here follows the definition by Chierchia (2010)" to the Conjecture I paragraph.
+  With the paragraph gone, the citation goes where the notebook itself uses the notion: §2 says that
+  for gradable adjectives \(n\) "is unstable". The References cell gains the entry, as specified.
+
+**How the notebook points to the paper.** Inside a notebook cell "§2" means a section of that cell, so
+every pointer to the paper names it: "the accompanying paper (§5.3.1)". Two cells already used that
+phrase. Three other sites called the paper "the dissertation" or "the background outline", each in a
+sentence that hands the alternatives level to the paper; they take the same phrase and a section
+number. One of the three is a comment in Code Cell 2 (cell 7). No executable line changes.
+
+**The outline, three sites.**
+- *§0, item 3 (S5-10).* "(see §§3.5 and 4.2.4; nb appdx. C" becomes "(see §§3.5 and 4.2.5; nb appdx. C"
+- *§0, Thesis (S4-e).* "The departure is stated, not repaired." becomes "The departure is stated, not repaired. The implicature result is conditional on the stipulated grid half-width (§4.1.0)."
+- *§3.4 (S5-37).* "One opposition per level, \(m=1\) at each, would remove the departure (§5.2.4)." becomes "One opposition per level, with one utility dimension, \(m=1\), would remove the departure (§5.2.4)."
+
+**The notebook, seventeen edits.** Each pattern was counted once in its cell before anything was written.
+
+1. *ToC, Appendix F's row* (cell 0).
+   - Was:
+
+     > [**Appendix F.** Two conjectures about scale class, against Xiang et al. (2022)](#appf)
+
+   - Now:
+
+     > [**Appendix F.** The scale-class comparison with Xiang et al. (2022)](#appf)
+
+2. *ToC, Appendix F §1's row* (cell 0).
+   - Was:
+
+     > [1. The two conjectures](#appf-1)
+
+   - Now:
+
+     > [1. The class-to-entry map](#appf-1)
+
+3. *Text cell 4, the cost paragraph* (cell 6).
+   - Was:
+
+     > it is left where it
+     > is posed, in the background outline, and not pursued in this notebook.
+
+   - Now:
+
+     > it is left where it
+     > is posed, in the accompanying paper (§6.2), and not pursued in this notebook.
+
+4. *Code Cell 2, one comment* (cell 7).
+   - Was:
+
+     > # is the complexity issue raised in the background outline about a hypothesized
+     > # alternative representation level. That level is not implemented here, so this cell
+     > # measures and does not argue; see the outline for the discussion.
+
+   - Now:
+
+     > # is the plausibility cost the accompanying paper raises about a proposed alternatives
+     > # level (its Sec. 6.2). That level is not implemented here, so this cell measures and
+     > # does not argue; see the paper for the discussion.
+
+5. *Appendix A, on Eq. (A4)* (cell 14).
+   - Was:
+
+     > under the alternatives level which the accompanying paper proposes on the grounds of
+     > the complexity it saves, each level
+
+   - Now:
+
+     > under the alternatives level which the accompanying paper proposes
+     > (§5.2.2), each level
+
+6. *Appendix B, the ensemble* (cell 16).
+   - Was:
+
+     > Under the alternatives level the dissertation proposes, each level holds
+
+   - Now:
+
+     > Under the alternatives level the accompanying paper proposes (§5.2.2), each level holds
+
+7. *Appendix B, The departure, stated (S5-37)* (cell 16).
+   - Was:
+
+     > What would remove it is one opposition per level, $m=1$ at
+     > each, which the accompanying paper proposes as its alternatives level; Appendix C
+
+   - Now:
+
+     > What would remove it is one opposition per level, with one
+     > utility dimension, $m=1$, which the accompanying paper proposes as its alternatives level (§5.2.2);
+     > Appendix C
+
+8. *Appendix F, title* (cell 22).
+   - Was:
+
+     > Appendix F: two conjectures about scale class, against Xiang et al. (2022)
+
+   - Now:
+
+     > Appendix F: the scale-class comparison with Xiang et al. (2022)
+
+9. *Appendix F, opening* (cell 22).
+   - Was:
+
+     > they do not. It states two conjectures, reports the comparison, and stops there. **Nothing below
+     > says what any mismatch is due to**, and the appendix takes no position on either conjecture: it
+     > neither adopts nor rejects them.
+
+   - Now:
+
+     > they do not. It states the class-to-entry map it runs, reports the comparison, and stops there.
+     > **Nothing below says what any mismatch is due to.** The two conjectures behind the set-up are stated
+     > in the accompanying paper (§§5.3.1–5.3.2) and not here, and this appendix neither adopts nor rejects
+     > them.
+
+10. *Appendix F, Why, and not merely that* (cell 22).
+   - Was:
+
+     > entry's endpoints. What Conjecture I is *about*, how stably a predicate fixes its resolution, is
+     > therefore not a quantity of any single run.
+
+   - Now:
+
+     > entry's endpoints. How stably a predicate fixes its resolution, which is what Conjecture I concerns
+     > (the accompanying paper, §5.3.1), is therefore not a quantity of any single run.
+
+11. *Appendix F §1, heading and the two conjecture paragraphs (S5-32)* (cell 22).
+   - Was:
+
+     > </a>1. The two conjectures
+     >
+     > **Conjecture I. Scalar expressions with unstable atomicity are associated with weaker lexical
+     > strength.** In the model's own quantities: atomicity is $n$, the count Eq. (A5) turns into a
+     > threshold, and lexical strength is $\Lambda$, the scalar of $g_y(\varphi_L)$ that Text cell 3 §2 already
+     > carries under that name. So Conjecture I makes $\Lambda$ a function of how stably the predicate fixes
+     > $n$, a dependency between two quantities this phase fixes independently.
+     >
+     > **Conjecture II. Open-scale adjectives behave like *some*; complete-scale adjectives behave like
+     > endpoint(s) + *some*.** In the model's own quantities, Conjecture II is a map from an adjective's
+     > scale class onto an entry of Eq. (A1), read in that adjective's own orientation:
+     >
+     >
+
+   - Now:
+
+     > </a>1. The class-to-entry map
+     >
+     > **The map is stipulated.** Each scale class is given an entry of Eq. (A1), read in that adjective's
+     > own orientation:
+     >
+     >
+
+12. *Appendix F §1, after Eq. (F1) (S5-32)* (cell 22).
+   - Was:
+
+     > \tag{F1}$$
+     >
+     > **The endpoint orientation is the architecture's scale structure.**
+
+   - Now:
+
+     > \tag{F1}$$
+     >
+     > The ground of the stipulation is given in the accompanying paper (§4.2.1). The relative class's
+     > entry is written for completeness and is not modelled (§2).
+     >
+     > **The endpoint orientation is the architecture's scale structure.**
+
+13. *Appendix F §1, n and Λ are fitted here* (cell 22).
+   - Was:
+
+     > Nothing else in this notebook is fitted.
+     > Conjecture I is a claim *about* $n$ and $\Lambda$, so a comparison that did not vary both could not bear
+     > on it at all. Code Cell F therefore sweeps both,
+
+   - Now:
+
+     > Nothing else in this notebook is fitted.
+     > Conjecture I (the accompanying paper, §5.3.1) is a claim about atomicity and lexical strength
+     > together. In the model's quantities atomicity is $n$, the count Eq. (A5) turns into a threshold, and
+     > lexical strength is $\Lambda$, the scalar of $g_y(\varphi_L)$ that Text cell 3 §2 carries under that
+     > name, so a comparison that did not vary both could not bear on it. Code Cell F therefore sweeps both,
+
+14. *Appendix F §2, n is swept, not set (S5-34)* (cell 22).
+   - Was:
+
+     > The five-point measurement does not fix
+     > it, and for gradable adjectives it is unstable. Whether
+
+   - Now:
+
+     > The five-point measurement does not fix
+     > it, and for gradable adjectives it is unstable, in the sense of Chierchia (2010) that the accompanying
+     > paper follows (§5.3.1). Whether
+
+15. *Appendix F §4 (S5-32)* (cell 22).
+   - Was:
+
+     > **The class-to-entry map of Eq. (F1) is the one the data show.** Each absolute class's measured
+     > profile is the profile of the entry Conjecture II assigns it:
+
+   - Now:
+
+     > **The class-to-entry map of Eq. (F1) is what the data also suggest.** Each absolute class's measured
+     > profile is the profile of the entry the map assigns it:
+
+16. *Appendix F §6, last sentence* (cell 22).
+   - Was:
+
+     > what the dissertation makes of them is said there, and not in this appendix.
+
+   - Now:
+
+     > what the accompanying paper makes of them is said there
+     > (§6.1), and not in this appendix.
+
+17. *References (S5-34)* (cell 26).
+   - Was:
+
+     > pp. 39–103). Oxford University Press.
+     >
+     > Chierchia, G., Fox, D., & Spector, B. (2012).
+
+   - Now:
+
+     > pp. 39–103). Oxford University Press.
+     >
+     > Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synthese, 174*, 99–149.
+     > https://doi.org/10.1007/s11229-009-9686-6
+     >
+     > Chierchia, G., Fox, D., & Spector, B. (2012).
+
+**What the notebook keeps.** Eq. (F1), the paragraph on the endpoint orientation, §2's account of what
+is instantiated, and every table and figure. No equation tag, anchor or cell is added or removed.
+
+**Procedure.** Checkpoint: the tree was clean at 360b35a. The edits are made on a scratch copy of
+`main.ipynb`, the copy is run once with `runnb.py` from the repository root, its outputs are compared
+with the stored ones, and it then replaces the original.
+
+**Applied.**
+- *The outline*, commit 007b52e: the three sites above.
+- *The notebook*, commit 69c05d8. The scratch copy ran once from the repository root: `RUNNER OK`, 0 error
+  outputs, 8 figures, 907 s. Of 1,975 lines of printed output, 1,967 are identical to the stored run and
+  the other 8 begin with `cost:` (wall clock). The 8 figures are byte-equal. 91 links of the table of
+  contents resolve, the 66 equation tags are the same set, and no citation of an equation dangles. In
+  Code Cell 2 three lines differ, all comments.
+- *`agent/composition guide.md`* gains Entry 10, the second ruling in the user's words, with its line in
+  the pass checklist. *`agent/agent.md`* §1's row for Appendix F is brought up to date.
+
+**Closed.** S5-10, S5-32, S5-34, S5-37 and the thesis's half of S4-e. Every task of round S5 that had a
+specified text is applied. Open and outside the round's text: S4-d, R2-90, S5-15, S5-16, S5-17, and the
+**[verify]** marks on Katzir and Singh (2013), Qing and Franke (2014) and the eight citations of
+`[^localcomplexity]`. `agent/decisions.md` receives the round's decisions and findings when the user
+closes the round.
+
+**One observation, nothing proposed.** §0, item 3 reads "nb appdx. C, hereafter nb appdx. C, §8". The
+declaration should name the file ("main.ipynb appendix C, hereafter nb appdx. C"). It is left as it is.
+
+### 17.54 The indicative word allocation, reviewed and re-derived (the user, 2026-10-01)
+
+> Meanwhile, can you review the indicative word allocation and update it?
+
+**Ruling (R2-135).** The table at the head of `integrated_outline.md` is reviewed and updated. This is the
+re-derivation Q10 deferred to the end of revision 2.
+
+**What the review found.**
+1. *The targets predate revision 2.* 4,235 words for the opening and background is
+   `background_sections.md`'s target, and 1,530, 2,470, 2,460 and 350 are `sections_3-6.md`'s. None was
+   changed in revision 2, while every section was.
+2. *The outline is now 2.8 times the total it allocates.* Its own text, headings and footnotes included
+   and the reference list excluded, is 30,751 words against a total of 11,045.
+3. *The parts did not grow alike.* Sections 0–2 hold 8,861 words against a target of 4,235 (2.1 times);
+   Section 3, 4,759 against 1,530 (3.1); Section 4, 7,907 against 2,470 (3.2); Sections 5–6, 9,224 against
+   2,810 (3.3). The old division therefore gives the background 38 per cent of the paper, where it is 29
+   per cent of the outline.
+4. *The rows no longer match the sections.* Section 0 had no row of its own, and Sections 5 and 6 were
+   merged into one row at R2-127 because their division was not yet known.
+5. *No limit is on record.* R8 of `revisions.md` has the background state only its own length and assume
+   no combined count, and the totals were built from what the sections had to carry. The paper's total
+   length is the user's to set.
+
+**The table, re-derived.** One row per section. *Outline now* is measured. *Share* is each section's part
+of the outline. *Target* applies the share to the previous total, the only total on record.
+
+| Part | Outline now | Share | Target at the previous total | Previous target |
+|---|---:|---:|---:|---:|
+| Section 0. Introduction | 817 | 2.7% | 290 | with Sections 1–2 |
+| Section 1. Scalar resolution and the limits of the existing division | 5,234 | 17.0% | 1,880 | with Section 2 |
+| Section 2. Predictive coding under the free-energy principle | 2,810 | 9.1% | 1,010 | 4,235 for Sections 0–2 |
+| Section 3. Proposed architecture | 4,759 | 15.5% | 1,710 | 1,530 |
+| Section 4. Evaluation | 7,907 | 25.7% | 2,840 | 2,470 |
+| Section 5. Conjectures regarding an additional level | 6,622 | 21.5% | 2,380 | with Section 6 |
+| Section 6. Limitations and conclusion | 2,602 | 8.5% | 935 | 2,810 for Sections 5–6 |
+| **Total** | **30,751** | **100%** | **11,045** | **11,045** |
+
+The outline's table carries the first four columns. The last is kept here. Applied at commit 363ac60.
+
+**How the words were counted.** Whitespace-separated tokens of each section of `integrated_outline.md`
+as it stands after commit 007b52e, from the section's heading to the next, with subheadings, footnotes,
+inline mathematics and pointers. Footnotes are 1,603 of the 30,751. An outline bullet is not a
+paragraph of the paper, and a pointer or a formula counts as words here, so the figures show what each
+section carries and are not a forecast of the paper's length.
+
+**What the re-derivation does and does not decide.**
+- It decides the division: each section's target is its share of the outline. Against the previous
+  division, Sections 0–2 go from 4,235 to 3,180, Section 3 from 1,530 to 1,710, Section 4 from 2,470 to
+  2,840, and Sections 5–6 from 2,810 to 3,315.
+- It does not decide the total. At 11,045 words the paper would be 36 per cent of the outline's length.
+  Either the total is raised or the outline's content is cut or moved to the appendices, and that is the
+  user's decision (Q111).
+- A share follows length, and length is not weight. Section 4's bullets are dense with figures that the
+  paper would set in tables, and Section 5 states at length what Section 0 calls conjectures. A division
+  by judgement would differ from this one.
+
+**Question (Q111).** What total should the allocation be derived for: the previous 11,045, a limit the
+programme sets, or the length the outline's content needs?

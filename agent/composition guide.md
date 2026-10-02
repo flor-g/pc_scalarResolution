@@ -3,7 +3,7 @@
 Working rules for prose in `main.ipynb` (text cells, appendices, and in-code comments), `thesis_outline/integrated_outline.md`, `thesis_outline/sections_3-6.md`, `thesis_outline/background_sections.md`, and the dissertation drafted from them. *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained. `integrated_outline.md` added 2026-09-27.)*
 
 The guide has two sections. **Section 1, General** (Entries 1–6), governs how any sentence is
-written. **Section 2, Dissertation content organization** (Entries 7–9), governs where content
+written. **Section 2, Dissertation content organization** (Entries 7–10), governs where content
 belongs in the dissertation and how a section refers to content it does not elaborate. Entry
 numbers run on across the two sections, so a citation such as "Entry 3b" written before
 2026-09-27 keeps its meaning. *(Sectioned 2026-09-27 at the user's instruction; the record is
@@ -234,6 +234,22 @@ appdx. B, Locality)*. (`appendix_E.ipynb`, once named by its file name, was reti
 
 ---
 
+## 10. The notebook and the paper carry different information
+
+*(Added 2026-10-01, the user's rule; `thesis_outline/revision 2.md` §17.53, R2-134.)* **The notebook
+text carries different information than the paper.** The notebook focuses on implementation
+specifications and the mathematical details that the paper leaves out. **A conjecture is stated in
+the paper; in the notebook it is a pointer to the paper.**
+
+- A pointer from the notebook to the paper names the paper: *the accompanying paper (§5.3.1)*. Inside
+  a notebook cell a bare "§2" means a section of that cell.
+- Where a stipulation rests on the literature, its ground and citation belong to the paper. The
+  notebook states the stipulation, in the model's quantities, and points.
+- What a conjecture amounts to in the model's quantities (which symbol, which equation, which cell
+  varies it) is an implementation fact and stays in the notebook.
+
+---
+
 ## Pass checklist
 
 Planning and moving content:
@@ -244,6 +260,8 @@ Planning and moving content:
 - [ ] Entry 9 — every reference to content not elaborated in the present subsection carries a
       pointer, and every pointer resolves; section references use "§"; notebook pointers use
       nbtc / nb appdx. after their declaration
+- [ ] Entry 10 — the notebook states no conjecture: each is a pointer to the accompanying paper;
+      the notebook holds the implementation and the mathematics the paper leaves out
 
 Drafting:
 
