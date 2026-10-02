@@ -1517,6 +1517,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-129 | 2026-10-01 | Q108: the gathered structure is taken (§5.0 the conjectures; §5.1 the problem; §5.2 the proposal; §5.3 the four conjectures; §5.4 what remains). Q109: the part of the old §5.2 that is not Conjecture I goes to Section 6 as its first subsection, so §§6.1–6.6 of R2-127 become §§6.2–6.7. Q110: §5.1 is "The problem of asymmetry between zero and one" and §5.2 is "The proposal: an additional level representing alternatives" | §17.48 |
 | R2-130 | 2026-10-01 | The user has nothing in particular to change in §§6.2–6.7; they are brought into line with Sections 1–5 and nothing else is changed. The aligned text and the list of every change are §17.49 | §17.49 |
 | R2-131 | 2026-10-01 | The user: "apply the section 4 changes and reference-list entries first." Applied at commit e281ddc: S5-30 with S5-34's clause, Section 4's pointers into Sections 5–6, and four reference-list entries. Sections 5 and 6, S5-25, S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.50 |
+| R2-132 | 2026-10-01 | The user: "Update the setion 2 and 3.2 things." S5-25 applied at commit 18a7bd0: §2's row cites Kennedy and McNally (2005, pp. 351, 354) and §3.2 cites (2005, p. 354), both without the mark | §17.51 |
 
 ---
 
@@ -8576,3 +8577,17 @@ or "and".
   half of S4-e, and the notebook's prose (S5-32, S5-34).
 - `agent/decisions.md` receives the round's decisions and dated findings when the round closes, as round
   S4's did.
+
+### 17.51 Applied: S5-25, the two marks on Kennedy and McNally (the user, 2026-10-01)
+
+> Update the setion 2 and 3.2 things.
+
+**Ruling (R2-132).** S5-25 is applied to `integrated_outline.md` at commit 18a7bd0. Both patterns were counted
+once before the edit.
+- §2's row: "Kennedy and McNally (2005) [verify]; Kennedy (2007)" → "Kennedy and McNally (2005, pp. 351,
+  354); Kennedy (2007)".
+- §3.2's bullet on the complete scale: "Kennedy and McNally's (2005) [verify] typology" → "Kennedy and
+  McNally's (2005, p. 354) typology".
+
+The pages are those read in the user's copy (§17.37). No **[verify]** now stands beside this citation
+anywhere in the outline, and S5-25 is closed. §17.50's list of what is not applied loses its first item.
