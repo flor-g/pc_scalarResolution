@@ -1514,6 +1514,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-126 | 2026-10-01 | Conjecture I's citation is worded "Atomicity here follows the definition by Chierchia (2010, pp. 120–122)"; §17.44's draft amended in place | §17.45 |
 | R2-127 | 2026-10-01 | The present Section 5 is broken into two sections. Section 5 keeps §§5.0–5.2. From *Realizability, halting, and plausibility* on, the subsections belong to Section 6: §§5.3–5.7 become §§6.1–6.5, and the Conclusion becomes §6.6, the last subsection of Section 6. The two section titles are open (Q107) | §17.46 |
 | R2-128 | 2026-10-01 | Section 5 is named "Conjectures regarding an additional level" and Section 6 "Limitations and conclusion" (Q107 closed). The subsections of Section 5 as drafted are too long and are to be reorganized; a structure is proposed in §17.47 and awaits the user (Q108–Q110) | §17.47 |
+| R2-129 | 2026-10-01 | Q108: the gathered structure is taken (§5.0 the conjectures; §5.1 the problem; §5.2 the proposal; §5.3 the four conjectures; §5.4 what remains). Q109: the part of the old §5.2 that is not Conjecture I goes to Section 6 as its first subsection, so §§6.1–6.6 of R2-127 become §§6.2–6.7. Q110: §5.1 is "The problem of asymmetry between zero and one" and §5.2 is "The proposal: an additional level representing alternatives" | §17.48 |
 
 ---
 
@@ -7843,6 +7844,9 @@ read as a second definition. It now says "the atoms a predicate resolves number 
 *Realizability, halting, and plausibility* on, the subsections belong to Section 6, and the Conclusion is
 the last subsection of Section 6.
 
+*Amended by §17.48 (R2-129): a new §6.1 takes the interpretation of the scale-class comparison, and every
+Section 6 number below is one higher. §17.48 holds the map in force.*
+
 **The map.**
 
 | Present | After the split | Title |
@@ -8061,3 +8065,300 @@ over three subsections of a section named for them. The agent recommends the gat
 
 **Status.** The titles are ruled. The structure is a proposal. §17.26 and §17.8 are not rewritten until
 the user rules on Q108 to Q110. Nothing is applied.
+
+### 17.48 Section 5 under the new structure: the consolidated text (the user, 2026-10-01; not applied; awaits the user's word)
+
+> Q108: gathered. Q109: (a). Q110: the 5.2 subsection title should be named "the proposal: an additional level representing alternatives"; 5.1 should be named "the problem of asymmetry between zero and one"
+
+**Rulings (R2-129).**
+- **Q108.** The gathered structure of §17.47 is taken.
+- **Q109.** (a): the part of the old §5.2 that is not Conjecture I goes to Section 6 as its first
+  subsection.
+- **Q110.** §5.1 is "The problem of asymmetry between zero and one". §5.2 is "The proposal: an additional
+  level representing alternatives". The agent reads this as settling the term: the heading says what the
+  additional level is, and the text goes on calling it "the alternatives level".
+
+**This section is now the text to apply for Section 5.** It supersedes §17.26's text of §§5.0–5.1 and
+§17.8's Conjecture I bullet (with S5-31 and S5-34) as the text to apply. Those sections stand as the
+record of how each sentence was ruled.
+
+**The map in force.**
+
+| Section 5 | | Section 6 | |
+|---|---|---|---|
+| §5.0 | The conjectures | §6.1 | Interpretation of the scale-class comparison (old §5.2, less Conjecture I) |
+| §5.1 | The problem of asymmetry between zero and one (§§5.1.1–5.1.5) | §6.2 | Realizability, halting, and plausibility (old §5.3) |
+| §5.2 | The proposal: an additional level representing alternatives (§§5.2.1–5.2.7) | §6.3 | Cost in the dynamics (old §5.4) |
+| §5.3 | The four conjectures (§§5.3.1–5.3.4) | §6.4 | What the algorithm specifies (old §5.5) |
+| §5.4 | What remains to be derived | §6.5 | Limitations (old §5.6) |
+| | | §6.6 | Predictions (old §5.7) |
+| | | §6.7 | Conclusion (old Section 6) |
+
+**What differs from §17.26 and §17.8, beyond the moves.** Every sentence not listed here is as ruled.
+1. *§5.0* is new, as drafted in §17.47. The user took the structure that contains it and did not comment
+   on its wording.
+2. *§5.3.3* is gathered, as drafted in §17.47. *Zero and one* (§5.1.1) ends with a pointer to it, and
+   *What a scale's identity is* loses the one sentence that named Conjecture III. The footnote
+   `[^totalpartial]` moves with the conjecture.
+3. *Labels added where a subsection would hold one long bullet.* The words are unchanged.
+   - §5.1.4: the first candidate's bullet is divided at four sentence boundaries, under *Affirmability*,
+     *One formal account*, *The two classes*, *The boundary* and *In the architecture*.
+   - §5.3.1: the Conjecture I bullet is divided at four sentence boundaries, under *Conjecture I*, *No
+     position is taken on it*, *What the sweep reports*, *One observation may bear on the conjecture* and
+     *What is suspended*.
+   - §5.2.7: the lead bullet loses its label, which the heading now carries.
+4. *§5.2.4*: the bullet that introduces the four motivations gains two sentences, "Two are properties of
+   the design and are stated here. Two are findings of the evaluation (§5.2.5)."
+5. *Pointers.* Each "above", "below", "§5.0", "§5.1" and "§5.2" inside the text is rewritten to the new
+   number: 29 replacements, each checked to occur once before it was made.
+
+**Section 5.**
+
+> # 5. Conjectures regarding an additional level
+>
+> ## 5.0 The conjectures
+>
+> - This section states four conjectures. None is tested by the evaluations of Section 4. Each is stated with what it rests on and with what remains to be derived for it.
+> - **Conjecture I.** Predicates with unstable atomicity have weaker lexical strength (§5.3.1).
+> - **Conjecture II.** In its own ordering, an adjective of any class is true from a cut up to the top of its scale, and the classes differ in where the cut lies (§5.3.2).
+> - **Conjecture III.** An adjective and its antonym occupy the same scale without partitioning it (§5.3.3).
+> - **Conjecture IV.** An entry of the type of a quantifier requires a settled literal reading to be lexicalized, and an adjective does not; the O corner, *not all*, has no such reading (§5.3.4).
+> - Conjecture I concerns the lexical level of the present architecture. Conjecture III is denied by the present architecture, in which an antonym pair partitions the scale (§5.1.3). Conjectures II and IV are stated in terms of an additional level, the alternatives level, which §5.2 specifies and which is not implemented. §5.1 locates the asymmetry that this level is one way of resolving.
+>
+> ## 5.1 The problem of asymmetry between zero and one
+>
+> ### 5.1.1 Zero, one, and a scale's identity
+>
+> - **Zero and one.** Zero and one are the two endpoints of a scale. An adjective and its antonym occupy the same scale, the same degrees along the same dimension, and order it in opposite directions (Kennedy & McNally, 2005, p. 351). What makes the scale shared is its identity, not the presence of both adjectives in one ensemble during inference. In its own ordering, a minimum-class adjective is true above zero and a maximum-class adjective is true at one. The reflection \(R\) exchanges the two, so an asymmetry between the two classes is an asymmetry between zero and one. For a minimum adjective and its maximum antonym, the one's zero and the other's one are the same degree, the absence of the substance the scale measures. Whether such a pair partitions the scale is the subject of Conjecture III (§5.3.3).
+> - **What a scale's identity is.** A scale can be identified in more than one way, and each way is well defined once it names the maps under which two scales count as the same. As a set of degrees, they are the bijections. As an order without a direction, the monotone bijections, increasing or decreasing; for an interval these are also the homeomorphisms. As an order with a direction, the increasing ones. With a metric, the isometries. A notion is well defined under an identity when those maps preserve it.
+>   - An entry's truth region, its kernel, and whether two entries partition the scale need only the set.
+>   - Whether a truth region is open or closed, and whether two cuts coincide, need the order without a direction.
+>   - Which endpoint is zero needs the direction. Under the order without a direction the reversal is an isomorphism and exchanges the endpoints, so nothing can be said of zero that is not said of one.
+>   - The reflection \(R\) and the mirror image of a cut need the metric, which the architecture's grid supplies.
+>
+> ### 5.1.2 Two reversals and the flip
+>
+> - **Two reversals.** The truth values and the scale each have a reversal. On \(\{0,1\}\) it is negation, \(\neg\), which exchanges 0 and 1. On \([0,1]\) it is the reflection \(R\colon s\mapsto1-s\). \(\{0,1\}\) is the two-element Boolean algebra. Its dual is the algebra in which conjunction and disjunction change places, as do 0 and 1, and negation is a dual isomorphism: it carries the algebra onto its dual (Givant & Halmos, 2009, pp. 20–22, 100). It is the only map that does, since the one other bijection of \(\{0,1\}\) is the identity. The scale is not a Boolean algebra: it is a chain in which only 0 and 1 have complements. Many maps reverse its order, and \(R\) is the one among them that also preserves distances and midpoints. Each reversal is a homeomorphism, a map continuous in both directions, provided that every set of truth values counts as open.
+> - **The flip.** A lexical entry assigns a truth value to each degree, so it is a map \(\chi\) from the scale to the truth values. The flip sends \(\chi\) to \(\neg\circ\chi\circ R\): reverse the scale, then negate. In the architecture, a minimum adjective's entry is its maximum antonym's entry, flipped, at every \(n\) (§4.2.1).
+>
+> ### 5.1.3 Locating the asymmetry by elimination
+>
+> - **The architecture is symmetric under the flip.** The grid and its measure are unchanged by \(R\), the two columns of the utility basis have definite parity (nb appdx. C), one \(\theta_L\) fixes both endpoints, and a minimum item's elicited prior is its antonym's reversed (§4.2.6). A minimum item is therefore its antonym's item, reflected, under the kernel of its antonym's entry. On the shared scale the flip leaves negation alone, so in the architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints (§4.2.1), not a property of antonymy, and it is what Conjecture III denies (§5.3.3). One consequence is that the reflected O corner, \(\{1\}\), is as representable as \(\{0\}\); why no language has a word for that corner is the subject of Conjecture IV (§5.3.4). Two things are not mirrored. One is \(\mu_u\), the terminating prior, whose sign does not reach the belief here (§4.2.5). The other is the pair \((n,\Lambda)\) fitted per class, which belongs to the comparison and not to the architecture (§4.2.2).
+> - **The argument.** Whatever a model computes from structure the flip preserves, it computes for a flipped item as the flip of what it computes for the original. A model symmetric under the flip therefore cannot treat a maximum adjective and its minimum antonym differently, except in ways the flip itself carries over. An asymmetry observed between the two is thereby located: it rests on some structure the flip does not preserve. That the flip is a homeomorphism says little by itself, because a homeomorphism preserves only which sets are open. The argument's force comes from how much more \(R\) preserves: distance, midpoints, uniform measure, and the order up to a consistent reversal. Few structures are left to look at.
+> - **Which asymmetry.** §4.2 found two.
+>   - The minimum class's posterior departs from its own truth judgements, and the maximum class's does not (§4.2.6). This asymmetry does not require a broken symmetry. The flip does not preserve the size of a truth region: it sends a region of measure \(m\) to one of measure \(1-m\). A maximum adjective keeps the endpoint's cell, and literal conditioning leaves nothing further to settle. Its flip keeps everything but one cell. The architecture, whose flip is exact, produces the direction of this asymmetry (§§4.2.4–4.2.5).
+>   - The truth regions of a maximum adjective and its minimum antonym are not complementary: some images are judged neither (§4.2.1). A model symmetric under the flip cannot produce this. It is the asymmetry the argument locates.
+>
+> ### 5.1.4 First candidate: truth and falsity are not interchangeable
+>
+> - **Affirmability.** In Boolean logic whatever is not false is true, and some statements are true only vacuously. To affirm a statement asks for more: that it is not false does not suffice to affirm it as true. Affirmability can be mapped to Boolean logic and is not reduced to it. Negation is a dual isomorphism only if truth and falsity are treated alike, and on this view they are not.
+> - **One formal account.** Vickers (1989, pp. 6–8) gives one formal account of such a distinction, for assertions judged on finite observations.[^supervaluation] An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse, and an assertion with a boundary case becomes affirmative or refutative as the boundary is excluded or included.
+> - **The two classes.** On this reading a maximum adjective and its minimum antonym are assertions of different kinds. On a continuous scale a maximum adjective is true at the endpoint alone. Like Vickers's example of a height of exactly six feet, it can be refuted and never affirmed, and its truth region is closed, with no interior. A minimum adjective, true of whatever exceeds its zero, is affirmative, with an open truth region.
+> - **The boundary.** In topological terms, only \(\{\text{true}\}\) is then an open set of truth values, and negation is not continuous. If each adjective is read affirmatively, what can be affirmed of each is an open region, and the two regions omit the boundary between them. At a finite resolution the endpoint's region has a width, and so does the boundary that belongs to neither adjective.
+> - **In the architecture.** The architecture's grid makes every cell both open and closed. That erases the distinction, which is why its flip is exact.
+>
+> ### 5.1.5 Second candidate, and how the two relate
+>
+> - **Second candidate: the two cuts are not mirror images.** \(R\) sends a cut at \(t\) to a cut at \(1-t\). With one \(\theta_L\), a maximum adjective's cut and its minimum antonym's are reflections of each other, so on the scale they share they are the same cut seen from its two sides. If the two cuts are fixed separately they need not coincide, and the degrees between them belong to neither adjective. This candidate changes nothing about truth values.
+> - **How the candidates relate.** Either suffices for a gap between antonyms. The first places the gap at the boundary and gives it the width of the resolution. The second gives it whatever width separates the cuts. Nothing prevents a model from having both: two separate cuts are two open regions with a region of positive width between them. Whether the two are essentially the same solution is left open (§5.3.2).
+> - **What the data add.** The gap comes from the minimum adjective, whose judged truth falls off toward the shared endpoint, while the maximum adjective is judged true at the endpoint image only. The gap spans several positions and is wider under artefacts (§4.2.1). Neither candidate predicts its width. *Full* and *empty*, both maximum-standard, are related by \(R\) alone, without negation, and they lie near the contraries the architecture predicts (§4.2.1). Every minimum adjective in the data has a maximum antonym on the same images, so the data cannot separate the flip from the minimum standard (§4.2.6).
+> - **No position is taken** between the candidates, and none on whether they are essentially one solution. §5.2 introduces an alternatives level and identifies it as one resolution of the asymmetry (§5.2.5), and Conjecture II connects the two candidates (§5.3.2).
+>
+> ## 5.2 The proposal: an additional level representing alternatives
+>
+> ### 5.2.1 The present gain
+>
+> - The learned gain \(\theta_u^\ast\) depends on the exposure ensemble, but it is shared across trials and consulted identically for each current utterance. Any implicature produced through this route is conventionalized across exposure rather than computed through current alternatives.
+> - Within a trial, the lexical field depends only on the observed utterance, the utility level reaches the belief only through \(\varphi_u\), and the objective contains no unobserved utterance. These facts establish the absence of explicit within-trial competition in the present architecture, not in human processing.
+> - Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024; §1.6). The present architecture can encode exposure across trials in a learned weight but cannot encode contextual relevance within a trial.
+> - Levinson's (2000) default generalized conversational implicatures are the nearest precedent for an inference that is not recomputed from scratch. They still differ from the present gain, because they remain keyed to an alternative set at the utterance and are defeasible within the trial.
+>
+> ### 5.2.2 Design: one opposition per level
+>
+> - **The design.** Replace the flat three-member inventory with a cascade of complementary pairs. Each level holds a pair, and only a pair, of entries, each the kernel of the other (§3.4). Each level then contains one opposition, and the utility level requires one dimension, \(m=1\).
+> - A binary opposition can be represented by one log-odds coordinate. Complementation becomes an affine, order-reversing map \(x\mapsto c-x\), so no softmax normalization over alternatives is required.
+> - Affine maps preserve the concavity proof if every new direction has a finite-variance anchor. An unanchored direction would remain flat.
+> - The mass position criterion is already binary: \(q_H(\textit{all}\mid\textit{some})<1/2\) is equivalent to negative log-odds for the all-region against its complement. A level representing that opposition could report the criterion through the sign of one unit rather than through a global normalization.
+> - This saving is partial. The cell log-odds still requires sums within the two regions unless the level directly represents the aggregate. The mass shift criterion also remains a comparison between two normalized beliefs and has no corresponding one-unit form.
+> - What becomes of tilt and width (§3.5) is a conjecture, not a derived result. Within one level of three utterances, a single utility dimension either loses one of the two coordinates or fuses them in a ratio its column fixes (nb appdx. C §§5–6, 9). In a cascade, each opposition is carried by the log-odds unit of its own alternatives level. The conjecture is that tilt and width become patterns across those units: shifting the log-odds at the cut \(-\theta_L\) and at the cut \(+\theta_L\) towards the same end is a tilt, and shifting both outwards, or both inwards, is a change of width. Because the log-odds units are states inferred within the trial rather than learned gains, width would then be settled within the trial rather than fixed by a column. Whether the units' effects compose this simply depends on what remains to be derived (§5.4).
+>
+> ### 5.2.3 The alternative as a cut
+>
+> - **Binarity: two examples.** An alternative set has two members: a meaning \(u'\) of the utterance \(u\), and its negation \(\neg u'\), the alternative. The set is binary by construction. What varies is how \(\neg u'\) is solved.
+>   - *Mary came.* This is not a case of scalar resolution. It shows that a compound expression admits several solutions. With negation on the predicate, the alternative is *Mary did not come*, or *Mary left*. With negation on the subject, it is *someone else came*. With negation on both, it is *someone else did not come*. Each solution is still a single alternative.
+>   - *Some.* Scalar resolution needs negation along one axis only, the scale. The alternative still has more than one solution, and each is a position of the alternative cut \(\theta_A\), which for *some* is the upper end of the resolved region. The cut is inclusive: the region contains the degree at which the cut sits. If the alternative is *all*, \(\theta_A\) lies below \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_A]\), with *all* excluded. If it is *not all*, \(\theta_A\) sits at \(+\theta_L\), and *some* is interpreted as \([-\theta_L,\theta_L]\), with *all* admitted. Both are valid interpretations of *some*.
+>   - *A third solution.* The alternative can also be solved so that the negation takes in both *all* and *not all*, as the third solution for *Mary came* negates both constituents. The cut then sits at \(-\theta_L\), and the resolved region is false everywhere on the scale. This is not a contradiction: at high lexical strength, whatever the solution of \(\theta_A\), the alternatives level does not readmit the region below \(-\theta_L\), which the lexical level excludes. The conjecture is that the utility level resists this outcome. It is to be verified when the dynamics of the alternatives level are derived (§5.4, item 7).
+>   - *Where the cut sits.* The structure does not force the negation to cut at *all*. It could cut at any point of the domain on which the entry is true. Cuts that are not lexicalized are hard to obtain in inference, so the cut usually falls at a lexicalized one. There are exceptions: with some effort, *some* can be read as not (*most* and *all*), a cut at *most*. How accessible a cut is belongs with exposure (§5.2.1), and what anchors the cut within a trial is not derived (§5.4, item 7). The cut as a state is the subject of Conjecture II (§5.3.2).
+>
+> ### 5.2.4 Motivations from the design: locality and complexity
+>
+> - Four considerations motivate the design. They rest on grounds of unequal strength, and each is stated with its ground and with how far that ground can be relied on. Two are properties of the design and are stated here. Two are findings of the evaluation (§5.2.5).
+> - **Locality.** *Ground: a derived result.* With one opposition per level, the utility level requires one dimension, and at \(m=1\) the plasticity rule is local (nb appdx. B). Binary branching is therefore the route this paper proposes to remove the departure of §3.4: one cut per level, and one gain for the architecture. *How far it holds:* the result is about the present learning rule at \(m=1\), for a fixed pair. The alternative of an entry can be solved in more than one way (§5.2.3), and the claim requires that the solutions be positions of one cut, taken one at a time, not entries held together at a level. That one column serves the pair at every position of the cut is not derived, and neither is that a cascade's composed maps preserve the result (§5.4, items 2 to 4, 6 and 7). Two further routes stand beside this one: giving each utility unit its own gain (Millidge et al., 2022), and approximating a shared weight by local means (Pogodin et al., 2021), whose transfer to units with different profiles is untested (§3.4).
+> - **Complexity.** *Ground: a conditional design argument.* It is the same problem as locality, seen from its other side. Locality limits what a unit computes to its own afferents, and so bounds the work done at a level;[^localcomplexity] the complexity argument asks how many such levels a resolution needs.
+>   - Treat scalar resolution as a negative search over the scale. Semantic content excludes a region, and pragmatic strengthening would exclude again within the remaining domain.
+>   - The search space contains \(n+1\) distinguishable states. The inventory at a level determines the branching factor.
+>   - A cascade of balanced binary cuts would resolve the scale in \(O(\log n)\) levels, provided that each level performs bounded work and cuts remain balanced at every depth.
+>   - *How far it holds:* this is not a derived bound or an empirical result. The current inventory \(\langle\textit{no},\textit{some},\textit{all}\rangle\) does not demonstrate the logarithmic saving, because its two cuts remove endpoint cells and leave the interior unresolved. An inventory containing *most*, whose threshold lies at the log-odds midpoint, is the first relevant test of a balanced interior cut.
+>
+> ### 5.2.5 Motivations from the evaluation: the asymmetry and consistent strengthening
+>
+> - **The asymmetry between antonyms.** *Ground: an observation and an argument.* Experiment 2's truth judgements leave a gap between antonyms (§4.2.1), and §5.1.3 shows that no model symmetric under the flip can produce it. An alternatives level brings a threshold of its own, \(\theta_A\), and two ways of placing it are open.
+>   - In the first, \(\theta_L\) fixes one endpoint and \(\theta_A\) the other: a minimum adjective is true on \([\theta_A,\theta_L]\), with \(\theta_A\) at its zero end. The two cuts are then fixed separately, which is the second candidate (§5.1.5), and the asymmetry is resolved. The reflection no longer leaves the architecture unchanged, so the equal representability of \(\{0\}\) and \(\{1\}\) need not survive. Whether this option also gives consistent strengthening is not established.
+>   - In the second, both lexical cuts are kept, at \(-\theta_L\) and \(+\theta_L\), and \(\theta_A\) is a further cut between them. The cut then lies inside the domain the entry leaves open, whatever the base world prior, so this option would give consistent strengthening. The flip remains a symmetry, and the asymmetry is not resolved.
+>   - The choice between them is left open. *How far the ground holds:* the argument is exact. The observation depends on reading a mean judgement as a truth value and rests on 11 and 12 image sets (§4.2.1). Neither placement is derived.
+> - **Consistent strengthening.** *Ground: an inference from measured floors.*
+>   - The mode position criterion is what the present architecture supplies: at \(Z=6\), H1 holds over its whole domain (§4.1.0). The settled field already determines a mode, subject to the further operation of locating it (§3.6). The shift criteria compare the settled belief with a constructed literal baseline and therefore require more machinery.
+>   - The shift criteria are not met consistently. The utility level moves the settled mode downward only where the literal listener's mode lies near the cell of *all*, and upward elsewhere (§4.1.0). Across the concentration plane, sharpening the base world prior lowers the floor of the shift criteria and raises the floor of the position criteria, for the mode and for the mass read-out alike (§4.1.5). A drain keyed to an alternative rather than to the base world prior's mass could lower the first without raising the second.
+>   - *How far it holds:* this is an inference from the measured floors, at \(Z=6\), and not a result from an implemented alternatives level. The working conjecture is relative to the present architecture: consistent shift is what the present architecture cannot supply and an alternatives level might supply. One architecture cannot establish that within-trial competition is necessary in general. The literal listener cannot be directly observed as a behavioural condition: it is computed from an elicited world state prior and stipulated semantics in every account that uses it, so empirical claims about strengthening are relative to those assumptions (§4.1.1).
+>
+> ### 5.2.6 The four questions about alternatives, and the symmetry problem
+>
+> - §1.6 puts four questions to any account that uses an alternatives set. The proposal's answers:
+>   1. *Cardinality.* Exactly two members: a meaning of the utterance and its negation. Two is both the minimum and the maximum.
+>   2. *Every entry on the scale?* No. A level holds one pair, and the scale's other entries belong to other levels of the cascade.
+>   3. *Selection.* By where negation cuts the domain on which the entry is true. The structure does not fix the cut. A lexicalized cut is readily obtained, and others only with effort.
+>   4. *Motivation.* The set is computed because one opposition per level is what a local learning rule supports, and, under the conditional argument of §5.2.4, because a cascade of binary cuts is the cheaper search.
+> - **The symmetry problem** (Katzir, 2007, pp. 672–674) does not arise here. For Katzir, *all* and *some but not all* are two alternatives of *some*. Denying both contradicts the utterance, only an ignorance inference follows, and one of the two has to be excluded from the set.
+>   - *Cardinality.* The set here has two members, the meaning the utterance is resolved to and its negation, so the two are not two alternatives.
+>   - *No readmission.* The solution that denies both exists here too: the cut sits at \(-\theta_L\). It is not a contradiction. The alternatives level cuts only within the domain the lexical level leaves open, and at high lexical strength, whatever the solution of \(\theta_A\), the region below \(-\theta_L\) is not readmitted. In Katzir's case the contradiction arises because denying *some but not all* reaches outside *some*, into what the utterance excludes. Here the denial stays inside the domain, and the outcome is a resolved region that is false everywhere on the scale. The conjecture is that the utility level resists that outcome. At low lexical strength the lexical exclusion is itself defeasible (§3.2), and the cut may still cross \(-\theta_L\).
+>   - *Kernel.* Katzir's two alternatives are *all* and its kernel within the domain of *some*. Here that pair is the alternative set itself.
+>   - *Affirmability.* The contradiction is Boolean: denying *not all* is taken to affirm *all*. If denying a statement does not affirm its negation (§5.1.4), denying *not all* leaves *all* not excluded and does not affirm it. This is stated and not derived.
+>
+> ### 5.2.7 Beside Katzir's structural alternatives
+>
+> - Katzir (2007, pp. 678–679) builds the alternatives of an utterance by deleting constituents and by replacing them with items of the same category from the lexicon.
+>   - *Shared.* The two interpretations of *some* in §5.2.3 answer to his two symmetric alternatives. Both accounts admit a non-default alternative at a cost: he admits material from outside the lexicon when it is present in the utterance or nearby (pp. 685–686), and here a cut that is not lexicalized is obtained with effort.
+>   - *One alternative, not a set.* His set has no fixed size. With the lexicon as source it holds every determiner that can replace *some*, and for a compound expression every substitution at every constituent together. Here each solution is one alternative.
+>   - *A kernel, not a lexical item.* His alternatives are built from the lexicon. Here the alternative of an entry is its kernel, whether or not a word names it. The alternative of *bent* is *not bent*, which under Conjecture III (§5.3.3) is not *straight*. In his system *straight*, an item of the same category, is in the set.
+>   - *Most.* In his system *most* enters the set by the substitution that admits *all*, so *some* implicates *not most* by default. Here a cut at *most* is a position of the one cut and is obtained with effort. The two accounts differ in what they predict, and the difference is not evaluated here.
+>   - *Graded, not categorical.* His bound is a definition: a structure is in the set or it is not. Here a cut that is not lexicalized is hard to obtain, not impossible.
+>
+> ## 5.3 The four conjectures
+>
+> ### 5.3.1 Conjecture I: atomicity and lexical strength
+>
+> - **Conjecture I.** Conjecture I holds that predicates with unstable atomicity have weaker lexical strength. Atomicity here follows the definition by Chierchia (2010, pp. 120–122): a property's atoms are stable when they are its atoms in every precisification of the context, and unstable otherwise. In the architecture's quantities, the atoms a predicate resolves number \(n\) (§3.3), and lexical strength is \(\Lambda\).
+> - **No position is taken on it.** The comparison sweeps \(n\), but only across runs: the architecture clamps \(\varphi_L\), so no run varies a predicate's atomicity, and how stably a predicate fixes \(n\), which is what Conjecture I concerns, is not a quantity of any run (§4.2.1).
+> - **What the sweep reports** is where each class's fit lies in \((n,\Lambda)\). The maximum class is bounded from above in neither. The minimum class's full-network fit lies at the smallest \(n\) of the ladder, with a finite \(\Lambda\) of 23.11 (§4.2.2). This difference is reported and is read neither for nor against the conjecture. The minimum class is poorly fitted, at \(R^2=0.456\), and the finite \(\Lambda\) appears only in the full network: the literal listener, the read-out on which H1 is judged, leaves \(\Lambda\) flat over the searched range.
+> - **One observation may bear on the conjecture.** Judged truth for a minimum adjective falls off toward the endpoint it shares with its antonym, which suggests that its cut does not sit at its own zero point (§5.1.5).
+> - **What is suspended.** A conclusion is suspended until \(\varphi_L\) is unclamped, so that \(n\) can vary within the model, and until this difference can be viewed together with the relative class, which the present inventory does not model (§4.2.1).
+>
+> ### 5.3.2 Conjecture II: the alternative cut and the scale classes
+>
+> - **Conjecture II.** In its own ordering, an adjective of any class is true from a cut up to the top of its scale, the form \([\theta_A,\theta_L]\) of a flipped *some*. The classes differ in where the cut lies: just above zero for the minimum class, in the interior for the relative class, probably as for *most*, and at one for the maximum class, where the form coincides with *all*. On the scale an antonym pair shares, the minimum adjective then has the form of a flipped *some* and its maximum antonym the form of *some*. The conjecture follows the comparison of §4.2 and is not tested by it. What §4.2 ran is the class-to-entry map (§4.2.1), which has no alternatives level: it is the case of the conjecture in which each class's cut rests on a lexical cut.
+> - **The cut as a state.** The alternative cut \(\theta_A\) is a state settled within the trial. For a minimum adjective it lies at the zero end, with the lexical cut at the other: that is the point of the flip (§5.1.2), which the minimum class involves and the maximum class does not. The non-affirmable character of zero may be realized in that cut: a \(\theta_A\) that hovers near zero without resting on it. How \(\theta_A\) approaches zero may then differ from how it approaches one, because zero cannot be affirmed.
+> - **What this connects.** §5.1 lists two candidates (§§5.1.4–5.1.5): that truth and falsity are not interchangeable, and that the two cuts are not mirror images. A cut that hovers has the first candidate's non-affirmability realized in the second candidate's cut.
+> - **What is suspended.** Whether the two candidates are essentially the same solution is not decided here: the paper claims neither that they are one nor that they are distinct. That could be established only after the dynamics of the alternatives level are derived in full and compared with what Vickers (1989) proposes about affirmability.
+> - **What it leaves open.** If the cut is such a state, it is unclear whether the lexical cuts \(-\theta_L\) and \(+\theta_L\) form a tight bound on \(\theta_A\), or whether \(\theta_A\) may cross them while it is being resolved. The proposal is that at high lexical strength a crossing of either cut is resisted, and that at low lexical strength it is possible. At the lower cut this is the design's refusal to readmit: the region below \(-\theta_L\), which the lexical level excludes, is not readmitted at the alternatives level. Neither half of the proposal is derived (§5.4, item 7).
+>
+> ### 5.3.3 Conjecture III: antonyms share a scale without partitioning it
+>
+> - **Conjecture III.** A minimum adjective and its maximum antonym occupy the same scale without partitioning it: a partition of the scale rests on an entry and its kernel, \(\{\chi,\ker\chi\}\) (§3.4), not on antonymy.[^totalpartial]
+> - **What it denies.** In the present architecture an antonym pair is \(\{\chi,\ker\chi\}\) and partitions the scale. That is a consequence of one \(\theta_L\) fixing both endpoints, not a property of antonymy (§5.1.3).
+> - **What it follows.** Experiment 2's truth judgements leave some images judged neither (§4.2.1). The conjecture follows that observation and is not tested by it.
+> - **What it does not depend on.** Whether two entries partition a scale needs only the scale as a set of degrees (§5.1.1). The conjecture is therefore independent of which identity of the scale is chosen.
+> - **What remains.** Either candidate of §5.1 gives a pair that does not partition the scale. Which one does, and with what width, is not derived (§5.4, item 7).
+>
+> ### 5.3.4 Conjecture IV: the O corner
+>
+> - **The gap.** Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013 **[verify]**).
+> - **What the corner is here.** *Not all* is the reflection of *some*, and the kernel of *all* (§5.1.3). *Some* is resolved as \([-\theta_L,\theta_A]\), with the lexical cut at the zero end and the alternative cut, inclusive, towards one. Its reflection is \([\theta_A,\theta_L]\): the lexical cut at the *all* end, and the alternative cut towards zero. That is the form of a minimum adjective (Conjecture II, §5.3.2). In the present architecture the two are equally representable (§5.1.3), so the gap is not produced by it.
+> - **Conjecture IV.** *Some* and *not all* differ in what their literal readings require. *Some* admits *all* when \(\theta_A\) sits at \(+\theta_L\), and the cut can sit there. *Not all* admits *none* only when \(\theta_A\) sits at \(-\theta_L\). If the alternative cut hovers near zero without resting on it, as conjectured in §5.3.2, the literal reading of *some* can be settled and that of *not all* cannot. The conjecture is that an entry of the type of a quantifier requires a settled literal reading to be lexicalized, and that an adjective does not. A minimum adjective has the form of *not all*, and its cut hovers in the same way. Being an adjective, it is lexicalized all the same.
+> - **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013 **[verify]**). That takes as given which corners are the negative ones. On Conjecture IV the choice of *some* over the O corner would follow from the asymmetry between zero and one.
+> - **What remains to be derived for it.**
+>   - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\). This is the dynamics of the alternative cut, which are not derived (§5.4, item 7).
+>   - Why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture does not distinguish the two types: under Conjecture II a quantifier and an adjective take entries of one form on a scale. Conjecture I, on which predicates with unstable atomicity have weaker lexical strength (§5.3.1), may bear on the difference; the link is not derived.[^countmeasure]
+>   - What it is for an entry to be lexicalized. In the present architecture the inventory is stipulated and the lexical level is clamped (§3.3), so nothing in it says which entries a lexicon holds. The conjecture needs an account of how an entry is acquired, in which a quantifier whose literal reading cannot be settled fails to be acquired.
+>   - A criterion for which end of a scale is zero that does not rest on which items are lexicalized. §5.1.1 takes zero to be the absence of the substance the scale measures; what fixes the substance is not specified.
+>   - Why the complex form *not all* is available while a single word is not.
+>   - Whether the conjecture carries over to the connectives and the modal verbs, which have the same gap and are not scales of degrees in the architecture.
+>
+> ## 5.4 What remains to be derived
+>
+> - Let \(\varphi_a\) be the real-valued log-odds state of the alternatives level, and let \(\chi_D\) identify the domain selected by its sign. The following elements remain unspecified:
+>   1. the reference point of the affine involution on the restricted domain;
+>   2. the new form and Jacobian of \(g_L\);
+>   3. whether the alternatives level carries exclusion as the lexical level does, that is, whether the exclusion-coding argument re-anchors at the new level;
+>   4. the new error unit, variance, and proof that the composed maps remain affine and strictly concave;
+>   5. the terminating prior. With one utility dimension, \(\mu_u\) is a single real value. If the exposure ensemble is one complementary pair, the lexical term cancels from the aggregate drive (§4.2.5), so a learned gain exists only if both \(\mu_u\) and the base world prior's projection on the one column are nonzero; a nonzero \(\mu_u\) is not enough;
+>   6. what the one utility dimension does in a cascade: on which domain its single column is defined, and which contrast it carries once the oppositions are carried by the alternatives levels' log-odds units. One column separates one complementary pair on one domain (nb appdx. C §2); how one column serves several domains is not established;
+>   7. the dynamics of the alternative cut \(\theta_A\), on which Conjecture II depends (§5.3.2):
+>      - the term of the free energy that \(\theta_A\) enters, and what anchors it;
+>      - where \(\theta_A\) is placed relative to \(\theta_L\), in either of the two placements of §5.2.5;
+>      - whether its approach to zero differs from its approach to one;
+>      - whether \(\pm\theta_L\) bound it: the proposal is that a crossing of either is resisted at high lexical strength and possible at low lexical strength;
+>      - whether the utility level resists the solution in which \(\theta_A\) sits at \(-\theta_L\) and the resolved region is empty;
+>      - whether the involution of item 1 plays a part in breaking the symmetry of the flip (§5.1.2);
+>      - whether the derived dynamics are what Vickers (1989) proposes about affirmability, that is, whether §5.1's two candidates are essentially one solution; and
+>   8. for Conjecture IV, the points listed with it (§5.3.4).
+> - The alternatives level is therefore a specification with a proposed design, not an implemented result. No evaluation result depends on it.
+>
+> [^totalpartial]: Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*.
+>
+> [^supervaluation]: Supervaluation gives another. A vague predicate has a positive extension, a negative extension and a gap between them, and a statement is definitely true when it is true on every way of making the context fully precise (Chierchia, 2010, pp. 118–119). What is not false is then not thereby definitely true, and a case in the gap is neither. The two accounts treat negation differently. Under supervaluation negation is classical on each way of making the context precise, so a tautology is definitely true even where the predicate has no stable value. On Vickers's account negation turns an affirmative assertion into a refutative one (1989, p. 8), so the negation of what can be affirmed is not itself something that can be affirmed. No choice is made between the two here.
+>
+> [^localcomplexity]: (the text of §17.15.)
+>
+> [^countmeasure]: A precedent for a difference of this kind is Chierchia (2010). Counting requires a property with stable minimal entities, "the same ones in every precisification" (p. 122), and numerals presuppose such a property (p. 124). Measuring does not: with a property whose atoms are vaguely specified, "we don't know what to count, not even in principle (although we will of course be able to measure)" (p. 118). The comparison takes a quantifier to count atoms and an adjective to measure a degree, which is this paper's reading. Chierchia's claim concerns which nouns combine with numerals, not which quantifiers are lexicalized, and he does not discuss the O corner.
+
+**§6.1.** The four bullets of §17.8 that interpret the comparison, unchanged, and its sixth bullet with
+its pointers renumbered.
+
+> ## 6.1 Interpretation of the scale-class comparison
+>
+> - **The maximum class.** Both read-outs reach \(R^2=0.993\), and every \(\Lambda\ge16\) reads 0.992 at every \(n\) (§4.2.2). The data are consistent with the hard entry of the \(\Lambda\to\infty\) limit. They put a lower bound on \(\Lambda\) and do not fix \(n\). The result does not independently show that the threshold is anchored at an endpoint: partition R1 gives the degree-zero image the endpoint's cell by stipulation (§4.2.1).
+> - **The minimum class.** The misfit is concentrated under shapes. Under artefacts the full network reaches \(R^2=0.879\) and lies \(+0.03\) from the data in mean scale position. Under shapes it reaches 0.094 and lies \(+0.65\) above them (§4.2.4; nb appdx. F §6). Measured from the tempered control, the utility level's displacement is \(+0.58\) under shapes and \(+0.83\) under artefacts, where the data lie \(-0.08\) and \(+0.80\) (§4.2.5). Under artefacts the data therefore lie at the full network. Under shapes they lie near the tempered control, as if the utility level contributed nothing. The architecture has no means of making the utility level's contribution depend on the image type. The suspect is the elicited prior, the one input of the model that differs between the two conditions. Under shapes it is concentrated at degree zero, with 0.923 of its mass at position 1 against 0.461 under artefacts (nb appdx. F §4), and the data's own departure from their truth judgements is likewise smaller there, \(+0.30\) against \(+0.78\) (§4.2.6). The comparison holds no evidence that establishes the prior as the cause. It rests on one contrast between two conditions, and the image types may differ in ways the prior does not record.
+> - **Semantic convention and scale structure.** Xiang et al. argue that Bayesian reasoning must be combined with semantic conventions about thresholds. In the architecture, the endpoint orientation they attribute to convention is not an addition: it is the scale structure, whose entries are anchored at the two ends of the closed scale as the Voronoi cells of the counts \(0\) and \(n\) (§§3.2–3.3, 4.2.1). \(\theta_L\) itself is not a convention; it is fixed by the atomicity \(n\). The models set their thresholds by different means, so no statistic of theirs is set beside these (§4.2.1). The broader value of the comparison is architectural: it locates what the scale structure reproduces without a threshold being inferred, the maximum class's profile, and what it does not, the minimum class and the relation between antonyms.
+> - **What limits the inference.** \((n,\Lambda)\) are fitted per class and are the only fitted quantities in the paper. Every result is conditional on stipulations (a) to (c) and on partition R1 (§4.2.1). The fit is located to a band of 0.005 in \(R^2\), and only an interior coordinate is bounded on both sides by the data: of the four located coordinates of the full network, only the minimum class's \(\Lambda\) is interior, and its \(n\) lies at the ladder's end (§4.2.2). The minimum class's fit also depends on the grid half-width below \(Z=6\): 0.418 at \(Z=5\), and 0.456 to 0.460 from \(Z=6\) to 10 (§4.2.2).
+> - **The asymmetry between antonyms.** With one \(\theta_L\) the architecture's flip is exact, and Experiment 2 contradicts the complementary truth regions it predicts (§4.2.1). §5.1 locates that asymmetry and lists two candidates for it, and §5.2 proposes one resolution.
+
+**Task S5-36, restated.** It replaces §17.46's item list where the two differ.
+1. *Headings.* "# 5. Discussion" becomes "# 5. Conjectures regarding an additional level". A rule and
+   "# 6. Limitations and conclusion" are inserted before the present "## 5.3 Realizability, halting, and
+   plausibility". "## 6.1 Interpretation of the scale-class comparison" opens Section 6. The headings
+   "## 5.3 …" to "## 5.7 …" become "## 6.2 …" to "## 6.6 …". The rule before "# 6. Conclusion" is removed,
+   and that heading becomes "## 6.7 Conclusion".
+2. *Pointers in applied text into the old Section 5 and Section 6.*
+
+| Site | Reads | Becomes |
+|---|---|---|
+| §0, item 3 | "(see §5.5)" | "(see §6.4)" |
+| §1.2 | "(see §5.1, *Status of the present gain*; …)" | "(see §5.2.1; …)" |
+| §3.2 | "an alternatives level that fixes them separately (§5.2)" | "(§5.2.5)" |
+| §3.4 | "Under the alternatives level of §5.1" | "of §5.2.2" |
+| §3.4 | "would remove the departure (§5.1)" | "(§5.2.4)" |
+| §3.6 | "lateral access it does not have (§5.6)" | "(§6.5)" |
+| §4.1.3 | "(§§3.2 and 5.6; …)" | "(§§3.2 and 6.5; …)" |
+| §4.2.2 | "What this means for Conjecture I is not decided here (§5.2)" | "(§5.3.1)" |
+| §4.2.6 | "is taken up as a conjecture in §5.2" | "is taken up in §5.1" |
+
+3. *Pointers in what S5-30 writes into Section 4.* §4.2.0, *What H1 is conditional on*: "discussed in
+   §5.2" becomes "discussed in §5.3.1", and "it is stated in §5.1" becomes "it is stated in §5.3.2".
+   §4.2.1, *The class-to-entry map*: "is taken up in §5.1" becomes "is taken up in §5.3.2". §4.2.1, the
+   Conjecture I clause: "(§5.2)" becomes "(§5.3.1)".
+4. *R3-T7's two forward pointers.* §3.5's last bullet and the *m = 2* bullet of Limitations, now §6.5:
+   "conjectured in §5.1" becomes "conjectured in §5.2.2".
+5. *Word allocation table*, as in §17.46: one row, "Sections 5–6 | 2,810 words".
+
+**Task sites after R2-129.** The identifiers stand.
+
+| Task | Site |
+|---|---|
+| S5-3 | "verdict" in §§6.2 and 6.4 |
+| S5-4 | "commitment 7" in §6.2 |
+| S5-5, S5-6, S5-7, T5-5 | §6.5, *Numerical substrate* |
+| R3-T7 | §6.5's *m = 2* bullet |
+| T5-4, and §17.8's carried note | §6.6's last bullet |
+| S5-8, S5-9, R3-T4, T6-1, T6-2, the §6 half of S4-e | §6.7 |
+
+**What is applied with Section 5,** restating §17.26's list under the new numbers: S5-30 (Section 4),
+with the pointers of item 3; S5-25 (the two marks on Kennedy and McNally); the reference-list entries
+for Vickers (1989), Kennedy and McNally (2005), Rotstein and Winter (2004) and Chierchia (2010); the
+notebook's prose (S5-32, S5-34). The eight citations of `[^localcomplexity]` and Katzir and Singh (2013)
+still carry **[verify]**.
+
+**Lengths.** Section 5 is about 6,500 words of outline in eighteen subsections, the longest about 700
+with its footnote (§5.3.4). §6.1 is about 550.
+
+**Status.** Section 5 and §6.1 are fully specified here. §§6.2–6.7 are not yet specified. Nothing is
+applied.
