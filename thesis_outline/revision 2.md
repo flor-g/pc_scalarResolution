@@ -1531,6 +1531,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-143 | 2026-10-02 | The user supplied the sources of the footnote of §5.2.4. Chomsky (2008, pp. 138, 143), Fodor (1983, p. 70), Simon (1962, p. 474) and Pearl (1988, pp. 145–146) verified. The Berwick and Weinberg file is Smith's (1986) review, so that claim is cited at second hand. Chomsky's sentence on binary Merge takes his hedge. 7 marks on 6 works | §17.62 |
 | R2-144 | 2026-10-02 | The user supplied the sources of §§2.1–2.3 except Doya et al. (2007). Amari and Nagaoka (1993/2000, p. vii), Amari (2016, p. vi) and Gershman (2019) verified. The file named for Richmond is the *Encyclopedia of computational neuroscience* (2nd ed., 2022); Doya et al. is cited as reported by Wimmer (2022, p. 163), or may be dropped (Q116). 3 marks on 2 works | §17.63 |
 | R2-145 | 2026-10-02 | Stalnaker's "Assertion" found by the user in its 1999 reprint and verified: "Stalnaker (1978/1999, p. 84)"; the suspension is lifted. The user's paper on Duhem (Maiocchi, 1990) supports the citation on the crucial experiment (p. 392) and tells against citing Duhem for underdetermination (pp. 385, 395). Q115 restated; 2 marks stand, both on Duhem | §17.64 |
+| R2-146 | 2026-10-02 | The user: "Do as you recommended. Also, you can drop Doya." Q115: underdetermination cited to Quine (1951) alone; Duhem's rejection of the crucial experiment cited as reported by Popper (1959/2002, p. 58). Q116: Doya et al. (2007) and the entry for Wimmer (2022) dropped. No [verify] mark remains in the outline; the check of §17.56 is closed | §17.65 |
 
 ---
 
@@ -9637,3 +9638,39 @@ experiments", and Maiocchi (1990, p. 392).
 
 **Status of the marks.** 2 stand, both on Duhem (1954), awaiting the user's ruling on Q115. Q116 (Doya et
 al.: keep the report through Wimmer, or drop) is also open.
+
+### 17.65 Q115 and Q116 ruled; no mark remains (the user, 2026-10-02)
+
+> Do as you recommended. Also, you can drop Doya.
+
+**Rulings (R2-146).** Applied at commit 6673753.
+- **Q115.** §2.5: "the underdetermination of theory by evidence (Quine, 1951)", without Duhem; and "which
+  Duhem rejects (1954, p. 188, as reported by Popper, 1959/2002, p. 58)". Duhem (1954) has no entry in the
+  reference list, since it is cited only at second hand and the list holds the work that was read.
+- **Q116.** Doya et al. (2007) is dropped from §2.1: "(Knill & Pouget, 2004; Friston, 2010)". The entry for
+  Wimmer (2022), which was in the list only to report it, is removed.
+
+**The check of §17.56 is closed.** `integrated_outline.md` carries no **[verify]** mark. Of the 61 marks on
+56 works with which the check began:
+
+| Outcome | Works |
+|---|---|
+| Verified against the work's own text, and in the reference list | 47 |
+| Cited at second hand, the reporting work named and in the list | 2: Berwick and Weinberg (1984), through Smith (1986); Duhem (1954), through Popper (1959/2002) |
+| Dropped: the work said something else | 3: Franke et al. (2016); Bruineberg et al. (2022); Lassiter (2017) |
+| Dropped: the user could not obtain it and the sentence did not need it | 2: Krantz et al. (1971); Doya et al. (2007) |
+| Replaced by the work that was in fact read | 2: Rizzi (1990) by Rizzi (2001); Yalcin's "Context probabilism" by his "Bayesian expressivism", both 2012 |
+
+**Sentences reworded because the source said something narrower or different.** §1.4, context and measure
+(R2-139); §1.4, Spohn's "ordinal conditional functions" (R2-138); §2.5, the clause on the elicited prior
+(R2-140); the footnote of §5.2.4, Chomsky's "arguably" (R2-143).
+
+**A check made at the close.** Each author–year citation in the text was matched to the reference list.
+Those with no entry are all second-hand citations, as APA has it: Dalrymple et al. (1998), Fox and Hackl
+(2006) and Magri (2009), through Chierchia et al. (2012); Matsumoto (1995), through Katzir (2007); and
+the two of the table above. Fifteen entries of the list are not cited in the outline's text; the list's
+scope note has it cover the notebook's appendices as well, and these were not checked against the
+notebook here.
+
+**Not part of this check.** The verification concerned the outline. `main.ipynb`'s References cell and
+its citations were not re-examined.
