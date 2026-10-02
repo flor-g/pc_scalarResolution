@@ -203,9 +203,9 @@ The claims bear on what human scalar processing need not contain to produce an e
   \]
   with mean \(\mu\) and variance \(\sigma^2>0\). Bogacz (2017) writes it \(f(x;\mu,\Sigma)\) (his Eq. 2).
 - State the space it lives in. Its support is the whole real line \(\mathbb R\), and its parameters range over \(\mathbb R\times\mathbb R_{>0}\). Bogacz remarks on the support himself: a normal density for light intensity includes negative numbers, and he keeps it for simplicity (Bogacz, 2017, §2).
-- Describe the family as a whole. The univariate Gaussians form a two-parameter exponential family, with natural parameters \((\mu/\sigma^2,\,-1/(2\sigma^2))\) and sufficient statistics \((x,x^2)\). Taken as a space in its own right, the family is the half-plane of pairs \((\mu,\sigma)\) with \(\sigma>0\); under the Fisher information metric it is a space of constant negative curvature, a hyperbolic plane (Amari & Nagaoka, 2000 [verify]; Amari, 2016 [verify]).
+- Describe the family as a whole. The univariate Gaussians form a two-parameter exponential family, with natural parameters \((\mu/\sigma^2,\,-1/(2\sigma^2))\) and sufficient statistics \((x,x^2)\). Taken as a space in its own right, the family is the half-plane of pairs \((\mu,\sigma)\) with \(\sigma>0\); under the Fisher information metric it is a space of constant negative curvature, a hyperbolic plane (Amari & Nagaoka, 1993/2000, p. vii; Amari, 2016, p. vi).
 - Note that the log-density is quadratic in \(x\). This is the property on which §2.2 turns.
-- Present the Bayesian brain hypothesis: perception as probabilistic inference, in which the brain represents uncertainty and combines a prior with a likelihood (Knill & Pouget, 2004; Doya et al., 2007 [verify]; Friston, 2010). Aitchison and Lengyel (2017) separate the hypothesis from predictive coding: Bayesian inference does not require predictive coding, and predictive coding does not require Bayesian inference. That separation is why the construction of §2.2 has to be set out on its own terms.
+- Present the Bayesian brain hypothesis: perception as probabilistic inference, in which the brain represents uncertainty and combines a prior with a likelihood (Knill & Pouget, 2004; Doya et al., 2007, as reported by Wimmer, 2022, p. 163; Friston, 2010). Aitchison and Lengyel (2017) separate the hypothesis from predictive coding: Bayesian inference does not require predictive coding, and predictive coding does not require Bayesian inference. That separation is why the construction of §2.2 has to be set out on its own terms.
 
 ## 2.2 Bogacz's construction in one dimension
 
@@ -243,7 +243,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 - Begin with Rao and Ballard (1999), the canonical hierarchical network of visual cortex. Higher levels send predictions down, lower levels send residual errors up, and the network accounts for extra-classical receptive-field effects such as end-stopping. Predictions descend through generative mappings, and precision-weighted errors ascend to update the estimates of latent states.
 - State what the free-energy principle adds (Friston, 2005, 2008, 2010). It offers a variational account of how an adaptive system may maintain a generative model and infer the hidden causes of its observations, with predictive coding as one proposed process implementation. It adds a single variational objective for inference and learning; learned variances and covariances, that is, precision, with attention cast as precision (Feldman & Friston, 2010); hierarchical dynamic models (Friston, 2008); an extension to action as active inference (Friston et al., 2010); and the ambition of a unified brain theory (Friston, 2010).
-- Describe its reception. The framework has been influential (Millidge et al., 2021, as a review). It has also been criticized: for whether the principle is falsifiable or a modelling framework (Colombo & Wright, 2021; Gershman, 2019 [verify]), for whether the theory is articulated enough to test (Kogo & Trengove, 2015), and for the gap between theory and implementation (Spratling, 2013).
+- Describe its reception. The framework has been influential (Millidge et al., 2021, as a review). It has also been criticized: for whether the principle is falsifiable or a modelling framework (Colombo & Wright, 2021; Gershman, 2019), for whether the theory is articulated enough to test (Kogo & Trengove, 2015), and for the gap between theory and implementation (Spratling, 2013).
 - Describe the role of locality in this landscape. Bogacz states his two constraints as necessary conditions of biological plausibility, and records that Rao and Ballard's (1999) model satisfied them fully and Friston's (2005) did not (Bogacz, 2017, §1; his Appendix A gives the original). Locality also connects predictive coding to the credit-assignment problem: predictive coding with local Hebbian plasticity approximates backpropagation (Whittington & Bogacz, 2017). Its mathematical formulation still requires symmetric forward and backward weights (Whittington & Bogacz, 2017), a version of backpropagation's weight-transport problem (Lillicrap et al., 2016), and later work relaxes that requirement (Millidge et al., 2020). Canonical models differ in how strictly they satisfy locality, which shows that locality is a substantive choice rather than a definitional property of predictive coding.
 - Place Bogacz's construction in the landscape. Bogacz (2017) restates Friston (2005) in minimal form, modified and extended so that it satisfies both locality constraints. It is therefore the locality-satisfying presentation of free-energy predictive coding, and the construction this paper builds against (see §3; nbtc 3, preamble item 4).
 
@@ -890,6 +890,10 @@ Abramsky, S., Banzhaf, W., Caves, L. S. D., Levin, M., Machado, P., Ofria, C., S
  
 Aitchison, L., & Lengyel, M. (2017). With or without you: Predictive coding and Bayesian inference in the brain. *Current Opinion in Neurobiology, 46*, 219-227. https://doi.org/10.1016/j.conb.2017.08.010
  
+Amari, S. (2016). *Information geometry and its applications*. Springer. https://doi.org/10.1007/978-4-431-55978-8
+ 
+Amari, S., & Nagaoka, H. (2000). *Methods of information geometry* (D. Harada, Trans.). American Mathematical Society; Oxford University Press. (Original work published 1993)
+ 
 Anderson, J. R. (1978). Arguments concerning representations for mental imagery. *Psychological Review, 85*(4), 249-277. https://doi.org/10.1037/0033-295X.85.4.249
  
 Bacon, F. (1902). *Novum organum* (J. Devey, Ed.). P. F. Collier & Son. (Original work published 1620)
@@ -973,6 +977,8 @@ Friston, K., Mattout, J., Trujillo-Barreto, N., Ashburner, J., & Penny, W. (2007
 Furutachi, S., & Hofer, S. B. (2026). Rethinking predictive processing. *Annual Review of Neuroscience, 49*, 471-494. https://doi.org/10.1146/annurev-neuro-102124-031410
  
 Gazdar, G. (1979). *Pragmatics: Implicature, presupposition, and logical form*. Academic Press.
+ 
+Gershman, S. J. (2019). What does the free energy principle tell us about the brain? *Neurons, Behavior, Data analysis, and Theory, 2*(3). https://doi.org/10.51628/001c.10839
  
 Geurts, B. (2010). *Quantity implicatures*. Cambridge University Press.
  
@@ -1135,6 +1141,8 @@ Vickers, S. (1989). *Topology via logic*. Cambridge University Press.
 Walsh, K. S., McGovern, D. P., Clark, A., & O'Connell, R. G. (2020). Evaluating the neurophysiological evidence for predictive processing as a model of perception. *Annals of the New York Academy of Sciences, 1464*(1), 242-268. https://doi.org/10.1111/nyas.14321
  
 Whittington, J. C. R., & Bogacz, R. (2017). An approximation of the error backpropagation algorithm in a predictive coding network with local Hebbian synaptic plasticity. *Neural Computation, 29*(5), 1229-1262. https://doi.org/10.1162/NECO_a_00949
+ 
+Wimmer, K. (2022). Adaptation in sensory cortices, models of. In D. Jaeger & R. Jung (Eds.), *Encyclopedia of computational neuroscience* (2nd ed., pp. 161-165). Springer. https://doi.org/10.1007/978-1-0716-1006-0
  
 Wolpert, D. H. (2008). Physical limits of inference. *Physica D: Nonlinear Phenomena, 237*(9), 1257-1281. https://doi.org/10.1016/j.physd.2008.03.040
  
