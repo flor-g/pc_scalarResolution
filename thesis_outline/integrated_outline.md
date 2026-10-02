@@ -920,13 +920,13 @@ Champollion, L., Alsop, A., & Grosu, I. (2019). Free choice disjunction as a rat
  
 Chemla, E., & Spector, B. (2011). Experimental evidence for embedded scalar implicatures. *Journal of Semantics, 28*(3), 359-400. https://doi.org/10.1093/jos/ffq023
  
-Chierchia, G. (2004). Scalar implicatures, polarity phenomena, and the syntax/pragmatics interface. In A. Belletti (Ed.), *Structures and beyond: The cartography of syntactic structures* (Vol. 3, pp. 39-103). Oxford University Press.
+Chierchia, G. (2004). Scalar implicatures, polarity phenomena, and the syntax/pragmatics interface. In A. Belletti (Ed.), *Structures and beyond: The cartography of syntactic structures* (Vol. 3, pp. 39-103). Oxford University Press. https://doi.org/10.1093/oso/9780195171976.003.0003
  
 Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synthese, 174*, 99-149. https://doi.org/10.1007/s11229-009-9686-6
  
 Chierchia, G. (2017). Scalar implicatures and their interface with grammar. *Annual Review of Linguistics, 3*, 245-264. https://doi.org/10.1146/annurev-linguistics-011516-033846
  
-Chierchia, G., Fox, D., & Spector, B. (2012). Scalar implicature as a grammatical phenomenon. In C. Maienborn, K. von Heusinger, & P. Portner (Eds.), *Semantics: An international handbook of natural language meaning* (Vol. 3, pp. 2297-2331). De Gruyter Mouton.
+Chierchia, G., Fox, D., & Spector, B. (2012). Scalar implicature as a grammatical phenomenon. In C. Maienborn, K. von Heusinger, & P. Portner (Eds.), *Semantics: An international handbook of natural language meaning* (Vol. 3, pp. 2297-2331). De Gruyter Mouton. https://doi.org/10.1515/9783110253382.2297
  
 Chomsky, N. (2008). On phases. In R. Freidin, C. P. Otero, & M. L. Zubizarreta (Eds.), *Foundational issues in linguistic theory: Essays in honor of Jean-Roger Vergnaud* (pp. 133-166). MIT Press. https://doi.org/10.7551/mitpress/9780262062787.003.0007
  
@@ -980,7 +980,7 @@ Gazdar, G. (1979). *Pragmatics: Implicature, presupposition, and logical form*. 
  
 Gershman, S. J. (2019). What does the free energy principle tell us about the brain? *Neurons, Behavior, Data analysis, and Theory, 2*(3). https://doi.org/10.51628/001c.10839
  
-Geurts, B. (2010). *Quantity implicatures*. Cambridge University Press.
+Geurts, B. (2010). *Quantity implicatures*. Cambridge University Press. https://doi.org/10.1017/CBO9780511975158
  
 Geurts, B., & Pouscoulous, N. (2009). Embedded implicatures?!? *Semantics and Pragmatics, 2*, Article 4, 1-34. https://doi.org/10.3765/sp.2.4
  
@@ -990,7 +990,7 @@ Goodman, N. D., & Frank, M. C. (2016). Pragmatic language interpretation as prob
  
 Goodman, N. D., & Stuhlmüller, A. (2013). Knowledge and implicature: Modeling language understanding as social cognition. *Topics in Cognitive Science, 5*(1), 173-184. https://doi.org/10.1111/tops.12007
  
-Grice, H. P. (1975). Logic and conversation. In P. Cole & J. L. Morgan (Eds.), *Syntax and semantics: Speech acts* (Vol. 3, pp. 41-58). Academic Press.
+Grice, H. P. (1975). Logic and conversation. In P. Cole & J. L. Morgan (Eds.), *Syntax and semantics: Vol. 3. Speech acts* (pp. 41-58). Academic Press.
  
 Griffiths, T. L., Lieder, F., & Goodman, N. D. (2015). Rational use of cognitive resources: Levels of analysis between the computational and the algorithmic. *Topics in Cognitive Science, 7*(2), 217-229. https://doi.org/10.1111/tops.12142
  
@@ -1042,7 +1042,7 @@ Lassiter, D., & Goodman, N. D. (2017). Adjectival vagueness in a Bayesian model 
  
 Lauritzen, S. L., & Spiegelhalter, D. J. (1988). Local computations with probabilities on graphical structures and their application to expert systems. *Journal of the Royal Statistical Society: Series B (Methodological), 50*(2), 157-194. https://doi.org/10.1111/j.2517-6161.1988.tb01721.x
  
-Levinson, S. C. (2000). *Presumptive meanings: The theory of generalized conversational implicature*. MIT Press.
+Levinson, S. C. (2000). *Presumptive meanings: The theory of generalized conversational implicature*. MIT Press. https://doi.org/10.7551/mitpress/5526.001.0001
  
 Lewis, A. G., & Bastiaansen, M. (2015). A predictive coding framework for rapid neural dynamics during sentence-level language comprehension. *Cortex, 68*, 155-168. https://doi.org/10.1016/j.cortex.2015.02.014
  
@@ -1148,7 +1148,7 @@ Wolpert, D. H. (2008). Physical limits of inference. *Physica D: Nonlinear Pheno
  
 Wu, S.-W., Delgado, M. R., & Maloney, L. T. (2009). Economic decision-making compared with an equivalent motor task. *Proceedings of the National Academy of Sciences, 106*(15), 6088-6093. https://doi.org/10.1073/pnas.0900102106
  
-Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention: A case study on gradable adjectives. *Semantics and Pragmatics, 15*(9). https://doi.org/10.3765/sp.15.9
+Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention: A case study on gradable adjectives. *Semantics and Pragmatics, 15*, Article 9. https://doi.org/10.3765/sp.15.9
  
 Yalcin, S. (2012). Bayesian expressivism. *Proceedings of the Aristotelian Society, 112*(2), 123-160. https://doi.org/10.1111/j.1467-9264.2012.00329.x
  
