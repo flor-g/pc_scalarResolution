@@ -1526,6 +1526,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-138 | 2026-10-01 | The user supplied the sources of §1.4 except Stalnaker (1978). Kratzer (1981, pp. 47–48) and Spohn (1988, p. 115) verified and applied; Spohn's term is "ordinal conditional functions". The Yalcin file is "Bayesian expressivism" and carries the claim more exactly than the outline states it; Lassiter's chapter 4 does not concern the context; the Rizzi file is the 2001 handbook chapter (Q112, Q113 open) | §17.57 |
 | R2-139 | 2026-10-01 | The user: "all approved. Suspend Stalnaker's [verify]. I will try to find it later." Q112: §1.4's sentence on context and measure reworded to Yalcin's text, cited with pages; Lassiter (2017) dropped. Q113: the locality footnote cites Rizzi (2001, p. 89). Stalnaker (1978) keeps its mark, suspended. 23 marks stand on 20 works | §17.58 |
 | R2-140 | 2026-10-01 | The user: "drop Franke." Franke et al. (2016) removed from §§1.3 and 2.5; §2.5's clause now rests on §1.3's computation and is limited to the one set of items (the agent's wording, open to the user). 21 marks stand on 19 works | §17.59 |
+| R2-141 | 2026-10-01 | The user: "drop Bruineberg then. I added Bott and Hirschbeg but I can't find Krantz DH." Bruineberg et al. (2022) dropped from §2.3. Bott and Noveck (2004) verified, both marks removed. Hirschberg (1985, p. 125) verified in the ProQuest scan. Krantz et al. (1971) cannot be found by the user; its mark stands (Q114). 17 marks on 16 works | §17.60 |
 
 ---
 
@@ -9438,3 +9439,35 @@ records of the works still to be read were given to the user in the same reply; 
 
 **Status of the marks.** 21 stand, on 19 works: Stalnaker (1978), suspended; Bruineberg et al. (2022),
 awaiting a ruling; 17 works awaiting their texts.
+
+### 17.60 Bruineberg dropped; Bott and Noveck, and Hirschberg, read (the user, 2026-10-01)
+
+> drop Bruineberg then. I added Bott and Hirschbeg but I can't find Krantz DH.
+
+**Rulings (R2-141).** Applied at commit 14efbb9.
+- **Bruineberg et al. (2022)** is dropped from §2.3 (finding 3 of §17.56). The first criticism is now
+  cited to Colombo and Wright (2021) and Gershman (2019), the latter still marked.
+- **Bott and Noveck (2004)**, read in `Bott&Noveck_2004.pdf` (pp. 437–457). The study uses a sentence
+  verification task with reaction times. Its abstract: participants "are less accurate and take
+  significantly longer to answer correctly when instructions call for a *Some but not all* interpretation",
+  and "the inference adds extra processing time" (p. 444). Both of the outline's uses stand: "response
+  times" in §2.5 and "the processing cost measured for scalar implicature" in §1.6. Both marks removed.
+- **Hirschberg (1985)**, read in `hirschberg85.pdf`, the ProQuest reproduction of the dissertation (236
+  pages of file; a scan without a text layer, read as page images). Title page: Julia Bell Hirschberg, *A
+  theory of scalar implicature*, a dissertation in Computer and Information Science, University of
+  Pennsylvania, 1985. §5.3, "Ranking utterances via posets", runs from p. 121 to p. 132. On p. 125: "the
+  relations that support scalar implicature … turn out to be just the class of PARTIALLY ORDERED SETS, or
+  POSETS", and in footnote 124, "any poset — in an appropriate context (See Section 6.3.2.3.) — can
+  support scalar implicature". §1.7's row reads "Any partially ordered set can license a scalar
+  inference"; it gains the page. Her qualification, "in an appropriate context", is not in the row; "can"
+  covers it, and the row is left as worded.
+- **Krantz et al. (1971).** The user cannot find it. Its mark stands; nothing is substituted. The row it
+  sits in, *a measurement scale (ordinal, interval, ratio)*, also cites Sassoon (2010) and R. van Rooij
+  (2011), both verified. Options put to the user: suspend the mark as with Stalnaker (1978); drop the
+  citation and let the other two carry the row; or cite it at second hand, since Sassoon's abstract names
+  it as the source of "measurement theory's four-way typology of measures" (Q114).
+
+**Status of the marks.** 17 stand, on 16 works: Stalnaker (1978), suspended; Krantz et al. (1971), Q114;
+and 14 works awaiting their texts: Amari (2016); Amari and Nagaoka (2000); Anderson (1978); Berwick and
+Weinberg (1984); Chomsky (2008); Doya et al. (2007); Duhem (1954), twice; Fodor (1983); Gershman (2019);
+Lakatos (1970); Pearl (1988); Popper (1959); Simon (1962); Tomlinson et al. (2013).
