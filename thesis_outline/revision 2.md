@@ -1533,6 +1533,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-145 | 2026-10-02 | Stalnaker's "Assertion" found by the user in its 1999 reprint and verified: "Stalnaker (1978/1999, p. 84)"; the suspension is lifted. The user's paper on Duhem (Maiocchi, 1990) supports the citation on the crucial experiment (p. 392) and tells against citing Duhem for underdetermination (pp. 385, 395). Q115 restated; 2 marks stand, both on Duhem | §17.64 |
 | R2-146 | 2026-10-02 | The user: "Do as you recommended. Also, you can drop Doya." Q115: underdetermination cited to Quine (1951) alone; Duhem's rejection of the crucial experiment cited as reported by Popper (1959/2002, p. 58). Q116: Doya et al. (2007) and the entry for Wimmer (2022) dropped. No [verify] mark remains in the outline; the check of §17.56 is closed | §17.65 |
 | R2-147 | 2026-10-02 | The user: "now check the notebook citations." `main.ipynb`'s 21 reference entries and the citations of its text checked against Crossref, PubMed, Bogacz's tutorial and the sources held. Nothing applied to the notebook; thirteen findings and a list of sources wanted are in §17.66 (Q117). Three qualified marks the check of §17.56 had missed in the outline's list are cleared at 733cc46 | §17.66 |
+| R2-148 | 2026-10-02 | The user supplied Xiang et al. (2022), Sauerland (2004), Levinson (2000, ch. 1), MacKay (1998), Bogacz (2017) in the journal's pagination, Friston (2005), Salinas & Thier (2000), and Stalnaker's (1980) review in place of Gazdar (1979). All eight are the works named. N5 is closed (the pages stand); N11 is confirmed (Gazdar's implicature is the strong one); N8 and N13 are narrowed. Fourteen edits to the notebook and six to the outline's list are specified in §17.67 and await the user's word (Q117) | §17.67 |
 
 ---
 
@@ -9760,3 +9761,57 @@ journal's pagination; Friston (2005); Salinas & Thier (2000); Gazdar (1979), cha
 because the claims are general: Grice (1975), Geurts (2010), Davey & Priestley (2002), Danskin (1967),
 Frank & Goodman (2012), Goodman & Frank (2016). A work that cannot be obtained can be cited at second
 hand, or its sentence reworded, as in §§17.60–17.65.
+
+### 17.67 The notebook's sources read in the user's copies; the edits specified (the user, 2026-10-02)
+
+> I have added the major ones, but I can't find Gazdar, so I've added Stalnaker's 1980 review of this.
+
+**Ruling (R2-148).** The eight files were identified from their own pages before anything was cited from
+them. Each is the work its name gives. Nothing is applied: the edits below wait for the user's word (Q117).
+
+**What was read.**
+
+| File | Work | Result |
+|---|---|---|
+| `Bogacz_2017.pdf` | The journal's PDF, pp. 198–211 | **N5 closed.** Eq. (6) is on p. 200; Eqs. (50), (53) and (54) on p. 206; Eqs. (59)–(61) on p. 207. The five pages in Text cells 1 and 2 stand. The sentence on Friston's minimum is on p. 202. |
+| `Friston_2005.pdf` | *Phil. Trans. R. Soc. B*, 360(1456), 815–836 | **N8 narrowed.** Friston writes \(\Sigma_i^{1/2}=1+\lambda_i\), with \(\lambda_i\) the lateral connection strengths (p. 822). He states no minimum. That the estimated variance has "the minimum value of 1" is Bogacz's statement of it (p. 202). |
+| `MacKay_1998.pdf` | *Machine Learning*, 33(1), 77–86 | Supported. The location of a density's maximum is not invariant under a non-linear reparameterization (p. 77), and the Jacobian of the change to the softmax basis is proportional to \(\prod_i p_i\) (p. 79). In the softmax basis the most probable point of a Dirichlet is its mean (p. 80). MacKay does not say "a single mode". |
+| `Salinas&Thier_2000.pdf` | *Neuron*, 27(1), 15–21, a meeting report | Supported: gain modulation is "a change in the response amplitude of a neuron that is independent of its selectivity", and multiplicative interactions are its trademark (p. 15). |
+| `Sauerland_2004.pdf` | *Linguistics and Philosophy*, 27(3), 367–391 | **N11 confirmed.** Gazdar's scalar implicature is \(K\neg\psi\), "the speaker is certain that \(\psi\) is false" (p. 369). Soames (1982) and Horn (1989) hold that the maxims yield only \(\neg K\psi\) (p. 383). Sauerland derives \(\neg K\psi\) first, the primary implicature, and \(K\neg\psi\) by a second step, the secondary implicature (pp. 383, 388). The notebook's sentence is right for Sauerland and wrong for Gazdar. |
+| `Stalnaker_1980_GazdarReview.pdf` | *Language*, 56(4), 902–905 | Read. It confirms the book's record (Academic Press, 1979, xv + 186 pp.). It does not discuss the epistemic form of Gazdar's scalar implicatures, so it is not cited; Sauerland (2004) is the reporting work. |
+| `Levinson_2000.pdf` | Chapter 1, pp. 11–72 | Supported. A generalized implicature is "a default inference" (p. 11); conversational implicatures are cancellable and non-conventional (p. 15); the inference rests on general expectations and not on "direct computations about speaker-intentions" (p. 22); the Q heuristic, "What you do not say is not the case", is restricted to sets of salient alternates, and gives "some" > 'not all' (p. 36). |
+| `xiang-kennedy-xu-leffel-2022.pdf` | *Semantics and Pragmatics*, Volume 15, Article 9, 1–64 | **N13 narrowed.** Supported: 48 image sets of five images, each paired with two antonyms, 96 items (pp. 16, 21); Experiment 1 names no adjective (p. 17); the latin square shows no participant both adjectives of an image set (p. 22; Experiment 3 follows the same procedure, p. 26); Experiment 3's question (p. 26, §2.3.1); the smoothing of zero priors by 0.00001 and the mirrored priors of an antonym pair (p. 31). Two points of wording. The authors report their thresholds as "very close to what we would expect from theories that postulate semantic conventions" for closed-scale adjectives (p. 42) and offer "some initial evidence" (p. 47); "attribute" is stronger than that. Experiments 2 and 3 are reported with separate samples, 116 and 135 participants (pp. 21, 26); the article does not say whether any person took part in both. |
+
+**Still not read**, and not supplied: Gazdar (1979), Grice (1975), Geurts (2010), Davey & Priestley (2002),
+Danskin (1967), and the full texts of Frank & Goodman (2012) and Goodman & Frank (2016). The claims made
+with them are general, and their records are verified (§17.66).
+
+**The edits specified for `main.ipynb`.** Each was string has been counted once in its cell.
+
+| | Cell | Was | Now |
+|---|---|---|---|
+| S1 (N6) | Text cell 3, §7 | Both are stated at the inference stage, before plasticity is introduced, and both are exactly our quantity: | Both are stated for his single-node example (§2.5), and both are exactly our quantity: |
+| S2 (N3) | Text cell 3, §8.5 | (Danskin's theorem, invoked without proof; its hypotheses hold because \(x^\ast\) is unique by §8.1) | (Danskin, 1967; the theorem is invoked without proof, and its hypotheses hold because \(x^\ast\) is unique by §8.1) |
+| S3 (N8) | Text cell 3, §3 | This is the minimum admitted by Friston (2005) and adopted by Bogacz to keep the error-unit dynamics from diverging; | This is the minimum that Friston (2005) imposes on the estimated variance, as Bogacz reports it (p. 202; Friston writes \(\Sigma^{1/2}=1+\lambda\), p. 822), to keep the error-unit dynamics from diverging; |
+| S4 (N7) | Appendix B, *Locality* | … associated with these inputs. | … associated with these inputs (rather than information encoded in other parts of the circuit). |
+| S5 (N11) | Appendix B | Gazdar (1979) and Sauerland (2004) derive in the first instance the epistemically weak inference that the speaker was not in a position to assert the stronger alternative, and reach its negation only through a further assumption about what the speaker knows, where Levinson (2000) takes the negation itself as the default. | Gazdar (1979) derives directly the strong inference that the speaker is certain the stronger alternative is false (as reported by Sauerland, 2004, p. 369). Sauerland (2004, pp. 383, 388) derives in the first instance the weak inference that the speaker is not certain of the stronger alternative, and reaches its negation only by a further step. Levinson (2000, p. 36) takes the negation itself as the default. |
+| S6 (N9) | Appendix B | grammatical (Chierchia, 2004; Katzir, 2007; Chierchia et al., 2012) | grammatical (Chierchia, 2004; Chierchia et al., 2012) |
+| S7 (N10) | Appendix B | a covert exhaustification operator in the parse of that very utterance for the second | compositional rules or a covert exhaustification operator applying in the parse of that very utterance for the second |
+| S8 (N12) | Appendix C, §4 | the vertex Horn (1972) observes is never lexicalized in a natural language. | the vertex that is not lexicalized as one word (Horn, 1972, as reported by Katzir & Singh, 2013). |
+| S9 (N12) | Appendix D, §2 | being disjoint and not exhaustive (Horn, 1972). | being disjoint and not exhaustive. |
+| S10 (N13) | Appendix F, §1 | Xiang et al. attribute the endpoint-oriented thresholds of the absolute classes to a semantic convention tied to closed scales. | Xiang et al. relate the endpoint-oriented thresholds of the absolute classes to a semantic convention for closed-scale adjectives (pp. 42, 47). |
+| S11 (N13) | Appendix F, §8 | Experiments 2 and 3 drew different participants | Experiments 2 and 3 were run on separate samples of participants |
+| S12 | Text cell 4 | (MacKay, 1998). … MacKay's result that in the softmax basis a Dirichlet has a single mode, and that the mode coincides with the mean. | (MacKay, 1998, pp. 77, 79). … MacKay's (1998, p. 80) result that in the softmax basis the most probable point of a Dirichlet is its mean. |
+| S13 (N1, N2, N9, N12) | References | The header's sentence on DOIs; no DOI on Chierchia (2004), Chierchia et al. (2012), Geurts (2010), Levinson (2000); entries for Katzir (2007) and Kennedy (2007) | "APA 7th. DOIs are given where one is registered for the edition cited."; the four DOIs of N1 added; the entries for Katzir (2007) and Kennedy (2007) removed, neither being cited in the notebook after S6; an entry for Katzir & Singh (2013) added, as in the outline's list |
+| S14 | Code Cell 2, a comment | his own solution theta* = u / v_p | the optimum of his linear example, theta* = u / v_p, |
+
+S14 changes a comment in a code cell and no executable line. S9 removes a citation from a sentence that
+defines the relation it names.
+
+**The edits specified for the outline's reference list.** The four DOIs of N1, on Chierchia (2004),
+Chierchia et al. (2012), Geurts (2010) and Levinson (2000). For N4, Grice (1975) as "*Syntax and semantics:
+Vol. 3. Speech acts* (pp. 41-58)", and Xiang et al. (2022) as "*Semantics and Pragmatics, 15*, Article 9",
+which is how the journal's own first page numbers it.
+
+**Q117 (open).** Whether S1–S14 and the six changes to the outline's list are applied as specified. The
+notebook's edits are prose and one comment; they are applied on a scratch copy and verified by a full run.
