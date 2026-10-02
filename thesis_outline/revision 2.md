@@ -1521,6 +1521,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-133 | 2026-10-01 | The user: "now go ahead with the Section 5 and 6 text with its headings and remaining pointers", in academic English, complete sentences, concise and without redundancy. §17.48's and §17.49's text applied after a language pass of 49 listed edits, none changing a claim; S5-36's headings, seven pointers in Sections 0–3, R3-T7's pointers and the word table applied (commit 70c030d). S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.52 |
 | R2-134 | 2026-10-01 | The user: "Now apply the four items left"; the notebook carries different information than the paper, its conjectures are pointers to the paper, and it holds implementation specifications and mathematical details the paper leaves out. S5-10, S5-37 and the thesis's half of S4-e applied to the outline; the notebook's prose applied with S5-32 and S5-34 revised under the rule (appendix F no longer states a conjecture) | §17.53 |
 | R2-135 | 2026-10-01 | The user: "can you review the indicative word allocation and update it?" The table is re-derived, one row per section: the outline's present words (30,751), each section's share, and a target that applies the share to the previous total of 11,045. The previous targets predate revision 2 and total 36 per cent of the outline's length. The total itself is left to the user (Q111) | §17.54 |
+| R2-136 | 2026-10-01 | The user: "its unlikely that we can fit all these content into a 10000ish words paper. So let's aim at 20000 words for now." Q111 answered for now: the allocation is each section's share applied to 20,000 words (530, 3,400, 1,830, 3,100, 5,140, 4,310, 1,690). §0, item 3 declares the appendix acronym with the file's name | §17.55 |
 
 ---
 
@@ -9161,3 +9162,39 @@ section carries and are not a forecast of the paper's length.
 
 **Question (Q111).** What total should the allocation be derived for: the previous 11,045, a limit the
 programme sets, or the length the outline's content needs?
+
+### 17.55 The allocation at 20,000 words; the appendix declaration in §0 (the user, 2026-10-01)
+
+> fix the appendix C declaration.  Let's be realistic: its unlikely that we can fit all these content into a 10000ish words paper. So let's aim at 20000 words for now. Can you redo the table?
+
+**Rulings (R2-136).**
+- **Q111, for now.** The allocation is derived for a total of 20,000 words. The user's "for now" is kept:
+  the total is a working aim and can be revised.
+- **The declaration.** §0, item 3 read "nb appdx. C, hereafter nb appdx. C, §8". It is the outline's first
+  pointer to a notebook appendix, so it declares the acronym with the file's name, as Entry 9 of the
+  composition guide requires: "main.ipynb appendix C, hereafter nb appdx. C, §8".
+
+**The table.** Each section's share of the outline, applied to 20,000 and rounded to ten. The division is
+§17.54's; only the total changes.
+
+| Part | Outline now | Share | Target | At 11,045 (§17.54) |
+|---|---:|---:|---:|---:|
+| Section 0. Introduction | 817 | 2.7% | 530 | 290 |
+| Section 1. Scalar resolution and the limits of the existing division | 5,234 | 17.0% | 3,400 | 1,880 |
+| Section 2. Predictive coding under the free-energy principle | 2,810 | 9.1% | 1,830 | 1,010 |
+| Section 3. Proposed architecture | 4,759 | 15.5% | 3,100 | 1,710 |
+| Section 4. Evaluation | 7,907 | 25.7% | 5,140 | 2,840 |
+| Section 5. Conjectures regarding an additional level | 6,622 | 21.5% | 4,310 | 2,380 |
+| Section 6. Limitations and conclusion | 2,602 | 8.5% | 1,690 | 935 |
+| **Total** | **30,751** | **100%** | **20,000** | **11,045** |
+
+The outline's table carries the first four columns. The counts were taken again after the declaration
+was corrected and are unchanged.
+
+**What the total implies.** 20,000 words is 65 per cent of the outline's present length. The outline's
+words are not the paper's (§17.54, *How the words were counted*), so the figure is a guide to how far
+each section has to be condensed in drafting and not a measured shortfall. §17.54's caution stands: a
+share follows length, and a division by judgement would differ.
+
+**Applied** to `integrated_outline.md` at commit 968452f. The user's instruction came with the word
+to apply, so this record follows the edit.
