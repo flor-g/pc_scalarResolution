@@ -1522,6 +1522,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-134 | 2026-10-01 | The user: "Now apply the four items left"; the notebook carries different information than the paper, its conjectures are pointers to the paper, and it holds implementation specifications and mathematical details the paper leaves out. S5-10, S5-37 and the thesis's half of S4-e applied to the outline; the notebook's prose applied with S5-32 and S5-34 revised under the rule (appendix F no longer states a conjecture) | §17.53 |
 | R2-135 | 2026-10-01 | The user: "can you review the indicative word allocation and update it?" The table is re-derived, one row per section: the outline's present words (30,751), each section's share, and a target that applies the share to the previous total of 11,045. The previous targets predate revision 2 and total 36 per cent of the outline's length. The total itself is left to the user (Q111) | §17.54 |
 | R2-136 | 2026-10-01 | The user: "its unlikely that we can fit all these content into a 10000ish words paper. So let's aim at 20000 words for now." Q111 answered for now: the allocation is each section's share applied to 20,000 words (530, 3,400, 1,830, 3,100, 5,140, 4,310, 1,690). §0, item 3 declares the appendix acronym with the file's name | §17.55 |
+| R2-137 | 2026-10-01 | The user: "now verify the citations that need to be verified." 61 marks on 56 works checked against each work's registration record and its own text. 31 works verified: 33 marks removed, 31 entries added. 25 works keep 28 marks: 22 whose text could not be read, and three findings awaiting a ruling (Franke et al., 2016, concludes the reverse of what it is cited for; Spohn's 1988 term; Bruineberg et al., 2022) | §17.56 |
 
 ---
 
@@ -9198,3 +9199,123 @@ share follows length, and a division by judgement would differ.
 
 **Applied** to `integrated_outline.md` at commit 968452f. The user's instruction came with the word
 to apply, so this record follows the edit.
+
+### 17.56 The citations marked [verify], checked (the user, 2026-10-01)
+
+> now verify the citations that need to be verified. If you need anything to be downloaded, tell me.
+
+**Ruling (R2-137).** Every citation that carries **[verify]** in `integrated_outline.md` is checked. A work
+whose record and whose attributed claim are both confirmed loses its mark and enters the reference list
+(§1.6). The others keep the mark, and what each still needs is listed.
+
+**The count.** 61 marks on 56 works. None of the 56 is held in `agent/literature/`, and none was in the
+reference list. 33 marks on 31 works are removed. 28 marks on 25 works stand.
+
+**The standard applied.**
+- *Record.* Authors, year, title, venue, volume, issue and pages are taken from the registration record of
+  the work's DOI (Crossref), and where that record lacks a field, from the publisher's own page as a search
+  returns it. No field is written from memory.
+- *Claim.* The sentence that cites the work is compared with the work's own text: its abstract as an index
+  holds it (Crossref, OpenAlex, Europe PMC, Semantic Scholar), or its full text where that was open to
+  read. A publisher's blurb, a review and an encyclopedia entry are not the work's text and were not used.
+- A work whose record is confirmed and whose text could not be read keeps its mark.
+- Several publishers' pages refuse automated reading (ScienceDirect, PhilPapers, APA PsycNet, MIT Press,
+  Springer for closed chapters). Their bot checks were not worked around.
+
+**Verified: mark removed, entry added (31 works). Applied at commit de3cffa.**
+
+| Work | Record | What the outline cites it for | Read |
+|---|---|---|---|
+| Bargmann & Marder (2013) | *Nature Methods, 10*(6), 483–490 | a wiring diagram underdetermines the computation | abstract: "what information is needed beyond connectivity diagrams" |
+| Bergen et al. (2016) | *Semantics and Pragmatics, 9*(20) | embedded implicature needs lexical uncertainty | abstract |
+| Bévalot & Meyniel (2024) | *Communications Psychology, 2*, 111 | explicit priors are weighted less and enter different computations | abstract: the weight of priors "markedly smaller for explicit priors"; "different computations" |
+| Bowers & Davis (2012) | *Psychological Bulletin, 138*(3), 389–414 | the flexibility of Bayesian models | abstract |
+| Breheny et al. (2018) | *Natural Language Semantics, 26*(2), 85–110 | the symmetry problem forces a restriction | abstract |
+| Champollion et al. (2019) | *Semantics and Linguistic Theory, 29*, 238–257 | RSA over exhaustified meanings | abstract |
+| Degen & Tanenhaus (2015) | *Cognitive Science, 39*(4), 667–710 | numerals compete with *some* | abstract |
+| Fleming & Daw (2017) | *Psychological Review, 124*(1), 91–114 | confidence as a second-order read-out | abstract |
+| Fox & Katzir (2011) | *Natural Language Semantics, 19*(1), 87–107 | symmetry; contextual restriction of alternatives | abstract |
+| Franke & Bergen (2020) | *Language, 96*(2), e77–e96 | grammatical readings as the hypothesis space of a probabilistic choice | abstract |
+| Frémaux & Gerstner (2016) | *Frontiers in Neural Circuits, 9*, 85 | three-factor rules | abstract |
+| Friston et al. (2010) | *Biological Cybernetics, 102*(3), 227–260 | the extension to action | abstract |
+| Hertwig et al. (2004) | *Psychological Science, 15*(8), 534–539 | description against experience | abstract |
+| Huang & Snedeker (2009) | *Cognitive Psychology, 58*(3), 376–415 | visual-world eye-tracking | abstract |
+| Jones & Love (2011) | *Behavioral and Brain Sciences, 34*(4), 169–188 | the flexibility of Bayesian models | abstract |
+| Katzir & Singh (2013) | *Linguistics and Philosophy, 36*(1), 1–29 | Horn's gap at the O corner; the tie broken by counting negations | the authors' manuscript of 24 April 2013, §§1–1.2 (pp. 1–6 of the manuscript, not the journal's pagination) |
+| Knill & Pouget (2004) | *Trends in Neurosciences, 27*(12), 712–719 | the Bayesian brain hypothesis | abstract |
+| Kwisthout & van Rooij (2020) | *Computational Brain & Behavior, 3*(2), 174–188 | tractability depends on the model's structure and the number of hypotheses | the open text, *Tractability results*, read through a fetching tool that returns quotations |
+| Lauritzen & Spiegelhalter (1988) | *Journal of the Royal Statistical Society B, 50*(2), 157–194 | local structure makes exact inference efficient | summary |
+| Litwin & Miłkowski (2020) | *Cognitive Science, 44*(7), e12867 | unconstrained precision | the open text, §3.2: precision as "a free variable that can be adjusted to fit every explanation" |
+| Nieuwland et al. (2010) | *Journal of Memory and Language, 63*(3), 324–346 | event-related potentials | abstract |
+| Pitt & Myung (2002) | *Trends in Cognitive Sciences, 6*(10), 421–425 | a good fit is not by itself evidence | abstract |
+| Quine (1951) | *The Philosophical Review, 60*(1), 20–43 | underdetermination | §6, in an online transcription of the article |
+| Roberts & Pashler (2000) | *Psychological Review, 107*(2), 358–367 | a good fit is not by itself evidence | abstract |
+| Sassoon (2010) | *Synthese, 174*(1), 151–180 | measurement scales | abstract |
+| Shapson-Coe et al. (2024) | *Science, 384*(6696), eadk4858 | a cubic millimetre of human temporal cortex | abstract |
+| Thakur et al. (2021) | *Scientific Reports, 11*, 16932 | implicit and explicit priors are implemented differently | abstract |
+| I. van Rooij (2008) | *Cognitive Science, 32*(6), 939–984 | cognitive models must be tractable | abstract |
+| R. van Rooij (2011) | *Journal of Semantics, 28*(3), 335–358 | measurement scales | abstract |
+| van Tiel et al. (2016) | *Journal of Semantics, 33*(1), 137–175 | implicature rates differ across scales; boundedness and semantic distance | abstract |
+| Wu et al. (2009) | *PNAS, 106*(15), 6088–6093 | probabilities weighted differently when described and when experienced | abstract |
+
+**Three findings. Each needs the user's ruling, and each mark stands until then.**
+1. **Franke et al. (2016) does not say what §§1.3 and 2.5 cite it for.** The outline has "an elicited prior
+   varies with the method that elicits it (Franke et al., 2016)". The paper compares three measures (slider
+   ratings, a give-a-number task, a choice between two intervals) and concludes the reverse: "The data and
+   model presented here suggest that mean slider ratings are consistent with other measures of subjective
+   belief, namely from give-a-number and paired comparison tasks" (p. 6 of the authors' copy). It models
+   each task's responses as generated from one latent belief through a link function of that task, and
+   reports two places where the model misfits. The record is confirmed: *Proceedings of the 38th Annual
+   Conference of the Cognitive Science Society*, pp. 2669–2674. Options: (a) drop the citation in both
+   places, leaving §1.3's own measurement to carry the claim; (b) cite it for what it does say, for
+   example "Franke et al. (2016) relate three elicitation tasks to one latent belief through a link
+   function for each task".
+2. **Spohn (1988) does not use the name "ranking functions".** The 1988 chapter is "Ordinal conditional
+   functions: A dynamic theory of epistemic states". Proposed for §1.4: "Spohn's (1988) ordinal conditional
+   functions". The chapter itself was not read.
+3. **Bruineberg et al. (2022) is cited for a different criticism.** §2.3 cites it, with Colombo and Wright
+   (2021) and Gershman (2019), for "whether the principle is falsifiable or a modelling framework". Its
+   abstract criticizes one construct: it separates Markov blankets as "an epistemic tool for Bayesian
+   inference" from their "novel metaphysical use in the free energy framework". That bears on the second
+   half of the outline's phrase and not on falsifiability. Options: keep it for "a modelling framework"
+   only, or name its criticism.
+
+**Record confirmed, text not read (22 works). Each keeps its mark.**
+
+| Work | Record | What has to be read |
+|---|---|---|
+| Amari (2016) | *Information geometry and its applications*, Springer | that the Gaussian family under the Fisher metric has constant negative curvature |
+| Amari & Nagaoka (2000) | *Methods of information geometry*, AMS and Oxford University Press | the same |
+| Anderson (1978) | *Psychological Review, 85*(4), 249–277 | the mimicry of representation and process |
+| Berwick & Weinberg (1984) | *The grammatical basis of linguistic performance*, MIT Press | Subjacency's functional source in the parser |
+| Bott & Noveck (2004) | *Journal of Memory and Language, 51*(3), 437–457 | response times; a measured processing cost |
+| Chomsky (2008) | "On phases", in Freidin, Otero & Zubizarreta (Eds.), MIT Press; the registration record gives pp. 132–166, the usual citation 133–166 | the Phase Impenetrability Condition from minimal computation; binary Merge |
+| Doya et al. (2007) | *Bayesian brain*, MIT Press; the registration record gives 2006 | the hypothesis as stated in §2.1 |
+| Duhem (1954) | *The aim and structure of physical theory* (P. P. Wiener, Trans.), Princeton University Press | underdetermination; the crucial experiment |
+| Fodor (1983) | *The modularity of mind*, MIT Press | encapsulation and speed |
+| Gershman (2019) | *Neurons, Behavior, Data analysis, and Theory, 2*(3) | the abstract does not state the criticism §2.3 cites |
+| Hirschberg (1985) | doctoral dissertation, University of Pennsylvania (MS-CIS-85-56) | any partially ordered set can license a scalar implicature |
+| Krantz et al. (1971) | *Foundations of measurement* (Vol. 1), Academic Press | measurement types |
+| Kratzer (1981) | in Eikmeyer & Rieser (Eds.), *Words, worlds, and contexts*, de Gruyter; pages not in the record | the ordering source |
+| Lakatos (1970) | in Lakatos & Musgrave (Eds.), *Criticism and the growth of knowledge*, Cambridge University Press, pp. 91–196 | the protective belt and the hard core |
+| Lassiter (2017) | *Graded modality*, Oxford University Press | that the context is taken to be a measure. The outline's "Lassiter, 2017" is not Lassiter and Goodman (2017), which is in the list |
+| Pearl (1988) | *Probabilistic reasoning in intelligent systems*, Morgan Kaufmann | message passing between neighbours |
+| Popper (1959) | *The logic of scientific discovery*, Hutchinson | falsifiability |
+| Rizzi (1990) | *Relativized minimality*, MIT Press | locality as a bound on a dependency's reach |
+| Simon (1962) | *Proceedings of the American Philosophical Society, 106*(6), 467–482 | near decomposability |
+| Stalnaker (1978) | in Cole (Ed.), *Syntax and semantics 9: Pragmatics*, pp. 315–332 | the context set |
+| Tomlinson et al. (2013) | *Journal of Memory and Language, 69*(1), 18–35 | mouse-tracking |
+| Yalcin (2012) | in Aloni et al. (Eds.), *Logic, language and meaning* (LNCS 7218), Springer, pp. 12–21 | the context as a measure |
+
+Spohn (1988) is confirmed as a record too: in Harper and Skyrms (Eds.), *Causation in decision, belief
+change, and statistics*, Vol. 2, Kluwer, pp. 105–134.
+
+**Changes beside the marks.**
+- *Two authors named van Rooij.* APA 7 gives the initials in the text when two first authors share a
+  surname: "R. van Rooij (2011)" in §1.7 and "I. van Rooij, 2008" in the footnote of §5.2.4.
+- *Two entries of the list were out of order*, both put there in this round: Kennedy and McNally (2005)
+  stood before Kennedy (2007), and Rotstein and Winter (2004) before Rooth (1985). Both are moved.
+
+**Files.** The fetching tool kept a copy of two open PDFs it was pointed at, the authors' copies of Katzir
+and Singh (2013) and of Franke et al. (2016). They are in the session's own cache, outside the repository,
+and nothing was added to `agent/literature/`. No other file was fetched.
