@@ -4,15 +4,18 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 
 ## Indicative word allocation
 
-| Part | Target |
-|---|---:|
-| Opening and background, Sections 1–2 | 4,235 words |
-| Section 3. Proposed architecture | 1,530 words |
-| Section 4. Evaluation | 2,470 words |
-| Sections 5–6 | 2,810 words |
-| **Total** | **11,045 words** |
+| Part | Outline now | Share | Target |
+|---|---:|---:|---:|
+| Section 0. Introduction | 817 words | 2.7% | 290 words |
+| Section 1. Scalar resolution and the limits of the existing division | 5,234 words | 17.0% | 1,880 words |
+| Section 2. Predictive coding under the free-energy principle | 2,810 words | 9.1% | 1,010 words |
+| Section 3. Proposed architecture | 4,759 words | 15.5% | 1,710 words |
+| Section 4. Evaluation | 7,907 words | 25.7% | 2,840 words |
+| Section 5. Conjectures regarding an additional level | 6,622 words | 21.5% | 2,380 words |
+| Section 6. Limitations and conclusion | 2,602 words | 8.5% | 935 words |
+| **Total** | **30,751 words** | **100%** | **11,045 words** |
 
-*Outline metadata, not part of the paper. To be re-derived after revision 2 (`revision 2.md`, Q10).*
+*Outline metadata, not part of the paper. Re-derived on 2026-10-01, after revision 2 (`revision 2.md` §17.54). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to the previous total of 11,045 words, which predates revision 2 and is 36 per cent of the outline's present length. The paper's total length is not settled here (`revision 2.md`, Q111).*
 
 ---
 
