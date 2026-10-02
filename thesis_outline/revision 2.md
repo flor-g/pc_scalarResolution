@@ -1524,6 +1524,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-136 | 2026-10-01 | The user: "its unlikely that we can fit all these content into a 10000ish words paper. So let's aim at 20000 words for now." Q111 answered for now: the allocation is each section's share applied to 20,000 words (530, 3,400, 1,830, 3,100, 5,140, 4,310, 1,690). §0, item 3 declares the appendix acronym with the file's name | §17.55 |
 | R2-137 | 2026-10-01 | The user: "now verify the citations that need to be verified." 61 marks on 56 works checked against each work's registration record and its own text. 31 works verified: 33 marks removed, 31 entries added. 25 works keep 28 marks: 22 whose text could not be read, and three findings awaiting a ruling (Franke et al., 2016, concludes the reverse of what it is cited for; Spohn's 1988 term; Bruineberg et al., 2022) | §17.56 |
 | R2-138 | 2026-10-01 | The user supplied the sources of §1.4 except Stalnaker (1978). Kratzer (1981, pp. 47–48) and Spohn (1988, p. 115) verified and applied; Spohn's term is "ordinal conditional functions". The Yalcin file is "Bayesian expressivism" and carries the claim more exactly than the outline states it; Lassiter's chapter 4 does not concern the context; the Rizzi file is the 2001 handbook chapter (Q112, Q113 open) | §17.57 |
+| R2-139 | 2026-10-01 | The user: "all approved. Suspend Stalnaker's [verify]. I will try to find it later." Q112: §1.4's sentence on context and measure reworded to Yalcin's text, cited with pages; Lassiter (2017) dropped. Q113: the locality footnote cites Rizzi (2001, p. 89). Stalnaker (1978) keeps its mark, suspended. 23 marks stand on 20 works | §17.58 |
 
 ---
 
@@ -9390,3 +9391,29 @@ Each record is confirmed against the DOI's registration, as in §17.56.
 record is confirmed (§17.56) and its text is unread. Yalcin (2012) reports the view in passing: "we could
 follow Stalnaker (1978) and say that the characteristic effect of successful assertion is to update the
 common ground by adding to it a proposition" (p. 131). That is a report of the paper and not the paper.
+
+### 17.58 Q112 and Q113 approved; Stalnaker's mark suspended (the user, 2026-10-01)
+
+> all approved. Suspend Stalnaker's [verify]. I will try to find it later.
+
+**Rulings (R2-139).**
+- **Q112, approved.** §1.4's sentence becomes: "probabilistic treatments of context add probabilistic
+  structure to the common ground: Yalcin (2012, pp. 131, 135–136) represents a conversational state by sets
+  of probability spaces, where the elementary picture has a set of propositions." Lassiter (2017) is no
+  longer cited there or anywhere in the outline; Lassiter and Goodman (2017) is a different work and
+  stays.
+- **Q113, approved.** Footnote `[^local]` cites "(e.g. Rizzi, 2001, p. 89)".
+- **Stalnaker (1978).** Its mark stays where it is, suspended: the user will look for the paper later. No
+  secondary citation is substituted.
+
+**Applied** at commit fe62a2f, each pattern counted once and read back. Two entries enter the
+reference list: Rizzi (2001), in Baltin and Collins (Eds.), *The handbook of contemporary syntactic
+theory*, pp. 89–110; and Yalcin (2012), "Bayesian expressivism", *Proceedings of the Aristotelian Society,
+112*(2), 123–160.
+
+**Status of the marks.** 23 stand, on 20 works. One is suspended (Stalnaker, 1978). Two wait for a ruling
+(findings 1 and 3 of §17.56: Franke et al., 2016, twice; Bruineberg et al., 2022). The other 17 works wait
+for their texts: Amari (2016); Amari and Nagaoka (2000); Anderson (1978); Berwick and Weinberg (1984);
+Bott and Noveck (2004), twice; Chomsky (2008); Doya et al. (2007); Duhem (1954), twice; Fodor (1983);
+Gershman (2019); Hirschberg (1985); Krantz et al. (1971); Lakatos (1970); Pearl (1988); Popper (1959);
+Simon (1962); Tomlinson et al. (2013).
