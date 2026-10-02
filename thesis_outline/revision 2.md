@@ -1534,6 +1534,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-146 | 2026-10-02 | The user: "Do as you recommended. Also, you can drop Doya." Q115: underdetermination cited to Quine (1951) alone; Duhem's rejection of the crucial experiment cited as reported by Popper (1959/2002, p. 58). Q116: Doya et al. (2007) and the entry for Wimmer (2022) dropped. No [verify] mark remains in the outline; the check of §17.56 is closed | §17.65 |
 | R2-147 | 2026-10-02 | The user: "now check the notebook citations." `main.ipynb`'s 21 reference entries and the citations of its text checked against Crossref, PubMed, Bogacz's tutorial and the sources held. Nothing applied to the notebook; thirteen findings and a list of sources wanted are in §17.66 (Q117). Three qualified marks the check of §17.56 had missed in the outline's list are cleared at 733cc46 | §17.66 |
 | R2-148 | 2026-10-02 | The user supplied Xiang et al. (2022), Sauerland (2004), Levinson (2000, ch. 1), MacKay (1998), Bogacz (2017) in the journal's pagination, Friston (2005), Salinas & Thier (2000), and Stalnaker's (1980) review in place of Gazdar (1979). All eight are the works named. N5 is closed (the pages stand); N11 is confirmed (Gazdar's implicature is the strong one); N8 and N13 are narrowed. Fourteen edits to the notebook and six to the outline's list are specified in §17.67 and await the user's word (Q117) | §17.67 |
+| R2-149 | 2026-10-02 | The user supplied Frank & Goodman (2012), Goodman & Frank (2016), Geurts (2010, ch. 1), Davey & Priestley (2002, ch. 1) and Danskin (1967); Grice (1975) is not supplied. Two new findings: Frank & Goodman (2012) has no literal listener (N14); the result used from Danskin is his Theorem II, whose standing hypothesis is a compact set (N15). S2 is revised and S15–S17 added; the user will look at all the changes together (Q117) | §17.68 |
 
 ---
 
@@ -9815,3 +9816,41 @@ which is how the journal's own first page numbers it.
 
 **Q117 (open).** Whether S1–S14 and the six changes to the outline's list are applied as specified. The
 notebook's edits are prose and one comment; they are applied on a scratch copy and verified by a full run.
+
+### 17.68 The remaining sources read; two more findings (the user, 2026-10-02)
+
+> I have also uploaded the other ones of less weight besides Grice, so take a look at those and we will look
+> at all the changes needed together.
+
+**Ruling (R2-149).** Five files, each identified from its own pages and each the work named. Nothing is
+applied.
+
+| File | Work | Result |
+|---|---|---|
+| `Frank&Goodman_2012.pdf` | *Science*, 336(6084), 998 | **N14.** The article's model has a listener who applies Bayes' rule to a speaker who chooses words in proportion to their specificity. It defines no literal listener and does not use the word *literal*. It supports "the Rational Speech Act literature" and "probabilistic accounts", and it draws the speaker's words from "the set of words that apply". It does not support the two sentences that concern the literal listener. |
+| `Good&Frank_2016.pdf` | *Trends in Cognitive Sciences*, 20(11), 818–829 | Supported. The pragmatic listener (p. 819), "a set of alternative utterances" and "the 'literal listener'", who updates "under the assumption that the literal meaning of the utterance is true" (p. 820), and the recursion between them (pp. 821, 823). |
+| `Geurts_2010.pdf` | Chapter 1, "Gricean pragmatics", pp. 5–26 | Supported: the theory is "thoroughly Gricean in spirit" (p. 5), and a Gricean theory is one in which expectations of cooperation "serve to make inferences about the speaker's intentional state" (p. 12). Geurts's own label is *Gricean*; the notebook's *neo-Gricean* is the class as Chierchia et al. (2012, p. 2303) define it, and no edit is proposed. The chapter also sets out Grice's maxims from Grice (1975/1989) (pp. 10–11). |
+| `Davey_2002_ordered_sets.pdf` | Chapter 1, "Ordered sets", pp. 1–32 | Supported: the dual of an ordered set and the Duality Principle (p. 14); \(A\subseteq B\) if and only if \(P\setminus A\supseteq P\setminus B\), with the complementation map an order-isomorphism onto the dual (p. 22). "Order-anti-isomorphism" is the notebook's term. |
+| `Danskin_1967.pdf` | The book, 126 pp. | **N15.** The result the notebook uses is Theorem II (p. 24): if the optimizing set is a single point, the ordinary partial derivatives of the optimized function exist and equal those of \(F\) at that point. It stands under the chapter's hypotheses: the inner variable lies in a compact space, and \(F\) and its partial derivatives are continuous (p. 19). The notebook says the theorem's "hypotheses hold because \(x^\ast\) is unique". Uniqueness is one hypothesis; compactness is the other, and \(x\) here ranges over an unbounded space. Coercivity, which §8.2 states, supplies it. |
+
+**Grice (1975)** is the one work cited directly and not read. That it "states maxims" is supported at second
+hand (Geurts, 2010, pp. 10–11; Goodman & Frank, 2016, p. 819). That it "says nothing about processing
+architecture" is a negative claim that only the text could confirm. Gazdar (1979) is cited through Sauerland
+(2004) (S5).
+
+**Edits added to those of §17.67, and one revised.**
+
+| | Cell | Was | Now |
+|---|---|---|---|
+| S2, revised (N3, N15) | Text cell 3, §8.5 | (Danskin's theorem, invoked without proof; its hypotheses hold because \(x^\ast\) is unique by §8.1) | (Danskin, 1967, p. 24; the theorem is invoked without proof. It requires a unique maximizer, which §8.1 gives, and a compact set for \(x\), which the coercivity of §8.2 supplies) |
+| S15 (N14) | Text cell 3, §7 | What *literal* denotes here is distinct from what it denotes in the Rational Speech Act literature (Frank & Goodman, 2012) and in the Gricean literature (Grice, 1975). | What *literal* denotes here is distinct from what it denotes in the Rational Speech Act literature (Goodman & Frank, 2016, p. 820). |
+| S16 (N14) | Text cell 4 | follows the practice of the probabilistic accounts (Frank & Goodman, 2012; Goodman & Frank, 2016). | follows the practice of the probabilistic accounts (Goodman & Frank, 2016, pp. 819–820). |
+| S17 | Appendix D, §2 | (Davey & Priestley, 2002) | (Davey & Priestley, 2002, pp. 14, 22) |
+
+S15 drops the clause on the Gricean literature, because Grice (1975) is not read and none of the Gricean
+sources held uses *literal* as a term. If the user supplies Grice (1975), the clause can stay with a page.
+S2 adds a mathematical remark, the compact set, and is the user's to rule on as a matter of substance.
+
+**The whole list for Q117.** S1 and S3–S14 as in §17.67; S2 as revised here; S15–S17; and the six changes
+to the outline's reference list. Seventeen edits to `main.ipynb`, of which S14 touches a comment in a code
+cell and the others prose.
