@@ -1530,6 +1530,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-142 | 2026-10-01 | The user: "drop Krantz(1971) then. For the section 2.5 citations, I can't find Duhem." Krantz et al. (1971) dropped. Tomlinson et al. (2013), Anderson (1978, p. 263), Popper (1959/2002, p. 18) and Lakatos (1970) verified in the user's files. Duhem (1954) cannot be found; two marks stand (Q115). 12 marks on 11 works | §17.61 |
 | R2-143 | 2026-10-02 | The user supplied the sources of the footnote of §5.2.4. Chomsky (2008, pp. 138, 143), Fodor (1983, p. 70), Simon (1962, p. 474) and Pearl (1988, pp. 145–146) verified. The Berwick and Weinberg file is Smith's (1986) review, so that claim is cited at second hand. Chomsky's sentence on binary Merge takes his hedge. 7 marks on 6 works | §17.62 |
 | R2-144 | 2026-10-02 | The user supplied the sources of §§2.1–2.3 except Doya et al. (2007). Amari and Nagaoka (1993/2000, p. vii), Amari (2016, p. vi) and Gershman (2019) verified. The file named for Richmond is the *Encyclopedia of computational neuroscience* (2nd ed., 2022); Doya et al. is cited as reported by Wimmer (2022, p. 163), or may be dropped (Q116). 3 marks on 2 works | §17.63 |
+| R2-145 | 2026-10-02 | Stalnaker's "Assertion" found by the user in its 1999 reprint and verified: "Stalnaker (1978/1999, p. 84)"; the suspension is lifted. The user's paper on Duhem (Maiocchi, 1990) supports the citation on the crucial experiment (p. 392) and tells against citing Duhem for underdetermination (pp. 385, 395). Q115 restated; 2 marks stand, both on Duhem | §17.64 |
 
 ---
 
@@ -9589,3 +9590,50 @@ the user's to choose (Q116).
 **Status of the marks.** 3 stand, on 2 works: Stalnaker (1978), suspended; Duhem (1954), twice, Q115. Every
 other citation of the outline is either verified against its own text or given at second hand with the
 reporting work named.
+
+### 17.64 Stalnaker found; a paper on Duhem checked (the user, 2026-10-02)
+
+> I found a paper that might cite Duhem for both. Check this out.
+> Also, Stalnaker is now found and added.
+
+(The first line came with an uploaded file, `BF00413423.pdf`.)
+
+**Ruling (R2-145).**
+
+**Stalnaker, verified and applied** (commit 1e0dcd7). The file `Stalnaker_1987_Assertions.pdf` holds
+"Assertion" as reprinted in Stalnaker, *Context and content: Essays on intentionality in speech and
+thought* (Oxford University Press, 1999), chapter 4, pp. 78–95. On p. 84: presuppositions "are what is
+taken by the speaker to be the COMMON GROUND of the participants in the conversation", and "the more
+fundamental way of representing the speaker's presuppositions is not as a set of propositions, but rather
+as a set of possible worlds … This set, which I will call the CONTEXT SET, is the set of possible worlds
+recognized by the speaker to be the 'live options' relevant to the conversation. A proposition is
+presupposed if and only if it is true in all of these possible worlds." §1.4's sentence stands. It now
+cites "Stalnaker (1978/1999, p. 84)", the form for a republished work, and the reference list takes the
+1999 chapter with the original year. The suspension of R2-139 is lifted.
+
+**The paper on Duhem, read and not applied.** The upload is Maiocchi, R. (1990), "Pierre Duhem's *The aim
+and structure of physical theory*: A book against conventionalism", *Synthese, 83*(3), 385–400 (record
+confirmed against the DOI's registration).
+1. *The crucial experiment.* The paper reports Duhem's rejection in one sentence: "His analysis of the
+   impossibility of crucial experiments is famous" (p. 392). It supports §2.5's second citation, "which
+   Duhem (1954) rejects". It gives no page of Duhem for it.
+2. *Underdetermination.* The paper does not report Duhem as holding that theory is underdetermined by
+   evidence. Its thesis runs the other way: "Duhem regarded most theory choices as decidable on empirical
+   grounds" (abstract, p. 385), and "the case of empirically equivalent rival theories is in his opinion
+   extremely rare, and … for the vast majority of cases it is empirical factors that supply a clear
+   criterion of nonsubjective choice" (p. 395). It does report that for Duhem "in the choice of hypotheses,
+   a scientist is never guided by logic alone" (p. 394). It cannot stand behind §2.5's first citation,
+   "the underdetermination of theory by evidence (Duhem, 1954; Quine, 1951)", and is a reason for caution
+   about it.
+
+**Q115, restated with what is now in hand.** Two reports of Duhem on the crucial experiment have been
+read: Popper (1959/2002, p. 58), "Duhem denies (Engl. transl. p. 188) the possibility of crucial
+experiments", and Maiocchi (1990, p. 392).
+- *First citation.* The agent recommends dropping Duhem: "(Quine, 1951)". Quine is verified, and the one
+  report of Duhem read on this point does not support the attribution.
+- *Second citation.* The agent recommends "which Duhem rejects (1954, p. 188, as reported by Popper,
+  1959/2002, p. 58)". Popper gives Duhem's page and is already in the list. Maiocchi can be cited
+  instead, or as well; that adds an entry.
+
+**Status of the marks.** 2 stand, both on Duhem (1954), awaiting the user's ruling on Q115. Q116 (Doya et
+al.: keep the report through Wimmer, or drop) is also open.
