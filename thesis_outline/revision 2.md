@@ -1543,6 +1543,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-155 | 2026-10-02 | The user asks for the agent's view on whether BL-14 and BL-15 need citations. The agent's view: neither needs a citation for the argument it makes. One clause of §3.2 is not an argument but an appeal to practice, unsupported and at odds with the one held source, and should be reworded; §6.5 uses an undefined term and should say what it means. Four edits proposed in §18.5, two of them optional; nothing is applied (Q125) | §18.5 |
 | R2-156 | 2026-10-02 | The user: "BL-14a, BL-14-b are approved. c is not needed. Can you survey the literature to see if there is anything relevant to BL-15a?" Q125 closed: BL-14a and BL-14b applied at 1624c90, BL-14c dropped. The survey finds an established literature on multidimensional adjectives (Sassoon, 2013; D'Ambrosio & Hedden, 2024) and one on conceptual spaces (Gärdenfors, 2000; Douven et al., 2013); none of it is held, and each claim is from an abstract. BL-15a is redrafted; two leads beyond it are listed as BL-21 and BL-22 (Q126) | §18.6 |
 | R2-157 | 2026-10-02 | The user: "BL-15a's discussion should be a footnote. For the text, just revise the stated limit so that it's not too wide. BL-21 and BL-22 are not needed." Q126 closed: §6.5 states the narrowed limit in one sentence and the discussion is footnote `multidim`, applied at bb56811; Sassoon (2013) enters the reference list and carries [verify]. BL-21 and BL-22 are closed, not pursued | §18.7 |
+| R2-158 | 2026-10-02 | The user asks for more on BL-18. The term *contraries* is used three times in the outline and never defined, beside two other vocabularies for the same distinction. A held source defines both terms and presents the square: Levinson (2000, pp. 64–70), who also reports the unlexicalized O corner across quantifiers, modals and connectives. Five edits proposed in §18.8; nothing is applied (Q127) | §18.8 |
 
 ---
 
@@ -10593,3 +10594,63 @@ outline to 32,497.
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-18 (*contrary* and
 *contradictory*). BL-19 (four entries cited nowhere). BL-20 (Franke et al., 2016). The eight marks.
+
+### 18.8 BL-18 examined: *contrary* and *contradictory* (the user, 2026-10-02)
+
+> Now can you tell me more about  BL-18?
+
+**Ruling (R2-158).** The agent's account of the task, with wording proposed. Nothing is applied (Q127).
+
+**Where the terms stand.**
+
+- *The outline* says "contraries" three times and defines it nowhere: §4.2.1 ("for that pair the
+  architecture predicts contraries"), §4.2.3 and §5.1.5, each of *full* and *empty*. "Contradictory" occurs
+  once, in §1.4.1, in the other sense of self-contradictory.
+- *The notebook* defines both in its own terms and cites no one (appendix D §2): *no* and *some* are
+  contradictories, "being disjoint and exhaustive", and *no* and *all* are contraries, "being disjoint and
+  not exhaustive". The citation of Horn there was dropped at R2-150 (S9). Appendices C and F use the terms
+  in that sense.
+- *The same distinction has two other vocabularies in the outline.* A pair that is "complementary", or that
+  "partitions the scale", is a pair of contradictories; a pair that leaves some degrees to neither is a
+  pair of contraries. §§1.7.3, 4.2.1, 4.2.4, 5.1.3 and 5.3.3 use the first vocabulary, Rotstein and Winter
+  use "complementary", and §4.2.1 switches to the logical one for *full* and *empty* without saying that
+  it is the same distinction. Conjecture III, in the logical terms, says that a minimum adjective and its
+  maximum antonym are contraries where the architecture makes them contradictories.
+
+**A held source.** Levinson (2000, ch. 1), printed page = pdf page + 10, read in the held copy:
+
+| Page | What it gives |
+|---|---|
+| 64–65 | The definitions: "p and q are contraries if p and q can't both be True, but they can both be False"; "p and q are contradictories if p and q can't both be True, and nor can p and q both be False", so that "there's no middle ground" |
+| 65–66 | "In essence the traditional square is nothing but a pair of scales", ⟨all, some⟩ and ⟨none, not all⟩, the strong members at the A and E vertices and contrary to each other; *all* and *not all*, like *none* and *some*, are contradictories |
+| 66–67 | The alethic modals, the deontic modals and the connectives map onto the same square (his figures 1.2–1.5) |
+| 69 | "The O corner of the square hardly ever lexicalizes", across languages, reported from Horn (1989, pp. 252–267): no *nall*, *nalways*, *nand* or *noth*, against *none*, *never*, *nor*, *neither* |
+| 70 | His account: what a generalized implicature conveys is not lexicalized (the redundancy constraint, his (54)); and of the I and O terms, which carry the same load, the positive one is taken as basic because negation is the more complex |
+
+The notebook's set definitions agree with his: disjoint is "can't both be true", and exhaustive is "can't
+both be false".
+
+**What this settles beyond the definition.**
+
+- §1.7.2's statement that the O corner is unlexicalized rests on two works that are not held (Horn, 1972,
+  through Katzir & Singh, 2013). Levinson is a second reporting source, held, with a page.
+- "The connectives and the modal verbs … have the same gap" (§5.3.4) was left unsourced in §18.2 because
+  Katzir and Singh is not held. Levinson pp. 66–67 and 69 support it, so it can point to §1.7.2.
+- Levinson attributes the observation to Horn (1989), and the outline to Horn (1972). Both attributions
+  stand as their reporting works give them; Horn (1989) is not in the list and is named only inside the
+  citation of Levinson.
+
+**Proposed edits.** Anchors checked against the outline at bb56811.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-18a | §1.7.2, first entry | - Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013). | - The square of opposition is in essence a pair of scales, ⟨*all*, *some*⟩ and ⟨*none*, *not all*⟩, with the strong members at its A and E corners and the weak ones at I and O (Levinson, 2000, p. 65; his *none* is the *no* of this paper's inventory). Two statements are *contraries* if they cannot both be true and can both be false, and *contradictories* if they can neither both be true nor both be false (pp. 64–65). *All* and *none* are contraries; *all* and *not all* are contradictories, as are *none* and *some* (pp. 65–66). The modals and the connectives map onto the same square (pp. 66–67). ⏎ - The O corner, *not all*, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013; Levinson, 2000, p. 69, reporting Horn, 1989). English has no *nall*, *nand* or *noth* beside *none*, *nor* and *neither*. |
+| BL-18b | §1.7.2, Horn's account | the one with fewer negations is lexicalized (Katzir & Singh, 2013). ⏎⏎ ### 1.7.3 | the one with fewer negations is lexicalized (Katzir & Singh, 2013). Levinson (2000, p. 70) gives the account in two steps: what a generalized implicature conveys is not lexicalized, and of two terms that carry the same load the positive one is taken as basic, negation being the more complex. ⏎⏎ ### 1.7.3 |
+| BL-18c | §1.7.3, antonym pairs | - Whether a pair of antonymous absolute adjectives divides its scale without remainder is disputed. | - Whether a pair of antonymous absolute adjectives divides its scale without remainder is disputed: in the terms of §1.7.2, whether the pair are contradictories or contraries. |
+| BL-18d | §4.2.1, the antonym relation | so for that pair the architecture predicts contraries: a sum of 1 at the two ends and 0 between | so for that pair the architecture predicts contraries (§1.7.2): a sum of 1 at the two ends and 0 between |
+| BL-18e | §5.3.4, what remains | which have the same gap and are not scales of degrees in the architecture. | which have the same gap (§1.7.2) and are not scales of degrees in the architecture. |
+
+BL-18a is the task. BL-18b adds Levinson's own version of the account. BL-18c says once that the two
+vocabularies name one distinction. BL-18d and BL-18e are pointers. About 150 words are added to §1.7.2.
+
+**Question (Q127).** Which are applied? The agent recommends all five.
