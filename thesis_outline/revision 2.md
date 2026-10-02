@@ -1549,6 +1549,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-161 | 2026-10-02 | The user asks, for BL-19, whether anything in the uncited entries should have been cited; whether Chierchia (2017) adds arguments to his earlier work; and whether ignorance implicature is relevant and should be mentioned. Findings: two entries were cited at the user's instruction and lost in the consolidation (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015); the claims once cited to Chierchia (2017) are all in the held 2012 chapter, and one of them now has no citation; Chierchia (2017) could not be read beyond its abstract; ignorance inference is relevant as a boundary of the architecture and not as an explanandum. Six edits proposed in §18.11; nothing is applied (Q129–Q131) | §18.11 |
 | R2-162 | 2026-10-02 | The user supplies Chierchia (2017) and rejects IG-2: "I don't hold the position that an agent holds two representations of prior-knowledge. My conjecture is that the representation variational but it is one quantity." The agent is to double check whether the difference between ignorance and scalar implicature really does not concern the paper. Chierchia (2017) read in full: it adds five things to the 2012 chapter, and two entries of §1.4.1 follow its text and lack its citation, which corrects §18.11. The difference does concern the paper, in two ways. IG-1 and BL-19a are replaced; five edits proposed in §18.12; nothing is applied (Q130, Q132) | §18.12 |
 | R2-163 | 2026-10-02 | The user: "Q132: approved. Q130: the basal point was about normalization, not about sum. Why is global sum pointed back to it?" Q132 closed: BL-19a′, BL-19a″, IG-1′ and IG-3 applied at 31d06a1. On Q130 the user is right: BL-19c put the pointer on the word "sum". BL-19c is withdrawn and replaced by BL-19c′, which puts it on §3.6's "normalization"; Q130 stays open | §18.13 |
+| R2-164 | 2026-10-02 | The user agrees with BL-19c′ "mostly" and clarifies: "our delta read-out is not local either given without our the neighbour max conjecture". The outline agrees in substance and never says "not local" of the mode; with BL-19c′ the word would stand on \(q\)'s side alone. Two clarifications proposed (CL-1, CL-2); nothing is applied (Q130) | §18.14 |
 
 ---
 
@@ -10992,3 +10993,40 @@ probability ratio test, a decision among alternative actions; that this involves
 term is Bogacz's report. The pointer is therefore a "cf.", and the outline draws nothing from it.
 
 **Question (Q130).** Are BL-19b, BL-19c′ and BL-19d applied, and is Franke (2011) removed from the list?
+
+### 18.14 The mode is not local either (the user, 2026-10-02)
+
+> I agree with this replacement mostly, but I have one clarification, my understanding is that our delta read-out is not local either given without our the neighbour max conjecture.
+
+**Ruling (R2-164).** The user's understanding is the outline's, and the outline does not say it in so many
+words. Two clarifications are proposed. Nothing is applied (Q130).
+
+**What the outline holds, in three cases.**
+
+| | What it needs | Local? |
+|---|---|---|
+| The delta itself | Nothing: it is the settled activity of the state units | Yes |
+| Its mode, in general | An argmax over the whole grid, which the network does not implement | No |
+| Its mode, if the field has a single local maximum | A comparison of neighbours. The single maximum is measured under *some* and not shown (the "neighbour max conjecture"), and the comparison needs lateral access the network does not have | No, in the present architecture; shorter in reach than a normalization |
+
+The headline criterion reads the mode, not the delta, so it rests on an operation that is not local in
+either case. §3.6 and §6.5 state each of these facts.
+
+**Where the wording falls short.** §3.6 says "which is not" local of \(q\)'s normalization and never uses the
+word of the mode: the argmax is only said to be something "the network does not implement". With BL-19c′
+the sentence on \(q\) would also carry a pointer to a proposed circuit, and a reader could take locality to
+be a difficulty of \(q\) alone. The tutorial offers no counterpart for the mode: nothing in it addresses
+selecting a maximum across nodes (`agent/review_2026-09-23_proof_scope.md`, PSF12).
+
+**Proposed clarifications.** Anchors checked against the outline at 31d06a1.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| CL-1 | §3.6, the mode | Reading it requires a selection operation, an argmax over the grid, which the network does not implement. | Reading it requires a selection operation, an argmax over the grid, which is not local and which the network does not implement. |
+| CL-2 | §3.6, the two outstanding operations | The two outstanding operations differ in reach. Under a single local maximum, the mode can be found by comparing neighbours, whereas normalization always needs a sum over the whole grid; | Neither operation is local, and the two differ in reach. Under a single local maximum, which is measured and not shown, the mode can be found by comparing neighbours, through lateral access the network does not have, whereas normalization always needs a sum over the whole grid; |
+
+BL-19c′ is unchanged. The paper's ground for preferring the mode stays as it is: the two operations differ
+in reach, and the mode is invariant to tempering.
+
+**Question (Q130, restated).** Are BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 applied, and is Franke (2011)
+removed from the list?
