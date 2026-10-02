@@ -990,6 +990,35 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Evidence: Code Cell F, block F.8. H1 holds in all four conditions at every n. This is apparent without
   simulation, since q_lit reweights the prior away from a low-end region.
 
+### B16. §4.2's prior is varied once: a uniform prior over the five positions, as a control (block F.14)
+- Status: Settled 2026-10-02 for the control itself. What the block reports is the agent's choice, pending
+  the user's confirmation.
+- Decided by: the **user** (2026-10-02; `thesis_outline/revision 2.md` §§18.17–18.18, JP-3, R2-168), for
+  running §4.2's comparison again under a uniform prior over the five positions. **agent, pending user
+  confirmation**, for the block's three parts: (a) R² at F.3's located fit under both priors, by class and
+  image type, for the literal listener, the tempered control and the full network; (b) the fit located
+  again under the uniform prior; (c) movement from the uniform prior.
+- Decision: every block of Code Cell F but F.14 runs on Experiment 1's elicited prior. F.14 gives every
+  item mass 0.2 at each of the five positions, constant in s within each cell of partition R1, and
+  repeats the fits and the movement from the prior. It is a control in the sense of B4 and C8, a
+  configuration the network is run in, and class (c) of `agent.md` §3.3. It is labelled a control in the
+  output.
+- Theoretical reason: stipulation (a) of outline §4.2.1 takes the elicited prior as ℓ₀, and outline §2.5
+  commits the paper to varying a stipulation where it can be. Xiang et al.'s second elicitation of the
+  same image sets, by slider ratings, gave largely uniform priors (their p. 20), which names the
+  variation. The ground is stated in the paper, not in the notebook (composition guide, Entry 10).
+- Implementational reason: a `prior` keyword, default `"elicited"`, is threaded through `item_network`,
+  `settled`, `profile_of`, `class_r_squared` and `locate_fit`, and the item cache is keyed on it. Blocks
+  F.1–F.13 print the same 311 lines as before the change.
+- Bogacz status: none. No operation of the model changes; the prior enters as ℓ₀, as under A3.
+- Depends on it: nb appdx. F §10; outline §4.2.1, stipulation (a).
+- Evidence: Code Cell F, block F.14. At F.3's located fit, uniform against elicited: maximum class, full
+  network 0.992 against 0.993; minimum class, full network 0.429 against 0.456, by image type 0.069
+  (shapes) and 0.824 (artefacts) against 0.094 and 0.879. Located again, the minimum class's full network
+  reaches 0.478 at n = 8, Λ = 11.80. Under the uniform prior the full network's mean position in the
+  minimum class is 4.58 under both image types, where the data lie at 3.59 (shapes) and 4.42 (artefacts).
+- Findings added later: none.
+
 ### B10. The notebooks report the conditions and take no position on what counts as strengthening
 - Status: Settled
 - Decided by: user (2026-09-14)
