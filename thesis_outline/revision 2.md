@@ -1537,6 +1537,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-149 | 2026-10-02 | The user supplied Frank & Goodman (2012), Goodman & Frank (2016), Geurts (2010, ch. 1), Davey & Priestley (2002, ch. 1) and Danskin (1967); Grice (1975) is not supplied. Two new findings: Frank & Goodman (2012) has no literal listener (N14); the result used from Danskin is his Theorem II, whose standing hypothesis is a compact set (N15). S2 is revised and S15–S17 added; the user will look at all the changes together (Q117) | §17.68 |
 | R2-150 | 2026-10-02 | The user: "Grice is added. Now check it. S9 and S13 are approved. Double check your S2 addition. If it is correct, then apply it." Grice (1975) read in full: S15 keeps its Gricean clause with p. 44, and S18 is added (N16). S2 checked and correct. Asked which edits to apply, the user chose all. Q117 closed: S1–S18 applied to `main.ipynb` at 74ba898, the outline's six at 3d16f25 | §17.69 |
 | R2-151 | 2026-10-02 | The user opens a new task: review §§3–6 for background literature that is introduced on the point and should be declared in the background sections. A review, not an edit: fifteen findings (BL-1 to BL-15) in three groups, with what was checked and left; nothing is applied (Q118–Q121) | §18.1 |
+| R2-152 | 2026-10-02 | The user rules on §18.1. Q118: Vickers's account goes to the background with supervaluation, in a new subsection after §1.7. Q119: §1.7 is divided into subsections, and so are §1.3 (three, by its sub-headings), §1.4 and §1.5 (two: the first four entries, and the rest). Q121 approved. BL-10 to BL-15 are to be addressed; BL-14 and BL-15 are tasks to look into, since they may need no citation. §§1.1–1.2 need citations (open task). §1.1 is to be reworked for the widened explanandum, with a §1.0 if needed. Section 1's word budget may be raised. Q120 is asked to be explained. Fifty-three edits are specified in §18.2; nothing is applied (Q120, Q122–Q124) | §18.2 |
 
 ---
 
@@ -9991,3 +9992,244 @@ receive BL-1 to BL-7. Section 1 is already 5,234 words against a target of 3,400
 - **Q121.** How much of Xiang et al.'s design moves (BL-3)? The agent recommends the experiments, the
   items, the image types, the antonym design and the two models to §1.7, and their caveats on the prior to
   §2.5; the linking hypotheses and the fitting procedure stay in §4.2.1, where the method is contrasted.
+
+### 18.2 The rulings on §18.1; the structure and the text specified (the user, 2026-10-02)
+
+> Good. We probably need to organize 1.7 into subsections, since it's gaining more content. Bl-10 to 15 should also be addressed. I am not sure if BL-14 and BL-15 need citations, since they are there own arguments per se, so list them as tasks to look into.
+> Q118: yes, his account should go into the background section 1 along with supervaluation. They should be an additional subsection after section 1.7.
+> Q119: see above. Besides that, several extra-long subsections also need to be divided into subsubsections, in particular 1.3, 1.4, and 1.5. 1.3 should be divided into three subsections as given by the current three sub-headings. 1.5 needs two subsubsections, the first four entries go to 1.5.1, and the rest go to 1.5.2.
+> Q120: can you say more?
+> Q121: approved.
+> sections 1.1 and 1.2 need appropriate citations added. So list that as open task.
+> Also, the target explanandum in 1.1 has widened, so we should rework through section 1.1 and add a section 1.0 if needed.
+> The word budget of section 1 can be raised if necessary.
+
+**Rulings (R2-152).**
+
+- **Q118, closed.** Vickers's account and supervaluation go to Section 1, in a new subsection after §1.7. It
+  is §1.8, and the synthesis becomes §1.9. Nothing in the outline refers to §1.8.
+- **Q119, closed.** §1.7 is divided into subsections. §1.3 is divided in three by its present sub-headings.
+  §1.5 is divided in two: its first four entries are §1.5.1 and the rest §1.5.2. §1.4 is to be divided too;
+  the user gives no division, and the agent proposes one (Q122).
+- **Q121, closed.** Approved as recommended: the experiments, the items, the image types, the antonym
+  design and the two models go to §1.7; Xiang et al.'s caveats on the prior go to §2.5; the linking
+  hypotheses and the fitting procedure stay in §4.2.1.
+- **BL-10 to BL-13** are to be addressed. BL-10 to BL-12 are specified below. BL-13 waits for Q120.
+- **BL-14 and BL-15** become tasks to look into (below): they may need no citation, being the paper's own
+  arguments.
+- **Section 1's word budget** may be raised. The table of word allocation is re-derived when the edits are
+  applied.
+
+**Q120, explained (open).** The eight entries are Russell and Subramanian (1995), Griffiths et al. (2015),
+Rosen (1985), Abramsky et al. (2026), Kauffman (2005), Hofstadter (1979), Turing (1936) and Wolpert (2008).
+
+- *Where they come from.* On 2026-09-24 the user approved a lead sentence and a footnote for the section on
+  cost, and the agent's review of the literature on self-reference was accepted with amendments
+  (`agent/history.md`, the entry of that date; `agent/decisions.md`, the entry on cost). `sections_3-6.md`
+  §§5.4–5.5 carried the citations as follows.
+
+  | Entry | What it was cited for | How it was checked on 2026-09-24 |
+  |---|---|---|
+  | Rosen (1985); Abramsky et al. (2026) | A system can be driven by an anticipated future state, not an actual one (step 2 of the argument) | Abramsky et al. read, from the user's reading list. Rosen from memory, unverified |
+  | Kauffman (2005) | The fixed point \(C=\mathrm{cost}(\text{dynamics given }C)\), reached across inferences as an eigenform | Record searched and confirmed; not read |
+  | Russell & Subramanian (1995) | Bounded optimality optimizes a program against its cost from outside, not by the running program | Record searched and confirmed; not read |
+  | Turing (1936); Wolpert (2008) | The footnote: the argument does not rest on the classical limits of self-reference | Wolpert's record confirmed; Turing not recorded as checked |
+  | Hofstadter (1979) | The footnote: self-reference treated as a process unfolding in time | From memory, unverified |
+  | Griffiths et al. (2015) | Resource-rational analysis brings costs into a computational-level analysis (now §6.4) | Already in the list |
+
+- *What happened.* `integrated_outline.md` never carried these citations: the consolidation that produced it
+  (added at commit 7ecc834) condensed §§5.4–5.5 into the present §§6.3–6.4 and kept the claims without their
+  sources.
+  The lead sentence lost its five citations too (Horn, 1984; Levinson, 2000; Sperber & Wilson, 1995; Frank &
+  Goodman, 2012; Goodman & Frank, 2016), and the approved footnote is gone. The entries stayed in the list.
+- *The two options.* (a) Restore: §6.3 regains the citations on its present sentences and the approved
+  footnote, and §6.4 regains Griffiths et al. (2015) and Lieder and Griffiths (2020). Three sentences of
+  §§6.3–6.4 are claims about a literature and at present cite nothing. None of the eight works is held in
+  `agent/literature/`, so each restored citation carries **[verify]** until its source is supplied; Rosen
+  and Hofstadter were never checked at all. (b) Drop: the eight entries leave the list, and §§6.3–6.4 are
+  reworded so that no sentence asserts what a literature holds: "bounded optimality and resource-rational
+  analysis optimize a computation against externally represented costs" and "a system can be driven only by
+  an anticipated future state" would go or be restated as the paper's own.
+- *The agent's recommendation.* (a), in two parts. What moves to the background is only the lead: which
+  theories of pragmatics give cost a role, in §1.6 item 4, where four of its five sources are already
+  cited. The works on self-reference stay cited in §6.3: they are instruments of the paper's own argument
+  and motivate nothing in the proposal, which is the ground on which BL-14 and BL-15 are doubted. If the
+  user would rather not supply eight sources for one subsection, (b) is the smaller job, and the footnote is
+  the part that can go with least loss.
+
+**The structure of Section 1 as specified.**
+
+- 1.0 *(proposed; Q124)*
+- 1.1 Scalar implicature and the target explanandum *(to be reworked; Q124)*
+- 1.2 RSA as a computational-level theory
+- 1.3 Prior-based strengthening and its liabilities
+  - 1.3.1 Prior insensitivity
+  - 1.3.2 Wonky-world RSA and the inverse comparison
+  - 1.3.3 Anti-exhaustivity
+- 1.4 Grammatical exhaustification and embedded readings *(division proposed by the agent; Q122)*
+  - 1.4.1 What "grammatical" names: the operator and its insertion sites — the six entries from "Grammatical accounts represent" to "The property relevant to this paper"
+  - 1.4.2 Where world knowledge enters — "Pose the question this raises" and "State the position"
+  - 1.4.3 The context set and the Bayesian prior — "Relate the context set to a Bayesian prior", with its six sub-entries
+  - 1.4.4 The empirical record on embedded readings — the last two entries
+- 1.5 The demarcation problem
+  - 1.5.1 The classification, and the tension between the two accounts — the first four entries, the table included
+  - 1.5.2 The tension read through the kernel, and what the classification leaves open — the other five
+- 1.6 The source and bounds of alternatives *(gains BL-10 and BL-11; BL-13 after Q120)*
+- 1.7 Scales: definition, structure, thresholds, and extreme-favouring interpretation
+  - 1.7.1 What a scale is — the two questions, the table, the two distinctions
+  - 1.7.2 The square of opposition and its unlexicalized corner — BL-6
+  - 1.7.3 Degree semantics: standards, classes and antonym pairs — the present entry, BL-4, BL-5
+  - 1.7.4 Xiang et al. (2022): materials, models and findings — BL-2, BL-3, and the present four entries
+- 1.8 Borderline cases: supervaluation, stable atoms, and affirmable assertions — BL-7 and BL-1
+- 1.9 Section 1 synthesis
+
+The headings of §§1.4.1–1.4.4, 1.5.1, 1.5.2, 1.7.1–1.7.4 and 1.8 are the agent's.
+
+**Three choices the agent made, each open to the user.**
+
+- *Atomicity is placed in §1.8, not §1.7 (Q123).* Chierchia defines a stable atom by precisification,
+  which is supervaluation's notion, so the definition cannot precede it. §3.3 and §4.2.1 point to §1.8.
+- *The connectives and the modal verbs stay in §5.3.4.* That they have the same gap is stated there
+  without a page, and Katzir and Singh (2013) is not held, so the sentence is not copied into the
+  background.
+- *BL-12 changes §2.2 only.* The footnotes of §3 that compare the architecture with Bogacz keep their
+  wording: once §2.2 states the source's side, their "cf." has something to refer to.
+
+**Sources read for the new sentences.** Katzir (2007, pp. 672–674) for the symmetry problem. Levinson
+(2000, pp. 16, 36, 42) for the definition of a generalized implicature, the contrast sets and
+defeasibility. Xiang et al. (2022, §§2.1–2.3, pp. 14–27) for the materials and the three experiments.
+Bogacz (2017, §§2.3–2.5, 4.2, 5, 6) for the five additions to §2.2. Every other sentence that enters the
+background is moved from §§3–5 in its present, verified wording.
+
+**The edits.** Fifty-three, each with its anchor checked to occur once in the outline at 3d16f25 and the
+whole sequence checked to apply in order (`bl_edits.py`). ⏎ marks a line break. After them every footnote
+is defined and used once; three footnotes are deleted (`supervaluation`, `totalpartial`,
+`localcomplexity`). The outline grows by 909 words: Section 1 goes from 5,242 to 6,490 and Section 2 from
+2,798 to 3,341, and Sections 3, 4 and 5 lose 40, 173 and 669.
+
+**Structure of §§1.3–1.5 and §1.7 (headings and the phrases that refer across them).**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| ST-1 | §1.3 | ### Prior insensitivity | ### 1.3.1 Prior insensitivity |
+| ST-2 | §1.3 | ### Wonky-world RSA and the inverse comparison | ### 1.3.2 Wonky-world RSA and the inverse comparison |
+| ST-3 | §1.3 | ### Anti-exhaustivity | ### 1.3.3 Anti-exhaustivity |
+| ST-4 | §1.3.1 | Wonky-world RSA, below, is the authors' own response to the mismatch | Wonky-world RSA (§1.3.2) is the authors' own response to the mismatch |
+| ST-5 | §1.4 | - Grammatical accounts represent scalar alternatives compositionally | ### 1.4.1 What "grammatical" names: the operator and its insertion sites ⏎⏎ - Grammatical accounts represent scalar alternatives compositionally |
+| ST-6 | §1.4 | - Pose the question this raises. Grammatical accounts present | ### 1.4.2 Where world knowledge enters ⏎⏎ - Pose the question this raises. Grammatical accounts present |
+| ST-7 | §1.4 | - Relate the context set to a Bayesian prior. | ### 1.4.3 The context set and the Bayesian prior ⏎⏎ - Relate the context set to a Bayesian prior. |
+| ST-8 | §1.4 | - Review the mixed empirical record. | ### 1.4.4 The empirical record on embedded readings ⏎⏎ - Review the mixed empirical record. |
+| ST-9 | §1.4.3 | where logical strength does not decide (see above in this section) | where logical strength does not decide (§1.4.2) |
+| ST-10 | §1.4.3 | The discussion therefore bears on the position taken above: | The discussion therefore bears on the position of §1.4.2: |
+| ST-11 | §1.5 | ## 1.5 The demarcation problem ⏎⏎ - Debates about | ## 1.5 The demarcation problem ⏎⏎ ### 1.5.1 The classification, and the tension between the two accounts ⏎⏎ - Debates about |
+| ST-12 | §1.5 | - Derive the kernel row from §1.2's equations | ### 1.5.2 The tension read through the kernel, and what the classification leaves open ⏎⏎ - Derive the kernel row from §1.2's equations |
+| ST-13 | §1.5.2 | - Read the tension through §1.4's comparison of a context set with a Bayesian prior: | - Read the tension through §1.4.3's comparison of a context set with a Bayesian prior: |
+| ST-14 | §1.7 | - Pose two questions about how a scale is formally defined. | ### 1.7.1 What a scale is ⏎⏎ - Pose two questions about how a scale is formally defined. |
+
+**§1.6.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-10a | §1.6 item 1 | The symmetry problem forces some restriction (Fox & Katzir, 2011; Breheny et al., 2018). | The symmetry problem forces some restriction (Fox & Katzir, 2011; Breheny et al., 2018). The problem is that, if every stronger sentence counts as an alternative, each stronger alternative has a symmetric partner that licenses the opposite inference: for *some*, both *all* and *some but not all*. Given the utterance the two cannot both be false, so a hearer could infer only that the speaker is ignorant of both, whereas the attested inference is *not all*; *some but not all* has therefore to be kept out of the set (Katzir, 2007, pp. 672–674). |
+| BL-11a | §1.6 item 4 | defaults that spare recomputation (Levinson, 2000); | defaults that spare recomputation (Levinson, 2000): a generalized implicature is one that an utterance carries unless unusual contextual assumptions defeat it (p. 16), and a scalar one is drawn over a contrast set of salient alternates, such as ⟨*all*, *some*⟩ (p. 36), so the default is keyed to an alternative set and is defeasible (p. 42); |
+
+**§1.7, new §1.8, and the synthesis.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-4/5/6/2/3 | §1.7 (new §§1.7.2–1.7.4) | - In degree semantics, a gradable predicate relates a degree to a threshold. Maximum-standard absolute adjectives have closed scales and conventional endpoint standards; relative adjectives have open scales and context-dependent thresholds (Kennedy, 2007). | ### 1.7.2 The square of opposition and its unlexicalized corner ⏎⏎ - Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013). ⏎ - For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013). ⏎⏎ ### 1.7.3 Degree semantics: standards, classes and antonym pairs ⏎⏎ - In degree semantics, a gradable predicate relates a degree to a threshold. Maximum-standard absolute adjectives have closed scales and conventional endpoint standards; relative adjectives have open scales and context-dependent thresholds (Kennedy, 2007). A maximum-standard adjective is true of what has the maximal degree of its property, and a minimum-standard adjective of what has a non-zero degree of it (Kennedy & McNally, 2005, p. 356; Xiang et al., 2022, §1.1). ⏎ - Whether a pair of antonymous absolute adjectives divides its scale without remainder is disputed. Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*. ⏎⏎ ### 1.7.4 Xiang et al. (2022): materials, models and findings ⏎⏎ - Xiang et al. (2022) test two Bayesian pragmatic models of the RSA family against judgements of gradable adjectives. In LG (Lassiter & Goodman, 2017) the threshold is a free variable that the pragmatic listener infers jointly with the degree, from a uniform prior over thresholds. In QF (Qing & Franke, 2014, as implemented by Xiang et al.) the threshold distribution is derived from its expected communicative success, as a convention a community settles on, and the listener reasons about a speaker who already knows that distribution. Both take an elicited prior as the listener's prior, and both carry a rationality parameter \(\lambda\) and an utterance cost (their §1.2.2). ⏎ - The materials are 48 sets of five images, 24 of artefacts and 24 of geometric shapes; within a set the images differ in the degree to which they show one property (their §2.1.1). Each set is paired with two antonymous adjectives, which gives 96 items. For each image type the adjectives are six maximum-standard, six minimum-standard and nine relative, in twelve antonym pairs (their §2.2.1). Positions are numbered in each adjective's own orientation, from the least degree of its property to the greatest, so an antonym pair orders one image set in opposite directions (their §2.1.2). ⏎ - Three experiments use these materials. Experiment 1 elicits a prior without naming an adjective: participants choose the one image that is "most likely", and the proportion of choices at each position, pooled over participants, serves as the prior over the five positions (their §§2.1.1–2.1.2). Experiment 2 elicits truth-value judgements: participants mark every image that a sentence such as *It is striped* "appropriately describes" (their §2.2.1). Experiment 3 elicits posterior degree judgements: after "I saw an X. It was ADJ", participants guess how ADJ the X was by choosing exactly one of the five images (their §2.3.1). In Experiments 2 and 3 shapes and artefacts were tested on separate groups, and no participant saw both adjectives of an image set. |
+| BL-3b | §1.7.4 | - Xiang et al.'s Bayesian pragmatic models fit communicated meanings well but fit threshold judgements poorly, especially for absolute adjectives. They conclude that | - The two models fit communicated meanings well but fit threshold judgements poorly, especially for absolute adjectives. Xiang et al. reverse-engineer a threshold distribution from Experiment 2 and call the thresholds of the closed-scale adjectives *endpoint-oriented* (their §4). They conclude that |
+| BL-7/1 | new §1.8; synthesis renumbered §1.9 | ## 1.8 Section 1 synthesis | ## 1.8 Borderline cases: supervaluation, stable atoms, and affirmable assertions ⏎⏎ - Pose the question whether a statement that is not false is thereby true. Two accounts in the literature answer that it is not, on different grounds. ⏎ - **Supervaluation.** A vague predicate has a positive extension, a negative extension and a gap between them, and a statement is definitely true when it is true on every way of making the context fully precise (Chierchia, 2010, pp. 118–119). What is not false is then not thereby definitely true, and a case in the gap is neither. ⏎ - **Stable atoms.** Chierchia (2010, pp. 120–122) defines atomicity on that basis: a property's atoms are stable when they are its atoms in every precisification of the context, and unstable otherwise. Counting requires a property with stable minimal entities, "the same ones in every precisification" (p. 122), and numerals presuppose such a property (p. 124). Measuring does not: with a property whose atoms are vaguely specified, "we don't know what to count, not even in principle (although we will of course be able to measure)" (p. 118). Chierchia's claim concerns which nouns combine with numerals. ⏎ - **Affirmative and refutative assertions.** Vickers (1989, pp. 6–8) gives a formal account for assertions judged on finite observations. An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse, and an assertion with a boundary case becomes affirmative or refutative as the boundary is excluded or included. His example is a height of exactly six feet, which can be refuted and never affirmed. ⏎ - **How the two differ.** They treat negation differently. Under supervaluation negation is classical on each way of making the context precise, so a tautology is definitely true even where the predicate has no stable value. On Vickers's account negation turns an affirmative assertion into a refutative one (1989, p. 8), so the negation of what can be affirmed is not itself something that can be affirmed. ⏎⏎ ## 1.9 Section 1 synthesis |
+| BL-syn | §1.9 | and what kind of object a scale is and what makes an item belong to one. | and what kind of object a scale is and what makes an item belong to one. ⏎ - The literature also leaves open why one corner of the square of opposition goes unlexicalized, beyond a tie-break by counting negations; whether a pair of antonymous absolute adjectives divides its scale without remainder; and, between supervaluation and Vickers's account, what a statement that is not false still lacks. |
+
+**Section 2 and the footnote of §1.4.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-8a | §1.4, footnote `local` | this paper notes the resemblance and reserves its position on it. | this paper notes the resemblance and reserves its position on it (see §2.3 for the literatures in which a locality condition bounds computation). |
+| BL-12a | §2.2 step 5 | and a network of nodes computes them with local operations. | and a network of nodes computes them with local operations. In that network the prior mean \(v_p\) is the weight of a connection from a tonically active neuron (§2.3). |
+| BL-12b | §2.2 step 6 | are learned by ascending \(F\), with rules of Hebbian form. | are learned by ascending \(F\), with rules of Hebbian form. They are updated after each observation and, the observations differing, never converge; they stay near the values at which the expected change is zero (§2.4). |
+| BL-12c | §2.2 step 7 | (§2.5, Eqs. 22–29), of the form \(g(v)=\theta h(v)\). | (§2.5, Eqs. 22–29), of the form \(g(v)=\theta h(v)\). In the linear case, \(g(v)=\theta v\), the rule for \(\theta\) is the product of an error and a state activity, \(\partial F/\partial\theta=\varepsilon_u\phi\) (Eq. 25). |
+| BL-12d | §2.2 step 9 | 9. **A hierarchy**, stated with one scalar per level, each level predicting the one below (after §4.2, whose vector form is not needed here). | 9. **A hierarchy** (§4.2, Eqs. 51–56), each level predicting the one below; it is stated here with one scalar per level. In the vector form the weights between two levels are a matrix, each entry learned by its own product of an error and a state activity (Eq. 56), and the same matrix carries the prediction down and, transposed, the error up (Eqs. 53–54). |
+| BL-12e | §2.2 step 10 | 10. **Learning the variance of a single prediction-error node** with a local rule (§5.1, Eqs. 57–66). | 10. **Local plasticity for the variances** (§5, Eqs. 57–66). In the vector form the rules that learn the variances contain a matrix inverse, so the change of one weight would depend on the weights of other synapses. Bogacz removes the inverse by adding to each prediction-error node an interneuron whose activity holds the quantity the rule needs (§5.1, Eqs. 59–63). The error nodes are assumed to settle much faster than the rest of the network, and under that separation they converge to stable fixed points (§§5.1, 6). |
+| BL-9a | §2.3, the bullet on the role of locality | and later work relaxes that requirement (Millidge et al., 2020). | and later work relaxes that requirement (Millidge et al., 2020). Weight sharing is a further recognized violation: Millidge et al. (2022, Appendix A) identify it in convolutional predictive-coding networks and remove it by giving each position its own weights, and Pogodin et al. (2021) approximate it by local means, with lateral Hebbian connections and a sleep-like phase that equalizes untied weights. |
+| BL-8b | §2.3, a new bullet before the last | - Place Bogacz's construction in the landscape. | - Note the other literatures in which a locality condition serves to bound computation. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984, as reported by Smith, 1986, pp. 224–225). Chomsky (2008, pp. 138, 143) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and takes binary Merge to follow, arguably, from a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983, p. 70). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962, p. 474). Cognitive models are required to be tractable (I. van Rooij, 2008), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988, pp. 145–146; Lauritzen & Spiegelhalter, 1988). Bogacz states his two constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here. ⏎ - Place Bogacz's construction in the landscape. |
+| BL-9b | §2.4, last bullet | is not confined to strictly two-factor rules (Frémaux & Gerstner, 2016). | is not confined to strictly two-factor rules (Frémaux & Gerstner, 2016). Multiplicative factors that act on a whole unit are established as well, as in synaptic scaling (Turrigiano et al., 1998) and gain modulation (Salinas & Thier, 2000); they are driven by activity level or by modulatory input. |
+| BL-3c | §2.5, the bullet on the elicited prior | and the prior elicited for one set of items varies with the task that elicits it (§1.3). | and the prior elicited for one set of items varies with the task that elicits it (§1.3). Xiang et al. (2022, §2.1.2) raise the doubt about their own elicited prior: the prompt was unnatural, an aggregate of single choices may not correspond to any individual's prior, and a slider task on the same image sets gave largely uniform priors. They leave the validity of elicitation methods to future work and remain confident in their task (§1.7.4). |
+
+**Sections 3 and 4: what stays, with its pointer.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-1a | §3.3 | for predicates of unstable atomicity, \(\theta_L\) is learned | for predicates of unstable atomicity (§1.8), \(\theta_L\) is learned |
+| BL-9c | §3.4, footnote `sharedgain` | [^sharedgain]: Weight sharing is a recognized violation of locality in predictive coding. Millidge, Tschantz and Buckley (2022, Appendix A) identify it in convolutional predictive-coding networks and remove it by giving each position its own weights, the analogue here of one gain per utility unit. Pogodin, Mehta, Lillicrap and Latham (2021) approximate weight sharing by local means, with lateral Hebbian connections and a sleep-like phase that equalizes untied weights; whether the method transfers to units with different profiles, as the two utility units here, is untested. The gain of one projection to which §3.3 commits has precedent in form: unit-wide multiplicative factors are established, as in synaptic scaling (Turrigiano et al., 1998) and gain modulation (Salinas & Thier, 2000). They are driven by activity level or by modulatory input, however, not by the product Eq. (20) requires, so they do not supply its learning rule. | [^sharedgain]: One gain for two units is weight sharing, a recognized violation of locality (§2.3). Of the two repairs reported there, giving each position its own weights is the analogue here of one gain per utility unit; whether the approximation by local means transfers to units with different profiles, as the two utility units here, is untested. The gain of one projection to which §3.3 commits has precedent in form in the unit-wide multiplicative factors of §2.4. Those are driven by activity level or by modulatory input, however, not by the product Eq. (20) requires, so they do not supply its learning rule. |
+| BL-3d | §4.2.0, H1 | which they apply to the thresholds they reverse-engineer from truth-value judgements (their §4). | which they apply to the thresholds they reverse-engineer from truth-value judgements (their §4; §1.7.4). |
+| BL-4a | §4.2.1, the class-to-entry map | The ground is the two classes' standards. A maximum-standard adjective is true of what has the maximal degree of its property, and a minimum-standard adjective of what has a non-zero degree of it (Kennedy & McNally, 2005, p. 356; Xiang et al., 2022, §1.1). | The ground is the two classes' standards, the maximal degree and a non-zero degree (§1.7.3). |
+| BL-1b | §4.2.1, why \(n\) and \(\Lambda\) are swept | that predicates with unstable atomicity (Chierchia, 2010) have weaker lexical strength (§5.3.1) | that predicates with unstable atomicity (Chierchia, 2010; §1.8) have weaker lexical strength (§5.3.1) |
+| BL-2a | §4.2.1, how the architecture differs |   - Xiang et al. test two Bayesian pragmatic models of the RSA family. In LG (Lassiter & Goodman, 2017) the threshold is a free variable that the pragmatic listener infers jointly with the degree, from a uniform prior over thresholds. In QF (Qing & Franke, 2014, as implemented by Xiang et al.) the threshold distribution is derived from its expected communicative success, as a convention a community settles on, and the listener reasons about a speaker who already knows that distribution. Both take the elicited prior as the listener's prior, and both carry a rationality parameter \(\lambda\) and an utterance cost (Xiang et al., §1.2.2). |   - Xiang et al. test two Bayesian pragmatic models of the RSA family, LG and QF (§1.7.4). In LG the pragmatic listener infers the threshold; in QF the threshold distribution is a convention the speaker already knows. Both take the elicited prior as the listener's prior. |
+| BL-3e | §4.2.1, the five positions | Experiment 3 asks for a guess of the degree ("how ADJ was the X that the speaker saw?"; Xiang et al., §2.3) among five unlabelled images per scale. | Experiment 3 asks for a guess of the degree among five unlabelled images per scale (§1.7.4). |
+| BL-3f | §4.2.1, elicitation: Xiang et al.'s position | Xiang et al.'s position: they aggregate Experiment 1's "most likely" choices, use them as a proxy for the prior, and enter them as their models' prior. They acknowledge that the prompt was unnatural, that an aggregate may not correspond to an individual's prior, and that a slider task gave nearly uniform priors. They leave the validity of prior elicitation to future work while remaining confident in their task (their §2.1.2). They read | Xiang et al.'s position: they enter Experiment 1's aggregate as their models' prior, with caveats of their own (§§1.7.4, 2.5). They read |
+| BL-3g | §4.2.1, stipulation (a) | Xiang et al.'s prior is also pooled from one response per participant, the most likely of the five images, and so is a spread of individual choices rather than any listener's prior. Xiang et al. raise this caveat themselves (their §2.1.2), and they report that a slider task gave nearly uniform priors on the same image sets. | Xiang et al.'s prior is also pooled from one response per participant, and so is a spread of individual choices rather than any listener's prior, a caveat they raise themselves (§2.5). |
+| BL-3h | §4.2.1, the exposure ensemble | in Xiang et al.'s design no participant saw both adjectives of an image set. | in Xiang et al.'s design no participant saw both adjectives of an image set (§1.7.4). |
+
+**Section 5: what stays, with its pointer.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-7a | §5.1.4 | - **One formal account.** Vickers (1989, pp. 6–8) gives one formal account of such a distinction, for assertions judged on finite observations.[^supervaluation] An assertion is *affirmative* if it is true precisely in the circumstances in which it can be affirmed, and the sets corresponding to its truth are then open. It is *refutative* if it is false precisely in the circumstances in which it can be refuted, and those sets are then closed. Negation turns affirmative assertions into refutative ones and the reverse, and an assertion with a boundary case becomes affirmative or refutative as the boundary is excluded or included. | - **Two formal accounts.** Vickers's (1989) affirmative and refutative assertions and supervaluation (Chierchia, 2010) each give a formal account of such a distinction (§1.8). What follows uses Vickers's terms, and no choice is made between the two accounts. |
+| BL-7b | §5.1.4, footnote `supervaluation` (deleted) | [^supervaluation]: Supervaluation gives another account. A vague predicate has a positive extension, a negative extension and a gap between them, and a statement is definitely true when it is true on every way of making the context fully precise (Chierchia, 2010, pp. 118–119). What is not false is then not thereby definitely true, and a case in the gap is neither. The two accounts treat negation differently. Under supervaluation negation is classical on each way of making the context precise, so a tautology is definitely true even where the predicate has no stable value. On Vickers's account negation turns an affirmative assertion into a refutative one (1989, p. 8), so the negation of what can be affirmed is not itself something that can be affirmed. No choice is made between the two here. | *(deleted)* |
+| BL-11b | §5.2.1 | because they remain keyed to an alternative set at the utterance and are defeasible within the trial. | because they remain keyed to an alternative set at the utterance and are defeasible within the trial (§1.6). |
+| BL-9d | §5.2.4, locality | whose transfer to units with different profiles is untested (§3.4). | whose transfer to units with different profiles is untested (§§2.3, 3.4). |
+| BL-8c | §5.2.4, complexity | and so bounds the work done at a level;[^localcomplexity] the complexity argument asks | and so bounds the work done at a level, as locality conditions do in other literatures (§2.3); the complexity argument asks |
+| BL-10b | §5.2.6 | - **The symmetry problem** (Katzir, 2007, pp. 672–674) does not arise here. For Katzir, *all* and *some but not all* are two alternatives of *some*. Denying both contradicts the utterance, only an ignorance inference follows, and one of the two has to be excluded from the set. | - **The symmetry problem** (§1.6) does not arise here. |
+| BL-1c | §5.3.1 | Atomicity here follows the definition by Chierchia (2010, pp. 120–122): a property's atoms are stable when they are its atoms in every precisification of the context, and unstable otherwise. | Atomicity here follows Chierchia's (2010) definition of stable and unstable atoms (§1.8). |
+| BL-5a | §5.3.3 | (§3.4), not on antonymy.[^totalpartial] | (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3). |
+| BL-6a | §5.3.4, the gap | - **The gap.** Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013). | - **The gap.** The O corner of the square of opposition, *not all*, is not lexicalized as one word (§1.7.2). |
+| BL-6b | §5.3.4, beside Horn's account | - **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013). That takes as given which corners are the negative ones. | - **Beside Horn's account.** Horn's account, with its tie-break by counting negations (§1.7.2), takes as given which corners are the negative ones. |
+| BL-5b | §5.3.3, footnote `totalpartial` (deleted) | [^totalpartial]: Rotstein and Winter (2004, pp. 259, 265, 280) propose that a pair of a total and a partial adjective, such as *dry* and *wet*, is complementary only by default. The total adjective's standard is fixed at the lower bound of the partial adjective's scale, the partial adjective's standard can lie anywhere on that scale, and in some contexts an object is neither: a moist towel may be deemed neither wet nor dry. Kennedy and McNally (2005, p. 359) hold the opposite for such pairs: *the door is not open* entails *the door is closed*. | *(deleted)* |
+| BL-8d | §5.2.4, footnote `localcomplexity` (deleted) | [^localcomplexity]: That a locality condition serves to bound computation has precedent in three lines of literature. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984, as reported by Smith, 1986, pp. 224–225). Chomsky (2008, pp. 138, 143) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and takes binary Merge to follow, arguably, from a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983, p. 70). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962, p. 474). Cognitive models are required to be tractable (I. van Rooij, 2008), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988, pp. 145–146; Lauritzen & Spiegelhalter, 1988). Bogacz (2017) states his two locality constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here. | *(deleted)* |
+| BL-1d | §5.3.4, footnote `countmeasure` | [^countmeasure]: A precedent for a difference of this kind is Chierchia (2010). Counting requires a property with stable minimal entities, "the same ones in every precisification" (p. 122), and numerals presuppose such a property (p. 124). Measuring does not: with a property whose atoms are vaguely specified, "we don't know what to count, not even in principle (although we will of course be able to measure)" (p. 118). The comparison takes | [^countmeasure]: A precedent for a difference of this kind is Chierchia's (2010) contrast between counting, which requires stable atoms, and measuring, which does not (§1.8). The comparison takes |
+
+**Open tasks of round BL.**
+
+| Task | What | Waits for |
+|---|---|---|
+| BL-A | Apply the fifty-three edits above; re-derive the table of word allocation and Section 1's target | The user's word; Q122 and Q123 if the user changes either |
+| BL-13 | Cost: restore or drop the eight entries; the lead of §6.3 declared in §1.6 item 4 | Q120 |
+| BL-14 | Look into whether §3.6's remark on the Jacobian and §3.2's "log-odds is the standard coordinate for a proportion" need a source. First reading: the former is a mathematical fact and needs none, though the notebook cites MacKay (1998) for it; the latter is a claim about practice, and either gains a source or is reworded as the paper's own reason | The agent, then the user |
+| BL-15 | Look into whether §6.5's "multidimensional semantics with sharp lexical boundaries" needs a source. First reading: it states a limit of the architecture and asserts nothing of a literature, so it needs none unless the paper wants to say which predicates are multidimensional | The agent, then the user |
+| BL-16 | §§1.1 and 1.2 carry no citation in their entries. `background_sections.md` cited Chierchia (2017), Franke (2011), Frank and Goodman (2012), Goodman and Stuhlmüller (2013) and Goodman and Frank (2016) there. Held: Grice (1975), Sauerland (2004), Geurts (2010, ch. 1), Frank and Goodman (2012), Goodman and Frank (2016), Chierchia et al. (2012). Not held: Chierchia (2017), Franke (2011), Goodman and Stuhlmüller (2013) | Done with BL-17, since both rewrite §1.1 |
+| BL-17 | Rework §1.1 for the widened explanandum; add §1.0 if needed (plan below) | Q124 |
+| BL-18 | *Contrary* and *contradictory*: §4.2.1 uses "contraries" undefined. A definition belongs in §1.7.2 and wants a source the paper holds | The user |
+| BL-19 | Bogacz and Gurney (2007) and Lewis and Bastiaansen (2015) are listed and cited nowhere; `background_sections.md` cited them in what became §2.4 | The user |
+
+**BL-17, a plan for §1.0 and §1.1 (Q124).** §1.1 is headed "Scalar implicature and the target
+explanandum", and its fifth entry defines the paper's explanandum as where belief mass settles relative to
+the *all* region. Three things have since changed. The headline criterion is the mode's position, not mass
+(§4.1.2). The evaluation has a second object, the absolute gradable adjectives (§4.2). And Section 5
+addresses two further patterns, the gap between antonyms and the unlexicalized O corner. The plan:
+
+- **§1.0, "The explananda".** One short subsection that says what Section 1 is about. The object is scalar
+  resolution (§0). Four patterns of it are established in the literature, and each is named with the
+  subsection that reports it: the implicature of *some* (§1.1), with its weak dependence on the prior
+  (§1.3.1); endpoint-oriented thresholds in absolute adjectives (§§1.7.3–1.7.4); degrees that neither
+  member of an antonym pair is true of (§1.7.3); and the unlexicalized O corner (§1.7.2). The first two are
+  evaluated in §4 and the last two are the subject of conjectures in §5, and §1.0 says so by pointer only.
+  It then names the questions the literature leaves open about what computes these patterns (§§1.2–1.6,
+  1.8).
+- **§1.1, retitled "Scalar implicature".** It keeps the entries on the inference, the prejacent, the
+  Gricean account, the two inferences and the lexical alternative, each with its citation (BL-16). The
+  entry that defines the explanandum moves to §1.0 and is restated for the four patterns. The entry on the
+  evaluation criteria describes the design, so under Entry 8 it shrinks to one sentence and a pointer to
+  §4.1.2.
+- **Whether §1.0 is needed.** The alternative is to widen §1.1 in place. The agent recommends §1.0: the
+  patterns are reported in four different subsections, and a reader meets the adjectives in §1.7 with no
+  earlier statement that they are an explanandum.
+
+**Questions.**
+
+- **Q120 (open).** Restore the eight citations in §§6.3–6.4, or drop the entries and reword? Explained
+  above; the agent recommends restoring, with the sources to be supplied.
+- **Q122.** Is §1.4 divided as proposed, in four?
+- **Q123.** Does atomicity sit in §1.8 with supervaluation, or in §1.7?
+- **Q124.** Is the plan for §1.0 and §1.1 the one to draft?
