@@ -1516,6 +1516,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-128 | 2026-10-01 | Section 5 is named "Conjectures regarding an additional level" and Section 6 "Limitations and conclusion" (Q107 closed). The subsections of Section 5 as drafted are too long and are to be reorganized; a structure is proposed in §17.47 and awaits the user (Q108–Q110) | §17.47 |
 | R2-129 | 2026-10-01 | Q108: the gathered structure is taken (§5.0 the conjectures; §5.1 the problem; §5.2 the proposal; §5.3 the four conjectures; §5.4 what remains). Q109: the part of the old §5.2 that is not Conjecture I goes to Section 6 as its first subsection, so §§6.1–6.6 of R2-127 become §§6.2–6.7. Q110: §5.1 is "The problem of asymmetry between zero and one" and §5.2 is "The proposal: an additional level representing alternatives" | §17.48 |
 | R2-130 | 2026-10-01 | The user has nothing in particular to change in §§6.2–6.7; they are brought into line with Sections 1–5 and nothing else is changed. The aligned text and the list of every change are §17.49 | §17.49 |
+| R2-131 | 2026-10-01 | The user: "apply the section 4 changes and reference-list entries first." Applied at commit e281ddc: S5-30 with S5-34's clause, Section 4's pointers into Sections 5–6, and four reference-list entries. Sections 5 and 6, S5-25, S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.50 |
 
 ---
 
@@ -8523,3 +8524,55 @@ Pogodin et al. (2021) and the eight citations of `[^localcomplexity]`.
 **Status of round S5.** Sections 5 and 6 are fully specified: Section 5 and §6.1 in §17.48, §§6.2–6.7
 here, the headings and pointers in §17.48's restated S5-36, Section 4's changes in S5-30, the notebook's
 prose in S5-32 and S5-34. Nothing is applied.
+
+### 17.50 Applied: Section 4's changes and four reference-list entries (the user, 2026-10-01)
+
+> apply the section 4 changes and reference-list entries first.
+
+**Ruling (R2-131).** Applied to `integrated_outline.md` at commit e281ddc. Thirteen patterns, each counted
+once in the file before any was written.
+
+**Section 4, as applied.**
+
+| Site | Change | Task |
+|---|---|---|
+| §4.1.3 | "(§§3.2 and 5.6; …)" → "(§§3.2 and 6.5; …)" | S5-36, the Section 4 row |
+| §4.2.0 | the bullet *Conjectures I and II* → *What H1 is conditional on*, pointing to §5.3.1 and §5.3.2 | S5-30 |
+| §4.2.1 | new bullet *The class-to-entry map*, after *Scope*; cites Kennedy & McNally (2005, p. 356) with no mark; points to §5.3.2 | S5-30, S5-25's third item |
+| §4.2.1 | *Why \(n\) and \(\Lambda\) are swept*: "Conjecture I, that predicates with unstable atomicity (Chierchia, 2010) have weaker lexical strength (§5.3.1), is a claim about …" | S5-30, S5-34 |
+| §4.2.1 | "(§§3.4, 5.1)" → "(§§3.4, 5.2.1)" | S5-36; see *Two pointers §17.48 missed* |
+| §4.2.2 | "is not decided here (§5.2)" → "(§5.3.1)" | S5-36 |
+| §4.2.3 | "**The class-to-entry map (Conjecture II).** … the entry Conjecture II assigns it" → "**The class-to-entry map.** The map is what the data also suggest: … the entry the map assigns it" | S5-30 |
+| §4.2.6 | "Under Conjecture II, a minimum adjective's truth region" → "Under the class-to-entry map, …" | S5-30 |
+| §4.2.6 | "is taken up as a conjecture in §5.2" → "is taken up in §5.1" | S5-30, renumbered by §17.48 |
+
+**Reference list, as applied.** Four entries, each at its alphabetical place: Chierchia (2010), Kennedy and
+McNally (2005), Rotstein and Winter (2004), Vickers (1989). The texts are those of §§17.44, 17.37, 17.38
+and 17.7. Page ranges are written with a hyphen, as every other entry of the list writes them, where the
+specifications had an en dash.
+
+**One correction to S5-30.** It placed the bullet "The class-to-entry map (Conjecture II)" in §4.2.2. The
+bullet is in §4.2.3, *Matches*, and was changed there.
+
+**Two pointers §17.48's table missed.** Its search did not match a subsection number that follows a comma
+or "and".
+- §4.2.1, "The utility level carries exposure statistics across trials (§§3.4, 5.1)": the old §5.1's
+  *Status of the present gain* is §5.2.1. Applied above.
+- §1.7, "§§4.2 and 5.2 examine the issue without claiming a complete answer": the old §5.2's reading of
+  the comparison is §6.1. It becomes "§§4.2 and 6.1". **Added to S5-36 as its tenth pointer; not applied.**
+
+**What is transitional until Sections 5 and 6 are applied.**
+- Section 4 now points to §5.1, §5.2.1, §5.3.1, §5.3.2 and §6.5, which the outline does not yet have under
+  those numbers.
+- Vickers (1989) and Rotstein and Winter (2004) are in the list and are cited only in Section 5's
+  specified text.
+- §4.2.3 says the map "is what the data also suggest". The notebook's appendix F §4 still says "the data
+  show" until S5-32 is applied.
+
+**Not applied, by the scope of the instruction.**
+- S5-25's two marks outside Section 4: §2's row and §3.2's bullet still read "Kennedy and McNally (2005)
+  [verify]", while the reference list now holds the verified entry.
+- Sections 5 and 6 (§§17.48–17.49), S5-36's headings and its other pointers, S5-10, S5-37, the thesis's
+  half of S4-e, and the notebook's prose (S5-32, S5-34).
+- `agent/decisions.md` receives the round's decisions and dated findings when the round closes, as round
+  S4's did.
