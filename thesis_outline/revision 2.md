@@ -1532,6 +1532,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-144 | 2026-10-02 | The user supplied the sources of §§2.1–2.3 except Doya et al. (2007). Amari and Nagaoka (1993/2000, p. vii), Amari (2016, p. vi) and Gershman (2019) verified. The file named for Richmond is the *Encyclopedia of computational neuroscience* (2nd ed., 2022); Doya et al. is cited as reported by Wimmer (2022, p. 163), or may be dropped (Q116). 3 marks on 2 works | §17.63 |
 | R2-145 | 2026-10-02 | Stalnaker's "Assertion" found by the user in its 1999 reprint and verified: "Stalnaker (1978/1999, p. 84)"; the suspension is lifted. The user's paper on Duhem (Maiocchi, 1990) supports the citation on the crucial experiment (p. 392) and tells against citing Duhem for underdetermination (pp. 385, 395). Q115 restated; 2 marks stand, both on Duhem | §17.64 |
 | R2-146 | 2026-10-02 | The user: "Do as you recommended. Also, you can drop Doya." Q115: underdetermination cited to Quine (1951) alone; Duhem's rejection of the crucial experiment cited as reported by Popper (1959/2002, p. 58). Q116: Doya et al. (2007) and the entry for Wimmer (2022) dropped. No [verify] mark remains in the outline; the check of §17.56 is closed | §17.65 |
+| R2-147 | 2026-10-02 | The user: "now check the notebook citations." `main.ipynb`'s 21 reference entries and the citations of its text checked against Crossref, PubMed, Bogacz's tutorial and the sources held. Nothing applied to the notebook; thirteen findings and a list of sources wanted are in §17.66 (Q117). Three qualified marks the check of §17.56 had missed in the outline's list are cleared at 733cc46 | §17.66 |
 
 ---
 
@@ -9674,3 +9675,88 @@ notebook here.
 
 **Not part of this check.** The verification concerned the outline. `main.ipynb`'s References cell and
 its citations were not re-examined.
+
+### 17.66 The notebook's citations checked; three marks the outline's check had missed (the user, 2026-10-02)
+
+> now check the notebook citations.
+
+**Ruling (R2-147).** A check, not an edit: nothing in `main.ipynb` is changed. The findings wait for the
+user's word (Q117).
+
+**A correction to §17.65.** That section says the outline carries no **[verify]** mark. The search was for
+the literal mark, and three qualified ones in the reference list were missed. They are cleared at commit
+733cc46, under the instruction of §17.56:
+
+| Entry | Was | Now | Source |
+|---|---|---|---|
+| Pogodin et al. (2021) | `34*. [verify pages]` | `34*, 13924-13936.` | the proceedings' own BibTeX record |
+| Salinas & Thier (2000) | `[verify issue number]` after the DOI | mark removed; *27*(1), 15-21 stands | PubMed and Crossref |
+| Turrigiano et al. (1998) | `[verify issue number]` after the DOI | mark removed; *391*(6670), 892-896 stands | PubMed and Crossref |
+
+The outline now holds the string "verify" nowhere, in any spelling.
+
+**Method.** As in §17.56. Each entry's record was compared with the DOI's Crossref registration, or, for
+the seven entries without a DOI, with Crossref's record of the book and with the reference lists of
+Chierchia et al. (2012), Katzir (2007) and Tomlinson et al. (2013). Each claim was compared with the work's
+own text where it is held (`agent/Bogacz_2017_Free_Energy_Tutorial.md`; `agent/literature/`), and with its
+abstract otherwise. No file was downloaded.
+
+**The reference list (21 entries).** Every record is correct: the fourteen with a DOI match Crossref in
+authors, year, title, journal, volume, issue and pages, and the seven without match the records found.
+Twenty works are cited in the text and all twenty have an entry. Four findings:
+
+| | Finding | Recommendation |
+|---|---|---|
+| N1 | The header says "DOIs are given wherever the publisher has assigned one". Four of the seven entries without one have a registered DOI: Chierchia (2004), 10.1093/oso/9780195171976.003.0003; Chierchia et al. (2012), 10.1515/9783110253382.2297; Geurts (2010), 10.1017/CBO9780511975158; Levinson (2000), 10.7551/mitpress/5526.001.0001. The outline's list omits the same four. | Add the four DOIs, in both lists. |
+| N2 | Kennedy (2007) has an entry and is cited nowhere in the notebook. | Remove the entry from the notebook's list. |
+| N3 | "Danskin's theorem" (Text cell 3, §8.5) carries no year. | "Danskin's theorem (Danskin, 1967)". |
+| N4 | Two entries differ in form from the outline's: Grice (1975), "*Syntax and semantics: Vol. 3. Speech acts* (pp. 41–58)" against "*Syntax and semantics: Speech acts* (Vol. 3, pp. 41-58)"; Xiang et al. (2022), "*15*, Article 9" against "*15*(9)". | One form for each; the notebook's is APA's in both cases. |
+
+**Bogacz (2017).** The notebook names him in some sixty places. Every equation number (6, 7, 20–21, 25,
+29, 34, 42, 48–50, 51–57, 59–61, 66, 71), every section number (§§2, 2.4, 3, 5, 5.1, 6), Fig. 3, footnote 3,
+the numbers of Exercise 1, and the quotation on the second connection of \(\theta\) agree with the tutorial.
+Four findings:
+
+| | Finding | Recommendation |
+|---|---|---|
+| N5 | Text cells 1 and 2 give pages (p. 200; p. 206, twice; p. 207, twice). The tutorial file is the PubMed Central text, which has no pagination, so the pages are not checked. | Check against the journal's PDF, which the user would have to supply; or drop the pages, since the equation numbers locate the passages. |
+| N6 | Text cell 3, §7: Eqs. (25) and (29) "are stated at the inference stage, before plasticity is introduced". Both stand in his §2.5, "Learning the relationship between variables", after §2.4 has given the plasticity rules for \(v_p\) and \(\Sigma\), and the sentence after Eq. (25) calls the rule Hebbian. The tutorial does not support the clause. | "Both are stated for his single-node example (§2.5), and both are exactly our quantity". |
+| N7 | Appendix B quotes "Local computation" as a block and ends it at "these inputs." The tutorial's sentence continues "(rather than information encoded in other parts of the circuit)". The omission is unmarked. | Restore the parenthesis, or mark the omission. |
+| N8 | Text cell 3, §3: unit variance "is the minimum admitted by Friston (2005) and adopted by Bogacz". The tutorial reports that the minimum "is imposed by Friston (2005) on the estimated variance" (§2.4, with footnote 3); it does not say that it adopts it. Friston (2005) was not read: PubMed Central does not release its text to an automated reader. | "the minimum that Friston (2005) imposes on the estimated variance, as reported by Bogacz (§2.4)"; or the user supplies Friston (2005). |
+
+One point of wording, not listed as a finding: \(\theta^\ast=u/v_p\) is the optimum of Bogacz's linear example
+as the notebook derives it. The tutorial does not state it, and a comment in Code Cell 2 calls it "his own
+solution".
+
+**The other works.**
+
+| Work | Claim in the notebook | Result |
+|---|---|---|
+| Turrigiano et al. (1998) | synaptic scaling: a unit-wide multiplicative factor driven by activity | Supported by the abstract: the strength of all of a neuron's inputs changes as a function of activity, each synapse in proportion to its strength. |
+| Frank & Goodman (2012); Goodman & Frank (2016) | the Rational Speech Act literature; the probabilistic accounts | Supported by the abstracts. Whether the 2012 paper uses the term *literal* (Text cell 3, §7) is not checked. |
+| Chierchia et al. (2012) | grammatical account, with a covert exhaustification operator | Supported (pp. 2303–2304). The chapter also supports the neo-Gricean class for Horn (1972) and Sauerland (2004) (p. 2303) and Horn's lexical scales (p. 2301). |
+| Chierchia (2010) | atomicity "unstable, in the sense of Chierchia (2010)" | Supported (p. 120: unstable individuals fall on either side of the atom/sum divide across precisifications). |
+| Sauerland (2004) | a weak inference first, its negation by a further assumption | Supported at second hand: Katzir (2007, p. 672) and Chierchia et al. (2012, p. 2300, "the epistemic step"). Sauerland (2004) itself is not held. |
+| Katzir (2007) | **N9.** Listed among the grammatical accounts, whose mechanism is given as "a covert exhaustification operator in the parse" | Not supported. Katzir frames his account "in terms of global, neo-Gricean reasoning … for ease of presentation only" (p. 671) and states it as a conversational principle, (21) (p. 679); the exhaustive operator appears only in a footnote that sketches a recasting (p. 679, fn. 10). |
+| Chierchia (2004) | **N10.** The same mechanism | Imprecise. As Chierchia et al. (2012, p. 2303) report it, Chierchia (2004) derives implicatures "by means of compositional rules which apply recursively"; the operator is that of the 2012 chapter. Chierchia (2004) is not held. |
+| Gazdar (1979) | **N11.** Derives "in the first instance the epistemically weak inference", with Sauerland (2004) | Not supported by any source held. Katzir (2007, p. 672) attributes the two-step architecture to Soames (1982), Hirschberg (1985/1991), Horn (1989) and Sauerland (2004), and does not name Gazdar. Gazdar (1979) is not held. |
+| Horn (1972) | **N12.** The O corner "is never lexicalized in a natural language" (Appendix C), cited directly | The outline cites the same observation at second hand, "Horn, 1972, as reported by Katzir & Singh, 2013" (§5.3.4), because the dissertation was not read. The notebook should cite it in the same way. The relations of the square (Appendix D) are also cited to Horn (1972) and are not checked. |
+| Xiang et al. (2022) | **N13.** The design: Experiment 3's question, quoted, with "§2.3"; the endpoint-oriented thresholds as "a semantic convention tied to closed scales"; no participant saw both adjectives of an image set; Experiments 2 and 3 drew different participants | Not checked: the article is not held. The numbers come from the authors' data (`data/xiang_2022/`), and the abstract supports "threshold conventions postulated by semantic theory" only. |
+| MacKay (1998) | a change of variable multiplies a density by its Jacobian; in the softmax basis a Dirichlet has one mode, at the mean | Not checked: no abstract is registered and the article is not held. |
+| Salinas & Thier (2000) | gain modulation, driven by modulatory input | The title supports the term. The article has no abstract and is not held. |
+| Levinson (2000) | the negation is the default; a generalized implicature is defeasible and not conventional meaning | Not checked: not held. |
+| Danskin (1967); Davey & Priestley (2002); Geurts (2010); Grice (1975) | Danskin's theorem; complementation as an order-anti-isomorphism; a neo-Gricean account; maxims without a processing architecture | Not checked: not held. |
+
+**Q117 (open).** What is to be done with N1 to N13, and which sources the user will supply. The agent's
+recommendations are in the tables. For N9: take Katzir (2007) out of the grammatical parenthesis of
+Appendix B, which leaves it uncited in the notebook, and out of the notebook's list. For N10: "compositional
+rules or a covert exhaustification operator applying in the parse of that very utterance". For N11: wait
+for Sauerland (2004) or Gazdar (1979), since the sentence may have to name Soames and Horn in Gazdar's
+place.
+
+**Sources wanted, in order of what they would settle.** Xiang et al. (2022), *Semantics and Pragmatics*
+15(9), open access; Sauerland (2004); Levinson (2000), chapter 1; MacKay (1998); Bogacz (2017) in the
+journal's pagination; Friston (2005); Salinas & Thier (2000); Gazdar (1979), chapter 3. Of less weight,
+because the claims are general: Grice (1975), Geurts (2010), Davey & Priestley (2002), Danskin (1967),
+Frank & Goodman (2012), Goodman & Frank (2016). A work that cannot be obtained can be cited at second
+hand, or its sentence reworded, as in §§17.60–17.65.
