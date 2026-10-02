@@ -1547,6 +1547,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-159 | 2026-10-02 | The user: "Q127: all approved. Then look at the undeclared change of vocab starting from 4.2.1 and see if the language should be aligned or that there are better reasons for keeping the current switch." BL-18a to BL-18e applied at a8f1587. The agent's finding on the vocabulary: keep both, and declare the correspondence once. The set vocabulary is the architecture's own and is neutral between the two candidates of §5.1, which the logical one is not. Three edits proposed in §18.9; nothing further is applied (Q128) | §18.9 |
 | R2-160 | 2026-10-02 | The user: "Approved, but V-3 should be a footnote." Q128 closed: V-1 and V-2 applied to §4.2.1 as proposed, V-3 as footnote `regions` on Conjecture III (§5.3.3), at 08aa35e | §18.10 |
 | R2-161 | 2026-10-02 | The user asks, for BL-19, whether anything in the uncited entries should have been cited; whether Chierchia (2017) adds arguments to his earlier work; and whether ignorance implicature is relevant and should be mentioned. Findings: two entries were cited at the user's instruction and lost in the consolidation (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015); the claims once cited to Chierchia (2017) are all in the held 2012 chapter, and one of them now has no citation; Chierchia (2017) could not be read beyond its abstract; ignorance inference is relevant as a boundary of the architecture and not as an explanandum. Six edits proposed in §18.11; nothing is applied (Q129–Q131) | §18.11 |
+| R2-162 | 2026-10-02 | The user supplies Chierchia (2017) and rejects IG-2: "I don't hold the position that an agent holds two representations of prior-knowledge. My conjecture is that the representation variational but it is one quantity." The agent is to double check whether the difference between ignorance and scalar implicature really does not concern the paper. Chierchia (2017) read in full: it adds five things to the 2012 chapter, and two entries of §1.4.1 follow its text and lack its citation, which corrects §18.11. The difference does concern the paper, in two ways. IG-1 and BL-19a are replaced; five edits proposed in §18.12; nothing is applied (Q130, Q132) | §18.12 |
 
 ---
 
@@ -10837,3 +10838,117 @@ article and something in it is used.
 - **Q130.** Are BL-19a to BL-19d applied, and are Franke (2011) and, pending Q129, Chierchia (2017) removed
   from the list?
 - **Q131.** Are IG-1 and IG-2 applied?
+
+### 18.12 Chierchia (2017) read; IG-2 rejected; the two implicatures under one representation (the user, 2026-10-02)
+
+> Honestly, I don't hold the position that an agent holds two representations of prior-knowledge. My conjecture is that the representation variational but it is one quantity. So I reject you suggestion to add the limitation. You should double check if the questions of the difference between ignorance implicature and scalar implicature does not concern our case at all. I have also attached Chierchia 2017.
+
+**Rulings (R2-162).**
+
+- **IG-2 is rejected.** The proposed limitation ("the architecture represents no state of the speaker's
+  knowledge") presupposes that a listener holds a second representation, of what the speaker knows, beside
+  its own. The user does not hold that position. The user's conjecture: the representation is variational,
+  and it is one quantity. IG-2 is withdrawn, and with it the reading of §18.11 on which the ignorance
+  inference marks "a boundary" of the architecture.
+- **Q129, closed.** Chierchia (2017) is supplied. The file is copied to `agent/literature/Chierchia_2017.pdf`
+  (untracked) and was read in full, pp. 245–264.
+- **Q131, closed.** IG-1 is superseded by IG-1′ below; IG-2 is rejected.
+
+**A correction to §18.11.** That section says that nothing is owed to Chierchia (2017) as the outline
+stands. It is wrong. Two entries of §1.4.1 follow his text and cite nothing:
+
+| Entry of §1.4.1 | Chierchia (2017) |
+|---|---|
+| "Candidate sites are compared, and interpretations that add information are generally preferred; weakening may be licensed when coherence requires it" | "Parsing condition on O: If using O, do so in a way that does not lead to weakening (unless weakening is necessary to avoid a contradiction)" (his (34), p. 259) |
+| "Exhaustification in the consequent may strengthen the whole conditional, whereas exhaustification in a downward-entailing antecedent may weaken it. Context can nevertheless force a locally exhaustified interpretation…" | "Exhaustifying the consequent of a conditional leads to strengthening…; exhaustifying the antecedent does not" (his (33), p. 258); a continuation makes the unmarked construal contradictory, so O is inserted in the antecedent (his (35), p. 259) |
+
+The 2012 chapter has the conditional (pp. 2306–2307) and the Strongest Meaning Hypothesis (p. 2327), which
+§1.4.2 cites; it does not state the exception for contradiction as part of the preference. BL-19a is
+replaced by BL-19a′ and BL-19a″.
+
+**What Chierchia (2017) adds to the 2012 chapter.** Both argue for the grammatical view from embedding
+(conditionals, Hurford's constraint), obligatory implicatures and free choice. The review adds:
+
+1. *Maxim suspension* (§3.2, p. 250). Fox's (2014) thought experiment: a quiz host who knows where the
+   money is says "there is money in box A or in box B", and a contestant may fairly object that it was in
+   both. A scalar implicature is drawn although the maxim of quantity cannot be operative; an ignorance
+   implicature is not. The 2012 chapter predates Fox (2014).
+2. *Opinionatedness is selective* (§3.1, p. 249). The assumption that turns the weak inference into the
+   scalar one must apply to the scalar alternatives and not to the individual disjuncts, though the
+   disjuncts are relevant; applied to them it yields a contradiction. The 2012 chapter says only that the
+   epistemic step has to be stipulated (p. 2300).
+3. *Cancellation differs* (§3.5, p. 253). A scalar implicature is cancelled more naturally than an
+   ignorance implicature, which needs a context of the treasure-hunt kind.
+4. *A place for the ignorance implicature in the grammatical view* (§4, p. 257). Exhaustifying a
+   disjunction over its disjuncts is contradictory. Either the disjuncts are pruned, which "would leave
+   ignorance implicatures to the Gricean component (which, as we saw, can derive them at no cost)", or one
+   exhaustifies over what the speaker believes, which is the ignorance implicature; the two can coexist
+   (his (29)–(30)).
+5. *Exhaustification Economy* (§4.3, p. 258), with the parsing condition on O (p. 259). Context may prune
+   or add alternatives, but never so that the exhaustified sentence means what one of its formal
+   alternatives means. This derives the constraint that scale-mates share monotonicity and excludes
+   ⟨*some*, *just some*⟩.
+6. *New directions* (§5, pp. 260–262). Free-choice and polarity items as existentials whose alternatives
+   cannot be pruned; and languages without a word for *and*, in which *or* is reported to take a
+   conjunctive reading that English blocks by the lexical alternative *and*.
+
+It no longer gives the 2012 chapter's arguments from context-blind oddness (Magri) or from intervention in
+polarity licensing.
+
+**The difference between the two implicatures, checked again.** It concerns the paper in two ways, and
+neither needs a second representation.
+
+1. *As evidence in the literature for an account with no reasoning about the speaker.* Items 1 to 3 above
+   are dissociations. The Gricean reasoning "afford[s] us uniformly ignorance implicatures" (p. 248); the
+   scalar implicature needs more, and it survives where reasoning about the speaker's knowledge is switched
+   off. Chierchia takes this as an argument that the scalar implicature is not the product of that
+   reasoning. The architecture models no speaker within a trial (§4.2.1), and the thesis is that scalar
+   implicature can arise without explicit within-trial competition (§0). §1.1 says that grammatical
+   accounts derive the strong inference "not by reasoning about the speaker" and gives none of this
+   evidence. It belongs in the background.
+2. *As a distinction the paper already draws, under other names.* In the literature both inferences are
+   states of the speaker's belief: not sure whether all, and sure that not all. With one representation,
+   they are two states of the one belief over the scale: *all* left open, neither excluded nor affirmed,
+   and *all* excluded. The paper has both. §5.2.3 gives *some* two solutions, one with \(\theta_A\) at
+   \(+\theta_L\) and *all* admitted, one with \(\theta_A\) below it and *all* excluded. §5.2.6 says that
+   denying *not all* "leaves *all* not excluded and does not affirm it". In the present architecture the
+   literal listener leaves *all* open, and the criteria of §4.1.2 ask whether the settled belief has moved
+   off it. The explanandum of §1.0 is graded between the two.
+
+   §18.11 warned against calling §5.2.6's state an ignorance inference, on the ground that it is the
+   listener's and not the speaker's. That warning rested on the two-representation reading and is withdrawn:
+   on the user's conjecture the correspondence is the point.
+
+**One place where the conjecture is exposed.** The ignorance implicature is the one that follows what the
+speaker knows: it goes when the speaker is known to know (p. 250), and Goodman and Stuhlmüller's result,
+which §1.2 reports, is that the scalar implicature too weakens when the speaker has seen only part of the
+evidence. On one representation, that dependence has to enter through the one quantity. The paper does not
+test this, and the agent proposes no sentence on it; it is recorded so that the user can decide whether
+§5 or §6.6 should say it.
+
+**Proposed edits.** Anchors checked against the outline at 08aa35e.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-19a′ | §1.4.1, the parsing condition (a citation it lacks) | Candidate sites are compared, and interpretations that add information are generally preferred; weakening may be licensed when coherence requires it. | Candidate sites are compared, and interpretations that add information are generally preferred; weakening may be licensed when coherence requires it (Chierchia, 2017, p. 259, his parsing condition (34)). |
+| BL-19a″ | §1.4.1, the conditional (a citation it lacks) | Context can nevertheless force a locally exhaustified interpretation when the unexhaustified interpretation is contradictory.[^local] | Context can nevertheless force a locally exhaustified interpretation when the unexhaustified interpretation is contradictory (Chierchia, 2017, pp. 258–259; Chierchia et al., 2012, pp. 2306–2307).[^local] |
+| IG-1′ | §1.1, a new entry after the two inferences | and not by reasoning about the speaker (Chierchia et al., 2012, pp. 2297, 2300; §1.4). | and not by reasoning about the speaker (Chierchia et al., 2012, pp. 2297, 2300; §1.4). ⏎ - Report how the two differ in behaviour. The Gricean reasoning yields ignorance implicatures throughout, that the speaker is not sure of an alternative, as with each disjunct of *p or q* (Chierchia, 2017, pp. 246–248). To reach the scalar implicature the speaker must be assumed opinionated, and the assumption has to single out the scalar alternatives: applied to the disjuncts it yields a contradiction (p. 249). A scalar implicature can still be drawn where the maxim of quantity is plainly suspended, as from a quiz host who knows the answer, and an ignorance implicature cannot (Fox, 2014, as reported by Chierchia, 2017, p. 250). A scalar implicature is also cancelled more easily than an ignorance implicature (p. 253). On the grammatical view the ignorance implicature is either left to Gricean reasoning or obtained by exhaustifying over what the speaker believes, and the two can coexist (p. 257). |
+| IG-3a | §5.2.3, the two solutions for *some* | Both are valid interpretations of *some*. | Both are valid interpretations of *some*.[^ignorance] |
+| IG-3b | Section 5, a new footnote before `regions` | [^regions]: | [^ignorance]: The literature distinguishes a scalar implicature, on which the speaker believes that not all, from an ignorance implicature, on which the speaker is not sure whether all, and attributes both to the speaker's beliefs (§1.1). This paper does not give the listener a second representation, of what the speaker knows, beside the listener's own: on its conjecture the representation is variational and is one quantity. In its terms the first is the solution that excludes *all*, and the second the solution that admits *all* without affirming it (§5.2.6). ⏎⏎ [^regions]: |
+
+IG-1′ replaces IG-1 and reports the dissociations in the background. IG-3 states the correspondence in a
+footnote, in the user's words for the conjecture; its wording is the user's to change. Fox (2014) is cited
+at second hand and would need no entry. Chierchia (2017) stays in the reference list. Franke (2011) is
+still not needed: Chierchia names it among the pragmatic accounts (p. 246, note 3) and the outline does not
+discuss them severally.
+
+**Other things in Chierchia (2017) that the outline could cite, not proposed.** Exhaustification Economy
+and the pruning of alternatives, for §1.6 item 3 on how the members of the set are selected. The languages
+without *and*, for §5.2.3's claim that a cut which is not lexicalized is hard to obtain: there the absence
+of a lexical alternative is reported to free a reading that its presence blocks.
+
+**Questions.**
+
+- **Q130 (still open).** Are BL-19b to BL-19d applied (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015),
+  and is Franke (2011) removed from the list?
+- **Q132.** Are BL-19a′, BL-19a″, IG-1′ and IG-3 applied?
