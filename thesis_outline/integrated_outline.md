@@ -6,16 +6,16 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 
 | Part | Outline now | Share | Target |
 |---|---:|---:|---:|
-| Section 0. Introduction | 817 words | 2.7% | 290 words |
-| Section 1. Scalar resolution and the limits of the existing division | 5,234 words | 17.0% | 1,880 words |
-| Section 2. Predictive coding under the free-energy principle | 2,810 words | 9.1% | 1,010 words |
-| Section 3. Proposed architecture | 4,759 words | 15.5% | 1,710 words |
-| Section 4. Evaluation | 7,907 words | 25.7% | 2,840 words |
-| Section 5. Conjectures regarding an additional level | 6,622 words | 21.5% | 2,380 words |
-| Section 6. Limitations and conclusion | 2,602 words | 8.5% | 935 words |
-| **Total** | **30,751 words** | **100%** | **11,045 words** |
+| Section 0. Introduction | 817 words | 2.7% | 530 words |
+| Section 1. Scalar resolution and the limits of the existing division | 5,234 words | 17.0% | 3,400 words |
+| Section 2. Predictive coding under the free-energy principle | 2,810 words | 9.1% | 1,830 words |
+| Section 3. Proposed architecture | 4,759 words | 15.5% | 3,100 words |
+| Section 4. Evaluation | 7,907 words | 25.7% | 5,140 words |
+| Section 5. Conjectures regarding an additional level | 6,622 words | 21.5% | 4,310 words |
+| Section 6. Limitations and conclusion | 2,602 words | 8.5% | 1,690 words |
+| **Total** | **30,751 words** | **100%** | **20,000 words** |
 
-*Outline metadata, not part of the paper. Re-derived on 2026-10-01, after revision 2 (`revision 2.md` §17.54). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to the previous total of 11,045 words, which predates revision 2 and is 36 per cent of the outline's present length. The paper's total length is not settled here (`revision 2.md`, Q111).*
+*Outline metadata, not part of the paper. Re-derived on 2026-10-01 (`revision 2.md` §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 65 per cent of the outline's present length.*
 
 ---
 
@@ -32,7 +32,7 @@ This paper asks three questions about scalar resolution and answers them through
 
 1. **What computational constraint might scalar resolution obey?** The proposed answer is locality in Bogacz's (2017) two senses: a unit updates from its own afferents, and a synapse updates from the activities it connects. Locality is treated as a design constraint that generates architectural structure.
 2. **Is scalar resolution a single feedforward pass?** A single feedforward pass is a sequence in which lexical, situational, and utility representations are computed successively. In our present architecture, scalar resolution is not one. The utterance clamps the lexical representation, after which the situation and utility states settle jointly as the unique maximizer of one objective (see §3.4; notebook text cell 3 of main.ipynb, hereafter nbtc 3, §§4, 8.1). Our present architecture therefore does not first settle a literal interpretation and then revise it pragmatically. This conclusion concerns our present architecture, not all possible architectures or human processing in general. The related question of how to draw the semantic–pragmatic boundary remains open because the lexical representation is supplied rather than inferred (see §3.3; nbtc 3 §4).
-3. **Can patterns in scalar resolution arise as algorithmic-level peculiarities?** Our present architecture supports two qualified claims. First, scalar implicature can arise without explicit within-trial competition among alternatives. Second, our present architecture links extreme-favouring interpretations on complete scales to the even, width-sensitive coordinate of its utility basis (see §§3.5 and 4.2.5; nb appdx. C, hereafter nb appdx. C, §8). An algorithmic account also settles questions about representation, processing time, and halting that a computational-level account leaves unspecified (see §6.4).
+3. **Can patterns in scalar resolution arise as algorithmic-level peculiarities?** Our present architecture supports two qualified claims. First, scalar implicature can arise without explicit within-trial competition among alternatives. Second, our present architecture links extreme-favouring interpretations on complete scales to the even, width-sensitive coordinate of its utility basis (see §§3.5 and 4.2.5; main.ipynb appendix C, hereafter nb appdx. C, §8). An algorithmic account also settles questions about representation, processing time, and halting that a computational-level account leaves unspecified (see §6.4).
 
 **Thesis.** This study proposes that the process of scalar resolution can be represented by a predictive coding network under the locality constraint and the free-energy objective, which then generates the structure of our present architecture; that in such an architecture scalar resolution is not a single feedforward pass but a joint settlement of the situation and utility states once the lexical state is clamped; and that scalar implicature and extreme-favouring posterior can arise from that settlement as an algorithmic-level peculiarity, without explicit within-trial competition among alternatives. The present architecture meets the locality constraint in inference, and in learning at one utility dimension; at the two dimensions it runs, the update of its one plastic parameter departs from it (§3.4). The departure is stated, not repaired. The implicature result is conditional on the stipulated grid half-width (§4.1.0).
 
