@@ -1548,6 +1548,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-160 | 2026-10-02 | The user: "Approved, but V-3 should be a footnote." Q128 closed: V-1 and V-2 applied to §4.2.1 as proposed, V-3 as footnote `regions` on Conjecture III (§5.3.3), at 08aa35e | §18.10 |
 | R2-161 | 2026-10-02 | The user asks, for BL-19, whether anything in the uncited entries should have been cited; whether Chierchia (2017) adds arguments to his earlier work; and whether ignorance implicature is relevant and should be mentioned. Findings: two entries were cited at the user's instruction and lost in the consolidation (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015); the claims once cited to Chierchia (2017) are all in the held 2012 chapter, and one of them now has no citation; Chierchia (2017) could not be read beyond its abstract; ignorance inference is relevant as a boundary of the architecture and not as an explanandum. Six edits proposed in §18.11; nothing is applied (Q129–Q131) | §18.11 |
 | R2-162 | 2026-10-02 | The user supplies Chierchia (2017) and rejects IG-2: "I don't hold the position that an agent holds two representations of prior-knowledge. My conjecture is that the representation variational but it is one quantity." The agent is to double check whether the difference between ignorance and scalar implicature really does not concern the paper. Chierchia (2017) read in full: it adds five things to the 2012 chapter, and two entries of §1.4.1 follow its text and lack its citation, which corrects §18.11. The difference does concern the paper, in two ways. IG-1 and BL-19a are replaced; five edits proposed in §18.12; nothing is applied (Q130, Q132) | §18.12 |
+| R2-163 | 2026-10-02 | The user: "Q132: approved. Q130: the basal point was about normalization, not about sum. Why is global sum pointed back to it?" Q132 closed: BL-19a′, BL-19a″, IG-1′ and IG-3 applied at 31d06a1. On Q130 the user is right: BL-19c put the pointer on the word "sum". BL-19c is withdrawn and replaced by BL-19c′, which puts it on §3.6's "normalization"; Q130 stays open | §18.13 |
 
 ---
 
@@ -10952,3 +10953,42 @@ of a lexical alternative is reported to free a reading that its presence blocks.
 - **Q130 (still open).** Are BL-19b to BL-19d applied (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015),
   and is Franke (2011) removed from the list?
 - **Q132.** Are BL-19a′, BL-19a″, IG-1′ and IG-3 applied?
+
+### 18.13 Q132 applied; the pointer of BL-19c corrected (the user, 2026-10-02)
+
+> Q132: approved.
+> Q130: the basal point was about normalization, not about sum. Why is global sum pointed back to it?
+
+**Rulings (R2-163).**
+
+- **Q132, closed.** BL-19a′, BL-19a″, IG-1′ and IG-3 are applied to `integrated_outline.md` at commit
+  31d06a1. Twenty-two footnotes, each defined and used once; `ignorance` is new. The table of word
+  allocation is re-derived: Section 1 is 7,254 words, Section 5 is 6,114, the outline 32,996.
+- **Q130 stays open**, with BL-19c replaced as below.
+
+**Why BL-19c pointed there, and why it should not have.** The reasoning was this. \(q(\zeta)\propto
+e^{\varphi_S^\ast(\zeta)}\), and its normalizer on the grid is \(\sum_k w_k e^{\varphi_S^\ast(\zeta_k)}\).
+The "global sum" of §6.5 is that normalizer, and Bogacz's remark is that for a discrete distribution the
+normalization term has a proposed circuit (tutorial §2.1), so the two concern one operation. The pointer
+was nevertheless put on the wrong word. §6.5's sentence names a sum, and summing is not what the remark is
+about: the remark concerns computing a distribution's normalization term, of which a sum over a discrete
+set is the form it takes on a grid. Read as written, BL-19c suggests that the basal ganglia have been
+proposed to compute sums, which Bogacz does not say. BL-19c is withdrawn.
+
+**BL-19c′.** The pointer goes where the outline names the operation, in §3.6. §6.5 is left as it is.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-19c′ | §3.6, the normalized read-out | and a normalization across the grid, which is not; neither | and a normalization across the grid, which is not (cf. §2.2, step 3, on a circuit proposed for the normalization of a discrete distribution); neither |
+
+BL-19b, the sentence the pointer leads to, is unchanged and speaks of normalization: "For a discrete
+distribution, circuits in the basal ganglia have been proposed to compute the normalization (Bogacz &
+Gurney, 2007, as reported by Bogacz, 2017, §2.1)." The anchor of BL-19c′ occurs once in the outline at
+31d06a1.
+
+**A limit on what the pointer claims.** The remark is Bogacz's, in one clause, and Bogacz and Gurney (2007)
+is not held. Its abstract says that the cortex and basal ganglia implement a multihypothesis sequential
+probability ratio test, a decision among alternative actions; that this involves computing a normalization
+term is Bogacz's report. The pointer is therefore a "cf.", and the outline draws nothing from it.
+
+**Question (Q130).** Are BL-19b, BL-19c′ and BL-19d applied, and is Franke (2011) removed from the list?
