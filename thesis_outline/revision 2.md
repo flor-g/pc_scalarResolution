@@ -1527,6 +1527,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-139 | 2026-10-01 | The user: "all approved. Suspend Stalnaker's [verify]. I will try to find it later." Q112: §1.4's sentence on context and measure reworded to Yalcin's text, cited with pages; Lassiter (2017) dropped. Q113: the locality footnote cites Rizzi (2001, p. 89). Stalnaker (1978) keeps its mark, suspended. 23 marks stand on 20 works | §17.58 |
 | R2-140 | 2026-10-01 | The user: "drop Franke." Franke et al. (2016) removed from §§1.3 and 2.5; §2.5's clause now rests on §1.3's computation and is limited to the one set of items (the agent's wording, open to the user). 21 marks stand on 19 works | §17.59 |
 | R2-141 | 2026-10-01 | The user: "drop Bruineberg then. I added Bott and Hirschbeg but I can't find Krantz DH." Bruineberg et al. (2022) dropped from §2.3. Bott and Noveck (2004) verified, both marks removed. Hirschberg (1985, p. 125) verified in the ProQuest scan. Krantz et al. (1971) cannot be found by the user; its mark stands (Q114). 17 marks on 16 works | §17.60 |
+| R2-142 | 2026-10-01 | The user: "drop Krantz(1971) then. For the section 2.5 citations, I can't find Duhem." Krantz et al. (1971) dropped. Tomlinson et al. (2013), Anderson (1978, p. 263), Popper (1959/2002, p. 18) and Lakatos (1970) verified in the user's files. Duhem (1954) cannot be found; two marks stand (Q115). 12 marks on 11 works | §17.61 |
 
 ---
 
@@ -9471,3 +9472,42 @@ awaiting a ruling; 17 works awaiting their texts.
 and 14 works awaiting their texts: Amari (2016); Amari and Nagaoka (2000); Anderson (1978); Berwick and
 Weinberg (1984); Chomsky (2008); Doya et al. (2007); Duhem (1954), twice; Fodor (1983); Gershman (2019);
 Lakatos (1970); Pearl (1988); Popper (1959); Simon (1962); Tomlinson et al. (2013).
+
+### 17.61 Krantz dropped; four sources of §2.5 read; Duhem cannot be found (the user, 2026-10-01)
+
+> drop Krantz(1971) then. For the section 2.5 citations, I can't find Duhem.
+
+**Rulings (R2-142).** Applied at commit 3835a5a.
+- **Q114.** Krantz et al. (1971) is dropped from §1.7's row, which keeps Sassoon (2010) and R. van Rooij
+  (2011).
+- Four files added for §2.5 are read, and their citations verified.
+
+| File | The work | Passage | The outline now cites |
+|---|---|---|---|
+| `Tomlinson&Bailey&Bott_2013.pdf` | Tomlinson, Bailey & Bott (2013), *Journal of Memory and Language, 69*(1), 18–35 | abstract: "We used a novel mouse-tracking technique in a sentence verification paradigm" | Tomlinson et al., 2013 |
+| `AndersonJR_1978.pdf` | Anderson (1978), *Psychological Review, 85*(4), 249–277 | p. 263: "one must test a representation-process pair", and given any such pair others can be constructed that mimic it; the abstract: "wide classes of different representations … can be made to yield identical behavioral predictions" | Anderson, 1978, p. 263 |
+| `The Logic of Scientific Discovery_….pdf` | Popper, *The logic of scientific discovery*, Routledge Classics, 2002; first English edition Hutchinson, 1959 | §6, p. 18: "not the *verifiability* but the *falsifiability* of a system is to be taken as a criterion of demarcation" | Popper, 1959/2002, p. 18 |
+| `Lakatos_1970.pdf` | Lakatos (1970), read in a reprint of Sections 1 to 3 in an anthology, pp. 170–196 of that book; its note gives the original's pages as 91–92, 94–125, 127–138, 189–195 | p. 191 of the reprint, under "Negative heuristic: the 'hard core' of the programme": auxiliary hypotheses "form a protective belt around this core" | Lakatos (1970), no page |
+
+- *Popper.* The file is the 2002 edition, so the citation takes APA's form for a republished work, as the
+  outline already does for Bacon (1620/1902), and the page is that edition's.
+- *Lakatos.* The scan has no text layer and every other page is stored upside down; it was read as page
+  images. The anthology is not named on the pages read, so the reference entry is the 1970 chapter, whose
+  record is confirmed (pp. 91–196), and no page is cited. The passage lies in the part the reprint's note
+  assigns to pp. 127–138 of the original.
+
+**Duhem (1954).** The user cannot find it. Two marks stand in §2.5.
+1. "the underdetermination of theory by evidence (Duhem, 1954; Quine, 1951)". Quine (1951) is verified and
+   carries the claim alone.
+2. "the idea of a crucial experiment (Bacon, 1620/1902, Book II, aphorism 36), which Duhem (1954) rejects".
+   Popper's copy reports this: "Duhem denies (Engl. transl. p. 188) the possibility of crucial
+   experiments, because he thinks of them as verifications" (1959/2002, p. 58, a note to §19).
+
+**Question (Q115).** For Duhem: (a) suspend both marks, as with Stalnaker (1978); (b) drop the first
+citation and give the second at second hand, "which Duhem rejects (1954, p. 188, as cited in Popper,
+1959/2002, p. 58)"; or (c) drop both and cite Popper for the report. The agent recommends (b).
+
+**Status of the marks.** 12 stand, on 11 works: Stalnaker (1978), suspended; Duhem (1954), twice, Q115;
+Gershman (2019), Amari and Nagaoka (2000), Amari (2016) and Doya et al. (2007) in §§2.1–2.3; and the five
+of the locality footnote, Berwick and Weinberg (1984), Chomsky (2008), Fodor (1983), Simon (1962) and
+Pearl (1988).
