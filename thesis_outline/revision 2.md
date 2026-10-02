@@ -1550,6 +1550,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-162 | 2026-10-02 | The user supplies Chierchia (2017) and rejects IG-2: "I don't hold the position that an agent holds two representations of prior-knowledge. My conjecture is that the representation variational but it is one quantity." The agent is to double check whether the difference between ignorance and scalar implicature really does not concern the paper. Chierchia (2017) read in full: it adds five things to the 2012 chapter, and two entries of §1.4.1 follow its text and lack its citation, which corrects §18.11. The difference does concern the paper, in two ways. IG-1 and BL-19a are replaced; five edits proposed in §18.12; nothing is applied (Q130, Q132) | §18.12 |
 | R2-163 | 2026-10-02 | The user: "Q132: approved. Q130: the basal point was about normalization, not about sum. Why is global sum pointed back to it?" Q132 closed: BL-19a′, BL-19a″, IG-1′ and IG-3 applied at 31d06a1. On Q130 the user is right: BL-19c put the pointer on the word "sum". BL-19c is withdrawn and replaced by BL-19c′, which puts it on §3.6's "normalization"; Q130 stays open | §18.13 |
 | R2-164 | 2026-10-02 | The user agrees with BL-19c′ "mostly" and clarifies: "our delta read-out is not local either given without our the neighbour max conjecture". The outline agrees in substance and never says "not local" of the mode; with BL-19c′ the word would stand on \(q\)'s side alone. Two clarifications proposed (CL-1, CL-2); nothing is applied (Q130) | §18.14 |
+| R2-165 | 2026-10-02 | The user: "Say 'Neither operation is local without qualifications'. Q130 is approved." Q130 closed: BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 (in the user's wording) applied and Franke (2011) removed from the list, at d227c68. BL-19 is closed. Nine [verify] marks stand | §18.15 |
 
 ---
 
@@ -11030,3 +11031,30 @@ in reach, and the mode is invariant to tempering.
 
 **Question (Q130, restated).** Are BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 applied, and is Franke (2011)
 removed from the list?
+
+### 18.15 Q130 applied; BL-19 closed (the user, 2026-10-02)
+
+> Say "Neither operation is local without qualifications". Q130 is approved.
+
+**Ruling (R2-165).** Q130 is closed. Applied to `integrated_outline.md` at commit d227c68. CL-2 opens with
+the user's sentence.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-19b | §2.2 step 3 (Bogacz & Gurney, restored) | The exact posterior requires the normalizing integral \(p(u)\), which is what makes exact inference hard. | The exact posterior requires the normalizing integral \(p(u)\), which is what makes exact inference hard. For a discrete distribution, circuits in the basal ganglia have been proposed to compute the normalization (Bogacz & Gurney, 2007, as reported by Bogacz, 2017, §2.1). |
+| BL-19d | §2.4, circuit-level proposals (Lewis & Bastiaansen, restored) | and the distance between theory and implementation remains (Spratling, 2013). | and the distance between theory and implementation remains (Spratling, 2013). For language, a predictive-coding account has been proposed of the beta and gamma oscillations observed during sentence-level comprehension (Lewis & Bastiaansen, 2015) **[verify]**. |
+| BL-19c′ | §3.6, the normalized read-out | and a normalization across the grid, which is not; neither | and a normalization across the grid, which is not (cf. §2.2, step 3, on a circuit proposed for the normalization of a discrete distribution); neither |
+| CL-1 | §3.6, the mode | Reading it requires a selection operation, an argmax over the grid, which the network does not implement. | Reading it requires a selection operation, an argmax over the grid, which is not local and which the network does not implement. |
+| CL-2 | §3.6, the two outstanding operations | The two outstanding operations differ in reach. Under a single local maximum, the mode can be found by comparing neighbours, whereas normalization always needs a sum over the whole grid; | Neither operation is local without qualifications, and the two differ in reach. Under a single local maximum, which is measured and not shown, the mode can be found by comparing neighbours, through lateral access the network does not have, whereas normalization always needs a sum over the whole grid; |
+| BL-19f | Reference list, Franke (2011) removed | Franke, M. (2011). Quantity implicatures, exhaustive interpretation, and rational conversation. *Semantics and Pragmatics, 4*, Article 1, 1-82. https://doi.org/10.3765/sp.4.1 ⏎   | *(deleted)* |
+
+**Checks.** Twenty-two footnotes, each defined and used once. Franke (2011) was cited nowhere in the body
+when its entry was removed. Nine **[verify]** marks: the seven of §18.3, Sassoon (2013), and Lewis and
+Bastiaansen (2015), whose claim is from its abstract. The table of word allocation is re-derived: Section
+2 is 3,392 words, Section 3 is 4,844, and the outline 33,084.
+
+**BL-19 is closed.** Of the four entries: Bogacz and Gurney (2007) and Lewis and Bastiaansen (2015) are
+cited again; Chierchia (2017) is cited in §§1.1 and 1.4.1 (§18.13); Franke (2011) is removed.
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-20 (Franke et al.,
+2016). The nine marks.
