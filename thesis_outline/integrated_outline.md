@@ -141,7 +141,7 @@ The claims bear on what human scalar processing need not contain to produce an e
   | | Standard RSA | Grammatical accounts |
   |---|---|---|
   | Locus | After composition: recursive reasoning over whole-utterance alternatives (Goodman & Frank, 2016) | Inside composition: the operator O at logical form (Chierchia et al., 2012) |
-  | Embedding | No embedded implicature without added machinery, such as lexical uncertainty (Potts et al., 2016; Bergen et al., 2016 [verify]) | Embedded implicature is available wherever O can be inserted; which insertion site is chosen is decided as §1.4 describes |
+  | Embedding | No embedded implicature without added machinery, such as lexical uncertainty (Potts et al., 2016; Bergen et al., 2016) | Embedded implicature is available wherever O can be inserted; which insertion site is chosen is decided as §1.4 describes |
   | Alternatives | A set the modeller stipulates | Structurally generated (Katzir, 2007) |
   | World knowledge | A measure, the prior \(P(s)\), entering \(L_0\) and \(L_1\) (§1.2); its support plays the part of a context set | O consults none. Coherence consults the context set, a set; plausibility, where logical strength does not decide, needs a grading, which the context set alone does not supply (§1.4) |
   | What the implicature does to the kernel | Leaves it unchanged: the implicature lowers the all-state's probability but never to zero, so no world is excluded that the literal listener admits | Enlarges it: O(*some*) is false at the all-worlds, so updating the context set with it excludes them |
@@ -152,16 +152,16 @@ The claims bear on what human scalar processing need not contain to produce an e
   1. The tension over world knowledge is narrower than "prior-dependent versus prior-blind". When the context set is the support of RSA's prior, the two accounts exclude the same worlds before the utterance, since the context set and the prior share the same kernel. They differ in what they do beyond the kernel: RSA grades the admitted worlds, and the grammatical account does not.
   2. The two accounts implement scalar implicature at different levels of the same object: the grammatical account as a change of kernel, RSA as a regrading that leaves the kernel as it was. That is the precise sense of the contrast between discrete readings and a graded posterior.
   3. At the one point where the grammatical account needs grading, plausibility, it needs something the context set alone does not supply. RSA's measure is one grading that would serve, and the chapter does not say which kind it appeals to. The tension is therefore not symmetric at that point: the grammatical account appeals to a grading, and RSA already represents one.
-- Note attempts to combine the two, so the tension is not read as an either–or choice: grammatically generated readings as the hypothesis space of a probabilistic choice (Franke & Bergen, 2020 [verify]); RSA over exhaustified meanings (Champollion et al., 2019 [verify]). Both combine readings generated at the level of sets with a measure over them. The comparison above describes what each account does; it does not decide between them.
+- Note attempts to combine the two, so the tension is not read as an either–or choice: grammatically generated readings as the hypothesis space of a probabilistic choice (Franke & Bergen, 2020); RSA over exhaustified meanings (Champollion et al., 2019). Both combine readings generated at the level of sets with a measure over them. The comparison above describes what each account does; it does not decide between them.
 - This paper does not decide which classification is correct. It isolates what the classification leaves open. Assigning a pattern to semantics or to pragmatics classifies kinds of content and states that a pragmatic value depends on a semantic one, as RSA's \(L_1\) depends on \(L_0\) through \(S_1\). The classification does not by itself determine the processing architecture: in particular, it does not determine whether that dependency is computed in successive stages.
 - Our present architecture is one recurrent implementation of downstream interpretation, which it does not stage (see §3.4; nbtc 3 §8). Its recurrence cannot by itself adjudicate the classification. Moreover, because the lexical entry is clamped before recurrent inference begins, the full semantic–pragmatic question cannot be resolved until the lexical level is itself inferred.
 
 ## 1.6 The source and bounds of alternatives
 
 - Suppose scalar resolution involves an alternatives set. Pose four questions, and the main proposals on each:
-  1. **Does the set have a minimum and a maximum cardinality?** Minimum: the prejacent and at least one stronger alternative, otherwise nothing is excluded; this is definitional for Horn (1972) and Gazdar (1979). No proposal known to this paper sets a numeric maximum. Katzir (2007) bounds the set by structural complexity: an alternative is obtained from the prejacent by a finite series of deletions, contractions, and replacements of constituents with constituents of the same category from the substitution source ((19)–(20), p. 678). With the lexicon as the source (his first version, (18)), no alternative is more complex than the prejacent, and the set is finite for a finite lexicon. The final version adds the prejacent's own subtrees to the source ((41), p. 685), which admits an alternative "even though it is strictly more complex" than the prejacent (p. 685); the definition then no longer bounds an alternative by the prejacent's size. The symmetry problem forces some restriction (Fox & Katzir, 2011 [verify]; Breheny et al., 2018 [verify]). Evidence that numerals compete with *some* (Degen & Tanenhaus, 2015 [verify]) shows sets larger than a two-member scale. In RSA the set is fixed by the modeller (Goodman & Frank, 2016).
-  2. **Does the set contain every lexical entry on the given scale?** On lexical-scale accounts every scale-mate is an alternative (Horn, 1972). Scalar diversity (van Tiel et al., 2016 [verify]) shows that implicature rates differ across scales. The difference need not come from which alternatives a set contains: differences in accessibility, relevance, cost or lexical semantics could produce it under one membership rule, and van Tiel et al. relate it to properties of the scales, such as whether the stronger term is bounded and how distant the two terms are in meaning. On Katzir's (2007) account the answer is no, in the other direction: replacement admits any constituent of the same category from the substitution source, so the candidate set is broader than a Horn scale, and only the stronger, weakly assertable alternatives count when the set is used (his conversational principle (21), p. 679).
-  3. **If not, by what process are the members selected?** Alternative sets depend on context rather than on the uttered expression alone (Rooth, 1985, 1992; Kratzer & Shimoyama, 2002). Candidate sets are structurally constrained rather than arbitrary, and competition resolves among candidates instead of generating them (Katzir, 2007; Fox & Spector, 2018): structural complexity generates the candidates, which strength and assertability filter when the set is used. Relevance restricts them further (Fox & Katzir, 2011 [verify]). Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024).
+  1. **Does the set have a minimum and a maximum cardinality?** Minimum: the prejacent and at least one stronger alternative, otherwise nothing is excluded; this is definitional for Horn (1972) and Gazdar (1979). No proposal known to this paper sets a numeric maximum. Katzir (2007) bounds the set by structural complexity: an alternative is obtained from the prejacent by a finite series of deletions, contractions, and replacements of constituents with constituents of the same category from the substitution source ((19)–(20), p. 678). With the lexicon as the source (his first version, (18)), no alternative is more complex than the prejacent, and the set is finite for a finite lexicon. The final version adds the prejacent's own subtrees to the source ((41), p. 685), which admits an alternative "even though it is strictly more complex" than the prejacent (p. 685); the definition then no longer bounds an alternative by the prejacent's size. The symmetry problem forces some restriction (Fox & Katzir, 2011; Breheny et al., 2018). Evidence that numerals compete with *some* (Degen & Tanenhaus, 2015) shows sets larger than a two-member scale. In RSA the set is fixed by the modeller (Goodman & Frank, 2016).
+  2. **Does the set contain every lexical entry on the given scale?** On lexical-scale accounts every scale-mate is an alternative (Horn, 1972). Scalar diversity (van Tiel et al., 2016) shows that implicature rates differ across scales. The difference need not come from which alternatives a set contains: differences in accessibility, relevance, cost or lexical semantics could produce it under one membership rule, and van Tiel et al. relate it to properties of the scales, such as whether the stronger term is bounded and how distant the two terms are in meaning. On Katzir's (2007) account the answer is no, in the other direction: replacement admits any constituent of the same category from the substitution source, so the candidate set is broader than a Horn scale, and only the stronger, weakly assertable alternatives count when the set is used (his conversational principle (21), p. 679).
+  3. **If not, by what process are the members selected?** Alternative sets depend on context rather than on the uttered expression alone (Rooth, 1985, 1992; Kratzer & Shimoyama, 2002). Candidate sets are structurally constrained rather than arbitrary, and competition resolves among candidates instead of generating them (Katzir, 2007; Fox & Spector, 2018): structural complexity generates the candidates, which strength and assertability filter when the set is used. Relevance restricts them further (Fox & Katzir, 2011). Alternative accessibility behaves like an exposure-sensitive quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024).
   4. **Computing the set takes effort: what motivates a system to compute it?** Cooperation (Grice, 1975); speaker and hearer economy (Horn, 1984); defaults that spare recomputation (Levinson, 2000); an effort-and-effect trade-off, under which enrichment is derived only when relevant (Sperber & Wilson, 1995); the processing cost measured for scalar implicature (Bott & Noveck, 2004 [verify]); resource-rational analysis (Lieder & Griffiths, 2020).
 
 ## 1.7 Scales: definition, structure, thresholds, and extreme-favouring interpretation
@@ -175,7 +175,7 @@ The claims bear on what human scalar processing need not contain to produce an e
   | A partial order of expressions or values | Hirschberg (1985) [verify] | Any partially ordered set can license a scalar inference; order-theoretic terms from Davey and Priestley (2002). |
   | A Boolean structure of propositions | The entailment view underlying both of the above | Entailment is the order of the Boolean algebra of propositions; a scale is a chain within it. |
   | A set of degrees with an order and a dimension, isomorphic to a real interval | Kennedy and McNally (2005, pp. 351, 354); Kennedy (2007) | A scale is a triple of a set of degrees, an ordering relation, and a dimension, and scales can differ in any of the three: *tall* and *short* share degrees and dimension and differ in ordering. By whether the degrees have a minimum and a maximum, scales are totally open, lower closed, upper closed, or totally closed, represented as (0, 1), [0, 1), (0, 1] and [0, 1]. Membership is lexical: the entry of a gradable adjective specifies its scale. |
-  | A measurement scale (ordinal, interval, ratio) | Krantz et al. (1971) [verify]; Sassoon (2010) [verify]; van Rooij (2011) [verify] | The operations a scale supports are fixed by its measurement type. Interval and ratio measurement are represented in the reals, but do not require the degrees themselves to form an ordered field. |
+  | A measurement scale (ordinal, interval, ratio) | Krantz et al. (1971) [verify]; Sassoon (2010); R. van Rooij (2011) | The operations a scale supports are fixed by its measurement type. Interval and ratio measurement are represented in the reals, but do not require the degrees themselves to form an ordered field. |
 
 - Keep two distinctions. A scale of expressions (Horn) and a scale of values (degrees, proportions) are different objects: scalar implicature is usually stated over the first, threshold semantics over the second. For quantifiers over a finite domain of \(n\) individuals, the values of the proportion scale are the rationals \(k/n\), a finite set, so a dense scale is an idealization.
 - In degree semantics, a gradable predicate relates a degree to a threshold. Maximum-standard absolute adjectives have closed scales and conventional endpoint standards; relative adjectives have open scales and context-dependent thresholds (Kennedy, 2007).
@@ -205,7 +205,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 - State the space it lives in. Its support is the whole real line \(\mathbb R\), and its parameters range over \(\mathbb R\times\mathbb R_{>0}\). Bogacz remarks on the support himself: a normal density for light intensity includes negative numbers, and he keeps it for simplicity (Bogacz, 2017, §2).
 - Describe the family as a whole. The univariate Gaussians form a two-parameter exponential family, with natural parameters \((\mu/\sigma^2,\,-1/(2\sigma^2))\) and sufficient statistics \((x,x^2)\). Taken as a space in its own right, the family is the half-plane of pairs \((\mu,\sigma)\) with \(\sigma>0\); under the Fisher information metric it is a space of constant negative curvature, a hyperbolic plane (Amari & Nagaoka, 2000 [verify]; Amari, 2016 [verify]).
 - Note that the log-density is quadratic in \(x\). This is the property on which §2.2 turns.
-- Present the Bayesian brain hypothesis: perception as probabilistic inference, in which the brain represents uncertainty and combines a prior with a likelihood (Knill & Pouget, 2004 [verify]; Doya et al., 2007 [verify]; Friston, 2010). Aitchison and Lengyel (2017) separate the hypothesis from predictive coding: Bayesian inference does not require predictive coding, and predictive coding does not require Bayesian inference. That separation is why the construction of §2.2 has to be set out on its own terms.
+- Present the Bayesian brain hypothesis: perception as probabilistic inference, in which the brain represents uncertainty and combines a prior with a likelihood (Knill & Pouget, 2004; Doya et al., 2007 [verify]; Friston, 2010). Aitchison and Lengyel (2017) separate the hypothesis from predictive coding: Bayesian inference does not require predictive coding, and predictive coding does not require Bayesian inference. That separation is why the construction of §2.2 has to be set out on its own terms.
 
 ## 2.2 Bogacz's construction in one dimension
 
@@ -242,7 +242,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 ## 2.3 From Rao and Ballard to the free-energy principle
 
 - Begin with Rao and Ballard (1999), the canonical hierarchical network of visual cortex. Higher levels send predictions down, lower levels send residual errors up, and the network accounts for extra-classical receptive-field effects such as end-stopping. Predictions descend through generative mappings, and precision-weighted errors ascend to update the estimates of latent states.
-- State what the free-energy principle adds (Friston, 2005, 2008, 2010). It offers a variational account of how an adaptive system may maintain a generative model and infer the hidden causes of its observations, with predictive coding as one proposed process implementation. It adds a single variational objective for inference and learning; learned variances and covariances, that is, precision, with attention cast as precision (Feldman & Friston, 2010); hierarchical dynamic models (Friston, 2008); an extension to action as active inference (Friston et al., 2010 [verify]); and the ambition of a unified brain theory (Friston, 2010).
+- State what the free-energy principle adds (Friston, 2005, 2008, 2010). It offers a variational account of how an adaptive system may maintain a generative model and infer the hidden causes of its observations, with predictive coding as one proposed process implementation. It adds a single variational objective for inference and learning; learned variances and covariances, that is, precision, with attention cast as precision (Feldman & Friston, 2010); hierarchical dynamic models (Friston, 2008); an extension to action as active inference (Friston et al., 2010); and the ambition of a unified brain theory (Friston, 2010).
 - Describe its reception. The framework has been influential (Millidge et al., 2021, as a review). It has also been criticized: for whether the principle is falsifiable or a modelling framework (Colombo & Wright, 2021; Gershman, 2019 [verify]; Bruineberg et al., 2022 [verify]), for whether the theory is articulated enough to test (Kogo & Trengove, 2015), and for the gap between theory and implementation (Spratling, 2013).
 - Describe the role of locality in this landscape. Bogacz states his two constraints as necessary conditions of biological plausibility, and records that Rao and Ballard's (1999) model satisfied them fully and Friston's (2005) did not (Bogacz, 2017, §1; his Appendix A gives the original). Locality also connects predictive coding to the credit-assignment problem: predictive coding with local Hebbian plasticity approximates backpropagation (Whittington & Bogacz, 2017). Its mathematical formulation still requires symmetric forward and backward weights (Whittington & Bogacz, 2017), a version of backpropagation's weight-transport problem (Lillicrap et al., 2016), and later work relaxes that requirement (Millidge et al., 2020). Canonical models differ in how strictly they satisfy locality, which shows that locality is a substantive choice rather than a definitional property of predictive coding.
 - Place Bogacz's construction in the landscape. Bogacz (2017) restates Friston (2005) in minimal form, modified and extended so that it satisfies both locality constraints. It is therefore the locality-satisfying presentation of free-energy predictive coding, and the construction this paper builds against (see §3; nbtc 3, preamble item 4).
@@ -253,16 +253,16 @@ The claims bear on what human scalar processing need not contain to produce an e
 - **Incomplete implementation-level validation.**
   - The negative-firing-rate problem illustrates the gap between an algorithmic error signal and a neural circuit. Gaussian subtraction produces signed errors, whereas spiking neurons cannot represent negative firing rates directly. Proposed solutions use separate signed populations or alternative normalization schemes.
   - Circuit-level proposals associate feedforward and feedback pathways with error and prediction signals (Bastos et al., 2012; Keller & Mrsic-Flogel, 2018; Furutachi & Hofer, 2026), and the distance between theory and implementation remains (Spratling, 2013).
-  - Synapse-resolved connectomes now exist for the whole adult fly brain (Schlegel et al., 2024), for a cubic millimetre of mouse visual cortex with functional recordings (MICrONS Consortium, 2025), and for a cubic millimetre of human temporal cortex without them (Shapson-Coe et al., 2024 [verify]). None covers a language network, and no circuit is known to implement scalar resolution, so no wiring diagram yet exists against which a circuit-level claim about scalar resolution could be checked. Even complete coverage would not settle the matter by itself, since a wiring diagram underdetermines the computation it supports (Bargmann & Marder, 2013 [verify]).
+  - Synapse-resolved connectomes now exist for the whole adult fly brain (Schlegel et al., 2024), for a cubic millimetre of mouse visual cortex with functional recordings (MICrONS Consortium, 2025), and for a cubic millimetre of human temporal cortex without them (Shapson-Coe et al., 2024). None covers a language network, and no circuit is known to implement scalar resolution, so no wiring diagram yet exists against which a circuit-level claim about scalar resolution could be checked. Even complete coverage would not settle the matter by itself, since a wiring diagram underdetermines the computation it supports (Bargmann & Marder, 2013).
   - The free-energy principle constrains inference and learning but does not provide lexical semantics, scalar alternatives, or communicative goals, so a linguistic application has to supply them.
-- **Underconstrained precision learning.** Predictive-coding models commonly use precision weighting to modulate the influence of priors and errors. Precision is learned (§2.2, steps 6 and 10) and can be assigned per level and per population, so a model can accommodate an observation after the fact. This is the concern that predictive-coding models can be made overly accommodating through unconstrained precision and population assignments (Litwin & Miłkowski, 2020 [verify]; Colombo & Wright, 2021; Walsh et al., 2020).
-- **Limited empirical support for the Gaussian and locality stipulations.** No independent evidence establishes Gaussian cortical representations. Locality is stipulated rather than established. Three-factor learning rules, in which a neuromodulatory signal broadcast to many synapses gates plasticity, show that biological plasticity is not confined to strictly two-factor rules (Frémaux & Gerstner, 2016 [verify]). A broadcast signal can nonetheless be physically present at the synapse, so the evidence bears on the universality of Bogacz's two-factor form and leaves open whether a locality constraint of some form holds.
+- **Underconstrained precision learning.** Predictive-coding models commonly use precision weighting to modulate the influence of priors and errors. Precision is learned (§2.2, steps 6 and 10) and can be assigned per level and per population, so a model can accommodate an observation after the fact. This is the concern that predictive-coding models can be made overly accommodating through unconstrained precision and population assignments (Litwin & Miłkowski, 2020; Colombo & Wright, 2021; Walsh et al., 2020).
+- **Limited empirical support for the Gaussian and locality stipulations.** No independent evidence establishes Gaussian cortical representations. Locality is stipulated rather than established. Three-factor learning rules, in which a neuromodulatory signal broadcast to many synapses gates plasticity, show that biological plasticity is not confined to strictly two-factor rules (Frémaux & Gerstner, 2016). A broadcast signal can nonetheless be physically present at the synapse, so the evidence bears on the universality of Bogacz's two-factor form and leaves open whether a locality constraint of some form holds.
 
 ## 2.5 Elicitation, falsifiability, and stipulations
 
-- **Is elicitation a good choice for learning what happened during inference?** The available data are offline elicitation (truth-value judgements and slider ratings; e.g. Degen et al., 2015; Xiang et al., 2022) and online measures (response times: Bott & Noveck, 2004 [verify]; visual-world eye-tracking: Huang & Snedeker, 2009 [verify]; event-related potentials: Nieuwland et al., 2010 [verify]; mouse-tracking: Tomlinson et al., 2013 [verify]). An elicited response reports the state of inference at the time of response, filtered through a decision and response process, and not its trajectory. It bears on where inference stands when the response is made, which is where it settles only if it has settled by then; it bears on the order in which representations are computed, which is what question 2 asks, only through the differences in outcome that competing orders predict.
-- **Does an elicited prior match the prior used in inference?** Three things are kept apart here: a prior given to an observer explicitly, a prior belief the observer reports, and the prior the observer uses in interpretation. Explicitly given priors are weighted less, and enter different computations, than priors learned implicitly (Bévalot & Meyniel, 2024 [verify]; Thakur et al., 2021 [verify]), and the same probabilities are weighted differently when described than when experienced (Hertwig et al., 2004 [verify]; Wu et al., 2009 [verify]). Reported confidence has been modelled as a second-order readout of the first-order state it concerns (Fleming & Daw, 2017 [verify]), and an elicited prior varies with the method that elicits it (Franke et al., 2016 [verify]). This evidence motivates testing the link between a reported prior and the prior used in interpretation, but does not establish that they differ. Whether a prior reported offline for a set of items departs from the prior operative in online interpretation of the same items has not, to our knowledge, been tested, and this paper suspends its stance on it.
-- **What philosophy of falsifiability, given the observations available?** Present falsifiability (Popper, 1959 [verify]); the underdetermination of theory by evidence (Duhem, 1954 [verify]; Quine, 1951 [verify]); the mimicry of representation and process, by which different pairs of representation and process can predict the same behavioural record (Anderson, 1978 [verify]); the point that a good fit is not by itself evidence (Roberts & Pashler, 2000 [verify]; Pitt & Myung, 2002 [verify]); and the flexibility of Bayesian models (Jones & Love, 2011 [verify]; Bowers & Davis, 2012 [verify]). The assumption that an observation can single out one construction among its rivals is the assumption behind the idea of a crucial experiment (Bacon, 1620/1902, Book II, aphorism 36), which Duhem (1954) [verify] rejects. On these grounds it fails whenever several constructions predict the same observation.
+- **Is elicitation a good choice for learning what happened during inference?** The available data are offline elicitation (truth-value judgements and slider ratings; e.g. Degen et al., 2015; Xiang et al., 2022) and online measures (response times: Bott & Noveck, 2004 [verify]; visual-world eye-tracking: Huang & Snedeker, 2009; event-related potentials: Nieuwland et al., 2010; mouse-tracking: Tomlinson et al., 2013 [verify]). An elicited response reports the state of inference at the time of response, filtered through a decision and response process, and not its trajectory. It bears on where inference stands when the response is made, which is where it settles only if it has settled by then; it bears on the order in which representations are computed, which is what question 2 asks, only through the differences in outcome that competing orders predict.
+- **Does an elicited prior match the prior used in inference?** Three things are kept apart here: a prior given to an observer explicitly, a prior belief the observer reports, and the prior the observer uses in interpretation. Explicitly given priors are weighted less, and enter different computations, than priors learned implicitly (Bévalot & Meyniel, 2024; Thakur et al., 2021), and the same probabilities are weighted differently when described than when experienced (Hertwig et al., 2004; Wu et al., 2009). Reported confidence has been modelled as a second-order readout of the first-order state it concerns (Fleming & Daw, 2017), and an elicited prior varies with the method that elicits it (Franke et al., 2016 [verify]). This evidence motivates testing the link between a reported prior and the prior used in interpretation, but does not establish that they differ. Whether a prior reported offline for a set of items departs from the prior operative in online interpretation of the same items has not, to our knowledge, been tested, and this paper suspends its stance on it.
+- **What philosophy of falsifiability, given the observations available?** Present falsifiability (Popper, 1959 [verify]); the underdetermination of theory by evidence (Duhem, 1954 [verify]; Quine, 1951); the mimicry of representation and process, by which different pairs of representation and process can predict the same behavioural record (Anderson, 1978 [verify]); the point that a good fit is not by itself evidence (Roberts & Pashler, 2000; Pitt & Myung, 2002); and the flexibility of Bayesian models (Jones & Love, 2011; Bowers & Davis, 2012). The assumption that an observation can single out one construction among its rivals is the assumption behind the idea of a crucial experiment (Bacon, 1620/1902, Book II, aphorism 36), which Duhem (1954) [verify] rejects. On these grounds it fails whenever several constructions predict the same observation.
 - **How should stipulations be treated when judging whether a construction represents appropriately?** Stipulations are auxiliary hypotheses in the sense of Lakatos (1970) [verify], a protective belt around a hard core. Three practices follow from treating them so: stipulations are declared; they are varied where they can be; and each result is stated with the stipulations it depends on.
 - State the position. This paper does not accept the assumption of a crucial experiment, that an observation can single out one construction among its rivals: an elicited outcome is compatible with several constructions, and a good fit does not by itself select among them. The distinction that matters is between a construction the available data do not discriminate from its rivals and a construction that is not empirically testable: observations can reject a construction, and can favour it over a rival that predicts them less well, without identifying a unique one. Identifiability is therefore judged relative to specified observations and to the auxiliary assumptions that link them to a construction. The suspended question above is enough on its own to support the rejection for elicited priors: while it is open, an elicited prior does not fix which prior an inference used. Rejecting the assumption is not rejecting observation. It acknowledges that inquiry is bounded by observability, and that any standard of falsifiability beyond this bound is made null by the bound (cf. §0, where Marr's levels are adopted as a conjecture that works around the same bound). Stipulations are therefore treated as auxiliary hypotheses. A construction is judged representationally appropriate only relative to its declared stipulations, each result is reported with the stipulations it depends on, and a stipulation is varied wherever it can be. Elicitation is taken as evidence about the state inference has reached when the response is made, not about how it got there.[^terms]
 
@@ -753,10 +753,10 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 ### 5.3.4 Conjecture IV: the O corner
 
-- **The gap.** Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013 **[verify]**).
+- **The gap.** Of the four corners of the square of opposition, *all*, *some*, *no* and *not all*, the last, the O corner, is not lexicalized as one word, in the quantifiers or in the other categories that have such a square (Horn, 1972, as reported by Katzir & Singh, 2013).
 - **What the corner is here.** *Not all* is the reflection of *some*, and the kernel of *all* (§5.1.3). *Some* is resolved as \([-\theta_L,\theta_A]\), with the lexical cut at the zero end and the alternative cut, inclusive, towards one. Its reflection is \([\theta_A,\theta_L]\): the lexical cut at the *all* end, and the alternative cut towards zero. That is the form of a minimum adjective (Conjecture II, §5.3.2). In the present architecture the two are equally representable (§5.1.3), so the gap is not produced by it.
 - **Conjecture IV.** *Some* and *not all* differ in what their literal readings require. *Some* admits *all* when \(\theta_A\) sits at \(+\theta_L\), and the cut can sit there. *Not all* admits *none* only when \(\theta_A\) sits at \(-\theta_L\). If the alternative cut hovers near zero without resting on it, as conjectured in §5.3.2, the literal reading of *some* can be settled and that of *not all* cannot. The conjecture is that an entry of the type of a quantifier requires a settled literal reading to be lexicalized, and that an adjective does not. A minimum adjective has the form of *not all*, and its cut hovers in the same way. Being an adjective, it is lexicalized all the same.
-- **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013 **[verify]**). That takes as given which corners are the negative ones. On Conjecture IV the choice of *some* over the O corner would follow from the asymmetry between zero and one.
+- **Beside Horn's account.** For Horn the O corner need not be lexicalized because *some* implicates it. By the same reasoning *some* need not be lexicalized if the O corner is, and the tie is broken by counting negations: of two inventories that cover the same ground, the one with fewer negations is lexicalized (Katzir & Singh, 2013). That takes as given which corners are the negative ones. On Conjecture IV the choice of *some* over the O corner would follow from the asymmetry between zero and one.
 - **What remains to be derived for it.**
   - That \(\theta_A\) can rest at \(+\theta_L\) and cannot rest at \(-\theta_L\) belongs to the dynamics of the alternative cut, which are not derived (§5.4, item 7).
   - It is not derived why an entry of the type of a quantifier requires a settled literal reading and an adjective does not. The architecture does not distinguish the two types: under Conjecture II a quantifier and an adjective take entries of one form on a scale. Conjecture I (§5.3.1) may bear on the difference; the link is not derived either.[^countmeasure]
@@ -789,7 +789,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 [^supervaluation]: Supervaluation gives another account. A vague predicate has a positive extension, a negative extension and a gap between them, and a statement is definitely true when it is true on every way of making the context fully precise (Chierchia, 2010, pp. 118–119). What is not false is then not thereby definitely true, and a case in the gap is neither. The two accounts treat negation differently. Under supervaluation negation is classical on each way of making the context precise, so a tautology is definitely true even where the predicate has no stable value. On Vickers's account negation turns an affirmative assertion into a refutative one (1989, p. 8), so the negation of what can be affirmed is not itself something that can be affirmed. No choice is made between the two here.
 
-[^localcomplexity]: That a locality condition serves to bound computation has precedent in three lines of literature. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984 **[verify]**). Chomsky (2008 **[verify]**) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and attributes binary Merge to a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983 **[verify]**). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962 **[verify]**). Cognitive models are required to be tractable (van Rooij, 2008 **[verify]**), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020 **[verify]**). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988 **[verify]**; Lauritzen & Spiegelhalter, 1988 **[verify]**). Bogacz (2017) states his two locality constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here.
+[^localcomplexity]: That a locality condition serves to bound computation has precedent in three lines of literature. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984 **[verify]**). Chomsky (2008 **[verify]**) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and attributes binary Merge to a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983 **[verify]**). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962 **[verify]**). Cognitive models are required to be tractable (I. van Rooij, 2008), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988 **[verify]**; Lauritzen & Spiegelhalter, 1988). Bogacz (2017) states his two locality constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here.
 
 [^countmeasure]: A precedent for a difference of this kind is Chierchia (2010). Counting requires a property with stable minimal entities, "the same ones in every precisification" (p. 122), and numerals presuppose such a property (p. 124). Measuring does not: with a property whose atoms are vaguely specified, "we don't know what to count, not even in principle (although we will of course be able to measure)" (p. 118). The comparison takes a quantifier to count atoms and an adjective to measure a degree, which is this paper's reading. Chierchia's claim concerns which nouns combine with numerals, not which quantifiers are lexicalized, and he does not discuss the O corner.
 
@@ -892,11 +892,23 @@ Aitchison, L., & Lengyel, M. (2017). With or without you: Predictive coding and 
  
 Bacon, F. (1902). *Novum organum* (J. Devey, Ed.). P. F. Collier & Son. (Original work published 1620)
  
+Bargmann, C. I., & Marder, E. (2013). From the connectome to brain function. *Nature Methods, 10*(6), 483-490. https://doi.org/10.1038/nmeth.2451
+ 
 Bastos, A. M., Usrey, W. M., Adams, R. A., Mangun, G. R., Fries, P., & Friston, K. J. (2012). Canonical microcircuits for predictive coding. *Neuron, 76*(4), 695-711. https://doi.org/10.1016/j.neuron.2012.10.038
+ 
+Bergen, L., Levy, R., & Goodman, N. D. (2016). Pragmatic reasoning through semantic inference. *Semantics and Pragmatics, 9*(20). https://doi.org/10.3765/sp.9.20
+ 
+Bévalot, C., & Meyniel, F. (2024). A dissociation between the use of implicit and explicit priors in perceptual inference. *Communications Psychology, 2*, Article 111. https://doi.org/10.1038/s44271-024-00162-w
  
 Bogacz, R. (2017). A tutorial on the free-energy framework for modelling perception and learning. *Journal of Mathematical Psychology, 76*, 198-211. https://doi.org/10.1016/j.jmp.2015.11.003
  
 Bogacz, R., & Gurney, K. (2007). The basal ganglia and cortex implement optimal decision making between alternative actions. *Neural Computation, 19*(2), 442-477. https://doi.org/10.1162/neco.2007.19.2.442
+ 
+Bowers, J. S., & Davis, C. J. (2012). Bayesian just-so stories in psychology and neuroscience. *Psychological Bulletin, 138*(3), 389-414. https://doi.org/10.1037/a0026450
+ 
+Breheny, R., Klinedinst, N., Romoli, J., & Sudo, Y. (2018). The symmetry problem: Current theories and prospects. *Natural Language Semantics, 26*(2), 85-110. https://doi.org/10.1007/s11050-017-9141-z
+ 
+Champollion, L., Alsop, A., & Grosu, I. (2019). Free choice disjunction as a rational speech act. *Semantics and Linguistic Theory, 29*, 238-257. https://doi.org/10.3765/salt.v29i0.4608
  
 Chemla, E., & Spector, B. (2011). Experimental evidence for embedded scalar implicatures. *Journal of Semantics, 28*(3), 359-400. https://doi.org/10.1093/jos/ffq023
  
@@ -920,9 +932,15 @@ Davey, B. A., & Priestley, H. A. (2002). *Introduction to lattices and order* (2
  
 Degen, J. (2019). *wonky_worlds* [Data, experiments and analysis scripts for Degen, Tessler & Goodman, 2015; commit 827ba46]. GitHub. https://github.com/thegricean/wonky_worlds **[Repository record checked 2026-09-30; the computation quoted in §1.3 is `agent/audits/2026-09-30-degen-priors/`.]**
  
+Degen, J., & Tanenhaus, M. K. (2015). Processing scalar implicature: A constraint-based approach. *Cognitive Science, 39*(4), 667-710. https://doi.org/10.1111/cogs.12171
+ 
 Degen, J., Tessler, M. H., & Goodman, N. D. (2015). Wonky worlds: Listeners revise world knowledge when utterances are odd. In D. C. Noelle et al. (Eds.), *Proceedings of the 37th Annual Meeting of the Cognitive Science Society* (pp. 548-553). Cognitive Science Society.
  
 Feldman, H., & Friston, K. J. (2010). Attention, uncertainty, and free-energy. *Frontiers in Human Neuroscience, 4*, Article 215. https://doi.org/10.3389/fnhum.2010.00215
+ 
+Fleming, S. M., & Daw, N. D. (2017). Self-evaluation of decision-making: A general Bayesian framework for metacognitive computation. *Psychological Review, 124*(1), 91-114. https://doi.org/10.1037/rev0000045
+ 
+Fox, D., & Katzir, R. (2011). On the characterization of alternatives. *Natural Language Semantics, 19*(1), 87-107. https://doi.org/10.1007/s11050-010-9065-3
  
 Fox, D., & Spector, B. (2018). Economy and embedded exhaustification. *Natural Language Semantics, 26*(1), 1-50. https://doi.org/10.1007/s11050-017-9139-6
  
@@ -930,11 +948,17 @@ Frank, M. C., & Goodman, N. D. (2012). Predicting pragmatic reasoning in languag
  
 Franke, M. (2011). Quantity implicatures, exhaustive interpretation, and rational conversation. *Semantics and Pragmatics, 4*, Article 1, 1-82. https://doi.org/10.3765/sp.4.1
  
+Franke, M., & Bergen, L. (2020). Theory-driven statistical modeling for semantics and pragmatics: A case study on grammatically generated implicature readings. *Language, 96*(2), e77-e96. https://doi.org/10.1353/lan.2020.0034
+ 
+Frémaux, N., & Gerstner, W. (2016). Neuromodulated spike-timing-dependent plasticity, and theory of three-factor learning rules. *Frontiers in Neural Circuits, 9*, Article 85. https://doi.org/10.3389/fncir.2015.00085
+ 
 Friston, K. (2005). A theory of cortical responses. *Philosophical Transactions of the Royal Society B: Biological Sciences, 360*(1456), 815-836. https://doi.org/10.1098/rstb.2005.1622
  
 Friston, K. J. (2008). Hierarchical models in the brain. *PLOS Computational Biology, 4*(11), e1000211. https://doi.org/10.1371/journal.pcbi.1000211
  
 Friston, K. J. (2010). The free-energy principle: A unified brain theory? *Nature Reviews Neuroscience, 11*(2), 127-138. https://doi.org/10.1038/nrn2787
+ 
+Friston, K. J., Daunizeau, J., Kilner, J., & Kiebel, S. J. (2010). Action and behavior: A free-energy formulation. *Biological Cybernetics, 102*(3), 227-260. https://doi.org/10.1007/s00422-010-0364-z
  
 Friston, K., Mattout, J., Trujillo-Barreto, N., Ashburner, J., & Penny, W. (2007). Variational free energy and the Laplace approximation. *NeuroImage, 34*(1), 220-234. https://doi.org/10.1016/j.neuroimage.2006.08.035
  
@@ -958,33 +982,45 @@ Griffiths, T. L., Lieder, F., & Goodman, N. D. (2015). Rational use of cognitive
  
 Gutzmann, D. (2021). Semantics vs. pragmatics. In D. Gutzmann, L. Matthewson, C. Meier, H. Rullmann, & T. E. Zimmermann (Eds.), *The Wiley Blackwell companion to semantics* (pp. 1-31). Wiley. https://doi.org/10.1002/9781118788516.sem049 **[Year unresolved: Crossref records the chapter and the volume as 2020 (online); the print volume is dated 2021. Pick one and use it for every Companion chapter cited.]**
  
+Hertwig, R., Barron, G., Weber, E. U., & Erev, I. (2004). Decisions from experience and the effect of rare events in risky choice. *Psychological Science, 15*(8), 534-539. https://doi.org/10.1111/j.0956-7976.2004.00715.x
+ 
 Hofstadter, D. R. (1979). *Gödel, Escher, Bach: An eternal golden braid*. Basic Books.
  
 Horn, L. R. (1972). *On the semantic properties of logical operators in English* [Unpublished doctoral dissertation]. University of California, Los Angeles.
  
 Horn, L. R. (1984). Toward a new taxonomy for pragmatic inference: Q-based and R-based implicature. In D. Schiffrin (Ed.), *Meaning, form, and use in context: Linguistic applications* (pp. 11-42). Georgetown University Press.
  
+Huang, Y. T., & Snedeker, J. (2009). Online interpretation of scalar quantifiers: Insight into the semantics–pragmatics interface. *Cognitive Psychology, 58*(3), 376-415. https://doi.org/10.1016/j.cogpsych.2008.09.001
+ 
 Ippolito, M. (2010). Embedded implicatures? Remarks on the debate between globalist and localist theories. *Semantics and Pragmatics, 3*, Article 5, 1-15. https://doi.org/10.3765/sp.3.5
  
 Jaszczolt, K. M. (2012). Semantics/pragmatics boundary disputes. In C. Maienborn, K. von Heusinger, & P. Portner (Eds.), *Semantics: An international handbook of natural language meaning* (Vol. 3, pp. 2333-2360). De Gruyter Mouton.
  
+Jones, M., & Love, B. C. (2011). Bayesian Fundamentalism or Enlightenment? On the explanatory status and theoretical contributions of Bayesian models of cognition. *Behavioral and Brain Sciences, 34*(4), 169-188. https://doi.org/10.1017/S0140525X10003134
+ 
 Katzir, R. (2007). Structurally-defined alternatives. *Linguistics and Philosophy, 30*(6), 669-690. https://doi.org/10.1007/s10988-008-9029-y
+ 
+Katzir, R., & Singh, R. (2013). Constraints on the lexicalization of logical operators. *Linguistics and Philosophy, 36*(1), 1-29. https://doi.org/10.1007/s10988-013-9130-8
  
 Kauffman, L. H. (2005). EigenForm. *Kybernetes, 34*(1/2), 129-150. https://doi.org/10.1108/03684920510575780
  
 Keller, G. B., & Mrsic-Flogel, T. D. (2018). Predictive processing: A canonical cortical computation. *Neuron, 100*(2), 424-435. https://doi.org/10.1016/j.neuron.2018.10.003
  
+Kennedy, C. (2007). Vagueness and grammar: The semantics of relative and absolute gradable adjectives. *Linguistics and Philosophy, 30*(1), 1-45. https://doi.org/10.1007/s10988-006-9008-0
+ 
 Kennedy, C., & McNally, L. (2005). Scale structure, degree modification, and the semantics of gradable predicates. *Language, 81*(2), 345-381.
  
-Kennedy, C. (2007). Vagueness and grammar: The semantics of relative and absolute gradable adjectives. *Linguistics and Philosophy, 30*(1), 1-45. https://doi.org/10.1007/s10988-006-9008-0
+Knill, D. C., & Pouget, A. (2004). The Bayesian brain: The role of uncertainty in neural coding and computation. *Trends in Neurosciences, 27*(12), 712-719. https://doi.org/10.1016/j.tins.2004.10.007
  
 Kogo, N., & Trengove, C. (2015). Is predictive coding theory articulated enough to be testable? *Frontiers in Computational Neuroscience, 9*, Article 111. https://doi.org/10.3389/fncom.2015.00111
  
 Kratzer, A., & Shimoyama, J. (2002). Indeterminate pronouns: The view from Japanese. In Y. Otsu (Ed.), *Proceedings of the 3rd Tokyo Conference on Psycholinguistics* (pp. 1-25). Hituzi Syobo.
  
+Kwisthout, J., & van Rooij, I. (2020). Computational resource demands of a predictive Bayesian brain. *Computational Brain & Behavior, 3*(2), 174-188. https://doi.org/10.1007/s42113-019-00032-3
+ 
 Lassiter, D., & Goodman, N. D. (2017). Adjectival vagueness in a Bayesian model of interpretation. *Synthese, 194*(10), 3801-3836. https://doi.org/10.1007/s11229-015-0786-1 **[Volume, issue, pages and DOI verified 2026-09-22 against Crossref. Still open: whether Xiang et al. (2022) build their LG model on this paper or on Lassiter & Goodman (2013, SALT 23) — that is a question about their paper, not about this entry.]**
  
-
+Lauritzen, S. L., & Spiegelhalter, D. J. (1988). Local computations with probabilities on graphical structures and their application to expert systems. *Journal of the Royal Statistical Society: Series B (Methodological), 50*(2), 157-194. https://doi.org/10.1111/j.2517-6161.1988.tb01721.x
  
 Levinson, S. C. (2000). *Presumptive meanings: The theory of generalized conversational implicature*. MIT Press.
  
@@ -993,6 +1029,8 @@ Lewis, A. G., & Bastiaansen, M. (2015). A predictive coding framework for rapid 
 Lieder, F., & Griffiths, T. L. (2020). Resource-rational analysis: Understanding human cognition as the optimal use of limited computational resources. *Behavioral and Brain Sciences, 43*, Article e1. https://doi.org/10.1017/S0140525X1900061X
  
 Lillicrap, T. P., Cownden, D., Tweed, D. B., & Akerman, C. J. (2016). Random synaptic feedback weights support error backpropagation for deep learning. *Nature Communications, 7*, Article 13276. https://doi.org/10.1038/ncomms13276
+ 
+Litwin, P., & Miłkowski, M. (2020). Unification by fiat: Arrested development of predictive processing. *Cognitive Science, 44*(7), Article e12867. https://doi.org/10.1111/cogs.12867
  
 MacKay, D. J. C. (1998). Choice of basis for Laplace approximation. *Machine Learning, 33*(1), 77-86. https://doi.org/10.1023/A:1007558615313
  
@@ -1008,17 +1046,23 @@ Millidge, B., Tschantz, A., & Buckley, C. L. (2022). Predictive coding approxima
  
 Millidge, B., Tschantz, A., Seth, A., & Buckley, C. L. (2020). *Relaxing the constraints on predictive coding models*. arXiv. https://doi.org/10.48550/arXiv.2010.01047
  
+Nieuwland, M. S., Ditman, T., & Kuperberg, G. R. (2010). On the incrementality of pragmatic processing: An ERP investigation of informativeness and pragmatic abilities. *Journal of Memory and Language, 63*(3), 324-346. https://doi.org/10.1016/j.jml.2010.06.005
+ 
+Pitt, M. A., & Myung, I. J. (2002). When a good fit can be bad. *Trends in Cognitive Sciences, 6*(10), 421-425. https://doi.org/10.1016/S1364-6613(02)01964-2
+ 
 Pogodin, R., Mehta, Y., Lillicrap, T. P., & Latham, P. E. (2021). Towards biologically plausible convolutional networks. *Advances in Neural Information Processing Systems, 34*. [verify pages]
  
 Potts, C., Lassiter, D., Levy, R., & Frank, M. C. (2016). Embedded implicatures as pragmatic inferences under compositional lexical uncertainty. *Journal of Semantics, 33*(4), 755-802. https://doi.org/10.1093/jos/ffv012
  
 Qing, C., & Franke, M. (2014). Gradable adjectives, vagueness, and optimal language use: A speaker-oriented model. *Semantics and Linguistic Theory, 24*, 23-41. https://doi.org/10.3765/salt.v24i0.2412 **[As cited by Xiang et al. (2022); verify against the source.]**
  
+Quine, W. V. (1951). Two dogmas of empiricism. *The Philosophical Review, 60*(1), 20-43. https://doi.org/10.2307/2181906
+ 
 Rao, R. P. N., & Ballard, D. H. (1999). Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects. *Nature Neuroscience, 2*(1), 79-87. https://doi.org/10.1038/4580
  
-Ronai, E., & Xiang, M. (2024). What could have been said? Alternatives and variability in pragmatic inferences. *Journal of Memory and Language, 136*, 104507. https://doi.org/10.1016/j.jml.2024.104507
+Roberts, S., & Pashler, H. (2000). How persuasive is a good fit? A comment on theory testing. *Psychological Review, 107*(2), 358-367. https://doi.org/10.1037/0033-295X.107.2.358
  
-Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scale structure and higher-order modifiers. *Natural Language Semantics, 12*, 259-288.
+Ronai, E., & Xiang, M. (2024). What could have been said? Alternatives and variability in pragmatic inferences. *Journal of Memory and Language, 136*, 104507. https://doi.org/10.1016/j.jml.2024.104507
  
 Rooth, M. (1985). *Association with focus* [Doctoral dissertation, University of Massachusetts Amherst].
  
@@ -1026,9 +1070,13 @@ Rooth, M. (1992). A theory of focus interpretation. *Natural Language Semantics,
  
 Rosen, R. (1985). *Anticipatory systems: Philosophical, mathematical and methodological foundations*. Pergamon Press.
  
+Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scale structure and higher-order modifiers. *Natural Language Semantics, 12*, 259-288.
+ 
 Russell, S., & Subramanian, D. (1995). Provably bounded-optimal agents. *Journal of Artificial Intelligence Research, 2*, 575-609. https://doi.org/10.1613/jair.133
  
 Salinas, E., & Thier, P. (2000). Gain modulation: A major computational principle of the central nervous system. *Neuron, 27*(1), 15-21. https://doi.org/10.1016/S0896-6273(00)00004-0 [verify issue number]
+ 
+Sassoon, G. W. (2010). Measurement theory in linguistics. *Synthese, 174*(1), 151-180. https://doi.org/10.1007/s11229-009-9687-5
  
 Sauerland, U. (2004). Scalar implicatures in complex sentences. *Linguistics and Philosophy, 27*(3), 367-391. https://doi.org/10.1023/B:LING.0000023378.71748.db
  
@@ -1036,13 +1084,23 @@ Sauerland, U. (2012). The computation of scalar implicatures: Pragmatic, lexical
  
 Schlegel, P., Yin, Y., Bates, A. S., Dorkenwald, S., Eichler, K., Brooks, P., Han, D. S., Gkantia, M., Dos Santos, M., Munnelly, E. J., Badalamente, G., Serrano Capdevila, L., Sane, V. A., Pleijzier, M. W., Tamimi, I. F. M., Dunne, C. R., Salgarella, I., Javier, A., Fang, S., … Jefferis, G. S. X. E. (2024). Whole-brain annotation and multi-connectome cell typing of *Drosophila*. *Nature, 634*, 139-152. https://doi.org/10.1038/s41586-024-07686-5
  
+Shapson-Coe, A., Januszewski, M., Berger, D. R., Pope, A., Wu, Y., Blakely, T., Schalek, R. L., Li, P. H., Wang, S., Maitin-Shepard, J., Karlupia, N., Dorkenwald, S., Sjostedt, E., Leavitt, L., Lee, D., Troidl, J., Collman, F., Bailey, L., Fitzmaurice, A., ... Lichtman, J. W. (2024). A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution. *Science, 384*(6696), Article eadk4858. https://doi.org/10.1126/science.adk4858
+ 
 Sperber, D., & Wilson, D. (1995). *Relevance: Communication and cognition* (2nd ed.). Blackwell.
  
 Spratling, M. W. (2013). Distinguishing theory from implementation in predictive coding accounts of brain function. *Behavioral and Brain Sciences, 36*(3), 231-232. https://doi.org/10.1017/S0140525X12002178
  
+Thakur, V. N., Basso, M. A., Ditterich, J., & Knowlton, B. J. (2021). Implicit and explicit learning of Bayesian priors differently impacts bias during perceptual decision-making. *Scientific Reports, 11*, Article 16932. https://doi.org/10.1038/s41598-021-95833-7
+ 
 Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. *Proceedings of the London Mathematical Society, s2-42*(1), 230-265. https://doi.org/10.1112/plms/s2-42.1.230
  
 Turrigiano, G. G., Leslie, K. R., Desai, N. S., Rutherford, L. C., & Nelson, S. B. (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. *Nature, 391*(6670), 892-896. https://doi.org/10.1038/36103 [verify issue number]
+ 
+van Rooij, I. (2008). The tractable cognition thesis. *Cognitive Science, 32*(6), 939-984. https://doi.org/10.1080/03640210801897856
+ 
+van Rooij, R. (2011). Measurement and interadjective comparisons. *Journal of Semantics, 28*(3), 335-358. https://doi.org/10.1093/jos/ffq018
+ 
+van Tiel, B., van Miltenburg, E., Zevakhina, N., & Geurts, B. (2016). Scalar diversity. *Journal of Semantics, 33*(1), 137-175. https://doi.org/10.1093/jos/ffu017
  
 Vickers, S. (1989). *Topology via logic*. Cambridge University Press.
  
@@ -1051,6 +1109,8 @@ Walsh, K. S., McGovern, D. P., Clark, A., & O'Connell, R. G. (2020). Evaluating 
 Whittington, J. C. R., & Bogacz, R. (2017). An approximation of the error backpropagation algorithm in a predictive coding network with local Hebbian synaptic plasticity. *Neural Computation, 29*(5), 1229-1262. https://doi.org/10.1162/NECO_a_00949
  
 Wolpert, D. H. (2008). Physical limits of inference. *Physica D: Nonlinear Phenomena, 237*(9), 1257-1281. https://doi.org/10.1016/j.physd.2008.03.040
+ 
+Wu, S.-W., Delgado, M. R., & Maloney, L. T. (2009). Economic decision-making compared with an equivalent motor task. *Proceedings of the National Academy of Sciences, 106*(15), 6088-6093. https://doi.org/10.1073/pnas.0900102106
  
 Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention: A case study on gradable adjectives. *Semantics and Pragmatics, 15*(9). https://doi.org/10.3765/sp.15.9
  
