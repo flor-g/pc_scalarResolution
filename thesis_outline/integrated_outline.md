@@ -7,13 +7,13 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 | Part | Outline now | Share | Target |
 |---|---:|---:|---:|
 | Section 0. Introduction | 830 words | 2.6% | 510 words |
-| Section 1. Scalar resolution and the limits of the existing division | 6,924 words | 21.4% | 4,270 words |
+| Section 1. Scalar resolution and the limits of the existing division | 6,924 words | 21.3% | 4,260 words |
 | Section 2. Predictive coding under the free-energy principle | 3,343 words | 10.3% | 2,060 words |
-| Section 3. Proposed architecture | 4,805 words | 14.8% | 2,970 words |
-| Section 4. Evaluation | 7,756 words | 23.9% | 4,790 words |
-| Section 5. Conjectures regarding an additional level | 5,970 words | 18.4% | 3,690 words |
-| Section 6. Limitations and conclusion | 2,773 words | 8.6% | 1,710 words |
-| **Total** | **32,401 words** | **100%** | **20,000 words** |
+| Section 3. Proposed architecture | 4,805 words | 14.8% | 2,960 words |
+| Section 4. Evaluation | 7,756 words | 23.9% | 4,770 words |
+| Section 5. Conjectures regarding an additional level | 5,970 words | 18.4% | 3,670 words |
+| Section 6. Limitations and conclusion | 2,869 words | 8.8% | 1,770 words |
+| **Total** | **32,497 words** | **100%** | **20,000 words** |
 
 *Outline metadata, not part of the paper. Re-derived on 2026-10-02 (`revision 2.md` §18.4; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 62 per cent of the outline's present length.*
 
@@ -898,7 +898,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 - The linear-Gaussian design makes the recurrent dynamics testable but also makes them an implementation claim rather than a computational necessity (§3.0).
 - At \(m=2\) the update of the one plastic parameter is not local, a departure from a forced commitment (§3.4); the relay tried as a repair does not remove it (nb appdx. B).
 - The choice \(m=2\) is motivated by independent tilt and width coordinates; its sufficiency is not established (§3.5); what becomes of the two coordinates in a cascade is conjectured in §5.2.2.
-- The architecture is not compatible with multidimensional semantics with sharp lexical boundaries in its current form (nbtc 3 §9.3).
+- In its current form the architecture does not reach predicates that are both sharply bounded and multidimensional in the sense that their dimensions must be inferred jointly (nbtc 3 §9.3).[^multidim]
 - The architecture does not learn \(\Lambda\), \(\theta_L\), \(B\), \(\mu_u\), \(\ell_0\), the variances, or the inventory (§§3.1–3.3). The lexical field is clamped, so \(n\) cannot vary within the model. The sweep of §4.2 stands in for that variation and is to be compared with a model in which \(n\) varies (§4.2.1).
 - The inventory has no context threshold, so the relative class is not modelled (§4.2.1).
 
@@ -925,6 +925,8 @@ The claims bear on what human scalar processing need not contain to produce an e
 5. **The proposed alternatives level is a next-step specification.** Four considerations motivate it, on grounds of unequal strength: locality, derived at \(m=1\); a conditional complexity saving; one resolution of the asymmetry between antonyms; and the conjecture that an explicit alternative could supply consistent shift (§§5.2.4–5.2.5). Four conjectures are stated beside it, and none is tested (§5.0). Its algebra and empirical consequences remain to be developed (§5.4).
 
 [^selfref]: The argument does not rest on the classical limits of self-reference, namely Gödel's incompleteness theorems, the undecidability of halting (Turing, 1936) **[verify]**, or the physical limits on self-prediction (Wolpert, 2008) **[verify]**, which concern systems in general. The dynamics here are predictable from outside to within constants (nb appdx. G, Eq. G2), and the argument needs only the weaker, temporal premise. For self-reference treated as a process unfolding in time and not as paradox, see Hofstadter (1979) **[verify]** and Abramsky et al. (2026).
+
+[^multidim]: A multidimensional adjective is one whose application depends on several dimensions at once, as *healthy* depends on blood pressure and cholesterol (Sassoon, 2013) **[verify]**. If the dimensions are inferred jointly, the derivations carry over, but a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that would avoid that cost cannot represent sharp lexical exclusions (nbtc 3 §9.3). A factored treatment, in which each dimension keeps its own scale and a quantifier binds the dimensions, as in Sassoon's typology, is not examined.
 
 ---
 
@@ -1151,6 +1153,8 @@ Russell, S., & Subramanian, D. (1995). Provably bounded-optimal agents. *Journal
 Salinas, E., & Thier, P. (2000). Gain modulation: A major computational principle of the central nervous system. *Neuron, 27*(1), 15-21. https://doi.org/10.1016/S0896-6273(00)00004-0
  
 Sassoon, G. W. (2010). Measurement theory in linguistics. *Synthese, 174*(1), 151-180. https://doi.org/10.1007/s11229-009-9687-5
+
+Sassoon, G. W. (2013). A typology of multidimensional adjectives. *Journal of Semantics, 30*(3), 335-380. https://doi.org/10.1093/jos/ffs012
  
 Sauerland, U. (2004). Scalar implicatures in complex sentences. *Linguistics and Philosophy, 27*(3), 367-391. https://doi.org/10.1023/B:LING.0000023378.71748.db
  
