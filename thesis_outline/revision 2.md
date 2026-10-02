@@ -1540,6 +1540,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-152 | 2026-10-02 | The user rules on §18.1. Q118: Vickers's account goes to the background with supervaluation, in a new subsection after §1.7. Q119: §1.7 is divided into subsections, and so are §1.3 (three, by its sub-headings), §1.4 and §1.5 (two: the first four entries, and the rest). Q121 approved. BL-10 to BL-15 are to be addressed; BL-14 and BL-15 are tasks to look into, since they may need no citation. §§1.1–1.2 need citations (open task). §1.1 is to be reworked for the widened explanandum, with a §1.0 if needed. Section 1's word budget may be raised. Q120 is asked to be explained. Fifty-three edits are specified in §18.2; nothing is applied (Q120, Q122–Q124) | §18.2 |
 | R2-153 | 2026-10-02 | The user: "Q120: restore. Q122: approved. Q123: approved. Q124: approved." The division of §1.4 and the placing of atomicity in §1.8 stand as specified. BL-13 (the citations of §§6.3–6.4 restored, seven of them marked [verify] until their sources are supplied), BL-16 (citations for §§1.1–1.2) and BL-17 (a new §1.0, §1.1 retitled and reworked) are specified as nineteen further edits in §18.3. Seventy-two edits now stand specified; nothing is applied | §18.3 |
 | R2-154 | 2026-10-02 | The user: "Before you apply, list Franke(2016) which we dropped earlier for the elicitation point as an open task. We want to look more closely at what he claimed and see if we want to incorporate the claim into section 2." Task BL-20 opened. "Before you apply" is taken as the word to apply: the seventy-two edits of §§18.2–18.3 are applied to `integrated_outline.md` at fb3c3a2, with the table of word allocation re-derived (Section 1's target rises from 3,400 to 4,280 words) | §18.4 |
+| R2-155 | 2026-10-02 | The user asks for the agent's view on whether BL-14 and BL-15 need citations. The agent's view: neither needs a citation for the argument it makes. One clause of §3.2 is not an argument but an appeal to practice, unsupported and at odds with the one held source, and should be reworded; §6.5 uses an undefined term and should say what it means. Four edits proposed in §18.5, two of them optional; nothing is applied (Q125) | §18.5 |
 
 ---
 
@@ -10425,3 +10426,60 @@ paper, whose numbers did not change. Seven **[verify]** marks stand, all on the 
 **Open tasks of round BL.** BL-14 and BL-15 (whether a source is needed). BL-18 (*contrary* and
 *contradictory*). BL-19 (entries cited nowhere: Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015;
 Chierchia, 2017; Franke, 2011). BL-20 (Franke et al., 2016). The seven marks.
+
+### 18.5 BL-14 and BL-15: is a citation needed? (the user, 2026-10-02)
+
+> Let's look at Bl-14 and Bl-15 first. What do you say about there need for citation?
+
+**Ruling (R2-155).** The agent's assessment, with wording proposed. Nothing is applied (Q125).
+
+**BL-14. Three sentences, which differ.**
+
+1. *§3.6: "as a density in \(s\), \(q\)'s mode would move by the logit map's Jacobian."* No citation is
+   needed. It is a fact of calculus that a reader can check in a line, and the argument is the paper's own.
+2. *§3.2: "log-odds is the standard coordinate for a proportion."* This is not an argument of the paper's.
+   It is an appeal to what is standard, and nothing supports it. The one source held on the matter says
+   otherwise: MacKay (1998, p. 77) calls the probability simplex "the traditional choice" and argues for
+   the softmax basis against it. The clause should not stand as it is. It can be cut, since the first
+   motive (the threshold as a log-gain) stands alone, or replaced by a reason the notebook already gives
+   and the outline does not: over \(\zeta\) every Beta prior has its mode inside the scale, and over \(s\)
+   several of the evaluation's priors have none or have it at an endpoint (nbtc 4, Part D).
+3. *§3.6: "The mode is read over \(\zeta\), a stipulation motivated by the grid's measure being uniform in
+   \(\zeta\)."* The outline gives one of the notebook's two grounds for this stipulation and omits the
+   stronger. Under Entry 10 the ground of a stipulation belongs to the paper. The omitted ground is the
+   paper's own argument, and its general form is MacKay's result that in the softmax basis the most
+   probable point of a Dirichlet is its mean (p. 80), which the notebook cites.
+
+*Where MacKay would be cited, if at all.* Not for the Jacobian. He is the source for a property of the
+construction's own approximation: the delta keeps a mode (§2.2, step 8), and "maximum a posteriori
+optimization of parameters and the Laplace approximation for the marginal likelihood are both
+basis-dependent methods" (p. 77, abstract; "it is well known that the location of the maximum of a density
+\(f\) is not invariant with respect to a non-linear reparameterization", same page). That is a statement of
+the literature about the method the paper builds on, and the paper's headline criterion is a mode. One
+sentence in §2.2 would declare it, and §3.6 would then state a divergence the background has prepared.
+This is optional: the argument holds without it.
+
+**BL-15. §6.5: "not compatible with multidimensional semantics with sharp lexical boundaries".** No
+citation is needed: the sentence states a limit of the architecture and asserts nothing of a literature.
+What it lacks is a definition. "Multidimensional semantics" names no notion the outline has introduced, and
+the term has another sense in a source the outline uses: Chierchia et al. (2012, p. 2298) call sentence
+meaning "a multidimensional phenomenon" because it involves the computation of alternatives. The notebook
+means a predicate over \(d\) jointly inferred degree scales (nbtc 3 §9.3) and gives the reason for the
+limit: a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that avoid the cost
+cannot represent sharp exclusions. The outline's sentence should say that. A source would be needed only
+if the paper went on to say which predicates of a language are multidimensional, which it does not.
+
+**Proposed edits.** Anchors checked against the outline at fb3c3a2.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-14a | §3.2, the coordinate | and log-odds is the standard coordinate for a proportion. | and in \(\zeta\) every Beta prior has its mode inside the scale, which the mode criteria need (§3.6). |
+| BL-14b | §3.6, the mode read over \(\zeta\) | The mode is read over \(\zeta\), a stipulation motivated by the grid's measure being uniform in \(\zeta\) (nbtc 4, Part D). | The mode is read over \(\zeta\), a stipulation, since a mode depends on the coordinate it is read in (§2.2). Two reasons motivate \(\zeta\). The grid's measure is uniform in it. And over \(\zeta\) every \(\mathrm{Beta}(\alpha,\beta)\) prior has its mode inside the scale, at the point where \(s\) equals its mean, the two-outcome case of MacKay's (1998, p. 80) result for the softmax basis; over \(s\) the flat prior has no mode, and the skewed and delta-like priors of §4.1.1 have theirs at an endpoint, which the logit coordinate excludes (nbtc 4, Part D). |
+| BL-14c | §2.2, the delta and the Laplace approximation | A Laplace approximation can retain both a mode and a covariance (Friston et al., 2007). | A Laplace approximation can retain both a mode and a covariance (Friston et al., 2007). Where the mode lies depends on the basis in which the density is written: maximum a posteriori estimation and the Laplace approximation are both basis-dependent (MacKay, 1998, p. 77). |
+| BL-15a | §6.5, architectural limits | - The architecture is not compatible with multidimensional semantics with sharp lexical boundaries in its current form (nbtc 3 §9.3). | - A predicate over several jointly inferred scales is compatible with the derivations, but a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that would avoid that cost cannot represent sharp lexical exclusions. In its current form the architecture therefore does not reach predicates that are both multidimensional and sharply bounded (nbtc 3 §9.3). |
+
+BL-14a and BL-15a are what the two findings require. BL-14b carries the notebook's second ground into the
+paper. BL-14c is the optional declaration in the background.
+
+**Question (Q125).** Which of the four are applied? The agent recommends all four; the least that answers
+the two tasks is BL-14a and BL-15a.
