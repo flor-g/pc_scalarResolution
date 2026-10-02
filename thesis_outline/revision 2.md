@@ -1552,6 +1552,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-164 | 2026-10-02 | The user agrees with BL-19c′ "mostly" and clarifies: "our delta read-out is not local either given without our the neighbour max conjecture". The outline agrees in substance and never says "not local" of the mode; with BL-19c′ the word would stand on \(q\)'s side alone. Two clarifications proposed (CL-1, CL-2); nothing is applied (Q130) | §18.14 |
 | R2-165 | 2026-10-02 | The user: "Say 'Neither operation is local without qualifications'. Q130 is approved." Q130 closed: BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 (in the user's wording) applied and Franke (2011) removed from the list, at d227c68. BL-19 is closed. Nine [verify] marks stand | §18.15 |
 | R2-166 | 2026-10-02 | The user: "Now can you tell me more about Franke(2016)?" BL-20 examined: the paper read in full in the authors' open copy. Its claim is that three kinds of response are compatible with one latent belief given a link function for each task, not that the responses agree. Three edits to §2.5 proposed (FR-1 to FR-3) and one question for §4.2.1 raised (FR-4); nothing applied (Q133, Q134, Q135) | §18.16 |
+| R2-167 | 2026-10-02 | The user: "Q133: approved. Q134: clause. Q135: yes. We should also pay attention to how we justify not using Degen's collected result but using Xiang et al"s." FR-1 to FR-4 applied and the reference entry added, at 817e3af; the paper is held as `agent/literature/Franke_et_al_2016.pdf`. BL-20 is closed. The justification examined: §4.1.1's two reasons apply to Xiang et al.'s prior as well, so they do not separate the two evaluations; four edits proposed (JP-1 to JP-4), none applied (Q136, Q137) | §18.17 |
 
 ---
 
@@ -11182,3 +11183,102 @@ confirmed at §17.56; the editors' names are not checked and are left out.
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-20 (this section;
 Q133 to Q135). The nine marks.
+
+### 18.17 Franke et al. (2016) cited; how the two choices of prior are justified (the user, 2026-10-02)
+
+> Q133: approved.
+> Q134: clause.
+> Q135: yes.
+> We should also pay attention to how we justify not using Degen's collected result but using Xiang et al"s.
+
+**Rulings (R2-167).** Q133, Q134 and Q135 are closed. Applied to `integrated_outline.md` at commit 817e3af.
+FR-4's wording is the agent's, drafted on the user's "clause", and is the user's to change.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| FR-1 | §2.5, first entry | An elicited response reports the state of inference at the time of response, filtered through a decision and response process, and not its trajectory. | An elicited response reports the state of inference at the time of response, filtered through a decision and response process, and not its trajectory. For the elicitation of a prior, Franke et al. (2016) model that process as a link function from a latent belief to the response, with a different function for each task. |
+| FR-2 | §2.5, second entry | and the prior elicited for one set of items varies with the task that elicits it (§1.3). | and the prior elicited for one set of items varies with the task that elicits it (§1.3). A difference between tasks need not be a difference between beliefs: Franke et al. (2016) model slider ratings over bins, a single number, and choices between two bins as responses to one belief per participant, and conclude that the three measures are consistent. Their conclusion is conditional on the link functions. A single number tends to the mode of the belief, and it is the mean slider rating that they find to approximate the population's belief. |
+| FR-3 | §2.5, second entry, Xiang et al. | Xiang et al. (2022, §2.1.2) raise the doubt about their own elicited prior: the prompt was unnatural, | Xiang et al. (2022, §2.1.2) raise the doubt about their own elicited prior, which is pooled from single choices and which they liken to Franke et al.'s single-number task: the prompt was unnatural, |
+| FR-4 | §4.2.1, stipulation (b) | (b) Experiment 3's five proportions are compared with the settled belief's mass in the five cells of R1. | (b) Experiment 3's five proportions are compared with the settled belief's mass in the five cells of R1. The proportions pool one choice per participant, so the comparison assumes a choice drawn in proportion to that mass, whereas on Franke et al.'s (2016) analysis a single response tends to the mode of the belief (§2.5). |
+| FR-5 | Reference list, entry added | Franke, M., & Bergen, L. (2020). Theory-driven statistical modeling for semantics and pragmatics: A case study on grammatically generated implicature readings. *Language, 96*(2), e77-e96. https://doi.org/10.1353/lan.2020.0034 ⏎   ⏎  | Franke, M., & Bergen, L. (2020). Theory-driven statistical modeling for semantics and pragmatics: A case study on grammatically generated implicature readings. *Language, 96*(2), e77-e96. https://doi.org/10.1353/lan.2020.0034 ⏎   ⏎ Franke, M., Dablander, F., Schöller, A., Bennett, E., Degen, J., Tessler, M. H., Kao, J., & Goodman, N. D. (2016). What does the crowd believe? A hierarchical approach to estimating subjective beliefs from empirical data. In *Proceedings of the 38th Annual Conference of the Cognitive Science Society* (pp. 2669-2674). Cognitive Science Society. ⏎   ⏎  |
+
+**Source held.** The authors' copy is saved as `agent/literature/Franke_et_al_2016.pdf` (untracked, as
+every file of that folder). Each statement cited to the paper was compared with its text there, so the
+citation carries no **[verify]** mark. No page number is cited, since the copy is unnumbered.
+
+**Checks.** Each anchor occurred once and the sequence applied in order; the file read back equal to the
+built text. Twenty-two footnotes, each defined and used once. Nine **[verify]** marks, unchanged. The
+table of word allocation is re-derived: Section 2 is 3,515 words, Section 4 is 7,818, and the outline
+33,244.
+
+**BL-20 is closed.**
+
+**The justification, examined.** Nothing below is applied.
+
+*What the outline says now.* §4.1.1 does not use Degen et al.'s priors "for the reasons of §2.5", and
+gives two: the prior is pooled from one response per participant, and an elicited prior varies with the
+task. Its last sentence gives the reason for Xiang et al.'s data: they "carry more unexpected patterns".
+§4.2.1's stipulation (a) admits that the first reason holds of Xiang et al.'s prior too (R2-97) and says
+that a comparison with their posterior data requires their prior.
+
+*Where it does not hold together.*
+1. *Both reasons apply to Xiang et al.'s prior, the second as much as the first.* Their prior is pooled
+   from one choice per participant, a task they liken to the single-number task (§2.5, since FR-3). And
+   they have a second elicitation of the same image sets, a slider task, which gave largely uniform priors
+   (their p. 20). That is a larger disagreement between two tasks than the one measured on Degen et al.'s
+   items. So "the reasons of §2.5" cannot be what separates the two evaluations. As written, §4.1.1 invites
+   the question why reasons that exclude one prior admit the other.
+2. *"A comparison requires their prior" is true of Degen et al.'s data as well.* A comparison with their
+   comprehension data would also require their prior. The sentence explains why §4.2 has a prior, not why
+   §4.1 has no comparison.
+3. *"More unexpected patterns" is a motive.* It says why Xiang et al.'s data are of interest. It does not
+   say why the doubt is tolerable there.
+4. *Stipulation (a) is declared and not varied.* §2.5 commits the paper to varying a stipulation wherever
+   it can be. Xiang et al.'s own slider result names a variation: a uniform prior over the five positions.
+
+*What does separate the two, from what the outline already holds.*
+- *What each hypothesis is about.* §4.1's H1 concerns the implicature of *some*, a pattern defined without
+  reference to elicited data (§1.1). Whether the architecture produces it can be tested over families of
+  priors, with no behavioural comparison; §4.1.1 already says that §4.2, not §4.1, compares with human
+  data. What §4.2 examines beyond its H1, the fit of each class and the asymmetry between the two absolute
+  classes, are patterns in Xiang et al.'s data and cannot be examined without them. This is the user's reason of R2-96 ("more unexpected patterns"), stated as a ground.
+- *Where each hypothesis would be decided.* §4.1's criteria turn on the mass at the all-state. That is
+  where the two elicitations of Degen et al.'s items disagree (35 items against 16 above one half;
+  §1.3.2), and where, on the marbles item, Franke et al.'s single numbers pile up (§18.16, from their
+  Fig. 1a). With Degen et al.'s priors H1 would be decided at the point where the elicited prior is least
+  stable. §4.2's H1 is a direction of movement, and it holds for any prior with mass on the entry's
+  excluded region (§4.2.0: "apparent without simulation"). Its hypothesis does not depend on the prior's
+  shape; its fits and its mismatches do.
+- *What follows for the wording.* The reasons of §2.5 are reasons why an elicited prior is a stipulation
+  wherever it is used. They are not by themselves the reason §4.1 uses none. That reason is that §4.1's
+  hypothesis needs none and would be most exposed to one; §4.2's needs one and is least exposed in its
+  hypothesis, though not in its fits.
+
+*Two things Franke et al. (2016) add.*
+- It gives the user's reason of Q66 a source: a single number tends to the mode of the belief and is not
+  the measure the paper recommends.
+- It gives §6.1's suspicion a mechanism. §6.1 names the elicited prior as the suspect for the minimum
+  class's misfit under shapes, where 0.923 of the prior's mass lies at position 1. A prior pooled from
+  single choices that each tend to the mode would overstate such a concentration.
+
+*Noted, not proposed.* The same reading bears on Degen et al.'s finding itself: if single-number priors
+overstate the all-state, some of the measured prior insensitivity may belong to the measure. §1.3.1
+already ties the finding to their task and to the identification of the elicited prior with the prior
+used. Saying more would argue in the background (Entry 8).
+
+**Proposed, not applied.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| JP-1 | §4.1.1, "No elicited prior" | - **No elicited prior.** This evaluation is model-primitive: its priors are defined in the architecture's own terms, and none is taken from an elicitation. Degen et al.'s (2015) elicited priors, with which RSA's prior insensitivity was found, are not used, for the reasons of §2.5: ⏎   - each is pooled from one slider response per participant, a spread of individual guesses rather than any listener's prior; ⏎   - an elicited prior varies with the task that elicits it. On Degen et al.'s own items, a second task in their repository agrees with the first on the expected count but not at the all-state, the state §4.1's criteria turn on (§1.3). ⏎  ⏎   Using no elicited prior spares §4.1 the question of how one should be interpreted. The cost is that H1 is not tested on priors outside the families above. Elicited priors enter only in §4.2, whose data, Xiang et al.'s (2022), carry more unexpected patterns, among them the asymmetry between the two absolute classes (§4.2.4). | - **No elicited prior.** This evaluation is model-primitive: its priors are defined in the architecture's own terms, none is taken from an elicitation, and nothing in it is compared with behavioural data. H1 permits this. The pattern it concerns, the implicature of *some*, is defined without reference to elicited data (§1.1), so whether the architecture produces it can be tested over families of priors. Degen et al.'s (2015) elicited priors, with which RSA's prior insensitivity was found, are not used, for two reasons (§2.5): ⏎   - each is pooled from one slider response per participant, a spread of individual guesses rather than any listener's prior, and on Franke et al.'s (2016) analysis a single number tends to the mode of the belief behind it; ⏎   - an elicited prior varies with the task that elicits it. On Degen et al.'s own items, a second task in their repository agrees with the first on the expected count but not at the all-state, the state §4.1's criteria turn on (§1.3). With their priors, H1 would be decided where the elicited prior is least stable. ⏎  ⏎   Using no elicited prior spares §4.1 the question of how one should be interpreted. The cost is that H1 is not tested on priors outside the families above, and that the architecture is not compared with Degen et al.'s comprehension data. Both reasons apply to Xiang et al.'s (2022) prior as well (§4.2.1). §4.2 uses it nevertheless, because what §4.2 examines beyond its H1, the fit of each class and the asymmetry between the two absolute classes (§4.2.4), are patterns in their data: they cannot be examined without those data, and a comparison item by item requires a prior for each item. |
+| JP-2 | §4.2.1, stipulation (a) | Xiang et al.'s prior is also pooled from one response per participant, and so is a spread of individual choices rather than any listener's prior, a caveat they raise themselves (§2.5). §4.2 takes the prior as \(\ell_0\) because a comparison with their posterior data requires their prior, and every result below is conditional on that identification. | Xiang et al.'s prior is also pooled from one response per participant, and so is a spread of individual choices rather than any listener's prior, a caveat they raise themselves (§2.5). The doubt is no weaker here than for Degen et al.'s prior: a slider task on the same image sets gave largely uniform priors (§2.5). §4.2 takes the prior as \(\ell_0\) because a comparison with their posterior data requires their prior, and every result below is conditional on that identification. The results differ in how far they depend on it. H1 is a direction of movement that holds for any prior with mass on the entry's excluded region (§4.2.0); the fits and the mismatches depend on the prior's shape (§§4.2.2–4.2.4). The stipulation is not varied. |
+| JP-3 | `main.ipynb`, Appendix F (a task, no text) | *(none)* | The comparison of §4.2 run again with a uniform prior over the five positions, as a variation of stipulation (a). It would show which fits and mismatches depend on the single-choice prior. It needs a notebook run on a scratch copy. If it is done, JP-2's last sentence becomes a report of the result. |
+| JP-4 | §6.1, the minimum class | The comparison holds no evidence that establishes the prior as the cause. | A prior pooled from single choices would overstate such a concentration if each choice tends to the mode of the participant's belief (§2.5). The comparison holds no evidence that establishes the prior as the cause. |
+
+**Questions.**
+- **Q136.** Are JP-1, JP-2 and JP-4 applied? JP-1 adds about ninety words to §4.1.1 and JP-2 about seventy
+  to §4.2.1; parts of either could be footnotes.
+- **Q137.** Is JP-3 wanted: the uniform-prior variation in the notebook?
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). Q136 and Q137. The nine
+marks.
