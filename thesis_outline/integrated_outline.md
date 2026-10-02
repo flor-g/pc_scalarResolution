@@ -1072,7 +1072,7 @@ Pearl, J. (1988). *Probabilistic reasoning in intelligent systems: Networks of p
  
 Pitt, M. A., & Myung, I. J. (2002). When a good fit can be bad. *Trends in Cognitive Sciences, 6*(10), 421-425. https://doi.org/10.1016/S1364-6613(02)01964-2
  
-Pogodin, R., Mehta, Y., Lillicrap, T. P., & Latham, P. E. (2021). Towards biologically plausible convolutional networks. *Advances in Neural Information Processing Systems, 34*. [verify pages]
+Pogodin, R., Mehta, Y., Lillicrap, T. P., & Latham, P. E. (2021). Towards biologically plausible convolutional networks. *Advances in Neural Information Processing Systems, 34*, 13924-13936.
  
 Popper, K. (2002). *The logic of scientific discovery*. Routledge. (Original work published 1959)
  
@@ -1100,7 +1100,7 @@ Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scal
  
 Russell, S., & Subramanian, D. (1995). Provably bounded-optimal agents. *Journal of Artificial Intelligence Research, 2*, 575-609. https://doi.org/10.1613/jair.133
  
-Salinas, E., & Thier, P. (2000). Gain modulation: A major computational principle of the central nervous system. *Neuron, 27*(1), 15-21. https://doi.org/10.1016/S0896-6273(00)00004-0 [verify issue number]
+Salinas, E., & Thier, P. (2000). Gain modulation: A major computational principle of the central nervous system. *Neuron, 27*(1), 15-21. https://doi.org/10.1016/S0896-6273(00)00004-0
  
 Sassoon, G. W. (2010). Measurement theory in linguistics. *Synthese, 174*(1), 151-180. https://doi.org/10.1007/s11229-009-9687-5
  
@@ -1130,7 +1130,7 @@ Tomlinson, J. M., Jr., Bailey, T. M., & Bott, L. (2013). Possibly all of that an
  
 Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. *Proceedings of the London Mathematical Society, s2-42*(1), 230-265. https://doi.org/10.1112/plms/s2-42.1.230
  
-Turrigiano, G. G., Leslie, K. R., Desai, N. S., Rutherford, L. C., & Nelson, S. B. (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. *Nature, 391*(6670), 892-896. https://doi.org/10.1038/36103 [verify issue number]
+Turrigiano, G. G., Leslie, K. R., Desai, N. S., Rutherford, L. C., & Nelson, S. B. (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. *Nature, 391*(6670), 892-896. https://doi.org/10.1038/36103
  
 van Rooij, I. (2008). The tractable cognition thesis. *Cognitive Science, 32*(6), 939-984. https://doi.org/10.1080/03640210801897856
  
