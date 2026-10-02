@@ -789,7 +789,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 [^supervaluation]: Supervaluation gives another account. A vague predicate has a positive extension, a negative extension and a gap between them, and a statement is definitely true when it is true on every way of making the context fully precise (Chierchia, 2010, pp. 118–119). What is not false is then not thereby definitely true, and a case in the gap is neither. The two accounts treat negation differently. Under supervaluation negation is classical on each way of making the context precise, so a tautology is definitely true even where the predicate has no stable value. On Vickers's account negation turns an affirmative assertion into a refutative one (1989, p. 8), so the negation of what can be affirmed is not itself something that can be affirmed. No choice is made between the two here.
 
-[^localcomplexity]: That a locality condition serves to bound computation has precedent in three lines of literature. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984 **[verify]**). Chomsky (2008 **[verify]**) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and attributes binary Merge to a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983 **[verify]**). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962 **[verify]**). Cognitive models are required to be tractable (I. van Rooij, 2008), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988 **[verify]**; Lauritzen & Spiegelhalter, 1988). Bogacz (2017) states his two locality constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here.
+[^localcomplexity]: That a locality condition serves to bound computation has precedent in three lines of literature. In syntax, locality conditions are motivated by efficient computation. Subjacency is given a functional source in the parser (Berwick & Weinberg, 1984, as reported by Smith, 1986, pp. 224–225). Chomsky (2008, pp. 138, 143) derives the Phase Impenetrability Condition from minimal computation, since material once transferred need not be looked back at, and takes binary Merge to follow, arguably, from a restriction of computational resources. In cognitive science, restricted access to information is a condition of tractable computation. Encapsulated modules are fast because they consult limited information (Fodor, 1983, p. 70). In a nearly decomposable hierarchy, each subsystem's short-run behaviour is approximately independent of the others' (Simon, 1962, p. 474). Cognitive models are required to be tractable (I. van Rooij, 2008), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020). In probabilistic inference, a network's local structure is what makes exact inference efficient: each node computes from the messages of its neighbours (Pearl, 1988, pp. 145–146; Lauritzen & Spiegelhalter, 1988). Bogacz (2017) states his two locality constraints as conditions of biological plausibility (§2.2). How the senses of "local" in these literatures relate to his is not examined here.
 
 [^countmeasure]: A precedent for a difference of this kind is Chierchia (2010). Counting requires a property with stable minimal entities, "the same ones in every precisification" (p. 122), and numerals presuppose such a property (p. 124). Measuring does not: with a property whose atoms are vaguely specified, "we don't know what to count, not even in principle (although we will of course be able to measure)" (p. 118). The comparison takes a quantifier to count atoms and an adjective to measure a degree, which is this paper's reading. Chierchia's claim concerns which nouns combine with numerals, not which quantifiers are lexicalized, and he does not discuss the O corner.
 
@@ -924,6 +924,8 @@ Chierchia, G. (2017). Scalar implicatures and their interface with grammar. *Ann
  
 Chierchia, G., Fox, D., & Spector, B. (2012). Scalar implicature as a grammatical phenomenon. In C. Maienborn, K. von Heusinger, & P. Portner (Eds.), *Semantics: An international handbook of natural language meaning* (Vol. 3, pp. 2297-2331). De Gruyter Mouton.
  
+Chomsky, N. (2008). On phases. In R. Freidin, C. P. Otero, & M. L. Zubizarreta (Eds.), *Foundational issues in linguistic theory: Essays in honor of Jean-Roger Vergnaud* (pp. 133-166). MIT Press. https://doi.org/10.7551/mitpress/9780262062787.003.0007
+ 
 Clifton, C., Jr., & Dube, C. (2010). Embedded implicatures observed: A comment on Geurts and Pouscoulous (2009). *Semantics and Pragmatics, 3*, Article 7, 1-13. https://doi.org/10.3765/sp.3.7
  
 Colombo, M., & Wright, C. (2021). First principles in the life sciences: The free-energy principle, organicism, and mechanism. *Synthese, 198*(Suppl. 14), S3463-S3488. https://doi.org/10.1007/s11229-018-01932-w
@@ -943,6 +945,8 @@ Degen, J., Tessler, M. H., & Goodman, N. D. (2015). Wonky worlds: Listeners revi
 Feldman, H., & Friston, K. J. (2010). Attention, uncertainty, and free-energy. *Frontiers in Human Neuroscience, 4*, Article 215. https://doi.org/10.3389/fnhum.2010.00215
  
 Fleming, S. M., & Daw, N. D. (2017). Self-evaluation of decision-making: A general Bayesian framework for metacognitive computation. *Psychological Review, 124*(1), 91-114. https://doi.org/10.1037/rev0000045
+ 
+Fodor, J. A. (1983). *The modularity of mind*. MIT Press. https://doi.org/10.7551/mitpress/4737.001.0001
  
 Fox, D., & Katzir, R. (2011). On the characterization of alternatives. *Natural Language Semantics, 19*(1), 87-107. https://doi.org/10.1007/s11050-010-9065-3
  
@@ -1058,6 +1062,8 @@ Millidge, B., Tschantz, A., Seth, A., & Buckley, C. L. (2020). *Relaxing the con
  
 Nieuwland, M. S., Ditman, T., & Kuperberg, G. R. (2010). On the incrementality of pragmatic processing: An ERP investigation of informativeness and pragmatic abilities. *Journal of Memory and Language, 63*(3), 324-346. https://doi.org/10.1016/j.jml.2010.06.005
  
+Pearl, J. (1988). *Probabilistic reasoning in intelligent systems: Networks of plausible inference*. Morgan Kaufmann.
+ 
 Pitt, M. A., & Myung, I. J. (2002). When a good fit can be bad. *Trends in Cognitive Sciences, 6*(10), 421-425. https://doi.org/10.1016/S1364-6613(02)01964-2
  
 Pogodin, R., Mehta, Y., Lillicrap, T. P., & Latham, P. E. (2021). Towards biologically plausible convolutional networks. *Advances in Neural Information Processing Systems, 34*. [verify pages]
@@ -1099,6 +1105,10 @@ Sauerland, U. (2012). The computation of scalar implicatures: Pragmatic, lexical
 Schlegel, P., Yin, Y., Bates, A. S., Dorkenwald, S., Eichler, K., Brooks, P., Han, D. S., Gkantia, M., Dos Santos, M., Munnelly, E. J., Badalamente, G., Serrano Capdevila, L., Sane, V. A., Pleijzier, M. W., Tamimi, I. F. M., Dunne, C. R., Salgarella, I., Javier, A., Fang, S., … Jefferis, G. S. X. E. (2024). Whole-brain annotation and multi-connectome cell typing of *Drosophila*. *Nature, 634*, 139-152. https://doi.org/10.1038/s41586-024-07686-5
  
 Shapson-Coe, A., Januszewski, M., Berger, D. R., Pope, A., Wu, Y., Blakely, T., Schalek, R. L., Li, P. H., Wang, S., Maitin-Shepard, J., Karlupia, N., Dorkenwald, S., Sjostedt, E., Leavitt, L., Lee, D., Troidl, J., Collman, F., Bailey, L., Fitzmaurice, A., ... Lichtman, J. W. (2024). A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution. *Science, 384*(6696), Article eadk4858. https://doi.org/10.1126/science.adk4858
+ 
+Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American Philosophical Society, 106*(6), 467-482.
+ 
+Smith, N. V. (1986). [Review of the book *The grammatical basis of linguistic performance: Language use and acquisition*, by R. C. Berwick & A. S. Weinberg]. *Journal of Linguistics, 22*(1), 222-229. https://doi.org/10.1017/S0022226700010690
  
 Sperber, D., & Wilson, D. (1995). *Relevance: Communication and cognition* (2nd ed.). Blackwell.
  
