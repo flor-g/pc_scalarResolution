@@ -1553,6 +1553,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-165 | 2026-10-02 | The user: "Say 'Neither operation is local without qualifications'. Q130 is approved." Q130 closed: BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 (in the user's wording) applied and Franke (2011) removed from the list, at d227c68. BL-19 is closed. Nine [verify] marks stand | §18.15 |
 | R2-166 | 2026-10-02 | The user: "Now can you tell me more about Franke(2016)?" BL-20 examined: the paper read in full in the authors' open copy. Its claim is that three kinds of response are compatible with one latent belief given a link function for each task, not that the responses agree. Three edits to §2.5 proposed (FR-1 to FR-3) and one question for §4.2.1 raised (FR-4); nothing applied (Q133, Q134, Q135) | §18.16 |
 | R2-167 | 2026-10-02 | The user: "Q133: approved. Q134: clause. Q135: yes. We should also pay attention to how we justify not using Degen's collected result but using Xiang et al"s." FR-1 to FR-4 applied and the reference entry added, at 817e3af; the paper is held as `agent/literature/Franke_et_al_2016.pdf`. BL-20 is closed. The justification examined: §4.1.1's two reasons apply to Xiang et al.'s prior as well, so they do not separate the two evaluations; four edits proposed (JP-1 to JP-4), none applied (Q136, Q137) | §18.17 |
+| R2-168 | 2026-10-02 | The user: "JP-1 and JP-2 contain repetitive information. Only JP-2 is needed. Your two entries about what does separate them are worth mentioning where they belong respectively in 4.1 and 4.2. Do not repeat things though. JP-3 is approved. JP-4 is approved." JP-1 withdrawn. JP-2′, JP-4 and JP-5a to JP-5c applied at 856416e. JP-3 done: Code Cell F block F.14 and nb appdx. F §10 at f6c4c52 (decision B16), and its result reported in §4.2.1 at 54dbfd2. The control bears on §6.1 and on JP-4 (Q138) | §18.18 |
 
 ---
 
@@ -11282,3 +11283,108 @@ used. Saying more would argue in the background (Entry 8).
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). Q136 and Q137. The nine
 marks.
+
+### 18.18 The two grounds placed; the prior varied once (the user, 2026-10-02)
+
+> JP-1 and JP-2 contain repetitive information. Only JP-2 is needed. Your two entries about what does separate them are worth mentioning where they belong respectively in 4.1 and 4.2. Do not repeat things though. JP-3 is approved. JP-4 is approved.
+
+**Rulings (R2-168).** Q136 and Q137 are closed.
+- *JP-1 is withdrawn.* §4.1.1's entry is not rewritten.
+- *JP-2 is applied, as JP-2′.* It also carries the half of each ground that belongs to §4.2: that §4.2's
+  data hold patterns that cannot be examined without them, and that its H1 holds for any prior with mass
+  on the excluded region. The sentence on Xiang et al.'s data moves here from §4.1.1 (JP-5c), so that it
+  is said once.
+- *The halves that belong to §4.1 go into §4.1.1,* as two short additions (JP-5a, JP-5b): H1 concerns a
+  pattern defined without elicited data, and with Degen et al.'s priors it would be decided where the
+  elicited prior is least stable. Nothing of §4.2 is repeated there. That the reasons of §2.5 also hold
+  of Xiang et al.'s prior is said in §4.2.1 only.
+- *JP-4 is applied* to §6.1 as specified.
+- *JP-3 is done,* below.
+
+JP-2′ and JP-5a to JP-5c are the agent's wording, drafted on the user's instruction, and are the user's
+to change.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| JP-5a | §4.1.1, "No elicited prior": what H1 is about | and none is taken from an elicitation. Degen et al.'s (2015) elicited priors | and none is taken from an elicitation. H1 permits this: the implicature of *some* is defined without reference to elicited data (§1.1), so whether the architecture produces it can be tested over families of priors. Degen et al.'s (2015) elicited priors |
+| JP-5b | §4.1.1, second reason: where H1 would be decided | but not at the all-state, the state §4.1's criteria turn on (§1.3). | but not at the all-state, the state §4.1's criteria turn on (§1.3). With their priors, H1 would be decided where the elicited prior is least stable. |
+| JP-5c | §4.1.1, last sentence: the ground for §4.2 moves to §4.2.1 | Elicited priors enter only in §4.2, whose data, Xiang et al.'s (2022), carry more unexpected patterns, among them the asymmetry between the two absolute classes (§4.2.4). | Elicited priors enter only in §4.2, on the ground stated there (§4.2.1). |
+| JP-2′ | §4.2.1, stipulation (a) | a caveat they raise themselves (§2.5). §4.2 takes the prior as \(\ell_0\) because a comparison with their posterior data requires their prior, and every result below is conditional on that identification. | a caveat they raise themselves (§2.5). The doubt is no weaker here than for Degen et al.'s prior: a slider task on the same image sets gave largely uniform priors (§2.5). §4.2 takes the prior as \(\ell_0\) nevertheless, because its data carry patterns that cannot be examined without them, among them the asymmetry between the two absolute classes (§4.2.4), and a comparison item by item requires a prior for each item. Every result below is conditional on that identification, to different degrees: H1 is a direction of movement that holds for any prior with mass on the entry's excluded region (§4.2.0), whereas the fits and the mismatches depend on the prior's shape (§§4.2.2–4.2.4). |
+| JP-4 | §6.1, the minimum class | The comparison holds no evidence that establishes the prior as the cause. | A prior pooled from single choices would overstate such a concentration if each choice tends to the mode of the participant's belief (§2.5). The comparison holds no evidence that establishes the prior as the cause. |
+| JP-3a | §4.2.1, stipulation (a): the variation reported | Every result below is conditional on that identification, to different degrees: H1 is a direction of movement that holds for any prior with mass on the entry's excluded region (§4.2.0), whereas the fits and the mismatches depend on the prior's shape (§§4.2.2–4.2.4). | Every result below is conditional on that identification, to different degrees. H1 is a direction of movement that holds for any prior with mass on the entry's excluded region (§4.2.0). The fits and the mismatches could depend on the prior's shape, so the stipulation is varied once: every item is given one prior, uniform over the five positions, the case their slider task points to. The maximum class's fit is unchanged (0.992 against 0.993). The minimum class's full-network fit is 0.429 against 0.456 at the same \(n\) and \(\Lambda\), and 0.478 located again; by image type it is 0.069 under shapes and 0.824 under artefacts, against 0.094 and 0.879 (nb appdx. F §10). |
+
+JP-2′, JP-4 and JP-5a to JP-5c are in `integrated_outline.md` at commit 856416e. JP-3a is at 54dbfd2.
+
+**JP-3: the prior varied (decision B16).**
+- *Checkpoint.* The tree was clean at 856416e.
+- *The control.* Code Cell F gains block F.14. Every item is given the same prior, mass 0.2 at each of
+  the five positions, constant in \(s\) within each cell of partition R1, in place of Experiment 1's.
+  Entries, partition, ladders and read-outs are unchanged. The block reports three things: (a) R² at
+  F.3's located fit under both priors, by class and image type, for the literal listener, the tempered
+  control and the full network; (b) the fit located again under the uniform prior; (c) movement from
+  the uniform prior. The choice of these three parts is the agent's (B16, pending the user's
+  confirmation).
+- *The code.* A `prior` keyword, default `"elicited"`, is threaded through `item_network`, `settled`,
+  `profile_of`, `class_r_squared` and `locate_fit`. Blocks F.1 to F.13 print the same 311 lines as
+  before.
+- *The text.* Appendix F gains §10, "The prior varied", which reports the block and takes no position.
+  The control's ground is in the paper (§4.2.1), under Entry 10. The table of contents gains its row.
+- *The run.* On a scratch copy, from the repository root: `RUNNER OK`, 0 error outputs, 8 figures. Every
+  code cell's printed output is identical to the committed one, wall-clock lines aside, except Code Cell
+  F's, which gains F.14's 33 lines and loses none. The executed copy was carried back to `main.ipynb`
+  (commit f6c4c52, with `agent/decisions.md` B16 and the cell map of `agent/agent.md`).
+
+**What the control shows** (block F.14; uniform prior against the elicited one).
+
+| | Elicited prior | Uniform prior |
+|---|---|---|
+| Maximum class, full network, R² at F.3's fit | 0.993 | 0.992 |
+| Minimum class, full network, R² at F.3's fit | 0.456 | 0.429 |
+| Minimum class, shapes | 0.094 | 0.069 |
+| Minimum class, artefacts | 0.879 | 0.824 |
+| Minimum class, literal listener | 0.108 | 0.173 |
+| Minimum class, full network, located again | 0.456 at n = 4, Λ = 23.11 | 0.478 at n = 8, Λ = 11.80 |
+| Minimum class, full network's mean position, shapes and artefacts | 4.25 and 4.45 | 4.58 and 4.58 |
+| Minimum class, the data's mean position, shapes and artefacts | 3.59 and 4.42 | the same |
+
+- The maximum class's fit does not depend on the prior.
+- The minimum class's fit depends on it little: 0.429 against 0.456 at the same parameters, and 0.478
+  located again. The elicited prior adds nothing to that class's pooled fit.
+- The minimum class's misfit stays concentrated under shapes when the prior no longer differs between
+  the image types.
+- H1 holds under the uniform prior: the literal listener lies +1.98 to +1.99 (maximum) and +0.47 to
+  +0.51 (minimum) above the prior's mean position of 3.00, at every n of the ladder.
+- Under the uniform prior the model predicts no difference between the image types, where the data
+  differ. The elicited prior is the model's only source of an image-type difference.
+
+**A sentence applied at R2-167 was too strong, and is corrected by JP-3a.** JP-2′ said that "the fits and
+the mismatches depend on the prior's shape". The control shows that they depend on it little. JP-3a
+replaces the clause by a report of the control, as §18.17 announced ("If it is done, JP-2's last sentence
+becomes a report of the result").
+
+**What the control means for §6.1 and for JP-4. Not applied; the reading is the user's (agent.md §5.4).**
+§6.1 names the elicited prior as "the suspect" for the minimum class's misfit under shapes, and JP-4
+added that a prior pooled from single choices would overstate the concentration at degree zero. The
+control separates two readings of that suspicion.
+- *That the elicited prior is wrong, and a truer one would repair the model's fit.* The control speaks
+  against this. A truer prior, if the elicited one is over-concentrated, lies between the elicited and
+  the uniform. Moving toward the uniform takes the full network further above the shapes data in mean
+  position (4.25, then 4.58, where the data lie at 3.59) and lowers the fit under shapes (0.094, then
+  0.069).
+- *That the prior, whatever its true shape, is what the listeners' strengthening varies with, in a way
+  the architecture cannot follow.* The control is silent on this. It is what §6.1's surrounding sentences
+  say: the architecture has no means of making the utility level's contribution depend on the image
+  type.
+
+JP-4's sentence stands as a statement about the measure. Placed where it is, it can be read as support
+for the first reading, which the control does not support.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| JP-6 | §6.1, the minimum class, after JP-4's sentence | A prior pooled from single choices would overstate such a concentration if each choice tends to the mode of the participant's belief (§2.5). | A prior pooled from single choices would overstate such a concentration if each choice tends to the mode of the participant's belief (§2.5). A less concentrated prior does not repair the fit, however: with a uniform prior the full network's mean position is 4.58 under both image types, where the data lie at 3.59 under shapes and 4.42 under artefacts, and the fit under shapes is 0.069 (nb appdx. F §10). |
+
+**Question.**
+- **Q138.** Is JP-6 applied, or is JP-4's sentence removed, or is §6.1 left as it stands?
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). Q138. Confirmation of
+B16's three parts. The nine marks.
