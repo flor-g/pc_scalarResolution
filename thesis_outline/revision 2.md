@@ -1536,6 +1536,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-148 | 2026-10-02 | The user supplied Xiang et al. (2022), Sauerland (2004), Levinson (2000, ch. 1), MacKay (1998), Bogacz (2017) in the journal's pagination, Friston (2005), Salinas & Thier (2000), and Stalnaker's (1980) review in place of Gazdar (1979). All eight are the works named. N5 is closed (the pages stand); N11 is confirmed (Gazdar's implicature is the strong one); N8 and N13 are narrowed. Fourteen edits to the notebook and six to the outline's list are specified in §17.67 and await the user's word (Q117) | §17.67 |
 | R2-149 | 2026-10-02 | The user supplied Frank & Goodman (2012), Goodman & Frank (2016), Geurts (2010, ch. 1), Davey & Priestley (2002, ch. 1) and Danskin (1967); Grice (1975) is not supplied. Two new findings: Frank & Goodman (2012) has no literal listener (N14); the result used from Danskin is his Theorem II, whose standing hypothesis is a compact set (N15). S2 is revised and S15–S17 added; the user will look at all the changes together (Q117) | §17.68 |
 | R2-150 | 2026-10-02 | The user: "Grice is added. Now check it. S9 and S13 are approved. Double check your S2 addition. If it is correct, then apply it." Grice (1975) read in full: S15 keeps its Gricean clause with p. 44, and S18 is added (N16). S2 checked and correct. Asked which edits to apply, the user chose all. Q117 closed: S1–S18 applied to `main.ipynb` at 74ba898, the outline's six at 3d16f25 | §17.69 |
+| R2-151 | 2026-10-02 | The user opens a new task: review §§3–6 for background literature that is introduced on the point and should be declared in the background sections. A review, not an edit: fifteen findings (BL-1 to BL-15) in three groups, with what was checked and left; nothing is applied (Q118–Q121) | §18.1 |
 
 ---
 
@@ -9911,3 +9912,82 @@ findings as CF1 since September; it is marked resolved there.
 
 **The check of the notebook's citations is closed.** Of the thirteen findings of §17.66 and the three
 added since (N14–N16): N5 needed no edit, the pages being right; the others are met by S1–S18.
+
+## 18. Round BL: literature that Sections 3–6 introduce on the point (opened 2026-10-02)
+
+### 18.1 The review (the user, 2026-10-02)
+
+> good. Now let's open a new task. We have made a lot of additions to sections 4 and 5. Some of the backgrounds literature cited there should be declared in the background sections instead of being introduced on the point. Can you review sections 3-6 and see what should be moved to or added to the background sections?
+
+**Ruling (R2-151).** A review, not an edit: nothing in `integrated_outline.md` is changed. The findings
+wait for the user's word (Q118–Q121).
+
+**Method.** §§3–6 of the outline at commit 3d16f25 were read in full, and every use of a source was set
+against §§0–2. A source counts as declared when the background states what it says; its name alone does
+not suffice. The rule is the composition guide's Entry 8 with R2-1 and R2-21: the background reports the
+literature, and a divergence of the proposal from a source, or the proposal's own answer to a question,
+stays in §§3–6. Each finding therefore names what moves and what stays.
+
+**A. Literature that appears in §§3–6 and nowhere in the background.**
+
+| | Literature | Where it is now | Proposed place | What stays |
+|---|---|---|---|---|
+| BL-1 | Atomicity (Chierchia, 2010): stable and unstable atoms (pp. 120–122); counting needs stable atoms and measuring does not (pp. 118, 122, 124) | Used without a source in §3.3 ("predicates of unstable atomicity", "the number of atoms the predicate resolves"); cited in §4.2.1; defined in §5.3.1; footnote `countmeasure` at §5.3.4 | §1.7, beside the bullet on the \(k/n\) values of a finite domain | Conjecture I; "in the architecture's quantities"; the footnote's last two sentences, which are this paper's reading |
+| BL-2 | The two threshold models of the RSA family: LG (Lassiter & Goodman, 2017) and QF (Qing & Franke, 2014, as implemented by Xiang et al.) | §4.2.1, *How the architecture differs*, first sub-bullet. §1.7 mentions "Xiang et al.'s Bayesian pragmatic models" without naming them | §1.7, with the bullet on the models' fit | The second and third sub-bullets, which describe the architecture |
+| BL-3 | Xiang et al.'s (2022) design and method: the three experiments and what each asks; 96 items in three classes; shapes and artefacts; one image set per antonym pair, no participant seeing both adjectives; their linking hypotheses; their fit by \(R^2\) at \(\lambda=3\) and cost 2 and over 110 settings; the thresholds they reverse-engineer (their §4) and the term *endpoint-oriented*; their caveats on the elicited prior (their §2.1.2) | Scattered over §4.2.0, §4.2.1 (*Scope*, *The class-to-entry map*, *The five positions*, *Elicitation*, *The exposure ensemble*) and §4.2.6. §1.7 gives three bullets of results and no design | §1.7 for the design and the models; §2.5 for their caveats on the elicited prior, beside Degen et al. (§1.3 already describes Degen et al.'s elicitation in full) | Stipulations (a) to (c), partition R1, the four differences of method, each with a pointer back |
+| BL-4 | The minimum and maximum standards (Kennedy & McNally, 2005, p. 356): true of a non-zero degree, and of the maximal degree | §4.2.1, *The class-to-entry map*. §1.7 defines the maximum standard and the relative class, and uses "minimum-standard" without defining it | §1.7, the bullet on degree semantics | The map itself, which is a stipulation |
+| BL-5 | Whether an antonym pair divides its scale without remainder: complementary only by default (Rotstein & Winter, 2004, pp. 259, 265, 280); *not open* entails *closed* (Kennedy & McNally, 2005, p. 359) | Footnote `totalpartial` at §5.3.3. §4.2.1's antonym relation is tested with no literature behind it | §1.7 | Conjecture III; the architecture's prediction in §4.2.1 |
+| BL-6 | The square of opposition and its unlexicalized O corner (Horn, 1972, as reported by Katzir & Singh, 2013); Horn's account by implicature and the tie-break by counting negations (Katzir & Singh, 2013); the same gap in the connectives and the modal verbs. The terms *contrary* and *contradictory*, which §4.2.1 uses, belong to the same square | §5.3.4, *The gap* and the first two sentences of *Beside Horn's account* | §1.7, or §1.6 item 2 (which entries a scale lexicalizes) | *What the corner is here*; Conjecture IV; the last sentence of *Beside Horn's account* |
+| BL-7 | Two accounts of a statement that is not false and not thereby true: affirmative and refutative assertions (Vickers, 1989, pp. 6–8); supervaluation (Chierchia, 2010, pp. 118–119) | §5.1.4, *One formal account*, and footnote `supervaluation`, which compares the two | §1.7, with BL-1 | *Affirmability*, which is the paper's notion (R2-110); *The two classes*; *The boundary*; *In the architecture* |
+| BL-8 | Locality as a bound on computation, in three lines: syntax (Berwick & Weinberg, 1984, as reported by Smith, 1986; Chomsky, 2008); cognitive science (Fodor, 1983; Simon, 1962; I. van Rooij, 2008; Kwisthout & van Rooij, 2020); probabilistic inference (Pearl, 1988; Lauritzen & Spiegelhalter, 1988) | Footnote `localcomplexity` at §5.2.4, 221 words. Footnote `local` at §1.4 notes a resemblance in motivation to Chomskian locality and reserves its position; the sources for that motivation are in this footnote, four sections later | §2.3, after the bullet on the role of locality; §1.4's footnote then points to it | The complexity argument of §5.2.4, with a pointer |
+| BL-9 | Weight sharing as a violation of locality and its two repairs (Millidge et al., 2022, Appendix A; Pogodin et al., 2021); unit-wide multiplicative factors (Turrigiano et al., 1998; Salinas & Thier, 2000) | Footnote `sharedgain` at §3.4, and again in §5.2.4 | §2.3, after weight transport, for weight sharing; §2.4's last bullet, beside three-factor rules, for the multiplicative factors | In §3.4: which repair is the analogue of one gain per utility unit, that the transfer is untested, that the factors do not supply the rule of Eq. (20) |
+
+**B. Declared in the background by name, and stated only on the point.**
+
+| | Literature | Where it is now | Proposed place | What stays |
+|---|---|---|---|---|
+| BL-10 | The symmetry problem. §1.6 item 1 names it (Fox & Katzir, 2011; Breheny et al., 2018) and does not say what it is | Stated in §5.2.6 (Katzir, 2007, pp. 672–674) | §1.6 item 1 | The four replies of §5.2.6 |
+| BL-11 | Levinson's (2000) defaults. §1.6 item 4 has one clause, "defaults that spare recomputation" | §5.2.1 adds that a default is keyed to an alternative set at the utterance and is defeasible | §1.6 item 4, one sentence | The comparison with the learned gain |
+| BL-12 | Bogacz (2017): six facts that §3 and §6.2 cite by "cf." and that §2.2 does not state. (i) The weights between levels are a free matrix, each entry with its own Hebbian product (Eq. 56); §2.2 step 9 says the vector form "is not needed here", and §3.3 needs it. (ii) Parameters are updated after each observation and need not converge (§2.4). (iii) Error nodes are assumed fast (§§5.1, 6). (iv) \(v_p\) is a weight on a tonically active unit (§§2.3–2.4, Eq. 19). (v) The optimum of the linear example (§2.5, Eq. 25). (vi) The interneuron of §5 removes a matrix inverse (Eqs. 59–63) | Footnotes `converge`, `timescale`, `ell0`, `relay`; §§3.3, 6.2 | §2.2, steps 5, 6, 7, 9 and 10 | Every comparison with the architecture: under R2-1 the divergence is §3's. The footnotes shorten to "cf. §2.2, step n" |
+
+**C. Relied on with no citation in the text.**
+
+| | Literature | Where it is now | Proposed place |
+|---|---|---|---|
+| BL-13 | Cost. §6.3 opens with "Neo-Gricean pragmatics, Relevance Theory, and RSA all assign a role to cost" and closes on "bounded optimality and resource-rational analysis"; §6.4 returns to resource-rational analysis. Neither cites a source or points back. §1.6 item 4 and §1.2 hold part of it (Horn, 1984; Levinson, 2000; Sperber & Wilson, 1995; Lieder & Griffiths, 2020; \(C(u)\) in \(S_1\)). The reference list holds the rest uncited: Russell & Subramanian (1995), Griffiths et al. (2015), Rosen (1985), Abramsky et al. (2026), Kauffman (2005), Hofstadter (1979), Turing (1936), Wolpert (2008). `sections_3-6.md` cited them in the passages that became §§6.3–6.4; the consolidation kept the entries and dropped the citations | §1.6 item 4 gains bounded optimality and names what each theory counts as cost; §§6.3–6.4 point to it. Whether the eight entries are cited again or dropped is Q120 |
+| BL-14 | The basis of a mode. §3.6 says that as a density in \(s\) the mode "would move by the logit map's Jacobian", and §3.2 that "log-odds is the standard coordinate for a proportion"; neither cites. The notebook grounds the first in MacKay (1998, pp. 77, 79). Under Entry 10 the ground and its citation belong to the paper | §2.2, the bullet on the delta and the Laplace approximation: the mode an approximation keeps depends on the basis in which the density is written. §3.2's sentence needs a source or is cut |
+| BL-15 | §6.5: "multidimensional semantics with sharp lexical boundaries" (nbtc 3 §9.3). §1.7's table has no row for multidimensional predicates, and neither the outline nor the notebook cites a source for them | §1.7, if a source is supplied; otherwise the limitation stands as a statement about the architecture alone |
+
+**D. Checked and left where they are.**
+
+- The "cf. Bogacz" footnotes of §3 state divergences, which are §3's (R2-1). Only the source's side moves (BL-12).
+- Givant and Halmos (2009) on duality, §5.1.2: a mathematical instrument used at the point; the book is introduced in §1.4.
+- §5.2.7 beside Katzir: a comparison. Katzir's construction is declared in §1.6 item 1 with the same pages.
+- Kennedy and McNally (2005) at p. 354 in §3.2 and p. 351 in §5.1.1: both declared in §1.7's table.
+- Ronai and Xiang (2024) in §5.2.1: declared in §1.6 item 3, in the same words. §5.2.1 can cut its copy to the pointer it already carries.
+- Degen et al. (2015) in §4.1.1, Whittington and Bogacz (2017) in §3.1, RSA and wonky-world RSA in §§3.2 and 4.1.1, and Xiang et al.'s semantic convention in §§4.2.1 and 6.1: each declared in §§1.2, 1.3, 1.7 or 2.3.
+- §5.1.1's identities of a scale, §5.1.2's two reversals and §5.2.3's *Mary came*: the paper's own analysis, with no source to declare. *Mary came* varies where negation falls, as focus alternatives do (Rooth, 1985, 1992; §1.6 item 3); a "cf. §1.6" would mark the relation.
+
+**Outside the review's scope, noted.** §§1.1 and 1.2 carry no citation in their bullets, though the list
+holds their sources uncited (Chierchia, 2017; Franke, 2011; Goodman & Stuhlmüller, 2013). Bogacz and Gurney
+(2007) and Lewis and Bastiaansen (2015) are likewise listed and cited nowhere; `background_sections.md`
+cited them in what became §2.4.
+
+**Effect on length.** The passages that move come to about 1,300 words, of which 700 are five footnotes
+of §§3.4 and 5. About 370 go to §§2.3–2.4 and the rest to §§1.6, 1.7 and 2.5. §1.7 is 622 words and would
+receive BL-1 to BL-7. Section 1 is already 5,234 words against a target of 3,400.
+
+**Questions.**
+
+- **Q118.** Does Vickers's account belong in the background (BL-7)? Affirmability is the paper's notion and
+  Vickers a comparison (R2-110). The background would report Vickers and supervaluation as two accounts of
+  borderline cases and apply neither. The agent recommends moving it, since §5.1.4 otherwise introduces two
+  works and a comparison between them in the middle of its own argument.
+- **Q119.** Where do BL-1 and BL-4 to BL-7 go? In §1.7 under unnumbered sub-headings, as §1.3 has (the
+  agent's recommendation: no pointer changes, and nothing refers to §1.8), or in a new subsection before the
+  synthesis.
+- **Q120.** The eight uncited entries behind §6.3 (BL-13): cite them again in §6.3, or drop them from the
+  list?
+- **Q121.** How much of Xiang et al.'s design moves (BL-3)? The agent recommends the experiments, the
+  items, the image types, the antonym design and the two models to §1.7, and their caveats on the prior to
+  §2.5; the linking hypotheses and the fitting procedure stay in §4.2.1, where the method is contrasted.
