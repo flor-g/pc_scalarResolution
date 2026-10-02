@@ -1153,7 +1153,7 @@ Russell, S., & Subramanian, D. (1995). Provably bounded-optimal agents. *Journal
 Salinas, E., & Thier, P. (2000). Gain modulation: A major computational principle of the central nervous system. *Neuron, 27*(1), 15-21. https://doi.org/10.1016/S0896-6273(00)00004-0
  
 Sassoon, G. W. (2010). Measurement theory in linguistics. *Synthese, 174*(1), 151-180. https://doi.org/10.1007/s11229-009-9687-5
-
+ 
 Sassoon, G. W. (2013). A typology of multidimensional adjectives. *Journal of Semantics, 30*(3), 335-380. https://doi.org/10.1093/jos/ffs012
  
 Sauerland, U. (2004). Scalar implicatures in complex sentences. *Linguistics and Philosophy, 27*(3), 367-391. https://doi.org/10.1023/B:LING.0000023378.71748.db

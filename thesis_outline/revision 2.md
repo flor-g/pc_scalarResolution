@@ -1542,6 +1542,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-154 | 2026-10-02 | The user: "Before you apply, list Franke(2016) which we dropped earlier for the elicitation point as an open task. We want to look more closely at what he claimed and see if we want to incorporate the claim into section 2." Task BL-20 opened. "Before you apply" is taken as the word to apply: the seventy-two edits of §§18.2–18.3 are applied to `integrated_outline.md` at fb3c3a2, with the table of word allocation re-derived (Section 1's target rises from 3,400 to 4,280 words) | §18.4 |
 | R2-155 | 2026-10-02 | The user asks for the agent's view on whether BL-14 and BL-15 need citations. The agent's view: neither needs a citation for the argument it makes. One clause of §3.2 is not an argument but an appeal to practice, unsupported and at odds with the one held source, and should be reworded; §6.5 uses an undefined term and should say what it means. Four edits proposed in §18.5, two of them optional; nothing is applied (Q125) | §18.5 |
 | R2-156 | 2026-10-02 | The user: "BL-14a, BL-14-b are approved. c is not needed. Can you survey the literature to see if there is anything relevant to BL-15a?" Q125 closed: BL-14a and BL-14b applied at 1624c90, BL-14c dropped. The survey finds an established literature on multidimensional adjectives (Sassoon, 2013; D'Ambrosio & Hedden, 2024) and one on conceptual spaces (Gärdenfors, 2000; Douven et al., 2013); none of it is held, and each claim is from an abstract. BL-15a is redrafted; two leads beyond it are listed as BL-21 and BL-22 (Q126) | §18.6 |
+| R2-157 | 2026-10-02 | The user: "BL-15a's discussion should be a footnote. For the text, just revise the stated limit so that it's not too wide. BL-21 and BL-22 are not needed." Q126 closed: §6.5 states the narrowed limit in one sentence and the discussion is footnote `multidim`, applied at bb56811; Sassoon (2013) enters the reference list and carries [verify]. BL-21 and BL-22 are closed, not pursued | §18.7 |
 
 ---
 
@@ -10561,3 +10562,34 @@ properties and concepts) for BL-22.
 
 **Question (Q126).** Is BL-15a applied as redrafted, with the mark; applied in its form without a source;
 or held until Sassoon (2013) is read?
+
+### 18.7 BL-15a applied as a sentence and a footnote; BL-21 and BL-22 closed (the user, 2026-10-02)
+
+> BL-15a's discussion should be a footnote. For the text, just revise the stated limit so that it's not too wide. BL-21 and BL-22 are not needed.
+
+**Rulings (R2-157).**
+
+- **Q126, closed.** The text of §6.5 states only the narrowed limit. The discussion of §18.6 is a footnote.
+- **BL-21 and BL-22 are closed** and not pursued. No source is wanted for them.
+
+**Applied** to `integrated_outline.md` at commit bb56811.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-15a | §6.5, architectural limits | - The architecture is not compatible with multidimensional semantics with sharp lexical boundaries in its current form (nbtc 3 §9.3). | - In its current form the architecture does not reach predicates that are both sharply bounded and multidimensional in the sense that their dimensions must be inferred jointly (nbtc 3 §9.3).[^multidim] |
+| BL-15b | Section 6, a new footnote after `selfref` | *(none)* | [^multidim]: A multidimensional adjective is one whose application depends on several dimensions at once, as *healthy* depends on blood pressure and cholesterol (Sassoon, 2013) **[verify]**. If the dimensions are inferred jointly, the derivations carry over, but a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that would avoid that cost cannot represent sharp lexical exclusions (nbtc 3 §9.3). A factored treatment, in which each dimension keeps its own scale and a quantifier binds the dimensions, as in Sassoon's typology, is not examined. |
+| BL-15c | Reference list, after Sassoon (2010) | *(none)* | Sassoon, G. W. (2013). A typology of multidimensional adjectives. *Journal of Semantics, 30*(3), 335-380. https://doi.org/10.1093/jos/ffs012 |
+
+**The agent's choice, open to the user.** The footnote keeps the citation of Sassoon (2013), since the
+definition and the factored treatment are hers and the footnote would otherwise assert them unsourced. The
+record is confirmed in Crossref; the claim is from the abstract alone, so the mark stands until the paper
+is supplied. If the user would rather have no citation, the footnote's first sentence becomes "A
+multidimensional predicate is one whose application depends on several scales at once", its last loses
+"as in Sassoon's typology", and the entry leaves the list.
+
+**Checks.** Twenty footnotes, each defined and used once. Eight **[verify]** marks: the seven of §18.3 and
+this one. The table of word allocation is re-derived: Section 6 goes from 2,773 to 2,869 words and the
+outline to 32,497.
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-18 (*contrary* and
+*contradictory*). BL-19 (four entries cited nowhere). BL-20 (Franke et al., 2016). The eight marks.
