@@ -1545,6 +1545,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-157 | 2026-10-02 | The user: "BL-15a's discussion should be a footnote. For the text, just revise the stated limit so that it's not too wide. BL-21 and BL-22 are not needed." Q126 closed: §6.5 states the narrowed limit in one sentence and the discussion is footnote `multidim`, applied at bb56811; Sassoon (2013) enters the reference list and carries [verify]. BL-21 and BL-22 are closed, not pursued | §18.7 |
 | R2-158 | 2026-10-02 | The user asks for more on BL-18. The term *contraries* is used three times in the outline and never defined, beside two other vocabularies for the same distinction. A held source defines both terms and presents the square: Levinson (2000, pp. 64–70), who also reports the unlexicalized O corner across quantifiers, modals and connectives. Five edits proposed in §18.8; nothing is applied (Q127) | §18.8 |
 | R2-159 | 2026-10-02 | The user: "Q127: all approved. Then look at the undeclared change of vocab starting from 4.2.1 and see if the language should be aligned or that there are better reasons for keeping the current switch." BL-18a to BL-18e applied at a8f1587. The agent's finding on the vocabulary: keep both, and declare the correspondence once. The set vocabulary is the architecture's own and is neutral between the two candidates of §5.1, which the logical one is not. Three edits proposed in §18.9; nothing further is applied (Q128) | §18.9 |
+| R2-160 | 2026-10-02 | The user: "Approved, but V-3 should be a footnote." Q128 closed: V-1 and V-2 applied to §4.2.1 as proposed, V-3 as footnote `regions` on Conjecture III (§5.3.3), at 08aa35e | §18.10 |
 
 ---
 
@@ -10726,3 +10727,22 @@ name, so the two are not confused. "Contradictory" in §1.4.1 means self-contrad
 §1.7.2 and is left.
 
 **Question (Q128).** Are V-1 to V-3 applied?
+
+### 18.10 V-1 to V-3 applied, V-3 as a footnote (the user, 2026-10-02)
+
+> Approved, but V-3 should be a footnote.
+
+**Ruling (R2-160).** Q128 is closed. Applied to `integrated_outline.md` at commit 08aa35e.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| V-1 | §4.2.1, the antonym relation | and every degree falls in exactly one of the two. Read at the five positions of R1, | and every degree falls in exactly one of the two. The two regions are complementary; in the terms of §1.7.2 the pair are contradictories, as *all* and *not all* are. Read at the five positions of R1, |
+| V-2 | §4.2.1, the antonym relation | so for that pair the architecture predicts contraries (§1.7.2): a sum of 1 at the two ends and 0 between | so for that pair the architecture predicts contraries, as *all* and *no* are: a sum of 1 at the two ends and 0 between |
+| V-3a | §5.3.3, Conjecture III | (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3). | (§3.4), not on antonymy. The literature on such pairs is divided (§1.7.3).[^regions] |
+| V-3b | Section 5, a new footnote before `countmeasure` | [^countmeasure]: | [^regions]: The conjecture is stated of truth regions and does not call the pair contraries: contraries can both be false (§1.7.2), and whether a degree that neither adjective is true of is one of which both are false, or one of which neither can be affirmed, is where the two candidates of §5.1 differ. ⏎⏎ [^countmeasure]: |
+
+**Checks.** Twenty-one footnotes, each defined and used once. The table of word allocation is re-derived:
+Section 4 is 7,781 words, Section 5 is 6,025, and the outline 32,741.
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-19 (four entries cited
+nowhere). BL-20 (Franke et al., 2016). The eight **[verify]** marks.
