@@ -1551,6 +1551,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-163 | 2026-10-02 | The user: "Q132: approved. Q130: the basal point was about normalization, not about sum. Why is global sum pointed back to it?" Q132 closed: BL-19a′, BL-19a″, IG-1′ and IG-3 applied at 31d06a1. On Q130 the user is right: BL-19c put the pointer on the word "sum". BL-19c is withdrawn and replaced by BL-19c′, which puts it on §3.6's "normalization"; Q130 stays open | §18.13 |
 | R2-164 | 2026-10-02 | The user agrees with BL-19c′ "mostly" and clarifies: "our delta read-out is not local either given without our the neighbour max conjecture". The outline agrees in substance and never says "not local" of the mode; with BL-19c′ the word would stand on \(q\)'s side alone. Two clarifications proposed (CL-1, CL-2); nothing is applied (Q130) | §18.14 |
 | R2-165 | 2026-10-02 | The user: "Say 'Neither operation is local without qualifications'. Q130 is approved." Q130 closed: BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 (in the user's wording) applied and Franke (2011) removed from the list, at d227c68. BL-19 is closed. Nine [verify] marks stand | §18.15 |
+| R2-166 | 2026-10-02 | The user: "Now can you tell me more about Franke(2016)?" BL-20 examined: the paper read in full in the authors' open copy. Its claim is that three kinds of response are compatible with one latent belief given a link function for each task, not that the responses agree. Three edits to §2.5 proposed (FR-1 to FR-3) and one question for §4.2.1 raised (FR-4); nothing applied (Q133, Q134, Q135) | §18.16 |
 
 ---
 
@@ -11058,3 +11059,126 @@ cited again; Chierchia (2017) is cited in §§1.1 and 1.4.1 (§18.13); Franke (2
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-20 (Franke et al.,
 2016). The nine marks.
+
+### 18.16 Franke et al. (2016) read; what it claims and where it could enter §2.5 (the user, 2026-10-02)
+
+> Now can you tell me more about Franke(2016)?
+
+**Finding (R2-166).** Nothing is applied. BL-20 stays open until the user rules.
+
+**Source.** Franke, Dablander, Schöller, Bennett, Degen, Tessler, Kao and Goodman (2016), "What does the
+crowd believe? A hierarchical approach to estimating subjective beliefs from empirical data", *Proceedings
+of the 38th Annual Conference of the Cognitive Science Society*, pp. 2669–2674. Read in full, text and
+figures, in the authors' open copy (michael-franke.github.io, six pages, unnumbered). The fetching tool
+kept that copy in the session's cache; it is not in `agent/literature/`. Pages below are pages of that
+copy, 1 to 6. If the proceedings' layout is the same they are pp. 2669 to 2674 in order; that is not
+checked.
+
+**What the paper does.**
+- *Question (pp. 1–2).* Bayesian models of language use and reasoning take a measured prior as an input.
+  A common measure is the binned histogram: a participant rates each of fifteen bins on a slider, the
+  ratings are normalized per participant and averaged. The paper asks whether that average approximates a
+  central tendency of the participants' individual beliefs, and whether it is consistent with their
+  behaviour in other tasks.
+- *Design (pp. 2–3).* Twenty participants, eight items, three tasks, every participant doing every task on
+  every item. Binned histogram: fifteen sliders. Give-a-number: one number chosen on a slider. Paired
+  comparison: which of two bins is more likely, for five pairs of bins. One item is the marbles item of
+  Degen et al. (2015), with fourteen marbles.
+- *Model (pp. 3–4).* Each participant has one belief per item, a distribution over the fifteen bins. The
+  individual beliefs are scattered around a population-level belief (a Dirichlet distribution with one
+  concentration parameter). Each task has its own link function from the individual belief to the
+  response: a noisy logit transform for the sliders, a soft maximum of the belief for the single number,
+  and for the paired comparison a soft preference for the bin nearer the belief's mode. Five free
+  parameters in all, fitted jointly to the three sets of data.
+- *Results (p. 4).* The inferred population belief is closely approximated by the mean slider rating. The
+  individual beliefs vary amply between participants. The soft-maximum parameter is large (posterior mean
+  27.4), which the authors read as a strong tendency to give the modal value as the single number.
+- *Where the raw responses differ (pp. 3–4).* Single numbers show a pull to round values. In the paired
+  comparison of the marbles item, three bins that the sliders rate about equally are not chosen equally:
+  almost every participant picks the higher one. A link function on the difference between the two bins'
+  probabilities "blatantly fails to capture the relevant regularities" (p. 4); the authors replace it by
+  distance from the mode.
+- *Where the model misfits (pp. 5–6).* The slider data are predicted closely. Some give-a-number data are
+  not. One paired comparison is predicted wrongly: whether none or one of the marbles sank. The authors
+  suggest that participants take all marbles to behave alike (they cite Degen et al., 2015). At the level
+  of individuals the model fails for the two participants who put all their mass on the last bin of the
+  marbles item, because the population-level prior shrinks extreme beliefs.
+- *Conclusion (p. 6).* Mean slider ratings are consistent with the other two measures. The statement is
+  hedged and conditional: the authors say it is not implausible that latent beliefs generated the three
+  sets of data roughly as the link functions assume, and that, if so, the mean slider rating is a
+  practical and reliable approximation of the population's belief. They name as not modelled any
+  individual differences in the link functions.
+- *Read from Fig. 1a, not printed in the text.* On the marbles item the single numbers pile on the last
+  bin (all sank), at roughly three quarters of the responses, where the mean slider rating of that bin is
+  roughly a fifth. The two figures are read from the plot and are approximate.
+
+**What the claim is, and how strong.**
+- It is a claim of compatibility under a model: three kinds of response can be generated from one belief
+  per participant, given a link function for each task. It is not a claim that the three responses agree.
+  They do not: the paper itself reports the differences listed above.
+- One of the three link functions was chosen after the natural one failed. No alternative with more than
+  one belief is fitted, so the paper does not test one latent belief against several.
+- The sample is twenty participants and eight items.
+- The paper says nothing on whether the measured belief is the prior a listener uses in interpretation.
+  It takes that for granted as the use to which the measure is put (p. 1).
+- So R2-140 was right that the paper cannot be cited for "an elicited prior varies with the method that
+  elicits it". Nor can it be cited for the opposite, that the method does not matter.
+
+**How it bears on this paper.**
+1. *§2.5, first entry.* The outline says an elicited response is "filtered through a decision and response
+   process". The paper is a worked instance: a response is a belief passed through a link function that
+   depends on the task. It can be cited there.
+2. *§2.5, second entry.* That entry now reports evidence on one side only, and says that "the prior
+   elicited for one set of items varies with the task that elicits it (§1.3)". The paper supplies the
+   other reading of such a difference: two tasks can give different responses from one belief. Both
+   statements hold together. The *elicited prior*, the pooled responses that a model is given, varies with
+   the task; a latent belief behind it need not.
+3. *The two priors this paper deals with are both of the single-response kind.* Degen et al.'s prior is
+   pooled from one number per participant (§1.3.2). Xiang et al.'s is pooled from one chosen image per
+   participant, and they liken their task to the give-a-number task and lean on this paper for it (their
+   pp. 19–20; §18.4). On this paper's own analysis the single number tends to the belief's mode, is pulled
+   to salient values, and is predicted less closely by its model than the slider ratings are; the measure
+   it recommends is the slider histogram. On the marbles item the single numbers put several times more on the all-state than
+   the sliders do. §1.3.2's computation found the same direction on Degen et al.'s own items: the
+   single-number task puts more on the all-state than the four-step task.
+4. *Individual and population.* The paper separates each participant's belief from the population's and
+   reports ample variation between participants. §2.5 and §4.2.1 now rest the caveat "a spread of
+   individual choices rather than any listener's prior" on Xiang et al.'s own remark; this paper is a
+   second source for the distinction, and it models it.
+5. *A question it raises for §4.2.1 (not background).* Stipulation (b) compares Experiment 3's
+   proportions, which are pooled single choices, with the settled belief's *mass* in the five cells. On
+   this paper's link function a single choice tends to the mode, so pooled single choices would be a
+   spread of individual modes and not the mass of any one belief. §3.6 has both read-outs, the mode and
+   the normalized mass. The architecture models one listener, so it has no spread of modes to compare;
+   the consequence is that (b) carries one more assumption than it states, that a participant's choice is
+   drawn in proportion to the belief's mass.
+6. *Form.* One belief read through several task-specific response functions has the same form as this
+   paper's one quantity with two read-outs (§3.6; §18.12). The paper's belief is a listener's prior, not a
+   settled posterior, and it is no source for the conjecture. It is noted, not proposed for the text.
+
+**Proposed, not applied.** Entry 8 holds: §2.5 reports what the paper says; the consequence for §4.2.1 is
+this paper's own and stays there.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| FR-1 | §2.5, first entry | An elicited response reports the state of inference at the time of response, filtered through a decision and response process, and not its trajectory. | An elicited response reports the state of inference at the time of response, filtered through a decision and response process, and not its trajectory. For the elicitation of a prior, Franke et al. (2016) model that process as a link function from a latent belief to the response, with a different function for each task. |
+| FR-2 | §2.5, second entry | and the prior elicited for one set of items varies with the task that elicits it (§1.3). | and the prior elicited for one set of items varies with the task that elicits it (§1.3). A difference between tasks need not be a difference between beliefs: Franke et al. (2016) model slider ratings over bins, a single number, and choices between two bins as responses to one belief per participant, and conclude that the three measures are consistent. Their conclusion is conditional on the link functions. A single number tends to the mode of the belief, and it is the mean slider rating that they find to approximate the population's belief. |
+| FR-3 | §2.5, second entry, Xiang et al. | Xiang et al. (2022, §2.1.2) raise the doubt about their own elicited prior: the prompt was unnatural, an aggregate of single choices may not correspond to any individual's prior, and a slider task on the same image sets gave largely uniform priors. | Xiang et al. (2022, §2.1.2) raise the doubt about their own elicited prior, which is pooled from single choices and which they liken to Franke et al.'s single-number task: the prompt was unnatural, an aggregate of single choices may not correspond to any individual's prior, and a slider task on the same image sets gave largely uniform priors. |
+| FR-4 | §4.2.1, stipulation (b) | *(no text proposed)* | A clause stating that comparing pooled single choices with the belief's mass assumes a choice drawn in proportion to that mass (cf. §2.5). To be drafted if the user wants it. |
+
+The reference entry, to be added with FR-1 to FR-3: Franke, M., Dablander, F., Schöller, A., Bennett, E.,
+Degen, J., Tessler, M. H., Kao, J., & Goodman, N. D. (2016). What does the crowd believe? A hierarchical
+approach to estimating subjective beliefs from empirical data. In *Proceedings of the 38th Annual
+Conference of the Cognitive Science Society* (pp. 2669–2674). Cognitive Science Society. The record was
+confirmed at §17.56; the editors' names are not checked and are left out.
+
+**Questions.**
+- **Q133.** Are FR-1, FR-2 and FR-3 applied to §2.5? FR-2 adds about seventy words to the running text;
+  its last two sentences could be a footnote.
+- **Q134.** Is FR-4 wanted, and if so as a clause of stipulation (b) or as a footnote?
+- **Q135.** May the authors' copy (169 KB, from michael-franke.github.io) be saved to `agent/literature/`
+  so that the citation is taken from a held file, or will the user supply a copy? Until one is held, the
+  citation would carry **[verify]**.
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). BL-20 (this section;
+Q133 to Q135). The nine marks.
