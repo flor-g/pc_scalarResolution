@@ -1538,6 +1538,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-150 | 2026-10-02 | The user: "Grice is added. Now check it. S9 and S13 are approved. Double check your S2 addition. If it is correct, then apply it." Grice (1975) read in full: S15 keeps its Gricean clause with p. 44, and S18 is added (N16). S2 checked and correct. Asked which edits to apply, the user chose all. Q117 closed: S1–S18 applied to `main.ipynb` at 74ba898, the outline's six at 3d16f25 | §17.69 |
 | R2-151 | 2026-10-02 | The user opens a new task: review §§3–6 for background literature that is introduced on the point and should be declared in the background sections. A review, not an edit: fifteen findings (BL-1 to BL-15) in three groups, with what was checked and left; nothing is applied (Q118–Q121) | §18.1 |
 | R2-152 | 2026-10-02 | The user rules on §18.1. Q118: Vickers's account goes to the background with supervaluation, in a new subsection after §1.7. Q119: §1.7 is divided into subsections, and so are §1.3 (three, by its sub-headings), §1.4 and §1.5 (two: the first four entries, and the rest). Q121 approved. BL-10 to BL-15 are to be addressed; BL-14 and BL-15 are tasks to look into, since they may need no citation. §§1.1–1.2 need citations (open task). §1.1 is to be reworked for the widened explanandum, with a §1.0 if needed. Section 1's word budget may be raised. Q120 is asked to be explained. Fifty-three edits are specified in §18.2; nothing is applied (Q120, Q122–Q124) | §18.2 |
+| R2-153 | 2026-10-02 | The user: "Q120: restore. Q122: approved. Q123: approved. Q124: approved." The division of §1.4 and the placing of atomicity in §1.8 stand as specified. BL-13 (the citations of §§6.3–6.4 restored, seven of them marked [verify] until their sources are supplied), BL-16 (citations for §§1.1–1.2) and BL-17 (a new §1.0, §1.1 retitled and reworked) are specified as nineteen further edits in §18.3. Seventy-two edits now stand specified; nothing is applied | §18.3 |
 
 ---
 
@@ -10233,3 +10234,125 @@ addresses two further patterns, the gap between antonyms and the unlexicalized O
 - **Q122.** Is §1.4 divided as proposed, in four?
 - **Q123.** Does atomicity sit in §1.8 with supervaluation, or in §1.7?
 - **Q124.** Is the plan for §1.0 and §1.1 the one to draft?
+
+### 18.3 Q120 and Q122–Q124 ruled; §1.0, §1.1, §1.2 and the cost citations specified (the user, 2026-10-02)
+
+> Q120: restore.
+> Q122: approved.
+> Q123: approved.
+> Q124: approved.
+
+**Rulings (R2-153).**
+
+- **Q120, closed: restore.** §§6.3–6.4 regain their citations and the footnote approved on 2026-09-24, and
+  §1.6 item 4 declares bounded optimality and resource-rational analysis (BL-13, below).
+- **Q122, closed.** §1.4 is divided in four, as §18.2 specifies.
+- **Q123, closed.** Atomicity sits in §1.8, after supervaluation.
+- **Q124, closed.** A new §1.0, "The explananda", and §1.1 retitled "Scalar implicature" (BL-17, below).
+  BL-16, the citations of §§1.1–1.2, is specified with it.
+
+No ruling says to apply. The seventy-two edits of §§18.2–18.3 wait for the user's word (task BL-A).
+
+**BL-13, how the restoration differs from the wording of 2026-09-24.**
+
+- *The lead keeps its sources, less one.* Frank and Goodman (2012) is not cited for cost: the paper has no
+  cost term (read in the held copy). RSA's cost is cited to Goodman and Frank (2016, p. 822, Box 1).
+- *One sentence returns with its citation.* The outline has no sentence that Kauffman (2005) could attach
+  to, so the sentence on the cross-trial proxy reaching the fixed point as an eigenform is restored
+  (BL-13e).
+- *The footnote* is the approved one with the dashes replaced by commas and "Appendix G" by "nb appdx. G".
+  The notebook has Eq. (G2).
+- *Marks.* Seven citations carry **[verify]** at their first occurrence: Russell and Subramanian (1995),
+  Griffiths et al. (2015), Rosen (1985), Kauffman (2005), Turing (1936), Wolpert (2008) and Hofstadter
+  (1979). None was read against its text, and none is held. Abramsky et al. (2026) carries no mark: the
+  agent read it on 2026-09-24 from the user's reading list (`agent/history.md`), though the file is not in
+  `agent/literature/`, and no page is cited.
+
+**BL-16 and BL-17, the sources read.** Every citation added to §§1.1–1.2 is from a held copy:
+
+| Claim | Source and place |
+|---|---|
+| The implicature is a default that contextual assumptions defeat | Levinson (2000, p. 16, his (3b); p. 42) |
+| Explicit and implicit cancellation | Geurts (2010, p. 19), reporting Grice |
+| The maxim of Quantity | Grice (1975, pp. 45–46) |
+| The derivation for *some* and *all* | Katzir (2007, p. 672) |
+| The weak inference first, the strong by a further step | Sauerland (2004, pp. 383, 388); Chierchia et al. (2012, p. 2300), who name it the epistemic step after Sauerland and say it "does not follow from Gricean maxims and logic alone" |
+| Implicature derived within grammar, by exhaustification | Chierchia et al. (2012, pp. 2297, 2300) |
+| Gazdar against multiplying lexical ambiguities | Chierchia et al. (2012, p. 2309), as reporting work; Gazdar (1979) is not held |
+| A pragmatic account preferred where it covers the same facts | Geurts (2010, p. 16), on Grice's Modified Occam's Razor |
+| RSA's equations | Goodman and Frank (2016, pp. 819–820, their Eqs. 1–4); the cost term is their Box 1 (p. 822) |
+| The reasoning that lowers the stronger state | Goodman and Frank (2016, pp. 820–821, a reference game; pp. 823–824, *some*) |
+| Reference games | Frank and Goodman (2012) |
+| Tasks that vary the speaker's knowledge | Goodman and Stuhlmüller (2013), as reported by Goodman and Frank (2016, pp. 823–824); not held |
+
+Chierchia (2017) and Franke (2011), which `background_sections.md` cited here, are not used: neither is
+held, and the held sources cover the claims. Their entries, and Goodman and Stuhlmüller's (cited at second
+hand), stay in the list; whether the first two are dropped is the user's to say (task BL-19 takes them in).
+
+**BL-17, what changes beyond citations.**
+
+- §1.0 is new: the four patterns, which sections evaluate or conjecture on them, the explananda as graded,
+  and a map of Section 1.
+- §1.1's entry "Define the paper's explanandum as graded", which speaks of belief mass, is deleted; §1.0
+  restates it for all four patterns without naming a read-out.
+- §1.1's entry on the evaluation criteria shrinks to a pointer (Entry 8). Its last sentence, that meeting a
+  criterion does not establish the mechanism or the trajectory, is said nowhere else, so it moves to §4.1.2
+  (BL-17d).
+- §1.1's "ignorance inference" and "scalar inference" become the weak (primary) and strong (secondary)
+  inferences, the sources' terms. The weak inference is said to be compatible with ignorance; it is not
+  itself an inference of ignorance.
+
+**The edits.** Nineteen, validated with the fifty-three of §18.2 as one sequence of seventy-two against the
+outline at 3d16f25. With all of them, Section 1 goes from 5,242 to 6,921 words, Section 2 from 2,798 to
+3,341, Section 3 from 4,761 to 4,721, Section 4 from 7,908 to 7,754, Section 5 from 6,637 to 5,968 and
+Section 6 from 2,605 to 2,771; the outline from 30,779 to 32,304.
+
+**BL-17 and BL-16: §1.0, §1.1 and §1.2.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-17a | new §1.0; §1.1 retitled | ## 1.1 Scalar implicature and the target explanandum | ## 1.0 The explananda ⏎⏎ - State what Section 1 reports. The object is scalar resolution, the selection of a value on a scale (§0). Four patterns of it are established or disputed in the literature: ⏎   1. **The implicature of *some*.** *Some* is resolved outside the region of *all* (§1.1), and the resolution depends on the listener's prior less than a Bayesian baseline predicts (§1.3.1). ⏎   2. **Endpoint-oriented thresholds.** The thresholds of absolute gradable adjectives lie at or near an endpoint of their scale, and such adjectives are interpreted towards it (§§1.7.3–1.7.4). ⏎   3. **Degrees that neither antonym is true of.** Whether a pair of antonymous absolute adjectives divides its scale without remainder is disputed (§1.7.3). ⏎   4. **The unlexicalized O corner.** Of the four corners of the square of opposition, *not all* has no single word (§1.7.2). ⏎ - The first two patterns are evaluated in §4.1 and §4.2. The third arises in §4.2's data and, with the fourth, is the subject of conjectures in §5. ⏎ - Define the explananda as graded. The evaluations ask where on the scale a belief settles and whether it has moved, not whether a reading is present or absent (see §§4.1.2 and 4.2.0). ⏎ - The rest of Section 1 reports what the literature holds about what computes these patterns: the probabilistic account and its liabilities (§§1.2–1.3), the grammatical account (§1.4), the classification that divides the two (§1.5), the alternatives both use (§1.6), the scales over which the patterns are stated (§1.7), and the status of a statement that is not false (§1.8). ⏎⏎ ## 1.1 Scalar implicature |
+| BL-16a | §1.1, first entry | - The inference from *some \(P\)* to *not all \(P\)* is systematic but defeasible. It should not be | - The inference from *some \(P\)* to *not all \(P\)* is systematic but defeasible (Levinson, 2000, pp. 16, 42): it can be cancelled explicitly, by a rider, or implicitly, by the context (Geurts, 2010, p. 19, after Grice). It should not be |
+| BL-16b | §1.1, the Gricean account | the listener may infer that *all* is not assertable. | the listener may infer that *all* is not assertable (Grice, 1975, pp. 45–46, for the maxim of Quantity; Katzir, 2007, p. 672, for the derivation with *some*). |
+| BL-16c | §1.1, the two inferences | - Distinguish the ignorance inference, in which the speaker does not know that all, from the scalar inference, in which the speaker believes that not all. Grammatical accounts treat the latter as exhaustification rather than ordinary mind-reading. | - Distinguish the two inferences this account yields. The reasoning by itself gives the weak, or primary, inference that the speaker does not believe that all, which is compatible with the speaker's ignorance. The strong, or secondary, inference that the speaker believes that not all needs a further step, the epistemic step, which the maxims do not supply (Sauerland, 2004, pp. 383, 388; Chierchia et al., 2012, p. 2300). Grammatical accounts derive the strong inference by exhaustification and not by reasoning about the speaker (Chierchia et al., 2012, pp. 2297, 2300; §1.4). |
+| BL-17b | §1.1, the entry that defines the explanandum (moved to §1.0) | - Define the paper's explanandum as graded. The evaluation asks where belief mass settles relative to the *all* region and whether it moved away from that region. | *(deleted)* |
+| BL-17c | §1.1, the entry on the evaluation criteria | - Explain the evaluation criteria (see §4.1.2; nbtc 4, Parts C and D). Each read-out has a position criterion and a shift criterion. The mode position criterion, the headline, tests for implicature; the mode shift criterion tests for the signature of strengthening. The mass position and mass shift criteria are stated on the normalized read-out, for comparison with RSA. Meeting a criterion does not by itself establish the mechanism or the trajectory by which the implicature was reached. | - How the paper tests for the implicature, and for strengthening as a mechanism that would produce it, is stated in §4.1.2 (nbtc 4, Parts C and D). |
+| BL-17d | §4.1.2, the entry on the conjunctions | and a downward mass shift can leave *all* the most probable single state. | and a downward mass shift can leave *all* the most probable single state. Meeting a criterion does not by itself establish the mechanism or the trajectory by which the implicature was reached. |
+| BL-16d | §1.1, the lexical alternative | - Address the lexical alternative. A default meaning of *some but not all* is inadequate because cancellation and embedded readings require a mechanism that preserves the weak meaning and determines where enrichment applies. | - Address the lexical alternative, on which *some* is ambiguous and means *some but not all* on one of its readings. Gazdar argued that multiplying lexical ambiguities misses a generalization (as reported by Chierchia et al., 2012, p. 2309), and where a pragmatic account covers the same facts it is preferred, since it derives from general principles what a lexical account stipulates (Geurts, 2010, p. 16, on Grice's Modified Occam's Razor). An account has in any case to preserve the weak meaning, for cancellation, and to determine where enrichment applies, for embedded readings (§1.4). |
+| BL-16e | §1.2, first entry | - RSA formalizes pragmatic interpretation as Bayesian inversion of a speaker model: | - RSA formalizes pragmatic interpretation as Bayesian inversion of a speaker model (Goodman & Frank, 2016, pp. 819–820; the utterance cost is a refinement of the speaker's utility, their Box 1, p. 822): |
+| BL-16f | §1.2, how the implicature arises | Hearing *some* consequently reduces the posterior probability of that state. | Hearing *some* consequently reduces the posterior probability of that state (Goodman & Frank, 2016, pp. 820–821, for the reasoning in a reference game, and pp. 823–824 for *some*). |
+| BL-16g | §1.2, RSA as a baseline | It has captured pragmatic effects in reference games and knowledge-sensitive implicature tasks. | It has captured pragmatic effects in reference games (Frank & Goodman, 2012) and in implicature tasks that vary what the speaker knows (Goodman & Stuhlmüller, 2013, as reported by Goodman & Frank, 2016, pp. 823–824). |
+
+**BL-13: cost.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-13a | §1.6 item 4 | resource-rational analysis (Lieder & Griffiths, 2020). | bounded optimality, on which a program is optimized against its cost from outside, by its designer or architecture (Russell & Subramanian, 1995) **[verify]**; resource-rational analysis, which brings the costs of a computation into a computational-level analysis (Griffiths et al., 2015 **[verify]**; Lieder & Griffiths, 2020). |
+| BL-13b | §6.3, the lead | - Neo-Gricean pragmatics, Relevance Theory, and RSA all assign a role to cost. The relevant question | - Neo-Gricean pragmatics (cf. Horn, 1984; Levinson, 2000), Relevance Theory (cf. Sperber & Wilson, 1995), and RSA (cf. Goodman & Frank, 2016, p. 822) all assign a role to cost (§§1.2, 1.6). The relevant question |
+| BL-13c | §6.3, the anticipated state | would require an anticipated future state. The system contains no such anticipatory mechanism. | would require an anticipated future state: a system can be driven by an anticipated future state, not by an actual one (Rosen, 1985 **[verify]**; Abramsky et al., 2026). The system contains no such anticipatory mechanism. |
+| BL-13d | §6.3, the fixed point | except at a fixed point satisfying \(C=\mathrm{cost}(\text{dynamics given }C)\). | except at a fixed point satisfying \(C=\mathrm{cost}(\text{dynamics given }C)\).[^selfref] |
+| BL-13e | §6.3, the cross-trial proxy | provided that a halting signal is available (§6.2). | provided that a halting signal is available (§6.2). Iterated, it reaches the fixed point as an eigenform (Kauffman, 2005) **[verify]** if the map is a contraction; without one, convergence is not guaranteed. |
+| BL-13f | §6.3, the nearest position | - Bounded optimality and resource-rational analysis optimize a computation against externally represented costs. | - Bounded optimality (Russell & Subramanian, 1995) and resource-rational analysis (Lieder & Griffiths, 2020) optimize a computation against externally represented costs (§1.6). |
+| BL-13g | §6.4 | - Resource-rational analysis does not contradict this point. | - Resource-rational analysis (Griffiths et al., 2015; Lieder & Griffiths, 2020; §1.6) does not contradict this point. |
+| BL-13h | Section 6, a footnote restored | Its algebra and empirical consequences remain to be developed (§5.4). | Its algebra and empirical consequences remain to be developed (§5.4). ⏎⏎ [^selfref]: The argument does not rest on the classical limits of self-reference, namely Gödel's incompleteness theorems, the undecidability of halting (Turing, 1936) **[verify]**, or the physical limits on self-prediction (Wolpert, 2008) **[verify]**, which concern systems in general. The dynamics here are predictable from outside to within constants (nb appdx. G, Eq. G2), and the argument needs only the weaker, temporal premise. For self-reference treated as a process unfolding in time and not as paradox, see Hofstadter (1979) **[verify]** and Abramsky et al. (2026). |
+
+**Sources wanted, to clear the seven marks.**
+
+| Work | Claim to check |
+|---|---|
+| Russell, S., & Subramanian, D. (1995). Provably bounded-optimal agents. *Journal of Artificial Intelligence Research, 2*, 575–609 | A program is optimized against its cost from outside, by its designer or architecture, not by the running program |
+| Griffiths, T. L., Lieder, F., & Goodman, N. D. (2015). Rational use of cognitive resources: Levels of analysis between the computational and the algorithmic. *Topics in Cognitive Science, 7*(2), 217–229 | Resource-rational analysis brings the costs of computation into a computational-level analysis |
+| Rosen, R. (1985). *Anticipatory systems: Philosophical, mathematical and methodological foundations*. Pergamon Press | A system can be driven by an anticipated future state, not an actual one |
+| Kauffman, L. H. (2005). EigenForm. *Kybernetes, 34*(1/2), 129–150 | An eigenform is the fixed point that a recursive process reaches |
+| Turing, A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. *Proceedings of the London Mathematical Society, s2-42*(1), 230–265 | The undecidability of halting |
+| Wolpert, D. H. (2008). Physical limits of inference. *Physica D, 237*(9), 1257–1281 | Physical limits on a system's prediction of itself |
+| Hofstadter, D. R. (1979). *Gödel, Escher, Bach: An eternal golden braid*. Basic Books | Self-reference treated as a process unfolding in time |
+
+Abramsky et al. (2026), *Royal Society Open Science, 13*, 261059, would let the two places it is cited
+carry a section number.
+
+**Open tasks of round BL after this section.** BL-A (apply the seventy-two edits and re-derive the table of
+word allocation). BL-14 and BL-15 (to look into: whether a source is needed). BL-18 (*contrary* and
+*contradictory* defined in §1.7.2, from a held source). BL-19 (the entries listed and cited nowhere: Bogacz
+and Gurney, 2007; Lewis and Bastiaansen, 2015; and, after this section, Chierchia, 2017, and Franke, 2011).
+The seven marks, each cleared when its source is supplied.
