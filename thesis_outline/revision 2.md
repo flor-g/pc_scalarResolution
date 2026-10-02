@@ -1539,6 +1539,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-151 | 2026-10-02 | The user opens a new task: review §§3–6 for background literature that is introduced on the point and should be declared in the background sections. A review, not an edit: fifteen findings (BL-1 to BL-15) in three groups, with what was checked and left; nothing is applied (Q118–Q121) | §18.1 |
 | R2-152 | 2026-10-02 | The user rules on §18.1. Q118: Vickers's account goes to the background with supervaluation, in a new subsection after §1.7. Q119: §1.7 is divided into subsections, and so are §1.3 (three, by its sub-headings), §1.4 and §1.5 (two: the first four entries, and the rest). Q121 approved. BL-10 to BL-15 are to be addressed; BL-14 and BL-15 are tasks to look into, since they may need no citation. §§1.1–1.2 need citations (open task). §1.1 is to be reworked for the widened explanandum, with a §1.0 if needed. Section 1's word budget may be raised. Q120 is asked to be explained. Fifty-three edits are specified in §18.2; nothing is applied (Q120, Q122–Q124) | §18.2 |
 | R2-153 | 2026-10-02 | The user: "Q120: restore. Q122: approved. Q123: approved. Q124: approved." The division of §1.4 and the placing of atomicity in §1.8 stand as specified. BL-13 (the citations of §§6.3–6.4 restored, seven of them marked [verify] until their sources are supplied), BL-16 (citations for §§1.1–1.2) and BL-17 (a new §1.0, §1.1 retitled and reworked) are specified as nineteen further edits in §18.3. Seventy-two edits now stand specified; nothing is applied | §18.3 |
+| R2-154 | 2026-10-02 | The user: "Before you apply, list Franke(2016) which we dropped earlier for the elicitation point as an open task. We want to look more closely at what he claimed and see if we want to incorporate the claim into section 2." Task BL-20 opened. "Before you apply" is taken as the word to apply: the seventy-two edits of §§18.2–18.3 are applied to `integrated_outline.md` at fb3c3a2, with the table of word allocation re-derived (Section 1's target rises from 3,400 to 4,280 words) | §18.4 |
 
 ---
 
@@ -10356,3 +10357,71 @@ word allocation). BL-14 and BL-15 (to look into: whether a source is needed). BL
 *contradictory* defined in §1.7.2, from a held source). BL-19 (the entries listed and cited nowhere: Bogacz
 and Gurney, 2007; Lewis and Bastiaansen, 2015; and, after this section, Chierchia, 2017, and Franke, 2011).
 The seven marks, each cleared when its source is supplied.
+
+### 18.4 Franke et al. (2016) listed as a task; the seventy-two edits applied (the user, 2026-10-02)
+
+> good. Before you apply, list Franke(2016) which we dropped earlier for the elicitation point as an open task. We want to look more closely at what he claimed and see if we want to incorporate the claim into section 2.
+
+**Rulings (R2-154).**
+
+- **BL-20 is opened** (below).
+- **Applied.** "Before you apply" is taken as the user's word to apply once the task is listed. The
+  seventy-two edits of §§18.2–18.3 are in `integrated_outline.md` at commit fb3c3a2. BL-A is closed.
+
+**BL-20 (open). Franke et al. (2016) and the elicited prior.**
+
+- *What was dropped.* §§1.3 and 2.5 cited it for "an elicited prior varies with the method that elicits
+  it". The paper does not say that, and the citation was dropped from both places at R2-140 (§17.59,
+  commit 247d784). §2.5's clause now rests on §1.3's own computation and is limited to one set of items.
+  The entry is not in the reference list.
+- *What the record already holds about the paper* (§17.56, finding 1, from the authors' copy). It compares
+  three measures of a subjective belief: slider ratings, a give-a-number task, and a choice between two
+  intervals. It models each task's responses as generated from one latent belief through a link function
+  of that task, reports two places where the model misfits, and concludes that "mean slider ratings are
+  consistent with other measures of subjective belief, namely from give-a-number and paired comparison
+  tasks" (p. 6 of the authors' copy). The record is confirmed: *Proceedings of the 38th Annual Conference
+  of the Cognitive Science Society*, pp. 2669–2674.
+- *Where else it now appears.* Xiang et al. (2022, pp. 19–20) lean on it for their own prior. They liken
+  their task to its give-a-number task, report that its give-a-number measures "are at least consistent
+  with the measures from the other two tasks", and then report that their own slider task, a version of
+  its mean slider rating task, gave largely uniform priors. §2.5 carries the last of these since BL-3c.
+- *What to look into.* (i) Exactly what the paper claims: consistency of the three measures under a
+  common latent belief, and how strong that claim is given the two misfits. (ii) Whether the claim belongs
+  in Section 2, where it would stand against §2.5's evidence that an elicited prior varies with the task
+  (§1.3's computation on Degen et al.'s items; Xiang et al.'s slider result), so that §2.5 reports both
+  sides. (iii) Whether the link-function idea, one belief read through a task-specific response function,
+  bears on §2.5's position that an elicited response is filtered through a decision and response process.
+- *Source.* Not in `agent/literature/`. The earlier reading was of the authors' open copy, kept in a
+  session cache outside the repository. The paper is to be read again in a copy the user supplies, and a
+  citation, if one is added, is taken from that copy.
+
+**The table of word allocation, re-derived.** By the method of §§17.54–17.55: each section is counted from
+its heading to the next, with subheadings and footnotes and without the reference list, and each target is
+the section's share of a total of 20,000 words, rounded to ten. The user allowed Section 1's budget to
+rise (§18.2); keeping the rule and the total raises it by the section's growth.
+
+| Part | Was: outline, target | Now: outline, share, target |
+|---|---|---|
+| Section 0 | 817, 530 | 830, 2.6%, 510 |
+| Section 1 | 5,234, 3,400 | 6,924, 21.4%, 4,280 |
+| Section 2 | 2,810, 1,830 | 3,343, 10.3%, 2,070 |
+| Section 3 | 4,759, 3,100 | 4,723, 14.6%, 2,920 |
+| Section 4 | 7,907, 5,140 | 7,756, 24.0%, 4,810 |
+| Section 5 | 6,622, 4,310 | 5,970, 18.5%, 3,690 |
+| Section 6 | 2,602, 1,690 | 2,773, 8.6%, 1,720 |
+| Total | 30,751, 20,000 | 32,319, 20,000 |
+
+The previous "outline" column was measured at commit 007b52e; the outline had since changed by the edits
+of §§17.56–17.69, so it stood at 30,793 by this count before the present edits. The total of 20,000 is now
+62 per cent of the outline's length.
+
+**Checks on the applied outline.** Every anchor occurred once before any change was made, and the sequence
+applied in order. The file was read back and equals the text built. Nineteen footnotes are each defined
+and used once; `supervaluation`, `totalpartial` and `localcomplexity` are gone and `selfref` is new. Every
+pointer to a subsection of Section 1 names a heading that exists. The notebook points only to §§4–6 of the
+paper, whose numbers did not change. Seven **[verify]** marks stand, all on the restored citations of
+§18.3.
+
+**Open tasks of round BL.** BL-14 and BL-15 (whether a source is needed). BL-18 (*contrary* and
+*contradictory*). BL-19 (entries cited nowhere: Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015;
+Chierchia, 2017; Franke, 2011). BL-20 (Franke et al., 2016). The seven marks.
