@@ -1541,6 +1541,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-153 | 2026-10-02 | The user: "Q120: restore. Q122: approved. Q123: approved. Q124: approved." The division of §1.4 and the placing of atomicity in §1.8 stand as specified. BL-13 (the citations of §§6.3–6.4 restored, seven of them marked [verify] until their sources are supplied), BL-16 (citations for §§1.1–1.2) and BL-17 (a new §1.0, §1.1 retitled and reworked) are specified as nineteen further edits in §18.3. Seventy-two edits now stand specified; nothing is applied | §18.3 |
 | R2-154 | 2026-10-02 | The user: "Before you apply, list Franke(2016) which we dropped earlier for the elicitation point as an open task. We want to look more closely at what he claimed and see if we want to incorporate the claim into section 2." Task BL-20 opened. "Before you apply" is taken as the word to apply: the seventy-two edits of §§18.2–18.3 are applied to `integrated_outline.md` at fb3c3a2, with the table of word allocation re-derived (Section 1's target rises from 3,400 to 4,280 words) | §18.4 |
 | R2-155 | 2026-10-02 | The user asks for the agent's view on whether BL-14 and BL-15 need citations. The agent's view: neither needs a citation for the argument it makes. One clause of §3.2 is not an argument but an appeal to practice, unsupported and at odds with the one held source, and should be reworded; §6.5 uses an undefined term and should say what it means. Four edits proposed in §18.5, two of them optional; nothing is applied (Q125) | §18.5 |
+| R2-156 | 2026-10-02 | The user: "BL-14a, BL-14-b are approved. c is not needed. Can you survey the literature to see if there is anything relevant to BL-15a?" Q125 closed: BL-14a and BL-14b applied at 1624c90, BL-14c dropped. The survey finds an established literature on multidimensional adjectives (Sassoon, 2013; D'Ambrosio & Hedden, 2024) and one on conceptual spaces (Gärdenfors, 2000; Douven et al., 2013); none of it is held, and each claim is from an abstract. BL-15a is redrafted; two leads beyond it are listed as BL-21 and BL-22 (Q126) | §18.6 |
 
 ---
 
@@ -10483,3 +10484,80 @@ paper. BL-14c is the optional declaration in the background.
 
 **Question (Q125).** Which of the four are applied? The agent recommends all four; the least that answers
 the two tasks is BL-14a and BL-15a.
+
+### 18.6 BL-14a and BL-14b applied; a survey of the literature for BL-15a (the user, 2026-10-02)
+
+> BL-14a, BL-14-b are approved. c is not needed. Can you survey the literature to see if there is anything relevant to BL-15a?
+
+**Rulings (R2-156).**
+
+- **Q125, closed.** BL-14a and BL-14b are applied to `integrated_outline.md` at commit 1624c90, with the
+  table of word allocation re-derived (Section 3 goes from 4,723 to 4,805 words, the outline to 32,401).
+  BL-14c is not needed and is dropped: §2.2 does not cite MacKay, and §3.6's "(§2.2)" points to the delta
+  approximation, which keeps a mode.
+- **A notebook task follows from BL-14a (BL-14n, open).** Text cell 3 §1 of `main.ipynb` has the same clause,
+  "because log-odds is the standard coordinate for a proportion". It is unsupported there for the same
+  reason. A notebook edit needs a run, so it waits for the user's word.
+
+**The survey: method and standing.** Web search, then each record confirmed in Crossref and each abstract
+read from Crossref, OpenAlex or the publisher's page. No full text was read and no file was fetched. Every
+claim below is therefore from an abstract, and a citation built on it would carry **[verify]** until the
+user supplies the work. The held sources were searched first: none treats a predicate with more than one
+dimension. Kennedy and McNally (2005, pp. 351–352) give every gradable adjective one dimension, as §1.7.1
+reports.
+
+**What was found.**
+
+| Line | Work (record confirmed) | What its abstract says | Bearing on BL-15a |
+|---|---|---|---|
+| Multidimensional adjectives | Sassoon, G. W. (2013). A typology of multidimensional adjectives. *Journal of Semantics, 30*(3), 335–380. https://doi.org/10.1093/jos/ffs012 | Adjectives such as *healthy* and *sick* are sensitive to several dimensions (blood pressure, cholesterol, blood-sugar level). They classify by how the dimensions are bound into one interpretation: by default *healthy* binds them by universal quantification and *sick* by existential quantification; for *intelligent* the force depends on context. Antonym polarity guides the choice of quantifier | Gives "multidimensional" a defined sense and a source. It also shows a treatment that is not a joint field: each dimension keeps its own standard, and a quantifier binds them |
+| | D'Ambrosio, J., & Hedden, B. (2024). Multidimensional adjectives. *Australasian Journal of Philosophy, 102*(2), 253–277. https://doi.org/10.1080/00048402.2023.2277923 | An adjective is multidimensional when whether it applies depends on how objects stand on several underlying dimensions. The problem is dimensional aggregation. They add aggregation functions to the semantics and bring results from social choice theory to bear on which are admissible; several often are, so multidimensional comparatives are often vague | The general case, in which the dimensions are aggregated by a function and not bound by a quantifier |
+| | Sassoon, G. W., & Fadlon, J. (2017). The role of dimensions in classification under predicates predicts their status in degree constructions. *Glossa, 2*(1). https://doi.org/10.5334/gjgl.155 | An experimental study; dimensions are commonly bound by counting operations in multidimensional adjectives | Supports the first line experimentally |
+| | Kamp (1975), "Two theories about adjectives"; Klein (1980), "A semantics for positive and comparative adjectives"; Solt (2018), "Multidimensionality, subjectivity and scales: Experimental evidence" | Records confirmed only | Usually named as the origin of the notion (Kamp, Klein) and as experimental work on it (Solt); the attribution is not checked |
+| Conceptual spaces | Gärdenfors, P. (2000). *Conceptual spaces: The geometry of thought*. MIT Press. https://doi.org/10.7551/mitpress/2076.001.0001 | A conceptual space is built from geometrical structures based on a number of quality dimensions | A representation of meaning that is multidimensional from the start |
+| | Douven, I., Decock, L., Dietz, R., & Égré, P. (2013). Vagueness: A conceptual spaces approach. *Journal of Philosophical Logic, 42*(1), 137–160. https://doi.org/10.1007/s10992-011-9216-0 | Concepts are represented geometrically in metrical spaces; the paper models vagueness in that approach. By secondary description, not the abstract: categories are the Voronoi cells of prototypes, and replacing prototype points by prototypical regions gives boundary regions of positive width | Sharp lexical boundaries in \(d\) dimensions are what a Voronoi tessellation gives; the paper's own cells (§3.3) are the one-dimensional case |
+| Cost of computation | Kwisthout, J., & van Rooij, I. (2020), already cited in §2.3 | Each key subcomputation of predictive processing "potentially hides a computationally intractable problem" | A source already in the paper for the cost of enlarging the state space |
+| | Fiser, J., Berkes, P., Orbán, G., & Lengyel, M. (2010). Statistically optimal perception and learning: From behavior to neural representations. *Trends in Cognitive Sciences, 14*(3), 119–130. https://doi.org/10.1016/j.tics.2010.01.003 | Record confirmed only | A candidate for the contrast between parametric and sampling-based representations of a multidimensional distribution; not checked |
+| Probabilistic pragmatics | — | No model of a multidimensional adjective in the RSA family was found; LG and QF are stated for one scale (§1.7.4). The search does not establish that none exists | — |
+
+**What it changes for BL-15a.**
+
+1. *A citation is available but not required.* The limit is still the paper's own. What the literature
+   supplies is the definition the sentence lacks.
+2. *The limit as drafted is wider than it should be.* nbtc 3 §9.3 takes a multidimensional predicate to be one
+   field over \(\zeta\in\mathbb R^d\), which costs \(K^d\) nodes, and calls a factored grid "the most promising
+   route", one that "assumes an independence that scalar predicates may not license". Sassoon's typology is
+   a factored account in the literature: \(d\) scales, each with its own standard, bound by a universal or
+   an existential quantifier. On such an account the cost would be \(d\) grids of \(K\) nodes. The limit
+   therefore concerns predicates whose dimensions must be inferred jointly, and the sentence should say so
+   and leave the factored case as not examined.
+
+**BL-15a, redrafted** (replacing the wording of §18.5; the anchor is unchanged and occurs once at 1624c90).
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-15a | §6.5, architectural limits | - The architecture is not compatible with multidimensional semantics with sharp lexical boundaries in its current form (nbtc 3 §9.3). | - A multidimensional adjective is one whose application depends on several dimensions at once, as *healthy* depends on blood pressure and cholesterol (Sassoon, 2013) **[verify]**. If the dimensions are inferred jointly, the derivations carry over, but a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that would avoid that cost cannot represent sharp lexical exclusions. In its current form the architecture therefore does not reach predicates that are both jointly multidimensional and sharply bounded (nbtc 3 §9.3). A factored treatment, in which each dimension keeps its own scale and a quantifier binds the dimensions, as in Sassoon's typology, is not examined. |
+
+Without a source, the first sentence becomes "A multidimensional predicate is one whose application depends
+on several scales at once" and the last loses "as in Sassoon's typology".
+
+**Two leads beyond BL-15a, listed as tasks and not acted on.**
+
+- **BL-21. Sassoon's quantifiers over dimensions and the class-to-entry map.** On her typology *healthy*,
+  the positive member of its pair, binds its dimensions universally, and *sick* existentially, and antonym
+  polarity guides the choice. §4.2.1 stipulates maximum-standard ↦ \(\chi_{\textit{all}}\) and
+  minimum-standard ↦ \(\chi_{\textit{some}}\) over degrees. Whether the two pairings are related is not
+  something an abstract can show: hers quantify over dimensions and the paper's over degrees of one
+  dimension. If the paper is read and the relation holds, it bears on §4.2.1 and on Conjectures II and III.
+- **BL-22. Conceptual spaces as a precedent for the Voronoi cells.** §3.3 defines \(\theta_L\) by Voronoi
+  cells and cites no precedent. Gärdenfors's categorization by Voronoi tessellation is the multidimensional
+  form of that construction, and Douven et al.'s boundary regions of positive width are a third account of
+  a gap between neighbouring categories, beside the two of §1.8. Whether either enters §1.7, §1.8 or §3.3
+  is for the user to say once the works are read.
+
+**Sources wanted, if any of this is taken up.** Sassoon (2013) for BL-15a and BL-21. D'Ambrosio and Hedden
+(2024), which is open access. Douven et al. (2013), open access, and Gärdenfors (2000, the chapters on
+properties and concepts) for BL-22.
+
+**Question (Q126).** Is BL-15a applied as redrafted, with the mark; applied in its form without a source;
+or held until Sassoon (2013) is read?
