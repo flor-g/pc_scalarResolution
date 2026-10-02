@@ -1525,6 +1525,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-137 | 2026-10-01 | The user: "now verify the citations that need to be verified." 61 marks on 56 works checked against each work's registration record and its own text. 31 works verified: 33 marks removed, 31 entries added. 25 works keep 28 marks: 22 whose text could not be read, and three findings awaiting a ruling (Franke et al., 2016, concludes the reverse of what it is cited for; Spohn's 1988 term; Bruineberg et al., 2022) | §17.56 |
 | R2-138 | 2026-10-01 | The user supplied the sources of §1.4 except Stalnaker (1978). Kratzer (1981, pp. 47–48) and Spohn (1988, p. 115) verified and applied; Spohn's term is "ordinal conditional functions". The Yalcin file is "Bayesian expressivism" and carries the claim more exactly than the outline states it; Lassiter's chapter 4 does not concern the context; the Rizzi file is the 2001 handbook chapter (Q112, Q113 open) | §17.57 |
 | R2-139 | 2026-10-01 | The user: "all approved. Suspend Stalnaker's [verify]. I will try to find it later." Q112: §1.4's sentence on context and measure reworded to Yalcin's text, cited with pages; Lassiter (2017) dropped. Q113: the locality footnote cites Rizzi (2001, p. 89). Stalnaker (1978) keeps its mark, suspended. 23 marks stand on 20 works | §17.58 |
+| R2-140 | 2026-10-01 | The user: "drop Franke." Franke et al. (2016) removed from §§1.3 and 2.5; §2.5's clause now rests on §1.3's computation and is limited to the one set of items (the agent's wording, open to the user). 21 marks stand on 19 works | §17.59 |
 
 ---
 
@@ -9417,3 +9418,23 @@ for their texts: Amari (2016); Amari and Nagaoka (2000); Anderson (1978); Berwic
 Bott and Noveck (2004), twice; Chomsky (2008); Doya et al. (2007); Duhem (1954), twice; Fodor (1983);
 Gershman (2019); Hirschberg (1985); Krantz et al. (1971); Lakatos (1970); Pearl (1988); Popper (1959);
 Simon (1962); Tomlinson et al. (2013).
+
+### 17.59 Franke et al. (2016) dropped (the user, 2026-10-01)
+
+> drop Franke. Can you say more about what is involved for the decision on Bruineberg? Also, list the exact names of the literature so that I can find the copy you have in mind.
+
+**Ruling (R2-140).** Franke et al. (2016) is dropped from both places (finding 1 of §17.56). Applied at
+commit 247d784.
+- *§1.3.* "(cf. Franke et al., 2016 [verify]; §2.5)" becomes "(see §2.5)". The sentence rests on the
+  computation the bullet reports.
+- *§2.5.* "and an elicited prior varies with the method that elicits it (Franke et al., 2016 [verify])"
+  becomes "and the prior elicited for one set of items varies with the task that elicits it (§1.3)". With
+  the citation gone the clause had no ground in §2.5; its ground is §1.3's computation, which covers one
+  set of 90 items, and the clause now says so. **This wording is the agent's and is the user's to change.**
+  The alternative is to delete the clause.
+
+**Bruineberg et al. (2022)** is explained to the user and not yet ruled (finding 3 of §17.56). The exact
+records of the works still to be read were given to the user in the same reply; they are those of §17.56.
+
+**Status of the marks.** 21 stand, on 19 works: Stalnaker (1978), suspended; Bruineberg et al. (2022),
+awaiting a ruling; 17 works awaiting their texts.
