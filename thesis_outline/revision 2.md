@@ -1535,6 +1535,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-147 | 2026-10-02 | The user: "now check the notebook citations." `main.ipynb`'s 21 reference entries and the citations of its text checked against Crossref, PubMed, Bogacz's tutorial and the sources held. Nothing applied to the notebook; thirteen findings and a list of sources wanted are in §17.66 (Q117). Three qualified marks the check of §17.56 had missed in the outline's list are cleared at 733cc46 | §17.66 |
 | R2-148 | 2026-10-02 | The user supplied Xiang et al. (2022), Sauerland (2004), Levinson (2000, ch. 1), MacKay (1998), Bogacz (2017) in the journal's pagination, Friston (2005), Salinas & Thier (2000), and Stalnaker's (1980) review in place of Gazdar (1979). All eight are the works named. N5 is closed (the pages stand); N11 is confirmed (Gazdar's implicature is the strong one); N8 and N13 are narrowed. Fourteen edits to the notebook and six to the outline's list are specified in §17.67 and await the user's word (Q117) | §17.67 |
 | R2-149 | 2026-10-02 | The user supplied Frank & Goodman (2012), Goodman & Frank (2016), Geurts (2010, ch. 1), Davey & Priestley (2002, ch. 1) and Danskin (1967); Grice (1975) is not supplied. Two new findings: Frank & Goodman (2012) has no literal listener (N14); the result used from Danskin is his Theorem II, whose standing hypothesis is a compact set (N15). S2 is revised and S15–S17 added; the user will look at all the changes together (Q117) | §17.68 |
+| R2-150 | 2026-10-02 | The user: "Grice is added. Now check it. S9 and S13 are approved. Double check your S2 addition. If it is correct, then apply it." Grice (1975) read in full: S15 keeps its Gricean clause with p. 44, and S18 is added (N16). S2 checked and correct. Asked which edits to apply, the user chose all. Q117 closed: S1–S18 applied to `main.ipynb` at 74ba898, the outline's six at 3d16f25 | §17.69 |
 
 ---
 
@@ -9854,3 +9855,59 @@ S2 adds a mathematical remark, the compact set, and is the user's to rule on as 
 **The whole list for Q117.** S1 and S3–S14 as in §17.67; S2 as revised here; S15–S17; and the six changes
 to the outline's reference list. Seventeen edits to `main.ipynb`, of which S14 touches a comment in a code
 cell and the others prose.
+
+### 17.69 Grice read; S2 checked; all edits applied (the user, 2026-10-02)
+
+> Grice is added. Now check it.
+> S9 and S13 are approved.
+> Double check your S2 addition. If it is correct, then apply it.
+
+**Grice (1975).** `grice1975.pdf` is a scan of the chapter, pp. 41–58, with no text layer; every page was
+read as an image.
+
+| Claim in the notebook | Result |
+|---|---|
+| Grice "states maxims" (Appendix B) | Supported: the Cooperative Principle and the maxims of Quantity, Quality, Relation and Manner (pp. 45–46). |
+| Grice "says nothing about processing architecture" (Appendix B) | **N16.** Too strong. A conversational implicature "must be capable of being worked out; for even if it can in fact be intuitively grasped, unless the intuition is replaceable by an argument", it does not count as one; and Grice gives "a general pattern for the working out" (p. 50). He names no process by which a hearer arrives at the implicature, and he has no scales and no sets of alternatives. |
+| What *literal* denotes "in the Gricean literature" (Text cell 3, §7) | Supported: what is said is "closely related to the conventional meaning of the words", on the assumption that the speaker "was speaking standard English, and speaking literally" (p. 44). The clause that S15 was to drop can stay. |
+
+**S2, checked.** Danskin's Theorem II (p. 24) needs a single optimizing point and, with the rest of his
+Chapter III, a compact space for the inner variable (p. 19). In Text cell 3, \(r_L=\varphi_L-\ell_0+\varphi_S\)
+and \(r_u=\varphi_u-\mu_u\) contain no \(\theta_u\), so \(\mathcal F(x,\theta_u)\le-\tfrac12(\lVert r_L\rVert^2+\lVert r_u\rVert^2)\)
+whatever \(\theta_u\) is. For \(\theta_u\) in a bounded neighbourhood the maximizer therefore lies in one closed
+ball, the maximum over that ball equals the maximum over the whole space, and the theorem applies on the
+ball. Uniqueness is §8.1's. A numerical test on a random instance (\(K=41\), \(m=2\), six values of
+\(\theta_u\) from \(-2\) to \(3\)) gives the derivative of \(\tilde{\mathcal F}\) by central differences equal to
+\(\partial\mathcal F/\partial\theta_u\) at \(x^\ast\) within \(7\times10^{-10}\). The remark is correct. Its
+wording gains a clause that says why the compact set does not depend on \(\theta_u\).
+
+**Rulings (R2-150).** S9 and S13 approved; S2 applied, being correct. Asked which of the other edits to
+apply, with three options, the user chose "All of them": S1–S17, S15 in the form below, the new S18, and
+the six changes to the outline's list. Q117 is closed.
+
+**Edits as applied where they differ from §§17.67–17.68.**
+
+| | Cell | Was | Now |
+|---|---|---|---|
+| S2 | Text cell 3, §8.5 | (Danskin's theorem, invoked without proof; its hypotheses hold because \(x^\ast\) is unique by §8.1) | (Danskin, 1967, p. 24; the theorem is invoked without proof. It requires a unique maximizer, which §8.1 gives, and a compact set for \(x\), which the coercivity of §8.2 supplies, its bound being free of \(\theta_u\)) |
+| S15 | Text cell 3, §7 | (Frank & Goodman, 2012) and in the Gricean literature (Grice, 1975). | (Goodman & Frank, 2016, p. 820) and in the Gricean literature (Grice, 1975, p. 44). |
+| S18 (N16) | Appendix B | Grice (1975) states maxims and says nothing about processing architecture; it is the neo-Gricean formalizations that make | Grice (1975, pp. 45–46) states maxims and requires of an implicature only that it be capable of being worked out, though it may in fact be intuitively grasped (p. 50); he does not say by what process. It is the neo-Gricean formalizations that make |
+
+**Applied.** `main.ipynb` at commit 74ba898: 25 string replacements in 9 cells, which are S1–S18 with S12
+and S13 in their parts. One touches a comment in Code Cell 2; no executable line changes. The edits were
+made on a scratch copy, which was run in full: `RUNNER OK`, 0 errors, 8 figures, 914 s. Against the stored notebook: 1,966 of 1,975 output lines identical and the other 9 begin `cost:`; the figures are byte-equal; 91 links of the table of contents resolve; the 66 equation tags are unchanged; all 20 entries are cited. The
+outline's reference list at commit 3d16f25: the four DOIs, and the entries for Grice (1975) and Xiang et
+al. (2022) in the notebook's form.
+
+**The notebook's reference list after the edits.** Twenty entries. Katzir (2007) and Kennedy (2007) are
+out, neither being cited; Katzir and Singh (2013) is in. Gazdar (1979), Grice (1975) and Horn (1972) carry
+no DOI. Every work cited in the notebook's text has an entry, and every entry is cited.
+
+**What stays as it was.** Gazdar (1979) and Horn (1972) are not read. Gazdar is cited for his scalar
+implicature through Sauerland (2004) and, with others, as a neo-Gricean account; Horn is cited for the O
+corner through Katzir and Singh (2013) and, directly, for lexical scales, which Chierchia et al. (2012,
+p. 2301) and Sauerland (2004, p. 367) report of him. `agent/decisions.md` records the first of these
+findings as CF1 since September; it is marked resolved there.
+
+**The check of the notebook's citations is closed.** Of the thirteen findings of §17.66 and the three
+added since (N14–N16): N5 needed no edit, the pages being right; the others are met by S1–S18.
