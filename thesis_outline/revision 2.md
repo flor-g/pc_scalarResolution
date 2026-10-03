@@ -1564,6 +1564,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-176 | 2026-10-02 | The user: the passage goes to Section 6, not the background; the argument is on the plausibility of cost-inference as an instance of self-inference; Turing and Wolpert bound it; within the bound R&S and Griffiths et al. are two positions on representing cost, with Griffiths et al.'s stated explicitly; then how a self-referring device may be plausible. §18.25's draft withdrawn. §6.3 redrafted as one argument, with §1.6 item 4, §6.4 and footnote `selfref` adjusted. Nothing applied (Q143) | §18.26 |
 | R2-177 | 2026-10-02 | The user: Turing opens the halting problem; cost as a halting mechanism in pragmatic accounts; the architecture halts by a tolerance on the last update, so cost is not necessary to it; nevertheless, what it takes for an inference system to represent its own cost; then the bound from Wolpert; and the dynamics among Rosen, Kauffman and Hofstadter made apparent. §6.3 redrafted again. Nothing applied (Q144, Q145) | §18.27 |
 | R2-178 | 2026-10-02 | The user: "This is too long. And double check your characterization of Wolpert. Swap entry three with entry two." §6.3 shortened from about 940 to about 635 words; the architecture's tolerance now precedes the pragmatic stopping rule; Wolpert restated from his definitions. Nothing applied (Q146) | §18.28 |
+| R2-179 | 2026-10-02 | The user: "sounds good. apply it." Q146 closed: §18.28's §6.3, footnote `selfref`, §1.6 item 4 and §6.4 applied at 50ff2b0. No [verify] mark is left in the outline; round BL's open tasks are closed | §18.29 |
 
 ---
 
@@ -11832,3 +11833,23 @@ repeated wording in the self-reference entries.
 
 **Question (Q146).** Is the new §6.3, with C-2 to C-4, applied? It is still more than twice the length of
 the §6.3 it replaces; parts could become footnotes.
+
+### 18.29 §6.3 applied; round BL's tasks closed (the user, 2026-10-02)
+
+> sounds good. apply it.
+
+**Ruling (R2-179).** Q146 is closed. C-1 to C-4 of §18.28 are applied to `integrated_outline.md` at commit
+50ff2b0, as specified there.
+
+**Checks.** Each anchor occurred once and the sequence applied in order; the file read back equal to the
+built text. Twenty-two footnotes, each defined and used once. No **[verify]** mark is left in the
+outline: the four that stood on Russell and Subramanian (1995), Griffiths et al. (2015), Turing (1936) and
+Hofstadter (1979) are cleared, each work now cited for what its held text says. The table of word
+allocation is re-derived: Section 1 is 7,225 words, Section 6 3,308, and the outline 33,836.
+
+**Superseded proposals.** R-1, R-1f, G-1, G-1′, T-1 and H-1 (§§18.22, 18.24) and the drafts of §§18.25–18.27
+are withdrawn in favour of what is applied.
+
+**Round BL.** Every task of §18 is closed: BL-1 to BL-20 and the citation marks. Left for the user, outside
+the round: `agent/literature/Lewis&Bastiaansen_2015.pdf` holds the *Brain and Language* paper and is
+misnamed (§18.23). Nothing is pushed.
