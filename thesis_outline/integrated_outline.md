@@ -12,8 +12,8 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 | Section 3. Proposed architecture | 4,844 words | 14.5% | 2,890 words |
 | Section 4. Evaluation | 7,999 words | 23.9% | 4,760 words |
 | Section 5. Conjectures regarding an additional level | 6,114 words | 18.2% | 3,650 words |
-| Section 6. Limitations and conclusion | 2,964 words | 8.8% | 1,770 words |
-| **Total** | **33,520 words** | **100%** | **20,000 words** |
+| Section 6. Limitations and conclusion | 2,965 words | 8.8% | 1,770 words |
+| **Total** | **33,521 words** | **100%** | **20,000 words** |
 
 *Outline metadata, not part of the paper. Re-derived on 2026-10-02 (`revision 2.md` §18.4; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 60 per cent of the outline's present length.*
 
@@ -871,9 +871,9 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 - Neo-Gricean pragmatics (cf. Horn, 1984; Levinson, 2000), Relevance Theory (cf. Sperber & Wilson, 1995), and RSA (cf. Goodman & Frank, 2016, p. 822) all assign a role to cost (§§1.2, 1.6). The relevant question here is what cost could mean inside the architecture's dynamics.
 - The true cost is a functional of the completed trajectory. Given the start, dynamics, and stopping rule, an external analyst can compute it in advance, but the network contains no mechanism that computes or reads that cost while inference is running.
-- Making the present state depend on the completed trajectory would require an anticipated future state: a system can be driven by an anticipated future state, not by an actual one (Rosen, 1985 **[verify]**; Abramsky et al., 2026). The system contains no such anticipatory mechanism.
+- Making the present state depend on the completed trajectory would require an anticipated future state: a system can be driven by an anticipated future state, not by an actual one (Rosen, 1985, pp. 8–10; Abramsky et al., 2026). The system contains no such anticipatory mechanism.
 - A cost term inserted into the dynamics is therefore a proxy rather than the true cost of the modified system, except at a fixed point satisfying \(C=\mathrm{cost}(\text{dynamics given }C)\).[^selfref]
-- Two proxy forms are available but unimplemented. A configuration-level proxy such as \(\kappa(H)=\theta_u^2+2\) (nb appdx. G, Eq. G1) is fixed before inference. A cross-trial proxy could feed the realized cost of completed inferences into the slow timescale, provided that a halting signal is available (§6.2). Iterated, it reaches the fixed point as an eigenform (Kauffman, 2005) **[verify]** if the map is a contraction; without one, convergence is not guaranteed.
+- Two proxy forms are available but unimplemented. A configuration-level proxy such as \(\kappa(H)=\theta_u^2+2\) (nb appdx. G, Eq. G1) is fixed before inference. A cross-trial proxy could feed the realized cost of completed inferences into the slow timescale, provided that a halting signal is available (§6.2). Iterated, it reaches the fixed point as an eigenform (Kauffman, 2005, pp. 133–134) if the map is a contraction; without one, convergence is not guaranteed.
 - Bounded optimality (Russell & Subramanian, 1995) and resource-rational analysis (Lieder & Griffiths, 2020) optimize a computation against externally represented costs (§1.6). They do not show that a running computation computes its own completed cost.
 
 ## 6.4 What the algorithm specifies
@@ -932,7 +932,7 @@ The claims bear on what human scalar processing need not contain to produce an e
 
 [^selfref]: The argument does not rest on the classical limits of self-reference, namely Gödel's incompleteness theorems, the undecidability of halting (Turing, 1936) **[verify]**, or the physical limits on self-prediction (Wolpert, 2008) **[verify]**, which concern systems in general. The dynamics here are predictable from outside to within constants (nb appdx. G, Eq. G2), and the argument needs only the weaker, temporal premise. For self-reference treated as a process unfolding in time and not as paradox, see Hofstadter (1979) **[verify]** and Abramsky et al. (2026).
 
-[^multidim]: A multidimensional adjective is one whose application depends on several dimensions at once, as *healthy* depends on blood pressure and cholesterol (Sassoon, 2013) **[verify]**. If the dimensions are inferred jointly, the derivations carry over, but a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that would avoid that cost cannot represent sharp lexical exclusions (nbtc 3 §9.3). A factored treatment, in which each dimension keeps its own scale and a quantifier binds the dimensions, as in Sassoon's typology, is not examined.
+[^multidim]: A multidimensional adjective is one whose application depends on several dimensions at once, as *healthy* depends on blood pressure and cholesterol (Sassoon, 2013). If the dimensions are inferred jointly, the derivations carry over, but a grid over \(d\) scales costs \(K^d\) nodes, and the parametric representations that would avoid that cost cannot represent sharp lexical exclusions (nbtc 3 §9.3). A factored treatment, in which each dimension keeps its own scale and a quantifier binds the dimensions, as in Sassoon's typology, is not examined.
 
 ---
 
