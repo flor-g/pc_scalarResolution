@@ -1555,6 +1555,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-167 | 2026-10-02 | The user: "Q133: approved. Q134: clause. Q135: yes. We should also pay attention to how we justify not using Degen's collected result but using Xiang et al"s." FR-1 to FR-4 applied and the reference entry added, at 817e3af; the paper is held as `agent/literature/Franke_et_al_2016.pdf`. BL-20 is closed. The justification examined: §4.1.1's two reasons apply to Xiang et al.'s prior as well, so they do not separate the two evaluations; four edits proposed (JP-1 to JP-4), none applied (Q136, Q137) | §18.17 |
 | R2-168 | 2026-10-02 | The user: "JP-1 and JP-2 contain repetitive information. Only JP-2 is needed. Your two entries about what does separate them are worth mentioning where they belong respectively in 4.1 and 4.2. Do not repeat things though. JP-3 is approved. JP-4 is approved." JP-1 withdrawn. JP-2′, JP-4 and JP-5a to JP-5c applied at 856416e. JP-3 done: Code Cell F block F.14 and nb appdx. F §10 at f6c4c52 (decision B16), and its result reported in §4.2.1 at 54dbfd2. The control bears on §6.1 and on JP-4 (Q138) | §18.18 |
 | R2-169 | 2026-10-02 | The user: "JP-6 is alright, but it is not clear to me what you want to say with that, and your grammar and punctuation is wrong." JP-6 withdrawn; its point stated, and JP-6′ drafted in short sentences. Not applied (Q138′) | §18.19 |
+| R2-170 | 2026-10-02 | The user: "Q138: approved." JP-6′ applied to §6.1 at 0246c00 | §18.20 |
 
 ---
 
@@ -11412,3 +11413,14 @@ Every number is printed by Code Cell F: 0.094 by blocks F.10 (c) and F.14 (a), 0
 F.8, 4.58 and 3.59 by F.14 (c).
 
 **Question (Q138′).** Is JP-6′ applied?
+
+### 18.20 JP-6′ applied (the user, 2026-10-02)
+
+> Q138: approved.
+
+**Ruling (R2-170).** Q138′ is closed. JP-6′ is applied to §6.1 as specified in §18.19, at commit 0246c00.
+Checks: the anchor occurred once; the file read back equal to the built text; twenty-two footnotes, each
+defined and used once; nine **[verify]** marks; the table of word allocation re-derived.
+
+**Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). Confirmation of B16's
+three parts. The nine marks.
