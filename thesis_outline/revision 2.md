@@ -1560,6 +1560,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-172 | 2026-10-02 | The user: "The literature are now added." Seven of the nine works are held. Rosen (1985), Kauffman (2005) and Sassoon (2013) verified and their marks cleared at f06e477. Russell & Subramanian (1995), Griffiths et al. (2015), Turing (1936) and Hofstadter (1979) do not say what the outline says; corrections proposed (R-1, G-1, T-1, H-1), not applied (Q139). The file for Lewis & Bastiaansen (2015) is another paper; Wolpert (2008) is not supplied (Q140) | §18.22 |
 | R2-173 | 2026-10-02 | The user: "both works are now added." Q140 closed. Lewis & Bastiaansen (2015) and Wolpert (2008) verified and their marks cleared at 239ab68. Four marks stand, on R-1, G-1, T-1 and H-1 (Q139) | §18.23 |
 | R2-174 | 2026-10-02 | The user: "can you tell me more about R-1 and G-1". Both explained against the sources and against §§6.3–6.4. G-1′ proposed in place of G-1, so that Lieder & Griffiths (2020), not held, carries no claim read only in Griffiths et al. (2015). An optional footnote R-1f proposed on metalevel rationality. Nothing applied (Q139′) | §18.24 |
+| R2-175 | 2026-10-02 | The user asks that Turing, Wolpert, the opposition between Russell & Subramanian and Griffiths et al., then Rosen, Kauffman and Hofstadter be presented in that order, with the tension between them articulated rather than listed. A new §1.6.2 is drafted, with four companion edits that remove the repetition from §§1.6.1, 6.3, 6.4 and footnote `selfref`. R-1, R-1f, G-1′, T-1 and H-1 are superseded; the draft clears the four remaining marks. Nothing applied (Q141, Q142) | §18.25 |
 
 ---
 
@@ -11623,3 +11624,51 @@ corrections bear on these two sections.
 | G-1′ | §1.6, item 4 | resource-rational analysis, which brings the costs of a computation into a computational-level analysis (Griffiths et al., 2015 **[verify]**; Lieder & Griffiths, 2020). | resource-rational analysis (Lieder & Griffiths, 2020), which keeps resource limits out of the computational level and prices a computation at levels between the computational and the algorithmic (Griffiths et al., 2015, pp. 220, 223). |
 
 **Question (Q139′).** Are R-1 and G-1′ applied, and is R-1f wanted? T-1 and H-1 stand as in §18.22.
+
+### 18.25 The literature on self-inference and cost, as one argument (the user, 2026-10-02)
+
+> We want to open with Turing's position on undecidability. Wolpert's position that no device can infer itself. Then note that there is some interesting oppositions going on between Russel&Subramarian and Griffith&Leider. We want to articulate this tension on whether it is a good idea to propose a system that infers its own cost. Then Rosen,  Kaufmann, and GEB.
+> ---
+> we should pay more attention to the dynamics and tension between these works. Don't just list them.
+
+**Finding (R2-175).** Nothing is applied.
+
+**Where the passage goes.** The user names the order, not the site. The six works are now spread over
+§1.6 item 4 (Russell and Subramanian; Griffiths et al.), §6.3 (Rosen; Kauffman) and footnote `selfref`
+(Turing; Wolpert; Hofstadter). Under Entry 8 the literature belongs in the background and the paper's own
+argument in §6.3. The agent's recommendation: a new §1.6.2, "Can a system infer its own cost?", after the
+four questions of §1.6, which become §1.6.1. Item 4 of §1.6.1 already asks what motivates a system to
+compute the set, and ends by pointing to §1.6.2. §6.3, §6.4 and the footnote keep the paper's claims and
+point to §1.6.2, so that no work is described twice.
+
+**What the draft adds from the sources, beyond §§18.22–18.24.**
+- *Wolpert presents his results as analogues of the halting theorem* (abstract). That is the link from
+  Turing to Wolpert: from formal machines to physical devices that observe, predict or recollect.
+- *Russell and Subramanian start from Good's type II rationality,* "the maximization of expected utility
+  taking into account deliberation costs" (p. 578). Per decision, the metalevel computation may be
+  extremely expensive (p. 579), and metalevel rationality assumes an unconstrained optimization over
+  deliberations (p. 584). They resolve the difficulty at the level of the program's design (p. 579).
+- *Griffiths et al. define a resource-rational computation by the same criterion,* the expected utility
+  of the result minus the cost of computation (p. 224). They frame resource allocation as a rational
+  meta-reasoning problem (p. 226), and they hold that their framework can formalize what metacognition
+  should do (p. 225). So the two works disagree over Good's criterion. Russell and Subramanian take the
+  pricing out of the agent, because pricing is itself costly. Griffiths et al. put it back as
+  metacognition, while the analyst still sets the prices (p. 223).
+- *Rosen's realizable case is only quasi-anticipatory,* because no model is perfect (p. 13).
+
+**Proposed, not applied.** The draft clears the four remaining marks: Russell and Subramanian, Griffiths
+et al., Turing and Hofstadter are each cited for what their text says. It supersedes R-1, R-1f, G-1′, T-1
+and H-1. Lieder and Griffiths (2020), not held, is cited only as "see also". Section 1 grows by about 430
+words.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| SC-1 | §1.6, a sub-heading for the four questions | ## 1.6 The source and bounds of alternatives ⏎  ⏎ - Suppose scalar resolution involves an alternatives set. | ## 1.6 The source and bounds of alternatives ⏎  ⏎ ### 1.6.1 Four questions about the alternatives set ⏎  ⏎ - Suppose scalar resolution involves an alternatives set. |
+| SC-2 | §1.6.1, item 4: the two theories of computation leave for §1.6.2 | the processing cost measured for scalar implicature (Bott & Noveck, 2004); bounded optimality, on which a program is optimized against its cost from outside, by its designer or architecture (Russell & Subramanian, 1995) **[verify]**; resource-rational analysis, which brings the costs of a computation into a computational-level analysis (Griffiths et al., 2015 **[verify]**; Lieder & Griffiths, 2020). ⏎  | the processing cost measured for scalar implicature (Bott & Noveck, 2004). Whether a system can price its own computation at all is the subject of §1.6.2. ⏎  ⏎ ### 1.6.2 Can a system infer its own cost? ⏎  ⏎ - **Limits on self-inference.** Turing (1936) proved that no general process decides, of an arbitrary machine, whether it is circle-free or whether it ever prints a given symbol (pp. 246–248). Wolpert (2008) carries results of this kind from formal machines to physical devices, and presents them as analogues of the halting theorem. A device that observes, predicts or recollects is an inference device, and no inference device can infer itself, whatever the physical laws. ⏎ - **Two answers on where the pricing of a computation belongs.** Neither appeals to these limits. ⏎   - Russell and Subramanian (1995) start from Good's type II rationality, the maximization of expected utility net of deliberation costs. Applied decision by decision, it runs into difficulty: the metalevel computation that selects a deliberation may be extremely expensive and is often harder than the problem it serves (pp. 576, 578–579), and it assumes an unconstrained optimization over deliberations (p. 584). They take the optimization out of the agent. Bounded optimality ranks programs rather than deliberations, and the designer chooses the program for the resources its architecture provides (pp. 575–576, 583). ⏎   - Griffiths et al. (2015; see also Lieder & Griffiths, 2020) define a resource-rational computation by the same criterion, the expected utility of its result minus its cost (p. 224), and frame the allocation of resources as a rational meta-reasoning problem (p. 226). They keep resource limits out of the computational level and place the analysis between the computational and the algorithmic level, where the analyst posits the cost of each elementary operation (pp. 220, 223). Whether the mind learns to compute resource-rationally is left to future research, and they hold that their framework can formalize what metacognition should do (p. 225). ⏎ - **The tension.** Russell and Subramanian remove the pricing from the system, because pricing a computation is itself a costly computation. Griffiths et al. return it to the system as metacognition, while the prices are still set from outside. ⏎ - **Acting on a description of oneself.** Three works describe a system that acts on a description of itself. ⏎   - Rosen (1985) calls a system anticipatory when its present change of state depends on a predicted future state, supplied by an internal model (pp. 8–10). No model is perfect, so the realizable case is only quasi-anticipatory (p. 13). ⏎   - Kauffman (2005) treats a self-referential object as an eigenform, the limit of a recursive process (p. 133) and a solution of \(J=F(J)\). The recursion converges in some cases and oscillates without converging in others (p. 134). ⏎   - Hofstadter (1979) treats self-reference as a Strange Loop, a return to the starting level through the levels of a hierarchy, and calls the theory of types' ban on all self-reference overkill (Introduction). ⏎  ⏎  |
+| SC-3 | §6.3, the last entry | - Bounded optimality (Russell & Subramanian, 1995) and resource-rational analysis (Lieder & Griffiths, 2020) optimize a computation against externally represented costs (§1.6). They do not show that a running computation computes its own completed cost. | - Neither side of the tension in §1.6.2 has a running computation compute its own completed cost. Bounded optimality prices a program at design, and resource-rational analysis prices operations that the analyst posits. |
+| SC-4 | §6.4, the pointer | Resource-rational analysis (Griffiths et al., 2015; Lieder & Griffiths, 2020; §1.6) does not contradict this point. | Resource-rational analysis (§1.6.2) does not contradict this point. |
+| SC-5 | footnote `selfref` | The argument does not rest on the classical limits of self-reference, namely Gödel's incompleteness theorems, the undecidability of halting (Turing, 1936) **[verify]**, or the physical limits on self-prediction (Wolpert, 2008), which concern systems in general. The dynamics here are predictable from outside to within constants (nb appdx. G, Eq. G2), and the argument needs only the weaker, temporal premise. For self-reference treated as a process unfolding in time and not as paradox, see Hofstadter (1979) **[verify]** and Abramsky et al. (2026). | The argument does not rest on Gödel's incompleteness theorems or on the limits on self-inference of §1.6.2, which concern systems in general. The dynamics here are predictable from outside to within constants (nb appdx. G, Eq. G2), and the argument needs only the weaker, temporal premise. For self-reference treated as a process unfolding in time, see Abramsky et al. (2026). |
+
+**Questions.**
+- **Q141.** Is the site right: a new §1.6.2, with the four questions as §1.6.1?
+- **Q142.** Is the draft applied as it stands, or revised first?
