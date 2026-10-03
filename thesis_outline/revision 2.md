@@ -1558,6 +1558,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-170 | 2026-10-02 | The user: "Q138: approved." JP-6′ applied to §6.1 at 0246c00 | §18.20 |
 | R2-171 | 2026-10-02 | The user: "B16 is approved. Now apply BL-14." Decision B16 confirmed. BL-14n applied to Text cell 3 §1 of `main.ipynb` at 5984ee9; BL-14 is closed | §18.21 |
 | R2-172 | 2026-10-02 | The user: "The literature are now added." Seven of the nine works are held. Rosen (1985), Kauffman (2005) and Sassoon (2013) verified and their marks cleared at f06e477. Russell & Subramanian (1995), Griffiths et al. (2015), Turing (1936) and Hofstadter (1979) do not say what the outline says; corrections proposed (R-1, G-1, T-1, H-1), not applied (Q139). The file for Lewis & Bastiaansen (2015) is another paper; Wolpert (2008) is not supplied (Q140) | §18.22 |
+| R2-173 | 2026-10-02 | The user: "both works are now added." Q140 closed. Lewis & Bastiaansen (2015) and Wolpert (2008) verified and their marks cleared at 239ab68. Four marks stand, on R-1, G-1, T-1 and H-1 (Q139) | §18.23 |
 
 ---
 
@@ -11530,3 +11531,32 @@ and no output, so the notebook was not run (`agent/agent.md` §5.1).
 
 **Open tasks of round BL.** Q139, Q140. Six marks: Russell and Subramanian, Griffiths et al., Turing,
 Hofstadter, Lewis and Bastiaansen, Wolpert.
+
+### 18.23 Lewis and Bastiaansen (2015) and Wolpert (2008) verified (the user, 2026-10-02)
+
+> both works are now added.
+
+**Ruling (R2-173).** Q140 is closed. Two files were added: `Lewis&Bastiaansen.pdf` and `Wolpert_2008.pdf`.
+- *Lewis and Bastiaansen (2015).* The file is the *Cortex* paper the outline cites. Its abstract proposes
+  that findings relating beta and gamma oscillations to sentence-level comprehension "might be unified
+  under such a predictive coding account" (p. 155): beta for maintaining the current network
+  configuration and propagating predictions top-down, low and middle gamma for matching predictions with
+  input, evoked high gamma for propagating prediction errors upward. The outline's sentence holds.
+- *Wolpert (2008).* The file is the arXiv version (v2, 23 October 2008) of the *Physica D* paper. Its
+  results hold "independent of the precise physical laws governing our universe" (abstract), and no
+  inference device, which covers devices that predict, can weakly or strongly infer itself (its pp. 13,
+  17). The footnote's "physical limits on self-prediction ... which concern systems in general" holds.
+  The footnote cites no page, so the preprint's pagination does not matter.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| V-4 | §2.4, Lewis & Bastiaansen (2015) verified | comprehension (Lewis & Bastiaansen, 2015) **[verify]**. | comprehension (Lewis & Bastiaansen, 2015, p. 155). |
+| V-5 | footnote `selfref`, Wolpert (2008) verified | self-prediction (Wolpert, 2008) **[verify]**, | self-prediction (Wolpert, 2008), |
+
+Applied at commit 239ab68. Twenty-two footnotes, each defined and used once; four **[verify]** marks.
+
+**A file to rename, the user's to do.** `agent/literature/Lewis&Bastiaansen_2015.pdf` holds Lewis, Wang and
+Bastiaansen (2015, *Brain and Language*), not the *Cortex* paper. Nothing cites it. The agent has not
+renamed or removed it.
+
+**Open tasks of round BL.** Q139: R-1, G-1, T-1 and H-1, each carrying one of the four marks that remain.
