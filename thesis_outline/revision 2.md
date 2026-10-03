@@ -1565,6 +1565,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-177 | 2026-10-02 | The user: Turing opens the halting problem; cost as a halting mechanism in pragmatic accounts; the architecture halts by a tolerance on the last update, so cost is not necessary to it; nevertheless, what it takes for an inference system to represent its own cost; then the bound from Wolpert; and the dynamics among Rosen, Kauffman and Hofstadter made apparent. §6.3 redrafted again. Nothing applied (Q144, Q145) | §18.27 |
 | R2-178 | 2026-10-02 | The user: "This is too long. And double check your characterization of Wolpert. Swap entry three with entry two." §6.3 shortened from about 940 to about 635 words; the architecture's tolerance now precedes the pragmatic stopping rule; Wolpert restated from his definitions. Nothing applied (Q146) | §18.28 |
 | R2-179 | 2026-10-02 | The user: "sounds good. apply it." Q146 closed: §18.28's §6.3, footnote `selfref`, §1.6 item 4 and §6.4 applied at 50ff2b0. No [verify] mark is left in the outline; round BL's open tasks are closed | §18.29 |
+| R2-180 | 2026-10-03 | The user: "I have renamed the uncited one. Let's put the following on open task: 1. give proposal (or clarify in remaining to be derived section) on what causes the difference of theta_A location between different adjective classes. 2. Add a roadmap subsection in section 0. Characterize the four conjectures in section five as part of the proposal. We still need to figure out whether they are part of the thesis." Round OT opened with two tasks, OT-1 and OT-2; nothing specified or applied yet | §19.1 |
 
 ---
 
@@ -11853,3 +11854,44 @@ are withdrawn in favour of what is applied.
 **Round BL.** Every task of §18 is closed: BL-1 to BL-20 and the citation marks. Left for the user, outside
 the round: `agent/literature/Lewis&Bastiaansen_2015.pdf` holds the *Brain and Language* paper and is
 misnamed (§18.23). Nothing is pushed.
+
+---
+
+## 19. Round OT: open tasks after round BL (opened 2026-10-03)
+
+### 19.1 Two tasks listed (the user, 2026-10-03)
+
+> I have renamed the uncited one. Let's put the follwoing on open task:
+>
+> 1. give proposal(or clarify in remaining to be derived section) on what causes the difference of theta_A location between different adjective classes.
+> 2. Add a roadmap subsection in section 0. Characterize the four conjectures in section five as part of the proposal. We still need to figure out whether they are part of the thesis.
+
+**Ruling (R2-180).** Two tasks are opened. Nothing is specified or applied. The file named in §18.23 has
+been renamed by the user: `agent/literature/` now holds `Lewis&Bastiaansen_2015_a.pdf` and
+`Lewis&Bastiaansen_2015_b.pdf`.
+
+**OT-1 (open). What places \(\theta_A\) differently across the adjective classes.**
+- *What the outline has now.* Conjecture II (§5.3.2) states that every class is true from a cut up to the
+  top of its scale, and that the classes differ in where the cut \(\theta_A\) lies: just above zero for
+  the minimum class, in the interior for the relative class, at one for the maximum class. It states
+  where the cut lies, not what places it there. §5.3.4 adds that \(\theta_A\) is a state settled within
+  the trial and that a cut near zero may hover. §5.4 item 7 lists the dynamics of \(\theta_A\) as
+  underived: the free-energy term it enters, and what anchors it.
+- *The task.* Either propose what causes the difference (for instance a quantity of the entry, of the
+  scale, of the prior, or of the exposure statistics that \(\theta_u\) carries), or state in §5.4 that the
+  cause is not derived and what a derivation would need. Which of the two is the user's choice, once the
+  options are laid out.
+- *Constraint.* Conjecture II follows the comparison of §4.2 and is not tested by it; a proposed cause
+  stays a conjecture unless an evaluation is added.
+
+**OT-2 (open). A roadmap subsection in Section 0, with the four conjectures placed in the proposal.**
+- *What the outline has now.* Section 0 has the three questions, the thesis statement, a paragraph on
+  what the claims bear on, and the core terminology. It has no roadmap. The four conjectures (§5.3,
+  Conjectures I–IV) are stated in Section 5 as conjectures about an alternatives level that is not
+  implemented (§§5.0, 6.7).
+- *The task.* Add a roadmap subsection to Section 0 that says what each section does, and characterize
+  the four conjectures there as part of the proposal.
+- *Open question for the user (Q147).* Whether the conjectures are part of the thesis. The thesis
+  statement of Section 0 does not mention them now. The roadmap can be drafted so that it does not
+  prejudge the answer: it would place them in the proposal of Section 5 without placing them in the
+  thesis.
