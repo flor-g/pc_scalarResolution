@@ -1557,6 +1557,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-169 | 2026-10-02 | The user: "JP-6 is alright, but it is not clear to me what you want to say with that, and your grammar and punctuation is wrong." JP-6 withdrawn; its point stated, and JP-6′ drafted in short sentences. Not applied (Q138′) | §18.19 |
 | R2-170 | 2026-10-02 | The user: "Q138: approved." JP-6′ applied to §6.1 at 0246c00 | §18.20 |
 | R2-171 | 2026-10-02 | The user: "B16 is approved. Now apply BL-14." Decision B16 confirmed. BL-14n applied to Text cell 3 §1 of `main.ipynb` at 5984ee9; BL-14 is closed | §18.21 |
+| R2-172 | 2026-10-02 | The user: "The literature are now added." Seven of the nine works are held. Rosen (1985), Kauffman (2005) and Sassoon (2013) verified and their marks cleared at f06e477. Russell & Subramanian (1995), Griffiths et al. (2015), Turing (1936) and Hofstadter (1979) do not say what the outline says; corrections proposed (R-1, G-1, T-1, H-1), not applied (Q139). The file for Lewis & Bastiaansen (2015) is another paper; Wolpert (2008) is not supplied (Q140) | §18.22 |
 
 ---
 
@@ -11448,3 +11449,84 @@ absent; the notebook stays nbformat 4.5 with 27 cells. The edit is to markdown o
 and no output, so the notebook was not run (`agent/agent.md` §5.1).
 
 **Open tasks of round BL.** The nine **[verify]** marks, each cleared when its source is supplied.
+
+### 18.22 The nine marks checked against the user's copies (the user, 2026-10-02)
+
+> The literature are now added.
+
+**What was added** to `agent/literature/` (untracked): `Subramanian&Russel_1995.pdf`,
+`Griffith_etal_2015.pdf`, `Rosen_1985.zip` (the book's chapters, Pergamon, first edition 1985),
+`Kauffman_2005.pdf`, `Turing_1936.pdf`, `Sassoon_2013.pdf`, `Lewis&Bastiaansen_2015.pdf` and
+`Hofstader_1999_GEB.pdf`. Nothing for Wolpert (2008). Each was read in the passages the outline relies on.
+
+**Verified, and the marks cleared (R2-172).** Applied at commit f06e477.
+- *Rosen (1985).* "An anticipatory behavior is one in which a change of state in the present occurs as a
+  function of some predicted future state" (p. 8). Pp. 9–10 add that such a system, driven by its model's
+  predictions, does not make present change depend on actual future states.
+- *Kauffman (2005).* An eigenform is the result of "a simple recursive process carried to its limit"
+  (p. 133), a solution of J = F(J). The iterates converge in some cases and oscillate without convergence
+  in others (p. 134). The outline's condition, a contraction, is the paper's own and is not attributed.
+- *Sassoon (2013).* *Healthy* depends on blood pressure, pulse, cholesterol and further dimensions (p. 1),
+  and its default reading quantifies universally over its dimensions, each with its own threshold (pp.
+  1, 4–5). The held copy is the author's manuscript, paginated from 1; the outline cites no page.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| V-1 | §6.3, Rosen (1985) verified | (Rosen, 1985 **[verify]**; Abramsky et al., 2026) | (Rosen, 1985, pp. 8–10; Abramsky et al., 2026) |
+| V-2 | §6.3, Kauffman (2005) verified | as an eigenform (Kauffman, 2005) **[verify]** if | as an eigenform (Kauffman, 2005, pp. 133–134) if |
+| V-3 | footnote `multidim`, Sassoon (2013) verified | cholesterol (Sassoon, 2013) **[verify]**. | cholesterol (Sassoon, 2013). |
+
+**Do not say what the outline says. Each mark stands until the user rules.**
+1. *Russell and Subramanian (1995): the architecture does not optimize.* The outline has "a program is
+   optimized against its cost from outside, by its designer or architecture". In the paper the
+   architecture and the task environment *present* the constrained optimization problem (p. 575); the
+   program is its solution, and "it is over programs that designers have control" (p. 576); the utility
+   function is external to the agent and defines the problem the designer solves (p. 583).
+2. *Griffiths, Lieder and Goodman (2015): the reverse of the outline's claim.* The outline has
+   "resource-rational analysis, which brings the costs of a computation into a computational-level
+   analysis". The paper declines to build constraints into computational-level theories. It defines the
+   computational level without the limits on execution and treats the limits as a further analysis
+   closer to the algorithmic level (p. 220). Resource-rational analysis establishes levels *between* the
+   computational and the algorithmic (p. 223), where the costs of a family of algorithms are posited. The
+   corrected reading agrees with §6.4, which already says that resource-rational analysis prices a
+   computation only once one is specified. Lieder and Griffiths (2020), cited beside it, is not held.
+3. *Turing (1936): "halting" is not his term.* His machines do not halt; a well-behaved machine is
+   circle-free and prints for ever. He proves that there is no general process for deciding whether a
+   machine is circle-free (pp. 246–247) or whether it ever prints a given symbol (p. 248). The undecidability
+   of halting is the later name of a result descended from these. The outline's attribution is common
+   but not his wording.
+4. *Hofstadter (1979): the characterization is not found.* The outline cites him for "self-reference
+   treated as a process unfolding in time and not as paradox". The book defines a Strange Loop as a
+   return to the starting level while moving through the levels of a hierarchical system, and calls the
+   theory of types' banishment of all self-reference "overkill" (Introduction). Nothing found treats
+   self-reference as a process in time. The held copy is a transcription of the 1979 text, hosted in
+   1999, and its pagination differs from the printed book's (its Introduction runs to its p. 30; the
+   book's Three-Part Invention begins on p. 29). Its pages cannot be cited.
+
+**Not checkable.**
+5. *Lewis and Bastiaansen (2015): another paper was supplied.* The file is Lewis, Wang and Bastiaansen
+   (2015), "Fast oscillatory dynamics during language comprehension: Unification versus maintenance and
+   prediction?", *Brain and Language, 148*, 51–63. It proposes that beta indexes the maintenance of the
+   current processing set and gamma a match between a predicted and an incoming word. It does not call
+   this predictive coding, and it does not cite the *Cortex* paper the outline cites, "A predictive coding
+   framework for rapid neural dynamics during sentence-level language comprehension" (*Cortex, 68*,
+   155–168).
+6. *Wolpert (2008)* is not among the files.
+
+**Proposed, not applied.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| R-1 | §1.6, item 4 | bounded optimality, on which a program is optimized against its cost from outside, by its designer or architecture (Russell & Subramanian, 1995) **[verify]**; | bounded optimality, on which the designer, not the agent, optimizes a program for the computational resources its architecture provides (Russell & Subramanian, 1995, pp. 575–576, 583); |
+| G-1 | §1.6, item 4 | resource-rational analysis, which brings the costs of a computation into a computational-level analysis (Griffiths et al., 2015 **[verify]**; Lieder & Griffiths, 2020). | resource-rational analysis, which keeps resource limits out of the computational level and prices a computation at levels between the computational and the algorithmic (Griffiths et al., 2015, pp. 220, 223; Lieder & Griffiths, 2020). |
+| T-1 | footnote `selfref` | the undecidability of halting (Turing, 1936) **[verify]**, | Turing's (1936, pp. 246–248) undecidability results, |
+| H-1 | footnote `selfref` | For self-reference treated as a process unfolding in time and not as paradox, see Hofstadter (1979) **[verify]** and Abramsky et al. (2026). | For self-reference treated as a process unfolding in time, see Abramsky et al. (2026); for self-reference that need not be banned as paradox, see Hofstadter (1979, Introduction). |
+
+**Questions.**
+- **Q139.** Are R-1, G-1, T-1 and H-1 applied?
+- **Q140.** For Lewis and Bastiaansen (2015), will the user supply the *Cortex* paper, or should the
+  citation move to the paper supplied, with the sentence rewritten for what it says? Wolpert (2008) is
+  still to be supplied.
+
+**Open tasks of round BL.** Q139, Q140. Six marks: Russell and Subramanian, Griffiths et al., Turing,
+Hofstadter, Lewis and Bastiaansen, Wolpert.
