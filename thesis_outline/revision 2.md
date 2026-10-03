@@ -1559,6 +1559,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-171 | 2026-10-02 | The user: "B16 is approved. Now apply BL-14." Decision B16 confirmed. BL-14n applied to Text cell 3 §1 of `main.ipynb` at 5984ee9; BL-14 is closed | §18.21 |
 | R2-172 | 2026-10-02 | The user: "The literature are now added." Seven of the nine works are held. Rosen (1985), Kauffman (2005) and Sassoon (2013) verified and their marks cleared at f06e477. Russell & Subramanian (1995), Griffiths et al. (2015), Turing (1936) and Hofstadter (1979) do not say what the outline says; corrections proposed (R-1, G-1, T-1, H-1), not applied (Q139). The file for Lewis & Bastiaansen (2015) is another paper; Wolpert (2008) is not supplied (Q140) | §18.22 |
 | R2-173 | 2026-10-02 | The user: "both works are now added." Q140 closed. Lewis & Bastiaansen (2015) and Wolpert (2008) verified and their marks cleared at 239ab68. Four marks stand, on R-1, G-1, T-1 and H-1 (Q139) | §18.23 |
+| R2-174 | 2026-10-02 | The user: "can you tell me more about R-1 and G-1". Both explained against the sources and against §§6.3–6.4. G-1′ proposed in place of G-1, so that Lieder & Griffiths (2020), not held, carries no claim read only in Griffiths et al. (2015). An optional footnote R-1f proposed on metalevel rationality. Nothing applied (Q139′) | §18.24 |
 
 ---
 
@@ -11560,3 +11561,65 @@ Bastiaansen (2015, *Brain and Language*), not the *Cortex* paper. Nothing cites 
 renamed or removed it.
 
 **Open tasks of round BL.** Q139: R-1, G-1, T-1 and H-1, each carrying one of the four marks that remain.
+
+### 18.24 R-1 and G-1 explained (the user, 2026-10-02)
+
+> can you tell me more about R-1 and G-1
+
+**Finding (R2-174).** Nothing is applied.
+
+**Where the two citations work.** §1.6 item 4 lists the answers the literature gives to "what motivates a
+system to compute the set". §6.3 then says that bounded optimality and resource-rational analysis
+"optimize a computation against externally represented costs (§1.6)" and "do not show that a running
+computation computes its own completed cost". §6.4 says that a computational goal specifies no running
+computation and so no stopping condition, and that resource-rational analysis "does not contradict this
+point. It incorporates the costs of a computation only by specifying a computation to be priced." Both
+corrections bear on these two sections.
+
+**R-1: Russell and Subramanian (1995).**
+- *What the paper says.* An agent is bounded-optimal if its program solves the constrained optimization
+  problem that its architecture and its task environment present (p. 575). Bounded optimality specifies
+  optimal programs, "and it is over programs that designers have control" (p. 576). The utility function
+  is external to the agent and defines the problem the designer solves (p. 583).
+- *What the outline says.* "optimized against its cost from outside, by its designer or architecture".
+  "From outside" and "by its designer" are right. "Or architecture" is not: the architecture sets the
+  constraints and does no optimizing.
+- *What else bears on §6.3.* The paper sets bounded optimality against *metalevel rationality*, in which
+  the system itself optimizes, at each decision, over the computations it will perform. It judges full
+  metalevel rationality "seldom useful" because the metalevel computations themselves take time (p. 576).
+  That is the nearest the cited literature comes to §6.3's question, whether a running computation can
+  price itself, and it supports §6.3: pricing one's own computation is a further computation with a cost
+  of its own.
+- *The correction.* R-1 as proposed in §18.22. The metalevel point is discussion, so it is offered as an
+  optional footnote, R-1f, in line with the user's preference for footnotes.
+
+**G-1: Griffiths, Lieder and Goodman (2015).**
+- *What the paper says.* It declines to build resource limits into computational-level theories. The
+  computational level is defined without the limits on execution, and the limits are treated as a further
+  analysis closer to the algorithmic level (p. 220). Resource-rational analysis establishes levels
+  *between* the computational and the algorithmic (p. 223). Its second step posits a family of algorithms
+  and the cost of each elementary operation; its third finds the algorithm that best trades accuracy
+  against those costs (p. 223). A computation is resource-rational if it maximizes the expected utility
+  of its result minus its cost, and this is the value of computation (p. 224).
+- *What the outline says.* "brings the costs of a computation into a computational-level analysis". The
+  paper says the opposite.
+- *Why it matters inside the paper.* As written, §1.6 contradicts §6.4. §6.4 says that resource-rational
+  analysis prices a computation only once one is specified, which is the paper's own account (p. 223).
+  G-1 makes §1.6 agree with §6.4, and with the source.
+- *What else bears on §6.3.* The authors frame optimal resource allocation as a rational
+  meta-reasoning problem (p. 226), and leave open whether the mind learns to compute resource-rationally
+  (p. 225). In both, the cost of each operation is posited before the computation runs. Neither shows a
+  running computation computing its own completed cost, so §6.3's sentence stands.
+- *A refinement, G-1′.* G-1 cites Lieder and Griffiths (2020) for the same clause. That work is not held,
+  so G-1′ cites it for resource-rational analysis only and gives the levels claim to Griffiths et al.
+  alone.
+
+**Proposed, not applied.**
+
+| | Site | Was | Now |
+|---|---|---|---|
+| R-1 | §1.6, item 4 | bounded optimality, on which a program is optimized against its cost from outside, by its designer or architecture (Russell & Subramanian, 1995) **[verify]**; | bounded optimality, on which the designer, not the agent, optimizes a program for the computational resources its architecture provides (Russell & Subramanian, 1995, pp. 575–576, 583); |
+| R-1f | §1.6, item 4, a footnote on R-1 *(optional)* | *(none)* | Russell and Subramanian set bounded optimality against metalevel rationality, in which the system itself optimizes over the computations it will perform. They judge full metalevel rationality seldom useful, because the metalevel computations themselves take time (1995, p. 576). |
+| G-1′ | §1.6, item 4 | resource-rational analysis, which brings the costs of a computation into a computational-level analysis (Griffiths et al., 2015 **[verify]**; Lieder & Griffiths, 2020). | resource-rational analysis (Lieder & Griffiths, 2020), which keeps resource limits out of the computational level and prices a computation at levels between the computational and the algorithmic (Griffiths et al., 2015, pp. 220, 223). |
+
+**Question (Q139′).** Are R-1 and G-1′ applied, and is R-1f wanted? T-1 and H-1 stand as in §18.22.
