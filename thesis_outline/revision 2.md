@@ -1556,6 +1556,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-168 | 2026-10-02 | The user: "JP-1 and JP-2 contain repetitive information. Only JP-2 is needed. Your two entries about what does separate them are worth mentioning where they belong respectively in 4.1 and 4.2. Do not repeat things though. JP-3 is approved. JP-4 is approved." JP-1 withdrawn. JP-2′, JP-4 and JP-5a to JP-5c applied at 856416e. JP-3 done: Code Cell F block F.14 and nb appdx. F §10 at f6c4c52 (decision B16), and its result reported in §4.2.1 at 54dbfd2. The control bears on §6.1 and on JP-4 (Q138) | §18.18 |
 | R2-169 | 2026-10-02 | The user: "JP-6 is alright, but it is not clear to me what you want to say with that, and your grammar and punctuation is wrong." JP-6 withdrawn; its point stated, and JP-6′ drafted in short sentences. Not applied (Q138′) | §18.19 |
 | R2-170 | 2026-10-02 | The user: "Q138: approved." JP-6′ applied to §6.1 at 0246c00 | §18.20 |
+| R2-171 | 2026-10-02 | The user: "B16 is approved. Now apply BL-14." Decision B16 confirmed. BL-14n applied to Text cell 3 §1 of `main.ipynb` at 5984ee9; BL-14 is closed | §18.21 |
 
 ---
 
@@ -11424,3 +11425,26 @@ defined and used once; nine **[verify]** marks; the table of word allocation re-
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). Confirmation of B16's
 three parts. The nine marks.
+
+### 18.21 B16 confirmed; BL-14n applied (the user, 2026-10-02)
+
+> B16 is approved. Now apply BL-14.
+
+**Rulings (R2-171).**
+- *B16 is confirmed.* What block F.14 reports, the agent's choice, is approved. `agent/decisions.md` B16
+  now reads Settled, decided by the user.
+- *BL-14n is applied,* at commit 5984ee9. BL-14a and BL-14b were applied to the outline at R2-155; BL-14c was
+  dropped at R2-156. BL-14 is closed.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| BL-14n | `main.ipynb`, Text cell 3 §1 | and because log-odds is the standard coordinate for a proportion. The quadrature, the grid and the default base world prior live in \(\zeta\). | and because over \(\zeta\) every \(\mathrm{Beta}(\alpha,\beta)\) prior has its mode inside the scale, which the mode criteria need (Text cell 4, Part D). The quadrature, the grid and the default base world prior live in \(\zeta\). |
+
+The new ground is the one BL-14a gave the outline's §3.2. Its argument is in Text cell 4, Part D ("Why the
+mode is read over ζ"), which cites MacKay (1998, p. 80).
+
+**Checks.** The pattern occurred once; the cell read back with the new text once and the old clause
+absent; the notebook stays nbformat 4.5 with 27 cells. The edit is to markdown only and changes no code
+and no output, so the notebook was not run (`agent/agent.md` §5.1).
+
+**Open tasks of round BL.** The nine **[verify]** marks, each cleared when its source is supplied.

@@ -991,11 +991,10 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   simulation, since q_lit reweights the prior away from a low-end region.
 
 ### B16. §4.2's prior is varied once: a uniform prior over the five positions, as a control (block F.14)
-- Status: Settled 2026-10-02 for the control itself. What the block reports is the agent's choice, pending
-  the user's confirmation.
+- Status: **Settled 2026-10-02.**
 - Decided by: the **user** (2026-10-02; `thesis_outline/revision 2.md` §§18.17–18.18, JP-3, R2-168), for
-  running §4.2's comparison again under a uniform prior over the five positions. **agent, pending user
-  confirmation**, for the block's three parts: (a) R² at F.3's located fit under both priors, by class and
+  running §4.2's comparison again under a uniform prior over the five positions, and for the block's
+  three parts, proposed by the agent and approved by the user (R2-171): (a) R² at F.3's located fit under both priors, by class and
   image type, for the literal listener, the tempered control and the full network; (b) the fit located
   again under the uniform prior; (c) movement from the uniform prior.
 - Decision: every block of Code Cell F but F.14 runs on Experiment 1's elicited prior. F.14 gives every
