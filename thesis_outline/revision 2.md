@@ -11874,7 +11874,7 @@ been renamed by the user: `agent/literature/` now holds `Lewis&Bastiaansen_2015_
 - *What the outline has now.* Conjecture II (§5.3.2) states that every class is true from a cut up to the
   top of its scale, and that the classes differ in where the cut \(\theta_A\) lies: just above zero for
   the minimum class, in the interior for the relative class, at one for the maximum class. It states
-  where the cut lies, not what places it there. §5.3.4 adds that \(\theta_A\) is a state settled within
+  where the cut lies, not what places it there. The same subsection adds that \(\theta_A\) is a state settled within
   the trial and that a cut near zero may hover. §5.4 item 7 lists the dynamics of \(\theta_A\) as
   underived: the free-energy term it enters, and what anchors it.
 - *The task.* Either propose what causes the difference (for instance a quantity of the entry, of the
