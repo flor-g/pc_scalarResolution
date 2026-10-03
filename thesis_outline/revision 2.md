@@ -1554,6 +1554,7 @@ The user's rulings in this revision, in order. Each is recorded in full at the s
 | R2-166 | 2026-10-02 | The user: "Now can you tell me more about Franke(2016)?" BL-20 examined: the paper read in full in the authors' open copy. Its claim is that three kinds of response are compatible with one latent belief given a link function for each task, not that the responses agree. Three edits to §2.5 proposed (FR-1 to FR-3) and one question for §4.2.1 raised (FR-4); nothing applied (Q133, Q134, Q135) | §18.16 |
 | R2-167 | 2026-10-02 | The user: "Q133: approved. Q134: clause. Q135: yes. We should also pay attention to how we justify not using Degen's collected result but using Xiang et al"s." FR-1 to FR-4 applied and the reference entry added, at 817e3af; the paper is held as `agent/literature/Franke_et_al_2016.pdf`. BL-20 is closed. The justification examined: §4.1.1's two reasons apply to Xiang et al.'s prior as well, so they do not separate the two evaluations; four edits proposed (JP-1 to JP-4), none applied (Q136, Q137) | §18.17 |
 | R2-168 | 2026-10-02 | The user: "JP-1 and JP-2 contain repetitive information. Only JP-2 is needed. Your two entries about what does separate them are worth mentioning where they belong respectively in 4.1 and 4.2. Do not repeat things though. JP-3 is approved. JP-4 is approved." JP-1 withdrawn. JP-2′, JP-4 and JP-5a to JP-5c applied at 856416e. JP-3 done: Code Cell F block F.14 and nb appdx. F §10 at f6c4c52 (decision B16), and its result reported in §4.2.1 at 54dbfd2. The control bears on §6.1 and on JP-4 (Q138) | §18.18 |
+| R2-169 | 2026-10-02 | The user: "JP-6 is alright, but it is not clear to me what you want to say with that, and your grammar and punctuation is wrong." JP-6 withdrawn; its point stated, and JP-6′ drafted in short sentences. Not applied (Q138′) | §18.19 |
 
 ---
 
@@ -11388,3 +11389,26 @@ for the first reading, which the control does not support.
 
 **Open tasks of round BL.** BL-14n (the notebook's "standard coordinate" clause). Q138. Confirmation of
 B16's three parts. The nine marks.
+
+### 18.19 JP-6 redrafted (the user, 2026-10-02)
+
+> JP-6 is alright, but it is not clear to me what you want to say with that, and your grammar and punctuation is wrong.
+
+**Finding (R2-169).** JP-6 is withdrawn. It ran three claims into one sentence, joined by "however", a
+colon, "where" and "and", and it did not say what it was for.
+
+**What it is meant to say.** §6.1 names the elicited prior as the suspect for the misfit under shapes, and
+JP-4 adds that a prior pooled from single choices overstates the concentration at degree zero. A reader
+can take the two together to mean that the model was given too concentrated a prior and would fit with a
+truer one. The control tests that reading in the one case it ran, a uniform prior: the fit under shapes
+gets worse, not better. So the control does not support that reading. It says nothing about the other
+reading, that the listeners' strengthening varies with the prior in a way the architecture cannot follow.
+
+| | Site | Was | Now |
+|---|---|---|---|
+| JP-6′ | §6.1, the minimum class, after JP-4's sentence | A prior pooled from single choices would overstate such a concentration if each choice tends to the mode of the participant's belief (§2.5). | A prior pooled from single choices would overstate such a concentration if each choice tends to the mode of the participant's belief (§2.5). A truer prior would then be less concentrated. A uniform prior, the case Xiang et al.'s slider task points to, does not improve the fit under shapes. It lowers \(R^2\) from 0.094 to 0.069 and moves the full network's mean position from 4.25 to 4.58, further above the data at 3.59 (nb appdx. F §10). The control therefore does not support the reading that a less concentrated prior would repair the fit. |
+
+Every number is printed by Code Cell F: 0.094 by blocks F.10 (c) and F.14 (a), 0.069 by F.14 (a), 4.25 by
+F.8, 4.58 and 3.59 by F.14 (c).
+
+**Question (Q138′).** Is JP-6′ applied?
