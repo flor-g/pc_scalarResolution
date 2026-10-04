@@ -1018,6 +1018,35 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   minimum class is 4.58 under both image types, where the data lie at 3.59 (shapes) and 4.42 (artefacts).
 - Findings added later: none.
 
+### B17. Experiment 2 is read participant by participant from the authors' file (block F.15)
+- Status: **Settled 2026-10-04.**
+- Decided by: the **user** (2026-10-04; `thesis_outline/revision 2.md` §§19.4–19.6, R2-183 to R2-185):
+  the per-participant data sought (Q153) and downloaded (Q155) to check option (a) of outline §5.3.2;
+  the finding put into the paper (Q157); the specification N1 to N4 and OT1-5 to OT1-9 approved (Q159).
+  The two readings of the participants who mark only the top image are left open (Q156).
+- Decision: `data/xiang_2022/Expt2.adjTVJ.csv`, the authors' file unchanged (CC-BY, OSF nr6a4), is
+  vendored beside the item aggregate. Block F.15 reads it and prints (a) the share of responses that are
+  intervals [k, 5] in the adjective's own orientation; (b) per item, the total-variation distance of the
+  cut distribution to the nearest unimodal one, with its p by 2,000 draws (seed 500); (c) the participants
+  who cut at k = 5 on at least half their minimum items; (d) (b) without them; (e) F.12 (c)'s antonym sums
+  and (f) F.13 (b)'s empirical literal listener, with and without them. The 48 participant x item cells
+  whose participant id recurs are set aside where a participant's five responses are read together.
+- Theoretical reason: option (a) of outline §5.3.2 predicts that each item's individual cuts cluster
+  about one place, a prediction about individual responses that the aggregate cannot test. The ground is
+  stated in the paper, not in the notebook (composition guide, Entry 10).
+- Implementational reason: the block reads its own file and runs no model; F.1–F.14 print the same 344
+  lines as before. Its mean judgements reproduce the aggregate's `tvj` to 4.5e-7, and its rows for all
+  participants reproduce F.12 (c) and F.13 (b), which are its checks.
+- Bogacz status: none. No operation of the model changes.
+- Depends on it: nb appdx. F §11; outline §4.2.1 (*Individual responses*), §4.2.6 (*Caveats*), §5.1.5,
+  §5.2.5, §5.3.2 (option (a)).
+- Evidence: Code Cell F, block F.15. Unimodality is rejected for 10 of 24 minimum items and none of the
+  72 others; 23 participants (9 of 56 under shapes, 14 of 57 under artefacts) mark only the top image on
+  at least half their minimum items and on 95 to 100% of their relative items; without them it is
+  rejected for no item, and the antonym sums at positions 1 to 4 are 0.98, 0.97, 0.95, 0.93 (shapes) and
+  0.99, 0.97, 0.87, 0.77 (artefacts). §4.2.6's departure stands without them (+0.28, +0.88).
+- Findings added later: none.
+
 ### B10. The notebooks report the conditions and take no position on what counts as strengthening
 - Status: Settled
 - Decided by: user (2026-09-14)

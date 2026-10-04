@@ -1,14 +1,16 @@
-# Xiang, Kennedy, Xu & Leffel (2022) — derived item aggregate
+# Xiang, Kennedy, Xu & Leffel (2022) — derived item aggregate and Experiment 2's individual responses
 
-The one data file in this repository. It exists so that Code Cell F (Appendix F of `main.ipynb`)
-can print the model's fit **against** these data, which C6 requires it to print rather than quote:
-an R² is a statistic of the model against the data, so the data have to be present.
+The two data files in this repository. They exist so that Code Cell F (Appendix F of `main.ipynb`)
+can print the model's fit **against** these data, and the data's own statistics, which C6 requires
+it to print rather than quote: an R² is a statistic of the model against the data, so the data have
+to be present.
 
 ## Contents
 
 | file | bytes | sha256 |
 |---|---|---|
 | `xiang_items.csv` | 34803 | `c23d930d48357455b797a953651459e97b4371ef53de00b745cafbeb792004a0` |
+| `Expt2.adjTVJ.csv` | 1280964 | `0b4827f8b2ce1b37eb1a89ca2d3d3d3cc6593de9c19b159d39824c50ddc4b423` |
 
 480 rows = 96 items × 5 scale positions. One header row. Columns:
 
@@ -27,16 +29,38 @@ an R² is a statistic of the model against the data, so the data have to be pres
 
 Item counts by class and image type: maximum 16 + 16, minimum 12 + 12, relative 20 + 20.
 
+## `Expt2.adjTVJ.csv`: Experiment 2, one row per participant and image
+
+The authors' file, unchanged (decision B17). 14,160 rows: each participant judged all five images
+of each item they saw, so each participant gives one response per image. Block F.15 of Code Cell F
+reads these columns only:
+
+| column | meaning |
+|---|---|
+| `subj` | the participant's id |
+| `adj` | the adjective |
+| `img_set` | the image set; `curved-greenline` here is `curved_greenline` in `xiang_items.csv` |
+| `img_type` | `shape` or `artifact` |
+| `adj_type` | `Maximum`, `Minimum` or `Relative` |
+| `scale_updated` | the image's position 1…5 in the adjective's own orientation |
+| `response2` | 1 if the participant judged that the sentence describes the image, 0 if not |
+
+Three participant ids recur across two sets of trials (48 participant × item cells with ten rows
+rather than five). Block F.15 sets those cells aside wherever it reads a participant's five
+responses together, and keeps their rows in the mean judgements, as the aggregate's `tvj` does.
+
 ## Provenance
 
-Derived from the authors' public OSF repository, **https://osf.io/nr6a4/**, licensed **CC-BY**.
+Both files come from the authors' public OSF repository, **https://osf.io/nr6a4/**, licensed **CC-BY**.
+`Expt2.adjTVJ.csv` is `Expt2.Truth_value_judgment/Expt2.adjTVJ.csv` there, downloaded 2026-10-04.
+`xiang_items.csv` is derived from it and three other files.
 Cite the article, not this file:
 
 > Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention:
 > A case study on gradable adjectives. *Semantics and Pragmatics, 15*(9).
 > https://doi.org/10.3765/sp.15.9
 
-Four source files were read:
+Four source files were read for `xiang_items.csv`:
 
 - `Expt1.priors/expt1.priors.adjsplitted.byitem.csv` — the elicited degree prior for each of the 96
   items, in that adjective's own orientation. → `prior`
@@ -55,14 +79,15 @@ Two transformations were applied, both following the authors' own treatment:
 
 ## What is *not* here, and why
 
-**The step from those four files to this CSV is documented above but not re-runnable in this
-repository.** The derivation was performed once, in the 2026-09-17 audit, and only its result was
-kept; the source files are not vendored and the script that read them was not saved. Settled by the
+**The step from those four files to `xiang_items.csv` is documented above but not re-runnable in
+this repository.** The derivation was performed once, in the 2026-09-17 audit, and only its result
+was kept; three of the source files are not vendored and the script that read them was not saved.
+The fourth, `Expt2.adjTVJ.csv`, has been vendored since 2026-10-04 for block F.15. Settled by the
 user 2026-09-22: ship the aggregate with its provenance rather than re-derive it. So the sha256
-above pins *this* file against later drift — it does not certify the derivation. Anyone needing that
+above pins `xiang_items.csv` against later drift — it does not certify the derivation. Anyone needing that
 guarantee should go to the OSF node.
 
-The file is the authors' measurements only. **No published statistic of theirs is stored here or
+Both files are the authors' measurements only. **No published statistic of theirs is stored here or
 printed by any cell** (S-5): their LG/QF/ST/hybrid R² values are cited in §5.2's prose. What Code
 Cell F prints is the model's own predictions and our own statistics of those predictions against
 these columns.
@@ -80,6 +105,8 @@ is the data; what is modelled is a property of Code Cell F, not of the aggregate
 .venv/bin/python data/xiang_2022/check_data.py
 ```
 
-Reads the CSV and reprints the six empirical class profiles (F1 of
+Reads `xiang_items.csv` and reprints the six empirical class profiles (F1 of
 `agent/history.md` §12). It is a data-integrity check and **not** a source
-for any number the paper quotes — under C6 that source is Code Cell F.
+for any number the paper quotes — under C6 that source is Code Cell F. It does not read
+`Expt2.adjTVJ.csv`; the sha256 above pins that file, and block F.15 checks that its mean judgements
+reproduce the aggregate's `tvj` column.

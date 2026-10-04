@@ -9,8 +9,8 @@ separate file, `agent/composition guide.md`, and this file does not repeat it.
 `agent/decisions.md` names that file wherever it is cited from and whatever folder you are in. The
 standards, the records and the audits moved under `agent/` on 2026-09-23; the notebooks, the
 outline and the data stayed at the root, and **the notebooks must be executed with the root as the
-working directory**, since Code Cell F opens `data/xiang_2022/xiang_items.csv` by a relative path
-(§5.1).
+working directory**, since Code Cell F opens `data/xiang_2022/xiang_items.csv` and
+`data/xiang_2022/Expt2.adjTVJ.csv` by relative paths (§5.1).
 
 **Precedence.** The user's instructions in chat come first. After that, the settled entries of
 `agent/decisions.md`, then this file, then `agent/composition guide.md` for prose. When two of these conflict,
@@ -33,7 +33,7 @@ agent works **from**.
 | `main.ipynb` | The primary text: prose, architecture code, evaluation code. | Always. |
 | `archive/` | Retired material, **not part of the paper's materials** (`archive/README.md`). `appendix_E.ipynb`, the relay, was retired there on 2026-09-29 because the relay does not make the update of θ_u local (`thesis_outline/revision 3.md`). Not maintained, not executed. | Any change to main's code or to Eq. (20). |
 | `thesis_outline/` | The dissertation outline. **`integrated_outline.md` is the outline now maintained** (the user, 2026-09-27); it consolidates `sections_3-6.md` and `background_sections.md`, which are **kept as reference only**, in case anything is needed from them. The paper's reference list is at the end of `integrated_outline.md` (moved from `background_sections.md` on 2026-09-27; coupling 11). `revision 2.md` is the procedure record for revising the integrated outline: every change is specified there first and applied only on the user's word. `revisions.md` is the earlier plan and its task blocks, the record of what each change to the two older outlines did. The composition guide covers the outlines. | Before any claim about the paper's argument. Before editing `integrated_outline.md`: read `revision 2.md` first. |
-| `data/xiang_2022/` | The one data file in the repository, the derived item aggregate of Xiang, Kennedy, Xu & Leffel (2022), with its README and `check_data.py`. Code Cell F opens it **relative to the root**, so the working directory matters. | Before touching Appendix F or anything it prints. |
+| `data/xiang_2022/` | The two data files in the repository: the derived item aggregate of Xiang, Kennedy, Xu & Leffel (2022), and the authors' per-participant file of their Experiment 2, read by block F.15 only (decision B17); with the README and `check_data.py`. Code Cell F opens it **relative to the root**, so the working directory matters. | Before touching Appendix F or anything it prints. |
 | `runnb.py` | The executor: `.venv/bin/python runnb.py NOTEBOOK`, in place, one line of verification per run (§5.1). | Every execution. |
 | `backups/` | Folder and file snapshots from before, and during, the life of the repository. Historical: never modify (§4.7). Read a folder's README before trusting its name. | Only to recover something a commit does not hold. |
 | `.gitignore`, `.gitattributes` | Git configuration: what is excluded (`.venv/`, `.DS_Store`, notebook checkpoints, caches), and the nbdime diff and merge drivers for notebooks. | Before changing what git tracks (§4.5). |
@@ -69,7 +69,7 @@ commit is 499918c (2026-09-13). Procedures are in §4.
 | 14, 16, 18, 20 | Appendices A-D | θ_L and g_y; θ\*, locality, alternatives; how many utility directions; why emission is exclusion, and where ℓ₀ enters (Sec. 5, Eqs. (D5)–(D7), decision A3). |
 | 15, 17, 19, 21 | Code Cells A-D | Each prints the numbers the appendix above it quotes; Code Cell A also prints Text cell 3 §2's (decision I10). |
 | 22 | **Appendix F** | The scale-class comparison with Xiang et al. (2022), Eqs. (F1)–(F3). The only cell that reads a data file, and the only place n and Λ are fitted. States the class-to-entry map it runs (a stipulation), reports match and mismatch, and says nothing about what a mismatch is due to. It states no conjecture: Conjectures I and II are pointers to the paper, §§5.3.1–5.3.2 (R2-134; composition guide, Entry 10). |
-| 23 | Code Cell F | The numbers Appendix F quotes, in fourteen blocks, F.1–F.14. n and Λ are swept in its own respawned networks (decision A23); the default n = 10 everywhere else is untouched. Block F.14 is the one control on the prior: every item on a uniform prior over the five positions (decision B16). |
+| 23 | Code Cell F | The numbers Appendix F quotes, in fifteen blocks, F.1–F.15. n and Λ are swept in its own respawned networks (decision A23); the default n = 10 everywhere else is untouched. Block F.14 is the one control on the prior: every item on a uniform prior over the five positions (decision B16). Block F.15 reads Experiment 2 participant by participant (decision B17). |
 | 24 | **Appendix G** | The computational complexity of **this simulation**, one instantiation of the architecture; it represents the process's cost and is not the architecture's complexity (decision I14 and its 2026-09-24 finding): the spectrum of H in closed form, Eq. (G1); the cost operation by operation, Θ where tight and O where not; the Euler step count, Eq. (G2); the total, Eq. (G3). |
 | 25 | Code Cell G | The numbers Appendix G quotes: the spectrum check, the step-count ladder (θ_u fixed, a control), and the wall clock behind `cost:`. Reads `evaluation_network` (Code Cell 2). |
 | 26 | References | APA 7th, alphabetical. Add a work here whenever a new citation enters the text. |
