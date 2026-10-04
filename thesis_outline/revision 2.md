@@ -12352,3 +12352,20 @@ against Experiment 2's individual responses (§§4.2.1, 5.3.2). Proposed:
 *Open for the user.*
 - **Q160.** Approve OT2-1 as worded.
 - **Q161.** Approve OT2-2 and OT2-3, or keep §5.0 and §6.7 as they are.
+
+### 19.10 OT-2: §5.0 and §6.7 applied; the roadmap reworded (the user, 2026-10-04)
+
+> OT2-2: approved. OT2-3: approved.
+> for the roadmap, "section 5 proposes further refinement of the model in addition to the presently implemented architecture"  "section 6 discusses further implications of this study, including  ... , followed by the conclusion."
+
+**Ruling (R2-189).** OT2-2 and OT2-3 applied (outline 584a6bd). OT2-1 is reworded with the user's two
+sentences. The user's "…" is filled from §6's subsection titles, so the revision is shown before it is
+applied (Q162).
+
+**OT2-1′. The roadmap, the Section 5 and Section 6 bullets changed; the others as in §19.9.**
+
+> - **Section 5** proposes further refinement of the model in addition to the presently implemented architecture. Every claim of the thesis holds of the present architecture. Two findings go beyond it: the update of its one plastic parameter departs from local plasticity at the two utility dimensions it runs (§3.4), and the minimum and maximum adjective classes behave asymmetrically in a way the architecture does not predict (§§4.2.1, 4.2.4, 4.2.6). These motivate an additional level that represents alternatives (§5.2) and four conjectures (§5.3). The conjectures are not part of the thesis. They are the proposal's positive heuristic in Lakatos's (1970) sense: suggestions for how the architecture is to be developed, each stated with what it rests on and what remains to be derived (§5.4).
+> - **Section 6** discusses further implications of this study, including how the scale-class comparison is to be read (§6.1), realizability and halting (§6.2), cost in the dynamics (§6.3), what the algorithm specifies (§6.4), its limitations (§6.5) and its predictions (§6.6), followed by the conclusion (§6.7).
+
+*Open for the user.*
+- **Q162.** Approve OT2-1′, the filled list included.
