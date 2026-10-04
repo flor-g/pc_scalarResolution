@@ -12377,3 +12377,100 @@ applied (Q162).
 **Ruling (R2-190).** OT2-1′ applied (outline 45bc062): Section 0 ends with a roadmap after *Core terminology*.
 Round OT is closed: OT-1 (R2-186) and OT-2 (R2-188 to R2-190) are complete, and Q147 to Q162 are settled.
 `main` is pushed to `origin` on the user's word.
+
+## 20. Round LC: the forms of locality (opened 2026-10-04)
+
+### 20.1 The notions of §2.3 compared in form (the user, 2026-10-04)
+
+> now let's look at the locality entry in 2.3. Can you work through all these concepts of locality mentioned and work out where each agree or depart in form (not in name)?
+
+**Ruling (R2-191).** An evaluation; nothing specified or applied. Pages were read in the held copies.
+Not held, and characterized from the outline's own description and general knowledge only: Whittington
+& Bogacz (2017), Lillicrap et al. (2016), Millidge et al. (2020, 2022), Pogodin et al. (2021), I. van
+Rooij (2008), Kwisthout & van Rooij (2020), Lauritzen & Spiegelhalter (1988). The held file named
+`Berwick&Weinberg_1984.pdf` is Smith's (1986) review, so "as reported by Smith" is exact.
+
+*The frame.* For any update, ask what it may read (its read set), what it may write, relative to which
+structure the bound is stated, whether the bound is strict or approximate, and what it is said to buy.
+Six forms result.
+
+| Form | What is bounded | Relative to | Instances in §2.3 |
+|---|---|---|---|
+| A | what a node's update reads: its afferent activities and the weights on its afferent synapses | a given connectivity graph | Bogacz's local computation (2017, p. 199); Pearl's propagation, each processor interrogating its neighbours (1988, p. 145) |
+| B | what a parameter's update reads: the activities at its two ends | one synapse | Bogacz's local plasticity (p. 199) |
+| C | which edges the graph has | a partition into subsystems | Fodor's encapsulation (1983, p. 70), hard and one-way; Simon's near-decomposability (1962, p. 474), approximate and symmetric |
+| D | how much of a sequential process's history a step may read | the process's own output or derivation | subjacency through the parser's two-node left context (Smith, 1986, pp. 224–225); the PIC: transferred material "will be forgotten", no look-back (Chomsky, 2008, p. 143) |
+| E | how many objects one operation combines | the operation | binary Merge, n limited to two (Chomsky, 2008, p. 138) |
+| F | the complexity of the function computed | the problem | tractability (I. van Rooij, 2008; Kwisthout & van Rooij, 2020) |
+
+*Where they agree in form.*
+1. **Bogacz's local computation and Pearl's propagation are one form (A).** Both bound a node's update
+   to its neighbours in a fixed graph. They differ in what follows. Pearl shows that local relaxation
+   need not reach a global solution even when one exists (p. 146, the colouring example). In this
+   architecture it does, because the objective is strictly concave at fixed \(\theta_u\) (§3.4): the
+   global guarantee comes from the objective, not from locality. They also differ in motive less than
+   §2.3 suggests: Pearl gives both a cognitive reason, "our reasoning process is fairly local" (p. 145),
+   and a complexity reason, the exploitation of independencies (p. 146).
+2. **Subjacency and the PIC are one form (D).** Both bound a sequential process's access to its own
+   history: two nodes of left context for the parser, the current phase and its edge for the
+   derivation. Neither has a counterpart in Bogacz's two constraints, which are spatial. The
+   architecture meets form D trivially within a trial, since its dynamics read only current values;
+   across trials it carries forward one summary, \(\theta_u\), as the PIC carries forward an edge.
+3. **Three of the violations share forms with each other.**
+   - *A parameter used where it is not stored.* Friston's (2005) node \(\varphi\) receives errors scaled by
+     \(\sigma\), which is stored on the connections among error neurons, not on \(\varphi\)'s afferents
+     (Bogacz, 2017, Appendix A, p. 209): a violation of A. Weight transport has the same form: the
+     backward pathway needs the forward weights' values at synapses that do not hold them.
+   - *An update that reads another parameter.* Learning \(\Sigma\) needs \(\Sigma^{-1}\), so the change of
+     \(\Sigma_{1,1}\) depends on \(\Sigma_{2,2}\), the weight of another connection (Bogacz, 2017, §5,
+     p. 207): a violation of B.
+   - *One parameter written from many sites.* Weight sharing: the gradient of a tied parameter is a sum
+     of Hebbian products formed at many sites. This is the architecture's own departure at \(m=2\): the
+     gradient of \(\theta_u\) is a sum of \(m\) products formed at \(m\) units (§3.4; nb appdx. B, Eq. B4).
+     It is a violation of B, of the same form as Millidge et al.'s (2022) convolutional case, not of the
+     form Bogacz repairs in §5. That is why the relay, modelled on his §5, did not remove it.
+4. **What separates \(m=1\) from \(m=2\) is the order of pooling and product.** At \(m=1\) the pooled
+   signal \(\langle\varepsilon_S,b\rangle\) reaches the \(\varphi_u\) unit before the product is formed, so
+   the update reads two signals at one site and meets B. At \(m=2\) the products are formed at \(m\)
+   units and only then summed, and no site holds the sum. In form, pooling before the product is local
+   and pooling after it is not.
+5. **Binary Merge agrees in form with the proposal's one opposition per level (E), not with Bogacz.**
+   Bogacz's constraints bound no fan-in: a unit may sum over any number of afferents. §5.2.4's step
+   from binary branching to locality is therefore a derivation inside this architecture (one opposition
+   per level gives \(m=1\), which removes the violation of item 3), not an identity of forms. Its
+   complexity argument is of forms E and F: the branching factor per level is the "number of competing
+   hypotheses per level" on which Kwisthout & van Rooij make tractability depend.
+
+*Where they depart in form.*
+6. **A and B bound what a node or synapse reads given the graph; C bounds the graph.** Bogacz's
+   constraints hold for any connectivity, top-down edges included. Encapsulation forbids the edges from
+   central knowledge to an input system; a predictive-coding hierarchy has exactly those edges, its
+   descending predictions. The architecture has a one-way block of the same shape in the other
+   direction: the clamped lexical level receives nothing from the situation level within a trial.
+7. **Simon's form is approximate and two-timescale; the others are strict.** His (a), short-run
+   independence of subsystems, has no counterpart in the fast subsystem, where \(\varphi_S\) and
+   \(\varphi_u\) settle jointly, one strongly coupled block (§3.4). His (b), long-run dependence only on
+   aggregates, matches the slow variable in form: \(\theta_u\) depends on the settled states only through
+   the aggregate drive \(\sum_y c_y\) (§4.2.5; nb appdx. F, Eq. F3).
+8. **F is a property of the function, A to E of the algorithm.** No algorithmic bound implies F: Pearl's
+   colouring example has local constraints and no guarantee of a global solution (p. 146). Locality is
+   what the syntax, modularity and inference literatures claim it buys; Bogacz claims no complexity
+   benefit for it.
+9. **Motives.** Plausibility for Bogacz (p. 199); speed for Fodor (p. 70); minimal computation and
+   restricted resources for Chomsky (pp. 138, 143); complexity and cognitive plausibility for Pearl
+   (pp. 145–146). Smith's objection to the parser's account of subjacency is that the two-node bound is
+   "an ad hoc stipulation ... to ensure determinacy" (p. 225), with the direction of explanation open.
+   The architecture's own determinacy (§3.0) is declared methodological, which is the move Smith asks
+   for.
+
+*Consequences the user may want in the outline (not specified).*
+- (a) §2.3's last sentence, "How the senses of 'local' in these literatures relate to his is not examined
+  here", could give way to a footnote stating the forms.
+- (b) §3.4 could name the form of its departure: one parameter written from many sites, the form of
+  weight sharing, not of the matrix inverse Bogacz repairs; and the \(m=1\) case as pooling before the
+  product.
+- (c) §5.2.4 could separate its two arguments by form: locality (B, through \(m=1\)) and complexity (E
+  and F), with binary Merge and hypotheses per level as the agreeing forms.
+- (d) Pearl appears in §2.3 under efficiency only; his p. 145 also gives a plausibility motive.
+
+*Open for the user.* **Q163.** Which of (a) to (d), if any, to specify.
