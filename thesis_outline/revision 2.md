@@ -12255,3 +12255,55 @@ aggregate judgement. F.15 follows F.12, so its sums for all participants are F.1
 0.80).
 
 OT-1 is complete. Open in round OT: OT-2 (Q147).
+
+### 19.8 OT-2: how published works frame conjectures (the user, 2026-10-04)
+
+> Can you survey the literature and see how published works generally frame conjectures like these?
+
+**Ruling (R2-187).** A survey for Q147; nothing specified or applied. Pages below were read in the held
+copies, except where marked.
+
+*Four framings found.*
+1. **The conjecture is the thesis, held as a research strategy.** Chomsky calls the strong minimalist
+   thesis "extremely far-reaching" and says that its holding fully is something "no one expects" (2008,
+   p. 135); the strategy is to assume it and see where it fails (p. 137). Simon states "My thesis" as one
+   path to a theory of complex systems, and calls what carries it "our speculations" (1962, p. 481).
+   Anderson lets a conjecture about propositional representation "stand as an independent claim"
+   beside the argument (1978, p. 257).
+2. **Conjectures are part of the contribution, flagged as such.** Chierchia offers "relatively precise
+   conjectures as to where to look" and warns that the programme is not fully worked out (2010, p. 108);
+   his conclusion restates what was "conjectured" among the paper's results (p. 147).
+3. **Speculation marked off within the argument.** Fodor: "a few, highly speculative suggestions"
+   (1983, p. 87). Wolpert: "somewhat speculatively" (2008; held copy without pages).
+4. **The question is named and deferred, with an interim assumption.** Kennedy & McNally leave an
+   explanation "for future work; for now, we assume" a lexical encoding (2005, p. 361). Xiang et al.
+   leave a question open (2022, 9:20) and list open issues for future work (9:41). Griffiths et al. list
+   "avenues for future research" (2015, p. 224).
+
+*Two methodological frames.*
+- **Popper.** Speculative ideas guide discovery although unwarranted from the point of view of science
+  (2002 [1959], p. 16); conjectures are scientific once "controlled by systematic tests" and not
+  dogmatically upheld (p. 278), and those unwilling to expose their ideas to refutation "do not take part"
+  in the game of science (p. 280).
+- **Lakatos.** A research programme has a hard core and a positive heuristic: "a partially articulated set
+  of suggestions or hints" on how to develop its refutable variants, which may be formulated as a
+  "metaphysical" principle and is more flexible than the hard core (1970, as excerpted in an anthology,
+  pp. 193–194; the held copy is that excerpt, scanned upside down; the anthology is not identified, so the
+  pages are the anthology's, not the original's) [verify].
+
+*The genre literature* (not held; from the web, not citable until held): discussion sections carry a move
+"suggest hypothesis" beside "recommendation for further research" (Hopkins & Dudley-Evans, 1988; merged
+with deduction by Swales, 1990); PhD conclusions carry "consolidation of research space" and "future
+research" (Bunton, 2005).
+
+*Reading for Q147 (the agent's).* The four conjectures are numbered, each states what it follows from and
+what remains to be derived, and one option of Conjecture II has met a test (F.15). That is framing 2, and
+in Lakatos's terms the proposal's positive heuristic, not the thesis's hard core. Framing 1 would make the
+thesis a research strategy, whose claim is the strategy's fruitfulness rather than the conjectures'
+truth. Framing 4 understates them. By Popper's line the conjectures differ: option (a) of Conjecture II
+has a stated test; Conjectures I and III follow observations and name what would test them only in
+part; Conjecture IV names no test. Recommendation: the roadmap places Conjectures I–IV in the proposal as
+its positive heuristic, flagged as conjectures (framing 2); the thesis statement stays as it is, with one
+sentence saying that the evaluation motivates the proposal.
+
+*Open.* **Q147** stands, now with the options above.
