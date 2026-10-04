@@ -12369,3 +12369,11 @@ applied (Q162).
 
 *Open for the user.*
 - **Q162.** Approve OT2-1′, the filled list included.
+
+### 19.11 Round OT closed (the user, 2026-10-04)
+
+> approved. apply and push.
+
+**Ruling (R2-190).** OT2-1′ applied (outline 45bc062): Section 0 ends with a roadmap after *Core terminology*.
+Round OT is closed: OT-1 (R2-186) and OT-2 (R2-188 to R2-190) are complete, and Q147 to Q162 are settled.
+`main` is pushed to `origin` on the user's word.
