@@ -12025,3 +12025,51 @@ carries. D1 to D3 meet this.
 - **Q151.** Whether M is OT-1's proposal (it answers Q148).
 - **Q152.** Determinacy: (a) one resting point per item, the classes as regimes; or (b) multistability.
 - **Q153.** Whether to seek the per-participant data of Experiment 2 (bears on Q150).
+
+### 19.4 OT-1: M approved; two options; the data sought (the user, 2026-10-04)
+
+> Q151: approved. Q152: we can present (a) and (b) as options and state consequences of each. Firstly, (a) makes an explicit prediction that needs to be checked against data. Secondly, there is no intrinsic problem of overturning an earlier phase design strategy in a later phase. Q153: yes.
+
+**Ruling (R2-183).** Direction M is OT-1's proposal (Q151, which also settles Q148). Options (a) and (b)
+are both presented, each with its consequences (Q152): (a) makes an explicit prediction to be checked
+against data, and giving up §3.0's determinacy in a later phase is not in itself a problem. The
+per-participant data of Experiment 2 are sought (Q153).
+
+*Where the data are.* Xiang et al.'s OSF node, https://osf.io/nr6a4/ (CC-BY), folder
+`Expt2.Truth_value_judgment`: `Expt2.adjTVJ.csv`, 1,280,964 bytes, download link
+https://osf.io/download/euvws/, beside the authors' script `TVJ.judgmentresult.R` (4,713 bytes). The
+2026-09-17 audit read this file once and did not keep it (`data/xiang_2022/README.md`). The download
+waits for the user's permission.
+
+*Specification (OT1-1 to OT1-4), not applied.* §5 stands at 6,114 words against a target of 3,610; the
+additions come to about 330 words, the footnote included.
+
+**OT1-1. §5.3.2, a new bullet after "What this connects."**
+
+> - **What places the cut.** Nothing in the architecture marks an item's class: an item carries its atomicity \(n\), its lexical strength \(\Lambda\), its base world prior and its entry, and the class must emerge from these. The proposal is that the lexical cuts \(-\theta_L\) and \(+\theta_L\) attract \(\theta_A\): each is a point at which the ascent on \(\mathcal F\) can rest, the more firmly the greater \(\Lambda\).[^attractor] A resting point between them needs a further term, and the finite-variance prior that every new direction needs (§5.2.2) is one. Where the lexical terms dominate, \(\theta_A\) rests at a lexical cut, as for the absolute classes: at one it rests, and zero it can only approach, which is the hovering above. Where the further term dominates, \(\theta_A\) rests in the interior and moves with the prior, as a relative standard depends on context (Kennedy & McNally, 2005, p. 361).
+> - **Two options.** Neither is derived.
+>   - (a) *One resting point per item.* Each item's quantities leave one resting point, and the classes are regimes of one landscape. Determinacy (§3.0) then holds item by item, although the concavity proof need not extend. The option makes an explicit prediction: listeners who share an item's quantities share its cut, so for each item the individual cuts cluster about one place, and a graded mean truth judgement comes from differences between listeners in those quantities. The prediction is to be checked against the individual responses of Experiment 2.
+>   - (b) *Several resting points.* An item's quantities can leave more than one, and where \(\theta_A\) starts decides which is reached. The start cannot be set by the class; it must be set by the item or the trial. Determinacy does not then hold for \(\theta_A\). §3.0 adopts it as a methodological preference for the present architecture, and a later phase may give it up. Listeners who share an item's quantities could settle at different cuts, so a graded mean judgement could arise from sharp individual ones. The option allows individual cuts to cluster about more than one place and does not fix how many.
+
+> [^attractor]: The picture is taken from mechanics, with energy read as \(-\mathcal F\), since this paper maximizes \(\mathcal F\). Between two attracting bodies the point of balance, the Lagrangian point \(L_1\), is an equilibrium but an unstable one: a body displaced from it falls towards one of the two. The lexical cuts play the two bodies, and a stable resting point between them needs a further term.
+
+**OT1-2. §5.4 item 7, first sub-bullet.**
+- *Was:* "the term of the free energy that \(\theta_A\) enters, and what anchors it;"
+- *Now:* "the terms of the free energy that \(\theta_A\) enters: whether the lexical cuts attract it, and which term holds a resting point between them (§5.3.2);"
+
+**OT1-3. §5.4 item 7, a new sub-bullet after "whether \(\pm\theta_L\) bound it (§5.3.2);".**
+- *Now:* "whether an item's quantities leave one resting point or several, options (a) and (b) of §5.3.2;"
+
+**OT1-4. §5.2.2, the concavity bullet.**
+- *Was:* "Affine maps preserve the concavity proof if every new direction has a finite-variance anchor. An unanchored direction would remain flat."
+- *Now:* "Affine maps preserve the concavity proof if every new direction has a finite-variance anchor. An unanchored direction would remain flat. The alternative cut may not keep this property: if the lexical cuts attract it, \(\mathcal F\) need not be concave in \(\theta_A\) (§5.3.2)."
+
+*Checks made.* "Determinacy" is §3.0's term and §3.0 calls it methodological ("This preference is
+methodological, not empirical"), which (b)'s wording follows. Kennedy & McNally (2005, p. 361) was
+read in the held copy (§19.2). The physics carries no citation; agent.md allows citations only from
+`agent/literature/`, and none is needed for a textbook result. If a source is wanted, one must be added.
+
+*Open for the user.*
+- **Q154.** Approve OT1-1 to OT1-4 as worded.
+- **Q155.** Permission to download `Expt2.adjTVJ.csv` (1.28 MB) and, optionally, `TVJ.judgmentresult.R`
+  (4.7 KB) from OSF, into `agent/audits/` (untracked) for a check of option (a).
