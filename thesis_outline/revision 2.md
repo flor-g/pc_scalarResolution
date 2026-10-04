@@ -12139,3 +12139,86 @@ literal listener is built from Experiment 2's means.
   it; the README now names one data file).
 - **Q158.** §5.3.2's sentence "The prediction is to be checked against the individual responses of
   Experiment 2" now has a result; its wording waits on Q156 and Q157.
+
+### 19.6 OT-1: the 23 left open; the finding into the paper; a claim withdrawn (the user, 2026-10-04)
+
+> Q156: leave open as stated. Q157: yes.
+> Can you explain what you mean by "M gives a relative adjective no lexical cut at the top to rest on"? I don't see why.
+
+**Ruling (R2-185).** The two readings of the 23 participants stay open, stated side by side (Q156). The
+finding enters the paper (Q157); its specification follows (OT1-5 to OT1-9, N1 to N4), not applied.
+
+*A claim withdrawn.* §19.5 said that the 23's cutting relative items at the top "favours the task reading:
+M gives a relative adjective no lexical cut at the top to rest on." That is wrong. It carried over D1's
+scale-structure premise (§19.2: a lexical cut only at a closed end), which M as applied does not adopt.
+Conjecture II gives every class, the relative class included, the form \([\theta_A,\theta_L]\): the top
+of the truth region is the lexical cut \(+\theta_L\) in every class. In M the relative class is the
+regime in which the further term dominates, not a class without lexical cuts. A listener in whom the
+lexical terms dominate in every class would rest at \(+\theta_L\) for relative adjectives too, which is
+what the 23 do. The relative items therefore do not separate the two readings. §19.5's sentence is
+superseded by this paragraph.
+
+*§4.2.6 checked* (`empirical_listener.py`, R² by Eq. (F2); with all participants it gives 0.995, 0.961,
+0.190, 0.262 against §4.2.6's 0.995, 0.960, 0.196, 0.261, the small differences unexplained). Without
+the 23 the minimum class's posterior lies \(+0.29\) (shapes) and \(+0.88\) (artefacts) above its
+empirical literal listener, against \(+0.31\) and \(+0.78\); R² is 0.198 and 0.144. The departure does
+not depend on them. Before N2 is run, the notebook's own construction of \(L_0^{\mathrm{emp}}\) is to be
+used, so that the with-all figures reproduce §4.2.6 exactly.
+
+*Specification.* One statement of the finding, in §4.2.1; elsewhere one clause where a ground is
+weighed. §5.1.3, §5.3.1 and §5.3.3 are not changed: they point to §4.2.1 or §5.1.5, which carry it.
+About 290 words in the outline.
+
+**OT1-5. §4.2.1, *The antonym relation*, a new sub-bullet after "Experiment 2 contradicts it. …".**
+
+> - **Individual responses.** Each participant judged all five images of an item, so each response gives a cut. In the adjective's own ordering, 91 to 100% of responses, by class and image type, are true from a cut up to the top. A test of unimodality rejects a single place for the cuts of 10 of the 24 minimum items and of none of the 72 others: for those minimum items the cuts lie just above zero and at the top. The second place comes from 23 of 115 participants, 9 under shapes and 14 under artefacts, who mark only the top image for at least half their minimum items, and for 96 to 100% of their relative items. Without them no item's cuts lie at more than one place, and the sums at positions 1 to 4 are 0.98, 0.97, 0.96 and 0.94 under shapes and 0.99, 0.97, 0.87 and 0.77 under artefacts. Under shapes the gap comes almost wholly from these participants; under artefacts part of it remains (nb appdx. F §11). How their responses are to be read is left open (§5.3.2).
+
+**OT1-6. §4.2.6, *Caveats*, a sentence appended.**
+- *Now:* "The departure does not depend on the 23 participants of §4.2.1: without them the minimum class's posterior lies \(+0.29\) (shapes) and \(+0.88\) (artefacts) above its empirical literal listener (nb appdx. F §11)."
+
+**OT1-7. §5.1.5, *What the data add*, a sentence after "The gap spans several positions and is wider under artefacts (§4.2.1)."**
+- *Now:* "Under shapes it comes almost wholly from 23 participants who mark only the top image; under artefacts part of it remains without them (§4.2.1)."
+
+**OT1-8. §5.2.5, *How far the ground holds*.**
+- *Was:* "The observation depends on reading a mean judgement as a truth value and rests on 11 and 12 image sets (§4.2.1)."
+- *Now:* "The observation depends on reading a mean judgement as a truth value and rests on 11 and 12 image sets; under shapes it comes almost wholly from 23 participants (§4.2.1)."
+
+**OT1-9. §5.3.2, option (a), the last sentence (Q158).**
+- *Was:* "The prediction is to be checked against the individual responses of Experiment 2."
+- *Now:* "Experiment 2's individual responses are consistent with it once 23 participants are set aside who mark only the top image for minimum and relative adjectives alike; with them, the minimum class's cuts lie at two places (§4.2.1). Two readings of those participants are left open. If they read the task as asking for the image that fits best, they fall outside what the prediction concerns. If they are listeners whose quantities put \(\theta_A\) at \(+\theta_L\) in every class, option (a) allows them, as listeners whose quantities differ."
+
+**N1. Data.** `data/xiang_2022/Expt2.adjTVJ.csv`, the authors' file unchanged (CC-BY; 1,280,964 bytes;
+sha256 `0b4827f8b2ce1b37eb1a89ca2d3d3d3cc6593de9c19b159d39824c50ddc4b423`), tracked. README: "the one data
+file" becomes two; a row for the file with its size and sha256; the columns read (`subj`, `adj`,
+`img_set`, `img_type`, `adj_type`, `scale_updated`, `response2`); the 48 participant–item cells with
+repeated participant ids, set aside; provenance `Expt2.Truth_value_judgment/Expt2.adjTVJ.csv` on
+https://osf.io/nr6a4/. The R script is not added.
+
+**N2. Code Cell F, block F.15** (`individual_responses_report()`, called last from
+`appendix_f_report()`, whose docstring becomes "fifteen blocks"; the header comment gains a paragraph
+naming the file). It prints: (a) the share of interval responses by class and image type; (b) per item,
+the distance to the nearest unimodal distribution and its bootstrap p (2,000 draws, fixed seed), the
+count of items below 0.05 by class and type, and the pooled cut distributions; (c) the participants who
+mark only the top image on at least half their minimum items, by image type, their share of the minimum
+class's top cuts, and their relative items' share at the top beside the others'; (d) (b) again without
+them; (e) the antonym sums at positions 1 to 5 with and without them; (f) the minimum and maximum
+classes' \(L_0^{\mathrm{emp}}\) against Experiment 3, R² and the mean-position difference, with and
+without them, built as block F.13 builds it. Run on a scratch copy first; the other blocks' output must
+be unchanged.
+
+**N3. Appendix F §11, "Individual responses"** (anchor `appf-11`; cell 0 gains its contents row).
+Report-only prose, in the register of §10: what is read and what is set aside; the interval form; the
+test and its calibration; the participants who mark only the top image; the figures without them; the
+antonym sums; \(L_0^{\mathrm{emp}}\). It ends "This is reported. This appendix offers no account of
+it." The ground for reading individual responses is given as "in the accompanying paper (§5.3.2)". The
+prose is drafted from F.15's printed output, not from the audit's.
+
+**N4. Records.** `agent/decisions.md` B17 (the per-participant file and block F.15; decided by the user,
+R2-185); `agent/agent.md`: the `data/xiang_2022/` row (two data files) and the Code Cell F row
+(fifteen blocks, B17).
+
+*Order.* N1, N2, run; N3 from the output; OT1-5 to OT1-9 with figures checked against F.15; N4. The
+outline figures above are the audit's and are to be confirmed by F.15 before they are applied.
+
+*Open for the user.*
+- **Q159.** Approve OT1-5 to OT1-9 and N1 to N4.

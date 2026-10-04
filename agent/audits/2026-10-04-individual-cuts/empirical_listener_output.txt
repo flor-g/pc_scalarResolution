@@ -1,0 +1,10 @@
+all participants
+  absolute_max  artifact R2 = 0.961   posterior minus empirical listener, mean position -0.10
+  absolute_max  shape    R2 = 0.995   posterior minus empirical listener, mean position -0.08
+  absolute_min  artifact R2 = 0.262   posterior minus empirical listener, mean position +0.78
+  absolute_min  shape    R2 = 0.190   posterior minus empirical listener, mean position +0.31
+without the 23
+  absolute_max  artifact R2 = 0.947   posterior minus empirical listener, mean position -0.08
+  absolute_max  shape    R2 = 0.995   posterior minus empirical listener, mean position -0.08
+  absolute_min  artifact R2 = 0.144   posterior minus empirical listener, mean position +0.88
+  absolute_min  shape    R2 = 0.198   posterior minus empirical listener, mean position +0.29
