@@ -12222,3 +12222,36 @@ outline figures above are the audit's and are to be confirmed by F.15 before the
 
 *Open for the user.*
 - **Q159.** Approve OT1-5 to OT1-9 and N1 to N4.
+
+### 19.7 OT-1's finding applied (the user, 2026-10-04)
+
+> Q159: approved. go ahead.
+
+**Ruling (R2-186).** N1 to N4 and OT1-5 to OT1-9 applied: notebook, data and records 8f9ad21, outline
+82e8525. Not pushed.
+
+*Was / now.*
+- **N1.** `data/xiang_2022/Expt2.adjTVJ.csv` added, the authors' file unchanged (sha256 matches); the
+  README now describes two data files, the columns block F.15 reads, the recurring ids, and the
+  provenance.
+- **N2.** Code Cell F gains block F.15 (`individual_responses_report()` and its helpers), the constant
+  `EXPT2_CSV`, a header paragraph, "fifteen blocks" in `appendix_f_report`'s docstring, and "read by blocks
+  F.12, F.13 and F.15" in the comment on `tvj`. Run on a scratch copy: 0 errors, 8 figures, every other
+  cell's output identical, cell 23 344 → 448 lines. F.15's rows for all participants reproduce F.12 (c)
+  and F.13 (b), and its means reproduce the aggregate's `tvj` to \(4.5\times10^{-7}\).
+- **N3.** Appendix F §11, "Individual responses" (anchor `appf-11`), drafted from F.15's output; cell 0
+  gains its contents row.
+- **N4.** `agent/decisions.md` B17; `agent/agent.md`: the relative-path note, the `data/xiang_2022/` row
+  and the Code Cell F row.
+- **OT1-5 to OT1-9** as specified in §19.6, with F.15's figures where they differ from the audit's:
+  23 participants are "9 of 56 under shapes and 14 of 57 under artefacts" (not "23 of 115"; 113
+  participants judged minimum items); their relative items at the top "95 to 100%" (not 96); without
+  them the shapes sums are 0.98, 0.97, 0.95, 0.93 (not 0.96, 0.94), over F.12's 11 shape sets; §4.2.6's
+  shapes figure is \(+0.28\) (not \(+0.29\)); "the test rejects a single place for no item" (not "no
+  item's cuts lie at more than one place").
+
+*Corrections to the record.* The audit (§19.5) paired 12 shape sets, F.12 pairs 11: one set has a missing
+aggregate judgement. F.15 follows F.12, so its sums for all participants are F.12's (0.93, 0.87, 0.84,
+0.80).
+
+OT-1 is complete. Open in round OT: OT-2 (Q147).
