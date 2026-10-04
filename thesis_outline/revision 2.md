@@ -12073,3 +12073,69 @@ read in the held copy (§19.2). The physics carries no citation; agent.md allows
 - **Q154.** Approve OT1-1 to OT1-4 as worded.
 - **Q155.** Permission to download `Expt2.adjTVJ.csv` (1.28 MB) and, optionally, `TVJ.judgmentresult.R`
   (4.7 KB) from OSF, into `agent/audits/` (untracked) for a check of option (a).
+
+### 19.5 OT-1 applied; option (a) checked against individual responses (the user, 2026-10-04)
+
+> Q154: approved. "Although determinacy was adopted as a ..., a later phase may still give it up given sufficient motivation" Q155: approved.
+
+**Ruling (R2-184).** OT1-1 to OT1-4 applied (outline 0d1967c), with (b)'s sentence on determinacy
+replaced by the user's: "Although determinacy was adopted as a methodological preference for the
+present architecture (§3.0), a later phase may still give it up given sufficient motivation." The
+footnote count is now 23. The two files were downloaded from OSF into
+`agent/audits/2026-10-04-individual-cuts/` and are not tracked: `Expt2.adjTVJ.csv` (1,280,964 bytes,
+sha256 `0b4827f8…c4b423`) and `TVJ.judgmentresult.R` (4,713 bytes, sha256 `95ecd100…0e0b424`).
+
+*Audit (class (e); nothing from it may be quoted in the paper unless a notebook block prints it).*
+Scripts and outputs: `individual_cuts.py`, `by_participant.py`, `without_top_only.py`,
+`antonym_gap.py`, each with `_output.txt`.
+- **Data.** 14,160 rows, 115 participants, each judging all five images of 24 items, so every
+  participant gives one response vector per item. 48 subject-item cells with repeated subject ids
+  (10 rows) are excluded.
+- **Form.** In the adjective's own ordering, 91–100% of individual response vectors are upward-closed
+  intervals \([k,5]\) (maximum 99.8% under both types; minimum 91.2% shapes, 95.9% artefacts; relative
+  98.1% and 95.1%). Conjecture II's form holds response by response, not only on the mean.
+- **The test.** Per item, the distance (total variation) from the distribution of individual cuts to the
+  nearest unimodal one, calibrated by a parametric bootstrap (2,000 draws). Unimodality is rejected at
+  0.05 for 10 of 24 minimum items (6 artefacts, 4 shapes) and for none of the 32 maximum and 40
+  relative items. The minimum class's cuts sit at two places: position 2, just above zero, and
+  position 5, the top (pooled: shapes 0.85 and 0.12; artefacts 0.51 and 0.22, with 0.14 and 0.12 at
+  3 and 4).
+- **The second place is a split between participants.** 23 participants (9 of the shapes group, 14 of
+  the artefacts group) cut at 5 on at least half their minimum items; most of them on all. They give
+  83% (shapes) and 92% (artefacts) of the minimum class's cuts at 5. They also cut relative items at 5
+  on 100% and 96% of them, against 48% and 38% for the others.
+- **Without them** unimodality is rejected for no item of any class (0 of 95; one relative item is left
+  with no responses). The minimum class's cuts: shapes 0.94 at position 2; artefacts 0.65 at 2, 0.17 at
+  3, 0.13 at 4, 0.02 at 5. Item-level placement in the artefacts varies (*bumpy* shoe at 4, *spotted*
+  pillow at 3) without an evident relation to the prior's mean (*spotted* ladybug: prior mean 4.20,
+  cuts at 2; *bumpy* shoe: 3.00, cuts at 4).
+- **The antonym gap of §4.2.1** (sum of a maximum adjective's and its minimum antonym's mean truth
+  judgements, maximum orientation, positions 1–5). All participants: shapes 0.92, 0.87, 0.84, 0.80,
+  1.01; artefacts 0.96, 0.76, 0.63, 0.56, 1.01 (this reproduces §4.2.1). Without the 23: shapes 0.98,
+  0.97, 0.96, 0.94, 1.00; artefacts 0.99, 0.97, 0.87, 0.77, 1.01. Under shapes the gap is almost
+  entirely theirs; under artefacts a gap remains at positions 3 and 4.
+- A search of Xiang et al.'s held copy found no discussion of individual response patterns in
+  Experiment 2.
+
+*Reading against the options.*
+- Among the other participants, option (a)'s prediction holds: one cluster per item.
+- The 23 are not what (b) as worded produces, since (b) sets the start by the item or the trial, and
+  they differ by participant. Two readings remain, and the data do not separate them: a task reading
+  (marking the image that fits best rather than every image the sentence "appropriately describes"),
+  or listeners whose \(\theta_A\) rests at one for every class. That they cut relative items at the top
+  as well favours the task reading: M gives a relative adjective no lexical cut at the top to rest on.
+
+*Consequences beyond OT-1 (nothing changed).* The antonym gap is the observation on which §4.2.1's
+antonym relation, §5.1's asymmetry, §5.2.5's first motivation and Conjecture III (§5.3.3, "What it
+follows") rest. Under shapes it comes almost wholly from 23 participants; under artefacts part of it
+survives without them. Whether §4.2.6's departure of the minimum class from its own truth judgements
+also depends on them has not been checked: Experiment 3 had other participants, but the empirical
+literal listener is built from Experiment 2's means.
+
+*Open questions for the user.*
+- **Q156.** How the 23 are read: a task reading, a listener regime, or left open with both stated.
+- **Q157.** Whether the finding enters the paper. It qualifies an observation several sections rest on;
+  printing it needs a notebook block and the per-participant file in `data/xiang_2022/` (CC-BY permits
+  it; the README now names one data file).
+- **Q158.** §5.3.2's sentence "The prediction is to be checked against the individual responses of
+  Experiment 2" now has a result; its wording waits on Q156 and Q157.
