@@ -47,6 +47,14 @@ The claims bear on what human scalar processing need not contain to produce an e
 - **Algorithmic-level theories** specify representations and a process operating under resource constraints.
 - Under the adopted distinction, an **algorithmic-level peculiarity** is a pattern not entailed by the computational goal. The term also covers questions that the computational level leaves unspecified but an algorithm must settle.
 
+## Roadmap
+
+- **Sections 1 and 2** give the background. Section 1 sets out scalar resolution, the division between Bayesian pragmatic and grammatical accounts and its limits, and what the literature leaves open about alternatives and scales. Section 2 sets out predictive coding under the free-energy principle, from Bogacz's construction to the challenges it faces, and the paper's position on elicitation and stipulations.
+- **Section 3** specifies the architecture and the design strategy that selects among its options.
+- **Section 4** evaluates it on scalar implicature (§4.1) and on the scale classes of gradable adjectives, against Xiang et al. (2022) (§4.2).
+- **Section 5** proposes further refinement of the model in addition to the presently implemented architecture. Every claim of the thesis holds of the present architecture. Two findings go beyond it: the update of its one plastic parameter departs from local plasticity at the two utility dimensions it runs (§3.4), and the minimum and maximum adjective classes behave asymmetrically in a way the architecture does not predict (§§4.2.1, 4.2.4, 4.2.6). These motivate an additional level that represents alternatives (§5.2) and four conjectures (§5.3). The conjectures are not part of the thesis. They are the proposal's positive heuristic in Lakatos's (1970) sense: suggestions for how the architecture is to be developed, each stated with what it rests on and what remains to be derived (§5.4).
+- **Section 6** discusses further implications of this study, including how the scale-class comparison is to be read (§6.1), realizability and halting (§6.2), cost in the dynamics (§6.3), what the algorithm specifies (§6.4), its limitations (§6.5) and its predictions (§6.6), followed by the conclusion (§6.7).
+
 ---
 
 # 1. Scalar resolution and the limits of the existing division
