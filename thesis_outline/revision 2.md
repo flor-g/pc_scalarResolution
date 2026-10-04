@@ -11964,3 +11964,64 @@ Conjecture II stated without figures).
   standards and the antonym dispute), and where.
 - **Q150.** Whether a notebook block testing per-item cut placement against the prior is wanted, or
   whether OT-1 stays without figures, as Conjecture II does.
+
+### 19.3 OT-1: D4 dropped; the lexical cuts as attractors (the user, 2026-10-03)
+
+> D4 sounds a bit shaky. It is unclear what "across trial" means, since an instance of a class is agnostic to the class in our current proposal. Secondly, we might imagine lexical cuts that exist on the scale as magnetics. In physics, there are three points at which a given object is most likely to rest given that it falls between point A and B: pointA, pointB, or the Lagrangian point. We can motivate a similar mechanism given free energy.
+
+**Ruling (R2-182).** D4 is dropped. The attractor picture is laid out as direction M below. Nothing is
+specified or applied.
+
+*D4 dropped, and the constraint it exposes.* No quantity of the architecture marks an item's class: an
+item carries \(n\), \(\Lambda\), its elicited prior and its entry. A cut learned across trials per class
+has nothing to key on. Every surviving direction must therefore let the class emerge from what an item
+carries. D1 to D3 meet this.
+
+*Direction M: the lexical cuts as attractors of \(\theta_A\).*
+- **The physics, stated precisely.** Between two attracting bodies the point of balance (the Lagrangian
+  point \(L_1\)) is an equilibrium but an unstable one, a saddle; in one dimension, between two wells,
+  it is a maximum. A state that rests there needs a third term: in the restricted three-body problem,
+  the rotating frame supplies it.
+- **What free energy supplies.** \(\theta_A\) is a state settled by descent on \(F\). Candidate terms:
+  (i) a well at each lexical cut, \(-\theta_L\) and \(+\theta_L\), whose depth grows with \(\Lambda\);
+  (ii) the finite-variance prior every new direction needs (§5.2.2), a smooth well for \(\theta_A\);
+  (iii) the belief term, through the base world prior.
+- **Regimes.** Lexical wells dominant: \(\theta_A\) rests at a lexical cut (absolute classes). Smooth
+  term dominant: one interior resting point, placed by the balance and moving with the prior, as a
+  relative standard is context-dependent (Kennedy & McNally, 2005, p. 361). Between: several resting
+  points.
+- **Zero and one.** The asymmetry would be that the well at one can be reached and the well at zero
+  cannot: \(\theta_A\) is drawn towards zero and stays just off it, the hovering of §5.3.2.
+- **How it relates to D1 to D3 and D5.** D1 is the wells, D3 their depth, D2 the smooth term's place,
+  and D5's balanced cut is the interior resting point. M is the recommended combination with a mechanism.
+- **A lead, not quotable.** The \(\theta_A\) probe (class (e), §17.17) found the lexical cut acting as a
+  jump in force on \(\theta_A\), a kink in \(F\); a kink at which the force changes sign is a resting
+  point. Under one placement, \(\theta_A\) rested at the lexical cut at strong \(\Lambda_A\) and above it
+  by a prior-set amount otherwise.
+- **The elicited priors** (computed now from `data/xiang_2022/xiang_items.csv`, mean position in the
+  adjective's own ordering, by item): minimum class 1.19 (1.08–1.36) under shapes and 2.31 (1.25–4.20)
+  under artefacts; maximum class 4.36 and 3.52; relative 3.00 under both, since each relative pair's
+  priors reverse each other. For the absolute pairs the prior's mass sits at the shared end, the
+  maximum adjective's one and the minimum adjective's zero, and more tightly under shapes. On M the
+  prior deepens the well at that end, which fits the audit's lead (§19.2): sharp under shapes, graded
+  under artefacts.
+
+*Tensions.*
+- **Determinacy.** Several resting points make \(F\) non-concave in \(\theta_A\) and the fixed point
+  non-unique, against §3.0's design strategy and §5.2.2's concavity proof. Either (a) each item lies in a
+  regime with one resting point, so determinacy holds per item and the classes are regimes; or (b)
+  multistability is accepted and the starting point decides, which by the constraint above cannot be set
+  by class.
+- **"Most likely".** Settling in the architecture is deterministic. A probability of resting at one point
+  or another is across listeners or trials. Under (b), listeners could settle in different wells, and a
+  pooled truth judgement would be graded although each listener's is sharp. Experiment 2 asks each
+  participant to mark every image that applies, so each response gives a cut and the pooled judgements
+  could be split. Only aggregates are held; the per-participant data would need a download, on the
+  user's permission.
+- **Terms.** In the paper the picture would use wells and resting points; the physical analogy, with
+  \(L_1\)'s instability, belongs in a footnote.
+
+*Open questions for the user.*
+- **Q151.** Whether M is OT-1's proposal (it answers Q148).
+- **Q152.** Determinacy: (a) one resting point per item, the classes as regimes; or (b) multistability.
+- **Q153.** Whether to seek the per-participant data of Experiment 2 (bears on Q150).
