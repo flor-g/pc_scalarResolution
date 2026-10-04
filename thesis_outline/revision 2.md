@@ -11895,3 +11895,72 @@ been renamed by the user: `agent/literature/` now holds `Lewis&Bastiaansen_2015_
   statement of Section 0 does not mention them now. The roadmap can be drafted so that it does not
   prejudge the answer: it would place them in the proposal of Section 5 without placing them in the
   thesis.
+
+### 19.2 OT-1: directions laid out (the user, 2026-10-03)
+
+> Let's think about OT-1 now. What are some directions we can look into?
+
+**Ruling (R2-181).** Directions are laid out below. Nothing is specified or applied. Scope: R2-106 rules
+the derivation of \(\theta_A\)'s dynamics out of this paper, so any direction enters as a conjecture or as
+a clarification in §5.4, not as a derived result.
+
+*The literature's three positions on what fixes a class's standard* (checked in the held copies):
+- **Scale structure.** Open scales have relative standards without exception; closed-scale standards
+  *default* to an endpoint, for two compatible reasons: a fixed value minimizes context-dependence, and
+  the event an adjectival property arises from (Kennedy & McNally, 2005, p. 361). Whether the default is
+  the minimum or the maximum follows, for deverbal adjectives, from the argument's role in the source
+  verb's event (p. 366). Kennedy's (2007) Interpretive Economy states the first reason as a principle
+  (as reported by Lassiter, 2017, p. 107).
+- **Statistics of the comparison class.** Lassiter (2017, p. 120), reporting Lassiter & Goodman, derives
+  the relative/absolute distinction from statistical differences between kinds of reference class,
+  "correlated with, but not fully determined by" boundedness.
+- **Convention.** Xiang et al. (2022, §4): Bayesian inference must be combined with semantic conventions
+  on thresholds; LG, which infers the threshold from the prior, fits truth judgements poorly, especially
+  for absolute adjectives (§1.7.4).
+
+*Directions, in the architecture's quantities:*
+- **D1. Anchoring by the lexical cuts and by affirmability.** \(\theta_A\) rests on a lexical cut where the
+  scale has one, and the architecture has a lexical cut only at a closed end (§4.2.1, *The threshold*).
+  The relative class has none, so its cut is interior. Between the two absolute classes, the cut can
+  rest at one and hovers above zero, which is the asymmetry already conjectured in §5.3.2 and used by
+  Conjecture IV (§5.3.4). One cause would then serve the antonym gap and the class placement. It does
+  not say where in the interior the relative cut lies, nor which end is an adjective's zero (§5.3.4,
+  fourth point; Kennedy & McNally's orientation question).
+- **D2. Placement by the base world prior.** \(\theta_A\) settles where the prior sets it against the
+  lexical field. It would predict prior-dependence within a class. Against it: Xiang et al.'s LG result,
+  and the uniform-prior control, under which the maximum class is unchanged (§4.2.1). For it: the
+  minimum class's image-type difference (data \(-0.83\), priors \(-1.12\); §4.2.4) is the kind of effect
+  a prior-set cut would produce.
+- **D3. Firmness by lexical strength (Conjecture I).** \(\Lambda\) sets how firmly \(\theta_A\) is held at a
+  lexical cut; §5.3.2 already proposes that crossing is resisted at high \(\Lambda\) and possible at low.
+  The classes would order by anchor strength, maximum > minimum > relative. §4.2.2's located fits (the
+  maximum class bounded only from below in \(\Lambda\), the minimum class at a finite 23.11) point the
+  same way but are read neither for nor against Conjecture I (§5.3.1); citing them here would be a
+  reading the paper has declined.
+- **D4. Convention through exposure.** A class's usual cut is learned across trials and \(\theta_A\) starts
+  there within the trial; accessibility already belongs with exposure (§5.2.3). It matches Xiang et
+  al.'s conclusion. Against it: it moves the question to why exposure differs by class, and the present
+  \(\theta_u\) cannot carry it (its sign is fixed by the prior and does not reach the belief; §4.2.5).
+- **D5. A balanced cut where nothing anchors.** For the relative class, the cut that halves the open
+  domain, the cheaper search of §5.2.4, "as for *most*". If balance is in belief mass rather than in
+  scale position, the cut moves with the prior, which may place it high.
+- **D6. Clarification only.** A new point under §5.4 item 7: Conjecture II states where the cut lies by
+  class, not what places it; a derivation needs (i) a term in which a cut held at a lexical cut costs
+  less than one between, (ii) what sets the resting point when no lexical cut holds it, and (iii) why it
+  can rest at one and not at zero (shared with Conjecture IV).
+
+*Agent's recommendation.* D1 with D3 and D2 as one proposal: the cut rests on a lexical cut where one
+exists and can be rested on; how firmly is \(\Lambda\); where it is not held, the prior sets the offset.
+D6's three points go into §5.4 whichever is chosen. D4 and D5 are reported, not proposed.
+
+*A lead, not quotable.* The class-maps audit (class (e), §17.34) found the minimum class's truth
+judgements sharp just above zero under shapes and graded under artefacts, while the maximum class is
+sharp under both. That is what D1+D2+D3 would predict. Quoting it would need a notebook block (Q105 ruled
+Conjecture II stated without figures).
+
+*Open questions for the user.*
+- **Q148.** Which direction, or combination, to specify; or D6 alone.
+- **Q149.** Whether the literature's three positions enter the paper (§1.7.3 reports only the classes'
+  standards and the antonym dispute), and where.
+- **Q150.** Whether a notebook block testing per-item cut placement against the prior is wanted, or
+  whether OT-1 stays without figures, as Conjecture II does.
