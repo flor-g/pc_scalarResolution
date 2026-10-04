@@ -12307,3 +12307,48 @@ its positive heuristic, flagged as conjectures (framing 2); the thesis statement
 sentence saying that the evaluation motivates the proposal.
 
 *Open.* **Q147** stands, now with the options above.
+
+### 19.9 OT-2: Q147 settled; the roadmap specified (the user, 2026-10-04)
+
+> approved. Note that nothing in our thesis is not satisfied by the presently implemented architecture, but we have one violation of local plasticity and we have found further patterns (adjective class asymmetry) that the present architecture fail to predict, which motivates the four conjectures.
+
+**Ruling (R2-188).** Q147 settled: Conjectures I–IV are not part of the thesis. The roadmap places them in
+the proposal as its positive heuristic, flagged as conjectures (framing 2 of §19.8); the thesis statement
+is unchanged. The user's note gives what the roadmap says motivates them: every claim of the thesis holds
+of the present architecture; one departure from local plasticity, and the asymmetry between the adjective
+classes, which the architecture does not predict, motivate the proposal and the conjectures.
+
+*Choices made in drafting.*
+- The motivating sentence goes in the roadmap, not in the thesis paragraph, so the thesis paragraph
+  stays as it is and nothing is said twice.
+- "Departure", the outline's word (§§0, 3.4, 6.7), is kept for the user's "violation".
+- Lakatos (1970) is already in the reference list and cited without a page in §2.5 (protective belt);
+  the roadmap cites him the same way. The held excerpt confirms the notion (§19.8).
+- The roadmap goes last in Section 0, after *Core terminology*. About 250 words; Section 0 stands at
+  830 against a target of 490.
+
+**OT2-1. Section 0, a new subsection after *Core terminology*.**
+
+> ## Roadmap
+>
+> - **Sections 1 and 2** give the background. Section 1 sets out scalar resolution, the division between Bayesian pragmatic and grammatical accounts and its limits, and what the literature leaves open about alternatives and scales. Section 2 sets out predictive coding under the free-energy principle, from Bogacz's construction to the challenges it faces, and the paper's position on elicitation and stipulations.
+> - **Section 3** specifies the architecture and the design strategy that selects among its options.
+> - **Section 4** evaluates it on scalar implicature (§4.1) and on the scale classes of gradable adjectives, against Xiang et al. (2022) (§4.2).
+> - **Section 5** is a proposal. Every claim of the thesis holds of the present architecture. Two findings go beyond it: the update of its one plastic parameter departs from local plasticity at the two utility dimensions it runs (§3.4), and the minimum and maximum adjective classes behave asymmetrically in a way the architecture does not predict (§§4.2.1, 4.2.4, 4.2.6). These motivate an additional level that represents alternatives (§5.2) and four conjectures (§5.3). The conjectures are not part of the thesis. They are the proposal's positive heuristic in Lakatos's (1970) sense: suggestions for how the architecture is to be developed, each stated with what it rests on and what remains to be derived (§5.4).
+> - **Section 6** interprets the scale-class comparison, discusses realizability, halting and cost, states the limitations and predictions, and concludes.
+
+**A consequence to settle (the agent's).** Since R2-186, §5.0's "None is tested by the evaluations of §4"
+and §6.7 item 5's "none is tested (§5.0)" are no longer exact: option (a) of Conjecture II has been checked
+against Experiment 2's individual responses (§§4.2.1, 5.3.2). Proposed:
+
+**OT2-2. §5.0, first bullet.**
+- *Was:* "This section states four conjectures. None is tested by the evaluations of §4."
+- *Now:* "This section states four conjectures. The evaluations of §4 were not designed to test them; one prediction of Conjecture II has since been checked against Experiment 2's individual responses (§§4.2.1, 5.3.2)."
+
+**OT2-3. §6.7, item 5.**
+- *Was:* "Four conjectures are stated beside it, and none is tested (§5.0)."
+- *Now:* "Four conjectures are stated beside it; apart from one prediction of Conjecture II, checked against Experiment 2's individual responses, none is tested (§5.0)."
+
+*Open for the user.*
+- **Q160.** Approve OT2-1 as worded.
+- **Q161.** Approve OT2-2 and OT2-3, or keep §5.0 and §6.7 as they are.
