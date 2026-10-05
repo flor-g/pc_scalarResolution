@@ -12474,3 +12474,85 @@ Six forms result.
 - (d) Pearl appears in §2.3 under efficiency only; his p. 145 also gives a plausibility motive.
 
 *Open for the user.* **Q163.** Which of (a) to (d), if any, to specify.
+
+### 20.2 Weight sharing: the debate, the biological evidence, and the violations under the other forms (the user, 2026-10-05)
+
+> can you look into debates on weight sharing? What is argued by who to be not plausible about it? What evidence do we currently have on the plausibility of weight sharing in organisms? It doesn't have to be human brain. Secondly what are the listed violations' status for other claims of locality considered here?
+
+**Ruling (R2-192).** An evaluation; nothing specified. Held and read: Salinas & Thier (2000), Pearl (1988),
+Bogacz (2017), Fodor (1983), Simon (1962), Chomsky (2008), Smith (1986). Everything else below comes from
+the web (abstracts, publisher pages, one full text) and is not citable until held.
+
+*Who argues weight sharing is implausible, and on what ground.* Two grounds recur.
+- **The update is not local.** Pogodin, Mehta, Lillicrap & Latham (2021, NeurIPS): convolutional networks
+  "require weight sharing – something real neurons simply cannot do", since biological weight updates must
+  be local; identical updates at distant positions would need non-local coordination. Millidge et al.
+  (2022, Appendix A; cited in §2.3, not held) make the same identification for convolutional
+  predictive-coding networks. This is form (iii) of §20.1: one parameter written from many sites.
+- **Identity cannot be realized or kept.** Ott, Linstead, LaHaye & Baldi (2020, *Neural Networks* 126):
+  exact sharing of connection strengths over spatial distance is hard to realize physically and to
+  maintain over time; sharing is "a pragmatic optimization approach", not a necessity. This ground does
+  not depend on the learning rule: it concerns storage, not update.
+- Bartunov, Santoro, Richards, Hinton & Lillicrap (2018) treat locally connected, untied networks as the
+  biologically realistic case and note that sharing buys generalization and memory.
+
+*Remedies, by form.* Untie (Millidge et al., 2022; Bartunov et al., 2018); untie and re-equalize by local
+means, with lateral connections, an anti-Hebbian rule and a sleep-like phase (Pogodin et al., 2021, who
+cite sleep-dependent plasticity, lateral connections between similarly tuned neurons, and saccades as
+the source of translated inputs); untie and let invariance be learned from transformed input (Ott et al.,
+2020; earlier, Földiák's 1991 trace rule, which learns translation invariance with a Hebbian rule on a
+temporal trace).
+
+*Evidence in organisms.* None of it shows a plastic weight written by aggregation across distinct
+neurons. What exists is sharing in three other forms.
+1. **Shared specification, written once by development.** The *Drosophila* optic lobe repeats the same
+   cell types in retinotopic columns (Nern et al., connectome of the optic lobe: about 53,000 neurons in
+   727 types). The genome cannot specify every weight and must encode compressed wiring rules (Zador,
+   2019, the "genomic bottleneck"; Shuvaev, Lachi, Koulakov & Zador, 2024, *PNAS* 121(38), compress a
+   network's weights into such a "genome"). Repetition across space is what compression yields. The
+   *Drosophila* head-direction circuit is a ring attractor whose connectome (Hulse et al., 2021, *eLife*)
+   is analysed as approximately rotation-symmetric connectivity, the same profile at every position.
+   Form: one rule written to many sites, not many sites writing one parameter.
+2. **One factor applied to many synapses, written from one site.** Synaptic scaling (Turrigiano, Leslie,
+   Desai, Rutherford & Nelson, 1998, *Nature* 391): chronic activity changes scale all of a neuron's
+   excitatory inputs multiplicatively, as a function of that neuron's own activity. Later work finds
+   scaling often not uniform: synapse-specific and confined to dendritic branches (e.g., Sutton et al.,
+   2006). Gain modulation (Salinas & Thier, 2000, held): attention changes tuning amplitude "in an almost
+   perfectly multiplicative way" (p. 20, reporting Treue & Martínez-Trujillo, 1999), and dendritic
+   nonlinearities between nearby synapses may supply the multiplication (p. 20, reporting Mel). This is a
+   gain on activity within one neuron, not a learned weight tied across neurons.
+3. **The function of sharing obtained without it.** Learned invariance (Földiák, 1991; Ott et al.,
+   2020; Pogodin et al., 2021). Evidence that sharing is dispensable, not that it occurs.
+
+*What this means for the architecture.* The organism-level evidence supports a shared quantity written
+from one site or written once by development, and gives no support to one plastic quantity written from
+many sites. At \(m=1\) the update of \(\theta_u\) is formed at one site from a pooled signal (§20.1, item 4),
+the form of item 2: a single factor on one projection, updated from one place. At \(m=2\) it is the
+unsupported form. Of the remedies, untying corresponds to one gain per utility unit (§5.2.4's first
+alternative route), dynamic equalization to Pogodin et al. (its second), and the cascade's one opposition
+per level to untying across levels rather than positions.
+
+*Second question: the three violations under the other forms of §20.1.*
+
+| Violation | A: Pearl | C: Fodor | C: Simon | D: subjacency, PIC | E: binary Merge | F: tractability |
+|---|---|---|---|---|---|---|
+| (i) a parameter used where it is not stored (Friston 2005; weight transport) | not a violation: a processor may "interrogate its neighbors and compare their parameters to its own", over links open in both directions (p. 145) | no bearing | no bearing | no bearing | no bearing | no bearing |
+| (ii) an update reads another parameter (\(\Sigma^{-1}\)) | outside its scope: ch. 4 treats inference with fixed parameters | no bearing within a module | permitted within a subsystem | no bearing | no bearing | no bearing: polynomial |
+| (iii) one parameter written from many sites (weight sharing; \(\theta_u\) at \(m=2\)) | outside its scope (no learning in ch. 4) | no bearing during processing: the parameter is fixed while a module computes | permitted: it is his (b), long-run dependence only on aggregates (p. 474) | no bearing: the sum is over sites, not over history | at \(m=2\) the sum combines two objects, which binary arity allows | no bearing: a sum over \(m\) terms |
+
+- The three are violations only under Bogacz's two constraints, and (i) only because of his storage
+  rule: a neuron reads the weights "associated with these inputs" (p. 199), and a synapse transmits one
+  way. Pearl's processors read their neighbours' parameters over two-way links, so (i) does not arise.
+- Under the efficiency notions (syntax, modularity, tractability) none of the three counts. Under Simon's
+  form, (iii) is the expected long-run structure.
+- So the departure stated in §3.4 is a departure from biological plausibility as Bogacz defines it, tied
+  to how synapses store and update weights, and not a departure from any efficiency notion of locality in
+  §2.3. Under arity (E) the \(m=2\) case is even admissible.
+
+*Sources to hold if any of this enters the paper* (download needs the user's permission): Pogodin et al.
+(2021); Ott et al. (2020); Bartunov et al. (2018); Turrigiano et al. (1998); Hulse et al. (2021); Nern et
+al. (optic-lobe connectome); Zador (2019); Shuvaev et al. (2024); Földiák (1991); Millidge et al. (2022),
+already cited in §§2.3, 5.2.4.
+
+*Open for the user.* **Q164.** Whether any of this enters the outline (with Q163), and whether to obtain
+the sources.
