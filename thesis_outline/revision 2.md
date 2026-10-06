@@ -14085,3 +14085,33 @@ Notes.
   sentence of §3.2 states the user's meaning of "unbounded scales".
 - **Q190** (the placement of \(\theta_A\)) and **Q191** (the application of group A) stand. **Q188**
   stays open by the user's ruling.
+
+### 22.4 The sentence on algorithmic-level peculiarity in the user's wording (the user, 2026-10-06)
+
+> "Both patterns can arguably be understood as algorithmic-level peculiarities, given that the particular properties of the architecture to which these patterns owe are motivated by avoidance of unbounded inference (that is, a computation resource constraint) ..."
+
+**Ruling (R2-211).** The user's sentence replaces the three sentences of §22.3 that followed the user's
+clause. Nothing is applied. The scratchpad text (`ep1_texts.py`) is updated.
+
+**EP-1, version 4 (the sentence after the user's clause).** "Both patterns can arguably be understood as
+algorithmic-level peculiarities, given that the particular properties of the architecture to which these
+patterns are owed are motivated by the avoidance of unbounded inference (that is, by a constraint on
+computational resources): the joint settlement avoids an unbounded number of levels of recursive
+inference (§3.1), and the closed-scale structure avoids inference over an unbounded scale (§3.2)."
+
+The agent made three changes to the user's wording, each of which the user may reverse.
+- "to which these patterns owe" is written as "to which these patterns are owed", because "owe" needs an
+  object.
+- "a computation resource constraint" is written as "a constraint on computational resources", which is
+  the phrase of the Core terminology.
+- The article is supplied in "the avoidance of unbounded inference".
+
+The continuation after the user's ellipsis is the pair of clauses of §22.3, with "avoids an unbounded
+scale" reworded as "avoids inference over an unbounded scale" so that both clauses name inference. The
+sentence of §22.3 that began "The avoidance of unbounded computation is motivated by the awareness that
+computational resources are bounded" is dropped, because the user's parenthesis now carries that content.
+The supporting sentences of §§3.1 and 3.2 now say "unbounded inference" where §22.3 had "unbounded
+computation". The rest of §22.3 stands.
+
+*Open for the user.* Q192 and Q193 (now on version 4), Q190 and Q191 stand. Q188 stays open by the user's
+ruling.
