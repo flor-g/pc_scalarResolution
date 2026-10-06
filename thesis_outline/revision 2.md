@@ -12956,3 +12956,38 @@ about 960 for version 2.
   harder to read.
 
 *Open for the user.* **Q171.** Whether to apply version 3 as it stands, or with any of the cuts (i) to (iv).
+
+### 20.7 The locality block applied (the user, 2026-10-05)
+
+> good. apply as it stands
+
+**Ruling (R2-197).** LC-1 to LC-8 are applied in version 3 (§20.6), with LC-5 as worded in §20.5 (outline
+fc88eee). The outline is not pushed.
+
+*What changed in the outline.*
+- **§2.3** now ends with three sub-subsections, §2.3.1 (the notions of locality), §2.3.2 (the notions
+  compared in form) and §2.3.3 (weight sharing). They replace the two bullets on the role of locality and
+  on the other literatures. The bullet that places Bogacz's construction now precedes them.
+- **Footnote `otherforms`** is added at the end of Section 2. The outline now has 24 footnote definitions.
+- **§2.4**, last bullet, refers to §2.3.3 for three-factor rules and unit-wide factors.
+- **§3.4**, last bullet, names the form of the departure at \(m=2\), states that the update is
+  implausible in its present form on both grounds of §2.3.3, separates the case \(m=1\), and points to
+  the conjectures of Section 5.
+- **Footnote `sharedgain`** and **§5.2.4** are reduced as specified.
+- **The reference list** gains Nern et al. (2025), Ott et al. (2020) and Zador (2019).
+
+*Two corrections made while applying.*
+- The first run of the script inserted the entries for Nern et al. and Ott et al. inside the introductory
+  paragraph of the reference list, because a wrapped line of that paragraph was taken for an entry. The
+  two entries were removed and inserted in their alphabetical places, and the paragraph was restored.
+  The diff was read in full afterwards.
+- In §3.4, "A relay … does not remove it" became "does not remove the departure". The two new sentences
+  on \(m=1\) now stand between that sentence and the statement of the departure, so the pronoun had no
+  clear antecedent.
+
+*Words.* Section 2 now stands at 4,097 words by a plain count of its text, against a target of 2,080.
+
+*Open.* Q163 (which of the consequences (a) to (d) of §20.1 to specify) is settled by this block for (a),
+(b) and (d) in part: the forms are stated, the departure is named by its form, and Pearl's cognitive
+motive was drafted and then cut in the shortening. Consequence (c), separating §5.2.4's argument from
+locality from its argument from complexity, is not specified.
