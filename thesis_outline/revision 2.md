@@ -12556,3 +12556,85 @@ already cited in §§2.3, 5.2.4.
 
 *Open for the user.* **Q164.** Whether any of this enters the outline (with Q163), and whether to obtain
 the sources.
+
+### 20.3 How the locality material is to be structured (the user, 2026-10-05)
+
+> good. Let's think about how we should structure this. Here are our goals:
+>
+> 1. clarify different notions of locality discussed above.
+> 2. clarify how they overlap or differ in form
+> 3. clarify where Bogacz's local computation and local plasticity sit in this picture
+> 4. clarify evidences regarding the implausibility weight sharing (and plausibility of things that look like weight sharing)
+> 5. conclude with the pointer to m = 2, stating that it is implausible in its current form and point to the conjectures as a potential resolution
+
+**Ruling (R2-193).** A structure is proposed; no text is specified.
+
+*A correction to §20.2.* §20.2 said that at \(m=1\) the update of \(\theta_u\) has the form of a factor written
+from one site and so has support. The outline is already more exact: §2.4 cites synaptic scaling, gain
+modulation and three-factor rules, and footnote `sharedgain` (§3.4) says they are a precedent in form only,
+being driven by activity level or modulatory input and not by the product Eq. (20) requires. The \(m=1\)
+case has a precedent in form; its learning rule has none. The structure keeps that distinction.
+
+*Where the material sits now.* Scattered over five places: §2.3, fourth bullet (Bogacz's constraints,
+weight transport, weight sharing and its two remedies) and fifth bullet (the other literatures, ending
+"not examined here"); §2.4, last bullet (three-factor rules, unit-wide multiplicative factors); §3.4, last
+bullet with footnotes `sharedgain` and `relay`; §5.2.4, *Locality* (the two further routes).
+
+*Proposed structure.* Three sub-subsections inside §2.3, in the order of goals 1 to 4, and goal 5 in §3.4.
+§2.3 keeps its opening bullets (Rao and Ballard, what the free-energy principle adds, its reception) and
+its closing one (Bogacz's construction placed in the landscape).
+
+- **§2.3.1 Notions of locality** (goal 1). Each notion in its own terms, ordered by what it is wanted
+  for, which is where the literatures divide: plausibility (Bogacz's two constraints, with Rao and Ballard
+  meeting them and Friston's 2005 model not) against bounded computation (subjacency and the PIC, binary
+  Merge, encapsulation, near-decomposability, local propagation, tractability). Replaces the fifth bullet
+  and the first sentence of the fourth.
+- **§2.3.2 The notions compared in form** (goals 2 and 3). The table of six forms (§20.1), declared as
+  this paper's classification, as §1.7.1's table is. Then three statements. (i) Form cuts across motive:
+  Bogacz's local computation and Pearl's propagation are one form with different motives, and the
+  efficiency notions spread over four forms. (ii) Where Bogacz's two sit: local computation is form A
+  with a storage rule added, a neuron reads only the weights on its own inputs; local plasticity is form
+  B and has no counterpart in the other literatures. (iii) What counts as a violation follows from those
+  two: the three shapes (a parameter used where it is not stored; an update that reads another parameter;
+  one parameter written from many sites), with weight transport under the first and weight sharing under
+  the third. That none of the three counts under the other notions goes in a footnote. Replaces the
+  fourth bullet's sentences on credit assignment and weight transport, which move here.
+- **§2.3.3 Weight sharing** (goal 4). (i) The two grounds on which it is held implausible: the update is
+  not local (Pogodin et al., 2021; Millidge et al., 2022), and identical weights cannot be realized or
+  kept over distance and time (Ott et al., 2020). (ii) What resembles sharing and is observed: one rule
+  written to many sites by development; one factor on many synapses written from one site (synaptic
+  scaling, gain modulation, three-factor broadcast, moved here from §2.4); invariance learned without
+  sharing, which is also the source of the two remedies. (iii) What separates the two: the direction of
+  writing. One source writing to many synapses is observed; many sites writing one plastic weight is not.
+  The unit-wide factors are driven by activity level or modulatory input, not by a Hebbian product.
+  §2.4's last bullet keeps its point about the locality stipulation and points here.
+- **§3.4, last bullet** (goal 5). The departure is named by its form: at \(m=2\) the update of
+  \(\theta_u\) is one parameter written from \(m\) sites, the form of weight sharing, and implausible in
+  its present form on both grounds of §2.3.3. At \(m=1\) the update is written from one site, with a
+  precedent in form and none for its learning rule. The resolution pointed to is the proposal of Section 5,
+  one opposition per level (§§5.2.2, 5.2.4). Footnote `sharedgain` shrinks to what §2.3.3 does not
+  carry; `relay` stays. §2.3.3 ends with one sentence pointing to §3.4.
+- **§5.2.4, *Locality***. Its two further routes are named by reference to §2.3.3 and not described again.
+
+*Why goal 5 sits in §3.4.* The standing rule is that the background reports the literature and what
+departs from it is stated in Section 3 (guide Entry 8). A judgment on the architecture's own update is
+of the second kind. §2.3.3 can still close on a pointer, so the reader arrives at \(m=2\) from the
+evidence.
+
+*Words.* §2 stands at 3,516 against a target of 2,080. The block replaces about 420 words and is
+estimated at 750 with its table and footnote: a net addition of about 330.
+
+*Sources.* Already in the reference list: Pogodin et al. (2021), Millidge et al. (2022), Turrigiano et al.
+(1998), Salinas & Thier (2000), Frémaux & Gerstner (2016). New, and needed for goal 4: Ott et al. (2020)
+for the storage ground; one source for developmental specification (Zador, 2019, or Hulse et al., 2021);
+Földiák (1991) for learned invariance. Optional: Bartunov et al. (2018), Shuvaev et al. (2024), Nern et
+al. None of the new ones is held.
+
+*Open for the user.*
+- **Q165.** Sub-subsections §2.3.1 to §2.3.3 (no renumbering; the nine references to §2.3 stay valid), or a
+  section of its own, which renumbers §§2.4 and 2.5.
+- **Q166.** Goal 5 in §3.4 with a one-sentence pointer from §2.3.3, or wholly in §2.3.3.
+- **Q167.** "The conjectures" in goal 5: the resolution is the proposal's one opposition per level (§5.2),
+  beside which Conjectures I to IV are stated; whether to say "the proposal of Section 5" or "the
+  conjectures".
+- **Q168.** Which new sources to hold, and whether the user adds them or permits their download.
