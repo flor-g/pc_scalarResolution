@@ -13246,3 +13246,36 @@ text.
 - **Q176** stands, with version 2 of MR-2, MR-4 and MR-6.
 - **Q177.** Whether to make the same pass over the text applied earlier (§§2.3.1 to 2.3.3, §3.4, §5.2.4 and
   the two footnotes), and to show the changes before applying them.
+
+### 21.4 What the result shows and what the conjectures suggest (the user, 2026-10-05)
+
+> for section 0, "the conjectures in section 5 suggest that strengthening can be understood as consequences of contraints... ". The result does not show this. We only decided to obey local computation and it just happened that scalar implicature is predicted by this architecture implemented under local computation. The conjectures shows this much more explicitly
+
+**Ruling (R2-203).** The draft of MR-2 claimed that the results show that some patterns can be understood
+as consequences of constraints on computational resources. The user's position is that the result does
+not show this. This paper adopted the constraint of local computation, and the architecture built under
+that constraint was then found to predict scalar implicature. The conjectures of Section 5 are what
+suggest that strengthening can be understood as a consequence of such constraints. MR-2 is redrafted
+(version 3). Nothing is applied.
+
+**MR-2 (version 3).**
+- *Was:* "- Clarify that an algorithmic-level result does not refute a computational-level theory. It identifies a pattern or question that the computational goal alone does not determine."
+- *Now:* "- Clarify how the results of this paper relate to a computational-level theory such as RSA. Because the line between a computational goal and an algorithmic specification cannot be drawn in a principled way, a model that is built under a constraint on computational resources need not compute the function that a computational-level theory specifies. The present architecture is built under the constraint of local computation, and the function that the architecture computes differs from the function that RSA specifies (§3.1). The results of the architecture therefore do not implement RSA's goal, and the results alone do not refute RSA. The results also do not show that scalar implicature is a consequence of the constraint. This paper adopts the constraint of local computation, and the architecture that satisfies the constraint predicts scalar implicature (§4.1). The conjectures of Section 5 suggest that strengthening can be understood as a consequence of constraints on computational resources."
+
+*A consequence for MR-5 and for the thesis statement.* Version 1 of MR-5 defined an algorithmic-level
+peculiarity as "a pattern that can be understood as a consequence of constraints on computational
+resources". The thesis statement says that scalar implicature and the extreme-favouring posterior "can
+arise from that settlement as an algorithmic-level peculiarity". With that definition the thesis
+statement would claim what the user says the result does not show. A weaker definition is drafted, under
+which the thesis statement stays true:
+
+**MR-5 (version 2).**
+- *Was:* "- Under the adopted distinction, an **algorithmic-level peculiarity** is a pattern not entailed by the computational goal. The term also covers questions that the computational level leaves unspecified but an algorithm must settle."
+- *Now:* "- An **algorithmic-level peculiarity** is a pattern that a model produces when the model is built under constraints on computational resources. The term does not assert that the constraints cause the pattern. The term also covers questions that a computational-level theory leaves unspecified but that an algorithm must settle."
+
+*Open for the user.*
+- **Q178.** Whether MR-5 (version 2) states what the term is meant to say. The alternative is to keep the
+  stronger definition and to change the third question of Section 0 and the thesis statement, so that
+  neither says that the implicature arises "as an algorithmic-level peculiarity".
+- **Q176** stands, with MR-2 (version 3), MR-4 and MR-6 (version 2), and MR-5 as decided under Q178.
+- Q174, Q175 and Q177 stand.
