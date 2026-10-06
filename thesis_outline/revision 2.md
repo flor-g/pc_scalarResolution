@@ -14115,3 +14115,43 @@ computation". The rest of §22.3 stands.
 
 *Open for the user.* Q192 and Q193 (now on version 4), Q190 and Q191 stand. Q188 stays open by the user's
 ruling.
+
+### 22.5 The thesis statement, the supporting sentences and group A applied (the user, 2026-10-06)
+
+> Q192: approved. Q193: approved. Q190: let's address this separately. Q191:
+> section 0 clarification: "among the statements of this paper, only the four to which section 5 is dedicated are called conjectures, as they are not yet implemented and checked quantitatively. The conjectures nevertheless serve as the completion of this paper's proposed model."
+> 3.1 item 2: "Local plasticity ... is a constraint that the model would meet ..."
+> Group A is good otherwise and is ready to be applied.
+
+**Ruling (R2-212).** Applied (outline cb2c8cf).
+- **Q192.** The thesis statement takes version 4 of §22.4, and question 3 of Section 0 takes the wording
+  of §22.3.
+- **Q193.** The three supporting additions of §22.3 are applied in §§1.2, 3.1 and 3.2, with "unbounded
+  inference" as in §22.4.
+- **Q191.** The 36 drafts of §22.2 are applied with two changes that the user made.
+  - *The clarification in Section 0 (EP-5b).* The roadmap now reads: "Among the statements of this paper,
+    only the four to which Section 5 is dedicated are called conjectures, as they are not yet implemented
+    and checked quantitatively. The conjectures nevertheless serve as the completion of this paper's
+    proposed model." The agent's sentence is not used. The first bullet of §5.0 keeps the draft of EP-5c.
+  - *§3.1, item 2 (EP-4b).* "requirement" is replaced by "constraint": "Local plasticity … is a
+    constraint that the model would meet if the model were implemented at one utility dimension". The
+    agent carried the same word to the three sentences that refer to that item (EP-4a in Section 0, EP-4c
+    in §3.4, EP-4d in §6.5), so that the outline uses one term.
+- The two further changes noted under EP-12 are applied: the ten generic occurrences of "construction" in
+  §2.5 are now "account", and the definition of footnote `terms` stands at the end of Section 0, after
+  the first use of the marker.
+- The name of Section 6 is also changed in the row of the word-allocation table.
+- **Q190** is to be addressed separately, so EP-6 is not drafted. **EP-13** and **EP-18** stand as §22.2
+  left them.
+
+*Checks.* All 41 patterns matched exactly once before the file was changed. The outline keeps 24
+footnotes, each defined once and used once. Every section pointer resolves. The outline holds 563 words
+more than before, by the count that includes the metadata.
+
+*One point for the user.* The user's sentence says that the four conjectures "are not yet implemented and
+checked quantitatively". §5.0 says that "one prediction of Conjecture II has since been checked against
+Experiment 2's individual responses". The two sentences are compatible if the check in §5.0 is read as a
+check against data without an implemented alternatives level. Nothing is changed.
+
+*Next.* The agent drafts the changes of group B (organization) and group C (repetition) on the outline as
+it now stands.
