@@ -13210,3 +13210,39 @@ where they describe the departure.
   pointer would move if such a passage is added.
 - **Q175** stands: whether the properties of baseline RSA are to be printed by a notebook block.
 - Q173 is settled by MR-2's wording: the results "do not by themselves refute" RSA.
+
+### 21.3 Pronouns removed from the draft (the user, 2026-10-05)
+
+> too many "it" in your prose. This is bad writing style because it introduces ambiguity. When we write, we always try to save the reader's effort rather than save our own effort.
+
+**Ruling (R2-202).** The draft of §21.2 is rewritten so that no sentence of the new text uses "it", "its",
+"they", "them" or "their". Where a pronoun stood, the noun is repeated. MR-1, MR-3, MR-5 and the first
+place of MR-4 contained none and are unchanged. Nothing is applied.
+
+*The standing instruction.* A pronoun is used only where its referent cannot be mistaken. Where a sentence
+has more than one candidate referent, the noun is repeated. The aim is to save the reader's effort, not
+the writer's. This extends the instruction of §20.5.
+
+**MR-2 (version 2).**
+- *Was:* "- Clarify that an algorithmic-level result does not refute a computational-level theory. It identifies a pattern or question that the computational goal alone does not determine."
+- *Now:* "- Clarify how the results of this paper relate to a computational-level theory such as RSA. Because the line between a computational goal and an algorithmic specification cannot be drawn in a principled way, a model that is built under a constraint on computational resources need not compute the function that a computational-level theory specifies. The present architecture is built under the constraint of local computation, and the function that the architecture computes differs from the function that RSA specifies (§3.1). The results of the architecture therefore do not implement RSA's goal, and the results alone do not refute RSA. The results show that some observed patterns of scalar resolution can be understood as consequences of constraints on computational resources. This paper calls such patterns algorithmic-level peculiarities."
+
+**MR-4, the second place (version 2).**
+- *Was:* "The present architecture meets the locality constraint in inference, and in learning at one utility dimension; at the two dimensions it runs, the update of its one plastic parameter departs from it (§3.4)."
+- *Now:* "The present architecture satisfies local computation. The architecture satisfies local plasticity at one utility dimension. At the two utility dimensions that the architecture runs, the update of the single plastic parameter departs from local plasticity (§3.4)."
+
+**MR-6 (version 2).**
+- *Was:* "1. **Locality structures the architecture.** It motivates local error-driven inference. It exposes a departure at \(m>1\), where the update of the one plastic parameter is not local, which this paper states rather than repairs (§3.4). It also supports the proposal of one opposition per level, with one utility dimension, which would remove that departure (§5.2.4)."
+- *Now:* "1. **Local computation structures the architecture.** The constraint of local computation generates the local, error-driven inference of the architecture. Local plasticity is satisfied at one utility dimension. At the two utility dimensions that the architecture runs, the update of the single plastic parameter is not local. This paper states the departure from local plasticity and does not repair the departure (§3.4). The proposal of one opposition per level, with one utility dimension, would remove the departure (§5.2.4)."
+
+*Text applied earlier on the same day.* The locality block and §5.2.4 (§§20.7, 20.9) contain 23 pronouns
+of the same kinds: 14 in §§2.3.1 to 2.3.3, one in footnote `otherforms`, two in the passage added to §3.4,
+two in footnote `sharedgain`, and four in the two new passages of §5.2.4. Several have more than one
+candidate referent, for example "its formulation" (§2.3.2), "or they can be equalized" (§2.3.3), "Its
+learning rule" (§3.4), and "It limits" and "follows from it" (§5.2.4). No change has been made to that
+text.
+
+*Open for the user.*
+- **Q176** stands, with version 2 of MR-2, MR-4 and MR-6.
+- **Q177.** Whether to make the same pass over the text applied earlier (§§2.3.1 to 2.3.3, §3.4, §5.2.4 and
+  the two footnotes), and to show the changes before applying them.
