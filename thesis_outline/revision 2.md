@@ -13722,3 +13722,282 @@ at second hand through a listed source (Berwick & Weinberg, 1984; Dalrymple et a
 - **Q187.** Group D: whether a passage may be added to the notebook (EP-23, EP-50, EP-60), which requires
   a run of the notebook, or whether the paper only drops what the notebook already holds.
 - **Q188.** EP-62: which content, if any, is to be cut to approach 20,000 words.
+
+### 22.2 Rulings on Q182 to Q188; the thesis statement proposed; group A drafted (the user, 2026-10-06)
+
+> Q182: reword the statement. Let me see your proposal on how to reword it first.
+> Q183: yes. Present local plasticity as a requirement that the model would meet if implemented at m=1, with a pointer to section 5, which suggests a route towards that.
+> Q184: yes. We should also clarify that reference in section 0.
+> Q185: can you say more?
+> Q186: yes.
+> Q187: drop what the notebook already holds first, and remember to add pointers to the notebook where the content is dropped. Then write out a plan on what you plan to move to the notebook.
+> Q188: let's leave this question as open task for now.
+
+**Ruling (R2-209).**
+- **Q182.** The thesis statement is to be reworded. A proposal is given below (EP-1) and is not applied.
+- **Q183.** §3.1 presents local computation as the adopted constraint, and local plasticity as a
+  requirement that the model would meet if the model were implemented at \(m=1\), with a pointer to
+  Section 5 (draft EP-4).
+- **Q184.** Among the statements of this paper, "conjecture" is reserved for Conjectures I to IV, and the
+  references in Section 0 are clarified (draft EP-5).
+- **Q185.** The finding is explained below. No change is drafted until the user rules on the reading.
+- **Q186.** The order of drafting is group A, then groups B and C, then group D, and the language of
+  group E last.
+- **Q187.** In group D the outline first drops what the notebook already holds, with a pointer to the
+  notebook at each place where content is dropped. A plan of what is to be moved into the notebook is
+  written afterwards.
+- **Q188.** The question of which content is cut to approach 20,000 words is left as an open task.
+
+Nothing in this subsection is applied. The texts are kept in the session scratchpad (`ep_a_texts.py`),
+and each "was" string was confirmed to occur exactly once in the outline at commit cad0351.
+
+#### EP-1. The thesis statement: a proposal (Q182)
+
+*What the outline supports.* H1 of §4.2 is judged on the literal listener and is apparent without
+simulation: the entry lowers the weight of the region at the lower end of the scale, so the mean position
+rises wherever the prior puts mass there (§4.2.0). The entries are anchored at the two ends of the closed
+scale by the scale structure of the architecture (§4.2.1). The settlement adds a displacement of
+\(+0.23\) and \(+0.25\) (tempering) and \(+0.58\) and \(+0.83\) (utility level) in the minimum class; in
+the maximum class the two steps nearly cancel (§4.2.5).
+
+*Was (last clause of the first sentence of the thesis statement).* "; and that scalar implicature and
+extreme-favouring posterior can arise from that settlement as an algorithmic-level peculiarity, without
+explicit within-trial competition among alternatives."
+
+*Version 1 (recommended).* "; that scalar implicature can arise from that settlement as an
+algorithmic-level peculiarity, without explicit within-trial competition among alternatives; and that the
+extreme-favouring posterior of complete-scale adjectives can arise as a second algorithmic-level
+peculiarity, from the lexical entries that the scale structure of the architecture anchors at the two
+ends of the closed scale (§4.2.0). The settlement moves the belief further toward the extreme in the
+minimum class and leaves the belief nearly in place in the maximum class (§4.2.5)."
+
+*Version 2 (shorter).* "; that scalar implicature can arise from that settlement as an algorithmic-level
+peculiarity, without explicit within-trial competition among alternatives; and that the extreme-favouring
+posterior of complete-scale adjectives can arise from the lexical entries on the closed scale, before the
+settlement (§4.2.0)."
+
+Version 1 keeps the term "algorithmic-level peculiarity" for both patterns and states what the settlement
+contributes. Version 2 states only the source of the pattern. An optional further sentence for either
+version, beside the existing sentence on the half-width: "The extreme-favouring result is conditional on
+the stipulated class-to-entry map (§4.2.1)."
+
+*Question 3 of Section 0, the second claim, would follow.* *Was:* "Second, our present architecture links
+extreme-favouring interpretations on complete scales to the even, width-sensitive coordinate of its
+utility basis (see §§3.5 and 4.2.5; main.ipynb appendix C, hereafter nb appdx. C, §8)." *Now:* "Second,
+in our present architecture the extreme-favouring interpretation of complete-scale adjectives arises from
+the lexical entries on the closed scale (§4.2.0), and the projections of the maximum and minimum entries
+on the utility basis differ only in the sign of the even, width-sensitive coordinate (see §§3.5 and
+4.2.5; main.ipynb appendix C, hereafter nb appdx. C, §8)."
+
+#### Q185. The placement of \(\theta_A\): the finding in full
+
+*What §5.2.5 offers.* §5.2.5 gives two placements and leaves the choice open.
+- Under the first placement, an entry keeps one lexical cut and \(\theta_A\) is the cut at the other end:
+  "\(\theta_L\) fixes one endpoint and \(\theta_A\) the other". A minimum adjective is true on
+  \([\theta_A,\theta_L]\), and no lexical cut stands at the zero end of the minimum adjective. §5.2.5
+  says that this placement resolves the asymmetry and that consistent strengthening is not established.
+- Under the second placement, both lexical cuts are kept, at \(-\theta_L\) and \(+\theta_L\), and
+  \(\theta_A\) is a third cut between the two lexical cuts. §5.2.5 says that this placement would give
+  consistent strengthening, that "the flip remains a symmetry", and that "the asymmetry is not resolved".
+
+*What §§5.2.3, 5.3.2 and 5.3.4 use.*
+- For *some*, \(\theta_A\) "sits at \(+\theta_L\)" when *all* is admitted and at \(-\theta_L\) in the
+  third solution (§5.2.3). Both lexical cuts are present as positions that \(\theta_A\) can take.
+- The mechanism of Conjecture II is that "the lexical cuts \(-\theta_L\) and \(+\theta_L\) attract
+  \(\theta_A\)", and §5.3.2 asks whether the two lexical cuts "form a tight bound on \(\theta_A\)".
+- The class-to-entry map is "the case of the conjecture in which each class's cut rests on a lexical
+  cut": at \(-\theta_L\) for the minimum class and at \(+\theta_L\) for the maximum class.
+- These three passages presuppose the second placement. Two other passages use the wording of the first
+  placement: "For a minimum adjective it lies at the zero end, with the lexical cut at the other"
+  (§5.3.2), and "with the lexical cut at the zero end and the alternative cut, inclusive, towards one"
+  (§5.3.4).
+- Conjectures II to IV need the asymmetry: \(\theta_A\) rests at one and can only approach zero. §5.2.5
+  says that the second placement does not resolve the asymmetry.
+
+*A reading that removes the conflict.* Section 5.3 is written under the second placement. The asymmetry
+does not come from the placement. The asymmetry comes from a further assumption about the dynamics of
+\(\theta_A\): zero cannot be affirmed, so \(\theta_A\) cannot rest at \(-\theta_L\). The further
+assumption is the first candidate of §5.1.4. On the scale that an antonym pair shares, the degrees
+between \(-\theta_L\) and the hovering \(\theta_A\) then belong to neither adjective, which is the gap.
+On this reading three sentences need to change: the sentence of §5.2.5 on the second placement ("the
+asymmetry is not resolved") is limited to the placement taken alone, with a pointer to §5.3.2; §5.3.2
+states that Conjecture II is written under the second placement; and the two passages that speak of one
+lexical cut per entry are reworded.
+
+*The other reading.* Section 5.3 is meant to hold under either placement. The mechanism of §5.3.2 would
+then have to say what attracts \(\theta_A\) at the zero end under the first placement, in which no
+lexical cut stands at that end.
+
+The agent holds the diagnosis with moderate confidence and drafts nothing for EP-6 until the user rules.
+
+#### Group A: drafts
+
+Each draft gives the place, the present text and the proposed text.
+
+- **EP-2a** (§4.1.1, the five base world priors). *Was:* "It is the case in which the literal listener's
+  mode lies inside the cell of *all*, where RSA's prior insensitivity bites (§1.3), and the only row in
+  which the architecture changes the mode position outcome that literal conditioning gives (§4.1.4)."
+  *Now:* "This prior is the case in which the literal listener's mode lies inside the cell of *all*.
+  Under a prior of this concentration, baseline RSA predicts a stronger effect of the prior than Degen et
+  al. (2015) observed (§1.3.1). This prior also gives the only row in which the architecture changes the
+  mode position outcome that literal conditioning gives (§4.1.4)."
+- **EP-2b** (§4.1.1, no elicited prior). *Was:* "Degen et al.'s (2015) elicited priors, with which RSA's
+  prior insensitivity was found, are not used, for the reasons of §2.5:" *Now:* "Degen et al.'s (2015)
+  elicited priors, against which the prior insensitivity of human interpretation was found (§1.3.1), are
+  not used, for the reasons of §2.5:"
+- **EP-3** (§6.3). *Was:* "- **The architecture halts without cost.** Each of its loops stops when the
+  size of its last update falls below a tolerance (§6.2). Cost is not necessary to the architecture as it
+  is now defined." *Now:* "- **The simulation halts without cost.** Each loop of the simulation stops
+  when the size of the last update of that loop falls below a tolerance. The tolerance is ad hoc, and the
+  architecture supplies no principled halting rule for the slow flow (§6.2). Neither the simulation nor
+  the architecture, as each is now defined, uses a cost in order to halt."
+- **EP-4a** (Section 0, question 1). *Was:* "Local plasticity is satisfied only in part (§3.4)." *Now:*
+  "Local plasticity is a requirement that the model would meet if the model were implemented at one
+  utility dimension. The present architecture runs two utility dimensions and does not meet the
+  requirement (§3.4)."
+- **EP-4b** (§3.1, forced commitment 2). *Was:* "2. Computation and plasticity are local in Bogacz's two
+  senses (§2.2, step 1). Locality is imposed before the architecture is built and fixes which messages
+  and plasticity rules are admissible. The architecture follows Whittington and Bogacz's (2017) standard
+  of local Hebbian plasticity. At \(m=2\), the architecture departs from this commitment in one rule: the
+  update of its one plastic parameter is not local (§3.4)." *Now:* "2. Computation is local in Bogacz's
+  sense (§2.3.1). Bogacz's construction is built to satisfy two constraints of locality, and this paper
+  adopts the construction together with the two constraints. The constraint of local computation is
+  imposed before the architecture is built and fixes which messages are admissible. Local plasticity, by
+  Whittington and Bogacz's (2017) standard of local Hebbian plasticity, is a requirement that the model
+  would meet if the model were implemented at one utility dimension, \(m=1\). The present architecture
+  runs at \(m=2\), at which the update of the one plastic parameter is not local (§3.4). §5.2.4 suggests
+  a route towards an implementation at \(m=1\)."
+- **EP-4c** (§3.4, last bullet). *Was:* "This is a departure from a forced commitment (§3.1), which is
+  stated and not repaired.[^sharedgain]" *Now:* "The present architecture therefore does not meet the
+  requirement of local plasticity (§3.1). This paper states the departure and does not repair the
+  departure.[^sharedgain]"
+- **EP-4d** (§6.5, architectural limits). *Was:* "- At \(m=2\) the update of the one plastic parameter is
+  not local, a departure from a forced commitment (§3.4); the relay tried as a repair does not remove it
+  (nb appdx. B)." *Now:* "- At \(m=2\) the update of the one plastic parameter is not local, so the
+  present architecture does not meet the requirement of local plasticity (§3.4). The relay that was tried
+  as a repair does not remove the departure (nb appdx. B)."
+- **EP-5a** (Section 0, relation to RSA). *Was:* "The conjectures of Section 5 suggest that strengthening
+  can be understood as a consequence of constraints on computational resources." *Now:* "The proposal of
+  an additional level and the four conjectures that accompany the proposal (§§5.2–5.3) suggest that
+  strengthening can be understood as a consequence of constraints on computational resources."
+- **EP-5b** (Section 0, roadmap). *Was:* "These motivate an additional level that represents alternatives
+  (§5.2) and four conjectures (§5.3). The conjectures are not part of the thesis." *Now:* "These motivate
+  the proposal of an additional level that represents alternatives (§5.2) and four conjectures,
+  Conjectures I to IV (§5.3). Among the statements of this paper, only these four are called conjectures;
+  a further statement of Section 5 that is not derived is a part of the proposal. The conjectures are not
+  part of the thesis."
+- **EP-5c** (§5.0, first bullet). *Was:* "- This section states four conjectures. The evaluations of §4"
+  *Now:* "- This section states four conjectures. Among the statements of this paper, only these four are
+  called conjectures; a statement of §5.2 that is not derived is a part of the proposal of the additional
+  level. The evaluations of §4"
+- **EP-5d** (§3.3). *Was:* "The present architecture does not demonstrate this conjecture." *Now:* "The
+  present architecture does not demonstrate this proposal."
+- **EP-5e** (§3.3). *Was:* "this paper states it as a conjecture of the model and does not test it (nb
+  appdx. A)" *Now:* "this paper states the hypothesis and does not test the hypothesis (nb appdx. A)"
+- **EP-5f** (§3.4). *Was:* "The conjectures of Section 5 offer a route to resolving the departure:"
+  *Now:* "The proposal of Section 5 offers a route to resolving the departure:"
+- **EP-5g** (§3.5). *Was:* "What becomes of the two coordinates under one utility dimension is
+  conjectured in §5.2.2." *Now:* "What becomes of the two coordinates under one utility dimension is
+  proposed in §5.2.2."
+- **EP-5h** (§4.2.1). *Was:* "is a conjecture the present architecture does not demonstrate)" *Now:* "is
+  a proposal that the present architecture does not demonstrate)"
+- **EP-5i** (§5.2.2). *Was:* "What becomes of tilt and width (§3.5) is a conjecture, not a derived
+  result." *Now:* "What becomes of tilt and width (§3.5) is proposed and is not derived."
+- **EP-5j** (§5.2.2). *Was:* "The conjecture is that tilt and width become patterns across those units"
+  *Now:* "The proposal is that tilt and width become patterns across those units"
+- **EP-5k** (§5.2.3). *Was:* "The conjecture is that the utility level resists this outcome" *Now:* "The
+  proposal is that the utility level resists this outcome"
+- **EP-5l** (§5.2.5). *Was:* "The working conjecture is relative to the present architecture" *Now:* "The
+  working hypothesis is relative to the present architecture"
+- **EP-5m** (footnote ignorance). *Was:* "beside the listener's own: on its conjecture the representation
+  is variational and is one quantity. In its terms the first" *Now:* "beside the listener's own: on the
+  position of this paper the representation is variational and is one quantity. In the terms of this
+  paper the first"
+- **EP-5n** (§6.5). *Was:* "what becomes of the two coordinates in a cascade is conjectured in §5.2.2."
+  *Now:* "what becomes of the two coordinates in a cascade is proposed in §5.2.2."
+- **EP-5o** (§6.7, item 5). *Was:* "and the conjecture that an explicit alternative could supply
+  consistent shift" *Now:* "and the hypothesis that an explicit alternative could supply consistent
+  shift"
+- **EP-7** (§4.2.2, maximum class). *Was:* "Neither fit is located. For both," *Now:* "No coordinate of
+  either fit is interior. For both,"
+- **EP-8** (§3.6). *Was:* "since a mode depends on the coordinate it is read in (§2.2)." *Now:* "since
+  the position of a mode depends on the coordinate in which the mode is read (nbtc 4, Part D)."
+- **EP-9** (§1.2). *Was:* "no term in its objective refers to an unobserved utterance (see §5.2.1; nb
+  appdx. B, *Alternative spaces*)" *Now:* "no term in the objective of the architecture refers to an
+  unobserved utterance (see §3.3; nb appdx. B, *Alternative spaces*)"
+- **EP-10a** (§1.8). *Was:* "Two accounts in the literature answer that it is not, on different grounds."
+  *Now:* "Two accounts in the literature, supervaluation and Vickers's account of affirmable assertions,
+  answer that such a statement is not thereby true, on different grounds. Chierchia's stable atoms are
+  defined on the first account."
+- **EP-10b** (§1.8). *Was:* "- **How the two differ.** They treat negation differently." *Now:* "- **How
+  supervaluation and Vickers's account differ.** The two accounts treat negation differently."
+- **EP-11a** (§1.3.2). *Was:* "the settled field of our present architecture is a literal listener whose
+  read-out is the world prior softened by the lexical entry, normalized." *Now:* "the normalized read-out
+  of the settled field of our present architecture is a softened literal listener: the world prior
+  reweighted by the lexical entry at a finite lexical strength."
+- **EP-11b** (§3.2). *Was:* "\(\varphi_S=\ell_0-\varphi_L\), the literal listener, where \(\ell_0\) plays
+  exactly the part of RSA's \(P(s)\)" *Now:* "\(\varphi_S=\ell_0-\varphi_L\), the field whose normalized
+  read-out is the literal listener, and in this field \(\ell_0\) plays exactly the part of RSA's
+  \(P(s)\)"
+- **EP-11c** (§4.1.1). *Was:* "It is a state of this network: the field it settles to with the utility
+  level disconnected and the situation level keeping no prior of its own, \(\theta_u=0\) and
+  \(\sigma_S\to\infty\). That it is one rests on the stipulated placement of \(\ell_0\) in \(g_L\)
+  (§3.2)." *Now:* "The field \(\ell_0-\varphi_L\) is a state of this network: the network settles to this
+  field when the utility level is disconnected and the situation level keeps no prior of its own,
+  \(\theta_u=0\) and \(\sigma_S\to\infty\). That the field is a state of the network rests on the
+  stipulated placement of \(\ell_0\) in \(g_L\) (§3.2)."
+- **EP-12a** (Section 0 (marker of footnote terms added at first use)). *Was:* "but not at the
+  neural-circuit level." *Now:* "but not at the neural-circuit level.[^terms]"
+- **EP-12b** (§2.5 (marker removed)). *Was:* "not about how it got there.[^terms]" *Now:* "not about how
+  it got there."
+- **EP-12c** (footnote terms). *Was:* "*The construction* is used in the notebook's sense: the general
+  constraints that the free-energy principle imposes on a predictive-coding network, as explicated by
+  Bogacz (2017) (nbtc 3, preamble item 4)." *Now:* "*The network* is the architecture regarded as units
+  and connections. *The construction* is used in the notebook's sense: the general constraints that the
+  free-energy principle imposes on a predictive-coding network, as explicated by Bogacz (2017) (notebook
+  text cell 3 of main.ipynb, preamble item 4)."
+- **EP-14** (§5.2.6, item 4). *Was:* "4. *Motivation.* The set is computed because one opposition per
+  level is what a local learning rule supports, and, under the conditional argument of §5.2.4, because a
+  cascade of binary cuts is the cheaper search." *Now:* "4. *Motivation.* The set is computed for two
+  reasons. First, one opposition per level requires one utility dimension, and at one utility dimension
+  the update of \(\theta_u\) satisfies local plasticity (§5.2.4). Second, under the conditional argument
+  of §5.2.4, a cascade of binary cuts is the cheaper search."
+- **EP-16** (Section 6, heading). *Was:* "# 6. Limitations and conclusion" *Now:* "# 6. Discussion and
+  conclusion"
+- **EP-17** (Section 0, relation to RSA). *Was:* "The results of the architecture therefore do not
+  implement RSA's goal, and the results alone do not refute RSA." *Now:* "The architecture therefore does
+  not implement RSA's goal, and the results of the architecture alone do not refute RSA."
+
+Notes on the drafts.
+- **EP-4.** The phrase "forced by the construction" is kept for local computation, because Bogacz's
+  construction is built to satisfy the two constraints and this paper adopts that construction. §2.3.1's
+  statement that locality is "a substantive choice" then concerns the choice of that construction among
+  predictive-coding models.
+- **EP-5.** EP-5a and EP-5f change two sentences that the user worded ("The conjectures of Section 5
+  suggest …" and "The conjectures of Section 5 offer a route …"). With "conjecture" reserved, what
+  suggests the reading of strengthening, and what offers the route, is the proposal of the additional
+  level (§5.2): the design of one opposition per level is not one of Conjectures I to IV. The two
+  sentences on Marr's levels (Section 0 and §2.5: "at best a conjecture that works around the present
+  bounds of observability") are kept, because the reservation covers the statements of this paper and
+  Marr's levels are not such a statement. References to a numbered conjecture ("the conjecture", "as
+  conjectured in §5.3.2") are unchanged.
+- **EP-12.** Two further changes belong to this finding. In §2.5, lines 360 to 362, the ten generic
+  occurrences of "construction" would become "account", so that "the construction" keeps the one sense
+  that footnote `terms` defines. The definition of footnote `terms` would move from the end of Section 2
+  to the end of Section 0, where the marker is now placed. The alternation between "our present
+  architecture", "the present architecture" and "the architecture" is left to group E.
+- **EP-6** awaits Q185. **EP-13**, the word-allocation table, is to be re-derived when round EP closes,
+  because every later change alters the counts. **EP-15** is withdrawn: lines 777 and 778 of §5.2.2
+  describe a property of the design and do not call the property a motivation, so the count of four
+  considerations stands; the passage remains a candidate for cutting under group C. **EP-18** concerns
+  the notebook and goes to the plan of Q187.
+
+*Open for the user.*
+- **Q189.** EP-1: version 1 or version 2 of the thesis statement; whether the optional sentence on the
+  class-to-entry map is added; and whether question 3 is reworded as drafted.
+- **Q190.** EP-6: whether Section 5.3 is written under the second placement, with the asymmetry coming
+  from the dynamics of \(\theta_A\), or is meant to hold under either placement.
+- **Q191.** Whether the drafts of group A are applied, including the two reworded sentences of EP-5, the
+  retained sentences on Marr's levels, "account" for the generic "construction" of §2.5, and the new
+  title of Section 6.
+- **Q188** stays open by the user's ruling.
