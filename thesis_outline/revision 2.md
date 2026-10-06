@@ -12991,3 +12991,36 @@ fc88eee). The outline is not pushed.
 (b) and (d) in part: the forms are stated, the departure is named by its form, and Pearl's cognitive
 motive was drafted and then cut in the shortening. Consequence (c), separating §5.2.4's argument from
 locality from its argument from complexity, is not specified.
+
+### 20.8 §5.2.4: the two arguments separated by form (the user, 2026-10-05)
+
+> draft the change for 5.2.4 and and let me see.
+
+**Ruling (R2-198).** A draft is given below (LC-9). It is not applied.
+
+*What the present text says, and why it needs to change.* §5.2.4 gives two motivations from the design.
+The bullet on locality says that binary branching removes the departure of §3.4. The bullet on complexity
+says that "complexity is the same problem as locality, seen from its other side", because locality "bounds
+the work done at a level". §2.3.2 now shows that these are different forms. Bogacz's constraints restrict
+what a unit and a synapse may read. They do not restrict how many inputs a unit combines, so they do not
+bound the work that is done at a level. One opposition per level restricts the number of entries that a
+level combines, which is the form of binary Merge, and the complexity argument concerns the number of
+alternatives per level and the number of levels, which is the form of tractability. The two arguments are
+connected only through the design: one opposition per level gives one utility dimension, and it also
+gives a branching factor of two.
+
+**LC-9. §5.2.4, two places.** The bullet on locality keeps everything from "*How far it holds.*" onwards,
+and the bullet on complexity keeps its four sub-bullets.
+
+- *Was:* "**Locality.** *Ground.* The result is derived: one opposition per level requires one utility dimension (§5.2.2), and at \(m=1\) the plasticity rule is local (nb appdx. B). Binary branching is therefore the route this paper proposes to remove the departure of §3.4: one cut per level, and one gain for the architecture. *How far it holds.*"
+- *Now:* "**Locality.** *Ground.* The result is derived. One opposition per level requires one utility dimension (§5.2.2), and at \(m=1\) the update of \(\theta_u\) satisfies local plasticity (nb appdx. B). The design is therefore the route that this paper proposes for removing the departure of §3.4: one cut per level, and one gain for the architecture. The restriction to one opposition per level is not itself a locality constraint in Bogacz's sense. It limits the number of entries that a level combines, as binary Merge limits the number of objects that an operation combines (§2.3.2), and local plasticity follows from it only because, in this architecture, one opposition requires one utility dimension. *How far it holds.*"
+
+- *Was:* "**Complexity.** *Ground.* The ground is a conditional design argument. Complexity is the same problem as locality, seen from its other side. Locality limits what a unit computes to its own afferents, and so bounds the work done at a level, as locality conditions do in other literatures (§2.3); the complexity argument asks how many such levels a resolution needs."
+- *Now:* "**Complexity.** *Ground.* The ground is a conditional design argument. It shares one premise with the argument from locality, namely one opposition per level, but neither argument implies the other. Bogacz's two constraints restrict the information that a unit and a synapse may read, and they do not restrict the number of inputs that a unit combines or the number of levels that a resolution requires (§2.3.2). The complexity argument concerns the number of alternatives at each level, on which the tractability of predictive processing depends (Kwisthout & van Rooij, 2020), and the number of levels that a resolution needs."
+
+*Checks.* The statement about Bogacz's constraints follows from their wording (Bogacz, 2017, p. 199), which
+restricts the sources of a neuron's computation and of a synapse's change and sets no limit on their
+number. The statement about binary Merge is §2.3.2's. The sentence on Kwisthout & van Rooij (2020) is
+carried over from §2.3.1; that work is not held. The addition is about 85 words.
+
+*Open for the user.* **Q172.** Approve LC-9, or say what to change.
