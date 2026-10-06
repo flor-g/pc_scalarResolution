@@ -14161,7 +14161,7 @@ it now stands.
 *No new instruction.* The drafts follow the order that the user approved under Q186 (§22.2). Nothing is
 applied. The drafts are built by a script in the session scratchpad (`ep_bc.py`), which validates every
 pattern against the outline at commit cb2c8cf and assembles the result as a dry run. In the dry run every
-section pointer resolves, the outline keeps 24 footnotes, and the outline loses 530 words.
+section pointer resolves, the outline keeps 24 footnotes, and the outline loses 524 words.
 
 **Ruling (R2-213).** Groups B and C are specified as follows and await the user's word.
 
