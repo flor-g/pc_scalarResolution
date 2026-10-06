@@ -13410,3 +13410,21 @@ applied.
 either both as probabilities or both as log-weights, and names the scale.
 
 *Open for the user.* Q179, Q180 and Q181 stand.
+
+### 21.8 MR-7, MR-8, LC-10 and the wording of §6.7 applied; round MR closed (the user, 2026-10-05)
+
+> yes to all three qs.
+
+**Ruling (R2-207).** The three drafts are applied (outline cad0351).
+- **MR-7** is the new last bullet of §3.3, "How the function of the architecture differs from the function
+  that RSA specifies", with the items on the literal step and on exclusion in the wording of §21.7.
+- **MR-8.** The bullet of Section 0 on the relation to RSA now points to §3.3.
+- **LC-10.** The twenty changes of §21.6 are made in §§2.3.1 to 2.3.3, footnote `otherforms`, §3.4,
+  footnote `sharedgain` and §5.2.4. The two possessives named in §21.6 are kept.
+- **§6.7, item 1** (Q181). *Was:* "Local plasticity is satisfied at one utility dimension. At the two
+  utility dimensions that the architecture runs, the update of the single plastic parameter is not
+  local." *Now:* "The model would satisfy local plasticity at one utility dimension. However, at the two
+  utility dimensions which the present architecture runs, the update of the single plastic parameter is
+  not local."
+
+The outline keeps 24 footnote definitions. Round MR is closed. The outline is not pushed.
