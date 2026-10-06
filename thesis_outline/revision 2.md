@@ -13037,3 +13037,106 @@ arguments share one premise and that neither implies the other.
 Round LC is closed. All four consequences listed in §20.1 are settled: (a), (b) and (c) are applied, and
 (d), Pearl's cognitive motive, was drafted and then removed when the block was shortened (§20.6). The
 outline is not pushed.
+
+## 21. Round MR: Marr's levels and the relation to RSA (opened 2026-10-05)
+
+### 21.1 Whether the architecture is inconsistent with RSA's computational goal (the user, 2026-10-05)
+
+> Good. now let's address this question. In the introduction, we note that an algorithmic specification does not have to refute the computational goal. This is true of Marr's level, but it is probably not very true for our account and that of RSA. Can you look into this? In particular, what part of our architecture refutes standard RSA's computational goal?
+
+**Ruling (R2-200).** An evaluation; nothing is specified or applied.
+
+*The sentence in question.* Section 0 says: "Clarify that an algorithmic-level result does not refute a
+computational-level theory. It identifies a pattern or question that the computational goal alone does
+not determine."
+
+*The answer in brief.* The sentence holds for an algorithm that implements the goal in question: an
+implementation computes the function that the goal specifies, so it cannot contradict that goal. The
+present architecture does not implement RSA's goal. It maximizes a different objective, and the function
+that it computes differs from RSA's. The two accounts therefore disagree at the computational level, which
+Section 0 itself calls the "free-energy-normative" level of the present account. The outline already says
+so in three places: "This bidirectional inference is not RSA's recursive social reasoning" (§3.1); "no
+term in its objective refers to an unobserved utterance" (§1.2); and "This is only a projection, not an
+equivalence" (§1.3.2).
+
+*What RSA's goal fixes.* For the baseline of §1.2 with the inventory ⟨*no*, *some*, *all*⟩ and equal
+costs, three properties follow analytically for every prior and every positive speaker optimality. At
+each intermediate state only *some* is true, so \(S_1(\textit{some}\mid k)=1\) there, and
+\(S_1(\textit{some}\mid n)<1\).
+1. The mass on the all-state always falls: \(L_1(\text{all}\mid\textit{some})<L_0(\text{all}\mid\textit{some})\).
+2. The intermediate states are not reshaped: among them \(L_1\) is proportional to the prior.
+3. The mode of \(L_1\) never lies above the mode of \(L_0\).
+A fourth property holds by definition: \(L_1\) is zero wherever the utterance is false. A fifth is that
+\(L_1\) depends on the utterances that were available and not used. The three analytic properties were
+checked numerically on five priors and four values of the speaker optimality
+(`agent/audits/2026-10-05-rsa-baseline/`, class (e)). With a richer inventory the first property can fail,
+which is the anti-exhaustivity of §1.3.3, so the statements are made of this baseline only.
+
+*Which parts of the architecture are inconsistent with that goal.*
+- **(a) The prediction chain has no speaker, and the objective has no term for an unobserved utterance**
+  (§3.3). The belief under *some* is therefore independent of which alternatives are available in the
+  trial. The other entries act only through \(\theta_u^\ast\), which is learned across exposure (§5.2.1).
+  This contradicts the fifth property, and with it RSA's definition of the goal as the inversion of a
+  speaker model.
+- **(b) The utility level's map \(g_S(\varphi_u)=\theta_uB\varphi_u\)** (§3.3). At large gain the network
+  doubles the component of the tempered literal field that lies in the span of \(B\) (§4.1.4). The
+  enrichment is thus an amplification of the smooth components, tilt and width, of the observed entry's own
+  field. It reshapes the intermediate states, it moves the settled mode upward under four of the five base
+  world priors of §4.1.4, and the mass on the all-region rises under two of them. Baseline RSA does none of
+  these three things (properties 1 to 3).
+- **(c) The situation level's own Gaussian term, with a finite variance** (§3.2). With the utility level
+  disconnected the network settles to the tempered control, \(\tfrac12(\ell_0-\varphi_L)\), and not to
+  \(L_0\). The literal listener is reached only in the further limit \(\sigma_S\to\infty\) (§4.1.1). Even
+  the literal step is therefore not Bayes' rule.
+- **(d) Finite lexical strength, the override stipulation** (§3.2). The settled belief has positive weight
+  where the utterance is false, and a sufficiently concentrated prior overrides the entry. This
+  contradicts the fourth property.
+- Only the literal listener is common to both accounts, as the limit \(\theta_u=0\),
+  \(\sigma_S\to\infty\), \(\Lambda\to\infty\) (§§1.3.2, 3.2).
+
+*What is and is not refuted.* The architecture is inconsistent with RSA's goal; it does not by itself
+refute it. The thesis's claim that the implicature "can arise … without explicit within-trial competition
+among alternatives" is an existence claim. It refutes the necessity of the speaker inversion for
+producing the implicature, not the truth of RSA. Whether RSA's goal is false is an empirical question at
+the points where the two functions differ, namely (a) to (d). On (b) the difference does not favour the
+architecture in any obvious way: its upward movement of the mode is the inconsistent strengthening that
+§5.2.5 reports.
+
+*Why Marr's formulation does not fit the present account.* Three relations between an algorithm and a
+goal need to be kept apart.
+- *Implementation.* The algorithm computes the function that the goal specifies. It cannot refute the goal.
+- *Underdetermination.* The goal leaves something open that the algorithm must settle: the variables
+  represented, the time taken, the stopping condition (§6.4). These are algorithmic-level questions in
+  the strict sense.
+- *Rivalry.* The algorithm maximizes a different objective and computes a different function. The two
+  accounts are then rival computational-level theories.
+The relation between the present architecture and RSA is rivalry on points (a) to (d) and
+underdetermination on the points of §6.4. Section 0's sentence describes only the first two relations.
+There is a further reason within the present account. The thesis says that locality and the free-energy
+objective "generate the structure" of the architecture, so a constraint on the algorithm selects the
+objective. This is the dependence between levels that Section 0's fourth bullet anticipates, and it is why
+an algorithmic commitment can here conflict with a computational-level theory.
+
+*A second issue that the same analysis raises.* The outline defines an algorithmic-level peculiarity as "a
+pattern not entailed by the computational goal". The settled belief of the architecture is the unique
+maximizer of \(\mathcal F\) (§3.4), and §3.0 chooses, by design, results that the configuration fixes and
+that do not depend on the initialization, the integration path or the stopping time. The implicature
+result is therefore entailed by the architecture's own objective. It is a property of the normative level
+of the present account and not of its algorithm. What is algorithmic in the strict sense is what §6.4
+lists. The term, the third question of Section 0 and the thesis statement may need to be reworded
+accordingly.
+
+*Possible changes (not specified).*
+- (1) Rewrite the bullet of Section 0 so that it distinguishes implementation, underdetermination and
+  rivalry, and states that the present account stands to RSA partly in the third relation.
+- (2) State the points (a) to (d) in one place, with the properties of baseline RSA beside them. The
+  natural place is §3.1 or §3.2, where the outline already compares the architecture with RSA.
+- (3) Reconsider the term "algorithmic-level peculiarity" in Section 0's third question, in the thesis
+  statement and in *Core terminology*.
+
+*Open for the user.*
+- **Q173.** Whether "inconsistent with" or "refutes" is the word that the paper should use, given the
+  distinction above.
+- **Q174.** Which of (1) to (3) to specify.
+- **Q175.** Whether the properties of baseline RSA are to be stated as analytic statements only, or also
+  printed by a notebook block.
