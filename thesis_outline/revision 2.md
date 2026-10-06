@@ -13384,3 +13384,29 @@ clause, a neuron, and the replacement would be heavier than the original.
 - **Q180.** Approve LC-10, including the two possessives that are kept.
 - **Q181.** Whether §6.7, item 1 (MR-6) should use the conditional wording of the thesis statement, "The
   model would satisfy local plasticity at one utility dimension".
+
+### 21.7 Two items of MR-7 reworded: quantities compared on one scale (the user, 2026-10-05)
+
+> Exclusion. Lexical strength is finite, so the settled field is finite wherever the utterance is false. L₀ and L₁ are zero wherever the utterance is false.
+> This is phrased in a confusing way. What do you want to say? Zero is also finite.
+
+**Ruling (R2-206).** The item compared a log-weight, called "finite", with probabilities, called "zero".
+The two words belong to different scales, and zero is itself finite. What the item was meant to say is
+that RSA excludes a state at which the utterance is false absolutely, with probability zero whatever the
+prior, whereas the architecture imposes a finite penalty on such a state, so that the state keeps a
+positive probability and a concentrated prior can outweigh the penalty. The item on the literal step
+had the same fault, since the item called a field a listener. Both items are reworded in MR-7. Nothing is
+applied.
+
+**MR-7, the item on the literal step (version 2).**
+- *Was:* "- *The literal step.* With the utility level disconnected, the architecture settles to \(\tfrac12(\ell_0-\varphi_L)\), because the situation level has a Gaussian term with a finite variance. The field \(\tfrac12(\ell_0-\varphi_L)\) is a tempered literal listener and is not the product of Bayes' rule."
+- *Now:* "- *The literal step.* With the utility level disconnected, the architecture settles to the field \(\tfrac12(\ell_0-\varphi_L)\), because the situation level has a Gaussian term with a finite variance. The normalized read-out of this field is proportional to the square root of the softened literal listener of §3.2. The read-out is therefore not the product of Bayes' rule."
+
+**MR-7, the item on exclusion (version 2).**
+- *Was:* "- *Exclusion.* Lexical strength is finite, so the settled field is finite wherever the utterance is false. \(L_0\) and \(L_1\) are zero wherever the utterance is false."
+- *Now:* "- *Exclusion.* In RSA, \(L_0\) and \(L_1\) assign probability zero to every state at which the utterance is false, whatever the prior. In the architecture, the lexical field imposes the finite penalty \(\Lambda\) on such a state. The settled belief therefore assigns a positive probability to the state, and a sufficiently concentrated base world prior can outweigh the penalty (§3.2)."
+
+*The check that this adds.* A sentence that compares two accounts states both quantities on one scale,
+either both as probabilities or both as log-weights, and names the scale.
+
+*Open for the user.* Q179, Q180 and Q181 stand.
