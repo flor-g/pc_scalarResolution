@@ -12844,3 +12844,115 @@ direction of an update, is replaced by "updated from" and "set from".
 and it replaces 393 words. The net addition to the outline is about 960 words.
 
 *Open for the user.* Q169 and Q170 stand, with version 2 as the text to approve.
+
+### 20.6 The block shortened; the remaining sources held and the carried sentences checked (the user, 2026-10-05)
+
+> The two papers you could not download I have added to the folder now.
+> Q169: see how you can shorten it first.
+> Q170: yes.
+
+**Ruling (R2-196).** The block is shortened (version 3 below replaces version 2 of §20.5). The five works
+of Q170 are downloaded, and the sentences that the block carries over from the present outline are
+checked against them. Nothing is applied.
+
+*Sources now held* (all in `agent/literature/`, untracked; each opened and its first page read). Added by
+the user: `Foldiak_1991.pdf` and `shuvaev-et-al-2024-Encoding-innate-ability-through-a-genomic-bottleneck-.pdf`.
+Downloaded on the user's word: `Millidge_etal_2020.pdf` (arXiv 2010.01047), `Millidge_etal_2022.pdf`
+(arXiv 2006.04182, the preprint of the *Neural Computation* article), `Lillicrap_etal_2016.pdf`,
+`Fremaux&Gerstner_2016.pdf`, and `Whittington&Bogacz_2017.pdf`. The publisher's site for the last of
+these answered with a bot check; the copy held comes from the authors' unit at Oxford.
+
+*The carried sentences, checked.*
+- Whittington & Bogacz (2017, p. 1254): "the mathematical formulation of the predictive coding model
+  requires symmetric weights in the recurrent network, while there is no evidence for such a strong
+  symmetry in cortex". The outline's sentence is supported, and it now carries the page.
+- Lillicrap et al. (2016, p. 2): backpropagation requires "an exact, symmetric copy of the downstream
+  synaptic weight matrix"; the issue is "the weight transport problem". Supported; the page is added.
+- Millidge et al. (2020): the required equality of forward and backward weights is removed by backward
+  weights that are learned with a separate Hebbian rule. Supported.
+- Millidge et al. (2022, Appendix A, in the preprint): with weight sharing "the weight updates have
+  contributions from all aspects of the image simultaneously which violates the locality condition", and
+  the remedy is "to simply give each position on the image a filter with separate weights". Supported;
+  the appendix is Appendix A in the held preprint as well.
+- Frémaux & Gerstner (2016, p. 8): the third factor is "available to many (but not necessarily all)
+  neurons and synapses in parallel". Supported; the page is added.
+
+*What was cut to reach version 3.*
+- §2.3.1: the four sub-bullets on the other literatures are merged into one bullet. The sentence on
+  Simon's long-run behaviour is kept only in the footnote, where it is used. Pearl's cognitive motive is
+  removed.
+- §2.3.2: the table loses its middle column. The two bullets on form and on Bogacz's place are merged.
+  The sentences on weight transport are reduced to two.
+- §2.3.3: the clause from Bartunov et al. is removed, and with it the reference entry. Zador's sentence
+  on repeating modules and the remedy of Millidge et al. (2022) are removed from this subsection; the
+  remedy is stated once, in footnote `sharedgain`, where it is used.
+
+**LC-2 (version 3).**
+
+> ### 2.3.1 Notions of locality
+>
+> - Locality conditions serve two purposes, and the literatures divide accordingly.
+> - **Biological plausibility.** Bogacz (2017, p. 199) requires a biologically plausible model to satisfy two constraints. *Local computation* requires that a neuron compute only from the activity of its input neurons and from the weights of the synapses that carry those inputs. *Local plasticity* requires that a synapse change only on the basis of the activity of the two neurons that it connects. Rao and Ballard's (1999) model satisfied both constraints and Friston's (2005) model did not (p. 199), so locality is a substantive choice and not a defining property of predictive coding.
+> - **A bound on computation.** Other literatures use a locality condition to limit the information that a computation must consult. In syntax, subjacency has been derived from a parser with a bounded left context (Berwick & Weinberg, 1984, as reported by Smith, 1986, pp. 224–225), and Chomsky (2008, pp. 138, 143) relates the Phase Impenetrability Condition to minimal computation and binary Merge to a restriction of computational resources. In cognitive architecture, encapsulated modules are fast because they consult limited information (Fodor, 1983, p. 70), and the subsystems of a nearly decomposable hierarchy are approximately independent of one another in the short run (Simon, 1962, p. 474). In probabilistic inference, each node of a belief network computes from the messages of its neighbours (Pearl, 1988, pp. 145–146; Lauritzen & Spiegelhalter, 1988). Cognitive models are also required to be tractable (I. van Rooij, 2008), and the tractability of predictive processing depends on the number of competing hypotheses at each level (Kwisthout & van Rooij, 2020).
+>
+> ### 2.3.2 The notions compared in form
+>
+> - These notions share a name but restrict different things. This paper classifies them by what each one restricts.
+>
+>   | What is restricted | Notions |
+>   |---|---|
+>   | The information that the update of a unit may read | Bogacz's local computation; Pearl's propagation |
+>   | The information that the update of a parameter may read | Bogacz's local plasticity |
+>   | The connections that exist between subsystems | encapsulation; near-decomposability |
+>   | The portion of its own history that a process may read | subjacency; the Phase Impenetrability Condition |
+>   | The number of objects that one operation combines | binary Merge |
+>   | The difficulty of computing the function | tractability |
+>
+> - Form and motive do not coincide. Local computation and Pearl's propagation impose the same kind of restriction for different reasons, whereas the notions that bound computation take four different forms. Local computation is the stricter of the two: a neuron may read only the weights of its own input synapses, whereas Pearl's processors may also read the parameters of their neighbours (1988, p. 145). Local plasticity is the only notion considered here that restricts learning.
+> - Bogacz's two constraints determine what constitutes a violation of locality in this literature, and three kinds of violation recur.
+>   - *A parameter is used at a site where it is not stored.* In Friston's (2005) model, a unit receives errors scaled by a parameter that is stored on other connections (Bogacz, 2017, p. 209). The weight-transport problem is of the same kind: predictive coding with local Hebbian plasticity approximates backpropagation, but its formulation requires symmetric weights (Whittington & Bogacz, 2017, p. 1254), as backpropagation does (Lillicrap et al., 2016, p. 2). Later work removes this requirement (Millidge et al., 2020).
+>   - *The update of one parameter reads another parameter.* Learning a covariance requires its inverse, so the change of one weight depends on the value of another weight, a dependence that Bogacz removes by modifying the network (2017, p. 207).
+>   - *One parameter is updated from many sites.* This kind of violation is weight sharing (§2.3.3).
+> - None of these three kinds of violation breaches any of the other notions of locality.[^otherforms]
+>
+> ### 2.3.3 Weight sharing
+>
+> - Weight sharing is held to be implausible on two grounds. First, its update is not local: a shared weight receives contributions from every position at once (Millidge et al., 2022, Appendix A), which is something that biological networks, "for which weight updates must be local, can't do" (Pogodin et al., 2021, p. 1). Second, identical connection strengths are difficult to realize over distance in a physical system and difficult to maintain over time (Ott et al., 2020). The second ground applies regardless of the learning rule.
+> - Three kinds of observed phenomenon nevertheless resemble weight sharing.
+>   - *Development applies a single rule at many sites.* In the visual system of the fly, fifteen columnar cell types recur in nearly every column of the medulla (Nern et al., 2025, p. 1226), and a genome must compress a wiring diagram into rules because it cannot specify the diagram explicitly (Zador, 2019, p. 1).
+>   - *A single factor acts on many synapses and is set from one site.* Examples are synaptic scaling (Turrigiano et al., 1998), gain modulation (Salinas & Thier, 2000), and the neuromodulatory signal of three-factor learning rules (Frémaux & Gerstner, 2016, p. 8). These factors are driven by the level of activity or by modulatory input, and not by a Hebbian product.
+>   - *The function of weight sharing is obtained without shared weights.* Untied weights become approximately equal when a network is trained on translated input (Ott et al., 2020), or they can be equalized by lateral connections, Hebbian plasticity and a sleep-like phase (Pogodin et al., 2021).
+> - The implausible case and the observed cases differ in the direction of the dependence. A single source that sets many synapses has been observed, whereas a single plastic weight that is updated from many sites has not. The departure from locality in the present architecture is of the second kind (§3.4).
+
+**LC-3 (version 3).**
+
+> [^otherforms]: Pearl's processors may read the parameters of their neighbours (1988, p. 145), and his account concerns inference with fixed parameters. For Simon (1962, p. 474), dependence on many subsystems only in aggregate is characteristic of long-run behaviour. A sum over two units satisfies a restriction to binary operations, and neither a sum nor a matrix inversion affects tractability.
+
+**LC-5.** As in version 2 (§20.5).
+
+**LC-6 (version 3).**
+- *Now:* "[^sharedgain]: Two remedies are reported for weight sharing. Giving each position its own weights (Millidge et al., 2022, Appendix A) corresponds here to giving each utility unit its own gain. Equalizing untied weights by local means (Pogodin et al., 2021; §2.3.3) has not been tested for units with different profiles, such as the two utility units of this architecture."
+
+**LC-7 (version 3).**
+- *Was:* "Two further routes stand beside this one: giving each utility unit its own gain (Millidge et al., 2022), and approximating a shared weight by local means (Pogodin et al., 2021), whose transfer to units with different profiles is untested (§§2.3, 3.4)."
+- *Now:* "Two further routes are available: giving each utility unit its own gain, and equalizing untied gains by local means. It has not been tested whether the second route transfers to units with different profiles (§3.4)."
+
+**LC-8 (version 3).** Three entries are added to the reference list: Nern et al. (2025), Ott et al.
+(2020) and Zador (2019), as given in §20.4. The entry for Bartunov et al. (2018) is not added.
+
+*Words.* Version 3 of the block has 1,016 words with its table and footnote, against 1,363 in version 2.
+It replaces 393 words, and with LC-4 to LC-7 the net addition to the outline is about 620 words, against
+about 960 for version 2.
+
+*Further cuts that are possible, each with what it removes.*
+- (i) The footnote `otherforms` (59 words). The text would still state that the three kinds of violation
+  breach none of the other notions, without the reasons.
+- (ii) The third observed phenomenon in §2.3.3 (about 50 words). The remedies would then appear only in
+  footnote `sharedgain`.
+- (iii) The sentences on Friston's model and on weight transport in §2.3.2 (about 70 words). The first
+  kind of violation would then be named without its two examples, and the present outline's sentences on
+  credit assignment would be lost.
+- (iv) The table (about 80 words). The six forms would then have to be given in a sentence, which is
+  harder to read.
+
+*Open for the user.* **Q171.** Whether to apply version 3 as it stands, or with any of the cuts (i) to (iv).
