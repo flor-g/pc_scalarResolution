@@ -13279,3 +13279,17 @@ which the thesis statement stays true:
   neither says that the implicature arises "as an algorithmic-level peculiarity".
 - **Q176** stands, with MR-2 (version 3), MR-4 and MR-6 (version 2), and MR-5 as decided under Q178.
 - Q174, Q175 and Q177 stand.
+
+### 21.5 MR-4, the second place, reworded (the user, 2026-10-05)
+
+> MR-4: "The model would satisfy local plasticity... However, at the two dimensions which the present architecture runs ..."
+
+**Ruling (R2-204).** The second place of MR-4 takes the user's wording. The conditional "would satisfy"
+marks that one utility dimension is not the configuration that the present architecture runs. Nothing is
+applied.
+
+**MR-4, the second place (version 3).**
+- *Was:* "The present architecture meets the locality constraint in inference, and in learning at one utility dimension; at the two dimensions it runs, the update of its one plastic parameter departs from it (§3.4)."
+- *Now:* "The present architecture satisfies local computation. The model would satisfy local plasticity at one utility dimension. However, at the two utility dimensions which the present architecture runs, the update of the single plastic parameter departs from local plasticity (§3.4)."
+
+*Open for the user.* Q176, Q178, Q174, Q175 and Q177 stand.
