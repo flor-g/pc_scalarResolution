@@ -13428,3 +13428,297 @@ either both as probabilities or both as log-weights, and names the scale.
   not local."
 
 The outline keeps 24 footnote definitions. Round MR is closed. The outline is not pushed.
+
+## 22. Round EP: a full edit pass of the outline (opened 2026-10-06)
+
+### 22.1 Findings of the full edit pass (the user, 2026-10-06)
+
+> Now can you do a full edit pass for the outline and see if there is any content organization issues that needs to be addressed. Consult the composition guide for language standards. Review use of ellipsis and pronouns. Review repetition and redundancy. Review overlap with notebook contents and see if any details can be omitted in the paper and move to notebook (this would help us trim down the word count). Look for inconcistencies or places where subsequent statement contradict previous ones.
+
+> continue with the full edit pass of the outline
+
+**Ruling (R2-208).** An evaluation. Nothing is specified, and nothing is applied to the outline or to the
+notebook. The 49 findings below carry numbers between EP-1 and EP-62, with gaps between the groups, so
+that the user can rule on each finding or on each group.
+
+*Method.* The outline was read in full at commit cad0351, against `agent/composition guide.md` (Entries 2
+to 10) and against the standing rules on elliptical constructions and on pronouns (§20.5, §21.3, §21.7).
+Line numbers refer to the outline at that commit. Mechanical checks were run by script (`ep_checks.py`,
+`ep_checks2.py`, `ep_checks3.py` in the session scratchpad): word counts, pronoun counts, spelling
+variants, the resolution of every pointer, and the agreement of the in-text citations with the reference
+list. The text cells of `main.ipynb` were searched for each passage that the outline could leave to the
+notebook.
+
+*The outline's present length.* The outline holds 36,299 words without the reference list: Section 0,
+1,287; Section 1, 7,225; Section 2, 4,123; Section 3, 5,290; Section 4, 8,218; Section 5, 6,810; Section
+6, 3,346. The working aim is 20,000 words.
+
+#### A. Inconsistencies, and statements that a later statement contradicts
+
+- **EP-1. The thesis statement and §4.2 disagree on what produces the extreme-favouring interpretation.**
+  The thesis statement says that "scalar implicature and extreme-favouring posterior can arise from that
+  settlement", where the settlement is the joint settlement of the situation and utility states. §4.2.0
+  judges H1 on the literal listener, which contains neither the situation level's own term nor the
+  utility level, and §4.2.0 calls the result "apparent without simulation". §4.2.2 states that in the
+  maximum class "the entry alone accounts for the fit", and §4.2.5 states that the sign of
+  \(\theta_u^\ast\) "does not reach the belief". The outline's evidence that the settlement contributes
+  is confined to the minimum class (\(R^2\) of 0.108 for the literal listener, 0.253 for the tempered
+  control and 0.456 for the full network) and to the parity relation of §4.2.5. Question 3 of Section 0
+  and §6.7, item 4 use the narrower wording ("links … to the even, width-sensitive coordinate"), so the
+  thesis statement is the outlier. Two remedies are available: the thesis statement is reworded so that
+  the extreme-favouring claim attaches to the lexical entry on the closed scale, with the settlement's
+  contribution stated as §4.2.5 gives that contribution; or §4.2.0 receives a second hypothesis that is
+  judged on the full network.
+- **EP-2. "RSA's prior insensitivity" misnames the finding of §1.3.1.** §4.1.1 uses the phrase twice
+  (lines 540 and 542). In §1.3.1 the insensitivity belongs to human interpretation: the elicited priors
+  affected interpretation less than baseline RSA predicted. The liability of RSA is the opposite
+  property, a sensitivity to the prior that the data do not show.
+- **EP-3. §6.3 says that "the architecture halts without cost", and §§3.0 and 6.2 say that the slow flow
+  has no principled halting rule.** §6.2 attributes halting by tolerance to the implementation, calls the
+  tolerance ad hoc, and proposes tolerance-based halting "as a direction rather than a commitment". Under
+  footnote `terms`, the subject of the sentence in §6.3 should be the simulation.
+- **EP-4. §3.1 still presents both locality constraints as one commitment that the construction forces.**
+  §3.1, item 2 says that locality "is imposed before the architecture is built and fixes which messages
+  and plasticity rules are admissible", and §§3.4 and 6.5 call the \(m=2\) update "a departure from a
+  forced commitment". Section 0, as revised in round MR, says that local computation generates the
+  architecture and that the model would satisfy local plasticity at one utility dimension. §2.3.1 says
+  that locality is "a substantive choice and not a defining property of predictive coding", §2.4 says
+  that locality is "stipulated rather than established", and footnote `terms` defines the construction as
+  the constraints that the free-energy principle imposes. The four statements do not agree on whether
+  locality is forced, and on by what.
+- **EP-5. The outline counts four conjectures and names more.** Sections 0, 5.0 and 6.7 count four. §3.3
+  calls the learning of \(\theta_L\) "this conjecture" (line 420) and calls the claim about exact zero "a
+  conjecture of the model" (line 422). §5.2.2 calls the fate of tilt and width "a conjecture", §5.2.3
+  says "the conjecture is that the utility level resists this outcome", and §5.2.5 has "the working
+  conjecture". Either the word is reserved for Conjectures I to IV, or each further statement is attached
+  to a numbered conjecture.
+- **EP-6. §5.2.5 leaves the placement of \(\theta_A\) open, and §§5.2.3 and 5.3.2 are written under one
+  placement.** §5.2.5 gives two placements. Under the second placement both lexical cuts are kept and
+  \(\theta_A\) lies between the two lexical cuts, and §5.2.5 says that under this placement "the flip
+  remains a symmetry, and the asymmetry is not resolved". §5.3.2 takes the form \([\theta_A,\theta_L]\)
+  from the first placement, and then says that "the lexical cuts \(-\theta_L\) and \(+\theta_L\) attract
+  \(\theta_A\)" and that \(\theta_A\) rests at one and can only approach zero, which presupposes both
+  lexical cuts and yields the asymmetry. A sentence is needed that says which placement §5.3.2 assumes,
+  or that qualifies the sentence of §5.2.5. The agent holds this finding with moderate confidence.
+- **EP-7. §4.2.2 uses "located" in two senses.** "The fit is then located between the plane's
+  neighbouring points" uses the word for the search, and "Neither fit is located" uses the word for a
+  coordinate that the data bound on both sides. The phrase "at the located fit" then follows for the
+  maximum class (lines 665, 669 and 691).
+- **EP-8. A pointer in §3.6 has no target.** Line 475 cites §2.2 for the statement that a mode depends on
+  the coordinate in which the mode is read. §2.2 does not make that statement.
+- **EP-9. A pointer in §1.2 no longer names the first formal statement.** Line 90 cites §5.2.1 for "no
+  term in its objective refers to an unobserved utterance". Since round MR the first formal statement is
+  in §3.3 (Entry 9).
+- **EP-10. §1.8 announces two accounts and sets out three.** The three headed items are supervaluation,
+  stable atoms and affirmative assertions, and "How the two differ" does not name the two accounts that
+  are compared.
+- **EP-11. A field is called a listener in three places**, against the rule of §21.7: §1.3.2 ("the
+  settled field … is a literal listener"), §3.2 ("\(\varphi_S=\ell_0-\varphi_L\), the literal listener")
+  and §4.1.1 ("\(q_{\mathrm{lit}}\) … is a state of this network: the field it settles to").
+- **EP-12. The defined terms of footnote `terms` are not used as defined.** The footnote is attached at
+  the end of §2.5, and the terms are used from Section 0. §2.5 uses "a construction" for any model,
+  whereas the footnote defines "the construction" as the constraints that the free-energy principle
+  imposes. "Our present architecture" (16 occurrences), "the present architecture" (24), "this
+  architecture" (6) and "the architecture" (93) alternate, and "the network" (23) is not among the
+  defined terms.
+- **EP-13. The word-allocation table is out of date.** The table reports 33,836 words and dates from
+  2026-10-02. The present figures are given above.
+- **EP-14. §5.2.6, item 4 is looser than §5.2.4.** Item 4 says that "one opposition per level is what a
+  local learning rule supports". §5.2.4, since LC-9, says that the restriction is not itself a locality
+  constraint and that local plasticity follows only because one opposition requires one utility
+  dimension.
+- **EP-15. §5.2.4 announces four considerations, and §5.2.2 gives a fifth.** The saving on the read-out
+  of the mass position criterion (lines 777 and 778) is a motivation that is listed nowhere.
+- **EP-16. The title of Section 6 does not describe Section 6.** The title is "Limitations and
+  conclusion". §§6.1, 6.3, 6.4 and 6.6 are discussion, and the roadmap describes Section 6 as discussing
+  "further implications".
+- **EP-17. Section 0 says that "the results of the architecture … do not implement RSA's goal".** The
+  architecture, and not the results, is what could implement a goal.
+- **EP-18. The notebook and the outline name two things differently.** The preamble of nbtc 3, item 2
+  gives \(s\in(0,1)\), and §3.2 of the outline says that the scale is the closed interval and that the
+  open interval belongs to the coordinate. The outline's name "critical-damping bound" (§§3.4, 6.2) does
+  not occur in the notebook, which calls the same bound "a timescale commitment".
+
+#### B. Content organization
+
+- **EP-20. Results are stated inside the subsections on hypotheses and on set-up.** §§4.1.0 and 4.2.0
+  each hold a paragraph "What the results support" (303 words in §4.1.0), which uses terms that §§4.1.1,
+  4.1.2 and 4.2.1 define later. §4.2.1, the set-up, holds the antonym relation, the contradiction of that
+  relation by Experiment 2 and the individual responses (472 words), all of which are results. A possible
+  arrangement keeps one sentence of outcome with a pointer in each hypotheses subsection, and moves the
+  antonym relation to §4.2.6.
+- **EP-21. The heading of §2.3 does not cover §§2.3.1 to 2.3.3.** "From Rao and Ballard to the
+  free-energy principle" now contains about 1,000 words on locality. Retitling §2.3 costs no pointer.
+  Promoting the locality block to a separate subsection would renumber §§2.4 and 2.5, which are cited
+  often.
+- **EP-22. The background describes the design at length in §1.3.2 (Entry 8).** Lines 111 to 113 (214
+  words) state the architecture's relation to wonky-world RSA, the literal-listener limit and the
+  projection that the utility level reads. Entry 8 allows a brief mention with a pointer. The same
+  content now stands in §3.2 and in the last bullet of §3.3. Shorter mentions of the same kind are in
+  §1.2 (line 90), §1.3.1 (line 101), §1.3.3 (line 119), §1.5.2 (line 191) and footnote `contextblind`
+  (116 words).
+- **EP-23. §1.3.2 reports a computation of this paper in the background.** Line 110 ("Our computation
+  from the repository's files", about 130 words) is a result of this paper (audit
+  `2026-09-30-degen-priors`). The notebook does not hold the computation, so the outline cannot point to
+  a reproducible source. The passage is used by §4.1.1 ("No elicited prior") and by §2.5.
+- **EP-24. The comparison with RSA is spread over eight places**: §1.2 (line 90), §1.3.2 (lines 111 to
+  113), §3.1 (line 387), §3.2 (lines 409 and 410), §3.3 (lines 437 to 443), §4.1.1 (lines 528 to 534),
+  §4.1.4 (lines 586 to 591) and §5.2.1. The last bullet of §3.3 could become a subsection of Section 3
+  and serve as the single statement, with pointers elsewhere.
+- **EP-25. The last bullet of §1.2 belongs to §1.3.1.** Line 93 concerns what an independently elicited
+  prior predicts and the flattening of a prior after the fact.
+- **EP-26. Section 3 holds statements that belong to Section 5.** §3.3 states the conjecture that
+  \(\theta_L\) is learned for predicates of unstable atomicity (line 420) and the conjecture about exact
+  zero (line 422); §3.4 (line 459) and §3.5 (line 467) describe the alternatives level.
+- **EP-27. §3.2 covers nine topics under one heading (1,090 words).** The topics are the scale, the
+  coordinate, the grid, the field-valued level, exclusion coding, lexical strength, the placement of
+  \(\ell_0\), the comparison with RSA and the default prior.
+
+#### C. Repetition and redundancy
+
+- **EP-30. The departure from local plasticity at \(m=2\) is stated in twelve places**: Section 0
+  (question 1, thesis statement, roadmap), §2.3.3, §3.1, §3.3, §3.4, the opening of Section 4, §5.2.4,
+  §6.2, §6.5 and §6.7. The full statement is needed in the thesis statement, in §3.4 and in §6.7.
+- **EP-31. The literal-listener limit and the tempered control are defined in §1.3.2, three times in §3.2
+  (lines 407, 409 and 410), twice in §3.3 and three times in §4.1.1.** The contrast between a defeasible
+  prior (wonky-world RSA) and a defeasible entry is made in §1.3.2, §3.2, §3.3 and §4.1.1.
+- **EP-32. The dependence on the half-width \(Z\) is stated in eight places**: the thesis statement,
+  §4.1.0, §4.1.2, §4.1.3, §4.1.5, §5.2.5, §6.5 and §6.7. The mechanism (the basis is re-projected on the
+  wider grid) is explained three times (lines 517, 569 and 955). The sentence on \(K=81\) and \(K=61\)
+  appears verbatim in §4.1.3 and in §6.5.
+- **EP-33. §3.6 states the properties of the two read-outs twice, and §§4.1.2 and 6.5 state the
+  properties again.** Line 478 summarizes lines 474 to 477. That the mass criteria are "kept for
+  comparison with RSA" is said six times.
+- **EP-34. Smaller repetitions inside Section 3.** The unique maximizer is stated in Section 0, §3.0,
+  three times in §3.4, and in §6.5. That stiffness grows as \(\theta_u^2\) is stated in §3.0, twice in
+  §3.4, and in §6.2. That the Gaussian assumption concerns the state variables and not the world
+  coordinate is stated in §3.1, twice in §3.2, and in two footnotes. The reasons for reading the mode
+  over \(\zeta\) are given in §3.2 and again in §3.6.
+- **EP-35. Repetitions inside Sections 1 and 2.** Bogacz's two constraints are defined in Section 0, in
+  footnote `local`, in §2.2 (step 1) and in §2.3.1. The exhaustivity operator is defined as O and again
+  as \(\mathsf{Exh}\) in §1.4.1, and line 133 repeats item 3 of the same subsection. That plausibility
+  needs a grading which a context set does not supply is said in §1.4.2, §1.4.3, the table of §1.5.1,
+  §1.5.2 and §1.9. The reception of the free-energy principle is reported in §2.3 and again in §2.4. In
+  §2.5 the last bullet (248 words) restates the four bullets that precede the last bullet.
+- **EP-36. Statements about elicitation recur.** That an elicited prior is pooled from one response per
+  participant is said in §1.3.2, §2.5, §4.1.1 and §4.2.1. The uniform priors of Xiang et al.'s slider
+  task are reported in §2.5, twice in §4.2.1, and in §6.1. The three practices for stipulations are
+  listed twice in §2.5 and once in §4.2.1.
+- **EP-37. Numbers of §4.2 recur.** The displacements of H1 appear in §§4.2.0, 4.2.3 and 4.2.4. The fits
+  by class appear in §§4.2.2, 4.2.4, 6.1 and 6.7. The fits by half-width appear in §§4.2.2, 6.1 and 6.5.
+  The relation between semantic convention and scale structure is stated in §4.2.1 and, nearly verbatim,
+  in §6.1. The description of LG and QF in §1.7.4 is repeated in §4.2.1.
+- **EP-38. The gap between antonyms is reported in nine places** (§§4.2.1, 4.2.4, 4.2.6, 5.1.3, 5.1.5,
+  5.2.5, 5.3.3, 6.1 and 6.7), and the 23 participants are reported in five places (§§4.2.1, 4.2.6, 5.1.5,
+  5.2.5 and 5.3.2).
+- **EP-39. Repetitions inside Section 5.** §5.2.1 repeats a sentence of §1.6 verbatim (Ronai & Xiang,
+  2024), repeats §1.6 on Levinson, and repeats the first item of the last bullet of §3.3. The refusal to
+  readmit the excluded region is stated in §§5.2.3, 5.2.6 and 5.3.2. The question whether the two
+  candidates are one solution is stated in §§5.1.5, 5.3.2 and 5.4. Each conjecture is stated verbatim in
+  §5.0 and in §5.3, and Conjecture I also in §§4.2.0 and 4.2.1. §6.6 restates §5.3.1.
+
+#### D. Detail that the notebook already holds, or could hold
+
+The figures in brackets count the words of the passage named; the figures are not estimates of the net
+saving.
+
+- **EP-50. §2.2, the ten steps of Bogacz's construction (lines 273 to 283, 648 words) and the list of
+  what is assumed Gaussian (lines 296 to 301, 214 words).** The paper needs the two constraints, the
+  prediction errors, the Hebbian rule, and the free-energy objective with the delta approximation. The
+  concordance of steps and equation numbers suits text cell 2 of the notebook.
+- **EP-51. §3.3, the derivation of \(\theta_L\) from Voronoi cells and the two facts about the endpoints
+  (lines 421 and 422), and the coupling condition (line 425, 118 words).** nb appdx. A and nb appdx. B
+  hold both. The paper needs the definition \(\theta_L=\log(2n-1)\), the property that defines
+  \(\theta_L\), and one sentence on the condition.
+- **EP-52. §3.4, the timescale bound and the four convergence results (lines 447 to 457, 362 words).**
+  nbtc 3 §§7 and 8 hold the derivations. The paper needs the unique maximizer, the joint settlement and
+  the cost of stiffness.
+- **EP-53. §3.2, the chains of justification for the log-odds coordinate, the grid and the field-valued
+  level (lines 402 to 404), and the last bullet on the default prior (line 411).** nbtc 3 §1 and §3 hold
+  the reasons.
+- **EP-54. §3.6 (1,079 words).** The paper needs the definitions of the two read-outs, the reason why the
+  mode is the headline, and the statement that neither read-out is part of the dynamics.
+- **EP-55. §4.1.1 (1,102 words).** The two choices of baseline and "What calling \(q_{\mathrm{lit}}\)
+  'the literal listener' entails" (lines 522 to 534, 596 words) are choices of implementation that nbtc
+  4, Parts C and D hold.
+- **EP-56. §4.1.3 (239 words), §4.1.5, the counts and the floors (lines 595 to 599, 391 words), and
+  §4.1.6 (152 words).** nbtc 3 §8, nbtc 6 and nbtc 4 hold the figures. The paper needs the headline
+  counts, the override law, the shape of the floors, and the point at which the criteria first hold. The
+  table of §4.1.4 has fourteen columns, of which the decomposition into tempering and utility could stay
+  in nbtc 4.
+- **EP-57. §4.2.1 (2,284 words).** nb appdx. F §§2, 3 and 10 hold partition R1 and the rationale for the
+  partition (lines 637 to 641, 336 words), the exposure ensemble, and the figures of the uniform-prior
+  control. The four differences of method (lines 646 to 650) repeat the stipulations.
+- **EP-58. §§4.2.2 to 4.2.5 (about 1,300 words) and §4.2.6 (711 words).** nb appdx. F §§3 to 9 hold every
+  figure. One table of fits and displacements by class, read-out and image type would replace most of the
+  prose.
+- **EP-59. §6.5, "Numerical substrate" and "Open read-out question", and §6.2.** The passages restate
+  §§3.6, 4.1.3 and 4.1.6 with pointers to nb appdx. A and nb appdx. G.
+- **EP-60. Mathematics that only the paper holds and that the notebook could take.** §1.4.3 (719 words
+  with footnote `linear`) relates the context set to a Bayesian prior through kernels of homomorphisms;
+  nb appdx. D already treats kernels. The argument of §§1.5.2 and 5.1 needs four statements: the two
+  objects differ in kind; the support maps a prior to a set; the two share a kernel when the context set
+  is the support; and a set supplies no grading. §§5.1.1 and 5.1.2 (542 words) hold the algebra of a
+  scale's identity and of the two reversals. Under Entry 10 the conjectures stay in the paper, but the
+  algebraic preliminaries could move.
+- **EP-61. Passages that do not serve the argument (Entry 3a).** §2.1, line 267 (the Gaussian family as a
+  hyperbolic plane, 67 words) is not used later. §6.3, the three accounts of self-reference (lines 938 to
+  942, 203 words), could be shortened to the one account that the architecture could adopt.
+- **EP-62. The reach of these changes.** The passages named in group D hold roughly 9,500 words, and most
+  of the repetitions of group C fall inside those passages. If half of that text is removed, the outline
+  stands near 31,500 words. The aim of 20,000 words therefore also requires decisions about content,
+  which are the user's.
+
+#### E. Language
+
+- **Pronouns (Entry 4a; §21.3).** The density of "it", "its", "they", "them" and "their" is 20 to 26 per
+  1,000 words in every section, and is highest in Sections 5 (26.4) and 6 (24.2). Only the text revised
+  in rounds LC and MR has been cleared. Examples with competing antecedents: the roadmap, "Two findings
+  go beyond it: the update of its one plastic parameter … at the two utility dimensions it runs" (line
+  55) and "its limitations … and its predictions" (line 56); §2.5, "It bears on where inference stands
+  when the response is made, which is where it settles only if it has settled by then" (line 358);
+  §4.1.1, "It is a state of this network … That it is one rests on" (line 523); §4.2.6, "It is bound to
+  the minimum standard … The data cannot separate it further" (line 702); §5.2.6, "so the two are not two
+  alternatives" (line 818); §6.1, "It lowers … It rests on one contrast" (line 912).
+- **Elliptical constructions (§20.5).** Examples: §1.6, item 1, "Minimum: the prejacent and at least one
+  stronger alternative, otherwise nothing is excluded"; §1.6, item 4, a list of noun phrases without a
+  verb; §1.4.3, "Literature that joins the two:"; §4.1.1, "Justification." and "part of this network's
+  inference and of no RSA listener's"; §4.2.1, "Why this mapping." and "Stipulated: maximum-standard ↦
+  …"; §5.2.6, "Every entry on the scale?"; §5.2.7, "Shared." and "A kernel, not a lexical item.";
+  "measured, not shown" (§3.6, twice). Six sentences begin with "And" or "So" (lines 184, 404, 459, 475,
+  534 and 645). The imperative stems of the outline ("State the position.", "Report …") are directions
+  for drafting and are not counted.
+- **Negation frames (Entry 4b).** "Rather than" occurs 31 times. Examples that fail the checks of Entry
+  4b: §1.2, "a substantive baseline rather than a straw theory"; §1.7.4, "Their contrast concerns novel
+  geometric shapes and familiar artefacts, not prior sharpness", in which neither "their contrast" nor
+  "prior sharpness" has an antecedent; §6.5, "not merely a clipped tail".
+- **Register.** "Where RSA's prior insensitivity bites" (§4.1.1); "The suspect is the elicited prior"
+  (§6.1); "The band is reached … the legality of this manipulation is and only is a consequence" (§4.1.5,
+  line 605, in which "the band" is not defined); "fifteen marbles thrown into a pool, say" (§1.3.2).
+- **Spelling and naming variants.** "percent" (4), "per cent" (1) and "%" (10); "toward" (9) and
+  "towards" (8); "fall-back" and "fallback"; "readout" (1) beside "read-out" (38); "alternatives set" (3)
+  beside "alternative set" (5); "world state prior" (4) and "world prior" (3) beside "base world prior"
+  (38); "this study" (3) beside "this paper" (37), of which two occurrences are the user's wording;
+  "Section N" inside sentences (20), where Entry 9 asks for "§", some of the occurrences being the user's
+  wording; "Appendix C's result" (§3.5), where Entry 9 asks for "nb appdx. C".
+
+#### F. Checks that found nothing
+
+Every section pointer resolves to a heading. Every pointer to a section or to an equation of the notebook
+resolves. The 24 footnotes are each defined once and used once. No ellipsis character, no American
+spelling and no "-ise" verb was found. Every work cited in the text has an entry; seven works are cited
+at second hand through a listed source (Berwick & Weinberg, 1984; Dalrymple et al., 1998; Matsumoto,
+1995; Fox & Hackl, 2006; Magri, 2009; Fox, 2014; Horn, 1989). Two entries, Chierchia (2004) and Danskin
+(1967), are cited only in the notebook, which the reference list covers.
+
+*Open for the user.*
+- **Q182.** EP-1: which remedy, a reworded thesis statement or a second hypothesis in §4.2.0.
+- **Q183.** EP-4: whether §3.1 should present local computation as the adopted constraint and local
+  plasticity as a requirement that the model would meet at one utility dimension.
+- **Q184.** EP-5: whether "conjecture" is reserved for Conjectures I to IV.
+- **Q185.** EP-6: which placement of \(\theta_A\) §5.3.2 assumes.
+- **Q186.** Whether the agent drafts the changes in the order of the composition guide: group A first,
+  then groups B and C, then group D, and the language of group E last, on the text that remains.
+- **Q187.** Group D: whether a passage may be added to the notebook (EP-23, EP-50, EP-60), which requires
+  a run of the notebook, or whether the paper only drops what the notebook already holds.
+- **Q188.** EP-62: which content, if any, is to be cut to approach 20,000 words.
