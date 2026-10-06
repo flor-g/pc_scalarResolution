@@ -13293,3 +13293,94 @@ applied.
 - *Now:* "The present architecture satisfies local computation. The model would satisfy local plasticity at one utility dimension. However, at the two utility dimensions which the present architecture runs, the update of the single plastic parameter departs from local plasticity (§3.4)."
 
 *Open for the user.* Q176, Q178, Q174, Q175 and Q177 stand.
+
+### 21.6 MR-1 to MR-6 applied; the differences from RSA and the pronoun revision drafted (the user, 2026-10-05)
+
+> Q178: yes. Q176: yes. Q174: state differences but no need to cite data, any claim should follow from a claim of form rather than a claim of result.  Q177:  yes.
+
+**Ruling (R2-205).**
+- MR-1 to MR-6 are applied (outline 6af6efa), in the wordings of §§21.2 to 21.5: MR-1, MR-3 and the
+  first place of MR-4 as in §21.2; MR-6 as in §21.3; MR-2 and MR-5 as in §21.4; the second place of MR-4 as
+  in §21.5. Section 0 now stands at 1,287 words by a plain count.
+- The weaker definition of "algorithmic-level peculiarity" is adopted (Q178).
+- The differences from RSA are to be stated, without data, and every claim is to follow from a claim of
+  form and not from a claim of result (Q174). This settles Q175 as well: no notebook block is needed.
+- The ambiguous pronouns are to be removed from the text applied earlier on the same day (Q177). The
+  changes are shown below before they are applied.
+
+**MR-7 (draft). §3.3, a new last bullet, after the bullet on \(c_y\).**
+
+> - **How the function of the architecture differs from the function that RSA specifies.** Each difference follows from the form of the objective and from the definitions of §1.2. None of the differences depends on a result of Section 4.
+>   - *No speaker.* The prediction chain contains no speaker, and \(\mathcal F\) contains no term for an utterance that was not observed. At a given \(\theta_u\), the settled belief under an utterance therefore does not depend on the alternatives that were available in the trial. The other entries of the inventory act only through \(\theta_u^\ast\), which is learned across exposure (§3.4). In RSA, the pragmatic listener depends on the available alternatives through the normalization of \(S_1\) (§1.2).
+>   - *Where the enrichment acts.* For the inventory ⟨*no*, *some*, *all*⟩ with equal costs, *some* is the only true utterance at every intermediate state, so \(S_1(\textit{some}\mid s)=1\) at every intermediate state and \(S_1(\textit{some}\mid s)<1\) at the all-state. RSA's pragmatic listener therefore keeps the relative weights that the literal listener assigns to the intermediate states, and lowers the weight of the all-state for any positive speaker optimality. In the architecture, the stationarity of \(\mathcal F\) in \(\varphi_S\) gives \(\varphi_S^\ast=\tfrac12(\ell_0-\varphi_L)+\tfrac12\theta_uB\varphi_u^\ast\). The settled field therefore differs from the tempered literal field by a term in the span of \(B\). The utility level acts on the tilt and the width of the whole field (§3.5), and the direction of the change at the all-state depends on the base world prior through the projection \(c_y\).
+>   - *The literal step.* With the utility level disconnected, the architecture settles to \(\tfrac12(\ell_0-\varphi_L)\), because the situation level has a Gaussian term with a finite variance. The field \(\tfrac12(\ell_0-\varphi_L)\) is a tempered literal listener and is not the product of Bayes' rule.
+>   - *Exclusion.* Lexical strength is finite, so the settled field is finite wherever the utterance is false. \(L_0\) and \(L_1\) are zero wherever the utterance is false.
+>   - *What the two accounts share.* The two accounts share the literal listener, which the architecture reaches only in the limit \(\theta_u=0\), \(\sigma_S\to\infty\) and \(\Lambda\to\infty\) (§3.2).
+
+*Why each claim is a claim of form.* The first difference follows from the prediction chain and from the
+terms of \(\mathcal F\) (§3.3). The second follows, on RSA's side, from the truth conditions of the three
+entries and the definition of \(S_1\) (§1.2), and, on the architecture's side, from setting the derivative
+of \(\mathcal F\) with respect to \(\varphi_S\) to zero. The third follows from the same stationarity
+condition at \(\theta_u=0\). The fourth follows from the definition of the lexical field,
+\(\varphi_L=\Lambda\chi_y\) with \(\Lambda\) finite. No figure of Section 4 is cited. The earlier
+analysis (§21.1) had cited results for the second difference: the movement of the mode under four of
+five priors and the rise of the all-region mass under two. Those results are not used.
+
+**MR-8 (draft). Section 0, the pointer in the bullet applied as MR-2.**
+- *Was:* "and the function that the architecture computes differs from the function that RSA specifies (§3.1)."
+- *Now:* "and the function that the architecture computes differs from the function that RSA specifies (§3.3)."
+
+**LC-10 (draft). Pronouns in the text applied on 2026-10-05: twenty changes.**
+
+1. *Was:* "a synapse change only on the basis of the activity of the two neurons that it connects."
+   *Now:* "a synapse change only on the basis of the activity of the two neurons that the synapse connects."
+2. *Was:* "In cognitive architecture, encapsulated modules are fast because they consult limited information (Fodor, 1983, p. 70),"
+   *Now:* "In cognitive architecture, encapsulated modules consult limited information and are fast for that reason (Fodor, 1983, p. 70),"
+3. *Was:* "each node of a belief network computes from the messages of its neighbours"
+   *Now:* "each node of a belief network computes from the messages of the neighbouring nodes"
+4. *Was:* "This paper classifies them by what each one restricts."
+   *Now:* "This paper classifies the notions by what each notion restricts."
+5. *Was:* "| The portion of its own history that a process may read |"
+   *Now:* "| The portion of the history of a process that the process may read |"
+6. *Was:* "whereas Pearl's processors may also read the parameters of their neighbours (1988, p. 145). Local plasticity"
+   *Now:* "whereas each of Pearl's processors may also read the parameters of the neighbouring processors (1988, p. 145). Local plasticity"
+7. *Was:* "*A parameter is used at a site where it is not stored.*"
+   *Now:* "*A parameter is used at a site where the parameter is not stored.*"
+8. *Was:* "approximates backpropagation, but its formulation requires symmetric weights"
+   *Now:* "approximates backpropagation, but the formulation of predictive coding requires symmetric weights"
+9. *Was:* "Learning a covariance requires its inverse, so"
+   *Now:* "Learning a covariance requires the inverse of the covariance, so"
+10. *Was:* "First, its update is not local: a shared weight receives"
+   *Now:* "First, the update of a shared weight is not local: a shared weight receives"
+11. *Was:* "a genome must compress a wiring diagram into rules because it cannot specify the diagram explicitly"
+   *Now:* "a genome must compress a wiring diagram into rules because a genome cannot specify the diagram explicitly"
+12. *Was:* "when a network is trained on translated input (Ott et al., 2020), or they can be equalized by lateral connections, Hebbian plasticity and a sleep-like phase (Pogodin et al., 2021)."
+   *Now:* "when a network is trained on translated input (Ott et al., 2020). Untied weights can also be equalized by lateral connections, Hebbian plasticity and a sleep-like phase (Pogodin et al., 2021)."
+13. *Was:* "[^otherforms]: Pearl's processors may read the parameters of their neighbours (1988, p. 145), and his account concerns inference with fixed parameters."
+   *Now:* "[^otherforms]: Each of Pearl's processors may read the parameters of the neighbouring processors (1988, p. 145), and Pearl's account concerns inference with fixed parameters."
+14. *Was:* "which is weight sharing in form, and the update is implausible in its present form on both of the grounds given in §2.3.3."
+   *Now:* "which is weight sharing in form, and the present form of the update is implausible on both of the grounds given in §2.3.3."
+15. *Was:* "Its learning rule has no such precedent, because those factors are not driven by a Hebbian product."
+   *Now:* "The learning rule of this update has no such precedent, because those factors are not driven by a Hebbian product."
+16. *Was:* "Giving each position its own weights (Millidge et al., 2022, Appendix A) corresponds here to giving each utility unit its own gain."
+   *Now:* "Giving separate weights to each position (Millidge et al., 2022, Appendix A) corresponds here to giving a separate gain to each utility unit."
+17. *Was:* "is not itself a locality constraint in Bogacz's sense. It limits the number of entries that a level combines, as binary Merge limits the number of objects that an operation combines (§2.3.2), and local plasticity follows from it only because,"
+   *Now:* "is not itself a locality constraint in Bogacz's sense. The restriction limits the number of entries that a level combines, as binary Merge limits the number of objects that an operation combines (§2.3.2), and local plasticity follows from the restriction only because,"
+18. *Was:* "The ground is a conditional design argument. It shares one premise with the argument from locality,"
+   *Now:* "The ground is a conditional design argument. The argument from complexity shares one premise with the argument from locality,"
+19. *Was:* "may read, and they do not restrict the number of inputs that a unit combines"
+   *Now:* "may read, and the two constraints do not restrict the number of inputs that a unit combines"
+20. *Was:* "It has not been tested whether the second route transfers to units with different profiles (§3.4)."
+   *Now:* "Whether the second route transfers to units with different profiles has not been tested (§3.4)."
+
+*Two possessives are kept.* "A neuron compute only from the activity of its input neurons" (§2.3.1) and "a
+neuron may read only the weights of its own input synapses" (§2.3.2) each have one possible referent in the
+clause, a neuron, and the replacement would be heavier than the original.
+
+*Words.* MR-7 has about 330 words. LC-10 adds about 40 words.
+
+*Open for the user.*
+- **Q179.** Approve MR-7 and MR-8, or say what to change.
+- **Q180.** Approve LC-10, including the two possessives that are kept.
+- **Q181.** Whether §6.7, item 1 (MR-6) should use the conditional wording of the thesis statement, "The
+  model would satisfy local plasticity at one utility dimension".
