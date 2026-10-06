@@ -13024,3 +13024,16 @@ number. The statement about binary Merge is §2.3.2's. The sentence on Kwisthout
 carried over from §2.3.1; that work is not held. The addition is about 85 words.
 
 *Open for the user.* **Q172.** Approve LC-9, or say what to change.
+
+### 20.9 LC-9 applied; round LC closed (the user, 2026-10-05)
+
+> apply
+
+**Ruling (R2-199).** LC-9 is applied as drafted in §20.8 (outline 950dbd6). §5.2.4 no longer says that
+complexity is the same problem as locality. Its bullet on locality states that one opposition per level
+is not itself a locality constraint in Bogacz's sense, and its bullet on complexity states that the two
+arguments share one premise and that neither implies the other.
+
+Round LC is closed. All four consequences listed in §20.1 are settled: (a), (b) and (c) are applied, and
+(d), Pearl's cognitive motive, was drafted and then removed when the block was shortened (§20.6). The
+outline is not pushed.
