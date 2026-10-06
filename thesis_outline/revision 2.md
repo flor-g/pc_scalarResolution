@@ -12758,3 +12758,89 @@ net addition is about 760, more than the 330 estimated in §20.3. §2 stands at 
 - **Q170.** Whether to fetch the cited works that are still not held and open (Millidge et al., 2020,
   2022; Whittington & Bogacz, 2017; Lillicrap et al., 2016; Frémaux & Gerstner, 2016), so their carried
   sentences can be checked.
+
+### 20.5 The block rewritten in full sentences (the user, 2026-10-05)
+
+> What do you mean by "none of the three counts"? Don't use so many ellipses when you write. Adhere to standard academic English.
+
+**Ruling (R2-195).** The phrase is explained, and the text specified in §20.4 is rewritten without
+elliptical constructions. The version below (version 2) replaces the text of LC-2, LC-3, LC-5, LC-6 and
+LC-7 in §20.4. LC-1, LC-4 and LC-8 are unchanged. Nothing is applied.
+
+*What the phrase meant.* None of the three kinds of violation is classified as a violation of locality
+under any of the other notions of locality in §2.3. Each is a violation only with respect to Bogacz's
+two constraints. A parameter that is used where it is not stored breaches Bogacz's rule that a neuron
+reads only the weights on its own inputs; Pearl's processors may read the parameters of neighbouring
+processors. Only local plasticity restricts what a learning update may read, so the second and third
+kinds breach no other notion. Simon describes dependence on aggregates as the normal long-run behaviour of
+a hierarchy, a sum over two units satisfies a restriction to binary operations, and a sum does not affect
+tractability.
+
+*The standing instruction.* Text for the paper, and replies to the user, are written in standard academic
+English: complete sentences, with the subject and the object of each predicate stated, and without
+clipped or elliptical constructions. The expression "written from", used in §§20.1 to 20.4 for the
+direction of an update, is replaced by "updated from" and "set from".
+
+**LC-2 (version 2).**
+
+> ### 2.3.1 Notions of locality
+>
+> - Locality conditions serve two different purposes, and the literatures divide according to the purpose that they pursue.
+> - **Locality as a condition of biological plausibility.** Bogacz (2017, p. 199) states two constraints that a model must satisfy in order to be biologically plausible. Under *local computation*, a neuron computes only from the activity of its input neurons and from the synaptic weights associated with those inputs. Under *local plasticity*, a synapse changes only on the basis of the activity of the two neurons that it connects. He records that Rao and Ballard's (1999) model satisfied both constraints fully and that Friston's (2005) model did not (p. 199; his Appendix A gives the original model). Canonical models therefore differ in how strictly they satisfy locality, which shows that locality is a substantive choice rather than a definitional property of predictive coding.
+> - **Locality as a bound on computation.** In other literatures, a locality condition limits the information that a computation has to consult.
+>   - *Syntax.* Subjacency is given a functional source in a parser that has access to two nodes of left context (Berwick & Weinberg, 1984, as reported by Smith, 1986, pp. 224–225). Chomsky (2008, pp. 138, 143) derives the Phase Impenetrability Condition from minimal computation, since material that has been transferred need not be looked back at, and takes binary Merge to follow, arguably, from a restriction of computational resources.
+>   - *Cognitive architecture.* Encapsulated modules are fast because they consult limited information (Fodor, 1983, p. 70). In a nearly decomposable hierarchy, the short-run behaviour of each subsystem is approximately independent of the behaviour of the others, and its long-run behaviour depends on the others only in aggregate (Simon, 1962, p. 474).
+>   - *Probabilistic inference.* In a belief network, each node computes from the messages of its neighbours, and this arrangement exploits the independencies of the network to reduce complexity (Pearl, 1988, pp. 145–146; Lauritzen & Spiegelhalter, 1988). Pearl also gives a cognitive motive: human reasoning is "fairly local" (p. 145).
+>   - *Tractability.* Cognitive models are required to be tractable (I. van Rooij, 2008), and for predictive processing tractability depends on the structure of the model and on the number of competing hypotheses per level (Kwisthout & van Rooij, 2020).
+>
+> ### 2.3.2 The notions compared in form
+>
+> - These notions share a name, but they restrict different things. The classification below is proposed in this paper. For each notion, it identifies what is restricted and the structure with respect to which the restriction is defined.
+>
+>   | What is restricted | Defined with respect to | Notions |
+>   |---|---|---|
+>   | The information that the update of a unit may read | a given graph of connections | Bogacz's local computation; Pearl's propagation |
+>   | The information that the update of a parameter may read | the two ends of one connection | Bogacz's local plasticity |
+>   | The connections that exist | a division of the system into subsystems | encapsulation (strict and in one direction); near-decomposability (approximate) |
+>   | The portion of its own history that a process may read | a sequence of steps | subjacency; the Phase Impenetrability Condition |
+>   | The number of objects that one operation combines | the operation | binary Merge |
+>   | The difficulty of computing the function | the problem | tractability |
+>
+> - **Form and motive do not coincide.** Bogacz's local computation and Pearl's propagation impose the same kind of restriction, although they are motivated differently. Conversely, the notions that are motivated by a bound on computation take four different forms.
+> - **The place of Bogacz's two constraints.** Local computation belongs to the first form, with an additional rule about storage: a neuron may read only the weights of its own input synapses. Pearl's processors may also read the parameters of neighbouring processors (1988, p. 145), so this storage rule is specific to Bogacz. Local plasticity belongs to the second form. None of the other notions considered here restricts learning.
+> - **Kinds of violation.** These two constraints determine what constitutes a violation of locality. Three kinds of violation recur in the literature.
+>   - *A parameter is used at a site where it is not stored.* In Friston's (2005) model, a unit receives errors that are scaled by a parameter stored on other connections (Bogacz, 2017, p. 209). The weight-transport problem is a violation of the same kind. Locality connects predictive coding to the credit-assignment problem: predictive coding with local Hebbian plasticity approximates backpropagation, but its mathematical formulation still requires symmetric forward and backward weights (Whittington & Bogacz, 2017), which is a version of the weight-transport problem of backpropagation (Lillicrap et al., 2016). Later work relaxes that requirement (Millidge et al., 2020).
+>   - *The update of one parameter reads another parameter.* Learning a covariance requires its inverse, so the change of one weight depends on the value of another weight (Bogacz, 2017, p. 207). Bogacz modifies the network to remove this dependence.
+>   - *One parameter is updated from many sites.* This kind of violation is weight sharing (§2.3.3).
+> - None of these three kinds of violation breaches any of the other notions of locality.[^otherforms]
+>
+> ### 2.3.3 Weight sharing
+>
+> - **The grounds on which weight sharing is held to be implausible.** Two grounds are given in the literature. The first ground is that the update is not local: convolutional networks share weights, "something biological networks, for which weight updates must be local, can't do" (Pogodin et al., 2021, p. 1), and Millidge et al. (2022, Appendix A) identify the same violation in convolutional predictive-coding networks. The second ground is that identical weights can be neither created nor maintained: exact sharing of connection strengths over distance is difficult to realize in a physical system and difficult to maintain over time (Ott et al., 2020), and it is a requirement "with no empirical support" (Bartunov et al., 2018, §2.2). The second ground applies regardless of the learning rule.
+> - **Observed phenomena that resemble weight sharing.** Three kinds of phenomenon resemble weight sharing and have been observed or demonstrated.
+>   - *A single rule is applied at many sites during development.* In the visual system of the fly, fifteen columnar cell types are present in nearly every column of the medulla, and populations of repeating neurons cover visual space (Nern et al., 2025, pp. 1226, 1228). A genome cannot specify a wiring diagram explicitly and must compress it into rules, and the circuits found in brains often rely on repeating modules (Zador, 2019, pp. 1, 5).
+>   - *A single factor acts on many synapses and is set from one site.* Synaptic scaling multiplies the excitatory inputs of a neuron by a common factor (Turrigiano et al., 1998), gain modulation scales the response of a neuron (Salinas & Thier, 2000), and in three-factor learning rules a neuromodulatory signal that is broadcast to many synapses gates their plasticity (Frémaux & Gerstner, 2016). These factors are driven by the level of activity or by modulatory input, and not by a Hebbian product.
+>   - *The function of weight sharing is achieved without shared weights.* Networks with untied weights learn an approximate form of weight sharing from translated input (Ott et al., 2020). Pogodin et al. (2021) equalize untied weights by local means, using lateral connections, Hebbian plasticity and a sleep-like phase. Millidge et al. (2022, Appendix A) give each position its own weights.
+> - **The difference between the two cases.** The implausible case and the observed cases differ in the direction of the dependence. A single source that sets many synapses has been observed. A single plastic weight that is updated from many sites has not been observed. The departure from locality in the present architecture is of the second kind (§3.4).
+
+**LC-3 (version 2).**
+
+> [^otherforms]: Pearl's processors may read the parameters of neighbouring processors over links that are open in both directions (1988, p. 145), and his account concerns inference with fixed parameters rather than learning. For Simon (1962, p. 474), a quantity that depends on many subsystems only in aggregate is characteristic of the long-run behaviour of a hierarchy. A sum over two units satisfies a restriction to binary operations. Neither a sum nor a matrix inversion affects tractability.
+
+**LC-5 (version 2).**
+- *Was:* "At the \(m=2\) the architecture runs, the update of \(\theta_u\) is therefore not local. This is a departure from a forced commitment (§3.1), stated and not repaired.[^sharedgain] A relay …"
+- *Now:* "At the \(m=2\) that the architecture runs, the update of \(\theta_u\) is therefore not local. One parameter is updated from two sites, which is weight sharing in form, and the update is implausible in its present form on both of the grounds given in §2.3.3. This is a departure from a forced commitment (§3.1), which is stated and not repaired.[^sharedgain] At \(m=1\), the pooled error reaches the single utility unit before the product is formed, so the update is made from one site. The form of this update has a precedent in the unit-wide factors of §2.3.3. Its learning rule has no such precedent, because those factors are not driven by a Hebbian product. A relay …"
+- *Was:* "One opposition per level, with one utility dimension, \(m=1\), would remove the departure (§5.2.4)."
+- *Now:* "The conjectures of Section 5 offer a route to resolving the departure: one opposition per level, with one utility dimension, \(m=1\) (§5.2.4)."
+
+**LC-6 (version 2).**
+- *Now:* "[^sharedgain]: Of the remedies reported in §2.3.3, giving each position its own weights corresponds here to giving each utility unit its own gain. It has not been tested whether equalization by local means transfers to units with different profiles, such as the two utility units of this architecture."
+
+**LC-7 (version 2).**
+- *Was:* "Two further routes stand beside this one: giving each utility unit its own gain (Millidge et al., 2022), and approximating a shared weight by local means (Pogodin et al., 2021), whose transfer to units with different profiles is untested (§§2.3, 3.4)."
+- *Now:* "Two further routes are available, which correspond to the remedies of §2.3.3: giving each utility unit its own gain, and equalizing untied gains by local means. It has not been tested whether the second remedy transfers to units with different profiles (§3.4)."
+
+*Words.* Version 2 of the block has 1,363 words with its table and footnote, against 1,162 in version 1,
+and it replaces 393 words. The net addition to the outline is about 960 words.
+
+*Open for the user.* Q169 and Q170 stand, with version 2 as the text to approve.
