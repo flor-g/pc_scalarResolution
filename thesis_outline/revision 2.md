@@ -14001,3 +14001,87 @@ Notes on the drafts.
   retained sentences on Marr's levels, "account" for the generic "construction" of §2.5, and the new
   title of Section 6.
 - **Q188** stays open by the user's ruling.
+
+### 22.3 The thesis statement: the user's clause, and the concept of algorithmic-level peculiarity invoked (the user, 2026-10-06)
+
+> Q182:";that scalar implicature can arise from that settlement, without explicit within-trial competition among alternative utterances; and that the extreme-favouring posterior of complete-scale adjectives is predicted by the scale structure of the architecture, independent of settlement."
+> Then invoke the concept of algorithmic peculiarity. Both the join-settlement and the closed-scale structure implemented in this architecture are motivated by avoidance of unbounded computation (unbounded levels recursive inference, or unbounded scales). This is avoidance is motivated by awareness of bounded computation resource, which is an algorithmic motivation.
+
+**Ruling (R2-210).** The user's clause replaces versions 1 and 2 of §22.2. The clause is taken verbatim.
+The sentences that invoke the concept of algorithmic-level peculiarity are drafted from the user's
+statement. Nothing is applied. The texts are kept in the session scratchpad (`ep1_texts.py`), and each
+anchor was confirmed to occur exactly once in the outline at commit cad0351.
+
+*The user's position, as the agent records the position.* The joint settlement and the closed-scale
+structure are each motivated by the avoidance of unbounded computation: an unbounded number of levels of
+recursive inference in the first case, and an unbounded scale in the second. The avoidance is motivated
+by the awareness that computational resources are bounded. That motivation is algorithmic. The two
+patterns that the two parts produce are therefore algorithmic-level peculiarities in the sense of the
+Core terminology, which makes no causal claim.
+
+**EP-1, version 3 (thesis statement).** *Was:* "; and that scalar implicature and extreme-favouring
+posterior can arise from that settlement as an algorithmic-level peculiarity, without explicit
+within-trial competition among alternatives. The present architecture satisfies local computation."
+*Now:* "; that scalar implicature can arise from that settlement, without explicit within-trial
+competition among alternative utterances; and that the extreme-favouring posterior of complete-scale
+adjectives is predicted by the scale structure of the architecture, independent of settlement. Both
+patterns are algorithmic-level peculiarities, because the two parts of the architecture that produce the
+patterns are built under a constraint on computational resources. The joint settlement and the
+closed-scale structure of the architecture are each motivated by the avoidance of unbounded computation:
+the joint settlement avoids an unbounded number of levels of recursive inference (§3.1), and the
+closed-scale structure avoids an unbounded scale (§3.2). The avoidance of unbounded computation is
+motivated by the awareness that computational resources are bounded, and this motivation is an
+algorithmic motivation. The present architecture satisfies local computation."
+
+**Question 3 of Section 0, the two claims.** *Was:* "First, scalar implicature can arise without explicit
+within-trial competition among alternatives. Second, our present architecture links extreme-favouring
+interpretations on complete scales to the even, width-sensitive coordinate of its utility basis (see
+§§3.5 and 4.2.5; main.ipynb appendix C, hereafter nb appdx. C, §8)." *Now:* "First, scalar implicature
+can arise from the joint settlement without explicit within-trial competition among alternative
+utterances (§4.1). Second, the scale structure of our present architecture predicts the extreme-favouring
+posterior of complete-scale adjectives, independently of the settlement (§4.2.0). The projections of the
+maximum and minimum entries on the utility basis differ only in the sign of the even, width-sensitive
+coordinate (see §§3.5 and 4.2.5; main.ipynb appendix C, hereafter nb appdx. C, §8)."
+
+*What the body of the outline lacks.* The thesis statement would give a motivation that Section 3 does
+not yet state. §3.0 motivates the linear-Gaussian choices by determinacy, and §3.2 motivates the scale by
+§1.7 and by Kennedy and McNally's typology. Neither section mentions unbounded computation, and §1.2 does
+not say that the depth of RSA's recursion is open. Three supporting additions are drafted so that the
+thesis statement has a body to point to.
+- **§1.2, a new bullet before "Alternatives enter through the normalization of \(S_1\)."** The goal of
+  RSA does not fix the depth of the recursion. Social recursion "may proceed to a finite depth, or
+  continue ad infinitum" (Goodman & Frank, 2016, p. 819), and the literal listener is introduced "to
+  avoid an infinite recursion" (p. 820). The standard model uses a minimal recursion, and "greater depths
+  of reasoning are in principle possible" (p. 823). The three quotations were read in the held copy
+  (`Good&Frank_2016.pdf`, pages 2, 3 and 6 of the file, which are pages 819, 820 and 823 of the journal).
+- **§3.1, the bullet on listener-side model inversion.** *Was:* "This bidirectional inference is not
+  RSA's recursive social reasoning (cf. §1.2)." *Now:* "This bidirectional inference is not RSA's
+  recursive social reasoning (cf. §1.2). The depth of RSA's recursion has to be chosen, and the recursion
+  can be continued without bound (§1.2). The architecture contains no recursion of this kind: the
+  interpretation is one joint settlement of one objective (§3.4). This paper prefers the joint settlement
+  for that reason, as an avoidance of unbounded computation."
+- **§3.2, the bullet on the complete scale.** *Was:* "corresponds here to the one world quantity a
+  configuration represents, the proportion \(s\)." *Now:* "corresponds here to the one world quantity a
+  configuration represents, the proportion \(s\). The closed scale is a second avoidance of unbounded
+  computation: a closed scale has two endpoints, so the region that a belief must cover is bounded, and
+  the two endpoints anchor the entries (§3.3)."
+
+Notes.
+- The standard model of RSA bounds the recursion at a minimal depth by stipulation, so the contrast is
+  drawn with the recursion that the goal permits and not with the standard model's depth. The draft of
+  §3.1 is worded accordingly.
+- The sentence of §3.2 on why a closed scale avoids unbounded computation is the agent's wording of the
+  user's phrase "unbounded scales". In the architecture the log-odds coordinate is unbounded and the grid
+  truncates the coordinate at \(\pm Z\) by stipulation (§3.2), so the bound that the closed scale
+  supplies is the pair of endpoints and not the half-width.
+- The motivation by bounded computation does not replace the design strategy of §3.0. Determinacy selects
+  among the options that the construction permits; the avoidance of unbounded computation motivates the
+  two features named.
+- The drafts add 276 words.
+
+*Open for the user.*
+- **Q192.** Whether version 3 of the thesis statement and the rewording of question 3 are approved.
+- **Q193.** Whether the three supporting additions (§§1.2, 3.1 and 3.2) are approved, and whether the
+  sentence of §3.2 states the user's meaning of "unbounded scales".
+- **Q190** (the placement of \(\theta_A\)) and **Q191** (the application of group A) stand. **Q188**
+  stays open by the user's ruling.
