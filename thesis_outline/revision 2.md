@@ -14155,3 +14155,317 @@ check against data without an implemented alternatives level. Nothing is changed
 
 *Next.* The agent drafts the changes of group B (organization) and group C (repetition) on the outline as
 it now stands.
+
+### 22.6 Groups B and C drafted (2026-10-06)
+
+*No new instruction.* The drafts follow the order that the user approved under Q186 (§22.2). Nothing is
+applied. The drafts are built by a script in the session scratchpad (`ep_bc.py`), which validates every
+pattern against the outline at commit cb2c8cf and assembles the result as a dry run. In the dry run every
+section pointer resolves, the outline keeps 24 footnotes, and the outline loses 530 words.
+
+**Ruling (R2-213).** Groups B and C are specified as follows and await the user's word.
+
+#### Group B: organization
+
+- **B3** (§2.3, heading). *Was:* "## 2.3 From Rao and Ballard to the free-energy principle
+- **B5a** (§1.3.2, the second elicitation (the computation leaves the background)). *Was:* "Our
+  computation from the repository's files: the two priors nearly agree on the expected count, 10.21
+  against 10.07 on average, with a median difference per item of 0.91 of 15. They disagree on the
+  all-state: its probability exceeds one half in 35 items under the slider task and in 16 under the
+  four-step task, with medians 0.352 and 0.189. The elicited prior thus varies with the task that elicits
+  it (see §2.5), and most at the all-state, the state the implicature of *some* concerns." *Now:* "How
+  the two elicited priors compare is computed in §4.1.1."
+- **B7a** (§3.3, the utterance clamp (the proposal about the learning of θ_L moves to §5.3.1)). *Was:*
+  "The model's more general proposal is that, for predicates of unstable atomicity (§1.8), \(\theta_L\)
+  is learned as the generative scalar of the map from the lexical field to the word form (nb appdx. A,
+  Eqs. A2 and A4). \(\theta_L\) enters that map twice, as the decoder's gain and as the threshold that
+  builds \(\chi_y\), and Eq. (A4) is the gradient through the gain alone; it would not by itself show the
+  boundary being learned. The present architecture does not demonstrate this proposal." *Now:* "What the
+  model proposes about the learning of \(\theta_L\) is stated in §5.3.1."
+- **B7b** (§4.2.1, why n is swept). *Was:* "(§3.3: that \(\theta_L\) is learned is a proposal that"
+  *Now:* "(§5.3.1: that \(\theta_L\) is learned is a proposal that"
+- **B1** (§4.1.0 → new §4.1.7 "What the results support"). *From:* The three bullets of §4.1.0 that begin
+  "What the results support", "The support is conditional on the truncation" and "Additional finding:
+  strengthening, as a directional prediction". *To:* The three bullets are moved verbatim to a new
+  subsection at the end of §4.1, "### 4.1.7 What the results support". §4.1.0 keeps one bullet in their
+  place: "The outcome for H1 and the additional finding on strengthening are stated in §4.1.7, after the
+  set-up and the criteria that the statement of the outcome uses." The nine pointers to §4.1.0 that cite
+  a result now name §4.1.7 (thesis statement, §4.1.4, §5.2.5 twice, §6.5 twice, §6.7 three times). The
+  marker of footnote `empirical` moves to the first use of "Empirically" that remains, in §4.1.2.
+- **B1b** (§4.2.0 → §4.2.3). *From:* §4.2.0, the bullet "What the results support"; §4.2.3, the bullet:
+  "**Movement toward the upper extreme (H1).** The literal listener, the full network and the data all
+  move up the scale from the elicited prior in all four conditions (§4.2.0; nb appdx. F §4)." *To:* The
+  bullet of §4.2.0 is moved to §4.2.3, where the moved text replaces the bullet "Movement toward the
+  upper extreme (H1)" under that title; the closing pointer of the moved text becomes "(§4.2.4; nb appdx.
+  F §§4–5)". §4.2.0 keeps: "The outcome for H1 is stated in §4.2.3." Three pointers to §4.2.0 that cite
+  the outcome now name §4.2.3 (question 3 of Section 0, §4.2.1, §6.7).
+- **B2** (§4.2.1 (set-up) → §4.2.6, retitled "The antonym relation and the flip"). *From:* §4.2.1, the
+  bullet "The antonym relation" with its four sub-bullets (the prediction, the contradiction by
+  Experiment 2, the individual responses, and a pointer to §4.2.6). *To:* The first three sub-bullets are
+  moved to the head of §4.2.6 as three bullets, titled "The antonym relation: what the architecture
+  predicts", "Experiment 2 contradicts the prediction" and "Individual responses"; the text is otherwise
+  verbatim, and the pointer sub-bullet is dropped. §4.2.1 keeps: "**The antonym relation.** What the
+  architecture predicts for an antonym pair, and how the prediction compares with Experiment 2, are
+  stated in §4.2.6. The comparison reads a mean truth judgement as the truth value of the cell of the
+  image, which is a linking stipulation." Fifteen pointers that cite the gap, the prediction or the
+  individual responses now name §4.2.6 (roadmap, §§4.2.3, 4.2.4, 5.0, 5.1.2, 5.1.3 twice, 5.2.5 twice,
+  5.3.2, 5.3.3, 6.1, 6.7) or are replaced by "above" inside §4.2.6. The pointers to §4.2.1 that cite the
+  set-up are unchanged.
+- **B2b** (§4.2.4, the antonym relation). *Was:* "**The antonym relation.** The complementary truth
+  regions the architecture predicts for a maximum adjective and its minimum antonym are contradicted by
+  Experiment 2 (§4.2.1). Beyond the truth regions, the minimum class's posterior departs from its own
+  truth judgements, and the maximum class's does not (§4.2.6)." *Now:* "**The antonym relation.**
+  Experiment 2 contradicts the complementary truth regions that the architecture predicts for a maximum
+  adjective and its minimum antonym. Beyond the truth regions, the minimum class's posterior departs from
+  its own truth judgements, and the maximum class's does not (§4.2.6)."
+- **B4** (the comparison with RSA consolidated in a new §3.7). *From:* §3.3, the last bullet with its
+  five items; §3.2, the bullet "Compare RSA."; §1.3.2, the three bullets on the architecture
+  ("Wonky-world RSA makes the prior defeasible …", "With the utility level disconnected …", "The utility
+  level of our present architecture reads …"); §4.1.1, the sub-bullet "Contrast with RSA and wonky-world
+  RSA." *To:* A new subsection follows §3.6. The five items of §3.3 move to §3.7 verbatim. Two items are
+  new and three sentences are added; the new text is quoted below. The bullet of §3.2 and the three
+  bullets of §1.3.2 are removed, because §3.7 now holds their content; §1.3.2 keeps one bullet: "How our
+  present architecture relates to wonky-world RSA, to RSA's literal listener and to the quantity that
+  RSA's speaker model reads is stated in §3.7." The sub-bullet of §4.1.1 becomes: "The contrast with RSA
+  and with wonky-world RSA is stated in §3.7: in the architecture the entry is defeasible against a fixed
+  prior, and nothing in the network revises the prior." Two pointers that cite the difference from RSA
+  now name §3.7 (Section 0 and §1.2).
+- **B4-new1** (§3.7, new item). (new; from §3.2 "Compare RSA." and §1.3.2) *Text:* "**Where the prior
+  enters.** In RSA the world state prior \(P(s)\) is a fixed distribution that multiplies the truth set
+  in \(L_0\) and the speaker model in \(L_1\) (§1.2). Wonky-world RSA makes the prior defeasible against
+  the utterance: the listener infers whether the elicited prior or a uniform fallback applies (§1.3.2).
+  In the architecture the base world prior is fixed and enters only through \(g_L\) (§3.2), and the
+  quantity that is inferred is the belief \(\varphi_S\). The architecture makes the lexical entry
+  defeasible against the prior, through the finite lexical strength \(\Lambda\) (§3.2)."
+- **B4-new2** (§3.7, sentence added to "Exclusion"). (new; replaces the sentence of §1.3.2 on the
+  override law, as a claim of form) *Text:* "RSA has no parameter that corresponds to the lexical
+  strength, and RSA therefore has no counterpart of the threshold at which the base world prior overrides
+  the entry (§4.1.5)."
+- **B4-new3** (§3.7, new item). (new; from §1.3.2) *Text:* "**What the utility level reads.** The utility
+  level reads \(c_y=B^{\mathsf T}W(\ell_0-\varphi_L)\) (§3.3), a linear projection of the softened \(\log
+  L_0\), and the speaker model of RSA reads \(\log L_0\) (§1.2). The projection is not an equivalence.
+  Because \(B^{\mathsf T}W\mathbf 1=0\), the projection discards the constant component, which contains
+  the normalizer of \(L_0\), whereas the informativity of RSA depends on that normalizer (nb appdx. D
+  §5)."
+- **B4-new4** (§3.7, sentences added to "What the two accounts share"). (new; from §1.3.2 and §3.2)
+  *Text:* "With \(\Lambda\to\infty\) alone, the architecture reaches the hard exclusion and does not
+  reach the literal listener, because the situation level's own term still tempers the field. In the full
+  limit, \(\ell_0\) plays the part of RSA's \(P(s)\) (nbtc 4, Part C)."
+- **B5b** (§4.1.1, no elicited prior (the computation arrives from §1.3.2)). *Was:* "an elicited prior
+  varies with the task that elicits it. On Degen et al.'s own items, a second task in their repository
+  agrees with the first on the expected count but not at the all-state, the state §4.1's criteria turn on
+  (§1.3). With their priors, H1 would be decided where the elicited prior is least stable." *Now:* "an
+  elicited prior varies with the task that elicits it. Degen et al.'s repository holds a second
+  elicitation of the same 90 items (§1.3.2). By this paper's computation from the files of the
+  repository, the two priors nearly agree on the expected count, 10.21 against 10.07 on average, with a
+  median difference per item of 0.91 of 15. The two priors disagree on the all-state, the state on which
+  the criteria of §4.1 turn: the probability of the all-state exceeds one half in 35 items under the
+  slider task and in 16 items under the four-step task, with medians of 0.352 and 0.189. With Degen et
+  al.'s priors, H1 would be decided where the elicited prior is least stable."
+- **B6** (§1.2 → §1.3.1). *From:* §1.2, the last bullet: "An independently elicited prior makes an
+  empirical prediction. Flattening the prior after observing the result would describe the data without
+  explaining when or why such flattening occurs." *To:* The bullet is moved verbatim to §1.3.1, after the
+  bullet on Degen et al.'s finding.
+- **B7c** (§5.3.1, new bullet after "Conjecture I." (the text arrives from §3.3)). (moved from §3.3; see
+  B7a) *Text:* "**What the model proposes about \(\theta_L\).** The more general proposal of the model is
+  that, for predicates of unstable atomicity (§1.8), \(\theta_L\) is learned as the generative scalar of
+  the map from the lexical field to the word form (nb appdx. A, Eqs. A2 and A4). \(\theta_L\) enters that
+  map twice, as the decoder's gain and as the threshold that builds \(\chi_y\), and Eq. (A4) is the
+  gradient through the gain alone; the gradient would not by itself show the boundary being learned. The
+  present architecture clamps the lexical field and does not demonstrate the proposal (§3.3)."
+
+#### Group C: repetition
+
+- **C4c** (§4.1.2 (a sentence that §3.6 already states, removed)). *Was:* "The mass criteria are kept for
+  comparison with RSA and other probabilistic accounts (§3.6). Neither mass criterion" *Now:* "Neither
+  mass criterion"
+- **C5** (§3.6, the coordinate of the mode (the reasons are given in §3.2)). *Was:* "Two reasons motivate
+  \(\zeta\). The grid's measure is uniform in it. And over \(\zeta\) every
+  \(\mathrm{Beta}(\alpha,\beta)\) prior has its mode inside the scale, at the point where \(s\) equals
+  its mean, the two-outcome case of MacKay's (1998, p. 80) result for the softmax basis; over \(s\) the
+  flat prior has no mode, and the skewed and delta-like priors of §4.1.1 have theirs at an endpoint,
+  which the logit coordinate excludes (nbtc 4, Part D)." *Now:* "The two reasons for \(\zeta\) are those
+  of §3.2: the measure of the grid is uniform in \(\zeta\), and over \(\zeta\) every
+  \(\mathrm{Beta}(\alpha,\beta)\) prior has a mode inside the scale, at the point where \(s\) equals the
+  mean of the prior, which is the two-outcome case of MacKay's (1998, p. 80) result for the softmax basis
+  (nbtc 4, Part D)."
+- **C6a2** (footnote local (pointer to the definition)). *Was:* "and a synapse's update uses only the
+  activities it connects (see §2.2)." *Now:* "and a synapse's update uses only the activities it connects
+  (see §2.3.1)."
+- **C6d1** (§2.5, the position (a clause repeated from the third question)). *Was:* "This paper does not
+  accept the assumption of a crucial experiment, that an observation can single out one account among its
+  rivals: an elicited outcome" *Now:* "This paper does not accept the assumption of a crucial experiment:
+  an elicited outcome"
+- **C6d2** (§2.5, the position (the three practices and the reading of elicitation are stated above in
+  the same subsection)). *Was:* "Stipulations are therefore treated as auxiliary hypotheses. An account
+  is judged representationally appropriate only relative to its declared stipulations, each result is
+  reported with the stipulations it depends on, and a stipulation is varied wherever it can be.
+  Elicitation is taken as evidence about the state inference has reached when the response is made, not
+  about how it got there." *Now:* "Stipulations are therefore treated as auxiliary hypotheses, by the
+  three practices stated above, and an account is judged representationally appropriate only relative to
+  the declared stipulations of that account."
+- **C7** (§4.2.1, stipulation (a)). *Was:* "The stipulation carries the doubt that led §4.1 to use no
+  elicited prior (§4.1.1). Xiang et al.'s prior is also pooled from one response per participant, and so
+  is a spread of individual choices rather than any listener's prior, a caveat they raise themselves
+  (§2.5). The doubt is no weaker here than for Degen et al.'s prior: a slider task on the same image sets
+  gave largely uniform priors (§2.5)." *Now:* "The stipulation carries the doubt that led §4.1 to use no
+  elicited prior (§4.1.1), and the doubt is no weaker here: Xiang et al. raise the same caveats about the
+  prior of Experiment 1, and a slider task on the same image sets gave largely uniform priors (§2.5)."
+- **C3c** (§6.1, what limits the inference). *Was:* "The minimum class's fit also depends on the grid
+  half-width below \(Z=6\): 0.418 at \(Z=5\), and 0.456 to 0.460 from \(Z=6\) to 10 (§4.2.2)." *Now:*
+  "The minimum class's fit also depends on the grid half-width below \(Z=6\) (§4.2.2)."
+- **C3** (§6.5, numerical substrate, the first three bullets (the detail is in §§4.1.3, 4.1.5, 4.1.7 and
+  4.2.2)). *Was:* "The grid truncates \(\zeta\in\mathbb R\) to \([-Z,Z]\). Because the basis \(B\) is
+  orthonormalized under the grid's measure, changing \(Z\) re-projects the utility field and moves the
+  settled mode. The dependence is not merely a clipped tail (§4.1.3; nb appdx. A). Every criterion of
+  §4.1 therefore depends on \(Z\). H1 holds over its whole domain at \(Z=6\). From \(Z=7\), H0 holds over
+  most of the domain, and neither conjunction holds anywhere on the plane (§§4.1.5, 4.1.7). In the
+  scale-class comparison, the maximum class reads 0.992 to 0.993 at every \(Z\) from 5 to 10, and the
+  minimum class 0.418 at \(Z=5\), 0.456 at \(Z=6\) and 7, and 0.459 and 0.460 at \(Z=8\) and 10 (§4.2.2).
+  Refining \(K\) stabilizes the fields (§3.2), but cut-based criteria can change when a grid node crosses
+  \(\theta_L\): at the default \(K=101\) one cell of the plane is not resolved, and from \(K=201\) it is
+  (§4.1.7). Results track the fine grid down to \(K=81\) and first differ at \(K=61\). This does not
+  establish a minimum node count, because node placement and field resolution have not been separated
+  (§4.1.3; nb appdx. A)." *Now:* "The grid truncates \(\zeta\in\mathbb R\) to \([-Z,Z]\), and every
+  criterion of §4.1 depends on \(Z\): H1 holds over the whole domain of H1 at \(Z=6\), and from \(Z=7\)
+  H0 holds over most of that domain (§§4.1.3, 4.1.5, 4.1.7). In the scale-class comparison only the
+  minimum class's fit depends on \(Z\), chiefly below \(Z=6\) (§4.2.2). | Refining \(K\) stabilizes the
+  fields (§3.2), but a criterion that is defined by a cut can change when a grid node crosses
+  \(\theta_L\), and the present runs do not establish a minimum node count (§§4.1.3, 4.1.7)."
+- **C4a** (§3.6, the summary bullet). *Was:* "The delta read-out is the object the dynamics settle to.
+  The headline criterion, the mode position criterion, evaluates it by its mode, which needs a selection
+  operation the network does not implement, as \(q\) needs a normalization it does not implement. Neither
+  operation is local without qualifications, and the two differ in reach. Under a single local maximum,
+  which is measured and not shown, the mode can be found by comparing neighbours, through lateral access
+  the network does not have, whereas normalization always needs a sum over the whole grid; and the mode
+  is invariant to tempering, where masses are not. On these grounds this paper takes the mode as the
+  better-motivated evaluation of the architecture's settled state." *Now:* "The delta read-out is the
+  object to which the dynamics settle. Neither the selection of the mode nor the normalization of \(q\)
+  is an operation of the network, and the two operations differ in reach: under a single local maximum
+  the mode can be found by comparing neighbours, whereas normalization always needs a sum over the whole
+  grid, and the mode is invariant to tempering, whereas the masses are not. On these grounds this paper
+  takes the mode as the better-motivated evaluation of the settled state of the architecture."
+- **C4b** (§6.5, open read-out question, second bullet). *Was:* "Computing \(q\) requires a global sum.
+  Finding the mode may require only neighbour comparisons when the field has a single local maximum, as
+  it has in every configuration under *some* that the audit covered (§3.6; nb appdx. A), but it requires
+  a grid-wide comparison when several local maxima exist." *Now:* "What each read-out requires is stated
+  in §3.6."
+- **C6a** (§2.2, step 1 (the definitions are in §2.3.1)). *Was:* "**Two constraints.** Bogacz states two
+  constraints that a model would need to satisfy to be considered biologically plausible: local
+  computation, in which a neuron computes only from the activity of its inputs and the weights of those
+  inputs, and local plasticity, in which a synapse changes only on the basis of its pre-synaptic and
+  post-synaptic activity (Bogacz, 2017, §1). §2.3 returns to their place in the literature." *Now:*
+  "**Two constraints.** Bogacz states two constraints that a model would need to satisfy to be considered
+  biologically plausible, local computation and local plasticity (Bogacz, 2017, §1). §2.3.1 defines the
+  two constraints and gives the place of the two constraints in the literature."
+- **C6b1** (§1.4.1 (the operator is defined in point 1 above)). *Was:* "For a prejacent \(p\) and
+  alternatives \(Alt(p)\), \(\mathsf{Exh}(p)\) asserts \(p\) and negates relevant excludable
+  alternatives. Applied to *some*, it produces the strengthened truth conditions by excluding *all*."
+  *Now:* "This paper writes the operator \(\mathsf{Exh}\) where the chapter writes O. Applied to *some*,
+  the operator produces the strengthened truth conditions by excluding *all*."
+- **C6b2** (§1.4.1, last bullet (removed; point 3, on encapsulation, states the property)). *Was:* "The
+  property relevant to this paper is distinct from locality: exhaustification applies at logical form and
+  does not depend on the listener's current probabilistic beliefs about the world." *Now:* "(removed)"
+- **C6c1** (§2.3, the reception). *Was:* "Describe its reception. The framework has been influential
+  (Millidge et al., 2021, as a review). It has also been criticized: for whether the principle is
+  falsifiable or a modelling framework (Colombo & Wright, 2021; Gershman, 2019), for whether the theory
+  is articulated enough to test (Kogo & Trengove, 2015), and for the gap between theory and
+  implementation (Spratling, 2013)." *Now:* "Describe its reception. The framework has been influential
+  (Millidge et al., 2021, as a review) and contested; the criticisms are reported in §2.4."
+- **C6c2** (§2.4, opening bullet (the criticisms arrive from §2.3; the gap between theory and
+  implementation is already cited to Spratling in the next bullet)). *Was:* "Predictive coding and the
+  free-energy principle are influential but contested frameworks rather than established descriptions of
+  cortical computation." *Now:* "Predictive coding and the free-energy principle are contested frameworks
+  rather than established descriptions of cortical computation. Critics ask whether the principle is
+  falsifiable or is a modelling framework (Colombo & Wright, 2021; Gershman, 2019) and whether the theory
+  is articulated enough to test (Kogo & Trengove, 2015)."
+- **C8** (§4.2.1, the threshold (the definition by Voronoi cells is in §3.3; the relation to the semantic
+  convention is in §6.1)). *Was:* "**The threshold.** \(\theta_L=\log(2n-1)\), a function of the number
+  of atoms \(n\) the predicate resolves (§3.3; nb appdx. A, Eq. A5). It is defined so that the region
+  *all* leaves open is exactly the Voronoi cell of the count \(n\), and the region *no* leaves open the
+  cell of the count \(0\). The entries are therefore anchored at the two ends of the closed scale, and
+  this anchoring is primitive to the architecture: it is its scale structure (§§3.2–3.3). Xiang et al.
+  attribute the endpoint-oriented thresholds of closed-scale adjectives to a semantic convention. That
+  convention coincides with the architecture's scale structure; the architecture does not add it.
+  \(\theta_L\) itself is not a convention: it is fixed by the atomicity \(n\)." *Now:* "**The
+  threshold.** \(\theta_L=\log(2n-1)\), a function of the number of atoms \(n\) that the predicate
+  resolves (§3.3; nb appdx. A, Eq. A5). By the definition of \(\theta_L\), the entries are anchored at
+  the two ends of the closed scale, and this anchoring is primitive to the architecture: the anchoring is
+  the scale structure of the architecture (§§3.2–3.3). How the scale structure relates to the semantic
+  convention of Xiang et al. is discussed in §6.1."
+- **C9** (§5.1.5, what the data add). *Was:* "**What the data add.** The gap comes from the minimum
+  adjective, whose judged truth falls off toward the shared endpoint, while the maximum adjective is
+  judged true at the endpoint image only. The gap spans several positions and is wider under artefacts
+  (§4.2.1). Under shapes it comes almost wholly from 23 participants who mark only the top image; under
+  artefacts part of it remains without them (§4.2.1). Neither candidate predicts its width. *Full* and
+  *empty*, both maximum-standard, are related by \(R\) alone, without negation, and they lie near the
+  contraries the architecture predicts (§4.2.1). Every minimum adjective in the data has a maximum
+  antonym on the same images, so the data cannot separate the flip from the minimum standard (§4.2.6)."
+  *Now:* "**What the data add.** The gap comes from the minimum adjective, spans several positions and is
+  wider under artefacts; under shapes the gap comes almost wholly from 23 participants who mark only the
+  top image (§4.2.6). Neither candidate predicts the width of the gap. *Full* and *empty*, both
+  maximum-standard, are related by \(R\) alone, without negation, and lie near the contraries that the
+  architecture predicts. Every minimum adjective in the data has a maximum antonym on the same images, so
+  the data cannot separate the flip from the minimum standard (§4.2.6)."
+- **C10a** (§5.2.1, the first three bullets (the first item of §3.7 and §1.6 already state the
+  premises)). *Was:* "The learned gain \(\theta_u^\ast\) depends on the exposure ensemble, but it is
+  shared across trials and consulted identically for each current utterance. Any implicature produced
+  through this route is conventionalized across exposure rather than computed through current
+  alternatives. Within a trial, the lexical field depends only on the observed utterance, the utility
+  level reaches the belief only through \(\varphi_u\), and the objective contains no unobserved
+  utterance. These facts establish the absence of explicit within-trial competition in the present
+  architecture, not in human processing. Alternative accessibility behaves like an exposure-sensitive
+  quantity, whereas contextual relevance governs inference rates (Ronai & Xiang, 2024; §1.6). The present
+  architecture can encode exposure across trials in a learned weight but cannot encode contextual
+  relevance within a trial." *Now:* "The learned gain \(\theta_u^\ast\) depends on the exposure ensemble,
+  is shared across trials and is consulted identically for each current utterance, and within a trial the
+  objective contains no unobserved utterance (§3.7). Any implicature produced through this route is
+  conventionalized across exposure rather than computed through current alternatives. These facts
+  establish the absence of explicit within-trial competition in the present architecture, not in human
+  processing. | In the terms of Ronai and Xiang (2024; §1.6), the present architecture can encode the
+  accessibility of an alternative, as exposure across trials in a learned weight, but cannot encode
+  contextual relevance within a trial."
+- **C10b** (§6.6, the prediction under Conjecture I (§5.3.1 holds the detail)). *Was:* "Under Conjecture
+  I, predicates with unstable atomicity should require a finite \(\Lambda\), where predicates with stable
+  atomicity place no upper bound on it (§5.3.1). The comparison of §4.2 does not test this, since no run
+  varies a predicate's atomicity. What it reports is read neither for nor against the conjecture: the
+  maximum class places no upper bound on \(\Lambda\), and the minimum class's full-network fit has a
+  finite \(\Lambda\) (§4.2.2). This paper takes no position on the conjecture." *Now:* "Under Conjecture
+  I, predicates with unstable atomicity should require a finite \(\Lambda\), where predicates with stable
+  atomicity place no upper bound on \(\Lambda\). The comparison of §4.2 does not test this prediction,
+  and this paper takes no position on the conjecture (§5.3.1)."
+
+#### Findings for which nothing is drafted
+
+- **EP-27** (the nine topics of §3.2). Group D shortens §3.2, so a division of §3.2 is better judged
+  afterwards.
+- **EP-30** (the departure from local plasticity, twelve places). On a second reading, nine of the twelve
+  places are a single clause with a pointer to §3.4, and the three places of Section 0 answer question 1,
+  state the thesis and motivate Section 5. The agent proposes no change. The remedy named in §22.1
+  overstated the repetition.
+- **EP-34** (repetitions inside §§3.0, 3.2 and 3.4). The passages are those of EP-52 and EP-53, which
+  group D shortens; the two treatments are better made once.
+- **EP-35, in part** (§1.5.2, items 1 to 3). The three items draw conclusions from premises that are
+  stated earlier, and a shorter wording would save about 40 words. Nothing is drafted.
+- **EP-37, in part.** The description of LG and QF in §4.2.1 (45 words) prepares the contrast of the next
+  sub-bullet and is kept. The numbers of §§4.2.2 to 4.2.5 are left to the table that EP-58 proposes.
+- **EP-39, in part.** Each conjecture is stated in §5.0 and again in §5.3; §5.0 is a summary by design,
+  and nothing is drafted.
+
+#### Points that the user may want to check
+
+- **B1 and B1b** change where the outcome of each hypothesis is stated. The hypotheses stay in §§4.1.0
+  and 4.2.0; the outcomes follow the set-up, the criteria and the results.
+- **B2** leaves the linking stipulation in the set-up and moves the prediction, the contradiction and the
+  individual responses to §4.2.6.
+- **B4** removes the description of the architecture from §1.3.2 (Entry 8) and makes §3.7 the one
+  statement of the differences from RSA. The sentence of §1.3.2 on the override law is restated as a
+  claim of form: RSA has no parameter that corresponds to the lexical strength.
+- **B5** moves this paper's computation on Degen et al.'s second elicitation out of the background, to
+  §4.1.1. The notebook does not hold the computation; the plan of Q187 is to say where the computation is
+  to be reproduced.
+- **C6d** shortens the position of §2.5 by two passages that the same subsection states earlier.
+
+*Open for the user.*
+- **Q194.** Whether groups B and C are applied as drafted, or with which exceptions.
+- **Q190** (the placement of \(\theta_A\)) is to be addressed separately. **Q188** stays an open task.
