@@ -17235,3 +17235,75 @@ between the two readings.
   Whether that reading is right decides the wording of the first bullet of the §5.2.3 draft ("Focus on
   *some*, and the partitive *some of the*, each entail that the content of the predicate is affirmed")
   and of the consequence of §22.41 ("an entailed exhaustive reading").
+
+### 22.45 The explanation in five steps: two maximal individuals, two scales, blind exhaustification (the user, 2026-10-07)
+
+> This is still off. Explain this way:
+> step 1: clarify that we define the(P) as the maximal individual of P per Chierchia (do not replace maximal individual with largest member here, they are not equivalent).
+> step 2: there are two maximal individuals available in this context, namely the three letters that are present, or the two letters that are looked at. The three letters is the more natural choice here because it contains the two letters that are looked at. Nevertheless, both readings are accessible by author's judgment, and therefore the two readings each yield different domain in which the scale is resolved. Scale A has three atoms, and scale B has two atoms. We couldn't have known which scale did each participant choose. 
+> step 3: Clarify that exhaustification is an operator of the scale (by Chierchia, verify). Since we hold that exhaustification iff affirmability, affirmability is also a state of the scale (scale A or scale B).
+> step 4: A participant reads either scale A or scale B. If a participant reads scale A, then they read that not all of the three numbers have check.  If a participant reads scale B, then they read that not all of the two numbers (that are looked at) have check. 
+> step 5: exhaustification applies blindly here regardless of which scale the participant has chosen. But since exhaustification is an operator of the scale chosen, different scale choice yields different entailments.
+
+**Ruling (R2-251).** The explanation follows the five steps. The reading is exhaustive on both scales.
+The agent's statements in §§22.43 and 22.44 that the reading with three letters is "not exhaustive" are
+wrong and are corrected below. Q247, Q248 and Q249 are superseded: step 1 of the argument of §22.35
+stands as worded, and the partitive needs no exception. Nothing is applied.
+
+*The two sources, read in the held copies.*
+- *The definite.* Chierchia (2010, p. 135, (73b)) defines \(\textit{the}(P)=\iota P\), where
+  \(\iota P=\cup P\) if \(\cup P\in P\), and \(\textit{the}(P)\) is undefined otherwise. For a property
+  \(A\), \(\cup A\) "is the member of U that constitutes the sum of all the things A is true of" (p. 113,
+  n. 14). The term "maximal individual" does not occur at the definition; the draft uses the user's term
+  and gives Chierchia's definition beside the term. The agent's "largest member" in §22.43 is withdrawn.
+- *Exhaustification.* Chierchia et al. (2012, p. 2304) define the operator on a sentence and a set of
+  alternatives: \(O_{ALT}(S)\) "expresses the conjunction of S and of the negations of all the members of
+  ALT that are not entailed by S". Grammar constrains the set of alternatives "via a specification of
+  lexical scales", and the alternatives are "fully determined by the scalar items that occur in the scope
+  of O" (p. 2304). The alternatives are "operated on by O 'blindly'" (p. 2321). The mark **[verify]** of
+  step 3 is cleared with one precision: the operator is defined on a sentence and on alternatives, and
+  the scale supplies the alternatives. "An operator of the scale" is this paper's phrase. The whole that
+  the definite denotes occurs in the sentence and in every alternative, so the choice of the whole
+  changes what the operator returns.
+
+*Corrections to the record.*
+
+| Place | Was | Now |
+|---|---|---|
+| §22.43, table; §22.44, "the case of the letters" and the draft sentences | Read as the three letters, the reading is not exhaustive. | Read as the three letters (scale A), the reading is exhaustive within scale A: not all of the three letters have checks. That reading does not entail that a letter looked at has no check, which is what the user's answer to Q246 said. |
+| §22.44, "access covers the scale" | Affirmability is true where access covers the scale. | Withdrawn. Exhaustification applies blindly on the scale chosen. The words "looked at" supply the second maximal individual and do nothing else in the explanation. |
+| §22.43, "largest member" | The definite denotes the largest member of \(P\). | The definite denotes the maximal individual of \(P\). |
+
+*The explanation, drafted for the paper in the user's five steps.* The word "numbers" of step 4 is
+written "letters".
+
+> 1. *The definite.* This paper defines \(\textit{the}(P)\) as the maximal individual of \(P\), after Chierchia (2010, p. 135): the sum of all the individuals of which \(P\) is true, where that sum is itself in \(P\).
+> 2. *Two scales.* In "I have looked at 2 of the 3 letters. Some of the letters have checks inside." (Goodman & Stuhlmüller, 2013, p. 178), two maximal individuals are available for "the letters": the three letters that are present, and the two letters that were looked at. The three letters are the more natural choice, because the three letters contain the two letters that were looked at. Both readings are nevertheless accessible in the author's judgement, and each reading yields a different domain in which the scale is resolved. Scale A has three atoms, and scale B has two atoms. The experiment does not record which scale each participant chose.
+> 3. *Exhaustification and affirmability.* Exhaustification is an operator of the scale: the operator applies to a sentence and to the alternatives that the lexical scale specifies (Chierchia et al., 2012, p. 2304). This paper holds that exhaustification holds if and only if affirmability holds. Affirmability is therefore also a state of the scale, of scale A or of scale B.
+> 4. *What a participant reads.* A participant reads scale A or scale B. A participant who reads scale A reads that not all of the three letters have checks. A participant who reads scale B reads that not all of the two letters that were looked at have checks.
+> 5. *Blind application.* Exhaustification applies blindly (Chierchia et al., 2012, p. 2321), whichever scale the participant has chosen. Because exhaustification is an operator of the scale chosen, the two choices of scale yield different entailments.
+
+*What the five steps predict for the bets.* The following is the agent's computation, and the user is
+asked to check it (Q250).
+
+| Scale | Entailment | Numbers of letters with checks that remain |
+|---|---|---|
+| A, three atoms | Some and not all of the three letters have checks. | 1 or 2 |
+| B, two atoms | Exactly one of the two letters looked at has a check; the third letter is open. | 1 or 2 |
+
+- The two scales differ in whether a letter looked at is entailed to have no check. The two scales agree
+  that the state in which all three letters have checks is excluded.
+- With one letter looked at, scale B would have one atom, and the entailment needs more than one atom
+  (§22.41). Only scale A is available.
+- The five steps therefore predict that bets on 3 are lower than bets on 2 at one, two and three letters
+  looked at. Goodman and Stuhlmüller report that result at three letters looked at only. At one letter
+  and at two letters, bets on 2 did not exceed bets on 3 (p = .78 and p = .21), and bets on 3 were higher
+  than at three letters looked at (p < .001 for each; p. 179).
+- The selection of trials does not remove the difference. The analysis keeps the trials in which the
+  participant bet that the speaker does not know exactly how many letters have checks. Each scale leaves
+  the numbers 1 and 2, so a participant with either exhaustive reading would give that bet and would be
+  kept.
+
+**Question for the user.**
+- **Q250.** Whether the computation is right; and, if the computation is right, how the paper treats the
+  result at one and at two letters looked at, which the five steps do not predict.
