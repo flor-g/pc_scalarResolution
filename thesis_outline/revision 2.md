@@ -15532,8 +15532,8 @@ approximately \(3.98\times10^8\) steps for one inference (§4.1.6)" *Now:* "at \
 nbtc 4, *Integration cost and conditioning*, which give the figures)". The other bullets of §§6.2 and 6.5
 state limitations, each in one or two sentences with a pointer, and are kept.
 
-*The count.* The alignment adds 88 words, because the coined term is longer than "the prior", and D24
-removes 4. The outline holds 36,613 words by the count that includes the metadata and excludes the
+*The count.* The alignment and D24 together add 86 words, because the coined term is longer than "the
+prior". The outline holds 36,611 words by the count that includes the metadata and excludes the
 reference list.
 
 *Open for the user.*
