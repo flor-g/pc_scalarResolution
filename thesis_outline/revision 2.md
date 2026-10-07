@@ -16244,3 +16244,41 @@ did not intend; the copies are not in `agent/literature/` (Q225).
   user's wording.
 - **Q228.** Whether Draft B may say "two grounds on which a prediction of this kind is desirable", given
   that the two experiments report an implicature at three and at four objects.
+
+### 22.29 A sentence of the agent's report explained; one ground withdrawn; the last part of Draft B redrafted (the user, 2026-10-07)
+
+> Can you explain what you mean to say by this:
+> The draft reserves the paper's position on facts about the experiments: both use the partitive "some of the" where your sentence uses bare "some"; both state the set size; Goodman and Stuhlmüller state the speaker's full access and choose a high base rate; both pool responses over participants.
+
+**Ruling (R2-235).** The sentence was unclear and is explained here. Nothing is applied.
+
+*What the sentence meant.* "To reserve the position" means that the paper neither takes the two
+experiments to refute the prediction nor claims that the two experiments are mistaken. The grounds that
+the draft gives for not taking the experiments as a refutation are differences between the conditions
+of the experiments and the conditions under which the user's judgement is stated. The sentence listed
+four such differences without saying why each matters.
+
+*The four items, examined.*
+1. *The partitive.* The experiments use *some of the letters* and *some of the marbles*. The user's
+   sentence uses *some marbles*. The experiments therefore do not show what a listener infers from the
+   bare form. This item is a ground for reserve.
+2. *The stated set size.* **Withdrawn.** The user's sentence also states the size ("John threw three
+   marbles into the water"), so the item is not a difference between the experiments and the judgement.
+3. *The speaker's access.* Goodman and Stuhlmüller tell the participant that the speaker has looked at
+   all three objects. The user's sentence says nothing of what the speaker knows. This item is a ground
+   for reserve.
+4. *The base rate.* Goodman and Stuhlmüller choose scenarios in which the property almost always holds.
+   The user's judgement is stated for a listener without a strong prior. The item is a difference of
+   conditions, and the difference does not favour the judgement: the experiment finds the implicature
+   although the prior favours *all*.
+5. *The pooled response.* Both experiments report means over participants. A mean in which the bets on
+   two exceed the bets on three does not show whether an individual participant holds the exhaustive
+   reading confidently, which is what the judgement concerns (cf. §2.5). This item is a ground for
+   reserve.
+
+*The last part of Draft B, redrafted.* The part "*The position of this paper.*" of Draft B (§22.28)
+would read:
+
+> - *The position of this paper.* This paper notes the reports and reserves its position: the paper does not take the reports to refute the prediction, and does not claim that the reports are mistaken. The two experiments do not test the conditions under which the author's judgement is stated, in three respects. Both experiments use the partitive *some of the*, and the judgement concerns the bare *some*. Goodman and Stuhlmüller (2013, p. 178) tell the participant that the speaker has looked at every object, and the sentence of the judgement says nothing of what the speaker knows. Both experiments report the mean of the responses of many participants (cf. §2.5), and a mean does not show whether an individual participant holds the exhaustive reading confidently. One difference does not favour the judgement: Goodman and Stuhlmüller choose scenarios with a high base rate, and the experiment finds the implicature although the prior favours *all*. The author's least number of six lies between the least numbers that the architecture gives under the default base world prior at \(\Lambda=128\) and at \(\Lambda=512\) (5 and 7); the lexical strength is not fitted to the judgement. For \(n\le4\) the architecture places the settled belief wholly on the cell of *all* (§4.1.7), which is more than an unstable exhaustive reading. A study that varies the number of atoms from two upward, with the bare *some*, without a statement of what the speaker knows and without a stated base rate, would test the prediction.
+
+Q225 to Q228 remain open.
