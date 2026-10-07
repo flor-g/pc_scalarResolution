@@ -16909,3 +16909,49 @@ the second interpretation, the reading of ignorance, and not the exhaustive one.
 - **Q241.** Whether the agent's understanding of the reminder on Vickers is right.
 - **Q242.** Whether the placement and the drafts are approved, with or without changes.
 - Q228 and Q232 to Q237 remain open, with Drafts A and B.
+
+### 22.39 Affirmability of an entry and of the kernel of the entry (the user, 2026-10-07)
+
+> Your understanding of affirmability is mostly correct now. One further point to clarify is that affirmability of ker X is equivalent with affirmability of X, since X and ker X define each other. The same equivalence holds for non-affirmability. Hence "all is not affirmed" does correctly mean the ignorance reading. Here Chierchia and Vickers are compatible.
+
+**Ruling (R2-245).** Q241 is settled with one addition. Affirmability is a property that an entry \(X\)
+and the kernel of the entry, \(\ker X\), share, because one cut defines both: \(X\) is affirmable if and
+only if \(\ker X\) is affirmable, and \(X\) is non-affirmable if and only if \(\ker X\) is
+non-affirmable. "*All* is not affirmed" is therefore the reading of ignorance, in which *all* and *not
+all* (the kernel of *all*, §5.3.4) are alike non-affirmable. Nothing is applied.
+
+*The agent's statement of the position.* The three cases of §22.38 reduce to two conditions of one
+opposition.
+- *The opposition is affirmable.* The cut between *all* and *not all* is settled, and ignorance is
+  absent. Which member holds is fixed by what was uttered: under an affirmed *some* the member is *not
+  all*, which is the exhaustive interpretation.
+- *The opposition is non-affirmable.* Neither *all* nor *not all* is affirmed, and *all* is admitted
+  without being affirmed. This is the reading of ignorance.
+
+*How the equivalence sits with Vickers's vocabulary.* The following is the agent's reading. §1.8 reports
+that, on Vickers's account, negation turns an affirmative assertion into a refutative one. Vickers's
+"affirmative" classifies an assertion by where the assertion is true. The user's affirmability is a
+condition on a circumstance: an entry is affirmable in a circumstance when the entry can be affirmed or
+can be refuted there. To refute an entry is to affirm the kernel of the entry, because the two define
+each other. The condition is therefore symmetric between the entry and the kernel, which is the user's
+equivalence, and the failure of the condition is ignorance. The two usages do not conflict, and a
+sentence that defines affirmability of an opposition would keep a reader of §1.8 from taking the
+equivalence to contradict Vickers's statement on negation (Q243).
+
+*Chierchia and Vickers.* The two placements of the operator in Chierchia et al. (2012, p. 2300)
+correspond to the two conditions. With the operator inside the speaker's belief, the opposition is
+settled and the speaker is committed to the negation of the alternative. With the operator outside, the
+speaker neither believes the alternative nor believes the negation of the alternative, and the
+opposition is open. On both accounts the negation of *all* is affirmed as a consequence of the
+exhaustive reading.
+
+*The first bullet of the draft for §5.2.3, revised.* The second bullet, the bullet for §1.1 and the
+bullet for §1.3.2 stand as drafted in §22.38.
+
+> - **What selects between the two interpretations.** The proposal is that affirmability selects. Affirmability is taken in Vickers's sense (§§1.8, 5.1.4) and is a property of an opposition: an entry and the kernel of the entry are defined by one cut, so the entry is affirmable if and only if the kernel is affirmable, and the entry is non-affirmable if and only if the kernel is non-affirmable. An opposition is affirmable where one of the two members can be affirmed, that is, where ignorance is absent. Focus on *some*, and the partitive *some of the*, each entail that the content of the predicate is affirmed (§1.1). An affirmed *some* therefore takes the exhaustive interpretation \([-\theta_L,\theta_A]\), in which the opposition between *all* and *not all* is affirmable and *not all* is the member that is affirmed. The affirmation of *not all* is a consequence of the exhaustive interpretation and is not a condition on the interpretation; in the grammatical account, likewise, the negation of the alternative is an entailment of the exhaustified sentence (Chierchia et al., 2012, pp. 2300, 2304; §1.4.1). Where *some* carries neither focus nor the partitive, the content need not be affirmed, and the interpretation \([-\theta_L,\theta_L]\) remains available, in which *all* and *not all* are alike non-affirmable; this interpretation is the reading of ignorance. Affirmability is evaluated at the level of the predicate: in *he ate some of the apples, and maybe all of them*, read as one coordinated argument, the ignorance belongs to the argument. The argument names what selects the interpretation; how the dynamics of the cut realize the selection is not derived (§5.4, item 7).
+
+*Open for the user.*
+- **Q243.** Whether the sentence "An opposition is affirmable where one of the two members can be
+  affirmed, that is, where ignorance is absent" states the user's notion.
+- **Q242.** Whether the placement and the drafts of §22.38, with the bullet above, are approved.
+- Q228 and Q232 to Q237 remain open, with Drafts A and B.
