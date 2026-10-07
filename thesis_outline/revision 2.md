@@ -17307,3 +17307,29 @@ asked to check it (Q250).
 **Question for the user.**
 - **Q250.** Whether the computation is right; and, if the computation is right, how the paper treats the
   result at one and at two letters looked at, which the five steps do not predict.
+
+### 22.46 The computation confirmed; the result of Goodman and Stuhlmüller's Experiment 1 restated (the user, 2026-10-07)
+
+> this is correct now. Now can you tell me what the result is? Since last time I didn't quite understand your summary on their result.
+
+**Ruling (R2-252).** The first half of Q250 is settled: the draft of §22.45 and the computation that both
+scales exclude the state of three checks are correct. The second half of Q250, how the paper treats the
+result, stays open. Nothing is applied.
+
+*The result (Goodman & Stuhlmüller, 2013, pp. 178–179, Fig. 2C on p. 182).* The mean bets below are the
+agent's readings of the bars of Fig. 2C, to about ±3; the paper prints no table of the means. The agent
+rendered p. 182 to an image in the session scratchpad to read the bars.
+
+| Letters looked at | Bet on 0 | Bet on 1 | Bet on 2 | Bet on 3 | Test of "bets on 3 lower than bets on 2" (p. 179) |
+|---|---|---|---|---|---|
+| 3 of 3 | ≈1 | ≈14 | ≈76 | ≈10 | Yes: t(43) = −10.2, p < .001 |
+| 2 of 3 | ≈1 | ≈22 | ≈43 | ≈35 | No: t(28) = −0.82, p = .21 |
+| 1 of 3 | ≈2 | ≈29 | ≈32 | ≈38 | No: t(31) = 0.77, p = .78 |
+
+- Bets on 3 were lower at 3 letters looked at than at 1 letter (t(47) = −4.0, p < .001) and than at 2
+  letters (t(43) = −3.5, p < .001).
+- The figure and the tests use only the trials in which the participant bet more than 70 on the expected
+  answer to "Do you think Laura knows exactly how many of the 3 letters have checks inside?". The mean
+  bet on "knows exactly" was 93.0, 34.8 and 27.1 at 3, 2 and 1 letters looked at.
+- The five steps of §22.45 predict a bet near zero on 3 in every row. The bet on 3 is about 10 in the
+  first row and about 35 to 38 in the other two rows.
