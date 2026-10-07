@@ -15865,3 +15865,63 @@ the pass adds 1,681 words in all. The estimate of §22.21 (between 1,000 and 1,5
 
 *Not applied.* The user's message rules on Q218 and does not give the word to apply the 261 edits of
 §22.23. The edits of §§4 to 6 therefore remain drafted and await that word.
+
+### 22.25 Sections 4 to 6 applied; the language pass complete; the word-allocation table drafted (the user, 2026-10-07)
+
+> approved.
+
+**Ruling (R2-231).** The 261 edits of §§22.23 and 22.24 (`lp_s4a.py`, `lp_s4b.py`, `lp_s5a.py`,
+`lp_s5b.py`, `lp_s6.py`) are applied as drafted, with the user's wording for LP4-42 (outline 2a2091e).
+The language pass of group E is thereby applied to the whole outline: 472 edits in eleven specification
+files, each pair held in `agent/audits/2026-10-06-language-pass/`.
+
+*Checks after the application.*
+- `lp_tool.py check` passed before the write (261 passages, each found exactly once).
+- The pointer check finds 91 headings, every section pointer resolving, and 23 footnotes, each defined
+  once and used once.
+- No "percent", "toward", "readout", "alternatives set" or "this study" remains in the body, and no
+  sentence opens with "And", "So" or "But". "Section N" remains only in the table of word allocation
+  and in the heading of §1.9.
+- "It", "its", "they", "them" and "their" occur 196 times in the 38,076 words of §§0 to 6, which is 5.1
+  per 1,000 words. Before the pass the density was between 20 and 26 per 1,000 words in every section
+  (§22.1, group E). The occurrences that remain are expletive ("it is not derived why"), have one
+  possible antecedent in their own clause, or stand in a wording that the user approved.
+
+*The effect on length.* By the count of `wc`, which includes the reference list, the outline went from
+39,999 words to 41,682: the pass adds 1,683 words.
+
+*The word-allocation table (EP-13), drafted and not applied.* The table at the head of the outline was
+last derived on 2026-10-02 and reports a total of 33,836 words. The method of §§17.54 and 17.55 gives
+the following table for the outline as the outline stands at 2a2091e: whitespace-separated tokens of
+each section, from the heading of the section to the next section, with subheadings and footnotes and
+without the reference list; the target is the share of the section applied to 20,000 words and rounded
+to ten.
+
+| Part | Outline now | Share | Target |
+|---|---:|---:|---:|
+| §0. Introduction | 1,742 words | 4.6% | 920 words |
+| §1. Scalar resolution and the limits of the existing division | 7,010 words | 18.4% | 3,680 words |
+| §2. Predictive coding under the free-energy principle | 3,673 words | 9.6% | 1,930 words |
+| §3. Proposed architecture | 5,394 words | 14.2% | 2,830 words |
+| §4. Evaluation | 8,986 words | 23.6% | 4,720 words |
+| §5. Conjectures regarding an additional level | 7,926 words | 20.8% | 4,160 words |
+| §6. Discussion and conclusion | 3,345 words | 8.8% | 1,760 words |
+| **Total** | **38,076 words** | **100%** | **20,000 words** |
+
+The note under the table would read: "*Outline metadata, not part of the paper. Re-derived on 2026-10-07
+(`revision 2.md` §22.25; the method is that of §§17.54–17.55). "Outline now" counts this outline's own
+words per section, with headings and footnotes and without the reference list. "Target" applies each
+section's share to a total of 20,000 words, the working aim for the paper's length; the total of the
+targets is 53 per cent of the outline's present length.*"
+
+Against the table of 2026-10-02, §0 has grown from 830 to 1,742 words (the thesis statement, the status
+of Marr's levels and the roadmap), §5 from 6,114 to 7,926 (the two types of asymmetry, the identities of
+a scale, the forms of locality), and the total from 33,836 to 38,076. The first column of the table
+would name each part with "§", by the ruling on Q216.
+
+*Open for the user.*
+- **Q219.** Whether the table and the note are to replace the table and the note at the head of the
+  outline.
+
+*What remains of round EP.* The table above (Q219); the open task on content (Q188). The outline and the
+notebook are not pushed.
