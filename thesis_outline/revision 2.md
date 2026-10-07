@@ -16075,7 +16075,7 @@ and evaluates the closed form at every \(n\) from 2 to 12, at 15 and at 20 (outp
 | \(\Lambda=512\), \(Z=7\) | 10 | 12 | not run | not run | 16 |
 | \(\Lambda=512\), \(Z=8\) | 15 | 18 | not run | not run | 23 |
 
-The rows at \(\Lambda=512\) and \(Z=6\) are identical at \(K=101\) and \(K=401\). At and above each least
+The least \(n\) of the row at \(\Lambda=512\) and \(Z=6\) is the same at \(K=101\) and at \(K=401\) under every base world prior. At and above each least
 \(n\) the criterion holds at every \(n\) that the audit ran.
 
 *Four findings.*
@@ -16089,8 +16089,9 @@ The rows at \(\Lambda=512\) and \(Z=6\) are identical at \(K=101\) and \(K=401\)
    \(Z\) is the dependence that §4.1.7 already declares: a smaller \(n\) lowers \(\theta_L\) and widens
    the cell of *all* in \(\zeta\), as a larger \(Z\) does.
 3. **Below the threshold the architecture does more than withhold the implicature.** Under the four
-   diffuse base world priors the literal listener's mode lies outside the cell of *all* at every \(n\),
-   and below the threshold the settlement moves the mode into the cell. At \(n=3\) and \(\Lambda=512\)
+   diffuse base world priors the literal listener's mode lies outside the cell of *all* at every \(n\) at
+   \(K=101\) (at \(K=401\) one cell differs: \(\mathrm{Beta}(3,1)\) at \(n=2\)), and below the threshold the
+   settlement moves the mode into the cell. At \(n=3\) and \(\Lambda=512\)
    under \(\mathcal N(0,1)\), the settled mode lies at \(s=0.979\) and the normalized mass on the cell of
    *all* is 1.0000. The architecture therefore predicts a confident all-reading of *some* at three
    atoms, which is stronger than the instability of the user's second point.
