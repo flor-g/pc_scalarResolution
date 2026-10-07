@@ -15147,3 +15147,174 @@ section pointer resolves. Section 3 is 265 words shorter.
 carries a pointer to the cell or appendix of the notebook that holds the content.
 
 *Next.* Stage 2 of group D, Section 4.
+
+### 22.15 Group D, stage 2 (Section 4) drafted; the plan of what is to be moved into the notebook (2026-10-06)
+
+*No new instruction.* The drafts and the plan follow Q187 as ruled in §22.2 and the standing rule of
+§22.14. Nothing is applied. The drafts are assembled by `ep_d2.py` in the session scratchpad as a dry run
+against the outline at 57b45ae; the dry run keeps 24 footnotes and removes 130 words.
+
+**Ruling (R2-222).** Stage 2 and the plan are specified as follows and await the user's word.
+
+#### Stage 2: drafts
+
+Each draft leaves a pointer to the notebook at the place of the drop. For each draft the agent searched
+the text cells and the printed outputs of the notebook for the figures that are dropped.
+
+- **D11** (§4.1.1, the baseline against the prior). *Was:* "The mode of \(\ell_0\) is
+  \(q_{\mathrm{lit}}\)'s mode. Their masses on the cell of *all* agree within 0.0001 under four of the
+  five priors in §4.1.4's table, and under \(\mathrm{Beta}(1,1)\) they are 0.0479 against 0.0504." *Now:*
+  "The mode of \(\ell_0\) is \(q_{\mathrm{lit}}\)'s mode, and the masses of the two on the cell of *all*
+  nearly agree under all five priors (§4.1.4, the columns \(P_0\)(all) and \(q_{\mathrm{lit}}\); nbtc 4,
+  Part C)." *The notebook holds what is dropped:* the table of §4.1.4 and nbtc 4, Part C carry the two
+  masses for each prior.
+- **D12** (§4.1.3, the first two bullets merged). *Was:* "- Report the numerical checks as a table:
+  closed forms versus integrated dynamics, algebraic identities, Hessian and relaxation rates, local
+  messages versus finite differences, and grid behaviour (nbtc 3 §8; nbtc 4, *Reporting statistics*). | -
+  Express agreement relative to the stopping tolerance rather than as an isolated absolute error." *Now:*
+  "- The numerical checks are tabulated in the notebook: closed forms against integrated dynamics,
+  algebraic identities, Hessian and relaxation rates, local messages against finite differences, and grid
+  behaviour, with agreement expressed relative to the stopping tolerance (nbtc 3 §8; nbtc 4, *Reporting
+  statistics*)." *The notebook holds what is dropped:* nbtc 3 §8 and nbtc 4, *Reporting statistics*, hold
+  the table of specification checks.
+- **D13** (§4.1.5, the counts on the plane (two bullets merged)). *Was:* "the mode shift criterion holds
+  in all 9. Over the whole grid the mode position criterion holds in 59 cells and the mode conjunction in
+  13. | - For comparison, the literal listener holds at least half its mass in the all-region in 77
+  cells, and the network moves 15 of those below one half; the mass shift criterion holds in all 15, and
+  the 9 are a subset of the 15. The mass conjunction holds in 33 of 121 cells, from
+  \((\alpha,\Lambda)=(1,512)\) to \((128,2048)\), and the mode conjunction's 13 are a subset of the 33."
+  *Now:* "the mode shift criterion holds in all 9. Over the whole grid the mode position criterion holds
+  in 59 cells, the mode conjunction in 13 and the mass conjunction in 33. For comparison, the literal
+  listener holds at least half of the mass in the all-region in 77 cells, and the network moves 15 of
+  those cells below one half; the mass shift criterion holds in all 15. nbtc 6 gives the cells and the
+  relations of inclusion among these counts." *The notebook holds what is dropped:* nbtc 6 and Code Cell
+  4 list the cells in which each criterion holds.
+- **D14** (§4.1.5, the floors). *Was:* "- **Floors, the mode criteria first.** The mode position
+  criterion's floor coincides with the mass position criterion's at every \(\alpha\): \(\Lambda=2\) at
+  \(\alpha\le8\), then 64, 256, 512 and 1024 at \(\alpha=16\), 32, 64 and 128, and unreachable on the
+  evaluated grid from \(\alpha=256\). Empirically, from \(\alpha=16\) to 128 it equals the override
+  threshold. The mode shift criterion never holds at \(\alpha\le8\); its floor is 256 at \(\alpha=16\),
+  16 at \(\alpha=32\), and 2 from \(\alpha=64\). The mode conjunction's floor is therefore absent at
+  \(\alpha\le8\) and 256, 256, 512 and 1024 at \(\alpha=16\) to 128 (nbtc 6)." *Now:* "- **Floors, the
+  mode criteria first.** Each criterion holds above a floor in \(\Lambda\), and nbtc 6 gives the floors
+  by \(\alpha\) under both read-outs. The floor of the mode position criterion coincides with the floor
+  of the mass position criterion at every \(\alpha\), and, empirically, from \(\alpha=16\) to 128 that
+  floor equals the override threshold. The mode shift criterion never holds at \(\alpha\le8\), so the
+  mode conjunction has no floor at \(\alpha\le8\)." *The notebook holds what is dropped:* nbtc 6 and Code
+  Cell 4 print the floors by α under both read-outs.
+- **D15** (§4.2.1, partition R1 (the two intervals)). *Was:* "The degree-zero image takes the Voronoi
+  cell of its endpoint count at the given \(n\): \([1-\tfrac1{2n},1]\) in the maximum adjective's
+  orientation and \([0,\tfrac1{2n}]\) in the minimum adjective's, exactly the region *all* keeps and
+  *some* excludes." *Now:* "The degree-zero image takes the Voronoi cell of its endpoint count at the
+  given \(n\), which is exactly the region that *all* keeps and *some* excludes (nb appdx. F §2 gives the
+  cells in each orientation)." *The notebook holds what is dropped:* nb appdx. F §2 and block F.1 give
+  the edges of the partition at every n.
+- **D16** (§4.2.1, stipulation (a), the figures of the uniform-prior control). *Was:* "The maximum
+  class's fit is unchanged (0.992 against 0.993). The minimum class's full-network fit is 0.429 against
+  0.456 at the same \(n\) and \(\Lambda\), and 0.478 located again; by image type it is 0.069 under
+  shapes and 0.824 under artefacts, against 0.094 and 0.879 (nb appdx. F §10)." *Now:* "The maximum
+  class's fit is unchanged (0.992 against 0.993), and the minimum class's full-network fit is 0.429
+  against 0.456 at the same \(n\) and \(\Lambda\) (nb appdx. F §10, which also gives the fit located
+  again and the fits by image type)." *The notebook holds what is dropped:* nb appdx. F §10 holds the fit
+  located again (0.478) and the fits by image type.
+- **D17** (§4.2.2, maximum class (the plane below Λ = 16)). *Was:* "Every cell of the plane with
+  \(\Lambda\ge16\) reads 0.992 for both read-outs at every \(n\). Below that, the full network falls away
+  at large \(n\): at \(n=128\) it reads 0.829 at \(\Lambda=8\) and 0.276 at \(\Lambda=4\)." *Now:* "Every
+  cell of the plane with \(\Lambda\ge16\) reads 0.992 for both read-outs at every \(n\); below
+  \(\Lambda=16\) the full network falls away at large \(n\) (nb appdx. F §4 gives the plane)." *The
+  notebook holds what is dropped:* nb appdx. F §4 holds the two figures at n = 128.
+- **D18** (§4.2.2, minimum class, full network (the rows of the plane)). *Was:* "an interior value with
+  the band 21.72 to 26.91. In the plane, the row \(n=4\) reaches 0.446 at \(\Lambda=32\), while the row
+  \(n=128\) is still rising at the top of the ladder, 0.342 at \(\Lambda=1024\) (nb appdx. F §4)." *Now:*
+  "an interior value with the band 21.72 to 26.91 (nb appdx. F §4, which gives the rows of the plane)."
+  *The notebook holds what is dropped:* nb appdx. F §4 holds the two rows.
+- **D19** (§4.2.2, minimum class, literal listener (the plane)). *Was:* "with \(\Lambda\) flat over the
+  searched range, 32 to 128. In the plane it reads 0.104 to 0.112 at every \(n\) for every
+  \(\Lambda\ge8\) (nb appdx. F §5)." *Now:* "with \(\Lambda\) flat over the searched range, 32 to 128 (nb
+  appdx. F §5, which gives the plane)." *The notebook holds what is dropped:* nb appdx. F §5 holds the
+  range 0.104 to 0.112.
+- **D20** (§4.2.5, the sign of θ_u* (the derivation)). *Was:* "For an ensemble \(\{\chi,\ker\chi\}\),
+  \(\sum_y\varphi_{L,y}=\Lambda\mathbf 1\), and the lexical term cancels from the aggregate drive against
+  \(B^{\mathsf T}W\mathbf 1=0\), so \(\sum_yc_y=2B^{\mathsf T}W\ell_0\) (nb appdx. F, Eq. F3). By Eq.
+  (B2), and under the coupling condition stipulated in §3.3, the sign of \(\theta_u^\ast\) is therefore
+  independent of \(n\), of \(\Lambda\) and of the current entry. This is apparent without simulation; the
+  simulation confirms it to \(1.9\times10^{-12}\) over six \(n\), four \(\Lambda\) and all 54 scored
+  items (nb appdx. F §6)." *Now:* "For an ensemble \(\{\chi,\ker\chi\}\) the lexical term cancels from
+  the aggregate drive, so \(\sum_yc_y=2B^{\mathsf T}W\ell_0\) (nb appdx. F, Eq. F3, where the derivation
+  is given). Under the coupling condition stipulated in §3.3, the sign of \(\theta_u^\ast\) is therefore
+  independent of \(n\), of \(\Lambda\) and of the current entry. The independence is apparent without
+  simulation, and the simulation confirms the independence over six \(n\), four \(\Lambda\) and all 54
+  scored items (nb appdx. F §6)." *The notebook holds what is dropped:* nb appdx. F §6 and Eq. (F3) hold
+  the derivation, and Code Cell F prints the residual of the check.
+- **D21** (§4.2.5, the sign item by item (the medians)). *Was:* "At the located fit, every minimum item's
+  \(\theta_u^\ast\) is negative (medians \(-144.8\) under shapes and \(-168.7\) under artefacts). Every
+  maximum item's under shapes is positive (median \(+20.9\)), and the maximum items under artefacts
+  split, 7 negative and 9 positive (median \(+23.8\)). \(\lvert\theta_u^\ast\rvert\) diverges near nb
+  appdx. B's degenerate ray and reaches 967.7 here, so medians and sign counts are reported, not means
+  (nb appdx. F §6)." *Now:* "At the located fit, every minimum item's \(\theta_u^\ast\) is negative and
+  every maximum item's \(\theta_u^\ast\) under shapes is positive, and the maximum items under artefacts
+  split, 7 negative and 9 positive. \(\lvert\theta_u^\ast\rvert\) diverges near the degenerate ray of nb
+  appdx. B, so nb appdx. F §6 reports medians and sign counts, not means." *The notebook holds what is
+  dropped:* nb appdx. F §6 holds the four medians and the largest value.
+- **D22** (§4.2.5, the sign and the belief (the four distances)). *Was:* "The settled field lies within
+  \(1.7\times10^{-2}\) (shapes) and \(1.0\times10^{-2}\) (artefacts) of the large-gain limit of Eq. (24)
+  in the minimum class, and within \(3.3\times10^{-2}\) and \(9.3\times10^{-2}\) in the maximum class.
+  That limit is the same from either sign, and scoring it instead of the settled field changes no
+  condition's \(R^2\) in the third decimal (nb appdx. F §6)." *Now:* "In both classes the settled field
+  lies close to the large-gain limit of Eq. (24) (nb appdx. F §6 gives the distances). That limit is the
+  same from either sign, and scoring the limit instead of the settled field changes no condition's
+  \(R^2\) in the third decimal (nb appdx. F §6)." *The notebook holds what is dropped:* nb appdx. F §6
+  holds the four distances.
+- **D23** (§4.2.6, through the flip (the reverse construction)). *Was:* "Built the other way round, from
+  the minimum antonym's judgements, the maximum class's reaches 0.996 and 0.655, against 0.996 and 0.949
+  from its own; these figures are over the 11 and 12 antonym pairs, so *full* and *empty* are not among
+  them. Neither" *Now:* "nb appdx. F §9 gives the reverse construction, from the minimum antonym's
+  judgements to the maximum class. Neither" *The notebook holds what is dropped:* nb appdx. F §9 holds
+  the four figures of the reverse construction and the sets over which the figures are taken.
+
+*What stage 2 does not drop, because the notebook does not hold the detail.* Three passages of §4.1 cite
+nb appdx. A for content that the agent could not find in Appendix A or in the output of Code Cell A. The
+content is held in audits only.
+- §4.1.3: "holding \(\theta_u\) at its \(Z=6\) value changes no mode position. Extending the \(Z=6\)
+  utility field onto the wider grid leaves the mode outside the cell; re-orthonormalizing the basis on
+  the wider grid moves it in, and from \(Z=8\) the wider domain entering the projection adds to that"
+  (audit `2026-09-30-z-mechanism`). Appendix A holds the general statement that the basis is rebuilt with
+  the grid.
+- §4.1.7: the margin of 0.0086 by which the mode of the cell \((256,2048)\) lies inside the cell of *all*
+  at \(K=101\) (audit `2026-09-30-h1-domain-z`). Code Cell A prints the table by half-width that names
+  the cell.
+- §4.1.1: the comparison of the two elicited priors of Degen et al. (audit `2026-09-30-degen-priors`),
+  moved from §1.3.2 under B5.
+These three passages are kept as they are and enter the plan below.
+
+*The size of the saving.* Stage 1 removed 265 words and stage 2 removes 130. The figure of §22.1, about
+9,500 words in the passages named, counted whole passages. Most of that text is the ground of a
+stipulation, a finding, or a figure that the argument uses, and a drop of detail alone does not shorten
+such text by much. A third stage of drops (§§6.2 and 6.5, which repeat figures of §§4.1.3 and 4.1.6)
+would remove about 150 words more.
+
+#### The plan: content to be moved into the notebook
+
+| | Content | Now in the paper | Words | Target in the notebook | What the paper keeps | What the move needs |
+|---|---|---|---:|---|---|---|
+| M1 | Bogacz's construction step by step with equation numbers, and the list of what is assumed Gaussian | §2.2 | 862 | Text cell 2, which already holds the reference pseudocode | The two constraints (pointer to §2.3.1), the prediction errors, the Hebbian rule, the free-energy objective with the delta approximation, the sign convention: about 300 words | Text only |
+| M2 | The context set and the Bayesian prior: the support map, update commuting with the map, the kernels of the two homomorphisms, footnote `linear` | §1.4.3 | 719 | Appendix D, a new section; Appendix D already treats kernels | Four statements (the two objects differ in kind; the support maps a prior to a set; the two share a kernel when the context set is the support; a set supplies no grading), with the citations: about 250 words | Text only |
+| M3 | The comparison of Degen et al.'s two elicited priors | §4.1.1 | 120 | A new block of Code Cell A, or a cell of its own, reading the two prior files of the authors' repository | The finding in two sentences, with a pointer | The two files vendored under `data/`, which needs a check of the licence and the user's permission; code; a run |
+| M4 | The mechanism of the half-width and the margin of the unresolved cell | §§4.1.3 and 4.1.7 | about 110 | A block of Code Cell A and a paragraph of Appendix A | One sentence for each, with a pointer that then holds | Code; a run |
+| M5 | The algebra of the identities and of the two reversals | §§5.1.1 and 5.1.2 | about 760 | Appendix D, a new section | The definition of zero and one, the candidates named, the definition of the flip: about 450 words | Text only. Optional: the user revised this text on 2026-10-06, and Entry 10 keeps the conjectures in the paper |
+| M6 | Two namings of the notebook (EP-18): \(s\in(0,1)\) in the preamble of nbtc 3, where the paper has the closed scale; the name "critical-damping bound", which the paper uses and the notebook does not | notebook | | Preamble of nbtc 3 | | Text only |
+
+*Order proposed.* M4 and M3 first, because the two moves repair pointers that do not hold at present;
+then M1 and M2, which give the largest savings; M6 with whichever run comes first; M5 only if the user
+wants it.
+
+*What the plan would save.* M1 about 550 words, M2 about 450, M5 about 300, M3 and M4 about 100: about
+1,400 words. With the drops of stages 1 to 3 the outline would stand near 35,200 words by the count that
+excludes the reference list. The working aim of 20,000 words therefore depends on decisions about content
+(Q188), not on the division of detail between the paper and the notebook.
+
+*Open for the user.*
+- **Q204.** Whether stage 2 is applied.
+- **Q205.** Which of M1 to M6 are to be specified in full, and whether the agent may vendor the two prior
+  files of Degen (2019) for M3 after a check of the licence.
+- **Q188** stays an open task.
