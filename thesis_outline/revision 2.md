@@ -17128,3 +17128,67 @@ partitives without that reading, and a reader of §6.6 will raise the two condit
 - **Q246.** Under the argument, "I have looked at 2 of the 3 letters. Some of the letters have checks
   inside." conveys that one of the two letters looked at had no check. Whether the user has that reading
   decides between the entailment and a default. Q244 stays open in the form of parts 1 and 2 above.
+
+### 22.43 The two readings of "the letters"; Q246 answered (the user, 2026-10-07)
+
+> I see your confusion here. Note that the set referred to by "the letters" is ambiguous between "the two letters I looked at" and "the three letters that are present".  If I read "the letters" as the former, then yes I read that one of the letter doesn't have check. If I read "the letters" in "some of the letters" as referring to "the three letters", then no I don't find it affirmable that one of the letters looked at has no check. I also want to say that reading "the letters" as "the three letters" is the more natural reading, because it is the maximal individual (which defines definiteness per Chierchia)
+
+**Ruling (R2-249).** Q246 is answered. Affirmability is relative to the domain that the definite of the
+partitive denotes. Nothing is applied.
+
+| Reading of "the letters" | The speaker's access to the domain | The user's judgement |
+|---|---|---|
+| The two letters looked at | Complete | Exhaustive: one of the two letters has no check. |
+| The three letters present (the more natural reading) | Partial | Not exhaustive: that one of the letters looked at has no check is not affirmable. |
+
+*The source for the definite.* Chierchia (2010, p. 135, (73b)) defines the definite article by
+\(\textit{the}(P)=\iota P\), where \(\iota P=\cup P\) if \(\cup P\in P\) and is undefined otherwise. The
+definite therefore denotes the largest member of \(P\). The agent read the passage in the held copy. One
+remark by the agent: the largest member is taken within \(P\), so the preference for the three letters
+holds where \(P\) carries no unspoken restriction to the letters looked at.
+
+*The agent's confusion in part 2 of §22.42.* Part 2 said that, at two letters looked at, the first
+sentence does not conflict with an exhaustive reading, because the speaker can know *not all* in the
+case in which a letter looked at had no check. That statement judged one member of the opposition in one
+case. The following is the agent's understanding and awaits the user's confirmation (Q247). Affirmability
+belongs to the opposition (§22.39). A speaker who has looked at two of the three letters cannot affirm
+*all* of the three letters in any case. By the user's equivalence, *not all* of the three letters is then
+non-affirmable as well, although one case exists in which the speaker has seen a letter without a check.
+The first sentence therefore states that the opposition over the three letters is non-affirmable, at two
+letters as at one letter. An opposition is affirmable where the speaker's access settles the opposition
+whichever member holds. Part 2 is withdrawn.
+
+*What follows for the draft of §5.2.3.* The sentence of the draft, "An opposition is affirmable where one
+of the two members can be affirmed, that is, where ignorance is absent", admits the reading that the
+agent took in part 2. A wording that excludes that reading: "An opposition is affirmable where the member
+that holds can be affirmed whichever of the two members holds, that is, where ignorance is absent."
+
+*How the experiment reads with the two readings.* The following is the agent's inference.
+- With a speaker who had looked at all three letters, the two readings coincide, access to the domain is
+  complete, and the exhaustive reading is found (p. 179).
+- With a speaker who had looked at one letter, the plural "the letters" cannot denote the one letter
+  looked at. Only the reading with three letters exists, and the reading is not exhaustive.
+- With a speaker who had looked at two letters, both readings exist. The less natural reading is
+  exhaustive. The two readings together predict a somewhat stronger tendency to the exhaustive response
+  at two letters than at one letter. Goodman and Stuhlmüller report that difference (p. 179) and assign
+  the difference to the speaker model, which predicts the same direction. The difference therefore does
+  not separate the two accounts.
+
+*What remains of Q244.* Parts 2 and 3 of §22.42 no longer stand against the argument. Part 1 remains in
+one form. Under the reading with three letters the utterance is a partitive, and affirmability is absent
+in the user's judgement. The first link, "the partitive entails affirmability", therefore needs a
+statement of the case. Two statements are available from the user's replies of §22.36.
+- (a) The partitive entails affirmability of the opposition over the domain that the definite denotes.
+  Ignorance of that domain that is established before the predicate is evaluated removes affirmability:
+  inside the argument in "some of the apples, and maybe all of them", and in the earlier sentence in
+  "I have looked at 2 of the 3 letters."
+- (b) The partitive affirms the scale, which is the largest individual, and does not affirm the
+  resolution of the scale. The agent does not recommend (b): the exhaustive reading in the experiment of
+  Degen et al. (2015), which has no statement of the speaker's access, would then lack a source.
+
+**Questions for the user.**
+- **Q247.** Whether the agent's understanding above is right: the first sentence makes the opposition
+  over the three letters non-affirmable because *all* of the three letters cannot be affirmed in any
+  case; and whether the reworded sentence for §5.2.3 states the notion.
+- **Q248.** Whether statement (a) is the statement of the first link for the paper, or what the user's
+  wording is.
