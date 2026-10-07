@@ -16331,3 +16331,78 @@ every statement below carries **[verify]**.
   of the marbles sank*, with a pointer to the note of §6.6.
 - **Q230.** Whether the user can supply Barker (1998), Marty (2019) and Degen (2015), or permits the agent
   to download the works; and Degen et al. (2015), of which the folder holds no copy.
+
+### 22.31 The four works on the partitive read; the addition to §1.3.2 drafted (the user, 2026-10-07)
+
+> Q229: yes. Show me what you plan to add.
+> Q230: added. Look into it a bit more.
+
+**Ruling (R2-237).** §1.3.2 is to state the form of the utterance of Degen et al. (2015) (Q229). The user
+placed four files in `agent/literature/`: `Barker_Partitives_1998.pdf`, `Marty_2009.pdf`,
+`Degen_2015.pdf` and `Degen&Tanenhaus_2015.pdf`. The agent read the four works. Nothing is applied.
+
+*A note on the files.* `Marty_2009.pdf` holds Marty (2019), "On the source of proper partitivity",
+*Proceedings of Sinn und Bedeutung 23*, vol. 2, pp. 143–160. `Degen&Tanenhaus_2015.pdf` is the author
+manuscript, whose pages are not the pages of the journal, so the work is cited below by section. The
+folder still holds no copy of Degen et al. (2015); the form of the utterance is cited from the
+repository (Degen, 2019).
+
+*What the four works say.* The **[verify]** marks of §22.30 on these four works are cleared.
+- **Barker (1998).** The extension of a partitive holds only proper subparts of the referent of the
+  object noun phrase (p. 703). A use of *two of the books* presupposes at least three books, and *two of
+  my parents* is deviant (p. 703). *All of the men* implies no further men, and Barker holds that the
+  form raises no difficulty, because *all*, *both*, *each* and *most* quantify over atomic individuals,
+  each of which is a proper part (pp. 703–704). Barker reports that judgements on some forms "vary
+  dramatically" among informants (p. 704).
+- **Marty (2019).** *Sue talked to two of John's parents* is odd (p. 144). The partitive encodes the
+  reflexive part-of relation, and the inference of a proper part is a presuppositional implicature that
+  arises by competition with a definite alternative, *the three lawyers* for *three of the lawyers* (pp.
+  143, 145, 154–156). A partitive is felicitous as long as the size of the whole is not taken for granted
+  to equal the numeral (p. 152).
+- **Degen (2015).** In 1,363 utterances of a corpus, the cases with the partitive received higher ratings
+  of implicature strength than the cases without the partitive: a mean of 5 against 3.5 on a scale of 7
+  (p. 22). The partitive "does not categorically force the proper part reading" (p. 21): a quarter of
+  the ratings of partitive cases were at the top of the scale, and 23 per cent were below the midpoint
+  (p. 23).
+- **Degen and Tanenhaus (2015).** The domain has 13 gumballs throughout. *Some* was rated less natural
+  for sets of one to three gumballs and for all 13 than for sets of six to eight, and *some of* was rated
+  less natural than *some* for all 13 (§2.2). Number terms lowered the naturalness of *some* for small
+  sets (§3.2). The authors remark that, with three soccer balls of which one person receives two, a
+  number term is the more natural description than *some of the soccer balls* (§1.4). In the task of
+  verification, 81 per cent of the participants accepted the statement with *some* for the whole set more
+  than half of the time (§4.2).
+
+*What the reading adds to §22.30.*
+1. The user's observation is confirmed for numerals: a partitive whose numeral equals the size of the
+   set is deviant, and both Barker and Marty take the fact as a datum.
+2. The user's understanding that the partitive carries an exhaustive meaning needs one qualification.
+   On Barker's account the partitive requires that the part named be a proper part of the whole. The
+   requirement concerns the size of the part named, and the requirement does not say that the predicate
+   fails of the remainder. With a predicate such as *sank*, a proper part of the marbles sank whenever
+   all of the marbles sank. The exhaustive reading follows only if the part named is taken to be all
+   that sank. This step is the agent's reading and is in none of the four works; Degen's statement that
+   the partitive does not force the reading (2015, p. 21) agrees with it.
+3. The empirical part is firm: the partitive is associated with a stronger implicature (Degen, 2015,
+   p. 22). The three experiments of §22.30 used the partitive.
+4. Degen and Tanenhaus's remark on three soccer balls agrees with the user's second point in the
+   observation and differs in the account, which is competition with number terms.
+5. Their task of verification shows that a measure can report a weak implicature in a domain of 13
+   objects, which bears on how far a single measure may be relied on (cf. Degen & Goodman, 2014).
+
+*The addition to §1.3.2 (Q229), a new bullet after the bullet on the second elicitation.*
+
+> - In the comprehension experiment the utterance is a partitive, *Some of the marbles sank*, and the participant judges how many of the fifteen objects showed the effect (Degen, 2019, the code of the experiment). The form bears on the reading of the finding. Utterances with the partitive receive higher ratings of implicature strength than utterances with the bare *some* (Degen, 2015, p. 22), although the partitive "does not categorically force the proper part reading" (p. 21). A partitive with a numeral is deviant when the numeral equals the size of the set, as in *two of my parents* (Barker, 1998, p. 703). Barker builds the requirement of a proper part into the meaning of the partitive, and Marty (2019, pp. 143, 154) derives the requirement by competition with a definite alternative. The finding of §1.3.1 is therefore a finding about *some of the* (cf. §6.6).
+
+*Draft B (§§22.28 and 22.29), two parts revised.* In "*What the literature reports*", the sentence on
+Degen and Tanenhaus would read, without a mark: "*Some* is rated less natural for sets of one to three
+of thirteen objects, the more so when number terms are available, and with three objects a number term
+is the more natural description (Degen & Tanenhaus, 2015, §§1.4, 2.2, 3.2)." In "*The position of this
+paper*", the first ground would read:
+
+> All three experiments use the partitive *some of the* (§1.3.2), and the judgement concerns the bare *some*. The partitive is associated with a stronger implicature than the bare form (Degen, 2015, p. 22), so an implicature that is measured with the partitive may be owed in part to the partitive. The architecture has one entry for *some* and no entry for the partitive.
+
+*The reference list* would gain Barker (1998), Marty (2019) and Degen (2015).
+
+*Still open.* Q225 (the two saved copies of Goodman & Stuhlmüller, 2013, and Degen & Goodman, 2014; the
+works on *Maximize Presupposition*, which keep their mark), Q226 (the notebook block and the run), Q227
+(the number of atoms in the thesis statement and in §6.7), Q228 (the wording "desirable").
