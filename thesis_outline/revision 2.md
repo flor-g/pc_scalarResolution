@@ -17060,3 +17060,71 @@ atoms concerns one of the two cases and not the other (Q245).
 *What the wording asks of the other drafts.* Addition 4 (§4.1.7) and addition 7 (§6.6) speak of "the
 implicature" without the qualification. Each would say once that the implicature in question holds
 independent of exhaustivity, with a pointer to §5.2.3.
+
+### 22.42 What the problem with the second condition of Goodman and Stuhlmüller is (the user, 2026-10-07)
+
+> can you say more about what is the problem here:
+> Goodman and Stuhlmüller's two conditions. With a speaker who had looked at every object, participants drew the exhaustive reading; with a speaker who had looked at only one or two, they did not (p. 179). That pattern agrees with "affirmability is the absence of ignorance". But the second condition is still a partitive, and the exhaustive reading is absent. The speaker's ignorance is stated in an earlier sentence ("I have looked at 2 of the 3 letters"). The argument needs to say how that earlier statement bears on the partitive's entailment.
+
+**Ruling (R2-248).** A question; the agent answers, and nothing is applied. The agent re-read Goodman and
+Stuhlmüller (2013, pp. 177–182) for the answer. The statement of Q244 in §22.40 was incomplete, and the
+answer below replaces that statement.
+
+*The experiment (pp. 178–179, 181–182).*
+- The scenario is "Letters to Laura's company almost always have checks inside. Today Laura received 3
+  letters." The speaker says "I have looked at 2 of the 3 letters. Some of the letters have checks
+  inside." The number of letters looked at is 1, 2 or 3. The participant divides 100 between the states
+  0, 1, 2 and 3, and then divides 100 on whether the speaker knows exactly how many letters have checks.
+- The mean bet that the speaker knows exactly was 27.1 where the speaker had looked at 1 letter, 34.8 at
+  2 letters and 93.0 at 3 letters. The analysis keeps the trials in which that bet was beyond 70 in the
+  expected direction. The degrees of freedom of the paired tests (31, 28, 43) indicate 32, 29 and 44
+  trials kept of 50 in each condition; the counts are the agent's inference, and the paper does not print
+  the counts.
+- In the kept trials, bets on 3 were lower than bets on 2 where the speaker had looked at 3 letters. Bets
+  on 2 did not exceed bets on 3 where the speaker had looked at 1 letter (p = .78) or at 2 letters
+  (p = .21).
+- The trials that were not kept are not reported separately. Those trials enter only the fit of a model
+  with one further parameter (p. 181).
+
+*The problem.* The argument of §22.35 has three links: the partitive entails affirmability;
+affirmability holds if and only if ignorance is absent; affirmability leads to exhaustivity. The kept
+trials agree with the second link and with the third link: the listeners who took the speaker to know
+drew the exhaustive reading, and the listeners who took the speaker not to know did not. The kept trials
+disagree with the first link. In the kept trials of the two conditions of partial access the utterance
+is a partitive, and affirmability is absent. An entailment holds in every context in which the sentence
+is used, so an entailment admits no such case. The problem has three parts.
+
+1. *A sentence earlier in the discourse.* The user's reply on "some of the apples, and maybe all of
+   them" (§22.36) was that the ignorance is asserted inside the argument and that affirmability is
+   evaluated at predicate level. In the experiment the ignorance is asserted in another sentence, outside
+   the predicate. If a statement in an earlier sentence can also remove affirmability, then the partitive
+   secures affirmability only where the discourse has not said otherwise, and that relation is a default,
+   not the entailment settled in §22.36. If a statement in an earlier sentence cannot remove
+   affirmability, then the two sentences conflict, and the argument has to say what a listener does with
+   the conflict.
+2. *The conflict exists at one letter and does not exist at two letters.* A speaker who has looked at one
+   letter cannot know that not all three letters have checks. A speaker who has looked at two letters can
+   know it: one of the two letters had no check. At two letters the first sentence states ignorance of
+   the exact number and does not state ignorance of the opposition between *all* and *not all*. An
+   entailed exhaustive reading would therefore tell the listener that one letter looked at had a check
+   and the other had none, and bets on 3 would be near zero. Bets on 3 were not lower than bets on 2. The
+   condition with two letters is therefore the harder case for the argument. The same holds if "the
+   letters" is read as the two letters looked at.
+3. *The selection of trials.* A listener who meets a conflict can keep the affirmed content and conclude
+   that the speaker knows more than the first sentence says, or can keep the ignorance and give up the
+   exhaustive reading. The mean bets of 27.1 and 34.8 show that some listeners took the first way. The
+   analysis keeps only the trials of the second way. The reported absence of the exhaustive reading is
+   therefore an absence among listeners selected for having accepted the ignorance. The argument predicts
+   that the trials not kept show the exhaustive reading, and the paper does not report those trials. The
+   selection weakens the result as evidence against the first link at one letter. The selection does not
+   touch part 2, because at two letters a listener can accept the ignorance and keep the exhaustive
+   reading.
+
+*Why the paper needs a statement.* Addition 7 (§6.6) reads the result with a speaker who had looked at
+all three letters as an entailed exhaustive reading. The other two conditions of the same experiment are
+partitives without that reading, and a reader of §6.6 will raise the two conditions.
+
+**Question for the user.**
+- **Q246.** Under the argument, "I have looked at 2 of the 3 letters. Some of the letters have checks
+  inside." conveys that one of the two letters looked at had no check. Whether the user has that reading
+  decides between the entailment and a default. Q244 stays open in the form of parts 1 and 2 above.
