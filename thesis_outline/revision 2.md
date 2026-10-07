@@ -15318,3 +15318,124 @@ excludes the reference list. The working aim of 20,000 words therefore depends o
 - **Q205.** Which of M1 to M6 are to be specified in full, and whether the agent may vendor the two prior
   files of Degen (2019) for M3 after a check of the licence.
 - **Q188** stays an open task.
+
+### 22.16 Stage 2 applied; a sourcing claim corrected; the moves specified in part (the user, 2026-10-06)
+
+> Q204: approved.
+> Q205: all approved. \
+
+**Ruling (R2-223).**
+- **Q204.** Stage 2 is applied (outline 7a1ba46). Thirteen patterns matched exactly once; each drop names
+  the notebook at the place of the drop; Section 4 is 130 words shorter.
+- **Q205.** All of M1 to M6 are to be specified in full, and the two prior files of Degen (2019) may be
+  vendored after a check of the licence. The check, a correction and the specifications so far follow.
+  Nothing below is applied.
+
+#### A claim of §22.15 corrected
+
+§22.15 said that the outline cites nb appdx. A for the mechanism of the half-width although only an audit
+holds the mechanism. That is wrong. Code Cell A, in `h1_domain_report`, prints the block "WHAT MOVES THE
+MODE AS Z WIDENS", with the five readings of audit `2026-09-30-z-mechanism` (the model, \(\theta_u\) held
+at the value of \(Z=6\), the large-gain limit, the \(Z=6\) field extended, and the \(Z=6\) basis not
+re-orthonormalized), and the docstring of the function defines the five readings. The agent had searched
+for the words of the outline and not for the words of the block. The pointer of §4.1.3 holds. Two of the
+three items of §22.15 remain: the margin of 0.0086 in §4.1.7, which the notebook does not print, and the
+comparison of the two elicited priors in §4.1.1.
+
+#### M3: the licence check, and what follows
+
+The repository `thegricean/wonky_worlds` carries no licence: the GitHub record of the repository gives
+none, and the tree at commit 827ba46 holds no licence file. The files are therefore not vendored. The
+user's approval was conditional on the check, and without a licence the default is that the authors keep
+all rights. Three courses are open.
+- The notebook reads the two files from the repository when the block runs, pinned to commit 827ba46, as
+  the audit does. Nothing is redistributed. The block then needs a network connection, and a run without
+  one would have to skip the block with a notice.
+- The comparison stays outside the notebook. The paper cites Degen (2019) for the data and states that
+  the computation is this paper's own; the audit script remains the record.
+- The user asks the authors for permission to redistribute the two files.
+
+#### M4: reduced to one figure
+
+After the correction, M4 concerns only the margin of 0.0086 in §4.1.7. The notebook already prints that
+the cell \((256,2048)\) is not outside at \(K=101\) and is outside at \(K=201\) and \(K=401\). Two
+courses are open: the paper drops the figure and keeps the statement that the mode lies one node inside
+the cell; or `h1_domain_report` prints the margin, which needs a run of about sixteen minutes.
+
+#### M6: drafts for the two namings in the notebook (text only)
+
+- **nbtc 3, preamble, item 2.** *Was:* "The world state is continuous, $s\in(0,1)$, by stipulation (§1),
+  tracked in logit coordinates on a fixed quadrature grid." *Now:* "The world scale is the closed
+  interval $[0,1]$ (§3, item 2), continuous by stipulation (§1). The state is tracked in logit
+  coordinates, which cover the open interval $(0,1)$, on a fixed quadrature grid."
+- **nbtc 3, preamble, item 7.** One sentence is added at the end of the item: "The accompanying paper
+  calls this bound the critical-damping bound (§3.4)."
+
+#### M1: §2.2 to notebook text cell 2
+
+*The paper.* §2.2 goes from 988 to 750 words. The ten steps become six. The steps on the problem and on
+exact inference are merged, as are the steps on the gradient and on prediction errors, the two steps on
+learning, and the steps on the hierarchy and on the variances. The step on free energy is kept in full,
+because the later sections rest on the relation between the delta and the bound. The two displayed
+decompositions and four of the five items on the Gaussian assumption leave the paper. Three pointers to
+steps are renumbered (§2.4, §3.1 and §3.6). The new text:
+
+    ## 2.2 Bogacz's construction in one dimension
+
+    - Follow Bogacz's (2017) own sequence, in his scalar notation. Notebook text cell 2 of main.ipynb (hereafter nbtc 2) sets out the sequence step by step, with his equation numbers; the steps below keep what the later sections use.
+      1. **Two constraints.** Bogacz states two constraints that a model would need to satisfy to be considered biologically plausible, local computation and local plasticity (Bogacz, 2017, §1). §2.3.1 defines the two constraints and gives the place of the two constraints in the literature.
+      2. **The problem, and exact inference** (§§2 and 2.1). An organism infers the size \(v\) of a food item from a light intensity \(u\), with a Gaussian likelihood and a Gaussian prior. The exact posterior requires the normalizing integral \(p(u)\), which is what makes exact inference hard. For a discrete distribution, circuits in the basal ganglia have been proposed to compute the normalization (Bogacz & Gurney, 2007, as reported by Bogacz, 2017, §2.1).
+      3. **Prediction errors** (§§2.2 and 2.3). The estimate \(\phi\) is found by gradient ascent on \(F=\ln p(\phi)+\ln p(u\mid\phi)\). The gradient is a sum of two terms, weighted by the reliabilities of the prior and of the input. The two terms are prediction errors, and a network of nodes computes the two errors with local operations. In that network the prior mean \(v_p\) is the weight of a connection from a tonically active neuron.
+      4. **Learning** (§§2.4 and 2.5). The parameters are learned by ascending \(F\), with rules of Hebbian form: in the linear case, \(g(v)=\theta v\), the rule for \(\theta\) is the product of an error and a state activity (Eq. 25). The parameters are updated after each observation and, the observations differing, never converge. The variances are where precision learning enters.
+      5. **Free energy** (§3, Eqs. 30–35). The posterior is approximated by a distribution \(q(v)\) chosen to minimize the Kullback–Leibler divergence from the true posterior. Since the divergence is non-negative, the negative free energy of a suitable \(q\) is a lower bound on \(\ln p(u)\), so maximizing it both fits \(q\) and learns the parameters: one objective serves inference and learning. Bogacz then takes \(q\) to be a delta at \(\phi\) and drops the term \(-\int q\ln q\), which does not depend on \(\phi\) (his Eq. 34). For a delta the dropped term is not finite, so what remains, the \(F\) of step 3, is not itself the bound: the reduction yields the objective of maximum a posteriori inference, whose gradient in \(\phi\) is the limit of the bound's gradient in the centre of a Gaussian \(q\) whose width tends to zero.
+      6. **A hierarchy, and local plasticity for the variances** (§§4.2 and 5). Each level predicts the level below. In the vector form the weights between two levels are a matrix, each entry learned by its own product of an error and a state activity (Eq. 56), and the same matrix carries the prediction down and, transposed, the error up (Eqs. 53–54). The rules that learn the variances then contain a matrix inverse, which Bogacz removes by adding to each prediction-error node an interneuron, on the assumption that the error nodes settle much faster than the rest of the network (§§5.1, 6).
+    - Clarify the sign convention. The free energy of the variational literature is minimized and upper-bounds surprisal; Bogacz's \(F\) is the negative of that quantity and is maximized (his Eqs. 32–35). This paper follows his sign (nbtc 3, preamble item 4). nbtc 2 gives the two standard decompositions.
+    - Distinguish prediction error, surprisal, and variational free energy. Prediction error is a mismatch; surprisal is \(-\log p(u)\); free energy is an optimizable bound on surprisal.
+    - Note that the delta is a further approximation of Bogacz's, not a consequence of Gaussianity. A Laplace approximation can retain both a mode and a covariance (Friston et al., 2007).
+    - Note that Bogacz's model has no separate read-out stage: the activities of its state units are the represented quantities.
+    - State what the construction assumes to be Gaussian. The densities of the generative model are Gaussian: the prior over the hidden variable and the likelihood of the input. The posterior need not be Gaussian. A Gaussian log-density is quadratic in the difference between an activity and its prediction, so each term of the gradient is a difference that an error node computes by subtraction, and each update reads only its own afferents. Under another family Bogacz's displayed equations would have to be re-derived (nbtc 2 gives the detail).
+
+*The notebook.* Text cell 2 receives a new section, "Bogacz's construction in one dimension, step by
+step" (944 words): the ten steps with the section and equation numbers of Bogacz (2017), the two
+decompositions, and the five items on the Gaussian assumption, each in the words that the outline now
+has, with the mathematics in the notebook's notation. The text is kept in the session scratchpad
+(`nb_m1.md`).
+
+#### M2: §1.4.3 to nb appdx. D, a new §6
+
+*The paper.* §1.4.3 with footnote `linear` goes from 807 to 527 words, and the outline then has 23
+footnotes. The paper keeps the opening on Stalnaker, the statement that the two objects differ in kind,
+the map in two sentences, the bullet on grading with its three citations, the literature that joins the
+two objects, and the statement of the shared kernel in six sentences. The detail of the update, the
+construction of the two kernels, the case of a continuous space and the footnote leave the paper. The new
+text:
+
+    ### 1.4.3 The context set and the Bayesian prior
+
+    - Relate the context set to a Bayesian prior. The context set by which Stalnaker (1978/1999, p. 84) represents the common ground is not a priori. To check that a proposition \(x\) is presupposed, that is, that every world in the context set is an \(x\)-world, the identity of \(x\), its content, must be resolved against prior knowledge. That being said, that context must be resolved against some prior does not equate the context set with the Bayesian prior.
+      - A context set is a set of worlds, \(C\subseteq W\). A Bayesian prior is a probability measure \(P\) on (a \(\sigma\)-algebra over) \(W\). They are different kinds of object, so by definition neither is an instance of the other.
+      - The two objects are related by a many-to-one map. Every prior determines a set, the support of the prior, and a set determines only the family of priors that are supported on the set. On a finite \(W\), the update of a context set by intersection is the support of Bayesian conditioning (nb appdx. D §6).
+      - What the measure supplies beyond the set is grading. A context set ranks no world above another in it, so it cannot by itself supply the plausibility that Chierchia et al. (2012, p. 2327) appeal to where logical strength does not decide (§1.4.2). A probability measure is one way to supply a grading; an ordering of worlds that assigns no probabilities is another, as with Kratzer's (1981, pp. 47–48) ordering source or Spohn's (1988, p. 115) ordinal conditional functions. Ranking readings by plausibility needs, in addition, a rule that lifts a grading of worlds to a ranking of readings. The discussion therefore bears on the position of §1.4.2: plausibility needs more than a context set, though not necessarily a measure.
+      - The literature joins the two objects in two ways. RSA's literal listener, \(L_0(s\mid u)\propto[\![u]\!](s)\,P(s)\) (§1.2), is an intersection with a truth set followed by a measure (Goodman & Frank, 2016). Probabilistic treatments of context add probabilistic structure to the common ground: Yalcin (2012, pp. 131, 135–136) represents a conversational state by sets of probability spaces, where the elementary picture has a set of propositions.
+      - The context set and the Bayesian prior share the same kernel when the context set is the support of the prior. The kernel of a homomorphism is the part of the domain that the homomorphism sends to zero. The context set acts on propositions by restriction, and the propositions that the restriction sends to the empty set are the propositions incompatible with the context set. The propositions to which a probability measure assigns zero form the kernel of a homomorphism as well (Givant & Halmos, 2009, pp. 153, 178, 291–292). When the context set is the support of the prior, the two kernels coincide: the context set and the prior exclude the same propositions and differ only on the worlds that both admit, which the prior grades and the context set does not. The comparison is stated for a finite \(W\); nb appdx. D §6 gives the construction and the case of a continuous space.
+
+*The notebook.* Appendix D receives a new section, "6. A context set and a prior as kernels" (592 words),
+with five paragraphs: the two objects, the many-to-one map, update commuting with the map, one kernel,
+and the same in linear algebra. The text is the outline's own, in the notebook's notation, and is kept in
+the session scratchpad (`nb_m2.md`). The reference cell of the notebook needs entries for Givant and
+Halmos (2009) and Stalnaker (1999), which the section cites.
+
+*The saving.* M1 and M2 remove 518 words from the outline, where §22.15 had estimated about 1,000: the
+step on free energy and the bullet on grading stay whole, because the argument of the paper uses both.
+
+#### M5: not yet specified
+
+M5 (the algebra of §§5.1.1 and 5.1.2) is to be specified next. The user revised both subsections on
+2026-10-06, so the specification will keep every sentence that the user worded and move only the list of
+maps and the Boolean detail of the two reversals.
+
+*Open for the user.*
+- **Q206.** Whether M1 and M2 are applied as specified, in the paper and in the notebook.
+- **Q207.** Which course M3 takes, given that the repository carries no licence.
+- **Q208.** Whether the paper drops the margin of 0.0086 or the notebook prints the margin (M4).
+- **Q209.** Whether the two drafts of M6 are applied.
