@@ -14551,3 +14551,59 @@ substance.
   first type, with the caveat on the stimuli, and whether block F.15 of the notebook is to print the
   comparison.
 - **Q190** and **Q194** stand. **Q188** stays an open task.
+
+### 22.8 Two statements of §22.7 clarified; the reading of *full* and *empty* withdrawn (the user, 2026-10-06)
+
+> Can you say more about what you are trying to say here:
+> The first type asks that the two ends differ under the reflection alone. Neither placement supplies this difference; §5.3.2 supplies the difference through the assumption that θ_A rests at one and can only approach zero.
+> What do you mean by "neither placement supplies this difference", are you trying to say that 5.3.2 gave the wrong suppliance? Also, I don't fully understand how full and empty are relevant here, since both are maximum class and have their theta_A near 1. They don't even lie on identical scales since the order reverse. There does not seem to be a problem of (a)symmetry involved here.
+
+**Ruling (R2-215).** A clarification. One statement of the agent's reply is corrected and one claim of
+§22.7 is withdrawn. Nothing is specified for the outline.
+
+*"Neither placement supplies this difference" was wrong.* The record of §22.7 says "the second placement
+does not supply the difference"; the reply to the user said "neither placement", which is an error. The
+first placement of §5.2.5 does supply a difference between the two ends: one end carries a lexical cut
+and the other end carries \(\theta_A\), and §5.2.5 itself says that under the first placement "the
+reflection no longer leaves the architecture unchanged".
+
+*What the agent meant, and what the agent did not mean.* The agent did not mean that §5.3.2 is wrong. The
+point concerns which statement of Section 5 does the work under the second placement. Under the second
+placement an entry keeps both lexical cuts, and the two lexical cuts are mirror images of each other. If
+nothing further is said, \(\theta_A\) behaves near \(-\theta_L\) as \(\theta_A\) behaves near
+\(+\theta_L\); a maximum adjective with \(\theta_A\) at \(+\theta_L\) and a minimum antonym with
+\(\theta_A\) at \(-\theta_L\) are then exact flips of each other, and no asymmetry arises. §5.3.2 adds
+the further statement that \(\theta_A\) rests at one and can only approach zero. That statement, and not
+the placement, is what makes the two ends differ. §5.2.5 says of the second placement that "the asymmetry
+is not resolved"; the sentence holds of the placement taken alone and no longer holds once the statement
+of §5.3.2 is added. The agent's suggestion is therefore limited to a clause in §5.2.5 that points to
+§5.3.2, and to a clause in §5.3.2 that names the placement which §5.3.2 uses. §5.3.2 speaks of "the
+lexical cuts \(-\theta_L\) and \(+\theta_L\)", which is the second placement as the agent reads the two
+subsections.
+
+*The comparison of* full *with* empty*: withdrawn as evidence for the first type.* The agent treated
+fullness as one scale without a direction and compared the end at which the substance is absent with the
+end at which the substance is maximal. The outline defines zero and one in an adjective's own ordering,
+and §5.1.1 states that "which endpoint is zero needs the direction". In its own ordering each of the two
+adjectives is true at one, and the two orderings are reversed, so the comparison sets the one of *full*
+against the one of *empty* on two differently directed scales. The comparison does not set zero against
+one, and the comparison raises no question of symmetry between the two ends. The user's objection is
+correct. The claim of §22.7 that the pair "tests the symmetry of the two ends directly" is withdrawn,
+Q196 is withdrawn, and the present use of the pair in the outline, as a control for the reversal of
+orientation, stands.
+
+*What remains of the observation.* Among the maximum adjectives, the cuts of *full* lie at one less often
+(0.81 and 0.62 without the 23 participants) than the cuts of the other maximum adjectives (1.00 for
+*empty*; a mean of 1.00 under shapes and 0.86 under artefacts for the rest). This is a difference between
+items of one class. The agent proposes no use of the observation.
+
+*The evidence for the first type, as the evidence now stands.* Without the 23 participants, the cuts of
+the maximum class lie at one (mean modal share 1.00 under shapes and 0.86 under artefacts), and the cuts
+of the minimum class lie near zero less sharply (0.94 and 0.79). The minimum class's posterior also
+departs from the truth judgements of the minimum class, and the maximum class's does not. Every minimum
+adjective of the data has a maximum antonym on the same images, so the comparison of the two classes and
+the comparison of antonyms draw on the same responses, and the data cannot separate the two types.
+
+*Open for the user.* Q195 stands in a narrower form: whether the sentence of §5.1.3 that the departure of
+the posterior "does not require a broken symmetry" is to stand beside the first type. Q190 and Q194
+stand. Q196 is withdrawn. Q188 stays an open task.
