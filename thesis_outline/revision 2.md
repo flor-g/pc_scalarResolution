@@ -17333,3 +17333,47 @@ rendered p. 182 to an image in the session scratchpad to read the bars.
   bet on "knows exactly" was 93.0, 34.8 and 27.1 at 3, 2 and 1 letters looked at.
 - The five steps of §22.45 predict a bet near zero on 3 in every row. The bet on 3 is about 10 in the
   first row and about 35 to 38 in the other two rows.
+
+### 22.47 A declared ignorance may override the affirmability that the partitive gives (the user, 2026-10-07)
+
+> Our position is that when ignorance is declared explicitly, some listener may allow that declaration of ignorance to override the affirmability which the partitive gives. Given that affirmability is now blocked from the scale,  exhaustification is blocked for those listener, yielding non-exhaustive reading of the scale at n=3.
+
+**Ruling (R2-253).** The second half of Q250 is answered, and with it Q244. The position is recorded as a
+sixth step of the explanation of §22.45. Nothing is applied.
+
+*The sixth step, drafted.*
+
+> 6. *A declared ignorance.* Where ignorance is declared explicitly, as in "I have looked at 2 of the 3 letters", some listeners may allow the declaration to override the affirmability that the partitive gives. Affirmability is then blocked from the scale, and exhaustification is blocked with affirmability for those listeners (step 3). Those listeners read the scale of three atoms without exhaustification, so the state in which all three letters have checks remains.
+
+*How the result of §22.46 reads under the six steps.* The following is the agent's reading.
+- *Three letters looked at.* No ignorance is declared. The reading is exhaustive, and the mean bet on 3
+  is about 10.
+- *One letter and two letters looked at.* The listeners are a mixture. A listener who keeps the
+  affirmability reads scale A or scale B with exhaustification and bets on 1 and on 2. A listener who
+  allows the override reads scale A without exhaustification, and the description of the base rate
+  ("almost always") then favours 3. The mean bets of about 35 to 38 on 3, beside about 22 to 29 on 1,
+  are consistent with a mixture.
+- *What the means cannot show.* The position predicts two groups of listeners, with bets on 3 near zero
+  in one group and high in the other group. A mean cannot separate two groups from one group with
+  intermediate bets. The paper reports no individual bets. The prediction is a candidate for the study
+  proposed in §6.6.
+- *The number of atoms.* The non-exhaustive reading at three atoms follows from the override and not
+  from the number of atoms, and the exhaustive reading at three letters looked at is the entailed
+  reading. Neither reading bears on a least number of atoms at which implicature holds independent of
+  exhaustivity (§22.41).
+
+*Two points of wording that the sixth step raises.*
+- *The override and scale B.* The declaration concerns the three letters. The agent takes the override to
+  be available on scale A only, because on scale B every atom was looked at. The user's "the scale at
+  n=3" agrees; the agent asks for confirmation (Q251).
+- *"Blindly" in step 5.* Step 5 cites Chierchia et al. (2012, p. 2321) for blind application. In that
+  passage "blindly" means blind to what the context has established: the operator applies in "John has
+  an even number of children. More specifically, he has 3 children" and yields a contradiction. Step 6
+  says that an explicit declaration can block exhaustification for some listeners, which that passage
+  does not allow. The agent recommends that step 5 keep the user's sentence, in which exhaustification
+  is blind to the choice of scale, and that step 5 drop the citation of p. 2321; or that step 6 state
+  the difference from Chierchia et al. in one clause (Q252).
+
+**Questions for the user.**
+- **Q251.** Whether the override is available on scale A only.
+- **Q252.** Whether step 5 drops the citation of p. 2321, or step 6 states the difference.
