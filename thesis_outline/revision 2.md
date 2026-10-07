@@ -16717,3 +16717,74 @@ bullet on affirmability), §5.4, item 7 (what anchors the cut), and Draft B of �
 - **Q238.** Which course is taken on step 1: a default, or an entailment that is limited to the part
   named.
 - **Q239.** Whether the argument is to enter the paper, and at which of the places named above.
+
+### 22.36 The user's replies on "entails"; the premise between steps 2 and 3 clarified (the user, 2026-10-07)
+
+> Your objection on "entails":
+>
+> 1. this sentence is ambiguous between the coordinative structure [he ate [some of the apples, and maybe all of them] or the elliptical structure [he ate some of the apples, [and maybe {he ate} all of them]]. If given the former structure, then it is possible that affirmability can only be evaluated at predicate level (in fact I think it is unlikely that affirmability is evaluated below predicate), which would mean that asserting ignorance within argument preconcludes presence of ignorance before affirmability is evaluated.
+> 2. guess why "in fact" is mandatory here!
+> 3. the presupposed scale takes max{3,4}. This scale is affirmable even as its resolution is not.
+>
+> Your objection on the premise between the second and third steps:
+> Can you clarify why (or by whom) exhaustivity needs that all is not affirmed?
+
+**Ruling (R2-242).** The agent's objection to "entails" (§22.35) is withdrawn on the user's three
+replies, and Q238 is settled: step 1 states an entailment. The agent's remark on the premise between
+steps 2 and 3 is clarified and is withdrawn as an objection. Nothing is applied.
+
+*The three replies, and what each establishes.*
+1. *The level at which affirmability is evaluated.* "He ate SOME of the apples, and maybe all of them"
+   has two structures. In the coordinative structure the argument of the verb is the whole coordination
+   (*some of the apples, and maybe all of them*). Affirmability is evaluated at the level of the
+   predicate and not below. The ignorance that the coordination states is therefore part of the
+   argument before affirmability is evaluated, and the sentence is no case of a focused *some* that is
+   affirmed and then followed by ignorance.
+2. *"In fact".* The agent's reading of the reply: in "Some of the students passed; in fact all of the
+   students passed", *in fact* is mandatory because the first clause affirmed the exhaustive reading,
+   and the second clause revises content that was affirmed. The marker of the revision has the part that
+   *because* has in the denial of a presupposition (§22.35). The sentence is therefore evidence that the
+   first clause entails the exhaustive reading, and is not evidence that the reading can be cancelled
+   freely.
+3. *The scale and the resolution of the scale.* In Marty's sentence the speaker does not remember
+   whether John hired three lawyers or four. The presupposed scale takes the maximum of the two, four.
+   The scale is affirmable although the resolution of the scale is not. *Three of his lawyers* names a
+   proper part of that scale, and no inference to more than three lawyers arises, because the resolution
+   is open.
+
+*What the agent takes the position to be after the replies.* The statement is the agent's summary and is
+for the user to confirm.
+
+| Status of a content | What marks the content | Under negation | To withdraw the content |
+|---|---|---|---|
+| Affirmed by the utterance | Focus, or the partitive; the reading is exhaustive | Negation targets the content, and no connective is needed | A marker of revision is needed (*in fact*) |
+| Presupposed (in the prior) | The content was affirmed before the utterance | The content survives negation | A reason is needed (*because*) |
+| A posterior inference that is not affirmed | Neither focus nor the partitive | — | No marker is needed |
+
+*A test that follows, for the user's judgement.* If the table is right, the marker of revision is needed
+after a stressed or a partitive *some* and is not needed after the weak, unstressed *some*. The elliptical
+structure of the first reply is a case in point: on that structure the second clause revises an affirmed
+content, and "He ate SOME of the apples. Maybe he ate all of them" should be degraded without a marker
+such as *even* or *in fact*.
+
+*The premise between steps 2 and 3: why, and by whom.*
+- *By logic.* Absence of ignorance about *all* leaves two cases: *all* is affirmed, or *all* is excluded.
+  A speaker who knows that every apple was eaten is not ignorant. The step from absence of ignorance to
+  the exhaustive reading therefore needs the first case to be set aside.
+- *By whom.* The requirement is the agent's, and the requirement follows the form in which the
+  literature derives the implicature: a first inference that the speaker does not believe the
+  alternative with *all*, and the epistemic step that the speaker is opinionated (Sauerland, 2004,
+  pp. 383, 388; §1.1). The user's step 2 is the second of the two, and the agent asked where the first
+  comes from.
+- *Why the premise is no burden on the user's argument.* In the proposal of §5.2.3 the utterance *some*
+  has two valid interpretations: \([-\theta_L,\theta_A]\), with *all* excluded, and
+  \([-\theta_L,\theta_L]\), with *all* admitted and not affirmed, which footnote `ignorance` identifies
+  with the ignorance implicature. No interpretation of *some* affirms *all*. Absence of ignorance removes
+  the second interpretation, and the first remains. Inside the proposal the premise is therefore supplied
+  by the set of interpretations, and the remark of §22.35 is withdrawn as an objection.
+- *What remains of the remark.* The alternative enters the argument at the definition of the two
+  interpretations, which is where §5.2.3 already places it.
+
+*Open for the user.*
+- **Q240.** Whether the table states the user's position.
+- Q239 (whether and where the argument enters the paper) remains open, with Q228 and Q232 to Q237.
