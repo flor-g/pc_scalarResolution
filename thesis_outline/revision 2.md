@@ -16575,3 +16575,75 @@ would fail on other data (p. 150).
 - **Q233.** Whether the proposal of item 5 is to enter the paper, and where (§5.2.1 or §6.6), or to stay
   in the record.
 - **Q234.** Whether the first ground of Draft B is to be reworded in view of item 6.
+
+### 22.34 The two marked negations are of different kinds; stress and the exhaustive reading of the bare *some* (the user, 2026-10-07)
+
+> Note that the two marked negation that you introduced were not of the same kind. For the second, the word "because" is needed, otherwise the statement would be odd or confusing. This is not the case for the first. Also, it is not imperative that negation of some needs to be followed by a marked clarification. The interpretation is accessible even without the marked statement, and note that the exhaustive reading of "some" (when used without partitive) is only accessible when "some" receives stress; this requirement is independent of whether the statement is negated or not.
+
+**Ruling (R2-240).** The agent's caution of §22.33 (item 3) is withdrawn: the caution set two uses of
+negation side by side that are not of one kind. The user's three observations are recorded, with what
+the sources of `agent/literature/` say on each. Nothing is applied.
+
+*The three observations.*
+1. *The two negations differ.* A negation that targets a presupposition needs a clause that denies the
+   presupposition ("because there is no king of France"); without the clause the hearer keeps the
+   presupposition and the sentence is odd. A negation that targets the exhaustive reading of *some*
+   needs no such clause.
+2. *No continuation is required.* The reading of "It is not the case that he ate some apples" on which
+   he ate more is accessible without a clause of clarification.
+3. *Stress, not negation, is what the reading requires.* The exhaustive reading of the bare *some* is
+   accessible only when *some* receives stress, in an affirmative sentence and in a negated sentence
+   alike.
+
+*What the sources held say.*
+- Degen (2015, p. 24): *some* has a weak reading, often written *sm* because the word tends to be
+  unstressed, and a strong reading; it has been noted that strong determiners, and not weak ones, give
+  rise to scalar implicatures (Ladusaw, 1994, as reported). In Degen's data the strength of the
+  determiner predicts the strength of the implicature (p. 49), and strength is a continuum and not two
+  classes (p. 26). Strong uses without the partitive exist (*Some history books are pretty scary*,
+  p. 26).
+- Degen and Tanenhaus (2015, §1.5, note 3): contrastive stress on *some* forces the implicature.
+- Chierchia et al. (2012, p. 2305): the enriched reading of a scalar item under negation requires focal
+  stress on the scalar item or a strong contextual bias. The authors analyse the reading as an
+  exhaustivity operator below the negation, and report Horn's analysis as metalinguistic negation.
+- The sources therefore support the third observation in this form: the weak, unstressed *some* carries
+  no implicature, and stress on *some* brings the implicature. No source held states that stress is
+  necessary for every exhaustive reading of the bare *some*; Degen's strong uses are identified by a
+  paraphrase and not by stress. The claim of necessity is the user's.
+
+*What follows.*
+- *The diagnostic.* With the third observation, the markedness of "he did not eat SOME apples" is the
+  markedness of the exhaustive reading and not of the negation. Negation then takes the exhaustive
+  reading in its scope as negation takes any content, which is the analysis of Chierchia et al. (2012)
+  and not Horn's. The user's diagnostic stands as the user stated it: an implicature can be the target
+  of negation, and a presupposition cannot be the target without an explicit denial.
+- *The agent's proposal of §22.33, item 5, is weakened.* The proposal said that the expectation of a
+  partition yields the implicature wherever the context leaves the fact open. By the third observation
+  the bare *some* yields the implicature only under stress, so an open fact is not sufficient.
+  Something in the observed utterance (stress, or the partitive) brings the inference about.
+- *The trigger is a property of the utterance that was observed.* Stress and the partitive are features
+  of the observed utterance and not of an utterance that was not made. The observation therefore agrees
+  with the thesis that the implicature does not require a competition within the trial among utterances
+  that were not observed.
+- *A question for the architecture.* The architecture has one entry for *some* and represents neither
+  stress nor the partitive. H1 of §4.1 states that the settled belief under *some* lies outside the cell
+  of *all*. By the third observation that outcome is the correct outcome for the stressed *some* and
+  for *some of the*, and is not the correct outcome for the unstressed *some*. The paper does not at
+  present say which *some* the entry \(\chi_{\textit{some}}\) stands for (Q235).
+- *A possible place in the proposal.* §5.2.3 states that *some* has two valid interpretations,
+  \([-\theta_L,\theta_A]\) with *all* excluded and \([-\theta_L,\theta_L]\) with *all* admitted, and
+  that what anchors the cut within a trial is not derived (§5.4, item 7). Stress, or the partitive, is a
+  candidate for what places the cut below \(+\theta_L\). This remark is the agent's and is not
+  demonstrated (Q236).
+- *The experiments.* The three experiments of §22.30 presented written sentences, which carry no stress,
+  and used the partitive. The study that Draft B proposes would need spoken sentences in which the
+  stress on *some* is controlled.
+
+*Open for the user.*
+- **Q235.** Whether the paper is to state which *some* the entry \(\chi_{\textit{some}}\) stands for, and
+  where (§3.2 or §4.1.1).
+- **Q236.** Whether the remark on stress as a candidate for what places the cut is to enter §5.2.3 or
+  §5.4, or to stay in the record.
+- **Q237.** Whether Draft B is to state the third observation as the author's judgement, beside the
+  judgement on the number of atoms, and to name the control of stress in the proposed study.
+- Q228, Q232, Q233 and Q234 remain open, with the drafts of §§22.28 to 22.33.
