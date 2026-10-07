@@ -15776,3 +15776,76 @@ written under the present standard in rounds LC and MR, and the pass finds nothi
 
 *What remains of round EP.* The language pass of Sections 4 to 6; the word-allocation table (EP-13); the
 open task on content (Q188). The outline and the notebook are not pushed.
+
+### 22.23 Sections 2 and 3 applied; Sections 4 to 6 drafted (the user, 2026-10-07)
+
+> approved.
+
+**Ruling (R2-229).** The 78 edits of §22.22 (`lp_s2.py`, `lp_s3.py`) are applied as drafted (outline
+30d9945). `lp_tool.py check` passed before the write, and the pointer check finds 91 headings, every
+section pointer resolving, and 23 footnotes, each defined once and used once.
+
+*Drafted, not applied.* The remaining sections are specified in five files of
+`agent/audits/2026-10-06-language-pass/`, each with a rendered table.
+
+| File | Scope | Edits | Words, was | Words, now |
+|---|---|---:|---:|---:|
+| `lp_s4a.py` (`lp_s4a.md`) | The opening of §4, §4.1, footnote `qmass` | 49 | 1,137 | 1,403 |
+| `lp_s4b.py` (`lp_s4b.md`) | §4.2 | 74 | 1,585 | 1,945 |
+| `lp_s5a.py` (`lp_s5a.md`) | §§5.0 to 5.2 | 59 | 1,281 | 1,506 |
+| `lp_s5b.py` (`lp_s5b.md`) | §§5.3 and 5.4, with the footnotes of §5 | 36 | 764 | 893 |
+| `lp_s6.py` (`lp_s6.md`) | §6, with the footnotes of §6 | 43 | 687 | 824 |
+
+The edits are numbered LP4-01 to LP4-123, LP5-01 to LP5-95 and LP6-01 to LP6-43. `lp_tool.py check`
+confirms that each of the 261 passages occurs exactly once in the outline and that no two passages
+overlap. Of the 261 edits, 186 replace a reference word by the noun, 68 complete an elliptical
+construction, 4 concern register and 3 replace "this section", "what follows" or "here" by a section
+reference. The 261 edits add 1,117 words (5,454 words become 6,571).
+
+*What the pass leaves alone in these sections.* The statements of the four conjectures in §5.0 and
+§5.3; the bullet "Zero and one" of §5.1.1; the bullets "Which differences count" and "Two types of
+asymmetry" of §5.1.3; the passages of §5.2.4 on locality, written in round LC. A scan of the text as the
+text would stand after the 261 edits finds no sentence of §§4 to 6 that opens with a bare "It", "They",
+"This" or "These" as a reference word: each remaining opening is a demonstrative with a noun ("This
+coincidence", "These counts") or an expletive "It" ("It is not derived why").
+
+*Edits that do more than restate a sentence.*
+- **LP4-11 (§4.1.1).** The bullet "Justification." becomes "The name is justified on three grounds",
+  with "First", "Second" and "Third" in place of a sentence that opened with "And".
+- **LP4-13 to LP4-16 (§4.1.1).** The four items that describe the base world priors were noun phrases
+  and become sentences.
+- **LP4-42 (§4.1.5).** "The band is reached by manipulating an unelicited lexical parameter (i.e.
+  \(\Lambda\), lexical strength). Hence, the legality of this manipulation is and only is a consequence of
+  the architecture's override stipulation." No earlier sentence defines "the band". The draft reads "the
+  band" as the region of the plane in which the criteria hold, and writes "The manipulation is legitimate
+  only as a consequence of the override stipulation of the architecture" (Q218).
+- **LP4-56 (§4.2.1).** "In the architecture these are the two entries" is read as "the two standards
+  correspond to the two entries".
+- **LP4-96 (§4.2.3).** "The bottom one, which holds 0.019 and 0.015, the region \(\{\zeta\le-\theta_L\}\)
+  excludes" is read as "the bottom cell, which holds 0.019 and 0.015 and is the excluded region
+  \(\{\zeta\le-\theta_L\}\)".
+- **LP5-45 (§5.2.6).** The label "*Every entry on the scale?*" becomes "*Membership.*", in line with the
+  labels "*Cardinality.*", "*Selection.*" and "*Motivation.*" of the same list.
+- **LP5-63 (§5.3.2).** The third sentence of Conjecture II receives a verb ("and its maximum antonym has
+  the form of *some*"). The first two sentences, which state the conjecture, are unchanged.
+- **LP5-75 to LP5-77, LP5-83 (§§5.3.3, 5.3.4).** The labels "What it denies", "What it follows", "What it
+  does not depend on" and "What remains to be derived for it" name the conjecture.
+- **LP6-04 (§6.1).** "The suspect is the elicited prior" becomes "The candidate cause is the elicited
+  prior".
+- **LP6-07 (§6.1).** "It rests on one contrast between two conditions" becomes "The attribution rests on
+  one contrast between two conditions".
+- **LP6-17 (§6.3).** "Cost-inference is bounded with it" becomes "cost-inference is bounded accordingly".
+- **LP6-35 (§6.6).** "In the one configuration where it was measured" becomes "in the one configuration
+  in which the onset of the criteria was measured".
+
+*The effect of the whole pass on length.* The edits applied so far add 564 words (39,999 words become
+40,563 by the count of `wc`, which includes the reference list). With the 261 edits of this subsection
+the pass adds 1,681 words in all. The estimate of §22.21 (between 1,000 and 1,500 words) was too low.
+
+*Open for the user.*
+- **Q218.** LP4-42: whether "the band" of §4.1.5 means the region of the plane in which the criteria
+  hold, and whether "legitimate only as a consequence of the override stipulation" keeps the sense of
+  "is and only is a consequence".
+
+*What remains of round EP after these edits.* The word-allocation table (EP-13); the open task on content
+(Q188). The outline and the notebook are not pushed.
