@@ -15439,3 +15439,47 @@ maps and the Boolean detail of the two reversals.
 - **Q207.** Which course M3 takes, given that the repository carries no licence.
 - **Q208.** Whether the paper drops the margin of 0.0086 or the notebook prints the margin (M4).
 - **Q209.** Whether the two drafts of M6 are applied.
+
+### 22.17 M1, M2, M3, M6 and the drop of the margin applied; M5 withdrawn (the user, 2026-10-06)
+
+> Q206: approved. Q207: read at runtime. Q208: paper drops the margin. Q209: approved.
+
+> Leave M5 as it is in the paper as you recommended. No need to move into notebook if it saves only 100 words.
+
+**Ruling (R2-224).** Applied (notebook 3c274f8; outline 5dcb30f).
+- **Q206 (M1 and M2).** The outline takes the texts of §22.16 for §2.2 and §1.4.3. Text cell 2 of the
+  notebook has the new section "Bogacz's construction in one dimension, step by step", and Appendix D has
+  the new section "6. A context set and a prior as kernels". The reference cell of the notebook gains
+  Givant and Halmos (2009). The outline has 23 footnotes, footnote `linear` having moved with M2, and the
+  three pointers to steps of §2.2 are renumbered.
+- **Q207 (M3).** The comparison of the two elicited priors is block F.16 of Code Cell F, reported in a
+  new §12 of Appendix F. The block reads the two files from the authors' repository at commit 827ba46
+  when the cell runs. Nothing is vendored. Without a connection the block prints "NOT RUN" and returns.
+  The agent placed the block in Code Cell F because that cell is the notebook's one cell that reads data.
+  §4.1.1 of the outline points to the block, and the note on the reference entry Degen (2019) records
+  that the repository carries no licence. The reference cell gains Degen (2019) and Degen et al. (2015).
+  Decision B18 records the block.
+- **Q208 (M4).** §4.1.7 no longer gives the margin. *Was:* "its mode lies one node inside the cell, by a
+  margin of 0.0086 in \(\varphi_S^\ast\)." *Now:* "the mode of that cell lies one node inside the cell of
+  *all* (nb appdx. A, where Code Cell A lists the cell at each half-width and node count)."
+- **Q209 (M6).** The two drafts of §22.16 are applied in the preamble of Text cell 3.
+- **M5** is withdrawn at the agent's recommendation, which the user accepted: the move would save about
+  100 words and would separate definitions ("dual isomorphism", "homeomorphism", "which endpoint is zero
+  needs the direction") from §§5.1.3 and 5.1.4, which use the definitions. §§5.1.1 and 5.1.2 stay in the
+  paper as they are.
+
+*The run.* The run was made on a scratch copy from the repository root: RUNNER OK, 0 error outputs, 8
+figures, 941 s. The markdown cells changed are 0, 2, 4, 20, 22 and 26, and the one code cell changed is
+Code Cell F. Every other code cell prints what the cell printed before, apart from wall-clock lines. Code
+Cell F prints the former 468 lines unchanged and 11 new lines. Block F.16 reached the repository, and the
+figures of the block equal the figures of audit `2026-09-30-degen-priors` and of §4.1.1 (expected counts
+10.21 and 10.07; medians of the all-state 0.352 and 0.189; 35 and 16 items above one half). The table of
+contents of the notebook has 96 links for 96 anchors.
+
+*The count.* By the count that includes the metadata and excludes the reference list, the outline holds
+36,525 words. Since the edit pass began at 36,550 words, groups A to C and the asymmetry drafts added 831
+words and group D with the moves removed 856.
+
+*What remains of round EP.* A third stage of drops (§§6.2 and 6.5); the language of group E on the text
+that remains; the word-allocation table (EP-13); and the open task on content (Q188). The outline and the
+notebook are not pushed.
