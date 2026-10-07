@@ -6,16 +6,16 @@ This document consolidates `background_sections.md` and `sections_3-6.md`. It in
 
 | Part | Outline now | Share | Target |
 |---|---:|---:|---:|
-| Section 0. Introduction | 830 words | 2.5% | 490 words |
-| Section 1. Scalar resolution and the limits of the existing division | 7,225 words | 21.4% | 4,270 words |
-| Section 2. Predictive coding under the free-energy principle | 3,516 words | 10.4% | 2,080 words |
-| Section 3. Proposed architecture | 4,844 words | 14.3% | 2,860 words |
-| Section 4. Evaluation | 7,999 words | 23.6% | 4,730 words |
-| Section 5. Conjectures regarding an additional level | 6,114 words | 18.1% | 3,610 words |
-| Section 6. Discussion and conclusion | 3,308 words | 9.8% | 1,960 words |
-| **Total** | **33,836 words** | **100%** | **20,000 words** |
+| §0. Introduction | 1,742 words | 4.6% | 920 words |
+| §1. Scalar resolution and the limits of the existing division | 7,010 words | 18.4% | 3,680 words |
+| §2. Predictive coding under the free-energy principle | 3,673 words | 9.6% | 1,930 words |
+| §3. Proposed architecture | 5,394 words | 14.2% | 2,830 words |
+| §4. Evaluation | 8,986 words | 23.6% | 4,720 words |
+| §5. Conjectures regarding an additional level | 7,926 words | 20.8% | 4,160 words |
+| §6. Discussion and conclusion | 3,345 words | 8.8% | 1,760 words |
+| **Total** | **38,076 words** | **100%** | **20,000 words** |
 
-*Outline metadata, not part of the paper. Re-derived on 2026-10-02 (`revision 2.md` §18.4; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; it is 59 per cent of the outline's present length.*
+*Outline metadata, not part of the paper. Re-derived on 2026-10-07 (`revision 2.md` §22.25; the method is that of §§17.54–17.55). "Outline now" counts this outline's own words per section, with headings and footnotes and without the reference list. "Target" applies each section's share to a total of 20,000 words, the working aim for the paper's length; the total of the targets is 53 per cent of the outline's present length.*
 
 ---
 
