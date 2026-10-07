@@ -16788,3 +16788,56 @@ such as *even* or *in fact*.
 *Open for the user.*
 - **Q240.** Whether the table states the user's position.
 - Q239 (whether and where the argument enters the paper) remains open, with Q228 and Q232 to Q237.
+
+### 22.37 The direction between exhaustivity and the affirmability of the negated alternative (the user, 2026-10-07)
+
+> You have misunderstood the relation between all's affirmability and exhaustivity. It is not that the latter requires the absence of the former, but that the affirmability of neg(all) is a consequence of exhaustivity. If you look back at Chierchia, he argues the same thing.
+
+**Ruling (R2-243).** The agent's account of the "premise between steps 2 and 3" (§§22.35 and 22.36) had
+the direction reversed and is withdrawn in full, including the bullet "*By logic*" of §22.36. Nothing is
+applied.
+
+*The relation, stated correctly.* Exhaustivity does not require that *all* be not affirmed.
+Exhaustivity yields the negation of *all*, and the negation of *all* is then affirmable because the
+negation is part of what was affirmed. The user's chain runs: focus or the partitive; affirmability;
+exhaustivity; the negation of *all* affirmed.
+
+*Where the agent's error came from.* The agent reasoned in the order of the Gricean derivation, in which
+a first inference (the speaker does not believe *all*) comes before the strengthened reading. In that
+order the non-affirmation of *all* looks like a premise.
+
+*Chierchia et al. (2012), re-read.*
+- The operator conjoins a sentence with the negations of the alternatives that the sentence does not
+  entail (their (15), p. 2304). The negation of the alternative is an output of the operator and not a
+  condition on the operator.
+- With the operator in logical form, the scalar implicatures of a sentence are logical entailments of
+  the sentence (p. 2304).
+- Two placements of the operator are distinguished (p. 2300). With the operator outside the speaker's
+  belief (their (5)), the result is that the speaker does not believe the alternative, which is the weak
+  inference and leaves the alternative open. With the operator inside the speaker's belief (their (6)),
+  the speaker believes the sentence and the negation of the alternative: by the utterance the speaker is
+  committed to the negation of the alternative.
+- The step from the first placement to the second, the epistemic step, does not follow from the maxims
+  and logic and has to be stipulated on the Gricean account (pp. 2300, 2304).
+- Where the alternatives are active, the alternatives are factored into the meaning by the operator
+  obligatorily; where the alternatives are not active, no implicature arises (p. 2304).
+
+*How the user's argument and the chapter correspond.* The correspondence is the agent's reading.
+- The user's affirmed, exhaustive content corresponds to the placement (6): the exhaustified content is
+  what is affirmed, and the negation of *all* follows as a consequence.
+- The user's posterior inference that is not affirmed corresponds to the placement (5): *all* is left
+  open.
+- The user's step 1 adds what the chapter leaves open: focus or the partitive is what makes the content
+  affirmed and the alternatives active. The chapter states that the definition of the operator encodes
+  no direct relation to focus marking (p. 2304).
+- The paper needs no operator for the speaker's belief: on the position of footnote `ignorance`, the
+  difference between the two placements is the difference between a belief that excludes *all* and a
+  belief that admits *all* without affirming *all*.
+
+*What the outline already holds.* §1.1 reports that grammatical accounts derive the strong inference by
+exhaustification and not by reasoning about the speaker (Chierchia et al., 2012, pp. 2297, 2300), and
+§1.4.1, item 1, reports the definition of the operator. The user's argument therefore agrees with the
+grammatical account on this point, and a statement of the argument in the paper can point to §§1.1 and
+1.4.1.
+
+*Open.* Q239 and Q240, with Q228 and Q232 to Q237.
