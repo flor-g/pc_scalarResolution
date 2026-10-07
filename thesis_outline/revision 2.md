@@ -17433,3 +17433,28 @@ recommendation to drop the citation is withdrawn.
 > 6. *A declared ignorance.* Where ignorance is declared explicitly, as in "I have looked at 2 of the 3 letters", some listeners may allow the declaration to override the affirmability that the partitive gives. The override concerns scale A: on scale B every atom was looked at. Affirmability is then blocked from the scale, and exhaustification is blocked with affirmability for those listeners (step 3). Those listeners read the scale of three atoms without exhaustification. Without exhaustification a preference for three letters over two letters or one letter is not guaranteed; the implemented architecture, which has no exhaustification, predicts that preference at three atoms (§4.1.7).
 
 The pointer to §4.1.7 in step 6 needs the table of open task EP-T2 to be printed by the notebook.
+
+### 22.49 The passage on the experiment with the letters is kept outside the paper (the user, 2026-10-07)
+
+> This whole passage on the numbers experiment should go into a separate md. We don't want it to go into the paper because we don't have any space left. No pointer is needed. The argument is worked through and is ready to be presented when objection is raised. So just save it in the folder.
+
+**Ruling (R2-255).** The passage on Experiment 1 of Goodman and Stuhlmüller (2013), which is the six
+steps of §§22.45 to 22.48 with the result of §22.46, does not enter the paper, and the paper carries no
+pointer to the passage. The passage is saved as `thesis_outline/reply_goodman_stuhlmuller_2013.md`. The
+outline is unchanged.
+
+*What the file holds.* The objection; the experiment and the result; the reply in six steps in the
+wording of §§22.45, 22.47 and 22.48; how the result reads under the six steps; three points that a reader
+may raise next (one representation; the passage on blind application and the distinction between a
+declaration of existence and a declaration of property; what the implemented architecture predicts at
+three atoms); one remark on what the published means cannot decide, marked as the agent's; the sources
+with pages.
+
+*What the ruling changes among the planned additions of §22.40.*
+- The fourth consequence of §22.40, on the conditions of partial access, is not stated in the paper. Q244
+  is closed.
+- The six steps were never one of the nine additions, so the count of additions stays at nine. The draft
+  of §6.6 (addition 7) still names the result of the same experiment with all three letters looked at,
+  beside Degen and Goodman (2014). That draft is not changed by this ruling and still awaits the user's
+  word, with the other drafts.
+- The sentence that §22.44 drafted for §5.2.3 on the letters is withdrawn with the passage.
