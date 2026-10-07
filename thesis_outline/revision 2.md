@@ -16955,3 +16955,84 @@ bullet for §1.3.2 stand as drafted in §22.38.
   affirmed, that is, where ignorance is absent" states the user's notion.
 - **Q242.** Whether the placement and the drafts of §22.38, with the bullet above, are approved.
 - Q228 and Q232 to Q237 remain open, with Drafts A and B.
+
+### 22.40 An overview of what this round would add; the partitive studies read through affirmability (the user, 2026-10-07)
+
+> Good. Now can you give me an overview of what are we planning add this round?
+> Remember that this point on affirmability relates back to the question of how we should interpret the experimental results of studies that used the partitive.
+
+**Ruling (R2-246).** Q243 is settled by "Good": the sentence that defines the affirmability of an
+opposition states the user's notion. The overview below gathers every addition drafted since §22.27.
+Nothing is applied, and the overview gives no word to apply.
+
+*The additions, by place.*
+
+| No. | Place | What is added | Drafted in | Depends on |
+|---|---|---|---|---|
+| 1 | §0, thesis statement, last sentence | The implicature result is conditional on the number of atoms, given stated boundary conditions (§4.1.2) | §22.33 | Addition 4, to which the sentence points |
+| 2 | §1.1, a new bullet | The form of *some*: the weak and the strong reading, stress, the partitive, Barker against Marty on the proper part, focal stress under negation | §22.38 | — |
+| 3 | §1.3.2, a new bullet | The utterance of Degen et al. (2015) is the partitive *Some of the marbles sank*; the finding of §1.3.1 is a finding about *some of the* | §22.38 | Addition 2 |
+| 4 | §4.1.7, a new bullet with a table | The least number of atoms at which H1 holds, by lexical strength, base world prior and half-width; what the architecture does below that number | §22.28 | Open task EP-T2: no cell of the notebook prints the table yet |
+| 5 | §5.2.3, two new bullets | Affirmability selects between the two interpretations of *some*; affirmed, presupposed and inferred content | §§22.38, 22.39 | Addition 2 |
+| 6 | §§3.3, 5.1.4, 5.2.6 and 5.4 (item 7) | Pointers to additions 4 and 5 | §§22.28, 22.38 | Additions 4 and 5 |
+| 7 | §6.6, a new bullet | The prediction of a least number of atoms; the author's judgements; what the literature reports; the position of the paper | §§22.28, 22.29, 22.31 | Additions 4 and 5; to be consolidated (below) |
+| 8 | §6.7, item 3, two sentences | The stipulated number of atoms and the failure below the least number, given stated boundary conditions | §22.33 | Addition 4; Q232 |
+| 9 | Reference list | Barker (1998), Marty (2019), Degen (2015), Degen and Goodman (2014) | §§22.28, 22.31 | — |
+
+The additions hold about 1,350 words. Open tasks that are not additions to the paper: EP-T1 (the
+candidate cuts of §22.26) and EP-T2 (the notebook block and the run).
+
+*How the argument from affirmability reads the studies that used the partitive.* The three studies
+(Degen et al., 2015; Goodman & Stuhlmüller, 2013; Degen & Goodman, 2014) presented *some of the*. On the
+argument of addition 5, the partitive entails that the content is affirmed, and an affirmed *some* takes
+the exhaustive interpretation by entailment. The reading has four consequences, each the agent's
+statement of what follows and each for the user to confirm.
+1. *What the studies measured.* The studies measured an exhaustive reading that the utterance entails.
+   The studies did not measure a posterior inference from a *some* that is not affirmed.
+2. *Degen et al. (2015) and §1.3.1.* A low posterior probability of the all-state under a prior that
+   favours the all-state is what an entailment predicts: an affirmed content is not given up to the prior
+   without a revision. The finding therefore shows that an affirmed content holds against the prior, and
+   does not show that an implicature is insensitive to the prior. The first stipulated commitment of
+   §3.1 cites the evidence of §1.3; the commitment would rest on that evidence as evidence about *some of
+   the*.
+3. *The experiments at three and at four objects, and addition 7.* An entailed exhaustive reading is
+   expected at any number of atoms. The reports of an exhaustive reading at three objects and at four
+   therefore do not bear on a least number of atoms, which concerns a reading that the utterance does
+   not entail. The position part of Draft B would state this in place of the three grounds for reserve
+   of §22.29.
+4. *The two conditions of Goodman and Stuhlmüller (2013).* With a speaker who had looked at every object,
+   the participants drew the exhaustive reading; with a speaker who had looked at one object or two, the
+   participants did not (p. 179). The pattern agrees with the statement that affirmability is the
+   absence of ignorance. In the second condition the sentence is still a partitive, and the exhaustive
+   reading is absent, so the condition is a case of a partitive whose content is not affirmed. The
+   speaker's ignorance is stated in a separate sentence before the partitive ("I have looked at 2 of the
+   3 letters"). The argument has to say how a statement of ignorance in an earlier sentence bears on the
+   entailment of the partitive (Q244).
+
+*A question that the reading raises for addition 7.* The present architecture represents neither focus
+nor the partitive, and the implicature of the present architecture is graded and depends on the number
+of atoms, the lexical strength and the base world prior. One reading is that the present architecture
+models the posterior inference that is not affirmed, and that the affirmed, entailed reading belongs to
+the proposal of §5.2.3. On that reading the least number of atoms is a property of the inference that
+is not affirmed. The user's judgement that the exhaustive reading is unstable below six atoms was given
+for *Some marbles sank*, and the user also holds that the exhaustive reading of the bare *some* is
+accessible only under stress. The two statements fit the reading only if the judgement on the number of
+atoms concerns one of the two cases and not the other (Q245).
+
+*What is open before the additions can be applied.*
+- **Q242.** The placement and the drafts of additions 2, 3, 5 and 6.
+- **Q228, Q234, Q237.** Draft B: "is desirable" or "may be desirable"; the wording of the first ground
+  (*all* and a domain of two); whether the judgement on stress is stated.
+- **Q232.** Whether §6.7 may drop the sentence on \(Z=7\).
+- **Q235.** Which *some* the entry \(\chi_{\textit{some}}\) stands for, and where the paper says so.
+- **Q233, Q236.** Superseded by addition 5 if addition 5 is approved.
+- **Q244.** How a statement of ignorance in an earlier sentence bears on the entailment of the partitive
+  (the second condition of Goodman and Stuhlmüller).
+- **Q245.** Whether the judgement on the number of atoms concerns the stressed *some* or the unstressed
+  *some*.
+- **The works on *Maximize Presupposition*.** Percus (2006), Sauerland (2008) and Heim (1991) are unread,
+  and the statement of Draft B about *all* and *both* still carries **[verify]**. The agent recommends
+  that the statement be removed, or be replaced by Marty's general statement of the principle (2019,
+  p. 154), unless the user supplies the works.
+- **Addition 4 and EP-T2.** The paper may point only to a printed table (decision C6). Addition 4, and
+  with it additions 1, 7 and 8, cannot be applied with a pointer to the notebook before the block exists.
