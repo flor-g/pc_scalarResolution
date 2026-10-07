@@ -15724,3 +15724,55 @@ between 1,000 and 1,500 words.
 
 *What remains of round EP.* The language pass of Sections 2 to 6; the word-allocation table (EP-13); the
 open task on content (Q188). The outline and the notebook are not pushed.
+
+### 22.22 Sections 0 and 1 applied; "§" throughout; Sections 2 and 3 drafted (the user, 2026-10-06)
+
+> Q215: yes, change to "this paper proposes"
+> Q216: stick to composition guide and use § throughout. I type 'section'  in this chat just because the symbol is hard to type on keyboard.
+> Q217: I din't write this sentence, so judge as you see fit.
+> All others and Q214 approved.
+
+**Ruling (R2-228).** Applied (outline 5154caf).
+- **The 120 edits of §22.21** (`lp_s0.py`, `lp_s1.py`, `lp_sg.py`) are applied as drafted.
+- **Q214.** The standard for reference words stated in §22.21 is approved and governs the rest of the
+  pass.
+- **Q215.** The thesis statement opens "This paper proposes" (LPC-01).
+- **Q216.** Every reference to a section uses "§", as Entry 9 of the composition guide asks. Twelve
+  references change (LPC-02 to LPC-13): the seven of the roadmap ("**§§1 and 2** give the background. §1
+  sets out"; "only the four to which §5 is dedicated"), two of §1.0, one of §3.4, one of §3.7 and one of
+  the note at the reference list. The table of word allocation is outline metadata, and the heading of
+  §1.9 is a heading; neither is a reference, and neither changes. The pairs are in `lp_sc.py`
+  (`lp_sc.md`). The agent's recommendation to keep "Section N" for a whole numbered section is withdrawn.
+- **Q217.** The agent keeps the reading of LP0-14: "Two findings go beyond the present architecture".
+  The sentence that precedes says that every claim of the thesis holds of the present architecture, and
+  the two findings are what the proposal of §5 is built to address.
+
+*Checks after the application.* `lp_tool.py check` passed before each write. The pointer check finds 91
+headings, every section pointer resolving, and 23 footnotes, each defined once and used once.
+
+*Drafted, not applied.*
+
+| File | Scope | Edits | Words, was | Words, now |
+|---|---|---:|---:|---:|
+| `lp_s2.py` (`lp_s2.md`) | Section 2 | 30 | 421 | 487 |
+| `lp_s3.py` (`lp_s3.md`) | Section 3, with the footnotes of the section | 48 | 1,007 | 1,206 |
+
+Of the 78 edits, 64 replace a reference word by the noun and 14 complete an elliptical construction.
+The 78 edits add 265 words. §§2.3.1 to 2.3.3, §3.7 and the passages of §§3.1 and 3.4 on locality were
+written under the present standard in rounds LC and MR, and the pass finds nothing to change in them.
+
+*Edits of Sections 2 and 3 that do more than restate a sentence.*
+- **LP2-17.** "Which is what question 2 asks" becomes "which is the subject of question 2 (§0)", so that
+  the reference carries a pointer (Entry 9).
+- **LP3-16.** The sentence that names the override stipulation is divided in two, so that "hereafter"
+  attaches to the stipulation and not to the commitment of §3.1.
+- **LP3-19.** "Not this prior" becomes "does not enter this Gaussian". The object is the generative
+  model's prior at the situation level, and the new wording avoids a second bare "prior" in a sentence
+  about \(\ell_0\).
+- **LP3-30.** The two stipulated properties of the exposure ensemble are introduced by "First" and
+  "Second", in place of a sentence that opened with "And".
+- **LP3-43.** In footnote `gauss`, "(see above)" becomes "(§3.2)", and "its prior need not be" becomes
+  "the base world prior need not be Gaussian".
+
+*What remains of round EP.* The language pass of Sections 4 to 6; the word-allocation table (EP-13); the
+open task on content (Q188). The outline and the notebook are not pushed.
