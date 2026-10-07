@@ -17377,3 +17377,59 @@ sixth step of the explanation of §22.45. Nothing is applied.
 **Questions for the user.**
 - **Q251.** Whether the override is available on scale A only.
 - **Q252.** Whether step 5 drops the citation of p. 2321, or step 6 states the difference.
+
+### 22.48 Scale B and the response format; what a listener without exhaustification favours; declarations of existence and of property (the user, 2026-10-07)
+
+> yes, on scale B every atom was looked at and n = 2. However, if the experiment had explicitly given the participant 3 choices rather than a slider, then it would be unlikely that anyone would choose scale B.
+> Also, when exhaustification is blocked, it is not immediately guaranteed that the participant would favor 3 over 2 or 1. With that said, our implemented model without exhaustification does predict that 3 would be favoured over 2 or 1. 
+>
+> Q252: This is not comparable with the numbers and check example. A comparable example is that: "I know John has even numbers of children. Three children are boys. " Declaration of existence needs to be treated separately from declaration of property.
+
+**Ruling (R2-254).** Q251 is settled: the override is available on scale A only, because on scale B every
+atom was looked at and the scale has two atoms. Q252 is settled: the agent's objection is withdrawn, and
+step 5 keeps the citation. Nothing is applied.
+
+*The response format of the experiment (a fact that the user's first point needs).* Goodman and
+Stuhlmüller (2013, p. 178) asked "Now how many of the 3 letters do you think have checks inside?", and
+"Participants were instructed to divide '$100' among the options"; "there were four options (0–3 of the
+objects have the property)". The experiment therefore gave explicit options that name the three letters.
+The paper does not say by what control a participant entered a bet. By the user's reasoning, few
+participants, if any, would have chosen scale B in this experiment. Step 2 keeps both readings as
+accessible in the author's judgement and would add the fact about the options.
+
+*What a listener without exhaustification favours.*
+
+| Place | Was | Now |
+|---|---|---|
+| §22.47, the reading of the result | A listener who allows the override reads scale A without exhaustification, and the description of the base rate ("almost always") then favours 3. | Where exhaustification is blocked, a preference for 3 over 2 or 1 is not guaranteed. The implemented architecture, which has no exhaustification, predicts that preference at three atoms. |
+
+- *The check of the statement about the implemented architecture* (`agent/audits/2026-10-07-atoms-threshold/output.txt`).
+  At three atoms, \(\Lambda=512\) and \(Z=6\), the settled belief under *some* has its mode inside the
+  cell of *all* under each of the five base world priors. Under N(0,1) the mode is at \(s=0.979\), the
+  cell of *all* begins at \(s=0.833\), and the mass on the cell is 1.0000. The statement holds at the
+  settings of §4.1.4 and at \(\Lambda=128\). The statement does not hold at every lexical strength: at
+  \(\Lambda=32\) the mode is outside the cell under N(0,1) and under Beta(1,3).
+- *A consequence that the agent notes.* The audit described the behaviour below the least number of
+  atoms as the place where the implicature criterion fails. On the user's statement the same behaviour is
+  the prediction of the implemented architecture for a listener for whom exhaustification is blocked.
+  The observed means at one and two letters looked at (bets on 3 of about 38 and 35, beside 32 and 43 on
+  2) do not show a decided preference for 3, and the agent does not claim the means as support.
+
+*Q252: why the passage of Chierchia et al. is not comparable.* The following is the agent's reading. In
+the passage (2012, p. 2321), "John has an even number of children. More specifically, he has 3 children",
+both sentences declare how many children exist, and blind exhaustification of the numeral contradicts the
+first declaration. In the user's example, "I know John has even numbers of children. Three children are
+boys.", the first sentence declares existence and the second sentence declares a property; exhaustified,
+the second sentence says that exactly three children are boys, and no contradiction arises. The letters
+case is of the second kind: "I have looked at 2 of the 3 letters" does not declare the property that
+"Some of the letters have checks inside" declares. A declaration of existence is treated separately from
+a declaration of property. The passage therefore does not bear against step 6, and the agent's
+recommendation to drop the citation is withdrawn.
+
+*Steps 2 and 6, redrafted where the rulings change them.*
+
+> 2. *Two scales.* […] Scale A has three atoms, and scale B has two atoms. The experiment does not record which scale each participant chose. The options of the response name the three letters (p. 178), which makes the choice of scale B unlikely in the experiment.
+>
+> 6. *A declared ignorance.* Where ignorance is declared explicitly, as in "I have looked at 2 of the 3 letters", some listeners may allow the declaration to override the affirmability that the partitive gives. The override concerns scale A: on scale B every atom was looked at. Affirmability is then blocked from the scale, and exhaustification is blocked with affirmability for those listeners (step 3). Those listeners read the scale of three atoms without exhaustification. Without exhaustification a preference for three letters over two letters or one letter is not guaranteed; the implemented architecture, which has no exhaustification, predicts that preference at three atoms (§4.1.7).
+
+The pointer to §4.1.7 in step 6 needs the table of open task EP-T2 to be printed by the notebook.
