@@ -132,7 +132,7 @@ EDITS = [
      r"the mode conjunction keeps the right arm of the V, which the position criteria set, and loses the left arm (nbtc 6)."),
     ("LP4-42", "§4.1.5", "R",
      r"- The band is reached by manipulating an unelicited lexical parameter (i.e. \(\Lambda\), lexical strength). Hence, the legality of this manipulation is and only is a consequence of the architecture's override stipulation (§3.2).",
-     r"- The region of the plane in which the criteria hold is reached by manipulating a lexical parameter that is not elicited, the lexical strength \(\Lambda\). The manipulation is legitimate only as a consequence of the override stipulation of the architecture (§3.2)."),
+     r"- The region of the plane in which the criteria hold is reached by manipulating a lexical parameter that is not elicited, the lexical strength \(\Lambda\). The manipulation is and only is legitimate as a consequence of the override stipulation of the architecture (§3.2)."),
     # ---- 4.1.6
     ("LP4-43", "§4.1.6", "E",
      r"and the mass conjunction at \(|\theta_u|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses both values in one update, and all three hold from there to \(\theta_u^\ast\)",

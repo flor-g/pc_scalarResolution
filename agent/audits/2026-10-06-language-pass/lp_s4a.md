@@ -1,6 +1,6 @@
 # Language pass: specification `s4a`
 
-49 edits. Words: 1137 in the passages as they stand, 1403 as proposed.
+49 edits. Words: 1137 in the passages as they stand, 1405 as proposed.
 
 | No. | Place | Kind | Was | Now |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@
 | LP4-39 | §4.1.5 | elliptical construction | and the settled mode lies outside it in 9 of those; the mode shift criterion holds in all 9. Over the whole grid the mode position criterion holds in 59 cells, the mode conjunction in 13 and the mass conjunction in 33. | and the settled mode lies outside the cell of *all* in 9 of those 66 cells; the mode shift criterion holds in all 9. Over the whole grid the mode position criterion holds in 59 cells, the mode conjunction holds in 13 cells and the mass conjunction holds in 33 cells. |
 | LP4-40 | §4.1.5 | elliptical construction | the mode conjunction in 37, 13, 0, 0 and 0, and the mass conjunction in 68, 33, 0, 0 and 0 (nb appdx. A). | the mode conjunction holds in 37, 13, 0, 0 and 0 cells, and the mass conjunction holds in 68, 33, 0, 0 and 0 cells (nb appdx. A). |
 | LP4-41 | §4.1.5 | reference word | the mode conjunction keeps its right arm, set by the position criteria, and loses its left (nbtc 6). | the mode conjunction keeps the right arm of the V, which the position criteria set, and loses the left arm (nbtc 6). |
-| LP4-42 | §4.1.5 | register | - The band is reached by manipulating an unelicited lexical parameter (i.e. \(\Lambda\), lexical strength). Hence, the legality of this manipulation is and only is a consequence of the architecture's override stipulation (§3.2). | - The region of the plane in which the criteria hold is reached by manipulating a lexical parameter that is not elicited, the lexical strength \(\Lambda\). The manipulation is legitimate only as a consequence of the override stipulation of the architecture (§3.2). |
+| LP4-42 | §4.1.5 | register | - The band is reached by manipulating an unelicited lexical parameter (i.e. \(\Lambda\), lexical strength). Hence, the legality of this manipulation is and only is a consequence of the architecture's override stipulation (§3.2). | - The region of the plane in which the criteria hold is reached by manipulating a lexical parameter that is not elicited, the lexical strength \(\Lambda\). The manipulation is and only is legitimate as a consequence of the override stipulation of the architecture (§3.2). |
 | LP4-43 | §4.1.6 | elliptical construction | and the mass conjunction at \(\|\theta_u\|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses both values in one update, and all three hold from there to \(\theta_u^\ast\) | and the mass conjunction first holds at \(\|\theta_u\|=2.126\), where \(\lambda_{\max}(H)=6.5\) and the required timescale separation is 26. The slow rule crosses both values in one update, and the mode position criterion and the two conjunctions hold from those values to \(\theta_u^\ast\) |
 | LP4-44 | §4.1.6 | reference word | satisfy the mode conjunction and the mass conjunction there, with a required separation of 4,823 | satisfy the mode conjunction and the mass conjunction at that value, with a required separation of 4,823 |
 | LP4-45 | §4.1.6 | reference word | An inference there would require approximately | An inference at the asymptotic value would require approximately |

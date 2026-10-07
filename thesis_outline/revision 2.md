@@ -15849,3 +15849,19 @@ the pass adds 1,681 words in all. The estimate of §22.21 (between 1,000 and 1,5
 
 *What remains of round EP after these edits.* The word-allocation table (EP-13); the open task on content
 (Q188). The outline and the notebook are not pushed.
+
+### 22.24 The wording of LP4-42; the reading of "the band" confirmed (the user, 2026-10-07)
+
+> Q218: "the manipulation is and only is legitimate as a consequence ...". Reading of band is confirmed.
+
+**Ruling (R2-230).**
+- "The band" of §4.1.5 is the region of the plane in which the criteria hold.
+- LP4-42 takes the user's wording for the second sentence. The edit now reads: "The region of the plane
+  in which the criteria hold is reached by manipulating a lexical parameter that is not elicited, the
+  lexical strength \(\Lambda\). The manipulation is and only is legitimate as a consequence of the
+  override stipulation of the architecture (§3.2)." `lp_s4a.py` and `lp_s4a.md` hold the new pair, and
+  `lp_tool.py check` passes for the five specifications (261 passages).
+- With this wording `lp_s4a.py` replaces 1,137 words by 1,405, and the 261 edits add 1,119 words.
+
+*Not applied.* The user's message rules on Q218 and does not give the word to apply the 261 edits of
+§22.23. The edits of §§4 to 6 therefore remain drafted and await that word.
