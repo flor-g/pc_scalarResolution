@@ -16406,3 +16406,78 @@ paper*", the first ground would read:
 *Still open.* Q225 (the two saved copies of Goodman & Stuhlmüller, 2013, and Degen & Goodman, 2014; the
 works on *Maximize Presupposition*, which keep their mark), Q226 (the notebook block and the run), Q227
 (the number of atoms in the thesis statement and in §6.7), Q228 (the wording "desirable").
+
+### 22.32 Three rulings; Marty's argument against Barker; the thesis statement and §6.7 drafted (the user, 2026-10-07)
+
+> Q225: approved.
+> Q226: leave this as open task for now.
+> Q227: name the atoms but leave the half width. Give a pointer to the subsection on boundary. Add the qualifier "given stated boundary conditions (pointer)".
+> Can you give me an overview of Marty's argument against Barker?
+
+**Ruling (R2-238).**
+- **Q225.** The two copies are placed in `agent/literature/` as `Goodman&Stuhlmuller_2013.pdf` and
+  `Degen&Goodman_2014.pdf`. The folder is ignored by git (`.gitignore`, line 5), so the files stay
+  untracked. The statements of §22.28 about the two works were checked against these files.
+- **Q226.** The notebook block `atoms_threshold_report` and the run are open task **EP-T2**. Until the
+  block exists, the table of the least number of atoms is held by the audit alone, and Draft A cannot
+  point to a printed table (decision C6).
+- **Q227.** The thesis statement and item 3 of §6.7 are to name the number of atoms, keep the half-width,
+  point to the subsection that states the boundaries, and carry the qualifier "given stated boundary
+  conditions". The subsection is §4.1.2, which states that the lower boundary of the cell of *all* is
+  fixed by \(n\) through \(\theta_L\) and that the upper boundary is the half-width \(Z\). The drafts are
+  below. Nothing is applied.
+
+*The reading of Q227.* The agent reads "leave the half width" as "leave the mention of the half-width in
+place". On the other reading, the half-width would be removed from the sentence and covered by the
+pointer to §4.1.2 (Q231).
+
+*Drafts for Q227.*
+
+| Place | Was | Now |
+|---|---|---|
+| §0, thesis statement, last sentence | The implicature result is conditional on the stipulated grid half-width (§4.1.7). | The implicature result holds given stated boundary conditions (§4.1.2): the result is conditional on the stipulated grid half-width and on the number of atoms (§4.1.7). |
+| §6.7, item 3, second sentence | At the stipulated half-width \(Z=6\), wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all* (§4.1.7). | At the stipulated half-width \(Z=6\) and the stipulated number of atoms \(n=10\), wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all* (§4.1.7). |
+| §6.7, item 3, fourth sentence | The result is conditional on the truncation: from \(Z=7\) the result fails over most of the domain (§4.1.7). | The result holds given stated boundary conditions (§4.1.2): from \(Z=7\) the result fails over most of the domain, and at \(Z=6\) and \(\Lambda=512\) the result fails below a least number of atoms, which lies between 7 and 10 according to the base world prior (§4.1.7). |
+
+The second and third rows depend on Draft A of §22.28, which places the table in §4.1.7.
+
+*Marty's (2019) argument against Barker (1998).*
+- *The view opposed.* On Barker's analysis the partitive *of* encodes the irreflexive proper-part
+  relation. The proper-part inference is then an entailment, and one source explains two facts: the
+  inference itself, and the deviance of a cardinal partitive with the definite article (*the three of
+  the lawyers*) (Marty, 2019, pp. 146–147).
+- *First argument: the two facts do not pattern together (§3.1, pp. 148–149).* Pronominal partitives
+  (*three of them*) and measure partitives (*two hours of his spare time*) show the proper-part
+  inference and accept the definite article (*the three of them*). *All three of John's lawyers* is
+  natural and conveys that John has exactly three lawyers, where a proper-part meaning of *of* predicts
+  deviance or a persisting inference.
+- *Second argument: the inference is not asserted (§3.2.1, pp. 149–150).* The inference survives in a
+  question and in the antecedent of a conditional, can be challenged by "Hey, wait a minute" and not by
+  a plain denial, and escapes negation: *It is not the case that Sue talked to three of John's lawyers*
+  is judged infelicitous where John has exactly three lawyers, whereas an entailed proper part predicts
+  that the sentence is true there. The inference behaves as a presupposition.
+- *Third argument: the inference depends on what the speaker knows (§3.2.2, p. 151).* A speaker who
+  says that she cannot remember whether John hired three lawyers or four may go on with *three of his
+  lawyers* without oddness, and no proper-part inference arises. A proper-part meaning, asserted or
+  presupposed, predicts oddness.
+- *Fourth argument: the strength of the inference follows the competing sentence (pp. 151–152).* Under
+  a universal quantifier (*Every prisoner talked to three of his lawyers*), the sentence is acceptable
+  where some prisoners have exactly three lawyers, and the inference is the weaker one that not every
+  prisoner has exactly three. The inference is the negation of the presupposition of the competing
+  sentence with the definite (*his three lawyers*).
+- *Conclusion (pp. 152–156).* A partitive is felicitous as long as the size of the whole is not taken
+  for granted to equal the numeral. *Of* encodes the reflexive part-of relation, and the proper-part
+  inference is an implicated presupposition that arises by competition with the definite alternative
+  under *Maximize Presupposition*.
+
+*What the argument means for this paper.* The fact that the user observed (a partitive whose numeral
+equals the size of the set is odd) is a datum for both authors. The authors differ on the source, and
+Marty's source is competition with an alternative, as are the sources that the literature gives for the
+oddness of *all* with two and for the oddness of *some* with a small set. The addition to §1.3.2
+(§22.31) reports both authors and takes no side.
+
+*Open for the user.*
+- **Q231.** Whether "leave the half width" means that the mention of the half-width stays, as the drafts
+  assume.
+- The addition to §1.3.2 (§22.31), Draft A and Draft B (§§22.28, 22.29, 22.31) and Q228 await the user's
+  word. Open tasks of round EP: EP-T1 (the candidate cuts), EP-T2 (the notebook block and the run).
