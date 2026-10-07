@@ -16030,3 +16030,101 @@ matters outside the list decide whether the aim can be met:
 
 *What remains of round EP.* The content decisions (Q220, Q221). The outline and the notebook are not
 pushed.
+
+### 22.27 The list saved as an open task; the user's argument on the number of atoms, and what the notebook shows (the user, 2026-10-07)
+
+> save this list in open tasks. Before we start trimming, we want to add one thing first:
+> recall that our architecture predicts scalar implicature only when n>3. We want to justify somewhere that this prediction is desired. Here is my argument:
+>
+> 1. <some, all> presumes a scale over more than two atoms.
+> 2. for a scale with exactly three atoms, scalar implicature is unstable.
+>
+> To justify the first point, consider the sentence "John blinked all his eyes". This sentence is odd. That this sentence is odd can be understood as a consequence of contradiction between the presupposition per world knowledge that a person has only two eyes and the presupposition of scale cardinality > 2 that "all" carries.
+>
+> To justify the second point, we ask the reader to consider their own introspective judgment on the sentence "John threw three marbles into the water. Some marbles sank." Here we cannot attain a confident interpretation that less than three marbles sank.
+
+**Ruling (R2-233).**
+- **Open task EP-T1.** The list of §22.26 (candidates CC-B1 to CC-B11, CC-C1 to CC-C19, CC-D1 to CC-D6,
+  and the move of group E) is an open task of round EP. Q220 and Q221 remain open with the task. No
+  trimming starts before the matter of this subsection is settled.
+- **The addition is not drafted.** The premise that the architecture predicts scalar implicature only
+  when \(n>3\) is not what the notebook prints, and an audit run for this subsection does not find a
+  threshold at three atoms. The finding is set out below, and the decision on what the paper is to say
+  is the user's (Q222 to Q224).
+
+*What the notebook prints.* `granularity_report` of Code Cell A prints the four criteria at
+\(n\in\{2,3,4,5,10,15,20,50,100,201\}\), at \(\Lambda=8\) and \(\Lambda=512\), under four base world
+priors. At \(\Lambda=512\), the strength of §4.1.4, the mode position criterion fails at \(n=2\), 3, 4
+and 5 and holds from \(n=10\) under all four base world priors. The ladder has no rung between 5 and 10.
+At \(\Lambda=8\) the criterion holds at every \(n\) under three of the four base world priors; under
+\(\mathrm{Beta}(3,1)\) the criterion fails at \(n=2\) and 3 and holds from \(n=4\). This one row is the
+only place in the notebook at which the criterion changes between \(n=3\) and \(n=4\). The probe that
+first raised the question of the number of atoms measured \(\Lambda=8\) under one base world prior
+(`agent/decisions.md`, O10).
+
+*The audit.* `agent/audits/2026-10-07-atoms-threshold/atoms_threshold.py` loads Code Cell 1 unmodified
+and evaluates the closed form at every \(n\) from 2 to 12, at 15 and at 20 (output in `output.txt`).
+
+| Setting | \(\mathcal N(0,1)\) | \(\mathrm{Beta}(1,1)\) | \(\mathrm{Beta}(1,3)\) | \(\mathrm{Beta}(3,1)\) | \(\mathrm{Beta}(64,1)\) |
+|---|---:|---:|---:|---:|---:|
+| \(\Lambda=512\), \(Z=6\): least \(n\) at which the mode position criterion holds | 7 | 8 | 7 | 8 | 10 |
+| \(\Lambda=128\), \(Z=6\) | 5 | 7 | 5 | 7 | 15 (an entry does not hold) |
+| \(\Lambda=32\), \(Z=6\) | 3 | 5 | 2 | 6 | 20 (an entry does not hold) |
+| \(\Lambda=8\), \(Z=6\) | 2 | 2 | 2 | 4 | 20 (an entry does not hold) |
+| \(\Lambda=512\), \(Z=5\) | 5 | 6 | not run | not run | 7 |
+| \(\Lambda=512\), \(Z=7\) | 10 | 12 | not run | not run | 16 |
+| \(\Lambda=512\), \(Z=8\) | 15 | 18 | not run | not run | 23 |
+
+The rows at \(\Lambda=512\) and \(Z=6\) are identical at \(K=101\) and \(K=401\). At and above each least
+\(n\) the criterion holds at every \(n\) that the audit ran.
+
+*Four findings.*
+1. **The threshold is not at three atoms.** At the settings of the evaluation (\(\Lambda=512\), \(Z=6\))
+   the criterion first holds at \(n=7\) to \(n=10\), according to the base world prior. H1 of §4.1 is
+   stated at \(n=10\), which is the least \(n\) at which the criterion holds under all five base world
+   priors.
+2. **The threshold is not a constant of the architecture.** The threshold moves with the lexical
+   strength (from 7 at \(\Lambda=512\) to 2 at \(\Lambda=8\), under \(\mathcal N(0,1)\)), with the base
+   world prior, and with the grid half-width (5, 7, 10 and 15 at \(Z=5\), 6, 7 and 8). The dependence on
+   \(Z\) is the dependence that §4.1.7 already declares: a smaller \(n\) lowers \(\theta_L\) and widens
+   the cell of *all* in \(\zeta\), as a larger \(Z\) does.
+3. **Below the threshold the architecture does more than withhold the implicature.** Under the four
+   diffuse base world priors the literal listener's mode lies outside the cell of *all* at every \(n\),
+   and below the threshold the settlement moves the mode into the cell. At \(n=3\) and \(\Lambda=512\)
+   under \(\mathcal N(0,1)\), the settled mode lies at \(s=0.979\) and the normalized mass on the cell of
+   *all* is 1.0000. The architecture therefore predicts a confident all-reading of *some* at three
+   atoms, which is stronger than the instability of the user's second point.
+4. **The user's argument covers \(n\le3\) only.** At the settings of the evaluation the criterion also
+   fails at \(n=4\), 5 and 6. The argument offers no ground for those failures, and an implicature from
+   "John threw five marbles into the water. Some marbles sank" does not seem unstable in the way in
+   which the sentence with three marbles is.
+
+*On the two points of the argument.* Both observations are of a kind that the literature discusses. The
+agent states the following from memory, and no source for it is in `agent/literature/`, so nothing of it
+can be cited until a file is supplied.
+- *Point 1.* The oddness of *all* with a domain of two is discussed in the literature on *Maximize
+  Presupposition* and antipresuppositions (Heim, 1991; Percus, 2006; Sauerland, 2008) **[verify]**. The
+  account given there differs from the user's: *all* carries no presupposition of a cardinality above
+  two; *both* presupposes a cardinality of exactly two, and a speaker who uses *all* where *both* could
+  have been used is taken not to presuppose two. The inference is therefore derived by competition with
+  an alternative, *both*.
+- *Point 2.* Degen and Tanenhaus (2015), which the reference list already cites for the competition of
+  numerals with *some*, report on sets of small size **[verify: the file is not held]**. The explanation
+  offered there is again competition with alternatives, the number terms.
+- Both accounts explain the observations by competition among alternatives. The thesis of this paper is
+  that scalar implicature can arise without explicit within-trial competition among alternatives, so a
+  reader who knows these accounts may ask why the same facts are credited to the scale and not to the
+  alternatives. A justification of the kind that the user proposes would need a sentence on that point.
+
+*Open for the user.*
+- **Q222.** Whether the paper is to report the dependence of H1 on \(n\) as the audit finds the
+  dependence: H1 is stated at \(n=10\); at \(\Lambda=512\) and \(Z=6\) the criterion first holds at
+  \(n=7\) to 10; the threshold moves with \(\Lambda\), with the base world prior and with \(Z\). The
+  outline at present states the stipulation of \(n=10\) (§3.3) and does not state where the criterion
+  fails in \(n\).
+- **Q223.** Whether the user's argument is to be used for the part that the argument covers: that the
+  absence of the implicature at \(n=2\) and \(n=3\) is no defect. The paper would then also state that
+  the failures at \(n=4\) to 6 (to 9 under \(\mathrm{Beta}(64,1)\)) are not covered, and that below the
+  threshold the architecture places the mode inside the cell of *all*.
+- **Q224.** Whether the block of the notebook is to print every \(n\) from 2 to 12, so that the paper
+  can point to a printed threshold. At present the located thresholds are held only by the audit.
