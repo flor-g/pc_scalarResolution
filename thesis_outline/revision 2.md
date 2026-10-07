@@ -14950,3 +14950,174 @@ unchanged.
 
 *Open for the user.*
 - **Q202.** Whether the opening of the bullet takes the draft above.
+
+### 22.13 Group D, stage 1: the drops of Section 3 drafted (2026-10-06)
+
+*No new instruction.* The drafts follow Q187 as ruled in §22.2: the paper first drops what the notebook
+already holds, and each drop leaves a pointer to the notebook. Nothing is applied. The drafts are
+assembled by `ep_d1.py` in the session scratchpad as a dry run against the outline at b8f0dbe; the dry
+run keeps 24 footnotes and removes 275 words.
+
+**Ruling (R2-220).** Stage 1 is specified as follows and awaits the user's word.
+
+*What is dropped and what is kept.* Entry 10 of the composition guide keeps the ground of a stipulation
+in the paper. Stage 1 therefore drops derivations, case analyses and steps of proof, and keeps every
+stipulation with the ground of the stipulation. For each draft the agent read the passage of the notebook
+that holds the dropped detail; the passage is named after the draft.
+
+- **D1** (§3.2, the coordinate). *Was:* "- The coordinate on the scale is stipulated as well: this paper
+  carries it in log-odds, \(\zeta=\operatorname{logit}(s)\) (nbtc 3 §1, Eq. 1). Its unbounded range is
+  not required by the construction, and the grid truncates it at \(\pm Z\) in any case (see below). The
+  choice matters, since the grid is uniform in \(\zeta\), the mode is read over \(\zeta\), and the
+  lexical threshold acts in it. It is motivated by two properties of log-odds: translating by
+  \(\theta_L\) in \(\zeta\) multiplies the odds, so the threshold is a log-gain (nb appdx. A); and in
+  \(\zeta\) every Beta prior has its mode inside the scale, which the mode criteria need (§3.6). Logit is
+  a bijection only on \((0,1)\), so the open interval belongs to the coordinates and not to the scale."
+  *Now:* "- The coordinate on the scale is stipulated as well: this paper carries the scale in log-odds,
+  \(\zeta=\operatorname{logit}(s)\) (nbtc 3 §1, Eq. 1). The grid is uniform in \(\zeta\), the mode is
+  read over \(\zeta\), and the lexical threshold acts in \(\zeta\). Two properties of log-odds motivate
+  the stipulation: a translation by \(\theta_L\) in \(\zeta\) multiplies the odds, so the threshold is a
+  log-gain (nb appdx. A), and in \(\zeta\) every Beta prior has a mode inside the scale, which the mode
+  criteria need (§3.6). Logit is a bijection only on \((0,1)\), so the open interval belongs to the
+  coordinate and not to the scale. The range of \(\zeta\) is unbounded, and the grid truncates the range
+  at \(\pm Z\) (below)." *The notebook holds what is dropped:* nbtc 3 §1 states that the construction
+  does not require the unbounded range.
+- **D2** (§3.2, the field-valued situation level). *Was:* "- This paper stipulates that the situation
+  level carries a field: its units hold the log-weight of the world state at each grid node, and \(s\)
+  appears only as a unit's label. Three reasons motivate the stipulation (nbtc 3 §1). An entry is a
+  region of the scale: the single-unit alternative examined in nbtc 3 §1 takes the region in through a
+  step-shaped log-likelihood, which leaves \(\mathcal F\) non-concave, with two maxima wherever the
+  excluded region holds the base world prior's mode; other scalar encodings are not examined. The
+  evaluation's criteria are statements about where the belief lies on the scale, by its mode and by its
+  mass. And the utility level acts on the shape of the belief.[^field]" *Now:* "- This paper stipulates
+  that the situation level carries a field: the units of the level hold the log-weight of the world state
+  at each grid node, and \(s\) appears only as the label of a unit. Three reasons motivate the
+  stipulation (nbtc 3 §1): a single-unit encoding of an entry leaves \(\mathcal F\) non-concave, and
+  other scalar encodings are not examined; the criteria of the evaluation are statements about where the
+  belief lies on the scale; and the utility level acts on the shape of the belief.[^field]" *The notebook
+  holds what is dropped:* nbtc 3 §1 holds the single-unit alternative, with the step-shaped
+  log-likelihood and the two maxima.
+- **D3** (§3.2, the base world prior and its default). *Was:* "- The construction's Gaussian assumption
+  concerns the latent fields: the residuals of the three levels are Gaussian (nbtc 3 §5, Eq. 13). \(p_0\)
+  is a distribution over the world coordinate, not over any state variable, and it enters as the constant
+  of \(g_L\); the derivation therefore survives a non-Gaussian \(p_0\), and in the evaluation \(p_0\) is
+  not Gaussian (§4.1.4). One requirement remains: \(\ell_0\) must be finite at every grid node, so
+  \(p_0\) must be positive on the represented grid. Where no elicited \(p_0\) is supplied, the default is
+  \(\mathcal N(0,1)\) in \(\zeta\), a stipulation motivated by three properties: it is symmetric about
+  the scale's midpoint, so it favours neither end; it is unimodal; and it is positive at every node, so
+  \(\ell_0\) is finite on the grid (nbtc 3 §3, item 4). The construction's Gaussian assumption does not
+  motivate it, since that assumption concerns a different object.[^gauss][^neglight]" *Now:* "- \(p_0\)
+  is a distribution over the world coordinate, not over any state variable, and \(p_0\) enters as the
+  constant of \(g_L\). The derivation therefore holds for a non-Gaussian \(p_0\), and in the evaluation
+  \(p_0\) is not Gaussian (§4.1.4). One requirement remains: \(p_0\) must be positive on the represented
+  grid, so that \(\ell_0\) is finite at every node. Where no elicited \(p_0\) is supplied, the default is
+  \(\mathcal N(0,1)\) in \(\zeta\), a stipulation motivated by three properties: the default is symmetric
+  about the midpoint of the scale, unimodal, and positive at every node (nbtc 3 §3, item
+  4).[^gauss][^neglight]" *The notebook holds what is dropped:* the first bullet of §3.2 and footnote
+  gauss already state that the Gaussian assumption concerns the state variables; nbtc 3 §3, item 4 and §5
+  hold the rest.
+- **D4** (§3.3, the definition of θ_L (one sentence)). *Was:* "Given equally spaced counts \(s_k=k/n\)
+  and cells of nearest neighbours measured in \(s\), that property fixes the function uniquely: the cell
+  boundary lies half a cell from the endpoint, so \(\varsigma(-\theta_L)=1/(2n)\) and
+  \(\theta_L=\log(2n-1)\) (nb appdx. A, Eq. A5)." *Now:* "Given equally spaced counts, that property
+  fixes the function uniquely: \(\theta_L=\log(2n-1)\) (nb appdx. A, Eq. A5, where the derivation is
+  given)." *The notebook holds what is dropped:* nb appdx. A derives Eq. (A5) from the cell boundary at
+  half a cell from the endpoint.
+- **D5** (§3.3, the coupling condition). *Was:* "- The learning optimum this paper reports is established
+  for configurations whose coupling \(\langle\mu_u,\sum_yc_y\rangle\) is nonzero (nb appdx. B). This
+  implies \(\mu_u\neq0\), but is stronger: a nonzero \(\mu_u\) orthogonal to \(\sum_yc_y\) violates it,
+  and varying \(n\) or \(\ell_0\) alone can reach that case. Where the coupling vanishes, the flow from
+  \(\theta_u(0)=0\) does not move. \(\theta_u=0\) is then a maximum, a minimum or a point of a constant
+  objective, depending on the remaining coefficient (nb appdx. B). The restriction is stipulated, not
+  forced by the construction. Bogacz's learning rule remains defined at \(v_p=0\); what fails there is a
+  finite optimum of his linear example (cf. Bogacz, 2017, §2.5, Eq. 25; nb appdx. B). The value
+  \(\mu_u=\mathbf 1\) is stipulated.[^muu]" *Now:* "- The learning optimum that this paper reports is
+  established for configurations whose coupling \(\langle\mu_u,\sum_yc_y\rangle\) is nonzero. The
+  condition is stronger than \(\mu_u\neq0\), and nb appdx. B gives the cases in which the coupling
+  vanishes and what the flow does in each case. The restriction is stipulated, not forced by the
+  construction: Bogacz's learning rule remains defined at \(v_p=0\), and what fails there is a finite
+  optimum of his linear example (cf. Bogacz, 2017, §2.5, Eq. 25). The value \(\mu_u=\mathbf 1\) is
+  stipulated.[^muu]" *The notebook holds what is dropped:* nb appdx. B holds the orthogonal case, the
+  statement that the flow from zero does not move, and the three cases of the remaining coefficient.
+- **D6** (§3.4, the timescale bound). *Was:* "The critical-damping bound is a commitment of this
+  architecture, derived here and not Bogacz's. It tightens as \(\theta_u^2\) and makes every mode
+  non-oscillatory: a precondition of monotonic ascent under the implemented start, not a guarantee of it,
+  and not needed for convergence (nbtc 3, preamble item 7; §8.3).[^timescale] The learning rate is the
+  ratio \(\tau_\varphi/\tau_\theta\): the architecture carries no step size set apart from its ordering
+  of timescales (nbtc 3 §7)." *Now:* "The critical-damping bound is a commitment of this architecture and
+  is not Bogacz's (nbtc 3, preamble item 7; §8.3).[^timescale] The bound tightens as \(\theta_u^2\). The
+  bound is a precondition of monotonic ascent under the implemented start and is not needed for
+  convergence. The learning rate is the ratio \(\tau_\varphi/\tau_\theta\): the architecture carries no
+  step size apart from the ordering of timescales (nbtc 3 §7)." *The notebook holds what is dropped:*
+  nbtc 3 §8.3 derives the bound and shows that every mode is non-oscillatory.
+- **D7** (§3.4, four bullets on convergence merged into one). *Was:* "Keep four results distinct: the
+  state objective has a unique optimum; ascent follows when errors equal their residuals; the fast
+  subsystem converges at every admissible separation; and monotonic ascent under the implemented start is
+  measured rather than proved (nbtc 3 §§8.1–8.2). | At fixed \(\theta_u\), \(\mathcal F\) is strictly
+  concave in \((\varphi_S,\varphi_u)\) for every \(\Lambda\), basis \(B\), and utility dimension \(m\).
+  The closed forms therefore identify the global solution (nbtc 3 §§8.1, 8.4). This is a consequence of
+  the linear maps, the clamped lexical field and the finite variances (nbtc 3 §8.6). | At fixed
+  \(\theta_u\), the lexical field does not enter the Hessian, so convergence does not depend on the
+  entry's shape (nbtc 3 §8.1). Through learning it does: the entries fix each \(c_y\), hence
+  \(\theta_u^\ast\), and with it the conditioning and the timescales required (nb appdx. B, Eq. B2). |
+  The stiffness ratio grows as \(\theta_u^2\). Strict concavity guarantees the destination, but
+  conditioning determines the cost of reaching it (nbtc 3 §8.3)." *Now:* "At fixed \(\theta_u\),
+  \(\mathcal F\) is strictly concave in \((\varphi_S,\varphi_u)\) for every \(\Lambda\), basis \(B\) and
+  utility dimension \(m\), so the closed forms identify the global solution, and the fast subsystem
+  converges to that solution at every admissible separation of timescales (nbtc 3 §§8.1–8.4). Monotonic
+  ascent under the implemented start is measured and is not proved (nbtc 3 §8.2). The shape of an entry
+  does not affect convergence at fixed \(\theta_u\). The entries fix \(\theta_u^\ast\), and the stiffness
+  of the dynamics grows as \(\theta_u^2\): strict concavity guarantees the destination, and conditioning
+  determines the cost of reaching the destination (nbtc 3 §8.3; nb appdx. B, Eq. B2)." *The notebook
+  holds what is dropped:* nbtc 3 §§8.1 to 8.6 hold the four results, the Hessian and the ground in the
+  linear maps, the clamped field and the finite variances.
+- **D8** (§3.4, the relay (one sentence; footnote relay keeps the reason)). *Was:* "A relay that forms
+  \(B\varphi_u\) in \(K\) units, the repair modelled on Bogacz's §5, does not remove the departure: the
+  update becomes a sum over \(K\) relay synapses that no unit receives either, and the forward sum it
+  relocates was already local (nb appdx. B).[^relay]" *Now:* "A relay that forms \(B\varphi_u\) in \(K\)
+  units, the repair modelled on Bogacz's §5, does not remove the departure (nb appdx. B).[^relay]" *The
+  notebook holds what is dropped:* nb appdx. B, *Locality*, holds the account of the relay.
+- **D9** (§3.6, the delta read-out). *Was:* "- **Delta read-out.** Under the construction's delta
+  approximation, the posterior over field configurations is a point mass at \(x^\ast\) (nbtc 3 §4, item
+  5). Reading it out takes no operation of its own: it is the settled activity of the state units. It
+  differs from Bogacz's read-out in what that activity is. In his examples a state unit estimates the
+  world quantity, so the delta at its settled activity is the most likely value of that quantity (Bogacz,
+  2017, §§2.2 and 3). Here the state units carry log-weights over the world state, so the delta is at the
+  most likely *field*: it gives no value of \(s\) and no mass over a region of the scale, and a statement
+  about \(s\) has to be read off the field (nbtc 3 §1)." *Now:* "- **Delta read-out.** Under the
+  construction's delta approximation, the posterior over field configurations is a point mass at
+  \(x^\ast\) (nbtc 3 §4, item 5), and the read-out is the settled activity of the state units. In
+  Bogacz's examples a state unit estimates the world quantity, so the delta is at the most likely value
+  of that quantity (Bogacz, 2017, §§2.2 and 3). Here the state units carry log-weights over the world
+  state, so the delta is at the most likely *field*, and a statement about \(s\) has to be read off the
+  field (nbtc 3 §1)." *The notebook holds what is dropped:* nbtc 3 §1 and §4, item 5 hold the description
+  of the delta.
+- **D10** (§3.6, the mode). *Was:* "- One scalar can be read off the settled field without normalization:
+  the position of its **mode**, the node where \(\varphi_S^\ast\) is largest, that is, its global maximum
+  on the grid. Reading it requires a selection operation, an argmax over the grid, which is not local and
+  which the network does not implement. Where the field has a single local maximum, comparing neighbours
+  suffices. Under *some*, every configuration the audit covered has one (measured, not shown; nb appdx.
+  A), but a network comparing neighbours would still need lateral access it does not have (§6.5)." *Now:*
+  "- One scalar can be read off the settled field without normalization: the position of the **mode**,
+  the node at which \(\varphi_S^\ast\) is largest. Reading the mode requires a selection over the grid,
+  which is not local and which the network does not implement. Where the field has a single local
+  maximum, as in every configuration under *some* that the audit covered (nb appdx. A), a comparison of
+  neighbours suffices, but the comparison needs lateral access that the network does not have (§6.5)."
+  *The notebook holds what is dropped:* nb appdx. A holds the audit of local maxima.
+
+*What stage 1 leaves unchanged in Section 3.* The bullet on the two facts about the endpoints (§3.3)
+holds a hypothesis of this paper and is kept. The bullets on the placement of \(\ell_0\), on the exposure
+ensemble and on the departure at \(m=2\) state stipulations with grounds, or the departure itself, and
+are kept apart from the one sentence of D8. EP-27, the division of §3.2, is not taken up: §3.2 is now
+about 80 words shorter and still covers the same topics.
+
+*The size of the saving.* The passages of Section 3 named in §22.1 hold about 2,600 words, and stage 1
+removes 275. The grounds of the stipulations account for most of the rest, and the grounds stay in the
+paper. The larger savings of group D lie in Section 4, where a table can replace figures that are now
+given in prose (§§4.1.5, 4.2.2 to 4.2.6).
+
+*Open for the user.*
+- **Q203.** Whether stage 1 is applied.
+- **Q202** stands: the opening of the bullet "What a scale's identity can be".
+- **Next stages of group D:** Section 4 (§§4.1.1, 4.1.3, 4.1.5, 4.1.6, 4.2.1 to 4.2.6), then §2.2 and
+  Section 6, then the plan of what is to be moved into the notebook.
