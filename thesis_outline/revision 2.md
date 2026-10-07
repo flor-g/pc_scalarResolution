@@ -17036,3 +17036,27 @@ atoms concerns one of the two cases and not the other (Q245).
   p. 154), unless the user supplies the works.
 - **Addition 4 and EP-T2.** The paper may point only to a printed table (decision C6). Addition 4, and
   with it additions 1, 7 and 8, cannot be applied with a pointer to the notebook before the block exists.
+
+### 22.41 The third consequence of §22.40 in the user's wording (the user, 2026-10-07)
+
+> This: "An entailed exhaustive reading is expected at any number of atoms. Those reports therefore do not bear on a least number of atoms." needs to be instead "an entailed exhaustive reading is expected at any number of atoms above 1. Those reports therefore do not bear on a least number of atoms at which implicature holds independent of exhaustivity. "
+
+**Ruling (R2-247).** The third consequence of §22.40 takes the user's wording. Nothing is applied.
+
+| Place | Was | Now |
+|---|---|---|
+| §22.40, consequence 3; the position part of Draft B (addition 7) | An entailed exhaustive reading is expected at any number of atoms. The reports of an exhaustive reading at three objects and at four therefore do not bear on a least number of atoms, which concerns a reading that the utterance does not entail. | An entailed exhaustive reading is expected at any number of atoms above 1. Those reports therefore do not bear on a least number of atoms at which implicature holds independent of exhaustivity. |
+
+*Two things that the wording fixes.*
+- *The lower bound.* The entailment needs more than one atom: with one atom the part named cannot be a
+  proper part of the whole.
+- *What the least number of atoms is a least number of.* The least number of atoms of additions 4 and 7
+  is the number from which the implicature holds independent of exhaustivity. The agent takes the wording
+  to answer Q245 in part: the prediction of the present architecture, and the judgement that the reading
+  is unstable below six atoms, concern the implicature that the utterance does not entail, and the
+  entailed exhaustive reading of a focused or a partitive *some* is a separate matter. The user has not
+  stated this answer in so many words, so Q245 stays open until the user confirms.
+
+*What the wording asks of the other drafts.* Addition 4 (§4.1.7) and addition 7 (§6.6) speak of "the
+implicature" without the qualification. Each would say once that the implicature in question holds
+independent of exhaustivity, with a pointer to §5.2.3.
