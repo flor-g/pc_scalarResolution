@@ -14704,3 +14704,161 @@ The agent recommends the first course.
   types, and whether block F.15 of the notebook is to print the mirror comparison (spread and
   displacement) on which the rewriting would rest.
 - **Q199.** Whether EP-6 is applied together with groups B and C (Q194).
+
+### 22.10 The first course taken; the reading of zero and one made explicit; the cut-by-cut comparison in the notebook (the user, 2026-10-06)
+
+> good. This is much clearer now. Go with the first course. Also, given your previous confusion with the full and empty comparison, can you double check if my explanation to you is made clear in the current draft so that the reader would not face the same confusion as you did?
+> Q198: approved.
+
+**Ruling (R2-217).**
+- **Q197.** The first course is taken: the first type of asymmetry is stated on the truth judgements, as
+  a difference beyond the flip, and the sentence of §5.1.3 on the departure of the posterior is kept.
+- **Q198.** The rewriting of §5.1.3 and of §5.1.5 on the two types is drafted below and is not applied.
+  Block F.15 of the notebook now prints the comparison cut by cut, as part (g), and Appendix F §11
+  reports the comparison (notebook 66f7f15; decision B17 extended).
+- **The user's check.** The outline as it stands would let a reader make the agent's mistake. Three
+  passages are responsible, and drafts AS-1, AS-4, AS-5 and AS-7 address the three passages.
+
+*The three passages.*
+- §5.1.1 opens with "Zero and one are the two endpoints of a scale" and then says that an adjective and
+  its antonym "occupy the same scale". A reader takes one pair of absolute endpoints that both adjectives
+  share. That "which endpoint is zero needs the direction" is said only later, in the list of identities.
+  §1.7.1 already reports that, for Kennedy and McNally, a pair such as *tall* and *short* shares the
+  degrees and the dimension and differs in the ordering.
+- §5.1.1 defines zero as "the absence of the substance the scale measures", which reads as an absolute
+  end of the dimension and not as the bottom of one adjective's ordering.
+- §5.1.5 says that *full* and *empty* "are related by \(R\) alone", after §5.1.1 has said that \(R\)
+  exchanges zero and one. The two sentences together suggest that the pair compares zero with one.
+
+*The notebook (N5, applied).* Part (g) of block F.15 takes the antonym pairs of part (e) cut by cut. If a
+minimum adjective's truth region were the complement of the maximum antonym's truth region on the same
+images, a maximum cut at \(k\) would be a minimum cut at \(7-k\). The block prints, by image type and
+with and without the 23 participants, the mean total-variation distance between the two distributions,
+the mean share of cuts at the modal cut for each adjective, and the number of image sets whose two modal
+cuts differ. Without the 23 participants: distance 0.06 (shapes, eleven sets) and 0.35 (artefacts, twelve
+sets), against 0.15 and 0.48 with all participants; modal share 0.94 against 1.00 under shapes and 0.79
+against 0.86 under artefacts; modal cuts differ in none of eleven sets and in 3 of twelve. The run was
+made on a scratch copy: RUNNER OK, 0 error outputs, 8 figures, 945 s; the other code cells are unchanged
+apart from wall-clock lines; Code Cell F prints its former 449 lines unchanged and 19 new lines. The
+audit of §22.7 scored twelve shape sets, and the block scores the eleven sets of block F.12 (c), so the
+figure for shapes with all participants is 0.15 where the audit gave 0.14.
+
+#### The asymmetry drafts (AS-1 to AS-7), not applied
+
+The drafts are assembled by `ep_all.py` in the session scratchpad on top of groups B and C (§22.6) and of
+EP-6 (§22.9), as a dry run against the outline at cb2c8cf. In the dry run every section pointer resolves
+and 24 footnotes remain. AS-4 supersedes draft C9 of §22.6.
+
+- **AS-1** (§5.1.1, zero and one). *Was:* "**Zero and one.** Zero and one are the two endpoints of a
+  scale. An adjective and its antonym occupy the same scale, the same degrees along the same dimension,
+  and order it in opposite directions (Kennedy & McNally, 2005, p. 351). What makes the scale shared is
+  its identity, not the presence of both adjectives in one ensemble during inference. In its own
+  ordering, a minimum-class adjective is true above zero and a maximum-class adjective is true at one.
+  The reflection \(R\colon s\mapsto1-s\) exchanges the two, so an asymmetry between the two classes is an
+  asymmetry between zero and one. For a minimum adjective and its maximum antonym, the one's zero and the
+  other's one are the same degree, the absence of the substance the scale measures. Whether such a pair
+  partitions the scale is the subject of Conjecture III (§5.3.3)." *Now:* "**Zero and one.** Zero and one
+  are the two endpoints of a scale in the ordering of one adjective: zero is the bottom of the
+  adjective's own ordering, and one is the top. An adjective and its antonym share the degrees and the
+  dimension of a scale and order the degrees in opposite directions (Kennedy & McNally, 2005, p. 351).
+  The two adjectives therefore share the scale as a set of degrees and do not share an ordering: each
+  adjective has a zero and a one of its own, and the zero of one adjective is the one of the antonym.
+  What makes the set of degrees shared is the identity of the scale, not the presence of both adjectives
+  in one ensemble during inference. In its own ordering, a minimum-class adjective is true above zero and
+  a maximum-class adjective is true at one. The reflection \(R\colon s\mapsto1-s\) carries the ordering
+  of an adjective to the ordering of the antonym and exchanges zero with one. A difference between the
+  two classes is therefore an asymmetry between zero and one, once the differences that the flip itself
+  carries over are set aside (§§5.1.2–5.1.3). The comparison of zero with one is a comparison between a
+  minimum adjective and a maximum adjective. A pair of maximum adjectives with reversed orderings, such
+  as *full* and *empty*, does not make that comparison, because each of the two adjectives is true at the
+  one of its own ordering. For a minimum adjective and its maximum antonym, the zero of the minimum
+  adjective and the one of the maximum adjective are the same degree, the degree at which the substance
+  that the minimum adjective measures is absent. Whether such a pair partitions the scale is the subject
+  of Conjecture III (§5.3.3)."
+- **AS-2** (§5.1.3, "Which asymmetry" (the bullet and its two sub-bullets)). *Was:* "**Which asymmetry.**
+  §4.2 found two. | The minimum class's posterior departs from its own truth judgements, and the maximum
+  class's does not (§4.2.6). This asymmetry does not require a broken symmetry. The flip does not
+  preserve the size of a truth region: it sends a region of measure \(r\) to one of measure \(1-r\). A
+  maximum adjective keeps the endpoint's cell, and literal conditioning leaves nothing further to settle.
+  Its flip keeps everything but one cell. The architecture, whose flip is exact, produces the direction
+  of this asymmetry (§§4.2.4–4.2.5). | The truth regions of a maximum adjective and its minimum antonym
+  are not complementary: some images are judged neither (§4.2.6). A model symmetric under the flip cannot
+  produce this. It is the asymmetry the argument locates." *Now:* "**Which differences count.** A maximum
+  adjective and its minimum antonym are flips of each other, and the flip does not preserve the size of a
+  truth region: the flip sends a region of measure \(r\) to a region of measure \(1-r\). A model that is
+  symmetric under the flip therefore still predicts three differences between the two classes. The
+  judgements of the maximum class are categorical at one, and the judgements of the minimum class are
+  spread over the scale above zero. Literal conditioning on the endpoint's cell leaves nothing further to
+  settle, and literal conditioning on everything but one cell leaves a belief that the settlement can
+  still move. The posterior of the minimum class therefore departs from the truth judgements of the
+  minimum class, and the posterior of the maximum class does not (§4.2.6). None of the three differences
+  requires a broken symmetry, and the architecture, whose flip is exact, produces the direction of the
+  third (§§4.2.4–4.2.5). Only a difference beyond what the flip carries over is an asymmetry in the sense
+  of the argument. The test is a comparison cut by cut: under a model that is symmetric under the flip,
+  the cuts of a minimum adjective are the mirror image of the cuts of the maximum antonym on the same
+  images (§4.2.6). | **Two types of asymmetry.** Experiment 2 shows two differences beyond the flip. Both
+  differences remain when the 23 participants who mark only the top image are set aside (§4.2.6). |
+  *Between the two ends.* The cuts of the maximum class lie at one, and the cuts of the minimum class lie
+  near zero less sharply (§4.2.6). If zero and one were symmetric, the cuts would be equally sharp at the
+  two ends. | *Between antonyms.* Under artefacts the cuts of a minimum adjective are not the mirror
+  image of the cuts of the maximum antonym, and in some image sets the modal cut is displaced; under
+  shapes the two distributions nearly coincide (§4.2.6). An entry and the kernel of the entry are
+  complementary whatever the images show, so a relation that varies with the image type is not the kernel
+  relation. A model that is symmetric under the flip cannot produce this difference. | The two types rest
+  on the same responses, because every minimum adjective of the data has a maximum antonym on the same
+  images. The spread of the cuts speaks to the first type and the displacement of the modal cut to the
+  second, so the data separate the two types only in part."
+- **AS-3** (§5.1.5, how the candidates relate). *Was:* "**How the candidates relate.** Either suffices
+  for a gap between antonyms. The first places the gap at the boundary and gives it the width of the
+  resolution. The second gives it whatever width separates the cuts. Nothing prevents a model from having
+  both: two separate cuts are two open regions with a region of positive width between them. Whether the
+  two are essentially the same solution is left open (§5.3.2)." *Now:* "**How the candidates relate to
+  the two types.** The first candidate answers to the asymmetry between the two ends: if zero cannot be
+  affirmed, a cut approaches zero in a way that differs from the way in which a cut rests at one. The
+  second candidate answers to the asymmetry between antonyms: cuts that are fixed separately need not be
+  mirror images, and a cut that the quantities of the item place can vary with the image type. Either
+  candidate alone gives a pair that does not partition the scale. The first candidate places the gap at
+  the boundary and gives the gap the width of the resolution. The second candidate gives the gap whatever
+  width separates the cuts. Nothing prevents a model from having both: two separate cuts are two open
+  regions with a region of positive width between the two regions. Whether the two candidates are
+  essentially the same solution is left open (§5.3.2)."
+- **AS-4** (§5.1.5, what the data add (supersedes draft C9)). *Was:* "**What the data add.** The gap
+  comes from the minimum adjective, spans several positions and is wider under artefacts; under shapes
+  the gap comes almost wholly from 23 participants who mark only the top image (§4.2.6). Neither
+  candidate predicts the width of the gap. *Full* and *empty*, both maximum-standard, are related by
+  \(R\) alone, without negation, and lie near the contraries that the architecture predicts. Every
+  minimum adjective in the data has a maximum antonym on the same images, so the data cannot separate the
+  flip from the minimum standard (§4.2.6)." *Now:* "**What the data leave open.** Neither candidate
+  predicts the width of the gap, or the image sets in which the modal cut is displaced (§4.2.6). *Full*
+  and *empty*, both maximum-standard, reverse the ordering without a change of class: each of the two
+  adjectives is true at the one of its own ordering, so the pair does not compare zero with one (§5.1.1),
+  and the pair lies near the contraries that the architecture predicts (§4.2.6). Every minimum adjective
+  in the data has a maximum antonym on the same images, so the data cannot separate the flip from the
+  minimum standard (§4.2.6)."
+- **AS-6** (§4.2.6, new bullet after "Individual responses"). *Was:* "(new)" *Now:* "**Cut by cut.** If a
+  minimum adjective's truth region were the complement of the truth region of the maximum antonym on the
+  same images, a maximum cut at position \(k\) would be a minimum cut at position \(7-k\). Without the 23
+  participants, the mean total-variation distance between the minimum adjective's cuts and the maximum
+  adjective's cuts so mapped is 0.06 under shapes and 0.35 under artefacts, against 0.15 and 0.48 with
+  all participants. The mean share of cuts at the modal cut is 0.94 for the minimum adjectives against
+  1.00 for the maximum adjectives under shapes, and 0.79 against 0.86 under artefacts. The two modal cuts
+  differ in 3 of 12 image sets under artefacts and in none of 11 under shapes (nb appdx. F §11)."
+- **AS-5** (§4.2.6, the flip (what the pair of *full* and *empty* controls for)). *Was:* "*Full* and
+  *empty*, both maximum-standard, reverse orientation without changing class, and serve as a control."
+  *Now:* "*Full* and *empty*, both maximum-standard, reverse orientation without changing class. Each of
+  the two adjectives is true at the one of its own ordering, so the pair serves as a control for the
+  reversal of orientation and does not compare zero with one (§5.1.1)."
+- **AS-7** (§5.3.4, the criterion for zero). *Was:* "§5.1.1 takes zero to be the absence of the substance
+  the scale measures; what fixes the substance is not specified." *Now:* "§5.1.1 takes zero in the
+  ordering of an adjective and, for a minimum adjective, takes zero to be the degree at which the
+  substance that the adjective measures is absent; what fixes the substance is not specified."
+
+*Length.* Groups B and C remove 524 words. EP-6 and the asymmetry drafts add about 790 words, most of
+them in §5.1.1 and §5.1.3. The three sets together leave the outline 265 words longer than at cb2c8cf.
+
+*Open for the user.*
+- **Q200.** Whether the asymmetry drafts AS-1 to AS-7 are approved, in particular the sentence of AS-1 on
+  *full* and *empty* and the assignment of the two candidates to the two types in AS-3.
+- **Q194** and **Q199** stand: whether groups B and C and EP-6 are applied. The agent proposes to apply
+  the three sets together, because the asymmetry drafts are built on the other two.
+- **Q188** stays an open task.
