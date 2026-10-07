@@ -14469,3 +14469,85 @@ section pointer resolves, the outline keeps 24 footnotes, and the outline loses 
 *Open for the user.*
 - **Q194.** Whether groups B and C are applied as drafted, or with which exceptions.
 - **Q190** (the placement of \(\theta_A\)) is to be addressed separately. **Q188** stays an open task.
+
+### 22.7 Two types of asymmetry, checked against Experiment 2 (the user, 2026-10-06)
+
+> Before you apply B and C, let's get your question on asymmetry out of the way first. There are two types of asymmetry established here.
+> Firstly, the first type of asymmetry is not resolved by removing the 23 participants. The maximum-class and the minimum-class adjectives still have different shapes. If the two ends of the scale were symmetric, that wouldn't have been the case.
+> Secondly, my understanding is that, even after removing the 23 participants, the artefact type still show asymmetry for antonyms (second type). This also wouldn't have been the case if antonyms are strictly kernel of each other, since any strict definition should be blind to image type.
+
+**Ruling (R2-214).** An evaluation. Groups B and C are not applied. The two statements are checked
+against the individual responses of Experiment 2 by a new audit,
+`agent/audits/2026-10-06-asymmetry-types/` (class (e); the script reuses the data handling of the audit
+of 2026-10-04). Nothing is specified for the outline.
+
+*The second type (between antonyms): confirmed.* For each image set that carries a maximum and a minimum
+adjective, the audit compares the minimum adjective's cuts with the mirror image of the maximum
+adjective's cuts (a cut at \(k\) mirrors to \(7-k\)). If each adjective were the kernel of the other, the
+two distributions would coincide.
+- Without the 23 participants, the mean total-variation distance is 0.06 under shapes (0.14 with all
+  participants) and 0.35 under artefacts (0.48 with all participants).
+- Under artefacts the distance is carried by particular image sets: *bumpy* on the shoe (0.91; 73 per
+  cent of cuts at position 4), *spotted* on the pillow (0.86; every cut at position 3), *striped* on the
+  shirt (0.63), *striped* on the fish (0.41) and *curved* on the palm (0.40). Three sets are at or near
+  zero (squash 0.00, bent nail 0.06, curved bridge 0.06). The cut of a minimum adjective therefore varies
+  with the item, and the variation is not ordered by the mean of the elicited prior.
+- The antonym sums at positions 1 to 4 without the 23 participants are 0.98, 0.97, 0.96 and 0.94 under
+  shapes and 0.99, 0.97, 0.87 and 0.77 under artefacts, as F.15 reports (F.15 scores eleven shape sets,
+  the audit twelve).
+- The user's inference holds: the complementarity of a kernel pair is tested at one physical image at a
+  time, so the content of the images cannot by itself produce a departure from complementarity. A
+  relation that depends on the image type is not the kernel relation.
+- Two sets (ladybug, chips) depart in the other direction: some images are accepted for both adjectives
+  by different participants. The departure is therefore a failure to partition, which is the wording of
+  Conjecture III, and not only a gap.
+
+*The first type (between the classes, that is, between the two ends): the evidence, in three parts.*
+- *Sharpness of the cuts.* Without the 23 participants, the mean share of cuts at the modal position is
+  1.00 (shapes) and 0.86 (artefacts) for the maximum adjectives other than *full* and *empty*, and 0.94
+  and 0.79 for the minimum adjectives. For the paired adjectives this difference is the same measurement
+  as the second type: a minimum adjective's cuts are the mirror of the antonym's cuts exactly when the
+  pair is complementary.
+- *The posterior against the truth judgements.* Without the 23 participants the minimum class's posterior
+  lies \(+0.29\) (shapes) and \(+0.88\) (artefacts) above the empirical literal listener, and the maximum
+  class's lies \(-0.08\) below under both image types (§4.2.6). §5.1.3 presently says that this asymmetry
+  "does not require a broken symmetry", because the flip does not preserve the size of a truth region and
+  the architecture, whose flip is exact, produces the direction. The user's statement that the difference
+  would not arise if the two ends were symmetric does not agree with that sentence of §5.1.3.
+- *Full against empty.* The two adjectives are both maximum-standard and are related by the reflection
+  alone, with no negation and no kernel, so the pair tests the symmetry of the two ends directly. Every
+  cut of *empty* lies at the endpoint image (1.00 under shapes and under artefacts, with or without the
+  23 participants). The cuts of *full* lie at the endpoint image in 0.81 of responses under shapes and
+  0.62 under artefacts without the 23 participants (0.84 and 0.71 with all participants); the remaining
+  cuts lie one position below. The two ends of the scale of fullness are therefore not judged
+  symmetrically, and the 23 participants do not produce the difference. The outline presently reads the
+  pair as a control that lies "near the contraries the architecture predicts" and mentions the sum at
+  position 4 (0.18 and 0.34) as an exception; that sum comes wholly from *full*.
+
+*Caveats.* *Full* and *empty* are tested on four image sets. The outline states that on the absolute
+scales one extreme image is exactly degree zero and that the other extreme "is not evidently the end of a
+closed scale" (§4.2.1); if the image at the top of the scale of fullness is less evidently an endpoint
+than the empty image, the stimuli and not the two ends could produce the difference. The direction of the
+difference also needs the user's reading: the end at which the substance is absent is judged sharply, and
+the end at which the substance is maximal is judged with tolerance. Every maximum adjective of the set
+other than *full* (*straight*, *plain*, *smooth*, *closed*, *empty*) is true at the absence of a
+substance.
+
+*What the two types ask of the proposal (the agent's reading, for the user to correct).*
+- The second type asks that the cut of a minimum adjective not be the reflection of the antonym's lexical
+  cut, and that the cut vary with the item. Both placements of §5.2.5 allow this, provided that
+  \(\theta_A\) is a state that the quantities of the item place.
+- The first type asks that the two ends differ under the reflection alone. The second placement does not
+  supply the difference, because the two lexical cuts are symmetric; §5.3.2 supplies the difference by
+  the further assumption that \(\theta_A\) rests at one and can only approach zero.
+- On this reading the two candidates of §5.1 answer to the two types, one each, where §5.1.5 now says
+  that either candidate suffices for the one asymmetry that §5.1.3 locates.
+
+*Open for the user.*
+- **Q195.** Whether "different shapes" in the first type refers to the sharpness of the cuts, to the
+  departure of the posterior from the truth judgements, or to the comparison of *full* with *empty*; and
+  whether §5.1.3's sentence that the departure "does not require a broken symmetry" is to stand.
+- **Q196.** Whether the comparison of *full* with *empty* is to enter the outline as evidence for the
+  first type, with the caveat on the stimuli, and whether block F.15 of the notebook is to print the
+  comparison.
+- **Q190** and **Q194** stand. **Q188** stays an open task.
