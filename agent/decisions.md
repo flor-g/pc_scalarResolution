@@ -1498,6 +1498,30 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   user's sentence, one word changed with the user's approval). C7's criterion names are unchanged.
 - Evidence: `agent/history.md` §21 §7, the site list.
 
+### C12. The architecture's prior over the world scale is the "base world prior"; no bare "the prior"
+- Status: **Settled 2026-10-06.**
+- Decided by: the **user** (2026-10-06; `thesis_outline/revision 2.md` §§22.18–22.20, R2-225 to R2-227):
+  "we want to align all references to the base world prior with the coined term 'base world prior'";
+  "ell_0 is fine, but where possible change 'the prior' to ell_0 to avoid confusion with other priors.
+  Make sure you verify which prior does each 'the prior' refer to, and avoid any such usage because it is
+  ambiguous."
+- Decision: in the outline and in `main.ipynb` (text cells, comments, docstrings and printed lines), a
+  reference to the architecture's p_0 reads "base world prior", or the symbol ell_0 where the log field is
+  meant and p_0 where the distribution is meant. A bare "the prior" is not written. Other priors are
+  named: RSA's world state prior, the listener's prior, a Bayesian prior, an elicited prior, the
+  terminating prior (mu_u), Bogacz's prior over v. In §4.2 and Appendix F the data object is the
+  "elicited prior", which stipulation (a) takes as the base world prior.
+- Implementational reason: table headers keep their column widths, so the name column of a table of base
+  world priors is headed `p_0`, and derived headers follow (`E[s] p_0`, `q_lit-p_0`, `ell_0 mode s`). In
+  Code Cell F the row label of three tables is `p_0`; the data key `["prior"]`, which reads the column
+  of `xiang_items.csv`, and every identifier (`base_prior`, `beta_world_prior`, `BASE_WORLD_PRIORS`,
+  `prior_variation_report`) are unchanged.
+- Bogacz status: none. No operation of the model changes; every printed number is unchanged.
+- Depends on it: every text cell and code cell of `main.ipynb`; the outline throughout.
+- Evidence: `agent/audits/2026-10-06-notebook-moves/` (`ep_bwp.py` for the outline, `nb_bwp.py` for the
+  text cells, `nb_bwp_code.py` for the code cells), each with every was/now pair.
+- Findings added later: none.
+
 ### C6. Every number the prose quotes is computed by explicit code and printed by a code cell
 - Decided by: user (2026-09-13)
 - A number computed off-notebook, or only by a script recorded in a change record, does not count
