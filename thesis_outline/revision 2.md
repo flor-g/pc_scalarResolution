@@ -15540,3 +15540,62 @@ reference list.
 - **Q211.** Whether the notebook's text cells are to be aligned with the coined term as well.
 - What remains of round EP: the language of group E; the word-allocation table (EP-13); the open task on
   content (Q188).
+
+### 22.19 The notebook's text aligned with the coined term; no bare "the prior" (the user, 2026-10-06)
+
+> Q211: yes, align terms with "base world prior". ell_0 is fine, but where possible change "the prior" to ell_0 to avoid confusion with other priors. Make sure you verify which prior does each "the prior" refer to, and avoid any such usage because it is ambiguous.
+
+**Ruling (R2-226).** Applied (notebook and outline, dce586b). The edits to the notebook are text only: no
+code cell and no output changed, so no run was made.
+
+*The verification.* The text cells of the notebook hold 257 uses of "prior". The agent read every use in
+context and classified the use by referent before any edit. The script that applies the edits is kept at
+`agent/audits/2026-10-06-notebook-moves/nb_bwp.py`, with every was/now pair.
+
+*The notebook after the edit.* Of the uses that now remain, 171 read "base world prior", 20 "elicited
+prior", 14 "Bayesian prior" and 11 "terminating prior". Twelve other uses are each specified by the words
+around the use: "the prior $p(v)$", "the prior over $v$", "the prior mean $v_p$" and "the prior over the
+hidden variable" in the account of Bogacz (2017) in Text cell 2; "Utility prior mean $\mu_u$"; "the
+situation level keeps no prior of its own"; "a prior over utterances"; "the prior elicited in Experiment
+1"; and the heading "Two elicitations of one prior". No bare "the prior" remains in a text cell.
+
+*What was changed.*
+- *Text cells 4, 4b and 6.* Apart from the situation level's own prior and the terminating prior, every
+  use in the three cells referred to the base world prior, and each of the 139 uses now carries the
+  coined term ("the flat base world prior", "five base world priors", "base world prior mass").
+- *A bare "the prior" in the sense of the log field became \(\ell_0\)*, in twenty places: for example
+  "its sign follows $\ell_0$", "the shift is relative to $\ell_0$ and to the strength of the entry",
+  "$\ell_0$ simply overrides the entry", "the gap in $\ell_0$" for "the log-prior gap", "the tilt of
+  $\ell_0$", "the residue is $\ell_0$ alone" (Appendix D), "Its sign is a property of $\ell_0$ alone"
+  (Appendix F), and "sits some $21\times$ below $\ell_0$ in norm" (Text cell 5). Where the sentence
+  concerns the distribution and not the log field, the coined term is used ("close to the base world
+  prior itself").
+- *Other priors are named.* Appendix D §6 says "Bayesian prior" throughout, and the heading reads "6. A
+  context set and a Bayesian prior as kernels". Appendix B says "the cost of the terminating prior" for
+  "the prior cost". Appendix F says "elicited prior" for the priors of Xiang et al. and of Degen et al.,
+  and §10 is now headed "The base world prior varied". The inventory of Text cell 3 gives \(\mu_u\) as
+  the "mean of the terminating prior".
+- *Hyphenated and shortened forms.* "base prior" and "base-world-prior" are now "base world prior".
+- The table of contents follows the two headings that changed; the notebook still has 96 links for 96
+  anchors.
+
+*The same check on the outline.* The rule against the bare phrase was applied to the outline as well.
+Fourteen uses of a bare "the prior" referred to a prior other than the base world prior, and each use now
+names the prior: "the elicited prior" (§1.3.1), "the listener's prior" and "the world state prior"
+(§1.3.3, §3.7, §4.1.1), "the Bayesian prior" (§1.4.3, §1.5.2), "RSA's world state prior \(P(s)\)" (table
+of §1.5.1), and "the prior over \(v\)" (§2.2). The bullet of §3.7 is now headed "Where the prior over
+world states enters". The sentence of §4.1.1 on Degen et al. reads: "against which human interpretation
+was found to be less sensitive to the listener's prior than baseline RSA predicts (§1.3.1)". Every "the
+prior" that remains in the outline is followed by the phrase that specifies the prior, as in "the prior
+used in interpretation".
+
+*Not changed.* The code cells of the notebook use "prior" about 290 times, in identifiers, comments and
+printed lines. A change there would alter the printed outputs and would need a run. One sentence of Text
+cell 2 looks out of date and is left for the user: "We will later implement a discrete analogue of
+uncertainty learning, where $w$ plays the role of a scalar precision controlling the base world prior
+over $s$", whereas this phase infers no precision.
+
+*Open for the user.*
+- **Q212.** Whether the printed lines and comments of the code cells are to be aligned as well, which
+  needs a run.
+- **Q213.** Whether the sentence of Text cell 2 on a scalar precision \(w\) is to be removed.
