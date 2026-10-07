@@ -15483,3 +15483,60 @@ words and group D with the moves removed 856.
 *What remains of round EP.* A third stage of drops (§§6.2 and 6.5); the language of group E on the text
 that remains; the word-allocation table (EP-13); and the open task on content (Q188). The outline and the
 notebook are not pushed.
+
+### 22.18 The coined term "base world prior" aligned; the third stage of drops (the user, 2026-10-06)
+
+> go ahead with the third stage of drops. Also, we want to align all references to the base world prior with the coined term "base world prior"
+
+**Ruling (R2-225).** Applied (outline 85a8c5b).
+
+*The alignment.* The agent surveyed every use of "prior" in the outline (218 uses) and classified each
+use by referent. Thirty-three uses referred to the architecture's prior over the world scale without the
+coined term, and each of the thirty-three now reads "base world prior" or, in §4.2, "elicited prior" (see
+below). The coined term now occurs 69 times, against 38. The edits are TA-1 to TA-32 in the session
+scratchpad (`ep_bwp.py`), with one further sentence of §4.2.1 ("a comparison item by item requires a base
+world prior for each item"). The places are: TA-1 (§1.2); TA-2 (§1.3.1); TA-3 (footnote contextblind);
+TA-4 (§3.2, the coordinate); TA-5 (§3.6, the coordinate of the mode); TA-6 (§3.7, where the prior
+enters); TA-7 (§4.1.1, the baseline against the base world prior); TA-8 (§4.1.1, the same bullet); TA-9
+(§4.1.1, what the name entails); TA-10 (§4.1.1, what the name entails); TA-11 (§4.1.1, the contrast);
+TA-12 (§4.1.1, the five base world priors); TA-13 (§4.1.1, the delta-like base world prior); TA-14
+(§4.1.1, the same bullet); TA-15 (§4.1.1, the same bullet); TA-16 (§4.1.1, no elicited prior); TA-17
+(§4.1.1, no elicited prior); TA-18 (§4.1.1, no elicited prior); TA-19 (§4.2.1, stipulation (a)); TA-20
+(§4.2.1, stipulation (a)); TA-21 (§4.2.5, heading of the second bullet); TA-22 (§5.3.2, what places the
+cut); TA-23 (§4.2.1, why this mapping); TA-24 (§4.2.1, stipulation (a)); TA-25 (§4.2.1, stipulation (a));
+TA-26 (§4.2.3, the outcome of H1); TA-27 (§4.2.4, heading); TA-28 (§4.2.6, the flip); TA-29 (§4.2.6, each
+class against its own truth judgements); TA-30 (§6.1, the minimum class); TA-31 (§6.1, the minimum
+class); TA-32 (§4.2.1, stipulation (a), first sentence).
+
+*The elicited prior of §4.2.* In §4.2 the bare phrase "the prior" meant the elicited prior of an item,
+which stipulation (a) takes as the base world prior. Seven places now say "elicited prior" (TA-23, TA-25
+to TA-29, and parts of TA-30 and TA-31), and the stipulation states the identification in so many words:
+"(a) The elicited prior is taken as the base world prior, \(\ell_0=\log p_0\), a use that coincides with
+theirs" (TA-32; TA-24 likewise).
+
+*What is left unchanged, and why.* The remaining uses of "prior" in Sections 0 and 3 to 6 refer to
+something else: RSA's world state prior (14 uses); an elicited prior named as such (38); Bogacz's prior
+(4); the Gaussian prior terms of the generative model, at the situation level and for a new direction
+(4); the terminating prior (2); the priors of Degen et al. (3); the prior insensitivity of human
+interpretation; the prior used in interpretation; and prior knowledge. Section 1 and §2.5 use "prior" for
+the priors of the literature and are unchanged apart from TA-1 to TA-3.
+
+*The notebook.* The notebook is not changed. The text cells of the notebook use "base world prior" 6
+times and "world prior" without "base" twice; most references there are by the symbol \(\ell_0\) or by
+"the prior".
+
+*The third stage of drops.* On reading §§6.2 and 6.5 as the two subsections now stand, one drop remains,
+not the 150 words that §22.15 estimated: C3 and C4b had already removed the repeated figures of §6.5.
+**D24** (§6.2, last bullet). *Was:* "at \(\theta_u^\ast=1407.77\), a separation of \(7.9\times10^6\) and
+approximately \(3.98\times10^8\) steps for one inference (§4.1.6)" *Now:* "at \(\theta_u^\ast\) (§4.1.6;
+nbtc 4, *Integration cost and conditioning*, which give the figures)". The other bullets of §§6.2 and 6.5
+state limitations, each in one or two sentences with a pointer, and are kept.
+
+*The count.* The alignment adds 88 words, because the coined term is longer than "the prior", and D24
+removes 4. The outline holds 36,613 words by the count that includes the metadata and excludes the
+reference list.
+
+*Open for the user.*
+- **Q211.** Whether the notebook's text cells are to be aligned with the coined term as well.
+- What remains of round EP: the language of group E; the word-allocation table (EP-13); the open task on
+  content (Q188).
