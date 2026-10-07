@@ -1058,6 +1058,32 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   the paper (outline §5.1.3), not in the notebook. Audit: `agent/audits/2026-10-06-asymmetry-types/`
   (twelve shape sets, where the block scores F.12 (c)'s eleven).
 
+### B18. Degen et al.'s two elicited priors are read from the authors' repository when the cell runs (block F.16)
+- Status: **Settled 2026-10-06.**
+- Decided by: the **user** (2026-10-06; `thesis_outline/revision 2.md` §§22.15–22.17, R2-222 to R2-224):
+  the comparison moved into the notebook (Q205, M3); the files read at run time, because the repository
+  carries no licence (Q207).
+- Decision: block F.16 of Code Cell F reads `priors_gan_smoothed.csv` and `priors_fourstep_smoothed.csv`
+  from `github.com/thegricean/wonky_worlds` at commit 827ba46 when the cell runs, and prints, over the 90
+  items, the mean expected count under each task, the median and the largest probability of the
+  all-state, the number of items in which that probability exceeds one half, and the median and the
+  largest difference of the expected counts item by item. The files are **not vendored**: the repository
+  has no licence file and the GitHub record gives none (checked 2026-10-06). Without a connection the
+  block prints `NOT RUN` and returns.
+- Theoretical reason: outline §4.1.1 uses the comparison as a ground for evaluating §4.1 on no elicited
+  prior. The ground is stated in the paper, not in the notebook (composition guide, Entry 10).
+- Implementational reason: class (b), reported statistics of data; no model enters. The block is the
+  notebook's only read from the network. F.1–F.15 print the same 468 lines as before, and the cell now
+  prints 479.
+- Bogacz status: none. No operation of the model changes.
+- Depends on it: nb appdx. F §12; outline §4.1.1 (*No elicited prior*), §1.3.2, §2.5; the reference
+  entry Degen (2019).
+- Evidence: Code Cell F, block F.16: expected count 10.21 and 10.07 on average, differing item by item
+  by a median of 0.91 and at most 3.94 of 15; the probability of the all-state has medians 0.352 and
+  0.189 and exceeds one half in 35 and 16 items. The figures equal those of audit
+  `agent/audits/2026-09-30-degen-priors/`.
+- Findings added later: none.
+
 ### B10. The notebooks report the conditions and take no position on what counts as strengthening
 - Status: Settled
 - Decided by: user (2026-09-14)
