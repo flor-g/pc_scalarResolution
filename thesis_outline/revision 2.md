@@ -14862,3 +14862,61 @@ them in §5.1.1 and §5.1.3. The three sets together leave the outline 263 words
 - **Q194** and **Q199** stand: whether groups B and C and EP-6 are applied. The agent proposes to apply
   the three sets together, because the asymmetry drafts are built on the other two.
 - **Q188** stays an open task.
+
+### 22.11 Groups B and C, EP-6 and the asymmetry drafts applied, with two changes by the user (the user, 2026-10-06)
+
+> Good. I approve your draft. Just note it is true that "the adjective and its antonym occupy the same scale", but if you recall the many identities that can be defined of a scale, the sameness referred to here is the coarsest one and does not preserve order(or direction). It may be helpful to point back at the identity classification (I am not sure where that is. maybe in the background?)
+> Check if the substance presence definition is still staying anywhere in sections 3-6. We should let go of that definition with substance altogether because that definition is not productive and is misleading.
+> You may apply B and C now.
+
+**Ruling (R2-218).** Applied (outline b69860f): groups B and C (§22.6), EP-6 (§22.9) and the asymmetry
+drafts AS-1 to AS-7 (§22.10), with the two changes below. EP-6 is applied with the other two sets, as the
+agent proposed under Q199: the user approved the reading under Q190, the drafts were shown in §22.9 and
+§22.10, and the asymmetry drafts are built on EP-6.
+
+*First change: "the same scale" is kept, and the sameness is named (AS-1).* The sentence of §5.1.1 keeps
+"occupy the same scale" and continues: "The sameness is that of the coarsest identity of a scale, the
+identity of a set of degrees, which preserves neither the order nor the direction (*What a scale's
+identity is*, below)." The classification of identities is not in the background. The classification is
+the second bullet of §5.1.1 itself, directly after the bullet on zero and one, so the pointer names that
+bullet. The two bullets could be exchanged, so that the pointer points back; nothing is changed in the
+order.
+
+*Second change: the definition of zero by a substance is removed.* A search of the outline and of the
+notebook finds the word "substance" in two places only, both in Section 5, and in no cell of the
+notebook.
+- §5.1.1 (AS-1). *Was:* "the one's zero and the other's one are the same degree, the absence of the
+  substance the scale measures." *Now:* "the zero of the minimum adjective and the one of the maximum
+  adjective are the same degree."
+- §5.3.4 (AS-7). *Was:* "§5.1.1 takes zero to be the absence of the substance the scale measures; what
+  fixes the substance is not specified." *Now:* "§5.1.1 defines zero as the bottom of the ordering of an
+  entry, and the ordering is known only from the entries that are lexicalized; what fixes the ordering
+  otherwise is not specified."
+- The word no longer occurs in the outline.
+
+*A related wording that is not changed.* §4.2.1 names one image by a zero that is not tied to an
+ordering: "one extreme image is exactly degree zero, a straight nail or a plain circle", and then "the
+degree-zero image" (§4.2.1, three times; §6.1, once). §4.2.6 and §6.1 also have "its degree zero", "its
+own zero point" and "concentrated at degree zero", each of which is tied to an adjective's ordering by
+the possessive or by the context. The phrase of §4.2.1 describes the stimuli and does not define zero. A
+possible wording is: "one extreme image shows exactly the zero of the minimum adjective's ordering
+(hereafter the degree-zero image), a straight nail or a plain circle".
+
+*Checks.* Every pattern matched exactly once in a dry run before the file was written. Every section
+pointer resolves, over 91 headings. The outline keeps 24 footnotes, each defined once and used once. The
+notebook's pointers to the paper still name sections that hold the content. By the count that includes
+the metadata, the outline holds 257 words more than at cb2c8cf: groups B and C remove 524 words, and EP-6
+and the asymmetry drafts add 781.
+
+*What is now where.* The outcomes of H1 are in §4.1.7 and §4.2.3. The antonym relation, the contradiction
+by Experiment 2, the individual responses and the comparison cut by cut are in §4.2.6, "The antonym
+relation and the flip". The comparison with RSA is §3.7. This paper's computation on Degen et al.'s
+second elicitation is in §4.1.1. The two types of asymmetry are in §5.1.3.
+
+*Open for the user.*
+- **Q201.** Whether "exactly degree zero" in §4.2.1 takes the wording proposed above, and whether the two
+  bullets of §5.1.1 are exchanged.
+- **Next under Q187:** the drops of content that the notebook already holds (group D), each with a
+  pointer to the notebook, and then the plan of what is to be moved into the notebook. The computation on
+  the second elicitation (B5) has no source in the notebook and belongs to that plan.
+- **Q188** stays an open task. The outline is not pushed.
