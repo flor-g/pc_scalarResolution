@@ -16841,3 +16841,71 @@ grammatical account on this point, and a statement of the argument in the paper 
 1.4.1.
 
 *Open.* Q239 and Q240, with Q228 and Q232 to Q237.
+
+### 22.38 The table confirmed; the argument is to enter the paper; affirmability per Vickers; placement and a draft (the user, 2026-10-07)
+
+> Q240: yes.
+> Q239: yes. Where do you think it should be?
+> Also, recall that affirmability is defined here per Vickers. That is, the non-affirmability of all is not equivalent with the affirmability of not all. In fact, the former is true iff the absence of the latter is true.
+
+**Ruling (R2-244).**
+- **Q240.** The table of §22.36 states the user's position: a content is affirmed by the utterance,
+  presupposed, or a posterior inference that is not affirmed.
+- **Q239.** The argument from affirmability is to enter the paper. The agent recommends a place and
+  drafts the text below. Nothing is applied.
+- **Affirmability is Vickers's notion** (§1.8; §5.1.4). That *all* cannot be affirmed is not equivalent
+  to the affirmability of *not all*. *All* is non-affirmable if and only if *not all* is not affirmable.
+
+*The agent's understanding of the reminder.* The statement is for the user to confirm. Under the
+utterance *some*, three cases are kept apart: *all* is affirmed; *not all* is affirmed; neither is
+affirmed. No interpretation of *some* affirms *all* (§5.2.3), so two cases remain, and the two cases are
+the two interpretations of *some*. In the exhaustive interpretation *not all* is affirmed. In the other
+interpretation *all* is admitted and is neither affirmed nor refuted, which is the non-affirmability of
+*all*. The two interpretations exclude each other, so the non-affirmability of *all* holds exactly where
+*not all* is not affirmed. The agent's earlier phrase "*all* is not affirmed" (§§22.35, 22.36) described
+the second interpretation, the reading of ignorance, and not the exhaustive one.
+
+*The placement that the agent recommends.*
+1. **The argument itself: §5.2.3, two new bullets.** §5.2.3 holds the two interpretations of *some*, the
+   footnote on ignorance, and the statement that what anchors the cut within a trial is not derived. The
+   argument answers the question that §5.2.3 leaves open (what selects between the two
+   interpretations), and the argument belongs to the proposal and not to the present architecture, which
+   represents neither focus nor the partitive. Two bullets in §5.2.3 avoid a new subsection and the
+   renumbering of §§5.2.4 to 5.2.7.
+2. **The facts of the literature: §1.1, one new bullet, and §1.3.2 shortened.** The background reports
+   the literature only. The facts on which the argument rests (the weak and the strong *some*, stress,
+   the partitive, the proper part) are facts about the implicature of *some* in general and belong to
+   §1.1. The bullet drafted for §1.3.2 (§22.33) would keep the form of the utterance of Degen et al.
+   (2015) and a pointer to §1.1.
+3. **Pointers.** §5.1.4 (affirmability is used again in §5.2.3), §5.2.6 (the bullet on affirmability),
+   §5.4, item 7 (the argument names what selects; the dynamics remain to be derived), and Draft B of
+   §6.6, which would point to §5.2.3 and not restate the argument.
+
+*Draft for §5.2.3, two bullets after "Where the cut sits".*
+
+> - **What selects between the two interpretations.** The proposal is that affirmability selects. Affirmability is taken in Vickers's sense (§§1.8, 5.1.4), on which the non-affirmability of *all* is not equivalent to the affirmability of *not all*. Focus on *some*, and the partitive *some of the*, each entail that the content of the predicate is affirmed (§1.1). A content is affirmed if and only if the content leaves no ignorance. An affirmed *some* therefore takes the exhaustive interpretation \([-\theta_L,\theta_A]\), and the affirmability of *not all* is a consequence of the exhaustive interpretation and is not a condition on the interpretation; in the grammatical account, likewise, the negation of the alternative is an entailment of the exhaustified sentence (Chierchia et al., 2012, pp. 2300, 2304; §1.4.1). Where *some* carries neither focus nor the partitive, the content need not be affirmed, and the interpretation \([-\theta_L,\theta_L]\) remains available, in which *all* is admitted and is non-affirmable. *All* is non-affirmable if and only if *not all* is not affirmed. Affirmability is evaluated at the level of the predicate: in *he ate some of the apples, and maybe all of them*, read as one coordinated argument, the ignorance belongs to the argument. The argument names what selects the interpretation; how the dynamics of the cut realize the selection is not derived (§5.4, item 7).
+> - **Affirmed, presupposed and inferred content.** A presupposition belongs to the prior, and a content must have been affirmed in order to belong to the prior, so exhaustivity is mandatory for a presupposition. A posterior inference need not be affirmed, so exhaustivity is not mandatory for a posterior inference. Three observations agree with the distinction. First, negation can target the exhaustive reading of an affirmed *some* without a connective (*he did not eat SOME of the apples*; cf. Chierchia et al., 2012, p. 2305), whereas the denial of a presupposition is felicitous only when the denial is given as a reason (*he did not eat some of the apples, because there were no apples*). Second, the withdrawal of an affirmed exhaustive reading requires a marker of revision (*some of the students passed; in fact all of the students passed*). Third, a partitive presupposes a scale, and the scale can be affirmed where the resolution of the scale is not: a speaker who does not know whether John has three lawyers or four can say *three of his lawyers*, because the presupposed scale takes the larger number (the sentence is Marty's, 2019, p. 151). On this argument the proper-part interpretation of a partitive is an entailment, as Barker (1998) holds, and Marty's observation requires no competition between forms. The three observations are judgements of the author and are not tested.
+
+*Draft for §1.1, one new bullet after the bullet on ignorance implicatures.*
+
+> - Report how the form of *some* bears on the implicature. *Some* has a weak reading, in which the word tends to be unstressed, and a strong reading, and the implicature has been observed with the strong reading and not with the weak one (Degen, 2015, p. 24, reporting Ladusaw, 1994); contrastive stress on *some* forces the implicature (Degen & Tanenhaus, 2015, §1.5). Utterances with the partitive *some of the* receive higher ratings of implicature strength than utterances with the bare *some* (Degen, 2015, p. 22), although the partitive "does not categorically force the proper part reading" (p. 21). A partitive with a numeral is deviant when the numeral equals the size of the set, as in *two of my parents* (Barker, 1998, p. 703). Barker argues that the part–whole interpretation is achieved by entailment: the partitive *of* denotes the proper-part relation, so a partitive entails that the whole is larger than the part named (pp. 703–704). Marty (2019, pp. 143, 150–152, 154) argues that the partitive *of* denotes the part-of relation, which includes the whole, and that the proper-part interpretation arises by competition with a definite alternative and behaves as a presupposition. Under negation, the enriched reading of a scalar item requires focal stress on the item or a strong contextual bias (Chierchia et al., 2012, p. 2305).
+
+*Draft for §1.3.2, replacing the bullet of §22.33.*
+
+> - In the comprehension experiment the utterance is a partitive, *Some of the marbles sank*, and the participant judges how many of the fifteen objects showed the effect (Degen, 2019, the code of the experiment). The finding of §1.3.1 is therefore a finding about *some of the* (§1.1; cf. §6.6).
+
+*Pointers, drafted.*
+- §5.1.4, "Affirmability", a last sentence: "§5.2.3 uses affirmability to select between the two
+  interpretations of *some*."
+- §5.4, item 7, a new sub-item: "how the dynamics of the cut realize the selection by affirmability
+  (§5.2.3);".
+- §5.2.6, the bullet "*Affirmability.*", its last sentence "This answer is stated and not derived."
+  would gain the pointer "(§5.2.3)".
+
+*Length.* The two bullets of §5.2.3 hold about 420 words and the bullet of §1.1 about 190. The bullet of
+§1.3.2 shrinks from about 150 words to about 45.
+
+*Open for the user.*
+- **Q241.** Whether the agent's understanding of the reminder on Vickers is right.
+- **Q242.** Whether the placement and the drafts are approved, with or without changes.
+- Q228 and Q232 to Q237 remain open, with Drafts A and B.
