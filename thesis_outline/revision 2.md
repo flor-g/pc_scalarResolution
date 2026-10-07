@@ -16647,3 +16647,73 @@ the sources of `agent/literature/` say on each. Nothing is applied.
 - **Q237.** Whether Draft B is to state the third observation as the author's judgement, beside the
   judgement on the number of atoms, and to name the control of stress in the proposed study.
 - Q228, Q232, Q233 and Q234 remain open, with the drafts of §§22.28 to 22.33.
+
+### 22.35 The difference between the two negations restated; the user's argument from affirmability (the user, 2026-10-07)
+
+> You have one small misunderstanding of my point, the main difference between the two negation is on whether the connective "because" is needed for the statement to be felicitous.
+>
+> My thought is that focus entails affirmability. Similarly, partitive also entails affirmability. Affirmability is true iff absence of ignorance is true. Therefore, affirmability leads to exhaustivity. However, a presupposition has to be affirmed to belong to the common ground(or prior), therefore exhaustivity is mandatory for presupposition. On the other hand, implicature(or posterior) does not need to be affirmable, hence exhaustivity is not mandatory for the posterior.
+
+**Ruling (R2-241).** The record of §22.34 is corrected in one respect, and the user's argument is recorded
+with the agent's examination of the argument. Nothing is applied, and no text is drafted for the paper.
+
+*The correction.* §22.34 said that a negation which targets a presupposition "needs a clause that denies
+the presupposition". The user's point is narrower: the difference between the two negations is whether
+the connective *because* is needed for the statement to be felicitous. The denial of a presupposition
+must be given as a reason (*The king of France is not bald, because there is no king of France*). The
+negation of the exhaustive reading of *some* needs no such connective.
+
+*The user's argument, as the agent understands the argument.*
+1. Focus entails affirmability, and the partitive entails affirmability.
+2. Affirmability holds if and only if ignorance is absent.
+3. Affirmability therefore leads to exhaustivity.
+4. A presupposition must be affirmed in order to belong to the common ground, that is, to the prior.
+   Exhaustivity is therefore mandatory for a presupposition.
+5. An implicature, that is, a posterior inference, need not be affirmable. Exhaustivity is therefore not
+   mandatory for the posterior.
+
+*What the argument explains.*
+- *The requirement of stress, and the effect of the partitive* (§22.34): both forms mark the reading as
+  affirmable, and the exhaustive reading follows from affirmability.
+- *The connective "because"* (the correction above): what is in the prior has been affirmed, so a denial
+  of what is in the prior must give a reason; a posterior inference has not been affirmed, so negation
+  can target the inference without a reason.
+- *The epistemic step of §1.1.* The literature derives the scalar implicature from the weak inference by
+  assuming that the speaker is opinionated (Sauerland, 2004, pp. 383, 388; Chierchia, 2017, p. 249).
+  Step 2 states the same condition, absence of ignorance, as a property of the reading, and step 1 names
+  what brings the condition about. The argument does not need a second representation of what the
+  speaker knows, in keeping with the position of footnote `ignorance`.
+- *The Boolean case.* §5.1.4 states that negation is a dual isomorphism only if truth and falsity are
+  treated alike. Where ignorance is absent, every statement is affirmed or excluded, and truth and
+  falsity are treated alike. On the user's argument, affirmability is therefore the condition under
+  which an entry and the kernel of the entry partition the scale, which is the expectation that the
+  user named in §22.33. This connection is the agent's reading.
+- *Marty's ignorant speaker* (2019, p. 151). Where the speaker declares ignorance of the size of the
+  whole, the size is not in the common ground, step 4 does not apply, and the proper-part inference is
+  absent, as Marty reports.
+
+*Two places at which the argument needs a decision.*
+- *"Entails" in step 1.* If focus and the partitive entail affirmability, and affirmability is the
+  absence of ignorance, then a focused or a partitive *some* cannot be followed by a statement of
+  ignorance. Three kinds of sentence seem acceptable to the agent: *He ate SOME of the apples, and maybe
+  all of the apples*; *Some of the students passed; in fact all of the students passed*; and Marty's
+  sentence, in which a speaker who cannot remember whether John hired three lawyers or four goes on with
+  *three of his lawyers*. Degen (2015, p. 21) states that the partitive does not force the proper-part
+  reading. Two courses are open. On the first course, step 1 states a default and not an entailment. On
+  the second course, the entailment is kept and is limited to the part named: the form entails that the
+  part named is affirmed, and exhaustivity follows only where the whole is affirmed as well, that is,
+  where the whole belongs to the prior. The second course joins step 1 to step 4.
+- *The premise between steps 2 and 3.* Absence of ignorance yields that *all* is either affirmed or
+  excluded. Exhaustivity requires in addition that *all* is not affirmed. The premise is natural (the
+  speaker affirmed *some* and did not affirm *all*), and the premise is where the alternative enters the
+  argument. In the proposal of §5.2.3 the alternative is the one negation of the meaning of the
+  utterance, so the premise brings in one alternative and no competition among several.
+
+*Where the argument touches the outline.* §5.1.4 (affirmability as the first candidate), §5.2.3 (the
+two valid interpretations of *some*, and footnote `ignorance`), §5.2.6 (the symmetry problem, the
+bullet on affirmability), §5.4, item 7 (what anchors the cut), and Draft B of §6.6.
+
+*Open for the user.*
+- **Q238.** Which course is taken on step 1: a default, or an entailment that is limited to the part
+  named.
+- **Q239.** Whether the argument is to enter the paper, and at which of the places named above.
