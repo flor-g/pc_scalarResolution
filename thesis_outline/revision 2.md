@@ -15925,3 +15925,108 @@ would name each part with "§", by the ruling on Q216.
 
 *What remains of round EP.* The table above (Q219); the open task on content (Q188). The outline and the
 notebook are not pushed.
+
+### 22.26 The table applied; a list of contents that could be dropped (the user, 2026-10-07)
+
+> Q219: approved.
+> Q188: that's okay. can you prepare a list of contents that can be potentially dropped?
+
+**Ruling (R2-232).** The table of §22.25 and the note under the table replace the table and the note at
+the head of the outline (outline ecabec8). The counts of the sections are unchanged by the replacement,
+because the table stands before §0.
+
+**The list (Q188).** Nothing in this subsection is applied, and nothing in the list is a recommendation
+to cut: the list states what each cut would save and what each cut would lose. The measurements are
+made by `agent/audits/2026-10-07-candidate-cuts.py`, which prints the words of every subsection and the
+number of pointers that reach the subsection from other sections. "Words" is the measured length of the
+passage. "Saving" is an estimate of the net saving after the sentences that would remain are counted.
+The estimates of this round have run high before (§§22.13 to 22.17), so the savings are to be read as
+upper values.
+
+*A. Words of the outline that are not prose of the paper.* These words need no decision.
+- Pointers in parentheses ("(nbtc 3 §4, item 5, Eq. 12)", "(see §3.4; nb appdx. B)") hold at least 1,524
+  words in 549 pointers. The paper will carry pointers in a shorter form or in footnotes.
+- The directions for drafting ("State the position.", "Present the Gricean account:", the bullet "Cite
+  Marr (1982), …" of §0) hold about 430 words in 46 stems.
+- The outline's 38,076 words therefore overstate the prose of the paper by roughly 1,950 words.
+
+*B. Self-contained passages that no other section points to.* A drop changes no argument of §§3 to 6.
+
+| No. | Passage | Words | Saving | What is lost |
+|---|---|---:|---:|---|
+| CC-B1 | §1.3.3, anti-exhaustivity, with the bullet of §4.1.4 that names the anti-exhaustive direction | 230 | 230 | The parallel between the positive mass shifts of two base world priors and a known liability of RSA |
+| CC-B2 | §1.4.4, the empirical record on embedded readings | 84 | 84 | Nothing that §§3 to 6 use; the architecture models no embedding |
+| CC-B3 | §1.1, the bullet on the lexical-ambiguity alternative (Gazdar) | 97 | 97 | The reason why *some* is not treated as ambiguous |
+| CC-B4 | §1.7.1, the table of six categories of scale | 322 | 250 | The survey behind "what kind of object a scale is"; the row of Kennedy and McNally, which §3.2 uses, would be kept as a sentence |
+| CC-B5 | §2.1, the Gaussian family as a hyperbolic plane | 68 | 68 | Nothing that a later section uses |
+| CC-B6 | §2.4, the bullets on connectomes and on negative firing rates | 142 | 120 | Two illustrations of the gap between algorithm and circuit |
+| CC-B7 | §5.2.7, beside Katzir's structural alternatives | 304 | 304 | The comparison of the proposal with Katzir (2007), point by point |
+| CC-B8 | §5.2.6, the four answers, which repeat §5.2.3; the symmetry problem would be kept | 373 | 180 | A restatement |
+| CC-B9 | §5.2.2, the two bullets on reporting the mass position criterion through one unit | 81 | 81 | A possible saving in the read-out, which is "partial" by the passage's own account |
+| CC-B10 | §1.9, the synthesis of §1 | 211 | 211 | A summary; §1.0 already lists what §1 reports |
+| CC-B11 | Footnotes `local` and `contextblind` of §1.4 | 255 | 255 | The senses of "local" in grammar and in Chomskian syntax; the remark that \(\mu_u\) is context-blind |
+
+Group B sums to about 1,880 words.
+
+*C. Passages that later sections use in part.* The passage would be compressed, not dropped.
+
+| No. | Passage | Words | Saving | What would remain, and what is lost |
+|---|---|---:|---:|---|
+| CC-C1 | §§1.4.1 to 1.4.3 and §1.5: the grammatical account, where world knowledge enters, the context set and the Bayesian prior, the demarcation problem and the reading of the tension through the kernel | 2,213 | 1,500 | No pointer from §§3 to 6 reaches these subsections. About 700 words would remain: the operator, the claim of blindness, the definition of the kernel and the statement that a classification does not determine a processing architecture. The table of §1.5.1 and the kernel reading of the tension between RSA and the grammatical account would be lost. This is the largest single option |
+| CC-C2 | §1.6, the four questions about alternatives | 684 | 330 | The four questions with one sentence of answer each; the detail of Katzir's two versions and of the symmetry problem would shrink |
+| CC-C3 | §2.2, Bogacz's construction in six steps | 759 | 400 | nbtc 2 holds the sequence step by step; the two constraints, the objective, the delta approximation and what is assumed to be Gaussian would remain |
+| CC-C4 | §§2.3.1 to 2.3.3, the notions of locality and weight sharing | 980 | 430 | What §3.4 and §5.2.4 use would remain: Bogacz's two constraints, the three kinds of violation, the two grounds against weight sharing and the direction of the dependence. The comparison across syntax, modularity, belief propagation and tractability, with the table, would be lost. The passage was written in round LC at the user's direction |
+| CC-C5 | §2.5, elicitation, falsifiability and stipulations | 926 | 370 | The four questions with shorter surveys; the position paragraph would remain in full |
+| CC-C6 | §3.6, the two read-outs | 657 | 200 | The definitions and the choice of the mode; the properties that §4.1.2 states again would go |
+| CC-C7 | §4.1.1, the set-up of §4.1 | 1,325 | 350 | The two choices of baseline as two sentences with a pointer to nbtc 4; the five base world priors as a table |
+| CC-C8 | §4.1.3, the specification checks | 247 | 170 | One sentence on \(K\), one on \(Z\), with pointers to nbtc 3 §8 and nb appdx. A |
+| CC-C9 | §4.1.5, the counts and the floors | 372 | 220 | The override law and the counts of the mode criteria; nbtc 6 holds the other counts |
+| CC-C10 | §4.2.1, the set-up of §4.2 | 1,982 | 600 | The stipulations (a) to (c) would remain; the restated positions on elicitation, the four differences of method and part of the rationale for partition R1 would go to pointers |
+| CC-C11 | §§4.2.2 to 4.2.5, the fits and the displacements | 1,479 | 700 | Two tables (fits by class and read-out; displacements by class and image type) with about 400 words of prose. Whether a table counts towards the limit is not known to the agent |
+| CC-C12 | §4.2.6, the six bullets on the empirical literal listener | 562 | 300 | The finding that the posterior of the minimum class departs from the truth judgements of the minimum class, with the figures; nb appdx. F §9 holds the construction |
+| CC-C13 | §6.1, the bullets that restate §4.2 (maximum class, limits, asymmetry) | 212 | 200 | Restatements; the paragraph on the minimum class would remain |
+| CC-C14 | §6.2, realizability and halting | 303 | 180 | The halting issue in three sentences |
+| CC-C15 | §6.5, "Numerical substrate" and "Open read-out question" | 277 | 180 | Pointers to §§4.1.3, 4.1.7 and 3.6, which state the same limits |
+| CC-C16 | §6.7, the conclusion | 568 | 220 | Items 3 and 4 hold 332 words and restate figures of §4 |
+| CC-C17 | §0: the three questions, the roadmap, the two bullets on Marr's levels and footnote `terms` | 1,156 | 480 | The three questions state answers that the thesis statement repeats; the questions would be asked and the thesis statement would answer |
+| CC-C18 | §5.0, the conjectures stated before §5.3 states them | 246 | 120 | A restatement; the user chose this structure |
+| CC-C19 | §5.4, what remains to be derived | 399 | 150 | The list would keep the items and lose the explanations that §§5.2 and 5.3 already give |
+
+Group C sums to about 7,100 words.
+
+*D. Cuts that remove a line of argument.* Each is a decision about content.
+
+| No. | Passage | Words | Saving | What is lost |
+|---|---|---:|---:|---|
+| CC-D1 | §6.3, cost in the dynamics, with footnote `selfref` | 772 | 620 to 770 | The argument that an inference system cannot infer its own cost (Turing, Wolpert), the two positions within that bound and the three accounts of self-reference. Two pointers reach §6.3: the roadmap and the last sentence of §1.6 |
+| CC-D2 | Conjecture IV, the O corner: §5.3.4 with footnote `countmeasure`, §1.7.2, item 4 of §1.0, and the sentences of §§5.0, 5.1.3, 5.4 and 1.9 that name the conjecture | 1,020 | 1,000 | The fourth conjecture; the paper would state three. Of the four, Conjecture IV has the longest list of what remains to be derived (six items, 267 words) |
+| CC-D3 | The complexity motivation: §5.2.4, "Complexity", with the prediction on *most* in §6.6 and the clause of §6.7 | 290 | 290 | One of the four motivations for the alternatives level. By the passage's own account the argument "is neither a derived bound nor an empirical result" |
+| CC-D4 | §5.3.2, options (a) and (b) for the resting points of \(\theta_A\) | 292 | 170 | Option (b); the prediction of option (a), which was checked against Experiment 2, would remain |
+| CC-D5 | §5.1.1, "What a scale's identity can be", and the detail on the dual of the Boolean algebra in §5.1.2 | 334 | 250 | The classification of the identities of a scale, which the clause on the coarsest identity in "Zero and one" points to. The user wrote the opening of the passage on 2026-10-06 |
+| CC-D6 | §4.1.6, where the conjunctions first hold, and integration cost | 178 | 130 | The figures on the cost of an inference at \(\theta_u^\ast\); §§6.2, 6.4 and 6.6 point to the subsection |
+
+Group D sums to about 2,500 words.
+
+*E. A move within the paper in place of a drop.* The footnotes of §3 that set each choice of the
+architecture beside Bogacz's (`sigma`, `field`, `ell0`, `gauss`, `neglight`, `muu`, `timescale`,
+`converge`, `q`; 255 words) could go to the notebook. nbtc 2 holds Bogacz's side of most of these
+comparisons, and no text cell holds the contrast itself, so the step is a move that adds one line each to
+nbtc 3 and is not a drop.
+
+*What the list comes to.* Groups B, C and D together sum to about 11,500 words, as upper values. If every
+candidate were taken, the sections would hold about 26,600 words, of which roughly 1,500 would still be
+pointers and directions. The outline would therefore remain above 20,000 words by 5,000 or more. Three
+matters outside the list decide whether the aim can be met:
+- whether the limit of the programme counts footnotes (1,477 words in 23 footnotes at present), tables and appendices;
+- whether the material of §5 that is not part of the thesis may stand in an appendix of the paper. The
+  notebook cannot take the material, because a conjecture is stated in the paper and the notebook only
+  points to the paper (composition guide, Entry 10);
+- whether 20,000 words remains the working aim. The user set the aim "for now" on 2026-10-01 (R2-136).
+
+*Open for the user.*
+- **Q220.** Which candidates of groups B, C and D are to be drafted as changes.
+- **Q221.** Whether footnotes, tables and appendices count towards the limit of the programme, and
+  whether an appendix of the paper is available for the material of §5.
+
+*What remains of round EP.* The content decisions (Q220, Q221). The outline and the notebook are not
+pushed.
