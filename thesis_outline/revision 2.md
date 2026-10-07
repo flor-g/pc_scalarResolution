@@ -17192,3 +17192,46 @@ statement of the case. Two statements are available from the user's replies of �
   case; and whether the reworded sentence for §5.2.3 states the notion.
 - **Q248.** Whether statement (a) is the statement of the first link for the paper, or what the user's
   wording is.
+
+### 22.44 Three corrections: exhaustivity and affirmability are equivalent; both are defined within the domain; access is not divided (the user, 2026-10-07)
+
+> You got the flavor but you didn't put it quite correctly. Firstly, the truth of exhaustivity is equivalent with the truth of affirmability.  Secondly, for a partitive, both exhaustification and affirmation are defined within the domain; the domain (or the scale, in our case) is defined by the whole that is denoted by the definite of the partitive. Thirdly, recall that we do not hold that the listener/listener represent speaker knowledge and listener knowledge separately, so access is access, and we do not assume distinction between speaker access and listener access.
+
+**Ruling (R2-250).** Q247 is answered: the agent's statement of §22.43 is corrected in three points.
+Nothing is applied.
+
+| Point | The agent's statement in §22.43 | The user's correction |
+|---|---|---|
+| 1 | The opposition is non-affirmable "because *all* of the three letters cannot be affirmed in any case"; "an opposition is affirmable where the speaker's access settles the opposition whichever member holds". | Exhaustivity is true if and only if affirmability is true. No derivation through one member of the opposition is needed. |
+| 2 | "Affirmability is relative to the domain that the definite of the partitive denotes." | For a partitive, exhaustification and affirmation are both defined within the domain. The domain is the scale, and the whole that the definite of the partitive denotes defines the domain. |
+| 3 | "The speaker's access to the domain"; "a speaker who has looked at two of the three letters cannot affirm". | Access is access. The position holds one representation and does not distinguish the speaker's access from the listener's access (§19; the position on one representation). |
+
+*What the corrections change in the record.*
+- Step 3 of the argument of §22.35 read "affirmability leads to exhaustivity". The relation is an
+  equivalence. With step 2, the three conditions hold together: affirmability is true, ignorance is
+  absent, and the reading is exhaustive.
+- The rewording that §22.43 proposed for the draft of §5.2.3 ("whichever of the two members holds") is
+  withdrawn.
+- The column heading of the table of §22.43 should read "Access to the domain".
+- The agent wrote of the speaker's access in §§22.42 and 22.43. The scenario of the experiment may be
+  described so, because the stimulus says who looked at the letters. A statement of the argument may not.
+
+*The case of the letters in the user's terms.* The following is the agent's statement and awaits the
+user's word. The whole that "the letters" denotes defines the scale. Read as the three letters, the scale
+has three atoms and access covers two atoms, so affirmability is not true within the scale and the
+reading is not exhaustive. Read as the two letters, access covers the scale, so affirmability is true
+and the reading is exhaustive. "Access covers the scale" is the agent's phrase for the difference
+between the two readings.
+
+*A draft of the sentences for §5.2.3, replacing statement (a) of §22.43.*
+
+> For a partitive, the whole that the definite of the partitive denotes defines the scale, and exhaustification and affirmation are both defined within that scale. Exhaustivity is true if and only if affirmability is true. In "I have looked at 2 of the 3 letters. Some of the letters have checks inside." (Goodman & Stuhlmüller, 2013, p. 178), "the letters" denotes the three letters on the more natural reading, because the definite denotes the largest individual (Chierchia, 2010, p. 135). Access covers two of the three letters, so affirmability is not true within the scale, and the reading is not exhaustive. On the reading in which "the letters" denotes the two letters looked at, access covers the scale, and the reading is exhaustive. Access is not divided into the access of a speaker and the access of a listener, because the architecture holds one representation.
+
+**Question for the user.**
+- **Q249.** Step 1 of §22.35 says that the partitive entails affirmability. On the reading with three
+  letters the utterance is a partitive and affirmability is not true. The agent reads the second
+  correction as the statement of step 1 for the partitive: the partitive defines the scale within which
+  affirmation and exhaustification are defined, and affirmability is true where access covers the scale.
+  Whether that reading is right decides the wording of the first bullet of the §5.2.3 draft ("Focus on
+  *some*, and the partitive *some of the*, each entail that the content of the predicate is affirmed")
+  and of the consequence of §22.41 ("an entailed exhaustive reading").
