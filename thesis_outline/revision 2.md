@@ -16481,3 +16481,97 @@ oddness of *all* with two and for the oddness of *some* with a small set. The ad
   assume.
 - The addition to §1.3.2 (§22.31), Draft A and Draft B (§§22.28, 22.29, 22.31) and Q228 await the user's
   word. Open tasks of round EP: EP-T1 (the candidate cuts), EP-T2 (the notebook block and the run).
+
+### 22.33 Q231 redrafted; Barker's entailment stated; what "competition" means at the two levels (the user, 2026-10-07)
+
+> Q231: I meant the other. redraft.
+> Your addition to 1.3.2 should say explicitly that Barker argues the part-whole interpretation is achieved by entailment.
+> Also Marty's argument is a bit weird, let's look into it further. First of all, we want to think about what is possibly meant by "competition".  We may reasonably believe that an agent expects all utterances that belong to a scale to partition the scale. But is this presupposition or posterior inference? Note that a posterior inference (or implicature) can be targeted by negation and therefore should not be conflated with presupposition (as in "It is not the case that he ate some apples. " This can mean he ate more than some apples. As opposed to existence of "he" and "apples" are presupposed and not targeted by negation). I have observed that the literature invoke the concept of competition for both presupposition inference and posterior inference, but is "competition" for these two kinds of inference really the same thing?
+
+**Ruling (R2-239).** The drafts of §22.32 for Q227 are replaced by the drafts below, in which the
+half-width is not named and the pointer to §4.1.2 covers the half-width. The addition to §1.3.2 states
+Barker's entailment. Nothing is applied.
+
+*Drafts for Q227, second version.*
+
+| Place | Was | Now |
+|---|---|---|
+| §0, thesis statement, last sentence | The implicature result is conditional on the stipulated grid half-width (§4.1.7). | The implicature result is conditional on the number of atoms (§4.1.7), given stated boundary conditions (§4.1.2). |
+| §6.7, item 3, second sentence | At the stipulated half-width \(Z=6\), wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all* (§4.1.7). | Given stated boundary conditions (§4.1.2) and at the stipulated number of atoms \(n=10\), wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all* (§4.1.7). |
+| §6.7, item 3, fourth sentence | The result is conditional on the truncation: from \(Z=7\) the result fails over most of the domain (§4.1.7). | The result is conditional on the number of atoms: at the settings of §4.1.4 the result fails below a least number of atoms, which lies between 7 and 10 according to the base world prior (§4.1.7). |
+
+With the third row, the conclusion no longer says in words that the result fails from \(Z=7\). §§4.1.2,
+4.1.7 and 6.5 state the failure, and the pointer of the second row leads to §4.1.2.
+
+*The addition to §1.3.2, second version.* The sentence on Barker and Marty of §22.31 is replaced:
+
+> - In the comprehension experiment the utterance is a partitive, *Some of the marbles sank*, and the participant judges how many of the fifteen objects showed the effect (Degen, 2019, the code of the experiment). The form bears on the reading of the finding. Utterances with the partitive receive higher ratings of implicature strength than utterances with the bare *some* (Degen, 2015, p. 22), although the partitive "does not categorically force the proper part reading" (p. 21). A partitive with a numeral is deviant when the numeral equals the size of the set, as in *two of my parents* (Barker, 1998, p. 703). Barker argues that the part–whole interpretation is achieved by entailment: the partitive *of* denotes the proper-part relation, so a partitive entails that the whole is larger than the part named (pp. 703–704). Marty (2019, pp. 143, 150–152, 154) argues that the partitive *of* denotes the part-of relation, which includes the whole, and that the proper-part interpretation arises by competition with a definite alternative and behaves as a presupposition. The finding of §1.3.1 is therefore a finding about *some of the* (cf. §6.6).
+
+*A note on Barker's wording.* Barker writes the proper-part relation into the truth conditions of *of*
+(p. 703) and speaks of "proper partitivity entailments" (p. 704). On p. 703 Barker also writes that a use
+of *two of the books* "presupposes" at least three books. Marty (2019, p. 147) states Barker's view as an
+entailment of the asserted content, and adds that a version of Barker's view with a plain presupposition
+would fail on other data (p. 150).
+
+*What "competition" means: the discussion.*
+
+1. *What Marty means (pp. 154–157).* The competitors are structural alternatives that assert the same
+   content wherever both are defined and that differ in what the competitors presuppose (*three of the
+   lawyers* presupposes at least three lawyers; *the three lawyers* presupposes exactly three). The
+   hearer strengthens the weaker presupposition by negating the stronger. Marty implements the step with
+   an exhaustivity operator that acts on presuppositions, calls the step scalar reasoning, and says that
+   the operator reproduces the effects of *Maximize Presupposition*. Marty therefore treats the
+   competition behind a presupposition and the competition behind a scalar implicature as one mechanism
+   applied at two levels.
+2. *Where the two differ, on the sources held.*
+   - *What separates the competitors.* For a scalar implicature the competitor asserts more about the
+     world. For Marty's inference the competitor asserts the same and takes more for granted.
+   - *What the inference is about.* A scalar implicature concerns the state of the world. Marty's
+     inference concerns what is taken for granted: a partitive is felicitous only if it is not common
+     ground that the whole has exactly the number named (p. 155).
+   - *Negation.* Marty's inference holds whatever the monotonicity of the environment and escapes
+     negation (pp. 150, 156–157). A scalar implicature is absent under plain negation and can be targeted
+     by negation only in a marked use: *I don't expect that some students will do well, I expect that all
+     students will* needs focal stress or a strong contextual bias, and Horn classes the use as
+     metalinguistic negation (Chierchia et al., 2012, pp. 2305–2306); Levinson (2000, p. 41) gives the
+     same diagnostic. This difference is the user's diagnostic.
+   - *The speaker's knowledge.* Both inferences are suspended when the speaker is known to be ignorant
+     (Marty, 2019, p. 151, for the partitive; §1.1 for the scalar implicature). On this point the two
+     agree.
+3. *A caution on the diagnostic.* From the agent's memory, and from no source in the folder: negation in
+   its marked use can also target a presupposition (*The king of France is not bald, because there is no
+   king of France*). The diagnostic is therefore sharper in the form "the inference survives plain
+   negation" (presupposition) against "the inference is absent under plain negation and is reached only
+   by a marked negation" (implicature) **[verify]**.
+4. *The agent's answer to the user's question.* The schema is shared (a set of alternatives; a preference
+   among the alternatives; an inference from the form that was not used). The two competitions are not
+   the same thing: the competitors differ in a different respect, the inference concerns a different
+   object, and the two inferences behave differently under negation.
+5. *The user's expectation that the utterances of a scale partition the scale.* The following is the
+   agent's proposal, is demonstrated nowhere, and is for the user to judge. The expectation is held
+   before any utterance and concerns the lexicon, so the expectation is neither a presupposition of one
+   utterance nor a posterior inference about the state. What the expectation yields in a trial depends
+   on whether the context has already settled the relevant fact.
+   - Where the fact is settled (a person has two eyes; John has exactly three lawyers), the expectation
+     clashes with what is taken for granted, and the utterance is odd. The oddness survives negation
+     (*John did not blink all his eyes* is as odd), which is the behaviour of a presupposition.
+   - Where the fact is open (how many marbles sank), the expectation yields an inference about the
+     state (not all), which is absent under plain negation and reachable by a marked negation, which is
+     the behaviour of an implicature.
+   - In the terms of the paper, the first case is a clash with the base world prior and the second case
+     is a displacement of the settled belief. The expectation itself corresponds to the structure that
+     §5.2.2 proposes, in which each level holds an entry and the kernel of the entry, and to exposure
+     across trials (§5.2.1). On this reading the literature's two competitions are one expectation met
+     under two conditions of the prior, and neither is a competition within the trial.
+6. *A test of the first ground of Draft B.* Marty's test of the ignorant speaker (p. 151) can be applied
+   to *all*: "I cannot remember whether John has two cats or three, but all his cats are black" seems
+   acceptable to the agent. If the judgement holds, *all* does not carry a presupposition of more than
+   two atoms outright; the requirement is that it not be taken for granted that the atoms are exactly
+   two. The wording of the first ground of Draft B ("a presupposition that *all* carries") would then
+   need the same qualification that Marty brings against Barker.
+
+*Open for the user.*
+- **Q232.** Whether the conclusion may drop the sentence on \(Z=7\), as the third row of the table does.
+- **Q233.** Whether the proposal of item 5 is to enter the paper, and where (§5.2.1 or §6.6), or to stay
+  in the record.
+- **Q234.** Whether the first ground of Draft B is to be reworded in view of item 6.
