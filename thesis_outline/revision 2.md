@@ -14920,3 +14920,33 @@ second elicitation is in §4.1.1. The two types of asymmetry are in §5.1.3.
   pointer to the notebook, and then the plan of what is to be moved into the notebook. The computation on
   the second elicitation (B5) has no source in the notebook and belongs to that plan.
 - **Q188** stays an open task. The outline is not pushed.
+
+### 22.12 The degree-zero image; "What a scale's identity can be" (the user, 2026-10-06)
+
+> Q201: wording approved. No need to exchange bullet.
+> The table should be referred to as "what a scale's identity can be". There should be one and only one identity that defines an object such as scale. It is just not clear presently which would be the best definition. So we have suspended the uniqueness of identity and use "same" generously with clarifications.
+
+**Ruling (R2-219).** Applied (outline b8f0dbe).
+- **§4.2.1.** *Was:* "On the absolute scales one extreme image is exactly degree zero, a straight nail or
+  a plain circle." *Now:* "On the absolute scales one extreme image shows exactly the zero of the minimum
+  adjective's ordering (hereafter the degree-zero image), a straight nail or a plain circle."
+- **§5.1.1.** The classification of identities is a list of four candidates under a bold title, not a
+  table. The title is changed from "What a scale's identity is" to "What a scale's identity can be", and
+  the pointer in the bullet on zero and one names the new title. The two bullets keep their order.
+
+*The user's position, as the agent records the position.* One and only one identity should define an
+object such as a scale. Which identity is the best definition is not presently clear. The paper therefore
+suspends the uniqueness of the identity and uses "same" generously, with a clarification each time.
+
+*A draft that would state the position in the bullet, not applied.* The bullet still opens with a
+sentence that reads as if several identities held at once. *Was:* "A scale can be identified in more than
+one way, and each way is well defined once it names the maps under which two scales count as the same."
+*Now:* "One and only one identity should define an object such as a scale. Which identity best defines a
+scale is not presently clear. This paper therefore suspends the uniqueness of the identity and uses the
+word *same* for each candidate identity, with a clarification of which candidate is meant. Each candidate
+is well defined once the candidate names the maps under which two scales count as the same." The
+remainder of the bullet, with the four candidates and the notions that each candidate preserves, is
+unchanged.
+
+*Open for the user.*
+- **Q202.** Whether the opening of the bullet takes the draft above.
