@@ -16282,3 +16282,52 @@ would read:
 > - *The position of this paper.* This paper notes the reports and reserves its position: the paper does not take the reports to refute the prediction, and does not claim that the reports are mistaken. The two experiments do not test the conditions under which the author's judgement is stated, in three respects. Both experiments use the partitive *some of the*, and the judgement concerns the bare *some*. Goodman and Stuhlmüller (2013, p. 178) tell the participant that the speaker has looked at every object, and the sentence of the judgement says nothing of what the speaker knows. Both experiments report the mean of the responses of many participants (cf. §2.5), and a mean does not show whether an individual participant holds the exhaustive reading confidently. One difference does not favour the judgement: Goodman and Stuhlmüller choose scenarios with a high base rate, and the experiment finds the implicature although the prior favours *all*. The author's least number of six lies between the least numbers that the architecture gives under the default base world prior at \(\Lambda=128\) and at \(\Lambda=512\) (5 and 7); the lexical strength is not fitted to the judgement. For \(n\le4\) the architecture places the settled belief wholly on the cell of *all* (§4.1.7), which is more than an unstable exhaustive reading. A study that varies the number of atoms from two upward, with the bare *some*, without a statement of what the speaker knows and without a stated base rate, would test the prediction.
 
 Q225 to Q228 remain open.
+
+### 22.30 The form of *some* in Degen et al. (2015); the partitive and the proper part (the user, 2026-10-07)
+
+> Good. Can you check if the Degen wonky world experiment used partitive or not. Also, you are right to spot the difference on partitive, because to my understanding partitive carries exhaustive meaning(verify). Consider that if given a set A of n members, saying "n of A" is odd.
+
+**Ruling (R2-236).** Two checks are made and recorded. Nothing is applied.
+
+*Check 1: Degen et al. (2015) used the partitive.* The code of the comprehension experiment in the
+authors' repository, at the commit that block F.16 pins (827ba46), builds the utterance as the
+quantifier, the words "of the", the object and the effect
+(`experiments/2a_comprehension_gan/js/sinking-marbles-nullutterance.js`:
+`stim.quantifier + " of the " + stim.object + " " + stim.effect`). The quantifiers are *None*, *Some* and
+*All*, so the sentence was "Some of the marbles sank." The question was "How many marbles sank?", with a
+slider from 0 to 15. The check is made on the code of the experiment; `agent/literature/` holds no copy
+of the paper of Degen et al. (2015).
+
+*Check 2: what the literature says of the partitive.* The agent read summaries and abstracts only, so
+every statement below carries **[verify]**.
+- The user's observation is known as *proper partitivity*. On Barker (1998), a partitive denotes a proper
+  part: *three of John's friends* requires that John have at least four friends. On that account the
+  requirement belongs to the meaning of the partitive, which is the user's understanding.
+- The account is disputed. Marty (2019) holds that a partitive encodes the part-of relation without the
+  restriction to a proper part, and that the inference of a proper part arises by competition with the
+  definite alternative (*John's three lawyers*).
+- One fact stands against a requirement of a proper part that the construction always carries: *all of
+  the marbles*, *both of the marbles* and *each of the marbles* are acceptable and denote the whole.
+  The agent does not know how Barker treats these forms.
+- By the abstracts, the strength of the implicature of *some* depends on the partitive (Degen, 2015), and
+  *some of the* was rated less natural than *some* for the whole set (Degen & Tanenhaus, 2015).
+
+*What the two checks mean.*
+- All three experiments that bear on this matter (Goodman & Stuhlmüller, 2013; Degen & Goodman, 2014;
+  Degen et al., 2015) used the partitive. If the partitive carries or favours a proper-part meaning, an
+  exclusion of the all-state in these experiments may be owed in part to the partitive and not to *some*
+  alone. The first ground for reserve of §22.29 is strengthened.
+- The same point bears on §1.3.1. The finding that motivates the first stipulated commitment of §3.1
+  ("Even high-prior items retained low posterior probability for the all-state after *some*") was
+  obtained with *some of the*. The architecture has one entry for *some* and no entry for the partitive.
+  The paper at present does not state the form of the utterance in §1.3.2.
+
+*Draft, for the first ground of the position part of Draft B (§22.29).*
+
+> Both experiments use the partitive *some of the*, as does the experiment of Degen et al. (2015), and the judgement concerns the bare *some*. A partitive with a numeral is odd when the numeral equals the size of the set (*three of the three marbles*), and the literature disputes whether the requirement of a proper part belongs to the meaning of the partitive (Barker, 1998) or arises by competition with a definite alternative (Marty, 2019) **[verify]**. An implicature measured with the partitive may therefore be owed in part to the partitive.
+
+*Open for the user.*
+- **Q229.** Whether §1.3.2 is to state that the utterance of Degen et al. (2015) was the partitive *Some
+  of the marbles sank*, with a pointer to the note of §6.6.
+- **Q230.** Whether the user can supply Barker (1998), Marty (2019) and Degen (2015), or permits the agent
+  to download the works; and Degen et al. (2015), of which the folder holds no copy.
