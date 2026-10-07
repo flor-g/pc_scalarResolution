@@ -1045,7 +1045,18 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   at least half their minimum items and on 95 to 100% of their relative items; without them it is
   rejected for no item, and the antonym sums at positions 1 to 4 are 0.98, 0.97, 0.95, 0.93 (shapes) and
   0.99, 0.97, 0.87, 0.77 (artefacts). §4.2.6's departure stands without them (+0.28, +0.88).
-- Findings added later: none.
+- Findings added later: **2026-10-06, part (g)** (the user, `thesis_outline/revision 2.md` §22.9 Q198 and
+  §22.10, R2-217; class (b), reported statistics). The pairs of (e) are read cut by cut: if a minimum
+  adjective's truth region were the complement of its maximum antonym's on the same images, a maximum cut
+  at k would be a minimum cut at 7 - k. Per image set the block prints the total-variation distance
+  between the minimum adjective's cuts and the maximum adjective's cuts so mapped, the share of each
+  adjective's cuts at its modal cut, and whether the two modal cuts differ; it lists the sets at a
+  distance of at least 0.40 without the participants of (c). Without them: distance 0.06 (shapes, 11
+  sets) and 0.35 (artefacts, 12 sets), against 0.15 and 0.48 with them; modal share 0.94 against 1.00
+  (shapes) and 0.79 against 0.86 (artefacts); modal cuts differ in 0 of 11 and 3 of 12 sets. No model
+  enters; F.1-F.15 (f) print the same 449 lines as before, and the cell now prints 468. The ground is in
+  the paper (outline §5.1.3), not in the notebook. Audit: `agent/audits/2026-10-06-asymmetry-types/`
+  (twelve shape sets, where the block scores F.12 (c)'s eleven).
 
 ### B10. The notebooks report the conditions and take no position on what counts as strengthening
 - Status: Settled
