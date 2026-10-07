@@ -14607,3 +14607,100 @@ the comparison of antonyms draw on the same responses, and the data cannot separ
 *Open for the user.* Q195 stands in a narrower form: whether the sentence of §5.1.3 that the departure of
 the posterior "does not require a broken symmetry" is to stand beside the first type. Q190 and Q194
 stand. Q196 is withdrawn. Q188 stays an open task.
+
+### 22.9 The placement approved; the problem of §5.1.3 set out (the user, 2026-10-06)
+
+> Q190: approved. Q195: can you say more about the problem here?
+
+**Ruling (R2-216).** Q190 is settled: §5.3.2 is written under the second placement of §5.2.5, and the
+statement about \(\theta_A\) (\(\theta_A\) rests at one and can only approach zero) is what makes the two
+ends differ. EP-6 is drafted accordingly and is not applied. Q195 is explained; nothing is specified for
+it.
+
+#### EP-6: drafts
+
+- **EP-6a** (§5.2.5, the second placement). *Was:* "The flip remains a symmetry, and the asymmetry is not
+  resolved." *Now:* "The flip remains a symmetry of the two lexical cuts, so the placement taken alone
+  does not resolve the asymmetry. Conjecture II is stated under this placement and adds the statement
+  that makes the two ends differ: \(\theta_A\) rests at one and can only approach zero (§5.3.2)."
+- **EP-6b** (§5.3.2, the cut as a state). *Was:* "The alternative cut \(\theta_A\) is a state settled
+  within the trial. For a minimum adjective it lies at the zero end, with the lexical cut at the other:
+  that is the point of the flip (§5.1.2), which the minimum class involves and the maximum class does
+  not." *Now:* "The alternative cut \(\theta_A\) is a state settled within the trial. The conjecture is
+  stated under the second placement of §5.2.5, in which an entry keeps both lexical cuts and \(\theta_A\)
+  lies between the two lexical cuts. For a minimum adjective \(\theta_A\) lies towards the zero end, near
+  the lexical cut \(-\theta_L\): that is the point of the flip (§5.1.2), which the minimum class involves
+  and the maximum class does not."
+- **EP-6c** (§5.3.4, what the corner is here). *Was:* "*Some* is resolved as \([-\theta_L,\theta_A]\),
+  with the lexical cut at the zero end and the alternative cut, inclusive, towards one. Its reflection is
+  \([\theta_A,\theta_L]\): the lexical cut at the *all* end, and the alternative cut towards zero."
+  *Now:* "*Some* is resolved as \([-\theta_L,\theta_A]\), bounded by the lexical cut at the zero end and
+  by the alternative cut, inclusive, towards one. The reflection of this region is
+  \([\theta_A,\theta_L]\), bounded by the lexical cut at the *all* end and by the alternative cut towards
+  zero."
+
+The sentence of §5.2.5 that follows the two placements ("The choice between them is left open") and item
+7 of §5.4 are unchanged: the placement remains to be derived, and Conjecture II states which placement
+the conjecture uses.
+
+#### Q195: the problem in full
+
+*A maximum adjective and a minimum adjective are flips of each other, and a flip is more than a mirror
+image.* The flip reverses the scale and negates the entry (§5.1.2). The flip therefore turns a small
+truth region, the one cell at the top, into a large truth region, everything except the one cell at the
+bottom. A model whose two ends are exactly symmetric consequently predicts that the two classes look
+different in several respects:
+- the maximum class's judgements are categorical at one, and the minimum class's judgements are spread
+  over the scale above zero;
+- literal conditioning on the small region leaves nothing further to settle, and literal conditioning on
+  the large region leaves a belief that the settlement can still move;
+- the posterior of the minimum class therefore departs from the truth judgements of the minimum class,
+  and the posterior of the maximum class does not.
+
+The present architecture is such a model: the flip of the architecture is exact, and the architecture
+produces the direction of the departure (§§4.2.4–4.2.5). §5.1.3 says on this ground that the departure
+"does not require a broken symmetry".
+
+*Why the user's first statement meets that sentence.* The user's statement is that the two classes "still
+have different shapes" and that the difference would not arise "if the two ends of the scale were
+symmetric". The inference holds for one kind of difference and fails for another.
+- A difference that the flip itself carries over (the three items above) arises with exactly symmetric
+  ends. A difference of this kind does not show that the ends are asymmetric.
+- A difference beyond what the flip carries over cannot arise with symmetric ends. A difference of this
+  kind is what §5.1.3 calls the asymmetry that the argument locates.
+
+The test that separates the two kinds is the mirror comparison of §22.7: under symmetric ends, the cuts
+of a minimum adjective are the mirror image of the cuts of the maximum antonym.
+
+*What the data give for the difference beyond the flip, without the 23 participants.*
+- *Spread.* The cuts of the minimum class are less concentrated than the mirrored cuts of the maximum
+  class: the mean share at the modal position is 0.94 against 1.00 under shapes and 0.79 against 0.86
+  under artefacts. The difference under shapes is small.
+- *Displacement.* Under artefacts the modal cut of the minimum adjective lies above the mirror position
+  in three of twelve image sets (*bumpy* on the shoe at position 4; *spotted* on the pillow and *striped*
+  on the shirt at position 3), and a fourth set (*curved* on the palm) is split between positions 2 and
+  4. Under shapes no modal cut is displaced.
+- The spread near zero is what the first type concerns, and the displacement by item is what the second
+  type concerns. §22.8 said that the data cannot separate the two types; the distinction between spread
+  and displacement separates the two types in part.
+
+*What is to be decided.*
+- If the first type is stated on the truth judgements, as a difference beyond the flip (the spread of the
+  cuts near zero against the sharpness of the cuts at one), the sentence of §5.1.3 can stand: the
+  sentence concerns the departure of the posterior, which symmetric ends produce.
+- If the first type is meant to rest on the departure of the posterior, the sentence of §5.1.3 has to be
+  withdrawn, and the outline needs an argument that symmetric ends cannot produce the departure. The
+  outline has no such argument: §4.2.6 compares directions only.
+- In either case "Which asymmetry" in §5.1.3 would be rewritten to name the user's two types, each with
+  the evidence that survives the removal of the 23 participants, and §5.1.5 would say which candidate
+  answers to which type.
+
+The agent recommends the first course.
+
+*Open for the user.*
+- **Q197.** Whether the first type is stated as the difference beyond the flip in the truth judgements,
+  with the sentence of §5.1.3 on the posterior kept.
+- **Q198.** Whether the agent drafts the rewriting of "Which asymmetry" (§5.1.3) and of §5.1.5 on the two
+  types, and whether block F.15 of the notebook is to print the mirror comparison (spread and
+  displacement) on which the rewriting would rest.
+- **Q199.** Whether EP-6 is applied together with groups B and C (Q194).
