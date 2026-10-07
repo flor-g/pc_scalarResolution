@@ -15641,3 +15641,86 @@ quoted a label that changed.
 
 *What remains of round EP.* The language of group E; the word-allocation table (EP-13); the open task on
 content (Q188). The outline and the notebook are not pushed.
+
+### 22.21 The language pass begun: Section 0, Section 1 and the variants of spelling drafted (the user, 2026-10-06)
+
+> go ahead.
+
+The instruction answers the agent's statement that the language pass (group E of §22.1) would be taken up
+next, section by section, and that each section's changes would be shown before they are applied.
+**Nothing of this subsection is applied.**
+
+*The specification.* Every edit is a pair of a passage as it stands and the passage as proposed. The
+pairs are held in three files of `agent/audits/2026-10-06-language-pass/`, each with a rendered table:
+
+| File | Scope | Edits | Words, was | Words, now |
+|---|---|---:|---:|---:|
+| `lp_s0.py` (`lp_s0.md`) | Section 0, with the core terminology, the roadmap and footnote `terms` | 21 | 280 | 333 |
+| `lp_s1.py` (`lp_s1.md`) | Section 1, with footnotes `local` and `contextblind` | 81 | 1,425 | 1,673 |
+| `lp_sg.py` (`lp_sg.md`) | Variants of spelling and naming in Sections 2 to 6 | 18 | 113 | 124 |
+
+`lp_tool.py check` confirms that each of the 120 passages occurs exactly once in the outline and that no
+two passages overlap. The edits are numbered LP0-01 to LP0-21, LP1-01 to LP1-81 and LPG-01 to LPG-18.
+
+*The kinds of edit.* Of the 102 edits of Sections 0 and 1, 72 replace a reference word by the noun
+(Entry 4a), 22 complete an elliptical construction or a list without a verb (Entry 6), 3 remove or
+restate a negation frame (Entry 4b), 2 concern register, and 3 concern a variant of spelling or naming.
+
+*The standard applied to reference words.* A pronoun or a demonstrative is replaced by the noun in two
+cases: where a second noun of the same sentence or of the preceding sentence could be the antecedent,
+and where a sentence opens with "It", "They", "This" or "These" and refers back across the sentence
+boundary. A pronoun is kept where the antecedent is the only noun of the pronoun's own clause that the
+pronoun could stand for ("a unit updates from its own afferents"; "an assertion is *affirmative* if it is
+true precisely in the circumstances in which it can be affirmed").
+
+*What the pass leaves alone.*
+- The thesis statement and the sentences of the roadmap that are the user's wording.
+- The imperative stems of the outline ("State the position.", "Report …"), which are directions for
+  drafting.
+- Run-in labels in bold or italic type, which serve as headings.
+- "Our present architecture", which Sections 0 to 2 use 13 times, beside "the present architecture" of
+  Sections 3 to 6. The possessive marks the architecture of this paper against the architectures of the
+  literature that the background reports.
+
+*Edits that do more than restate a sentence.*
+- **LP0-14.** "Two findings go beyond it" is read as "go beyond the present architecture". The other
+  possible antecedent is the thesis (Q217).
+- **LP1-07.** "Report how the two differ in behaviour" names the two: ignorance implicatures and scalar
+  implicatures. The preceding bullets offer two other pairs (the weak and the strong inference; the
+  Gricean and the grammatical account).
+- **LP1-10.** "The two can coexist" names the two. The source was read for this edit: "The SI and the
+  ignorance implicature can, of course, coexist" (Chierchia, 2017, p. 257, at his (30)).
+- **LP1-13.** "A substantive baseline rather than a straw theory" loses the negated half, which the next
+  sentence makes unnecessary (Entry 4b, check 1).
+- **LP1-17.** "Which the paper does not report" meant the paper of Degen et al. (2015). "The paper" is
+  this paper's name for itself, so the sentence now names Degen et al.
+- **LP1-58.** The list of motivations in §1.6, item 4, had no verb, and the list counted "the processing
+  cost measured for scalar implicature" among the motivations. A measured cost is evidence of the effort
+  and is not a motivation, so the proposed text reports Bott and Noveck (2004) in a sentence of their own.
+- **LP1-71.** "Their contrast concerns novel geometric shapes and familiar artefacts, not prior
+  sharpness" had no antecedent for "their contrast" or for "prior sharpness". The proposed text states
+  both.
+
+*Variants settled in `lp_sg.py`.* "Per cent" for "percent" (4) and for "%" in running text (2); "towards"
+for "toward" (8); "read-out" for "readout" (1); "alternative set" for "alternatives set" (3, two of the
+three in `lp_s1.py`); "this paper" for "this study" (2, one of the two in `lp_s0.py`); "the result of nb
+appdx. C" for "Appendix C's result" (Entry 9). "Fallback" occurs twice and in one spelling, so no change
+is needed.
+
+*The effect on length.* The 120 edits add 312 words (1,818 words become 2,130). Naming a referent costs
+words, so the language pass lengthens the outline. At the rate of Sections 0 and 1, the whole pass adds
+between 1,000 and 1,500 words.
+
+*Open for the user.*
+- **Q214.** Whether the standard for reference words stated above is the right one, or whether every
+  pronoun is to be replaced, including a pronoun with one possible antecedent.
+- **Q215.** The thesis statement opens "This study proposes". Entry 6 of the composition guide asks for
+  "this paper". The wording is the user's, so the pass does not change the phrase.
+- **Q216.** Entry 9 asks that every reference to a section use "§". "Section N" stands inside sentences
+  20 times, in each case for a whole numbered section ("Section 5 proposes", "the proposal of Section
+  5"), and some of the occurrences are the user's wording. The agent recommends that "Section N" be kept
+  for a whole numbered section in running text and that Entry 9 be amended to say so.
+- **Q217.** LP0-14: whether "Two findings go beyond it" means "beyond the present architecture".
+
+*What remains of round EP.* The language pass of Sections 2 to 6; the word-allocation table (EP-13); the
+open task on content (Q188). The outline and the notebook are not pushed.
