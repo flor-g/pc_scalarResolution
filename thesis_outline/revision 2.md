@@ -14854,7 +14854,7 @@ and 24 footnotes remain. AS-4 supersedes draft C9 of §22.6.
   substance that the adjective measures is absent; what fixes the substance is not specified."
 
 *Length.* Groups B and C remove 524 words. EP-6 and the asymmetry drafts add about 790 words, most of
-them in §5.1.1 and §5.1.3. The three sets together leave the outline 265 words longer than at cb2c8cf.
+them in §5.1.1 and §5.1.3. The three sets together leave the outline 263 words longer than at cb2c8cf.
 
 *Open for the user.*
 - **Q200.** Whether the asymmetry drafts AS-1 to AS-7 are approved, in particular the sentence of AS-1 on
