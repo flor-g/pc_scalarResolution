@@ -15121,3 +15121,29 @@ given in prose (§§4.1.5, 4.2.2 to 4.2.6).
 - **Q202** stands: the opening of the bullet "What a scale's identity can be".
 - **Next stages of group D:** Section 4 (§§4.1.1, 4.1.3, 4.1.5, 4.1.6, 4.2.1 to 4.2.6), then §2.2 and
   Section 6, then the plan of what is to be moved into the notebook.
+
+### 22.14 Stage 1 and the opening of the identity bullet applied (the user, 2026-10-06)
+
+> Q202: approved.  Q203: approved, Remember to leave pointers at where they are dropped.
+
+**Ruling (R2-221).** Applied (outline 57b45ae).
+- **Q202.** The bullet "What a scale's identity can be" opens with the draft of §22.12.
+- **Q203.** The ten drafts of §22.13 are applied. Before the application the agent checked each draft for
+  a pointer at the place of the drop, and made four pointers explicit:
+  - D1 ends "(below; nbtc 3 §1)", because nbtc 3 §1 holds the remark that the construction does not
+    require an unbounded coordinate;
+  - D2 reads "Three reasons motivate the stipulation, and nbtc 3 §1 sets out each reason";
+  - D7 cites "nbtc 3 §§8.1–8.4, 8.6", because §8.6 holds the ground in the linear maps, the clamped field
+    and the finite variances;
+  - D8 cites "nb appdx. B, *Locality*".
+- The other six drafts already carried the pointer: D3 (nbtc 3 §3, item 4), D4 (nb appdx. A, Eq. A5,
+  "where the derivation is given"), D5 ("nb appdx. B gives the cases"), D6 (nbtc 3, preamble item 7;
+  §8.3), D9 (nbtc 3 §4, item 5; §1) and D10 (nb appdx. A).
+
+*Checks.* The ten lines matched exactly once in a dry run. The outline keeps 24 footnotes, and every
+section pointer resolves. Section 3 is 265 words shorter.
+
+*Standing rule recorded.* Wherever the paper drops content that the notebook holds, the place of the drop
+carries a pointer to the cell or appendix of the notebook that holds the content.
+
+*Next.* Stage 2 of group D, Section 4.
