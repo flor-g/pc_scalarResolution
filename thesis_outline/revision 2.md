@@ -16129,3 +16129,118 @@ can be cited until a file is supplied.
   threshold the architecture places the mode inside the cell of *all*.
 - **Q224.** Whether the block of the notebook is to print every \(n\) from 2 to 12, so that the paper
   can point to a printed threshold. At present the located thresholds are held only by the audit.
+
+### 22.28 The table to be reported; the argument, the user's judgement and the literature; drafts (the user, 2026-10-07)
+
+> I have to say that even at five the exhaustive reading is unstable for me. Whether this is generally true needs an empirical study. For me, when I don't have a strong prior, the threshold at which the exhaustive reading first holds stably is n=6.
+> We do want to report the table you presented to me above.
+> We also want to mention what the literature says about this beside our argument. We also don't want to take what is argued by the literature as grantedly true.
+
+**Ruling (R2-234).**
+- The paper reports the table of the least number of atoms (Q222 settled).
+- The user's argument is stated in the paper, with the user's introspective judgement marked as a
+  judgement: the exhaustive reading is unstable at five atoms and first holds stably at six, where no
+  strong prior is held; whether the judgement is general requires an empirical study (Q223 settled).
+- The paper states what the literature reports beside the argument and reserves its position on the
+  literature (composition guide, Entry 3b).
+- **Nothing of this subsection is applied.** The drafts below await the user's word.
+
+*The table, with every cell run.* The audit of §22.27 was extended so that every cell is evaluated at
+every \(n\) (`agent/audits/2026-10-07-atoms-threshold/`). Three cells of the table shown to the user
+change, because the first run used a ladder that skipped values of \(n\): under \(\mathrm{Beta}(64,1)\)
+the least \(n\) is 14 at \(\Lambda=128\) (shown as 15), 17 at \(\Lambda=32\) (shown as 20) and 19 at
+\(\Lambda=8\) (shown as 20). In each of the three cells an entry does not hold. The cells that were not
+run are now run. Once the criterion holds at some \(n\), the criterion holds at every larger \(n\) up to
+40 in every cell.
+
+| \(\Lambda\) | \(Z\) | \(\mathcal N(0,1)\) | \(\mathrm{Beta}(1,1)\) | \(\mathrm{Beta}(1,3)\) | \(\mathrm{Beta}(3,1)\) | \(\mathrm{Beta}(64,1)\) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 512 | 6 | 7 | 8 | 7 | 8 | 10 |
+| 128 | 6 | 5 | 7 | 5 | 7 | 14* |
+| 32 | 6 | 3 | 5 | 2 | 6 | 17* |
+| 8 | 6 | 2 | 2 | 2 | 4* | 19* |
+| 512 | 5 | 5 | 6 | 5 | 6 | 7 |
+| 512 | 7 | 10 | 12 | 10 | 12 | 16 |
+
+An asterisk marks a cell at which an entry does not hold against the base world prior. At \(Z=8\) the
+row is 15, 18, 15, 18 and 23.
+
+*What the literature reports.* The agent searched for sources and read two papers. The tool that reads a
+web page saved a copy of each of the two papers in the folder of results of the session, which the agent
+did not intend; the copies are not in `agent/literature/` (Q225).
+- **Goodman and Stuhlmüller (2013)**, which the reference list holds. Experiment 1 used scenarios with
+  three objects (p. 178). Where the speaker had looked at all three objects and said *some of the …*,
+  "bets on 3 were less than bets on 2" (p. 179; \(t(43)=-10.2\), \(p<.001\)). The scenarios were chosen
+  with a high base rate of the property (p. 178). The experiment therefore reports an implicature at a
+  domain of three objects.
+- **Degen and Goodman (2014)**, *Proceedings of the 36th Annual Meeting of the Cognitive Science
+  Society*, pp. 397–402, which the reference list does not hold. The total number of marbles was 4 or
+  16, and the utterance was *I found some of the marbles*. With truth judgements, participants were more
+  likely to reject the sentence when the set was small (Exp. 1, p. 399); ratings of how likely a speaker
+  is to use *some* were lower when the set was small (Exp. 2, p. 399). With a direct measure of
+  interpretation, the ratings of the complete set were near floor (0.09 to 0.13) at both sizes and no
+  effect of set size reached significance (Exp. 3, p. 400). The authors attribute the effect of a small
+  set to the effort that a speaker spends to establish the size of a larger set (p. 398). The paper
+  therefore reports an implicature at four objects that is at least as strong as the implicature at
+  sixteen.
+- **Degen and Tanenhaus (2015)**, which the reference list holds. By the abstract, *some* was rated less
+  natural for small sets (1, 2 and 3 of 13 gumballs) and for the whole set, and number terms lowered the
+  naturalness of *some* for small sets. The size that varies is the size of the set that *some* refers
+  to, and the domain has 13 objects throughout. The agent could not read the paper: the page of the
+  archive asks for a check that the reader is not a robot, which the agent does not bypass **[verify]**.
+- **The oddness of *all* with a domain of two.** By a summary that a search returned, Percus (2006) and
+  Sauerland (2008) discuss the "anti-duality" of universal quantifiers with the example *Philippe broke
+  all his arms*, and attribute the oddness to competition with *both* under *Maximize Presupposition*
+  (Heim, 1991). The agent has read none of the three works **[verify]**.
+
+*What the reports mean for the argument.*
+- On the first point the literature agrees with the observation and differs on the account: the oddness
+  is derived from competition with *both*, and *all* is not held to carry a presupposition of
+  cardinality.
+- On the second point the two experiments that the agent read report an implicature at three objects and
+  at four. The reports run against the user's judgement and against the prediction of the architecture
+  at the settings of §4.1, under which the settled mode at three and at four atoms lies inside the cell
+  of *all*.
+- Grounds on which the paper may reserve its position, each a fact about the experiments: both use the
+  partitive *some of the*, and the user's sentence uses the bare *some*; both state the size of the set
+  to the participant; Goodman and Stuhlmüller state that the speaker has looked at every object and
+  choose a high base rate; both report responses pooled over participants (cf. §2.5); and Degen and
+  Goodman's own subject is that the measured strength of the implicature differs with the dependent
+  measure.
+
+*Draft A, for §4.1.7, a new bullet after the bullet on the truncation.*
+
+> - **The number of atoms.** The support is also conditional on the number of atoms. H1 is stated at \(n=10\), a stipulated value (§3.3). Empirically, at each setting the mode position criterion holds from a least number of atoms upward and fails below that number, and the least number depends on the lexical strength, on the base world prior and on the half-width (nb appdx. A):
+>
+>   [the table above]
+>
+>   Each cell gives the least \(n\) at which the settled mode under *some* lies outside the cell of *all*. An asterisk marks a cell at which an entry does not hold against the base world prior; such a cell lies outside the domain of H1. At \(\Lambda=512\) and \(Z=6\), \(n=10\) is the least number of atoms at which H1 holds under all five base world priors. Below the least number the architecture does not merely withhold the implicature. Under the four diffuse base world priors the literal listener's mode lies outside the cell of *all*, and the settlement moves the mode into the cell. Under \(\mathcal N(0,1)\) at \(\Lambda=512\), the normalized mass on the cell of *all* is 1.00 at \(n\le4\), 0.98 at \(n=5\), 0.91 at \(n=6\), 0.43 at \(n=7\), 0.18 at \(n=8\) and 0.01 at \(n=10\). A smaller \(n\) and a larger \(Z\) both widen the cell of *all* in \(\zeta\); whether the two dependences have one cause is not established. Whether a least number of atoms is a desirable prediction is discussed in §6.6.
+
+*Draft B, for §6.6, a new bullet.*
+
+> - **A least number of atoms.** The present architecture predicts that the implicature of *some* is absent below a least number of atoms and present from that number upward (§4.1.7). The least number is not a constant of the architecture: at \(\Lambda=512\) and \(Z=6\) the least number lies between 7 and 10, according to the base world prior, and the least number falls as the lexical strength falls. This paper offers two grounds on which a prediction of this kind is desirable.
+>   - *The scale ⟨*some*, *all*⟩ presumes more than two atoms.* The sentence *John blinked all his eyes* is odd. The oddness can be understood as a contradiction between two presuppositions: the presupposition, from world knowledge, that a person has two eyes, and a presupposition that *all* carries, namely that the scale has more than two atoms.
+>   - *With few atoms the exhaustive reading is unstable.* After *John threw three marbles into the water. Some marbles sank*, the interpretation that fewer than three marbles sank is not confidently available. This judgement is the introspective judgement of the author. By the same judgement the exhaustive reading is still unstable at five atoms and first holds stably at six atoms, where no strong prior is held. Whether the judgement is general requires an empirical study.
+>   - *What the literature reports.* The oddness of *all* with a domain of two is attributed in the literature to competition with *both*, and not to a presupposition that *all* carries (Percus, 2006; Sauerland, 2008, after Heim, 1991) **[verify]**. Experiments report an implicature in small domains: with three objects and a speaker who has looked at all three, participants bet less on three than on two (Goodman & Stuhlmüller, 2013, p. 179), and with four marbles the implicature was at least as strong as with sixteen, which the authors attribute to the effort of establishing the size of the larger set (Degen & Goodman, 2014, pp. 398–400). *Some* is rated less natural for sets of one to three objects when number terms are available (Degen & Tanenhaus, 2015) **[verify]**. Each of these accounts explains the effect of a small domain by competition with an alternative or by the speaker's effort, and the two experiments report an implicature at three and at four objects, where the architecture at the settings of §4.1 predicts none and the author's judgement finds none.
+>   - *The position of this paper.* This paper notes the reports and reserves its position. Both experiments use the partitive *some of the*, state the size of the set, and report responses pooled over participants (cf. §2.5); Goodman and Stuhlmüller (2013, p. 178) state that the speaker has looked at every object and choose scenarios with a high base rate. The reports therefore do not settle what a listener infers from the bare *some* where no strong prior is held. The author's least number of six lies between the least numbers that the architecture gives under the default base world prior at \(\Lambda=128\) and at \(\Lambda=512\) (5 and 7); the lexical strength is not fitted to the judgement. For \(n\le4\) the architecture places the settled belief wholly on the cell of *all* (§4.1.7), which is more than an unstable exhaustive reading. A study that varies the number of atoms from two upward, with the bare *some* and without a stated base rate, would test the prediction.
+
+*Changes that follow from the two drafts.*
+- **Notebook.** The paper may point to a printed table only (decision C6). A block of Code Cell A,
+  `atoms_threshold_report`, would print the table above and the masses of Draft A, and Appendix A would
+  gain a paragraph that states what the block prints. The notebook would be run once on a scratch copy.
+- **§3.3.** "The value \(n=10\) is stipulated as well; what fixes \(n\) is left open (nb appdx. A)" would
+  gain a pointer to §4.1.7.
+- **Reference list.** Degen and Goodman (2014) would be added; Percus (2006), Sauerland (2008) and Heim
+  (1991) would be added when the works are read.
+
+*Open for the user.*
+- **Q225.** Whether the two copies that the tool saved (Goodman & Stuhlmüller, 2013; Degen & Goodman,
+  2014) may be placed in `agent/literature/`, which stays untracked, so that the paper can cite the two
+  papers under the rule of `agent.md`; and whether the user can supply Percus (2006), Sauerland (2008),
+  Heim (1991) and Degen and Tanenhaus (2015), or permits the agent to download the works.
+- **Q226.** Whether the notebook block is to be written and the notebook run.
+- **Q227.** Whether the thesis statement and item 3 of §6.7, which state that the implicature result is
+  conditional on the half-width, are also to name the number of atoms. The thesis statement is the
+  user's wording.
+- **Q228.** Whether Draft B may say "two grounds on which a prediction of this kind is desirable", given
+  that the two experiments report an implicature at three and at four objects.

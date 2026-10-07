@@ -47,9 +47,24 @@ for n in LADDER:
     r = row(n, 512.0, PRIORS["N(0,1)"])
     print(f"  n={n:>3}  mode s={r['mode_s']:.4f}  cell from s={r['s_cut']:.4f}  P(all|some)={r['mass']:.4f}  theta_u*={r['theta_u']:.1f}")
 
-print("\nHalf-width: Lambda = 512, K at the spacing of Z = 6 (0.12), N(0,1) and Beta(64,1): least n at which the mode position criterion is met")
-for Z, K in ((5.0, 84), (6.0, 101), (7.0, 118), (8.0, 134)):
-    for name in ("N(0,1)", "Beta(1,1)", "Beta(64,1)"):
-        first = next((n for n in range(2, 60) if math.log(2 * n - 1) < Z and row(n, 512.0, PRIORS[name], K=K, Z=Z)["out"]), None)
-        runs = [n for n in range(2, 40) if math.log(2 * n - 1) < Z and row(n, 512.0, PRIORS[name], K=K, Z=Z)["out"]]
-        print(f"  Z={Z:g} K={K} {name:>10}: least n = {first}; met at n in 2..39: {runs[:12]}{'...' if len(runs) > 12 else ''}")
+print("\nLeast n at which the mode position criterion is met, by setting and base world prior")
+print("  ('*' marks a least n at which an entry does not hold; K keeps the node spacing of Z = 6, K = 101)")
+print(f"  {'Lambda':>6} {'Z':>3} {'K':>4} " + " ".join(f"{name:>11}" for name in PRIORS))
+def least(lam, Z, K, prior):
+    for n in range(2, 80):
+        if math.log(2 * n - 1) >= Z:
+            return None, True
+        r = row(n, lam, prior, K=K, Z=Z)
+        if r["out"]:
+            # the criterion must then hold at every larger n that the grid admits, up to 40
+            later = all(row(k, lam, prior, K=K, Z=Z)["out"] for k in range(n, 41) if math.log(2 * k - 1) < Z)
+            return (n, r["hold"]) if later else (-n, r["hold"])
+    return None, True
+for lam, Z, K in ((512.0, 6.0, 101), (128.0, 6.0, 101), (32.0, 6.0, 101), (8.0, 6.0, 101),
+                  (512.0, 5.0, 84), (512.0, 7.0, 118), (512.0, 8.0, 134)):
+    cells = []
+    for name, pr in PRIORS.items():
+        n, hold = least(lam, Z, K, pr)
+        cells.append(f"{'none' if n is None else n}{'' if hold else '*'}".rjust(11))
+    print(f"  {lam:>6g} {Z:>3g} {K:>4} " + " ".join(cells))
+print("  (a negative entry would mean that the criterion fails again at some larger n up to 40)")
