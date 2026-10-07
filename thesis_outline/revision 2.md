@@ -15599,3 +15599,45 @@ over $s$", whereas this phase infers no precision.
 - **Q212.** Whether the printed lines and comments of the code cells are to be aligned as well, which
   needs a run.
 - **Q213.** Whether the sentence of Text cell 2 on a scalar precision \(w\) is to be removed.
+
+### 22.20 The code cells aligned with the coined term; a sentence of Text cell 2 removed (the user, 2026-10-06)
+
+> Q212: yes. Q213: yes.
+
+**Ruling (R2-227).** Applied (notebook 1c55876; decision C12).
+- **Q213.** The sentence of Text cell 2 on a scalar precision \(w\) is removed, because this phase infers
+  no precision.
+- **Q212.** The comments, the docstrings and the printed lines of the code cells are aligned: 135
+  comments and strings change in ten code cells. Identifiers (`base_prior`, `beta_world_prior`,
+  `BASE_WORLD_PRIORS`, `prior_variation_report`) and the data key `["prior"]`, which reads the column of
+  `xiang_items.csv`, are unchanged. The script with every was/now pair is
+  `agent/audits/2026-10-06-notebook-moves/nb_bwp_code.py`.
+
+*The rules applied.*
+- Free text reads "base world prior" ("under every base world prior", "the flat base world prior's
+  coupling").
+- A bare "the prior" reads `ell_0` where the log field is meant ("holds against ell_0", "ell_0 simply
+  overrides the lexicon") and "the base world prior" where a mass or a distribution is meant ("the base
+  world prior already puts 95.7% of its mass in the all-region").
+- Table headers keep their column widths, so a header cannot hold the full term. The name column of a
+  table of base world priors is headed `p_0`, and derived headers follow: `E[s] p_0`, `q_lit-p_0`,
+  `model-p_0`, `data-p_0`, `ell_0 mode s`. The agent chose `p_0` for the name column because several
+  tables already carry a value column headed `ell_0`.
+- In Code Cell F the data object reads "elicited prior", and the input that the control of block F.14
+  replaces reads "base world prior".
+
+*One change beyond comments and strings.* In three tables of Code Cell F (blocks F.4, F.6 and F.7) the
+word "prior" was a string constant that served both as the name of a level in a loop and as the printed
+label of a row. A first run left the seven labels unchanged, because the rule protected exact `"prior"`
+strings as data keys. The level name is now `"p_0"` in the three loops (seven string constants), and the
+data key is untouched. The second run is the one committed.
+
+*The run.* The run was made on a scratch copy from the repository root: RUNNER OK, 0 error outputs, 8
+figures, 950 s. A check written for this step compares every number that every code cell prints, before
+and after: the counts are 605, 829, 478, 786, 1,654, 163, 704, 182, 1,885 and 233 numbers in the ten
+cells that print, and every number is identical. The number of printed lines is unchanged in every cell,
+and 109 lines differ in labels only. No printed line says "prior" outside the named terms. No text cell
+quoted a label that changed.
+
+*What remains of round EP.* The language of group E; the word-allocation table (EP-13); the open task on
+content (Q188). The outline and the notebook are not pushed.
