@@ -17458,3 +17458,150 @@ with pages.
   beside Degen and Goodman (2014). That draft is not changed by this ruling and still awaits the user's
   word, with the other drafts.
 - The sentence that §22.44 drafted for §5.2.3 on the letters is withdrawn with the passage.
+
+### 22.50 A language pass on the drafted additions (the user, 2026-10-08)
+
+> can you do a language pass on the drafted additions and show me?
+
+**Ruling (R2-256).** The nine additions of §22.40 are restated below after a language pass. Each addition
+is first brought up to the rulings made since the addition was drafted (§§22.39, 22.41, 22.44, 22.49);
+those changes are listed as *consolidation*. The changes of the pass are listed as *language*. A change
+that corrects a fact is listed as *fact*. Nothing is applied.
+
+*The standard of the pass.* Complete sentences; no elliptical construction; a reference word is replaced
+where a second antecedent is possible (Q214); "§" for every section reference; "base world prior" and no
+bare "the prior"; "conjecture" only for Conjectures I to IV; the imperative stems of §1 are left alone;
+sentences that the user worded are left alone, and a suggested change to such a sentence is put as a
+question.
+
+**Addition 1. §0, the last sentence of the thesis statement.**
+
+> The implicature result is conditional on the number of atoms (§4.1.7), given the stated boundary conditions (§4.1.2).
+
+- *Language.* "given stated boundary conditions" → "given the stated boundary conditions". The phrase is
+  the user's, so the article is a suggestion (Q253).
+
+**Addition 2. §1.1, a new bullet after the bullet on ignorance implicatures.**
+
+> - Report how the form of *some* bears on the implicature. *Some* has a weak reading, in which *some* tends to be unstressed, and a strong reading. The use of the strong reading, and not of the weak reading, has been noted to give rise to the implicature (Ladusaw, as reported by Degen, 2015, p. 24), and contrastive stress on *some* forces the implicature (Degen & Tanenhaus, 2015, §1.5, n. 3). Utterances with the partitive *some of the* receive higher ratings of implicature strength than utterances with the bare *some* (Degen, 2015, p. 22), although the partitive "does not categorically force the proper part reading" (Degen, 2015, p. 21). A partitive with a numeral is deviant when the numeral equals the size of the set, as in *two of my parents* (Barker, 1998, p. 703). Barker argues that the part–whole interpretation is achieved by entailment: the partitive *of* denotes the proper-part relation, so a partitive entails that the whole is larger than the part that the partitive names (Barker, 1998, pp. 703–704). Marty (2019, pp. 143, 150–152, 154) argues that the partitive *of* denotes the part-of relation, under which a whole is a part of that whole, and that the proper-part interpretation arises by competition with a definite alternative and behaves as a presupposition. Under negation, the enriched reading of a scalar item appears to require focal stress on the scalar item or a strong contextual bias (Chierchia et al., 2012, p. 2305).
+
+- *Language.* "in which the word tends" → "in which *some* tends"; "and not with the weak one" → "and not
+  of the weak reading"; one sentence of three clauses split in two; "(p. 21)" and "(pp. 703–704)" given
+  the name and the year; "the part named" → "the part that the partitive names"; "which includes the
+  whole" → "under which a whole is a part of that whole"; "on the item" → "on the scalar item".
+- *Fact.* "(Degen, 2015, p. 24, reporting Ladusaw, 1994)" → "(Ladusaw, as reported by Degen, 2015,
+  p. 24)", the form that the outline uses for a work cited at second hand; Degen's words are "it has been
+  noted that the use of strong, but not weak, determiners gives rise to scalar implicatures". "§1.5" →
+  "§1.5, n. 3". "requires" → "appears to require": the source has "seem to require".
+
+**Addition 3. §1.3.2, a new bullet after the bullet on the second elicitation.**
+
+> - In the comprehension experiment of Degen et al. (2015), the utterance is a partitive, *Some of the marbles sank*, and the participant judges how many of the fifteen objects showed the effect (Degen, 2019, the code of the experiment). The finding of §1.3.1 is therefore a finding about *some of the* (§1.1; cf. §6.6).
+
+- *Language.* "the comprehension experiment" is given the authors.
+
+**Addition 4. §4.1.7, a new bullet after the bullet on the truncation.** The table is the table of
+§22.28 and is not repeated here.
+
+> - **The number of atoms.** The support is also conditional on the number of atoms. H1 is stated at \(n=10\), a stipulated value (§3.3). Empirically, at each setting the mode position criterion holds from a least number of atoms upward and fails below the least number of atoms. The least number of atoms depends on the lexical strength, on the base world prior and on the half-width (nb appdx. A):
+>
+>   [the table]
+>
+>   Each cell gives the least \(n\) at which the settled mode under *some* lies outside the cell of *all*. An asterisk marks a cell at which an entry does not hold against the base world prior; a cell with an asterisk lies outside the domain of H1. At \(\Lambda=512\) and \(Z=6\), \(n=10\) is the least number of atoms at which H1 holds under all five base world priors. Below the least number of atoms the architecture does more than withhold the implicature. From three to six atoms at \(\Lambda=512\) and \(Z=6\), under the four diffuse base world priors, the literal listener's mode lies outside the cell of *all*, and the settlement moves the mode into the cell of *all*. Under \(\mathcal N(0,1)\) at \(\Lambda=512\), the normalized mass on the cell of *all* is 1.00 at \(n\le4\), 0.98 at \(n=5\), 0.91 at \(n=6\), 0.43 at \(n=7\), 0.18 at \(n=8\) and 0.01 at \(n=10\). A smaller \(n\) and a larger \(Z\) both widen the cell of *all* in \(\zeta\); whether the dependence on \(n\) and the dependence on \(Z\) have one cause is not established. The present architecture has no exhaustification, so the least number of atoms is the number from which the implicature holds independent of exhaustivity (§5.2.3). Whether a least number of atoms is a desirable prediction is discussed in §6.6.
+
+- *Consolidation.* The sentence on exhaustivity is new (§§22.41, 22.48).
+- *Language.* "fails below that number, and the least number depends" → two sentences with the noun
+  repeated; "such a cell" → "a cell with an asterisk"; "does not merely withhold" → "does more than
+  withhold" (a negation frame); "into the cell" → "into the cell of *all*"; "the two dependences" → "the
+  dependence on \(n\) and the dependence on \(Z\)".
+- *Fact.* "Under the four diffuse base world priors the literal listener's mode lies outside the cell" is
+  restricted to three to six atoms at \(\Lambda=512\) and \(Z=6\): at two atoms and \(K=401\) the literal
+  listener's mode under \(\mathrm{Beta}(3,1)\) lies inside the cell (`output.txt`).
+
+**Addition 5. §5.2.3, two new bullets after "Where the cut sits".**
+
+> - **What selects between the two interpretations.** The proposal is that affirmability selects. Affirmability is taken in Vickers's sense (§§1.8, 5.1.4) and is a property of an opposition: an entry and the kernel of the entry (§3.4) are defined by one cut, so the entry is affirmable if and only if the kernel is affirmable, and the entry is non-affirmable if and only if the kernel is non-affirmable. An opposition is affirmable where one of the two members can be affirmed, that is, where ignorance is absent. Exhaustification holds if and only if affirmability holds. Focus on *some*, and the partitive *some of the*, each entail that the content of the predicate is affirmed (§1.1). For a partitive, the whole that the definite of the partitive denotes defines the scale, and exhaustification and affirmation are both defined within that scale. An affirmed *some* therefore takes the exhaustive interpretation \([-\theta_L,\theta_A]\), in which the opposition between *all* and *not all* is affirmable and *not all* is the member that is affirmed. The affirmation of *not all* is a consequence of the exhaustive interpretation and is not a condition on the exhaustive interpretation; in the grammatical account, likewise, the negation of the alternative is an entailment of the exhaustified sentence (Chierchia et al., 2012, pp. 2300, 2304; §1.4.1). Where *some* carries neither focus nor the partitive, the content need not be affirmed, and the interpretation \([-\theta_L,\theta_L]\) remains available. In the interpretation \([-\theta_L,\theta_L]\), *all* and *not all* are alike non-affirmable, and the interpretation is the reading of ignorance. Affirmability is evaluated at the level of the predicate: in *he ate some of the apples, and maybe all of them*, read as one coordinated argument of the verb, the ignorance is stated inside the argument of the verb, and ignorance is therefore present when affirmability is evaluated. The proposal names what selects the interpretation; how the dynamics of the cut realize the selection is not derived (§5.4, item 7).
+> - **Affirmed, presupposed and inferred content.** A presupposition belongs to the common ground, which the base world prior represents, and a content must have been affirmed in order to belong to the common ground. Exhaustivity is therefore mandatory for a presupposition. A posterior inference need not be affirmed, so exhaustivity is not mandatory for a posterior inference. Three observations agree with the distinction. First, negation can target the exhaustive reading of an affirmed *some* without a connective (*he did not eat SOME of the apples*; cf. Chierchia et al., 2012, p. 2305), whereas a negation that denies a presupposition is felicitous only with the connective *because* (*he did not eat some of the apples, because there were no apples*). Second, the withdrawal of an affirmed exhaustive reading requires a marker of revision (*some of the students passed; in fact all of the students passed*). Third, a partitive presupposes a scale, and the scale can be affirmed where the resolution of the scale is not affirmed: after *I don't know if John has three or four lawyers*, the partitive *three of John's lawyers* is felicitous, because the presupposed scale takes the larger number (the example is Marty's, 2019, p. 152). On the proposal, the proper-part interpretation of a partitive is an entailment, as Barker (1998) holds, and Marty's observation requires no competition between forms. The three observations are judgements of the author and are not tested.
+
+- *Consolidation.* First bullet: the text of §22.39; "Exhaustification holds if and only if affirmability
+  holds" and the sentence on the domain of a partitive are new (§22.44); a pointer for the kernel
+  (§3.4). Second bullet: the sentence on Marty's example no longer speaks of what a speaker knows
+  (§22.44, the third correction) and quotes the example.
+- *Language.* First bullet: "a condition on the interpretation" → "on the exhaustive interpretation";
+  "in which *all* and *not all* are alike non-affirmable; this interpretation is" → a sentence of its own
+  with the interval repeated; "the ignorance belongs to the argument" → "the ignorance is stated inside
+  the argument of the verb, and ignorance is therefore present when affirmability is evaluated"; "The
+  argument names what selects" → "The proposal names what selects", because "argument" has just been
+  used for the argument of the verb. Second bullet: "belongs to the prior" (twice) → "the common ground,
+  which the base world prior represents" (Q254); "so exhaustivity is mandatory" → a sentence of its own;
+  "only when the denial is given as a reason" → "only with the connective *because*" (§22.35); "where the
+  resolution of the scale is not" → "is not affirmed"; "On this argument" → "On the proposal".
+- *Fact.* The example "I don't know if John has three or four lawyers" is on p. 152 of Marty (2019), not
+  p. 151.
+
+**Addition 6. Pointers.**
+
+| Place | Was | Now |
+|---|---|---|
+| §3.3, last sentence of the bullet on \(\theta_L\) | The value \(n=10\) is stipulated as well; what fixes \(n\) is left open (nb appdx. A). | The value \(n=10\) is stipulated as well; what fixes \(n\) is left open (nb appdx. A), and how the implicature result depends on \(n\) is reported in §4.1.7. |
+| §5.1.4, the bullet "Affirmability", a new last sentence | (none) | §5.2.3 uses affirmability to select between the two interpretations of *some*. |
+| §5.2.6, the bullet "*Affirmability.*", last sentence | This answer is stated and not derived. | This answer is stated and not derived (§5.2.3). |
+| §5.4, item 7, a new sub-item after the sub-item on the empty region | (none) | how the dynamics of the cut realize the selection by affirmability (§5.2.3); |
+
+- *Language.* The pointer of §3.3 is written as a clause; the other three stand as drafted.
+
+**Addition 7. §6.6, a new bullet.**
+
+> - **A least number of atoms.** The present architecture predicts that the implicature of *some* is absent below a least number of atoms and present from the least number of atoms upward (§4.1.7). The present architecture has no exhaustification, so the implicature in question holds independent of exhaustivity (§5.2.3). The least number of atoms is not a constant of the architecture: at \(\Lambda=512\) and \(Z=6\) the least number lies between 7 and 10, according to the base world prior, and the least number falls as the lexical strength falls. This paper offers two grounds on which a prediction of this kind is desirable.
+>   - *The scale ⟨*some*, *all*⟩ presumes more than two atoms.* The sentence *John blinked all his eyes* is odd. The oddness can be understood as a contradiction between two presuppositions: the presupposition, from world knowledge, that a person has two eyes, and a presupposition of *all* that the scale has more than two atoms.
+>   - *With few atoms the exhaustive reading is unstable.* After *John threw three marbles into the water. Some marbles sank*, the interpretation that fewer than three marbles sank is not confidently available. This judgement is the introspective judgement of the author. By the same judgement the exhaustive reading is still unstable at five atoms and first holds stably at six atoms, where the listener holds no strong prior belief about the number of marbles that sank. Whether the judgement is general requires an empirical study.
+>   - *What the literature reports.* The oddness of *all* with a domain of two is attributed in the literature to competition with *both*, and not to a presupposition of *all* (Percus, 2006; Sauerland, 2008, after Heim, 1991) **[verify]**. Experiments report an implicature in small domains. With three objects, all of which the speaker had looked at, participants bet less on three than on two (Goodman & Stuhlmüller, 2013, p. 179). With four marbles the implicature was at least as strong as with sixteen marbles, and the authors attribute the effect of the smaller set to the effort of establishing the size of a larger set (Degen & Goodman, 2014, pp. 398–400). *Some* is rated less natural for sets of one to three of thirteen objects, the more so when number terms are available, and with three objects a number term is the more natural description (Degen & Tanenhaus, 2015, §§1.4, 2.2, 3.2).
+>   - *The position of this paper.* The two experiments that report an implicature in small domains use the partitive *some of the* (§1.1). An entailed exhaustive reading is expected at any number of atoms above 1 (§5.2.3). Those reports therefore do not bear on a least number of atoms at which implicature holds independent of exhaustivity. The author's least number of six lies between the least numbers that the architecture gives under the default base world prior at \(\Lambda=128\) and at \(\Lambda=512\), which are 5 and 7; the lexical strength is not fitted to the judgement. For \(n\le4\) the architecture places the settled belief wholly on the cell of *all* (§4.1.7), which is a stronger outcome than an unstable exhaustive reading. A study that varies the number of atoms from two upward, with the bare *some* and without a stated base rate, would test the prediction.
+
+- *Consolidation.* The second sentence is new (§§22.41, 22.48). In "*The position of this paper*", the
+  user's two sentences (§22.41) replace the three grounds for reserve of §22.29 (the partitive, the
+  statement of what the speaker knows, the pooled mean) and the sentence on the base rate; the sentence
+  of §22.31 on the strength of the partitive is dropped, because §1.1 now reports it. The study no longer
+  asks for "no statement of what the speaker knows".
+- *Language.* "from that number upward" → "from the least number of atoms upward"; "a presupposition that
+  *all* carries, namely that" → "a presupposition of *all* that"; "where no strong prior is held" →
+  "where the listener holds no strong prior belief about the number of marbles that sank" (no bare
+  "prior"); one sentence on the two experiments split in three; "(5 and 7)" → "which are 5 and 7";
+  "which is more than an unstable exhaustive reading" → "which is a stronger outcome than".
+- *Fact.* "All three experiments use the partitive" → "The two experiments that report an implicature in
+  small domains use the partitive": Degen and Tanenhaus (2015) tested *some* and *some of*.
+
+**Addition 8. §6.7, item 3.**
+
+| Sentence | Now |
+|---|---|
+| Second | Given the stated boundary conditions (§4.1.2) and at the stipulated number of atoms \(n=10\), wherever the lexical entries hold against the base world prior, the settled belief under *some* has its mode outside the cell of *all* (§4.1.7). |
+| Fourth | The result is conditional on the number of atoms: at the settings of §4.1.4 the result fails below a least number of atoms, and the least number lies between 7 and 10 according to the base world prior (§4.1.7). |
+
+- *Language.* The article of addition 1; "which lies" → "and the least number lies".
+
+**Addition 9. The reference list.** Each entry was checked against the first page of the held copy.
+
+> Barker, C. (1998). Partitives, double genitives and anti-uniqueness. *Natural Language & Linguistic Theory, 16*(4), 679-717. https://www.jstor.org/stable/4047919
+>
+> Degen, J. (2015). Investigating the distribution of *some* (but not *all*) implicatures using corpora and web-based methods. *Semantics and Pragmatics, 8*(11), 1-55. https://doi.org/10.3765/sp.8.11
+>
+> Degen, J., & Goodman, N. D. (2014). Lost your marbles? The puzzle of dependent measures in experimental pragmatics. *Proceedings of the Annual Meeting of the Cognitive Science Society, 36*, 397-402. https://escholarship.org/uc/item/97t2w1f3
+>
+> Marty, P. (2019). On the source of proper partitivity. In M. T. Espinal et al. (Eds.), *Proceedings of Sinn und Bedeutung 23* (Vol. 2, pp. 143-160). Universitat Autònoma de Barcelona.
+
+*Length.* Measured: the quoted texts of additions 1 to 5 and 7 hold 1,707 words without the table, and the sentences of additions 6 and 8 hold 136 words, of which the greater part replaces sentences that the outline already holds. The reference entries are not counted. The overview of §22.40 estimated about 1,350 words; the estimate was too low.
+
+**Questions for the user.**
+- **Q253.** Whether "given the stated boundary conditions" may take the article (additions 1 and 8).
+- **Q254.** Whether "the common ground, which the base world prior represents" names the prior of the
+  argument correctly (addition 5); the paper allows no bare "the prior".
+- **Q245, restated.** Addition 7 says that the least number of atoms concerns an implicature that holds
+  independent of exhaustivity, and the second ground of the same bullet says that "the exhaustive
+  reading" is unstable with few atoms. The words of the second ground are the user's. If the judgement
+  concerns the implicature that is not entailed, the second ground could say "the interpretation that not
+  all of the marbles sank" where the ground now says "the exhaustive reading".
+- Open as before: Q228 ("is desirable"), Q232 (the sentence on \(Z=7\) in §6.7, which addition 8 removes),
+  Q234 (the first ground), Q235, Q237, Q242 (approval), the sentence with **[verify]** in addition 7, the
+  mention of Goodman and Stuhlmüller in addition 7 (§22.49), and open task EP-T2, without which
+  additions 1, 4, 7 and 8 cannot point to §4.1.7 and to the notebook.
