@@ -17901,3 +17901,64 @@ entry does not hold. Addition 7 is held; the sentence is to be corrected when ad
 *The procedure.* The checkpoint is the commit of this subsection. The edit is applied to a scratch copy
 of `main.ipynb`, the scratch copy is run from the repository root with `runnb.py`, and the outputs are
 carried back to `main.ipynb` only from a clean run (`agent.md` §5.1).
+
+### 22.55 Open task EP-T2 closed: the run, and the additions applied after the run (2026-10-09)
+
+This subsection records what followed the user's word of §22.54 ("Q259: go ahead.") and of §22.53 ("Now
+apply the changes."). No new instruction of the user is recorded here.
+
+**The notebook (commit "main: Code Cell A prints the least n …", dacc7c3).**
+- The edit was applied to a scratch copy by `nb_atoms_block.py apply`, and the scratch copy was run from
+  the repository root: `RUNNER OK`, 0 error outputs, 8 figures, 984 seconds.
+- Every other code cell prints the same lines as before the run, except lines behind `cost:`
+  (`agent/audits/2026-10-09-additions/compare_outputs.py`). Code Cell A prints 387 lines (341 before);
+  the 45 lines of the new block equal the output of the test of §22.54. Block F.16 had a connection.
+- The table of contents, the cell identifiers and nbformat 4.5 are unchanged; no equation tag is cited
+  without a definition; the three decimals of the new paragraph of Appendix A are printed.
+- The clean run was carried back to `main.ipynb`.
+
+**The project files (in the outline commit, 49e7218).**
+- `agent/decisions.md`: decision B19 (the block and what the block prints), with four choices of the
+  agent that await the user's confirmation (§22.54), and a dated finding under O10.
+- `agent/agent.md`, the loud dependencies: `atoms_threshold_report` reads `delta_like_row` from Code
+  Cell 2b.
+
+**The outline (commit 49e7218).**
+
+| Addition | Place | Text |
+|---|---|---|
+| 4 | §4.1.7, a new bullet "The number of atoms" with the table, before "Additional finding" | §22.50, with the user's sentence of §22.51 and without the last sentence (below) |
+| 1 | §0, the last sentence of the thesis statement | "The implicature result is conditional on the number of atoms (§4.1.7), given stated boundary conditions (§4.1.2)." |
+| 6, the rest | §3.3 | the pointer to §4.1.7 (§22.50) |
+| 8 | §6.7, item 3, second and fourth sentences | §22.50, with the user's phrase (below) |
+| Table | The word-allocation table | re-derived |
+
+- *"given stated boundary conditions".* Additions 1 and 8 carry the user's phrase without the article.
+  Q253, whether the phrase may take the article, stays open as a suggestion.
+- *Q232, treated as settled.* Addition 8 replaces the sentence "The result is conditional on the
+  truncation: from \(Z=7\) the result fails over most of the domain (§4.1.7)." The agent takes the
+  user's ruling of §22.33 (R2-239), under which the thesis statement and §6.7 do not name the half-width
+  and the pointer to §4.1.2 covers it, to settle Q232. §4.1.7 and §6.5 ("Numerical substrate") still
+  state the dependence on \(Z\). The user may reverse this reading.
+- *One sentence of addition 4 is held.* "Whether a least number of atoms is a desirable prediction is
+  discussed in §6.6." points to the bullet of addition 7 and returns with addition 7, as "cf. §6.6" of
+  the bullet of §1.3.2 does.
+- *Checks.* Five anchors were validated once before one write (`apply_additions_2.py`). The outline has
+  91 numbered headings; every section pointer resolves; 24 footnotes; no **[verify]** mark. Each figure
+  of the new bullet of §4.1.7 is printed by Code Cell A.
+- *Length, measured.* §§0 to 6 hold 39,458 words (39,023 after §22.53; 38,076 before the additions): §0
+  1,747, §3 5,406, §4 9,375, §6 3,374.
+
+**Still held: addition 7, the bullet of §6.6, and with it the reference Degen and Goodman (2014).**
+Open task EP-T2 no longer holds the bullet. What holds the bullet is the following.
+1. One sentence cites Percus (2006), Sauerland (2008) and Heim (1991), which are not held and cannot be
+   cited (`agent.md`). The agent recommends that the sentence be removed.
+2. "The least number falls as the lexical strength falls" holds under the four diffuse base world priors
+   only (§22.54). A corrected sentence: "under the four diffuse base world priors the least number does
+   not rise as the lexical strength falls".
+3. Q245 (the second ground: "the exhaustive reading" or "the interpretation that not all of the marbles
+   sank"), Q228 ("is desirable" or "may be desirable"), Q234 (the first ground), and whether the mention
+   of Goodman and Stuhlmüller stays (§22.49).
+
+**Open tasks of the round after this subsection.** EP-T1 (the candidate cuts, Q220 and Q221); addition
+7; the confirmation of the four choices of decision B19; Q253. EP-T2 is closed.
