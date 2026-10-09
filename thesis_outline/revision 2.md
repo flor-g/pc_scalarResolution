@@ -18091,3 +18091,73 @@ the prediction."
   "strong reading" and "weak reading".
 - **Q261.** Whether the bullet "Stress and the input" enters §5.2.3 as drafted.
 - **Q245.** Whether the second ground takes the wording above.
+
+### 22.58 The drafts approved; the three works supplied and read; the last additions applied (the user, 2026-10-09)
+
+> Honestly, I don't know why the literature describes this as a tendency. I don't see how the strong reading is accessible at all if one heard "some" unstressed.  Regardless of that , the distinction is inconsequential, so we don't even need to address our position on this matter.
+> Your draft is approved.
+> The literature needed are added.
+
+**Ruling (R2-263).**
+- The paper states no position on how the strong and the weak reading relate to stress (Q260 closed: the
+  paper says "stressed" and "unstressed" only).
+- The drafts of §22.57 are approved: the bullet "Stress and the input" (Q261) and the second ground of
+  the bullet of §6.6 (Q245).
+- The user placed `Percus_Antipresuppositions.pdf`, `Sauerland_2008.pdf` and `Heim_1991.pdf` in
+  `agent/literature/`. The agent read the three works, and the sentence on *all* and *both* is verified
+  and applied.
+- With these, every addition of the round is applied (outline commit d777fce).
+
+*The three works, as read.*
+- **Percus (2006).** The held copy is the author's version, with pages 1 to 28, so the work is cited by
+  section. "John assigned the same exercise to all of Mary's students" "antipresupposes that Mary has
+  exactly two students" (§2, (16)): the sentence requires that the proposition not be taken for granted.
+  A structure with *all* antipresupposes what the parallel structure with *both* presupposes, and the
+  account keeps for *all* a semantics "with no partiality built into it" (§3). *Both* is
+  "presuppositionally stronger than *all*", and the principle is formulated as *Maximize Presupposition*
+  (§4).
+- **Sauerland (2008), pp. 581–600.** "English universals have both a non-uniqueness and a non-duality
+  presupposition", which explain the oddness of "#Every cheek of Lina's is rosy", and the two "follow
+  from Heim's maxim", since "Both cheeks of Lina's are rosy" presupposes more (p. 590). The implicated
+  presupposition is weak: "Every student in my next class will have to work hard" does not presuppose
+  more than two students, "but merely that such a bigger number is possible" (p. 591). The scales
+  include ⟨*both*, *every*⟩ and ⟨*both*, *all*⟩ (p. 595). The held copy does not show the title of the
+  volume.
+- **Heim (1991), pp. 487–535, in German.** The non-uniqueness of the indefinite article cannot be derived
+  from informativeness, and Heim proposes a new maxim: "Präsupponiere in deinem Beitrag so viel wie
+  möglich!" (p. 515), that is, presuppose as much as possible in your contribution.
+
+*The sentence, was and now.*
+
+| Was (§22.56) | Now (applied) |
+|---|---|
+| The oddness of *all* with a domain of two is attributed in the literature to competition with *both*, and not to a presupposition of *all* (Percus, 2006; Sauerland, 2008, after Heim, 1991) **[verify]**. | The oddness of *all* with a domain of two is attributed in the literature to competition with *both*, and not to a presupposition of *all*. A sentence with *all* requires that a domain of exactly two not be taken for granted, because the parallel sentence with *both* presupposes more (Percus, 2006, §§2–4; Sauerland, 2008, pp. 590–591, 595, for *every*), under a maxim to presuppose as much as possible (Heim, 1991, p. 515). |
+
+*Applied to the outline (commit d777fce).*
+
+| Place | Text |
+|---|---|
+| §5.2.3, a third new bullet, "Stress and the input" | §22.57 |
+| §6.6, a new bullet "A least number of atoms", after the bullet on predicate granularity | the lead and the first ground of §22.56; the second ground of §22.57; the sentence above; the position of §22.50 with the last sentence of §22.57 |
+| §1.3.2 | "cf. §6.6" returns to the bullet on the partitive |
+| §4.1.7 | the last sentence of the bullet returns: "Whether a least number of atoms may be a desirable prediction is discussed in §6.6." |
+| Reference list | Degen and Goodman (2014), Heim (1991), Percus (2006), Sauerland (2008) |
+| Table | the word-allocation table, re-derived |
+
+- *Two small changes of the agent for consistency with the approved second ground.* In the position, "a
+  stronger outcome than an unstable exhaustive reading" reads "than an unstable implicature". In the
+  returning sentence of §4.1.7, "is a desirable prediction" reads "may be a desirable prediction" (the
+  ruling on Q228).
+- *One mark in the reference list.* The entry of Sauerland (2008) follows the reference list of Marty
+  (2019) for the volume ("In A. Steube (Ed.), *Sentence and context*") and carries a note
+  **[verify: the title of the volume]**, because the held copy does not show the title. The entry of
+  Percus (2006) notes that the held copy is the author's version.
+- *Checks.* Eight anchors were validated once before one write (`apply_additions_3.py`); 91 numbered
+  headings; every section pointer resolves; 24 footnotes.
+- *Length, measured.* §§0 to 6 hold 40,170 words (38,076 before the additions of this round): §5 holds
+  8,712 words and §6 holds 3,980 words.
+
+**What is left of the round.** Open task EP-T1 (the candidate cuts of §22.26; Q220, Q221); the user's
+confirmation of the four choices of decision B19 (§22.54); the title of the volume of Sauerland (2008);
+Q253 (the article in "given stated boundary conditions"); Q234 is closed by the application of the first
+ground as the user worded it.
