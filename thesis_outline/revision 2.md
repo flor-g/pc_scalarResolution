@@ -18041,3 +18041,53 @@ await points 3 and 1.*
 **Question for the user.**
 - **Q245, in its present form.** Whether the judgement on few atoms concerns the inference that is not
   affirmed, with *some* unstressed (case 1), or the exhaustive reading (case 2).
+
+### 22.57 The input is text: stress is not known to the present architecture (the user, 2026-10-09)
+
+> Note that our current architecture assumes that the input is text and therefore the stressedness of "some" is not known to the system. In that case, the system is left to infer whether some is the strong reading or the weak reading. Since our implementation does not have exhausitification, the distinction is currently inconsequential, and therefore the stressedness does not need to be inferred at all.
+>
+> Once the A level is implemented, the stressedness of "some" will need to be stipulated at input, because the inference over prosody given text is without the scope of our study.
+
+**Ruling (R2-262).** The position is recorded. It answers Q235 (which *some* the entry stands for) and
+Q237 (stress in the proposed study), and it bears on Q245. Nothing is applied.
+
+*The position, restated.*
+1. The present architecture takes the utterance as text. Whether *some* is stressed is not known to the
+   architecture.
+2. The present implementation has no exhaustification, so the distinction between a stressed and an
+   unstressed *some* has no consequence in the present implementation, and stress need not be inferred.
+3. Once the alternatives level is implemented, the stress on *some* has to be stipulated at the input.
+   The inference of prosody from text is outside the scope of the paper.
+
+*One point of wording for the user (`agent.md` §5.4).* The message says that the system is left to infer
+"whether *some* is the strong reading or the weak reading". In the sources read for §1.1, the weak and
+the strong reading are a distinction of reading, defined by presupposition, and stress is a property of
+form; the two are linked by a tendency only (§22.51). The sentences on the two readings were deleted
+from §1.1 (§22.52), so the paper does not introduce the terms. The drafts below therefore speak of a
+stressed and an unstressed *some* and do not use "strong reading" and "weak reading". The user is asked
+to confirm (Q260).
+
+*What the outline says now.* The outline does not state that the input is text, and stress is mentioned
+only in the new bullet of §1.1 and in the first bullet on affirmability of §5.2.3 ("Focus on *some*").
+
+*A draft for the paper: a third bullet of §5.2.3, after "Affirmed, presupposed and inferred content".*
+
+> - **Stress and the input.** The present architecture takes the utterance as text, so whether *some* is stressed is not known to the architecture. The present architecture does not implement any mechanism that represents exhaustification, so the distinction between a stressed and an unstressed *some* has no consequence in the present architecture, and stress need not be inferred. Once the alternatives level is implemented, the stress on *some* has to be stipulated at the input, because the inference of prosody from text is outside the scope of this paper.
+
+*What the position implies for the second ground of the bullet of §6.6 (Q245).* The following is the
+agent's reading. The sentence of the judgement is given as text, as the input of the architecture is, and
+the stress on *some* is not given. The present architecture has no exhaustification, and the bullet
+states a prediction about an implicature that holds independent of exhaustivity. The second ground would
+then be worded with the term of the bullet and with the fact that the sentence is written:
+
+> - *With few atoms the implicature is unstable.* After the written sentences *John threw three marbles into the water. Some marbles sank*, in which the stress on *some* is not given, the inference that fewer than three marbles sank is not confidently available. This judgement is the introspective judgement of the author. By the same judgement the implicature is still unstable at five atoms and first holds stably at six atoms, where the listener holds no strong prior belief about the number of marbles that sank. Whether the judgement is general requires an empirical study.
+
+The last sentence of the bullet would name the same condition: "A study that varies the number of atoms
+from two upward, with the bare *some* in written sentences and without a stated base rate, would test
+the prediction."
+
+**Questions for the user.**
+- **Q260.** Whether the paper states the position in the terms "stressed" and "unstressed", without
+  "strong reading" and "weak reading".
+- **Q261.** Whether the bullet "Stress and the input" enters §5.2.3 as drafted.
+- **Q245.** Whether the second ground takes the wording above.
