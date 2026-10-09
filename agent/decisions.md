@@ -1966,6 +1966,25 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     log(a₁/tol)/(−log μ₁) + 10 reproduces each count to within one step. Code Cell G block 2b prints
     it; Appendix G's opening and §3, and the §5.6 bullet, say so.
 
+### I15. The progress report is generated from the outline and is never edited by hand
+- Status: **Settled 2026-10-09**, with choices of the agent that await the user's confirmation (below).
+- Decided by: agent, pending user confirmation (the instruction: 2026-10-09,
+  `thesis_outline/revision 2.md` §22.59, R2-264).
+- Decision: `agent/audits/2026-10-09-progress-report/outline_to_tex.py` reads
+  `thesis_outline/integrated_outline.md`, applies seven deletion rules (each anchor must occur exactly
+  once), converts the result to `thesis_outline/progress_report/integrated_outline.tex` and compiles
+  the file. The outline is never written. A change to the report is a change to the script or to the
+  outline. **The agent's choices, pending the user's confirmation:** deletion rules D5 and D6 (editing
+  notes that the instruction did not name); margins of 1 inch; "1.5 paragraph spacing" read as half a
+  line of space between paragraphs; 11 pt; footnotes and tables in smaller type at their own line
+  spacing; a table of contents; the PDF is left untracked.
+- Implementational reason: no LaTeX distribution is installed. The script is given the path of a
+  `tectonic` binary and of a package cache, and compiles offline; table widths are measured by a first
+  compilation and stored in `table_measurements.json`.
+- Depends on it: the .tex file and the PDF are stale after any change to the outline, until the script
+  is run again.
+- Evidence: revision 2 §22.59 (checks).
+
 ---
 
 ## O. Open decisions
