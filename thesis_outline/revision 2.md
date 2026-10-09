@@ -17731,3 +17731,52 @@ adds; a citation of pp. 155–156 at that place would answer the reader (Q257).
 - Open as before: Q253 (the article in addition 1), Q245 as restated in §22.50, Q228, Q232, Q234, Q235,
   Q237, Q242, the sentence with **[verify]**, the mention of Goodman and Stuhlmüller in addition 7, and
   open task EP-T2.
+
+### 22.52 The sentence on the two readings deleted; the ground of "arguably" as a footnote (the user, 2026-10-09)
+
+> Q255: what do you mean?
+> "(delete everything that comes before. Degen 2015 is not needed here)Contrastive stress on some forces the implicature (Degen & Tanenhaus, 2015, §1.5, n. 3)."
+> Q256: no need for the split. “…the common ground, which the base world prior arguably represents, (this argument should be a footnote: with the context set as the support of the base world prior (§1.4.3)), …”
+> Q257: no need.
+
+**Ruling (R2-258).**
+- **Addition 2 (§1.1).** The sentences on the weak reading and the strong reading, which cite Degen
+  (2015, p. 24), are deleted. The bullet states the fact about stress in one sentence.
+- **Q256.** The first sentence of §1.4.3 is not split. The ground of "arguably" goes into a footnote.
+- **Q257.** The sentence on Marty does not cite Marty's operator.
+- **Q255.** The user asks what the question means; the agent explains below, and Q255 stays open.
+- Nothing is applied.
+
+*Addition 2 as it now stands.*
+
+> - Report how the form of *some* bears on the implicature. Contrastive stress on *some* forces the implicature (Degen & Tanenhaus, 2015, §1.5, n. 3). Utterances with the partitive *some of the* receive higher ratings of implicature strength than utterances with the bare *some* (Degen, 2015, p. 22), although the partitive "does not categorically force the proper part reading" (Degen, 2015, p. 21). A partitive with a numeral is deviant when the numeral equals the size of the set, as in *two of my parents* (Barker, 1998, p. 703). Barker argues that the part–whole interpretation is achieved by entailment: the partitive *of* denotes the proper-part relation, so a partitive entails that the whole is larger than the part that the partitive names (Barker, 1998, pp. 703–704). Marty (2019, pp. 143, 150–152, 154) argues that the partitive *of* denotes the part-of relation, under which a whole is a part of that whole, and that the proper-part interpretation arises by competition with a definite alternative and behaves as a presupposition. Under negation, the enriched reading of a scalar item appears to require focal stress on the scalar item or a strong contextual bias (Chierchia et al., 2012, p. 2305).
+
+- *What the agent kept, on the agent's reading of "delete everything that comes before".* The imperative
+  stem "Report how the form of *some* bears on the implicature." is kept, because each bullet of §1.1
+  opens with a stem. The later sentence on the ratings of the partitive, which cites Degen (2015, pp. 21,
+  22), is kept, because the user's instruction names the place of the sentence on stress. If Degen (2015)
+  is to leave the bullet altogether, that sentence and the reference entry are removed as well (Q258).
+
+*Addition 5, second bullet, first sentence, with the footnote.*
+
+> A presupposition belongs to the common ground, which the base world prior arguably represents,[^commonground] and we may reasonably stipulate that a statement must have been affirmed to belong to the common ground.
+>
+> [^commonground]: The argument takes the context set, which represents the common ground, as the support of the base world prior (§1.4.3).
+
+The outline would then hold 24 footnotes. The footnote is written as a complete sentence; the user's
+words for the content are "with the context set as the support of the base world prior (§1.4.3)".
+
+*Q255 explained.* The message of §22.51 gave one clause in two wordings:
+1. "we **can** reasonably stipulate that **a statement** must have been affirmed **in order to belong**
+   to the common ground";
+2. "we **may** reasonably stipulate that **a content** must have been affirmed **to belong** to the
+   common ground".
+
+The two wordings differ in three places. The draft uses "may" and "to belong" from the second wording and
+"a statement" from the first wording, because the next two sentences of the user speak of "a presupposed
+statement" and "an asserted statement". The question is whether that combination is the wording that the
+user wants.
+
+**Questions for the user.**
+- **Q255.** As explained above.
+- **Q258.** Whether the sentence on the ratings of the partitive, with Degen (2015), stays in addition 2.
