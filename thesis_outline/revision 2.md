@@ -17605,3 +17605,129 @@ question.
   Q234 (the first ground), Q235, Q237, Q242 (approval), the sentence with **[verify]** in addition 7, the
   mention of Goodman and Stuhlmüller in addition 7 (§22.49), and open task EP-T2, without which
   additions 1, 4, 7 and 8 cannot point to §4.1.7 and to the notebook.
+
+### 22.51 The user's revisions to additions 2, 4 and 5 (the user, 2026-10-09)
+
+> It is unclear from this sentence how the second half give different information from the first half:
+> "The use of the strong reading, and not of the weak reading, has been noted to give rise to the implicature (Ladusaw, as reported by Degen, 2015, p. 24), and contrastive stress on some forces the implicature (Degen & Tanenhaus, 2015, §1.5, n. 3)."
+> I think the major confusion here is that it needs to be clarified whether stressed and unstressed entail the falsity of each other.
+> ---
+> "The present architecture does not implement any mechanism that represents exhaustification, so the least number of atoms is the number from which the implicature holds independent of exhaustivity (§5.2.3)"
+> ---
+> "An affirmed some therefore takes the exhaustive interpretation [−θL, (θA < θL)], in which the opposition between all and not all is affirmable and not all is the member that is affirmed."
+> ---
+> "In the interpretation [−θL, (θA=θL)], all and not all are alike non-affirmable, and the interpretation is the reading of ignorance."
+> ---
+> "We can reasonably stipulate that affirmability is evaluated at the level of the predicate: in "[My sister ate [some of the apples, and maybe all of them]" read as one coordinated argument of the verb, the ignorance is stated inside the argument of the verb, and ignorance is therefore present when affirmability is evaluated."
+> You also need to explain what potential objection this statement is intended to resolve.
+> ---
+> "The proposal names what selects the interpretation; how the dynamics of the cut realize the selection is yet to be derived (§5.4, item 7)."
+> ---
+> "A presupposition belongs to the common ground, which arguably the base world prior represents (pointer to background section where the argument is made), and we can reasonably stipulate that a statement must have been affirmed in order to belong to the common ground." Note that in the literature, common ground is often synonymous with the context set. If this is not apparent from the background section, the relation between "the common ground" and "the context set" should be declared as fit in the background section.
+> ---
+> "..., and we may reasonably stipulate that a content must have been affirmed to belong to the common ground. It follows that exhaustivity must be assumed over a presupposed statement."
+> "Unlike presupposed statement, an asserted statement need not be affirmed, so exhaustivity is not mandatory for a posterior inference."
+> "(my sister did not eat SOME of the apples; cf. ...) ... (my sister did not eat some of the apples, because I have no sister)"
+> "(the example is Marty’s, 2019, p. 152), because the presupposed scale takes the larger number given that the definite (John's lawyers) denotes the maximal individual."
+> "On this proposal, the proper-part interpretation of a partitive is an entailment, as Barker (1998) holds, and Marty’s observation requires exhaustification over presupposition rather than exhaustification over assertion."
+
+**Ruling (R2-257).** The user's sentences replace the sentences of §22.50 in additions 4 and 5, and the
+sentence of addition 2 on the two readings and on stress is redrafted. Q254 is answered by the user's
+sentence on the common ground. Nothing is applied.
+
+**Addition 2 (§1.1): the two readings and stress.**
+
+*What the two sources say (re-read in the held copies).*
+- Degen (2015, p. 24): *some* "is ambiguous between a weak, indefinite, or non-presuppositional reading,
+  often written as *sm* because it tends to be unstressed, and a strong, quantificational, or
+  presuppositional reading"; "it has been noted that the use of strong, but not weak, determiners gives
+  rise to scalar implicatures (Ladusaw 1994)". Degen treats the diagnostics of the distinction as
+  "approximate diagnostics" and not as "strict constraints or part of the definition" (p. 25).
+- Degen and Tanenhaus (2015, §1.5, n. 3): "Prosody may affect the interpretation because contrastive
+  stress on *some* forces the implicature."
+
+*The answer to the user's question.* The two halves of the sentence report different things. The first
+half concerns a distinction of reading, which Degen defines by presupposition. The second half concerns
+a property of form, stress. The sources connect the two by a tendency in one direction only: the weak
+reading tends to be unstressed. Neither source states that the strong reading requires stress, and
+neither source states that an unstressed *some* excludes the strong reading. The two sources therefore
+do not state that "stressed" and "strong" coincide or that "unstressed" and "weak" coincide. The draft
+of §22.50 did not say so, which is the source of the confusion.
+
+| Was (§22.50) | Now |
+|---|---|
+| *Some* has a weak reading, in which *some* tends to be unstressed, and a strong reading. The use of the strong reading, and not of the weak reading, has been noted to give rise to the implicature (Ladusaw, as reported by Degen, 2015, p. 24), and contrastive stress on *some* forces the implicature (Degen & Tanenhaus, 2015, §1.5, n. 3). | *Some* has a weak reading, which is non-presuppositional, and a strong reading, which is presuppositional (Degen, 2015, p. 24). The strong reading, and not the weak reading, has been noted to give rise to the implicature (Ladusaw, as reported by Degen, 2015, p. 24). The distinction between the two readings is not a distinction of stress. The weak reading tends to be unstressed (Degen, 2015, p. 24), and the two sources do not state that an unstressed *some* excludes the strong reading. Stress is reported as a cue of its own: contrastive stress on *some* forces the implicature (Degen & Tanenhaus, 2015, §1.5, n. 3). |
+
+*A note for §5.2.3.* The sources give stress as sufficient for the implicature. The user's judgement of
+§22.34, that the exhaustive reading of the bare *some* is accessible only under stress, is a claim of
+necessity that the sources do not make. The draft of §5.2.3 does not state the claim of necessity, so
+the draft and the background do not conflict.
+
+**Addition 4 (§4.1.7).**
+
+| Was (§22.50) | Now (the user's sentence) |
+|---|---|
+| The present architecture has no exhaustification, so the least number of atoms is the number from which the implicature holds independent of exhaustivity (§5.2.3). | The present architecture does not implement any mechanism that represents exhaustification, so the least number of atoms is the number from which the implicature holds independent of exhaustivity (§5.2.3). |
+
+The second sentence of addition 7 (§6.6) carries the same clause and is aligned: "The present
+architecture does not implement any mechanism that represents exhaustification, so the implicature in
+question holds independent of exhaustivity (§5.2.3)."
+
+**Addition 5 (§5.2.3), both bullets as they now stand.**
+
+> - **What selects between the two interpretations.** The proposal is that affirmability selects. Affirmability is taken in Vickers's sense (§§1.8, 5.1.4) and is a property of an opposition: an entry and the kernel of the entry (§3.4) are defined by one cut, so the entry is affirmable if and only if the kernel is affirmable, and the entry is non-affirmable if and only if the kernel is non-affirmable. An opposition is affirmable where one of the two members can be affirmed, that is, where ignorance is absent. Exhaustification holds if and only if affirmability holds. Focus on *some*, and the partitive *some of the*, each entail that the content of the predicate is affirmed (§1.1). For a partitive, the whole that the definite of the partitive denotes defines the scale, and exhaustification and affirmation are both defined within that scale. An affirmed *some* therefore takes the exhaustive interpretation \([-\theta_L,(\theta_A<\theta_L)]\), in which the opposition between *all* and *not all* is affirmable and *not all* is the member that is affirmed. The affirmation of *not all* is a consequence of the exhaustive interpretation and is not a condition on the exhaustive interpretation; in the grammatical account, likewise, the negation of the alternative is an entailment of the exhaustified sentence (Chierchia et al., 2012, pp. 2300, 2304; §1.4.1). Where *some* carries neither focus nor the partitive, the content need not be affirmed, and the interpretation \([-\theta_L,(\theta_A=\theta_L)]\) remains available. In the interpretation \([-\theta_L,(\theta_A=\theta_L)]\), *all* and *not all* are alike non-affirmable, and the interpretation is the reading of ignorance. One objection is that *my sister ate some of the apples, and maybe all of them* is acceptable: if the partitive entails that the content is affirmed, the sentence entails *not all*, and the continuation *and maybe all of them* would contradict the entailment. We can reasonably stipulate that affirmability is evaluated at the level of the predicate: in *[My sister ate [some of the apples, and maybe all of them]]*, read as one coordinated argument of the verb, the ignorance is stated inside the argument of the verb, and ignorance is therefore present when affirmability is evaluated. Affirmability is then absent, and no contradiction arises. The proposal names what selects the interpretation; how the dynamics of the cut realize the selection is yet to be derived (§5.4, item 7).
+> - **Affirmed, presupposed and inferred content.** A presupposition belongs to the common ground, which the base world prior arguably represents (§1.4.3), and we may reasonably stipulate that a statement must have been affirmed to belong to the common ground. It follows that exhaustivity must be assumed over a presupposed statement. Unlike a presupposed statement, an asserted statement need not be affirmed, so exhaustivity is not mandatory for a posterior inference. Three observations agree with the distinction. First, negation can target the exhaustive reading of an affirmed *some* without a connective (*my sister did not eat SOME of the apples*; cf. Chierchia et al., 2012, p. 2305), whereas a negation that denies a presupposition is felicitous only with the connective *because* (*my sister did not eat some of the apples, because I have no sister*). Second, the withdrawal of an affirmed exhaustive reading requires a marker of revision (*some of the students passed; in fact all of the students passed*). Third, a partitive presupposes a scale, and the scale can be affirmed where the resolution of the scale is not affirmed: after *I don't know if John has three or four lawyers*, the partitive *three of John's lawyers* is felicitous (the example is Marty's, 2019, p. 152), because the presupposed scale takes the larger number given that the definite (*John's lawyers*) denotes the maximal individual (Chierchia, 2010, p. 135). On this proposal, the proper-part interpretation of a partitive is an entailment, as Barker (1998) holds, and Marty's observation requires exhaustification over presupposition rather than exhaustification over assertion. The three observations are judgements of the author and are not tested.
+
+*What the agent changed in or added to the user's sentences.*
+- *The objection (asked for by the user).* The sentence "One objection is that …" and the closing
+  sentence "Affirmability is then absent, and no contradiction arises" are the agent's. The objection is
+  the first of the three that the agent raised in §22.36.
+- *Brackets.* The user's example has two opening brackets and one closing bracket; the draft closes both.
+- *Two wordings of one clause.* The user gave "we can reasonably stipulate that a statement must have
+  been affirmed in order to belong to the common ground" and, further down, "we may reasonably stipulate
+  that a content must have been affirmed to belong to the common ground". The draft takes "may", "a
+  statement" and "to belong", because the sentences that follow speak of a presupposed statement and of
+  an asserted statement (Q255).
+- *Word order and an article.* "which arguably the base world prior represents" → "which the base world
+  prior arguably represents"; "Unlike presupposed statement" → "Unlike a presupposed statement".
+- *A citation.* "(Chierchia, 2010, p. 135)" is added for the maximal individual, because the paper does
+  not define the definite elsewhere.
+- *The notation of the two intervals.* The sentence before "In the interpretation …" is given the same
+  notation, \([-\theta_L,(\theta_A=\theta_L)]\).
+
+*The pointer for the common ground, and what the background says.*
+- §1.4.3 opens: "The context set by which Stalnaker (1978/1999, p. 84) represents the common ground is
+  not a priori." The relation between the common ground and the context set is therefore declared, in a
+  subordinate clause.
+- §1.4.3 then relates the context set to a Bayesian prior: the two are different kinds of object; every
+  Bayesian prior determines a set, the support of the prior; and "when the context set is the support of
+  the Bayesian prior", the two share a kernel and differ only in grading. §1.9 calls that condition "a
+  modelling assumption rather than a given".
+- §1.4.3 does not argue that a prior represents the common ground, and §1.4.3 says that the dependence of
+  the context set on prior knowledge "does not equate the context set with the Bayesian prior". The
+  pointer "(§1.4.3)" therefore leads to the relation on which the user's "arguably" rests, and not to an
+  argument for the user's clause. No passage of §3 states that the base world prior represents the
+  common ground.
+- *A change to §1.4.3 that would make the relation apparent, drafted.* The first sentence would be split
+  and would gain no content: "Stalnaker (1978/1999, p. 84) represents the common ground by a context set.
+  The context set is not a priori."
+- *A clause that would state the ground of "arguably", drafted.* "…the common ground, which the base
+  world prior arguably represents, with the context set as the support of the base world prior (§1.4.3),
+  …" (Q256).
+
+*Marty's own operator.* Marty (2019, pp. 155–156) implements the account by "an exhaustivity operator,
+notated EXH_prs", which strengthens presuppositions. The second half of the user's last sentence
+("Marty's observation requires exhaustification over presupposition rather than exhaustification over
+assertion") therefore agrees with Marty's own mechanism, and the difference between this paper and Marty
+lies in the first half, the entailment. A reader who knows Marty's paper may ask what the second half
+adds; a citation of pp. 155–156 at that place would answer the reader (Q257).
+
+**Questions for the user.**
+- **Q255.** Whether "may", "a statement" and "to belong" is the intended wording of the clause that the
+  user gave twice.
+- **Q256.** Whether the pointer "(§1.4.3)" suffices, or the clause on the support is added; and whether
+  the first sentence of §1.4.3 is split as drafted.
+- **Q257.** Whether the last sentence on Marty cites Marty's operator (2019, pp. 155–156).
+- Open as before: Q253 (the article in addition 1), Q245 as restated in §22.50, Q228, Q232, Q234, Q235,
+  Q237, Q242, the sentence with **[verify]**, the mention of Goodman and Stuhlmüller in addition 7, and
+  open task EP-T2.
