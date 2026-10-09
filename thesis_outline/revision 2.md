@@ -17832,3 +17832,72 @@ additions that depend on the table are held, for the reasons below.
   because the three works are unread); Q245 as restated in §22.50; Q228; Q234; and whether the mention of
   Goodman and Stuhlmüller stays.
 - For additions 1 and 8: Q253 and Q232.
+
+### 22.54 Open task EP-T2: the notebook block for the least number of atoms, specified (the user, 2026-10-09)
+
+> Q259: go ahead.
+
+**Ruling (R2-260).** Open task EP-T2 is carried out. This subsection specifies the change to the
+notebook; §22.55 records the run and what is then applied to the outline.
+
+*The specification.* The block and the paragraph are held verbatim in
+`agent/audits/2026-10-09-additions/nb_atoms_block.py` (strings `BLOCK` and `PARAGRAPH`), and the script
+inserts the two strings unchanged.
+
+1. **Code Cell A** gains one block, `atoms_threshold_report`, after `h1_domain_report`, and one call at
+   the end of the cell.
+   - *What the block runs.* Every \(n\) from 2 to 40, at the settings \((\Lambda,Z)\) = (512, 6),
+     (128, 6), (32, 6), (8, 6), (512, 5), (512, 7), (512, 8), under the four base world priors of Part D
+     and the delta-like base world prior of Text cell 4b. The half-width is varied at the node spacing of
+     the default grid, as in `half_width_report`.
+   - *What the block prints.* (i) For each setting and base world prior, the least \(n\) at which the
+     mode of \(\varphi_S^\ast\) under *some* lies outside the cell of *all*, with an asterisk where an
+     entry of the lexicon does not hold at that \(n\), and the number of entries at which the criterion,
+     once met, is unmet at a larger \(n\). (ii) At \(\Lambda=512\) and \(Z=6\), for \(n\) from 2 to 12,
+     the mode position criterion for the settled mode and for the literal listener's mode, by base world
+     prior. (iii) Under the default base world prior at the same setting, for \(n\) from 2 to 12, the
+     mode in \(s\), the lower end of the cell of *all* in \(s\), the \(q\)-mass on the cell, and
+     \(\theta_u^\ast\).
+   - *Names read from other cells.* `delta_like_row` (Code Cell 2b) and `NODE_SPACING` (Code Cell A);
+     `peak_locality_report` already reads `delta_like_row`. No name is added to any other cell, and Code
+     Cell 1 is not touched.
+2. **Appendix A** gains one paragraph, "The least \(n\) at which the mode position criterion is met",
+   before "Finding the mode by comparing neighbours". The paragraph states what the block runs and
+   prints and draws nothing from the numbers (decision B10). No heading is added, so the table of
+   contents is unchanged.
+
+*The paragraph for Appendix A.*
+
+> **The least $n$ at which the mode position criterion is met.** A ladder brackets a change of status, and the cell's last block locates one: the least $n$ at which, under *some*, the mode of $\varphi_S^\ast$ lies outside the cell of *all*. The block runs every $n$ from $2$ to $40$, at four lexical strengths with $Z=6$ and at three further half-widths with $\Lambda=512$, under Part D's four base world priors and Text cell 4b's delta-like base world prior, and it marks a least $n$ at which an entry of the lexicon does not hold. At $\Lambda=512$ and $Z=6$ the least $n$ reads $7$, $8$, $7$, $8$ and $10$, and every entry holds at each of them. Under Part D's four base world priors the least $n$ is no larger at a smaller $\Lambda$ ($5$, $7$, $5$, $7$ at $\Lambda=128$) and is larger at a larger $Z$ ($10$, $12$, $10$, $12$ at $Z=7$); under the delta-like base world prior the least $n$ at a smaller $\Lambda$ is larger, and an entry does not hold there. In no setting is the criterion, once met, unmet at a larger $n$ that was run. Below the least $n$ at $\Lambda=512$ and $Z=6$, from $n=3$ to $n=6$, the literal listener's mode meets the criterion under each of Part D's four base world priors and the mode of $\varphi_S^\ast$ does not; under the default base world prior $P(\text{all}\mid\textit{some})$ reads $0.9999$ at $n=4$, $0.4259$ at $n=7$ and $0.0088$ at $n=10$. The cell prints it, and this appendix draws nothing from it.
+
+*The test before the run.* `nb_atoms_block.py test` runs the block against Code Cell 1 without executing
+the notebook (1.6 seconds). The table of the least \(n\) equals the table of the audit of 2026-10-07 in
+every cell, with the same asterisks:
+
+| \(\Lambda\) | \(Z\) | gaussian | flat | skewed low | skewed high | delta (all) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 512 | 6 | 7 | 8 | 7 | 8 | 10 |
+| 128 | 6 | 5 | 7 | 5 | 7 | 14* |
+| 32 | 6 | 3 | 5 | 2 | 6 | 17* |
+| 8 | 6 | 2 | 2 | 2 | 4* | 19* |
+| 512 | 5 | 5 | 6 | 5 | 6 | 7 |
+| 512 | 7 | 10 | 12 | 10 | 12 | 16 |
+| 512 | 8 | 15 | 18 | 15 | 18 | 23 |
+
+*Choices of the agent in the block, for the user to confirm (decision B19, to be recorded in
+`agent/decisions.md`).*
+- The range of \(n\) is 2 to 40. No least \(n\) of the table exceeds 23.
+- An entry of the lexicon holds where the largest leak over the three utterances is below one half, the
+  rule of Code Cell 2b. The audit used the entries for *no* and *all* only; the asterisks are the same.
+- The \(q\)-mass on the cell of *all* uses the nodes above \(\theta_L\), the convention of
+  `granularity_report`.
+- The table has the row \(Z=8\), which the draft of §4.1.7 does not use.
+
+*A fact that the block exposes in a draft.* Addition 7 says that "the least number falls as the lexical
+strength falls". The statement holds under the four diffuse base world priors. Under the delta-like base
+world prior the least \(n\) rises as the lexical strength falls (10, 14, 17, 19), at cells at which an
+entry does not hold. Addition 7 is held; the sentence is to be corrected when addition 7 is applied.
+
+*The procedure.* The checkpoint is the commit of this subsection. The edit is applied to a scratch copy
+of `main.ipynb`, the scratch copy is run from the repository root with `runnb.py`, and the outputs are
+carried back to `main.ipynb` only from a clean run (`agent.md` §5.1).
