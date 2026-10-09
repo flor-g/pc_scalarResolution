@@ -1084,6 +1084,38 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   `agent/audits/2026-09-30-degen-priors/`.
 - Findings added later: none.
 
+### B19. The least n at which the mode position criterion is met is printed for every n on a range (block `atoms_threshold_report`)
+- Status: **Settled 2026-10-09**, with four choices of the agent that await the user's confirmation (below).
+- Decided by: agent, confirmed by user (2026-10-07, `thesis_outline/revision 2.md` §22.28, R2-234: the
+  table is to be reported in the paper; 2026-10-09, §22.54, R2-260: the block is to be written and the
+  notebook run).
+- Decision: Code Cell A's block `atoms_threshold_report` runs every n from 2 to 40 at the settings
+  (Λ, Z) = (512, 6), (128, 6), (32, 6), (8, 6), (512, 5), (512, 7), (512, 8), under Part D's four base
+  world priors and Text cell 4b's delta-like one, and prints the least n at which the mode of φ_S\* under
+  *some* lies outside the cell of *all*; then, at Λ = 512 and Z = 6 for n = 2..12, the status of the
+  settled mode and of the literal listener's mode by base world prior, and under the default base world
+  prior the mode in s, the lower end of the cell in s, the q-mass on the cell and θ_u\*.
+  **The agent's choices, pending the user's confirmation:** the range 2..40; an entry of the lexicon
+  holds where the largest leak over the three utterances is below 1/2 (Code Cell 2b's rule; the audit of
+  2026-10-07 used *no* and *all* only, with the same asterisks); the q-mass uses the nodes above θ_L
+  (`granularity_report`'s convention); the row Z = 8 is printed although the paper does not use it.
+- Theoretical reason: none in the notebook, which reports statuses and takes no position (B10). The
+  paper's use of the table is in outline §4.1.7 and, when applied, §6.6.
+- Implementational reason: `granularity_report` runs a ladder in n, and a ladder brackets a change of
+  status (O10). The least n is class (b), a reported statistic of the mode position criterion along n;
+  every network the block runs is a respawn at another n, Λ, Z or base world prior, as in
+  `granularity_report` and `half_width_report`. No name is added to another cell; the block reads
+  `delta_like_row` (Code Cell 2b) and `NODE_SPACING` (Code Cell A).
+- Bogacz status: none. No operation of the model changes.
+- Depends on it: nb appdx. A (*The least n at which the mode position criterion is met*); outline §4.1.7
+  (*The number of atoms*), §0 (the last sentence of the thesis statement), §3.3, §6.7 item 3.
+- Evidence: Code Cell A, run of 2026-10-09 (0 errors, 8 figures, 984 s). Least n at Λ = 512, Z = 6:
+  7, 8, 7, 8, 10; at Λ = 128: 5, 7, 5, 7, 14\*; at Λ = 32: 3, 5, 2, 6, 17\*; at Λ = 8: 2, 2, 2, 4\*, 19\*;
+  at Z = 5, 7, 8 with Λ = 512: 5, 6, 5, 6, 7; 10, 12, 10, 12, 16; 15, 18, 15, 18, 23. In 0 of 35 entries
+  is the criterion unmet at a larger n once met. The figures equal those of audit
+  `agent/audits/2026-10-07-atoms-threshold/`.
+- Findings added later: none.
+
 ### B10. The notebooks report the conditions and take no position on what counts as strengthening
 - Status: Settled
 - Decided by: user (2026-09-14)
@@ -2306,6 +2338,14 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   unquantified dependence on a number nothing fixes.
 - **Depends on it:** O1; Text cell 4 Parts C and D; Text cell 6's plane; every criterion reading.
 - Evidence: as O9. Class (e) until a cell prints it (C6).
+
+- **Finding, 2026-10-09 (revision 2 §§22.27, 22.54; decision B19).** The ladder of this entry
+  brackets the change of the mode position criterion between n = 5 and n = 10 at Λ = 512. Run at every
+  n, the criterion is first met at n = 7, 8, 7, 8 under Part D's four base world priors and at n = 10
+  under the delta-like one (Λ = 512, Z = 6); the least n moves with Λ and with Z. Below the least n,
+  from n = 3 to n = 6, the literal listener's mode meets the criterion under the four and the mode of
+  φ_S\* does not. The statement "the implicature holds only when n > 3", which the user recalled on
+  2026-10-07, describes one row of the ladder (Λ = 8 under *skewed high*) and not the evaluation's Λ.
 
 ### O11. Eq. (27)'s all-region is open where its own gloss, and the rest of the notebook, are closed
 - Status: **Settled** (user, 2026-09-17; record `agent/history.md` §11). Opened
