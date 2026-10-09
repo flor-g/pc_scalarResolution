@@ -17962,3 +17962,82 @@ Open task EP-T2 no longer holds the bullet. What holds the bullet is the followi
 
 **Open tasks of the round after this subsection.** EP-T1 (the candidate cuts, Q220 and Q221); addition
 7; the confirmation of the four choices of decision B19; Q253. EP-T2 is closed.
+
+### 22.56 Rulings on the bullet of §6.6; the works needed; the second ground explained (the user, 2026-10-09)
+
+> 1. this should not be removed. Can you tell me which works you need and I can supply them?
+> 2. approved.
+> 3. can you say more? Note that the two are not equivalent.
+> 4. may be desirable
+> 5. stays
+
+**Ruling (R2-261).**
+- **1.** The sentence on *all* and *both* stays. The agent names the works below; the sentence is applied
+  when the works are held and read.
+- **2.** The corrected sentence on the lexical strength is approved.
+- **4.** Q228 is settled: "may be desirable".
+- **5.** The mention of Goodman and Stuhlmüller stays.
+- **3.** The user asks for more; the agent explains below, and Q245 stays open.
+- Nothing is applied. The bullet of §6.6 is still held, for points 1 and 3.
+
+*The works needed for point 1.* The bibliographic details are those of the reference list of Marty
+(2019), which is held; the agent has read none of the three works.
+
+| Work | What the sentence needs from the work |
+|---|---|
+| Percus, O. (2006). Anti-presuppositions. In A. Ueyama (Ed.), *Theoretical and empirical studies of reference and anaphora: Toward the establishment of generative grammar as an empirical science* (pp. 52–73). Japan Society for the Promotion of Science. | The treatment of the oddness of *all* with a domain of two by competition with *both*. |
+| Sauerland, U. (2008). Implicated presuppositions. In A. Steube (Ed.), *Sentence and context* (Language, Context and Cognition). Mouton de Gruyter. | The same treatment for universal quantifiers. One of Percus (2006) and Sauerland (2008) suffices for the sentence if the other cannot be found. |
+| Heim, I. (1991). Artikel und Definitheit. In A. von Stechow & D. Wunderlich (Eds.), *Semantik: Ein internationales Handbuch der zeitgenössischen Forschung* (pp. 487–535). de Gruyter. | The principle *Maximize Presupposition*. The work is in German. Without a copy, the sentence can name the principle at second hand, in the form that the outline already uses ("as reported by"). |
+
+The statement of what Percus (2006) and Sauerland (2008) say comes from a summary that a search returned
+(§22.28) and keeps **[verify]** until the works are read.
+
+*Point 3: why the wording of the second ground matters.* The two wordings are not equivalent, and the
+difference is the question.
+- In the paper, "exhaustive" now has one sense. §5.2.3 defines the exhaustive interpretation as the
+  interpretation under exhaustification, \([-\theta_L,(\theta_A<\theta_L)]\), in which *not all* is
+  affirmed; exhaustification holds if and only if affirmability holds; and focus and the partitive entail
+  it.
+- "The interpretation that not all of the marbles sank" names a content. The content can be held in two
+  ways: as affirmed content, which is the exhaustive interpretation, or as a posterior inference that is
+  not affirmed, which is what the bullet calls the implicature that holds independent of exhaustivity.
+- The bullet now says three things in a row: (a) the present architecture implements no exhaustification,
+  so the least number of atoms concerns an implicature that holds independent of exhaustivity; (b) in the
+  second ground, "the exhaustive reading" is unstable with few atoms and first holds stably at six; (c)
+  in the position, "an entailed exhaustive reading is expected at any number of atoms above 1". A reader
+  who takes "exhaustive" in the sense of §5.2.3 finds that (b) is not a ground for (a), because (a) is
+  about a reading without exhaustification, and that (b) seems to conflict with (c).
+- The user's own statement of §22.34 bears on the choice: the exhaustive reading of the bare *some* is
+  accessible only under stress. The sentence of the judgement, "Some marbles sank", has the bare *some*.
+  If *some* is unstressed in the judgement, the exhaustive reading is, on the user's statement, not
+  accessible at any number of atoms, and the judgement that a reading first holds stably at six atoms
+  cannot be a judgement about the exhaustive reading.
+
+*The two cases, with a wording for each.*
+1. *The judgement concerns the inference that is not affirmed*, with an unstressed *some*. The second
+   ground is then a ground for the prediction of the architecture, and the ground would use the term of
+   the bullet: "*With few atoms the implicature is unstable.* After *John threw three marbles into the
+   water. Some marbles sank*, with *some* unstressed, the inference that fewer than three marbles sank is
+   not confidently available. […] By the same judgement the implicature is still unstable at five atoms
+   and first holds stably at six atoms […]." The agent's earlier alternative, "the interpretation that
+   not all of the marbles sank", is withdrawn: the phrase names the content and leaves open which of the
+   two ways is meant.
+2. *The judgement concerns the exhaustive reading*, with a stressed *some*. The words "the exhaustive
+   reading" then stay. The ground is in that case not a ground for the prediction of the present
+   architecture, which implements no exhaustification, and the judgement would conflict with (c), on
+   which an entailed exhaustive reading is expected at any number of atoms above 1.
+
+The agent recommends the first case, which agrees with the user's sentence of §22.41.
+
+*The bullet as it now stands, with points 2, 4 and 5; the second ground and the sentence with the mark
+await points 3 and 1.*
+
+> - **A least number of atoms.** The present architecture predicts that the implicature of *some* is absent below a least number of atoms and present from the least number of atoms upward (§4.1.7). The present architecture does not implement any mechanism that represents exhaustification, so the implicature in question holds independent of exhaustivity (§5.2.3). The least number of atoms is not a constant of the architecture: at \(\Lambda=512\) and \(Z=6\) the least number lies between 7 and 10, according to the base world prior, and under the four diffuse base world priors the least number does not rise as the lexical strength falls. This paper offers two grounds on which a prediction of this kind may be desirable.
+>   - *The scale ⟨*some*, *all*⟩ presumes more than two atoms.* The sentence *John blinked all his eyes* is odd. The oddness can be understood as a contradiction between two presuppositions: the presupposition, from world knowledge, that a person has two eyes, and a presupposition of *all* that the scale has more than two atoms.
+>   - *With few atoms the exhaustive reading is unstable.* [point 3]
+>   - *What the literature reports.* The oddness of *all* with a domain of two is attributed in the literature to competition with *both*, and not to a presupposition of *all* (Percus, 2006; Sauerland, 2008, after Heim, 1991) **[verify]**. Experiments report an implicature in small domains. With three objects, all of which the speaker had looked at, participants bet less on three than on two (Goodman & Stuhlmüller, 2013, p. 179). With four marbles the implicature was at least as strong as with sixteen marbles, and the authors attribute the effect of the smaller set to the effort of establishing the size of a larger set (Degen & Goodman, 2014, pp. 398–400). *Some* is rated less natural for sets of one to three of thirteen objects, the more so when number terms are available, and with three objects a number term is the more natural description (Degen & Tanenhaus, 2015, §§1.4, 2.2, 3.2).
+>   - *The position of this paper.* [as in §22.50]
+
+**Question for the user.**
+- **Q245, in its present form.** Whether the judgement on few atoms concerns the inference that is not
+  affirmed, with *some* unstressed (case 1), or the exhaustive reading (case 2).
