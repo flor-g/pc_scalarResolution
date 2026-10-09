@@ -17780,3 +17780,55 @@ user wants.
 **Questions for the user.**
 - **Q255.** As explained above.
 - **Q258.** Whether the sentence on the ratings of the partitive, with Degen (2015), stays in addition 2.
+
+### 22.53 The word to apply; what is applied and what is held (the user, 2026-10-09)
+
+> Q255: approved.
+> Q258: the later sentence stays.
+> Now apply the changes.
+
+**Ruling (R2-259).** Q255 and Q258 are settled. The additions that do not depend on the table of the
+least number of atoms are applied to the outline (commit "outline: the form of some in §1.1 …"). The
+additions that depend on the table are held, for the reasons below.
+
+*Applied.*
+
+| Addition | Place | Text |
+|---|---|---|
+| 2 | §1.1, a new bullet after the bullet on ignorance implicatures | §22.52 |
+| 3 | §1.3.2, a new bullet after the bullet on the second elicitation | §22.50, with one change (below) |
+| 5 | §5.2.3, two new bullets after "Where the cut sits", and footnote `commonground` | §22.51, with the first sentence of the second bullet as in §22.52 |
+| 6, in part | §5.1.4 (a last sentence of "Affirmability"), §5.2.6 (a pointer), §5.4, item 7 (a sub-item) | §22.50 |
+| 9, in part | Reference list: Barker (1998), Degen (2015), Marty (2019) | §22.50 |
+| Table | The word-allocation table and the note under the table | re-derived |
+
+- *The one change to an approved text.* Addition 3 ended "(§1.1; cf. §6.6)". The bullet of §6.6 to which
+  "cf. §6.6" points is addition 7, which is held. The sentence is applied with "(§1.1)", and "cf. §6.6"
+  returns when addition 7 is applied.
+- *Checks.* Ten anchors were validated once before one write
+  (`agent/audits/2026-10-09-additions/apply_additions.py`). The outline has 91 numbered headings; every
+  section pointer resolves; 24 footnotes are each defined and used once; no **[verify]** mark is present.
+- *Length, measured* (`agent/audits/2026-10-09-additions/word_table.py`, which reproduces the former
+  table exactly). §§0 to 6 hold 39,023 words (38,076 before): §1 holds 7,260 words (7,010 before) and §5
+  holds 8,623 words (7,926 before). The targets of the table are rounded to ten words and sum to 19,990.
+
+*Held, and why.*
+
+| Addition | Place | What holds the addition |
+|---|---|---|
+| 4 | §4.1.7, the bullet with the table | The paper may point only to a table that a notebook cell prints (decision C6). No cell prints the table; the block is open task EP-T2, which the user left open at Q226. |
+| 1 | §0, the last sentence of the thesis statement | The sentence points to §4.1.7 for the number of atoms, and §4.1.7 does not yet hold that content. Q253 (the article) is open. |
+| 6, in part | §3.3, the pointer to §4.1.7 | As addition 1. |
+| 8 | §6.7, item 3 | As addition 1; Q232 (whether the sentence on \(Z=7\) may go) is open. |
+| 7 | §6.6, the bullet | As addition 1. In addition, one sentence cites Percus (2006), Sauerland (2008) and Heim (1991), which are not held and cannot be cited under `agent.md`; and Q245, Q228 and Q234 and the mention of Goodman and Stuhlmüller are open. |
+| 9, in part | Reference list: Degen and Goodman (2014) | The work is cited only in addition 7. |
+
+**Questions for the user.**
+- **Q259.** Whether the agent may now carry out open task EP-T2: specify the block
+  `atoms_threshold_report` of Code Cell A and the paragraph of Appendix A in this record, and, on the
+  user's word, edit the notebook and run the notebook once on a scratch copy (the last run took 941
+  seconds).
+- For addition 7: whether the sentence on *all* and *both* is removed (the agent's recommendation,
+  because the three works are unread); Q245 as restated in §22.50; Q228; Q234; and whether the mention of
+  Goodman and Stuhlmüller stays.
+- For additions 1 and 8: Q253 and Q232.
