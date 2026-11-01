@@ -134,6 +134,49 @@ padding. If it is not immediate, ask whether a **connecting phrase** would do be
 carrying the reader through the logical progression of the argument instead of leaving the
 relation between the two halves to be inferred from their shape.
 
+**d. Flow between sentences and paragraphs.** *(Added 2026-10-30, the user's rule;
+recorded in `thesis_outline/render_paragraphs.md`, flow inspection after R4.)* Review the
+argument in continuous prose, not only sentence by sentence. A paragraph should develop
+an identifiable claim or question, and its successor should make clear what is being
+carried forward, qualified, contrasted or left unresolved. Use that substantive relationship
+to organize the prose before adding a connector.
+
+For each transition:
+
+1. Name the relationship between the statements: consequence, explanation, reformulation,
+   contrast, concession, condition, example or a change of question. Check that the premises
+   and the source support it. A connector can introduce a claim even when no other words change.
+2. Ask whether the relationship is already apparent from the subjects, sentence structure,
+   paragraph order or existing wording. If it is, leave it unmarked. Do not add a connector
+   merely to make the prose sound more academic or to begin every paragraph consistently.
+3. If the relationship is unclear, first consider reordering, combining or dividing sentences,
+   resolving an antecedent, or carrying a specific term from the preceding paragraph into the
+   next. A generic transition cannot repair a missing premise or a paragraph with no clear purpose.
+4. Add a connector only if it helps the reader identify the supported relationship. Read the
+   passage again, including the preceding and following paragraphs. Remove the connector if
+   it merely repeats a relation already expressed or makes a stronger claim than intended.
+
+Connectors with similar positions in a sentence are not interchangeable:
+
+| Expression | Relationship and check |
+|---|---|
+| *Therefore*, *hence*, *thus* | Mark an inference from stated premises. Identify what follows and under which assumptions; sequence alone is insufficient. *Thus* may also introduce a manner or reformulation, so make its intended function clear. |
+| *Consequently*, *as a result* | Emphasize a consequence or outcome. Check whether the sentence claims a causal effect, a model prediction or an inferential consequence; do not turn an association into causation. |
+| *Because* | Supplies a reason or explanation. Distinguish a cause from evidence for a claim and from a reason for adopting a modelling choice. |
+| *Given …*; *if we assume …, then …* | Identify a premise or condition. Make clear whether it is established, stipulated or hypothetical, and retain it when drawing the conclusion. |
+| *That is*; *in other words* | Reformulate or clarify the same claim. Do not add a stronger condition, a new mechanism or a wider scope under the guise of paraphrase. |
+| *Equivalently* | Claims equivalence under the stated conditions, not resemblance or a one-way implication. Check both directions. |
+| *Whereas* | Places two claims in contrast along an identifiable dimension. Both claims may remain true; opposition need not mean contradiction. |
+| *However* | Marks a contrast, qualification or departure from an expectation established by the preceding passage. Identify that expectation or claim; do not use it merely to change topics. |
+| *Nevertheless*, *nonetheless* | Retain the preceding point while asserting something that holds despite it. The apparent obstacle must be identifiable; these words do not introduce a refutation of the preceding statement. |
+| *Note that* | Directs attention rather than expressing a logical relationship. Use sparingly when a detail is necessary to interpreting the argument; usually state the detail directly. |
+| *Is not to be confused with* | Distinguishes objects the reader has a specific reason to conflate. Name the difference; do not substitute a warning for a definition or repeat an already clear distinction. |
+
+The aim is readable argumentative progression, not a prescribed density or variety of
+connectors. Record any newly supplied substantive connection in the working record and
+inspect it against the source. When the source does not establish a relation, use neutral
+sequencing or flag the gap rather than manufacturing an inference.
+
 ---
 
 ## 5. Alignment of names
@@ -173,6 +216,13 @@ and grammatical sentences**. Spelling and punctuation adhere to **standard Briti
   Bogacz (2017)" in narrative, "(Whittington & Bogacz, 2017)" in parentheses); a work by three
   or more authors is cited as "First author et al." from its first citation onward; every
   citation carries its year.
+- **Academic voice and independent phrasing** (the user's rule, 2026-10-30). Use precise,
+  idiomatic academic prose. Recast the outline's bullet syntax and source phrasing into an
+  argument with a clear purpose for each paragraph; avoid overly verbatim rendering, repeated
+  announcements of what the next sentence will explain, and inflated formality. Preserve
+  technical names, distinctions, qualifications and attributions. Do not vary a technical term
+  merely to avoid repetition or paraphrase a source so freely that its claim changes. Use a
+  direct quotation when the exact wording is itself being discussed.
 
 ---
 
@@ -279,6 +329,8 @@ Editing, in order:
 - [ ] Entry 4a — demonstratives and pronouns with competing antecedents replaced by referents
 - [ ] Entry 4b — each negation frame passed through recoverability, calibration, looseness
 - [ ] Entry 4c — each parallel passed through immediacy, then connective
+- [ ] Entry 4d — sentence and paragraph progression inspected in continuous reading;
+      connectors added only where needed, with their precise relation and assumptions checked
 - [ ] Entry 5 — names re-checked, since Entries 2-4 move text across the first-use point
-- [ ] Entry 6 — register, spelling and citations re-checked last
+- [ ] Entry 6 — academic voice, independent phrasing, spelling and citations re-checked last
 - [ ] Entries 8 and 9 — re-checked after any cut or move under Entry 3
