@@ -122,7 +122,7 @@ The indicative targets below are copied from the outline and are not acceptance 
 | R10 | §4.2 opening and §§4.2.0–4.2.6 | Complete, 2026-11-01 | Prior translation, fits, matches/mismatches, utility and antonym comparisons verified. Equations (4.7)–(4.10); MC59–MC65 recorded. |
 | R11 | §5 opening and §§5.0–5.1.5 | Rendered and inspected; R11a rulings and R11b prose review complete, 2026-11-01 | Scale identity, reversals, symmetry limited to regions/cuts (F11), and two candidates; finite-resolution gap provisional (F12); equations (5.1)–(5.2); MC66–MC71. |
 | R12 | §5.2 opening and §§5.2.1–5.2.7 | Rendered and inspected, 2026-11-01 | Equations (5.3)–(5.5); MC72–MC77; user-directed provisional F13/F14 and additional review findings F15–F17. |
-| R13 | §§5.3.1–5.4 | Complete, 2026-11-01 | Reviewed R12a/R12b; rendered four conjectures, three footnotes and eight derivational tasks. F19 endpoint distinction applied; F12 remains provisional. See R13 alignment and verification below. |
+| R13 | §§5.3.1–5.4 | Complete, 2026-11-01; checkpoint `f1b3fcb` | Reviewed R12a/R12b; rendered four conjectures, three footnotes and eight derivational tasks. F19 endpoint distinction applied; F12 remains provisional. See R13 alignment and verification below. |
 | R14 | §§6.1–6.4 | Pending | Interpretation of findings; realizability and halting; scope of self-inference claims; cost proxies. |
 | R15 | §§6.5–6.7, footnotes and reference list | Pending | Limitations and predictions retain their conditions; introspection distinguished from experiments; conclusion aligned with actual results. Indicative §6 total: 1,980 words. |
 | R16 | Whole-draft alignment inspection | Pending | Both-direction coverage; §0/§4/§5/§6 agreement; no new unsupported bridges; no unresolved material issue hidden by polish. |
@@ -1730,3 +1730,5 @@ The R13 batch adds **2,733 words**, including headings and three footnotes, agai
 ```
 
 **Commit/push scope:** user-authorized checkpoint of the complete draft through R13, this progress record, and the existing composition-guide update. The three unrelated untracked baseline files remain excluded. The writing workflow remains open for R14–R15.
+
+**Committed checkpoint:** `f1b3fcb` (`paper: render paragraph draft through section 5.4`) records the inspected R13 draft, preceding rendered batches, progress record and composition-guide changes. The staged whitespace check passed; only the three intended paths were committed. This receipt is saved separately so the checkpoint hash is recorded without rewriting history. Push to `origin/main` is the final action for this round; the outcome is reported in the chat.
