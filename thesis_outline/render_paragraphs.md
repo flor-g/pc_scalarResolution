@@ -4,7 +4,7 @@
 
 **Opened:** 2026-10-29, America/New_York. **Current stage:** R15 complete, 2026-11-01: the draft extends through §6.7 and the reference list. R14a, R14b and R14c applied the user's rulings to §§5–6.1 the same day. The draft extends through §6.4, including the §6 opening and the selfref footnote. The reviewed §§0–5 remain an exact prefix. Labels end at (6.2). The overall rendering workflow remains open.
 
-**Next task:** none scheduled. The editing pass (R17) was completed on 2026-11-01 and is uncommitted. The alignment check (R16) was completed the same day, and the user reverted its restorations as intended omissions (R16a; commit `e6951cf`).
+**Next task:** none scheduled. The flow and demonstrative pass (R18) was completed and committed on 2026-11-01. The editing pass (R17) is committed at `8bcb101`. The alignment check (R16) was completed the same day, and the user reverted its restorations as intended omissions (R16a; commit `e6951cf`).
 
 Apply D7–D17 and the R9b concise-condition direction throughout; carry MC25–MC98 forward. F6 is resolved for rendering by A22's later user ruling: deterministic trajectory cost is fixed in advance; the present network lacks an internal mechanism for computing or anticipating that cost. F11 is resolved for rendering: established symmetry is limited to lexical regions and cuts. F12 is resolved for rendering (R14a): the positive width is withdrawn from the first candidate. F14 is resolved for rendering (R14b): each illustration is a complement in a stated domain. No provisional marker remains in the draft. F13 is resolved for rendering (R12a): Eq. (5.5) uses half-open intervals and a cut at \(+\theta_L\) retains the cell of *all*. F18 is resolved for rendering (R12b): the second reading leaves the opposition unresolved. R13 addresses F19 by distinguishing the top-inclusive adjective region from the O-corner region, which excludes the all-cell; their common lower-cut orientation does not make their full regions identical. F15 and F20 are resolved for rendering (R14a): the larger cardinality bounds the scale, and the alternative at an interior cut is the region above the cut; F16 is resolved for rendering (R14b): the extension's claim is limited to the mass-shift floor under the exhaustive reading. F17 is resolved for rendering (R14b): cardinality and the kernel relation answer the symmetry problem, the empty region is not a reading, and the orientation of Eq. (5.5) is stipulated. F10's assertion/opposition distinction is retained in §5.4, item 7. F5 bears on the later discussion of partitives; F8 requires preserving the individual-response exception and auditing the introduction. F20 flags the unresolved use of *all* for an alternative selected by an interior cut; preserve the current wording pending a theoretical clarification. Add the NASA reference identified in R13 when compiling the R15 bibliography. The outline is unchanged. Use the latest checkpoint hashes for resumption.
 
@@ -2141,5 +2141,22 @@ abb91bfddaf8957766d85e9e72330d803b5a9321c4c7aeaa7916b3edc93e11ec  thesis_outline
 
 ```text
 b766d4e8df0aa1f7aef011bb69278d16d5780309abbf661de1a27fd19c85ed2c  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+## R18: Flow and demonstratives (2026-11-01)
+
+The user asked for a continuous reading of the whole draft, with paragraphs merged where a break was unnecessary, fewer short standalone paragraphs, and *this* and *these* as the default demonstratives, keeping *that* and *those* for a distant antecedent. The pass starts from `8bcb101`.
+
+**Paragraphs.** 62 of the 65 applied merges stand, and three were undone because the merged paragraph exceeded 280 words (§5.2.3, the *my sister* objection and the third observation; §5.2.4, the extension of the locality result). The body went from 389 to 324 paragraphs, with a median of 121 words and a longest paragraph of 254 words. The 36 paragraphs under 60 words are almost all lead-ins to displays, continuations after displays, or the numbered items of §5.4; the §5.3 opener stays as a section lead.
+
+**Moves.** Three sentences moved to the argument they serve: the remark on \(\alpha\) into the \(S_1\) paragraph of §1.2, shortened to one clause; the stress passage of §5.2.3 to directly after the stipulated reading of the *my sister* example; and the sentence on completing the derivations from the end of §5.4 to its opening paragraph.
+
+**Demonstratives.** About 260 determiner uses changed to *this* or *these* where the antecedent is near. The determiner was replaced by *the* or *its* in eight places where a demonstrative read poorly, such as "requires refuting the assertion" and "at its level". *That* or *those* remains only in bound uses ("at that unit", "that synapse's own strength", "that node's"), in "in that study" (where *this* would read as the present paper), and as a pronoun with a post-modifier ("those belonging to", "those of"). Complementizers and relatives are unaffected.
+
+**Verification against `8bcb101`.** Headings, 45 displayed equations, table rows, 576 section pointers, 295 parenthetical citations, 48 footnote marks, numbers and the reference list are unchanged. Inline mathematics is unchanged except for one mention of \(\alpha_{\mathrm{rsa}}\) in the shortened §1.2 remark, which the paragraph still defines. A word-level comparison, counting *that* as *this* and *those* as *these*, shows no other change. The draft is **46,872 words**. No notebook was edited or executed. The outline is unchanged. The user asked for the pass to be committed.
+
+```text
+b7b759fefe492450ed11413c25e8c8b86deb359869096c38b475fa01f5381eb8  thesis_outline/draft1.md
 48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
 ```
