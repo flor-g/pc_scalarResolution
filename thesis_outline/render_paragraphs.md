@@ -4,7 +4,7 @@
 
 **Opened:** 2026-10-29, America/New_York. **Current stage:** R15 complete, 2026-11-01: the draft extends through §6.7 and the reference list. R14a, R14b and R14c applied the user's rulings to §§5–6.1 the same day. The draft extends through §6.4, including the §6 opening and the selfref footnote. The reviewed §§0–5 remain an exact prefix. Labels end at (6.2). The overall rendering workflow remains open.
 
-**Next task:** the editing pass of the full draft (R17). The alignment check (R16) was completed on 2026-11-01; the user reverted its restorations as intended omissions (R16a).
+**Next task:** none scheduled. The editing pass (R17) was completed on 2026-11-01 and is uncommitted. The alignment check (R16) was completed the same day, and the user reverted its restorations as intended omissions (R16a; commit `e6951cf`).
 
 Apply D7–D17 and the R9b concise-condition direction throughout; carry MC25–MC98 forward. F6 is resolved for rendering by A22's later user ruling: deterministic trajectory cost is fixed in advance; the present network lacks an internal mechanism for computing or anticipating that cost. F11 is resolved for rendering: established symmetry is limited to lexical regions and cuts. F12 is resolved for rendering (R14a): the positive width is withdrawn from the first candidate. F14 is resolved for rendering (R14b): each illustration is a complement in a stated domain. No provisional marker remains in the draft. F13 is resolved for rendering (R12a): Eq. (5.5) uses half-open intervals and a cut at \(+\theta_L\) retains the cell of *all*. F18 is resolved for rendering (R12b): the second reading leaves the opposition unresolved. R13 addresses F19 by distinguishing the top-inclusive adjective region from the O-corner region, which excludes the all-cell; their common lower-cut orientation does not make their full regions identical. F15 and F20 are resolved for rendering (R14a): the larger cardinality bounds the scale, and the alternative at an interior cut is the region above the cut; F16 is resolved for rendering (R14b): the extension's claim is limited to the mass-shift floor under the exhaustive reading. F17 is resolved for rendering (R14b): cardinality and the kernel relation answer the symmetry problem, the empty region is not a reading, and the orientation of Eq. (5.5) is stipulated. F10's assertion/opposition distinction is retained in §5.4, item 7. F5 bears on the later discussion of partitives; F8 requires preserving the individual-response exception and auditing the introduction. F20 flags the unresolved use of *all* for an alternative selected by an interior cut; preserve the current wording pending a theoretical clarification. Add the NASA reference identified in R13 when compiling the R15 bibliography. The outline is unchanged. Use the latest checkpoint hashes for resumption.
 
@@ -2118,5 +2118,28 @@ abb91bfddaf8957766d85e9e72330d803b5a9321c4c7aeaa7916b3edc93e11ec  thesis_outline
 
 ```text
 abb91bfddaf8957766d85e9e72330d803b5a9321c4c7aeaa7916b3edc93e11ec  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+
+### 2026-11-01 — R17: editing pass of the full draft
+
+**User instruction:** “do an editing pass over the full draft for academic language, flow, and unecessary defensive writing”, consulting the composition guide. Starting checkpoint: commit `e6951cf`.
+
+**Method.** Applied the guide's order: significance and necessity first (Entries 2 and 3), then language (Entries 4 and 6). The pass made 49 targeted edits and a normalization of apostrophes, in 50 paragraphs. Paragraphs not listed were read and left as they were.
+
+- **Defensive or recap sentences cut.** Paragraph-final summaries that added no claim (§§1.1, 1.5.1, 1.7.1, 1.7.2, 2.4, 3.5, 4.1.2, 4.2.1, 4.2.4, 5.2.5, 5.3.3, 5.3.4, 6.3); disclaimers repeated from elsewhere (§§3.4, 4.1.7, 5.2.3, 5.2.3 on Marty, 6.2, 6.6); and the closing clause on competing accounts (§2.5).
+- **Negation frames (Entry 4b).** Recoverable “rather than” and “without presuming” clauses removed (§§1.3.2, 1.5.2, 1.6, 4.1.7).
+- **Reference words (Entry 4a).** Bare “it”, “this” and “they” replaced by the referent (§§0, 1.1, 1.2, 1.3.3, 1.4.1, 3.2, 4.1.5, 4.2.1).
+- **Register and form.** “Besides” replaced; “Section 5.1” set as §5.1; curly apostrophes normalized in four words.
+
+**Retained deliberately.** Conditions that limit an identified inference (D11, D17); user-directed wording in §0, §3.3 and §4.1.3; every statement fixed by a ruling in §5; and “Empirically”, which the guide requires.
+
+**Pointers removed with the cut sentences:** §1.1, §5.4 item 7, §6.6, §1.3.3, §4.2.6 and §3 in one instance each. Each target remains reachable through other pointers.
+
+**Verification against `e6951cf`.** Headings, 45 displayed equations, 52 table rows, inline mathematics, numbers, author–year citations and the reference list are unchanged. Footnote references and definitions match. The draft went from 47,379 to **46,881 words**. No notebook was edited or executed. The outline is unchanged. No commit was made after the pass.
+
+```text
+b766d4e8df0aa1f7aef011bb69278d16d5780309abbf661de1a27fd19c85ed2c  thesis_outline/draft1.md
 48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
 ```
