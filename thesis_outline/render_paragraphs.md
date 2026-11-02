@@ -2,13 +2,13 @@
 
 ## Status and resumption point
 
-**Opened:** 2026-10-29, America/New_York. **Current stage:** R13a whole-section review complete, 2026-11-01. The draft extends through §5.4; §5 has been reviewed for flow, alignment and academic style. The R12a/R12b rulings remain in force, with their wording integrated into the reviewed section. Sections 0–4, all equations and all footnotes are unchanged from the committed R13 draft. Labels end at (5.5). The overall rendering workflow remains open.
+**Opened:** 2026-10-29, America/New_York. **Current stage:** R15 complete, 2026-11-01: the draft extends through §6.7 and the reference list. R14a, R14b and R14c applied the user's rulings to §§5–6.1 the same day. The draft extends through §6.4, including the §6 opening and the selfref footnote. The reviewed §§0–5 remain an exact prefix. Labels end at (6.2). The overall rendering workflow remains open.
 
-**Next task:** R14: render §§6.1–6.4, including the §6 opening. Preserve the completed draft as an exact prefix unless the user requests a revision. Start any §6 displays at (6.1). Inspect interpretation of the scale-class comparison, the distinction between fast inference and slow-learning halting, the scope of self-inference claims, and the status of cost proxies. R14 has not started.
+**Next task:** the editing pass of the full draft (R17). The alignment check (R16) was completed on 2026-11-01; the user reverted its restorations as intended omissions (R16a).
 
-The discussion and R15 bibliography remain to be rendered. Apply D7–D17 and the R9b concise-condition direction throughout; carry MC25–MC91 forward. F11 is resolved for rendering: established symmetry is limited to lexical regions and cuts. F12's finite-resolution positive-width extension and F14's compound-expression illustrations remain provisional by the user's direction. F13 is resolved for rendering (R12a): Eq. (5.5) uses half-open intervals and a cut at \(+\theta_L\) retains the cell of *all*. F18 is resolved for rendering (R12b): the second reading leaves the opposition unresolved. R13 addresses F19 by distinguishing the top-inclusive adjective region from the O-corner region, which excludes the all-cell; their common lower-cut orientation does not make their full regions identical. F15 flags the proposed larger-scale interpretation of the lawyers example; F16 concerns the unproved consistent-shift benefit, and F17 the intended empty solution and the symmetry problem. F10's assertion/opposition distinction is retained in §5.4, item 7. F5 bears on the later discussion of partitives; F8 requires preserving the individual-response exception and auditing the introduction. F20 flags the unresolved use of *all* for an alternative selected by an interior cut; preserve the current wording pending a theoretical clarification. Add the NASA reference identified in R13 when compiling the R15 bibliography. The outline is unchanged. Use the latest checkpoint hashes for resumption.
+Apply D7–D17 and the R9b concise-condition direction throughout; carry MC25–MC98 forward. F6 is resolved for rendering by A22's later user ruling: deterministic trajectory cost is fixed in advance; the present network lacks an internal mechanism for computing or anticipating that cost. F11 is resolved for rendering: established symmetry is limited to lexical regions and cuts. F12 is resolved for rendering (R14a): the positive width is withdrawn from the first candidate. F14 is resolved for rendering (R14b): each illustration is a complement in a stated domain. No provisional marker remains in the draft. F13 is resolved for rendering (R12a): Eq. (5.5) uses half-open intervals and a cut at \(+\theta_L\) retains the cell of *all*. F18 is resolved for rendering (R12b): the second reading leaves the opposition unresolved. R13 addresses F19 by distinguishing the top-inclusive adjective region from the O-corner region, which excludes the all-cell; their common lower-cut orientation does not make their full regions identical. F15 and F20 are resolved for rendering (R14a): the larger cardinality bounds the scale, and the alternative at an interior cut is the region above the cut; F16 is resolved for rendering (R14b): the extension's claim is limited to the mass-shift floor under the exhaustive reading. F17 is resolved for rendering (R14b): cardinality and the kernel relation answer the symmetry problem, the empty region is not a reading, and the orientation of Eq. (5.5) is stipulated. F10's assertion/opposition distinction is retained in §5.4, item 7. F5 bears on the later discussion of partitives; F8 requires preserving the individual-response exception and auditing the introduction. F20 flags the unresolved use of *all* for an alternative selected by an interior cut; preserve the current wording pending a theoretical clarification. Add the NASA reference identified in R13 when compiling the R15 bibliography. The outline is unchanged. Use the latest checkpoint hashes for resumption.
 
-**Version-control status:** R13 was published through `fb85ce2`. The R13a review is committed as `a85247e`; the user has requested publication of this round as well. The receipt below records the checkpoint, with the push outcome reported in the chat. The broader rendering workflow remains open, and the three unrelated untracked baseline files remain excluded.
+**Version-control status:** R13a was published through `3b4644b`. The user has requested a commit and push of R14 after this round; the verified batch is ready for that checkpoint. Record the resulting commit below. The broader rendering workflow remains open, and the three unrelated untracked baseline files remain excluded.
 
 ## User instruction
 
@@ -123,8 +123,8 @@ The indicative targets below are copied from the outline and are not acceptance 
 | R11 | §5 opening and §§5.0–5.1.5 | Rendered and inspected; R11a rulings and R11b prose review complete, 2026-11-01 | Scale identity, reversals, symmetry limited to regions/cuts (F11), and two candidates; finite-resolution gap provisional (F12); equations (5.1)–(5.2); MC66–MC71. |
 | R12 | §5.2 opening and §§5.2.1–5.2.7 | Rendered and inspected, 2026-11-01 | Equations (5.3)–(5.5); MC72–MC77; user-directed provisional F13/F14 and additional review findings F15–F17. |
 | R13 | §§5.3.1–5.4 | Complete, 2026-11-01; checkpoint `f1b3fcb` | Reviewed R12a/R12b; rendered four conjectures, three footnotes and eight derivational tasks. F19 endpoint distinction applied; F12 remains provisional. See R13 alignment and verification below. |
-| R14 | §§6.1–6.4 | Pending | Interpretation of findings; realizability and halting; scope of self-inference claims; cost proxies. |
-| R15 | §§6.5–6.7, footnotes and reference list | Pending | Limitations and predictions retain their conditions; introspection distinguished from experiments; conclusion aligned with actual results. Indicative §6 total: 1,980 words. |
+| R14 | §6 opening and §§6.1–6.4 | Complete, 2026-11-01 | Class comparison, halting, cost and algorithmic specification rendered; A22 correction applied; labels (6.1)–(6.2) and selfref footnote checked. |
+| R15 | §§6.5–6.7, footnotes and reference list | Complete, 2026-11-01 (R15 entry below) | Limitations and predictions retain their conditions; introspection distinguished from experiments; conclusion aligned with actual results and rulings R14a–R14c. |
 | R16 | Whole-draft alignment inspection | Pending | Both-direction coverage; §0/§4/§5/§6 agreement; no new unsupported bridges; no unresolved material issue hidden by polish. |
 | R17 | Final composition and mechanical inspection | Pending | Guide's editing order; citations, notation, pointers, footnotes, length, Markdown and immutable-source checks. |
 
@@ -199,7 +199,7 @@ These are initial inspection flags, not adjudicated errors. They do not block pr
 
 **F5. Small-domain evidence and the partitive (§§1.1, 6.6).** §1.1 reports competing analyses of the partitive; §6.6 excludes two small-domain experiments from bearing on the least-atom prediction because they use the partitive. The step from partitive form to an entailed exhaustive reading is potentially load-bearing. Inspect its argument and source support before connecting the two passages. Do not silently endorse one reported analysis as settled or describe the author's judgement as experimental validation. No interpretive change has been made.
 
-**F6. Self-inference and cost (§6.3).** The discussion invokes general impossibility results, while its footnote says the network argument needs only the weaker temporal premise about a completed trajectory. Preserve that distinction. Do not add a transition claiming that a general theorem by itself rules out every internal cost estimate. Full inspection is scheduled for R14.
+**F6. Self-inference and cost (§6.3), resolved for rendering in R14.** The source footnote invokes temporal unavailability of completed-trajectory cost. A22’s later user-confirmed ruling rejects that premise for a deterministic system: the cost is fixed in advance, while this architecture lacks an internal mechanism that computes, reads or anticipates it. R14 applies the ruling in the text and footnote, without claiming that Turing, Wolpert or Gödel rules out every internal cost estimate. See MC94 and the R14 source inspection below; the outline remains unchanged.
 
 ### Minor-correction log
 
@@ -1797,3 +1797,326 @@ The R13 batch adds **2,733 words**, including headings and three footnotes, agai
 **R13a publication instruction (2026-11-01):** The user requested resumption and a commit/push after this round. The review was already complete; verified the saved draft against the committed R13 checkpoint again, including the unchanged §§0–4 prefix, headings, equation displays, footnotes, provisional markers and outline hash. Publish only the reviewed draft and this progress file. R14 has not started.
 
 **R13a committed checkpoint:** `a85247e` (`paper: review section 5 flow and claim alignment`) records the complete verified review and its findings. This separate receipt records the commit hash without rewriting history. Push the review and receipt to `origin/main`; R14 remains the next writing batch.
+
+
+### 2026-11-01 — R14: discussion §§6.1–6.4
+
+**User instruction:** “continue to the next batch.”
+
+**Plan before rendering.** Preserve the reviewed draft as an exact prefix and render the §6 opening and §§6.1–6.4. Check the class-fit statistics and prior control against stored outputs; distinguish empirical pattern, fitted parameter and stipulated class mapping. Inspect slow-learning and fast-inference stopping separately against A19 and the current implementation. Read the cost/self-inference sources and apply the later user ruling in A22, which supersedes the source outline's temporal unavailability premise. Preserve the distinction between theorem, architectural limitation and proposed proxy, and between simulation cost and general architectural complexity. Use developed academic paragraphs, with connectors only for supported relations; label any new displays from (6.1). Include the selfref footnote with §6.3 rather than leaving its reference undefined until R15. Verify source coverage, equations, footnotes, the unchanged prefix and outline hash before updating the handover.
+
+**Checkpoint:** `3b4644b`; byte-identical draft/log recovery copies at `/var/folders/nx/w3ywhj012rsbpmb538961mrr0000gn/T/render-r14-kgn2o0rs`. Starting draft SHA-256: `88e00c949b96088e4c1fe8f12349a1170acc8b05d1aab148642a4a2182b3abc8`. The known unrelated untracked files remain excluded. No notebook execution or modification is required.
+
+**Initial alignment findings.**
+
+- **MC92 — Class comparison.** The source's “no means” of image-type dependence is too broad: the utility contribution already changes through the represented prior. The missing mechanism is a separate image-type-dependent suppression of that contribution. Preserve the uniform-prior counterevidence and distinguish mean-position agreement from the full response profile. Restrict maximum-class plateau statements to the searched ladder and endpoint orientation to the stipulated R1/class mapping.
+- **MC93 — Halting.** A19 retains the organism-level stopping question; Bogacz's differing observations do not dissolve that question. Distinguish the m=2 sum in slow plasticity from the global spectral quantity used to set the fast tolerance. The critical-damping bound tightens as gain grows; larger simulation cost is conditional on this instantiation. Restrict early criterion satisfaction to the configuration actually checked in §4.1.6.
+- **MC94 / F6 — Cost inference.** A22's later user-confirmed ruling explicitly rejects the claim that no state before halting fixes deterministic trajectory cost. Render the architectural limitation: this network has no operation computing or anticipating its own trajectory cost. Wolpert's self-inference restriction does not rule out every internal cost estimate; Turing's general undecidability does not establish a failure to halt in this specific system. Correct the selfref footnote to the settled ruling and retain the outline unchanged.
+
+
+**Resumption/publication instruction:** “The previous turn was cut short. Resume your work. After you are done with this round, commit and push to repo.” The interrupted turn had prepared the prose in a scratch file but had not appended it. Rechecked the starting draft hash, completed the source/style inspection, and appended only after confirming the unchanged baseline.
+
+#### Additional alignment corrections
+
+- **MC95 — Empirical comparator.** The source calls the +0.30/+0.78 departures departures from truth judgements. The reported quantity is the data's departure from the *empirical literal listener*. Use the latter name, as in §4.2.6 and the stored Appendix F output. Retain the uniform-prior comparison at the same fitted lexical parameters rather than implying a new fit.
+- **MC96 — Literature and cost criteria.** Russell and Subramanian's bounded-optimality criterion assesses programs relative to resources and environments; that criterion does not entail that every agent lacks internal cost representation. Likewise, resource-rational analysis does not itself furnish an internal estimator. Render the methodological distinction without the outline's universal prohibition. Describe Rosen's model as generally imperfect, not as subject to a theorem that every anticipation is inexact. Retain Kauffman's fixed-point and possible-oscillation distinction, with the relevant page range extended to pp. 133–135; retain Hofstadter's loop across levels without treating incompleteness as a cost-estimation theorem.
+- **MC97 — Conditional feedback proposal.** Define the candidate cost C before Eq. (6.1). State the unit-variance and orthonormal-basis assumptions of the condition number in Eq. (6.2). A generic slow update map need not have a fixed point satisfying the cost self-consistency equation: the contraction statement is conditional on iterating the map from a proposed cost to the cost of the resulting dynamics. Contraction is sufficient, not necessary. Neither proposed proxy is added to the model.
+- **MC98 — Scope and continuity.** The §6 opening distinguishes empirical interpretation from process realizability. The literature discussion leads from existing stopping rules to the missing cost mechanism, then to possible feedback specifications; it does not use general impossibility results as a defence of the architecture. The closing §6.4 connects representation, trajectory, stopping and cost to the distinction between a goal and its algorithm. Replaced a comparative claim that the minimum class was “more informative” with a direct statement of the class-specific discrepancy. No new neural implementation claim, empirical result or explanatory mechanism is introduced.
+
+#### Source inspection
+
+Checked the numerical discussion against §§4.2.2–4.2.6 and the stored Code Cell F output, including the uniform-prior control. Checked halting against nbtc 3 §8.5, nbtc 4's integration-cost discussion, Appendix G, A19 and I14. Checked the cost argument against A22 including its later RVQ1/RVF1 ruling, rather than treating the entry's superseded first formulation as current. No notebook was executed or modified.
+
+Consulted the local primary texts: Bogacz (2017, §2.4); Turing (1936, p. 248); Wolpert (2008, §3.3); Russell and Subramanian (1995, pp. 575–576, 578–579, 583); Griffiths et al. (2015, pp. 223–225); Rosen (1985, pp. 8–10, 13); Kauffman (2005, pp. 133–135); and Hofstadter (1979, Introduction, in the locally held edition). The Relevance Theory attribution remains a secondary citation through Bott and Noveck (2004, p. 439), which was checked directly. Lieder and Griffiths (2020) remains the outline's supplementary pointer, not a newly detailed source claim. Abramsky et al.'s temporal discussion was checked in [the primary text, §4.2](https://arxiv.org/html/2508.11423v2#S4.SS2); the 2026 journal record is available on [the author's publication page](https://www-users.york.ac.uk/~ss44/bib/ss/nonstd/roysoc26.htm). No new literature source was added beyond those already present in the outline.
+
+#### Source-to-prose alignment
+
+| Outline group | Rendered location and inspection |
+|---|---|
+| §6.1 maximum and minimum classes | First three paragraphs: searched plateau and stipulated endpoint; separate means and full-profile fits; prior hypothesis followed by the contrary uniform-prior result. |
+| §6.1 semantic convention and inference limits | Fourth and fifth paragraphs: supplied class map, n-dependent boundary, non-comparable threshold specifications, fitted quantities, score band, search edges and Z sensitivity. |
+| §6.1 antonym asymmetry | Final paragraph: common-threshold lexical relation, aggregate/individual evidence under linking assumptions, the 23-participant issue, and the proposed alternatives level. No full-dynamics symmetry claim. |
+| §6.2 halting and plausibility | Four paragraphs: slow asymptote; separate slow and fast tolerance/locality questions; Bogacz exposure comparison; observed early criterion satisfaction and increasing cost. |
+| §6.3 stopping, self-inference and bounded rationality | First four paragraphs: numerical stopping, pragmatic effort, scoped Turing/Wolpert results, architectural absence of cost access, and external assessment of programs/computations. |
+| §6.3 self-reference and candidate proxies | Remaining paragraphs and Eqs. (6.1)–(6.2): self-consistency, the three literature accounts, configuration and cross-trial proxies with their required specifications. |
+| §6.4 algorithmic specification | Two paragraphs: represented variables/read-outs, then trajectory, stopping and the computation whose cost is assessed. |
+| selfref footnote | Included now beside its first reference, corrected to A22. No duplicate remains for R15 to add. |
+
+#### Flow and connector inspection
+
+Read the new section continuously, including the end of §5.4. Within §6.1, “therefore” relates the stipulated endpoint assignment to what the fit evaluates; “whereas” compares displacements measured from the same tempered control; “however” introduces the failed uniform-prior repair. None attributes the mismatch to elicitation alone. In §6.2, the timescale distinction organizes the paragraph sequence, “however” marks the m=2 information-access problem relative to m=1, and “meanwhile” makes the simultaneous growth of cost clear without inferring causation from early criterion satisfaction. In §6.3, “once” makes explicit that an added cost term changes the process whose cost is assessed, and the final “if … then …” carries both the specified feedback map and contraction assumptions. The §6.4 close draws the limited consequence that costing a computation requires identifying it. Other transitions carry a repeated subject or question rather than an added generic connector. Ambiguous reference words and unnecessary defensive contrasts were checked in the final prose.
+
+#### Verification and handover
+
+- [x] R14 rendering and alignment inspection completed. The addition contains **2,404 words**; the complete draft contains **40,673 words**. Earlier text is an exact byte prefix of the new draft.
+- [x] The draft has **87 headings**, **44 uniquely labelled displays**, and **23 footnote definitions**. The two new labels are (6.1) and (6.2); mathematical delimiters are paired and footnote references and definitions match.
+- [x] New paper-section pointers were checked against existing headings; citations to source sections and notebook sections retain their own scope. The section-symbol convention is retained. No sentence em dash or obsolete §1.7.4 pointer was introduced.
+- [x] The outline, composition guide and Bogacz reference remain unchanged. All equations and footnotes in the completed prefix are unchanged. No notebook, data file or model parameter was changed, and no new result was computed.
+- [x] F6 is resolved for rendering by the existing user-approved ruling. The other carried flags and provisional dispositions remain as recorded above. R15 has not started.
+- [ ] Publish the verified R14 draft and this log, recording the commit below; exclude the three unrelated untracked files.
+
+```text
+8ff299c81922733bf32c6c582feba4ec8154885c8747916adf256b344b2fb860  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+9a3991dc9afc4dc1fd68bb5a983a957bff91859a13d5774ddef23a47f293f01c  agent/composition guide.md
+06b5c7bfb8d94fa631daa63cf48c84db1ebddc1940c3715be5d40302be63019a  agent/Bogacz_2017_Free_Energy_Tutorial.md
+```
+
+
+### 2026-11-01 — R14a: six user rulings on §5
+
+**User instruction:** “Accept all six”, accepting the recommended options to six questions put in conversation after the user asked for rulings before further rendering. The outline is unchanged, so the draft now departs from it at the sites below.
+
+**Recovery checkpoint:** `/private/tmp/claude-501/-Users-flog-Desktop-predictive-coding/ed3d0344-dd4a-46be-871e-70c46d035575/scratchpad/r16-recovery/` contains byte-identical pre-R14a copies. Starting draft SHA-256: `8ff299c81922733bf32c6c582feba4ec8154885c8747916adf256b344b2fb860`, the R14 checkpoint.
+
+| Ruling | Question | Decision | Sites changed |
+|---|---|---|---|
+| 1a | Can the cut rest at \(-\theta_L\)? | No. Only \(+\theta_L\) is a resting point; the empty region is a limit, not a settled reading; whether utility resistance and the inability to rest are one mechanism or two is open. | §§5.2.3, 5.2.6, 5.3.2, 5.4 item 7 |
+| 2a | Does a minimum adjective's lexical entry exclude its zero? | No. The alternative cut excludes the zero cell, and the map of §4.2 is a fixed-entry approximation. Restates R2-121, keeps R2-123. | §§5.2.5, 5.3.2 |
+| 3a | What grounds the asymmetry between zero and one? | An added premise in this paper's use of affirmability; Vickers's topology treats exact zero and exact one alike. | §§5.1.5, 5.2.5, 5.3.2 |
+| 4a | Is the adjective's lower cut inclusive or open? | Open: \((\theta_A,\theta_L]\). R2-117 stays for the upper cut of *some*. | §§5.1.5, 5.2.5, 5.3.2, 5.3.4 |
+| 5a | The finite-resolution gap (F12) | Positive width withdrawn from the first candidate; only separately placed cuts supply it. Both F12 markers removed. | §§5.1.4, 5.1.5, 5.3.3, 5.4 item 7, 6.1 |
+| 6a | The lawyers example (F15) | The larger cardinality bounds the scale without a commitment that John has four lawyers; the proper part is relative to the scale, adapting Barker (1998). F15 marker removed. Departs from the wording of R2-257. | §5.2.3 |
+| 6a | *All* at an interior cut (F20) | The alternative is the region above the cut, named *all* when the cut lies immediately below the cell of *all*. | §§5.2.3, 5.2.6 |
+
+**Consequences of the rulings, recorded because they were not spelled out when the rulings were accepted.**
+
+- **MC99 — The open cut at one.** Applied literally, an open cut at \(\theta_A=\theta_L\) would give an empty region for a maximum adjective. The endpoint-cell convention of §5.2.3 therefore applies there and retains \([\theta_L,Z]\), so the maximum adjective's region contains its boundary, as the closed region of §5.1.4 does. The minimum and relative forms are open at the cut.
+- **MC100 — The adjective and the O corner differ at both ends.** The adjective region is \((\theta_A,\theta_L]\) and the O-corner region \([\theta_A,\theta_L)\). Conjecture IV's comparison concerns only the behaviour of the movable lower cut. An adjective region at \(-\theta_L\) would exclude the zero cell, whereas the O-corner region there retains the cell of *none*. This is a difference between the regions that R2-123 did not rest the lexicalization difference on; §5.3.4 keeps the quantifier/adjective type as the stated ground, and the type difference remains underived.
+- **MC101 — Why the map is an approximation.** As \(\theta_A\) approaches \(-\theta_L\), \((\theta_A,\theta_L]\) approaches the region of \(\chi_{\textit{some}}\). The regions agree in the limit, whereas the exclusion is lexical in the map and belongs to the cut in the conjecture. §5.2.5 therefore says that the positions of the lexical cuts remain reflections, without claiming the flip relation between the entries.
+
+**Connecting claims added.**
+
+- **J — §5.1.4, finite resolution.** Formalization: affirmed at resolution means that a whole neighbourhood lies in the region; refutative reading is its dual. The maximum adjective's region then has no affirmable degree, and the dual pair partitions the scale exactly. Set-level results, checked in conversation. The value 1.00 is stored in block F.12(c) at the shared endpoint for shapes and artefacts. The formalization is this round's, not Vickers's.
+- **J — §5.3.3, the ordering.** If the maximum antonym retains the cell of the minimum adjective's zero and the minimum cut lies above \(-\theta_L\), the interval between them falls under neither adjective. This follows by inspection from rulings 1a, 2a and 4a. It is a prediction about region form only: no width is predicted and no dynamics are claimed. The user has not seen this sentence separately from the rulings.
+
+**Not addressed by these rulings.** F14 remains provisional. F16 and F17 keep their dispositions, with ruling 1a answering the settled-reading part of F17. Still unaddressed: §5.4 does not relate \(\varphi_a\) to \(\theta_A\), does not specify a soft form of the cut for ascent, and does not ask whether the update of \(\theta_A\) is local. §5.3.1 keeps the pointer to §5.1.5 for the decline in judged truth (the observation is in §4.2.6), and §4.2.1's statement that gradable predicates have unstable atoms sits uneasily with the unbounded maximum-class \(\Lambda\) under Conjecture I. Revision 2 and the outline carry the earlier wordings.
+
+**Verification.** §§0–4 are byte-identical to the checkpoint. The changed lines are [1042, 1050, 1052, 1111, 1113, 1119, 1125, 1143, 1145, 1155, 1157, 1189, 1191, 1193, 1201, 1207, 1213, 1215, 1237, 1239, 1267]. All 87 headings, 44 displayed equations and 23 footnote definitions are unchanged in number, and mathematical delimiters remain paired. The only remaining provisional marker in the draft is F14's. The changed passages were read back. The draft contains **41,137 words**. The outline retains its hash. No notebook was edited or executed. No commit was made; R14 is also still uncommitted.
+
+```text
+3cfa635f283d74854e3ec047a4cb1458afdbf08e9ec118e9dfd593df21b2c5bb  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+**Next: R15, §§6.5–6.7, the remaining footnote and the reference list.** Preserve the R14a draft as the prefix. §6.6's partitive material must be read against ruling 6a, and the conclusion against rulings 1a, 3a and 5a.
+
+
+### 2026-11-01 — R14b: user rulings on F14, F16 and F17
+
+**User instruction:** “Accept all three”, accepting the resolutions put in conversation. The outline is unchanged, so the draft departs from it at these sites as well.
+
+**Recovery checkpoint:** `/private/tmp/claude-501/-Users-flog-Desktop-predictive-coding/ed3d0344-dd4a-46be-871e-70c46d035575/scratchpad/r14b-recovery/`. Starting draft SHA-256: `3cfa635f283d74854e3ec047a4cb1458afdbf08e9ec118e9dfd593df21b2c5bb`, the R14a checkpoint.
+
+| Finding | Decision | Sites |
+|---|---|---|
+| F14 | Each illustration is a complement in a stated domain, and \(u'\) changes between cases. Marker removed. The domains are the reviewing agent's, approved by the user. *Someone else did not come* is now the complement of *everyone else came*, so “negation on both” describes how the sentence is formed. | §5.2.3 |
+| F16 | The claim is limited to the mass-shift floor under the exhaustive reading. The extension does not supply mode shift. The mass benefit is stated to follow nearly by construction, and the requirement moves to where the dynamics settle the cut. | §5.2.5; §5.4, item 7 |
+| F17 | Cardinality and the kernel relation answer the symmetry problem. Domain containment does not. The empty region is not a reading, which replaces R2-114's “not a contradiction”. The orientation of Eq. (5.5) is stated as stipulated and added to the derivation. Katzir's unopinionated outcome corresponds to the second reading. | §5.2.6; §5.4, item 7 |
+
+**Support for added claims.**
+
+- **Mode.** Literal modes in §4.1.4 are 0.5000, 0.5000, 0.2535, 0.7465 and 0.9852 in \(s\). At \(n=10\) the cell of *all* begins at \(s=0.95\), so only Beta(64,1) has its literal mode inside the cell.
+- **Mass.** Under a penalty \(L\) on one cell with the field otherwise unchanged, mass \(m\) becomes \(me^{-L}/(me^{-L}+1-m)<m\) for \(m>0\). Computed in conversation from the rounded table values: a penalty on the settled field reaches the literal baseline at about 1.7 nats for \(\mathcal N(0,1)\) and about 4.5 nats for Beta(1,3). Those values are not printed by the notebook and are not in the paper. They ignore re-settling.
+- **Katzir.** The unopinionated conclusion was read at p. 673 of the held copy.
+
+**Verification.** §§0–4 are byte-identical to the checkpoint. The changes are at lines 1097, 1149, 1155, 1157–1159 (one paragraph divided into a new paragraph and the revised empty-region paragraph) and 1241. All 87 headings, 44 displayed equations and 23 footnote definitions are unchanged in number, and mathematical delimiters remain paired. No provisional marker remains in the draft. The changed passages were read back. The draft contains **41,413 words**. The outline retains its hash. No notebook was edited or executed. No commit was made; R14, R14a and R14b are uncommitted.
+
+```text
+21b1a63447746eef7a55c20dc3ef02b4d19bc25014d33d1f9db0b47f010004b1  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+**Next: R15, §§6.5–6.7, the remaining footnote and the reference list.** Preserve the R14b draft as the prefix, and read §6's discussion of strengthening and the conclusion against these rulings.
+
+
+### 2026-11-01 — R14c: §5.4 requirements and the comparison class of Conjecture I
+
+**User instruction:** “Apply both”, for text proposed in conversation. The outline is unchanged.
+
+**Recovery checkpoint:** `/private/tmp/claude-501/-Users-flog-Desktop-predictive-coding/ed3d0344-dd4a-46be-871e-70c46d035575/scratchpad/r14c-recovery/`. Starting draft SHA-256: `21b1a63447746eef7a55c20dc3ef02b4d19bc25014d33d1f9db0b47f010004b1`, the R14b checkpoint.
+
+| Site | Change |
+|---|---|
+| §5.4, item 7 | New paragraph: relates \(\varphi_a\) and \(\theta_A\) as a requirement, states that ascent needs a soft form of the cut with a further width, notes that a soft step at \(+\theta_L\) excludes the cell of *all*, and asks whether the update of \(\theta_A\) is local, naming the quantities used. |
+| §5.3.1, first paragraph | Names the comparison class: gradable adjectives have unstable atoms on the position of §4.2.1, so the comparison is with predicates whose atoms are stable, such as count nouns. |
+| §5.3.1, third paragraph | The absence of an upper bound does not show stronger maximum-class lexical strength, because the score is flat from \(\Lambda=16\) upwards. |
+| §5.3.1, third paragraph | Pointer for the decline in judged truth changed from §5.1.5 to §4.2.6, with the qualification about the 23 participants under shapes. |
+
+§4.2.1 is unchanged: “unstable for gradable predicates” is the user's position (revision 2, line 4187).
+
+**Correction recorded.** The review's earlier statement that the unbounded maximum-class \(\Lambda\) conflicts with Conjecture I was too strong; the fit sets a lower bound only, and the minimum class's 23.11 lies above that bound.
+
+**Open, by decision.** The paper states the requirement and adopts no design for retaining the cell of *all*. Three routes were put to the user, each with a cost: keep the jump at \(+\theta_L\) (no defined gradient at the proposed resting point); let the cut travel to the top of the scale (reverses R2-117's placement); or let \(\varphi_a\) weight the exclusion, \(\Lambda_a[pS_k+(1-p)(1-S_k)]\) with \(p\) logistic in \(\varphi_a\) and \(S_k\) a soft step at \(\theta_A\). The third makes the penalty uniform at equal belief, so that the penalty cancels in the read-out, and lets the sign of \(\varphi_a\) carry the orientation, but *not all* could then reach its literal reading at any cut, which removes the premise of Conjecture IV. These are the reviewing agent's reasoning, not derived and not run.
+
+**For R15.** The outline's §6.6 prediction, that stable atomicity places no upper bound on \(\Lambda\), now applies to count nouns rather than to any adjective class.
+
+**Verification.** §§0–4 are byte-identical to the checkpoint. The changes are [(1183, 1183, 1183, 1183), (1187, 1187, 1187, 1187), (1242, 1241, 1242, 1243)] (old start, old end, new start, new end). Headings, 44 displayed equations and 23 footnote definitions are unchanged in number, and mathematical delimiters remain paired. Bogacz's Eq. 12 was read in the held copy. The draft contains **41,677 words**. The outline retains its hash. No notebook was edited or executed. No commit was made; R14, R14a, R14b and R14c are uncommitted.
+
+```text
+663efd1dbf28b2e6c0e75f3e044496cc78aae963d8368183f24b449b1eb457ad  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+**Next: R15, §§6.5–6.7, the remaining footnote and the reference list.** Preserve the R14c draft as the prefix.
+
+
+### 2026-11-01 — R15: §§6.5–6.7, the multidim footnote and the reference list
+
+**User instruction:** “now render §§6.5–6.7 and the reference list”.
+
+**Recovery checkpoint:** `/private/tmp/claude-501/-Users-flog-Desktop-predictive-coding/ed3d0344-dd4a-46be-871e-70c46d035575/scratchpad/r15-recovery/`. Starting draft SHA-256: `663efd1dbf28b2e6c0e75f3e044496cc78aae963d8368183f24b449b1eb457ad`, the R14c checkpoint. The new text is appended; the prefix is byte-identical. The outline is unchanged.
+
+#### Corrections made against the source
+
+- **MC102 — H1 scope.** The source's “H1 holds over the whole domain” at \(Z=6\) is rendered as support over the tested configurations (§4.1.7).
+- **MC103 — Bounded scale (F4).** §6.5 states that the logit coordinate is unbounded and the half-width a further stipulation, so the closed scale does not settle the dependence on \(Z\). F4 is closed for rendering.
+- **MC104 — Read-out.** “Reproduces the reported results” now carries its ground: every audited configuration under *some* has a single local maximum (§3.6).
+- **MC105 — Partitive (F5).** The step from the partitive to an entailed exhaustive reading is stated as conditional on §5.2.3, with the dispute over the source of proper partitivity retained (§1.1). This preserves the user's position (revision 2 §22.41) while marking the condition. F5 is closed for rendering.
+- **MC106 — Rounding.** “Places the settled belief wholly on the cell of *all*” is rendered as the all-region mass rounding to 1.00 under the default prior, as §4.1.7 reports.
+- **MC107 — Conjecture I (R14c).** The prediction names count nouns as the stable side and gives the reason that §4.2 does not test the prediction.
+- **MC108 — Conjecture III.** The source's “Conjectures II to IV concern an alternatives level” is narrowed, as in §5.0: Conjectures II and IV concern that level, and Conjecture III relaxes a stipulated relation.
+- **MC109 — Conclusion, locality.** “Would remove the departure” now carries the condition of §5.2.4, that one column serve the pair as its cut moves.
+- **MC110 — Conclusion, position and shift.** The source's “where the network changes the position outcome” does not hold of the reversals below the least \(n\), so the sentence concerns moves out of the cell of *all*. “The node just below the cell” is replaced by the location reported in §4.1.7, approximately \(s=0.9405\), at \(Z=6\).
+- **MC111 — Conclusion, antonyms.** “Contradicted by Experiment 2” is rendered as a departure under the linking assumptions of §4.2.6.
+- **MC112 — Conclusion, alternatives level (F16).** “Could supply consistent shift” is rendered as the mass-shift floor, without mode shift, following R14b. Locality is scoped to a fixed pair, and the check of Conjecture II is called limited.
+- **J — Opening of §6.7.** The first two sentences relate the conclusions to the three questions of §0. The source does not state this link; the questions are restated from §0 and no new answer is added.
+
+Equation (6.3) defines \(a\) and \(\mathrm{tol}\) from nb appdx. G §3.
+
+#### Reference list
+
+The list has **145 entries**: the outline's 144 and NASA (n.d.), added for the attractor footnote (MC84). Drafting notes in brackets, the scope paragraph and the “Dropped” note are excluded. Page ranges use en dashes. *Friston, K.* and *Friston, K. J.* stay as published. Chierchia (2004) and Danskin (1967) are retained although only the notebook cites them, under the outline's statement that the list also covers the appendices.
+
+Sauerland (2008): the outline's bracketed query is answered. The volume is *The discourse potential of underspecified structures* (Steube, Ed., de Gruyter, 2008), per library catalogue records; “Sentence and context” in Marty (2019) and in the Frankfurt repository record appears to be an error. The page range 581–600 is kept from the outline and was not confirmed by the catalogues.
+
+#### For R16
+
+1. Closed by R15a: Dalrymple et al. (1998), Fox and Hackl (2006) and Magri (2009) are now secondary citations, like the other works without entries (Berwick & Weinberg, 1984; Duhem, 1954; Fox, 2014; Horn, 1989; Matsumoto, 1995).
+2. Gutzmann is cited as 2021, whereas Crossref records 2020 online. Qing and Franke (2014) agrees with the entry in Xiang et al. (2022); the original was not read.
+3. F8: left as it stands by the user's decision (R15a); §0 says that the conjectures are not yet “checked quantitatively”, whereas §§5.0 and 6.7 report one limited check.
+4. Compare §0's thesis and limitations with §6.7.
+
+#### Verification
+
+- The R14c draft is an exact prefix. The addition contains **5,582 words**, including the reference list. The draft contains **47,259 words**.
+- **94 headings**, **45 displayed equations** with unique labels (new: (6.3)), **24 footnote definitions**. Footnote references and definitions match, and mathematical delimiters are paired. No sentence em dash in the addition.
+- Numbers were checked against the §4 text: the table of least atoms, the masses at \(n\le4\), the \(Z\) scores, and the disagreement of the read-outs under Beta(1,1) and Beta(3,1). No notebook was edited or executed.
+- The citation audit covered author–year citations across the draft by pattern matching. The outline, guide and Bogacz reference retain their hashes. No commit was made; R14 through R15 are uncommitted.
+
+```text
+722e5b555ec9b21964ada569fef062ead2a40b7dc3884a35749478b50a050ff9  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+**Next: R16, whole-draft alignment inspection.**
+
+
+### 2026-11-01 — R15a: secondary citations
+
+**User instruction:** “Leave outline and revision 2. FIx the missing citations. F8 is minor so leave it.”
+
+The outline and revision 2 keep their older wordings by the user's decision, so they are no longer an R16 comparison item. F8 is left as it stands.
+
+None of the three works is held in `agent/literature/`, and none has been read, so they are cited through the source that reports them, following the paper's existing convention, without new reference entries.
+
+| Site | Was | Now |
+|---|---|---|
+| §1.4.2, Strongest Meaning Hypothesis | (Chierchia et al., 2012, p. 2327, after Dalrymple et al., 1998) | (Chierchia et al., 2012, p. 2327; Dalrymple et al., 1998, as cited in Chierchia et al., 2012, p. 2326) |
+| §1.4.1, encapsulation | (Chierchia et al., 2012, pp. 2319–2321, drawing on Fox & Hackl, 2006, and Magri, 2009) | (Chierchia et al., 2012, pp. 2319–2321; Fox & Hackl, 2006, and Magri, 2009, as cited in Chierchia et al., 2012, p. 2321) |
+
+Pages were read in the held copy of Chierchia et al. (2012): the attribution to Dalrymple et al. is on p. 2326 and the formulation (85) on p. 2327; the pointer to Fox and Hackl and to Magri is on p. 2321.
+
+**Verification.** Only lines [103, 109] changed. The reference list is unchanged. The draft contains **47,274 words**. No commit was made.
+
+```text
+8eddbd1b712af741b6f14d1842ffe0a767b8bee46e81038d133686a01040255f  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+
+### 2026-11-01 — R15b: §0 against §6.7, and secondary citations
+
+**User instruction:** “Apply all”, for the fixes proposed in conversation. The outline is unchanged.
+
+**Recovery checkpoint:** `/private/tmp/claude-501/-Users-flog-Desktop-predictive-coding/ed3d0344-dd4a-46be-871e-70c46d035575/scratchpad/r15b-recovery/`. Starting draft SHA-256: `8eddbd1b712af741b6f14d1842ffe0a767b8bee46e81038d133686a01040255f`, the R15a checkpoint.
+
+| Site | Change |
+|---|---|
+| §6.7, orientation paragraph | Now opens with the second half of the thesis: the extreme-favouring posterior is predicted from scale structure, and the direction of the literal listener's movement does not depend on settlement. The link to the utility basis follows. |
+| §6.7, new paragraph | Answers the third question in a limited sense and restates the many-to-one qualification of §0 (§2.5). |
+| §6.7, opening | The second question restated as in §0. |
+| §6.7, locality paragraph | Local computation and the free-energy objective together, as in the thesis. |
+| §0, limitations paragraph | Strengthening is related to resource constraints through an explicit alternative whose effect on mass shift remains to be derived. Softens round MR's wording, following R14b. |
+| §§1.6 and 1.7.1 | Horn (1972) and Gazdar (1979) cited as in Katzir (2007, pp. 674–675), at three sentences. |
+| Reference list | Gazdar (1979) and Horn (1972) removed, leaving 143 entries. |
+
+**Limits.** Katzir (2007, pp. 674–675) supports the description of scales in general. “The minimal configuration” in §1.6 and “linearly ordered tuples” in §1.7.1 remain the draft's glosses. Gutzmann (2021) and Qing and Franke (2014) need no change: the author's publication list gives 2021, and Xiang et al.'s entry matches in authors, title, pages and DOI. The DOI of Gutzmann's chapter was not confirmed against the publisher.
+
+**Verification.** The changes are [(15, 15, 15, 15), (187, 187, 187, 187), (191, 191, 191, 191), (201, 201, 201, 201), (1369, 1369, 1369, 1369), (1371, 1371, 1371, 1371), (1379, 1379, 1379, 1381), (1485, 1486, 1487, 1486), (1512, 1513, 1512, 1511)] (old start, old end, new start, new end). Headings, 45 displayed equations and 24 footnote definitions are unchanged in number, and mathematical delimiters remain paired. The draft contains **47,379 words**. No notebook was edited or executed. No commit was made; R14 through R15b are uncommitted.
+
+**Notebook.** `main.ipynb` also cites Horn (1972) and Gazdar (1979) directly, and its own References cell lists both, so no citation in the notebook is left without an entry. This was found after the proposal was accepted. Chierchia (2004) and Danskin (1967) stay in the paper's list because R15 kept notebook-only works there; the removal of these two entries is therefore an exception to that rule, made because the works are unread. The notebook was not edited.
+
+**R16 status.** The items listed in the R15 entry are closed or left by the user's decision (F8; the outline and revision 2). A sentence-by-sentence alignment of the whole draft was not repeated.
+
+```text
+abb91bfddaf8957766d85e9e72330d803b5a9321c4c7aeaa7916b3edc93e11ec  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+**Next: R17, final composition and mechanical inspection, if the user requests it.**
+
+
+### 2026-11-01 — R16: full-draft alignment check against the outline
+
+**User instruction:** “conduct a full-draft alignment check againt the outline and make sure there is no unintended shift of content.”
+
+**Method.** The outline and draft were split by section. Numbers were diffed per section by script, in both directions. Every section was then read side by side, §§0–6.4 in this check and §§5.3–5.4 and 6.5–6.7 against the outline text read for R14a and R15. Each departure was compared with the log (D-decisions, MC-corrections) and with the user's rulings. Recovery checkpoint: `/private/tmp/claude-501/-Users-flog-Desktop-predictive-coding/ed3d0344-dd4a-46be-871e-70c46d035575/scratchpad/r16-recovery2/`. Starting draft SHA-256: `abb91bfddaf8957766d85e9e72330d803b5a9321c4c7aeaa7916b3edc93e11ec`.
+
+**Result.** All outline numbers occur in the corresponding draft sections; the differences are typographic (minus signs), equation labels, or source example numbers. All 24 outline footnotes are present. Almost every departure traces to a user decision (D7–D17, F11–F20, R14a–R15b) or a logged correction (MC1–MC112).
+
+**Undone by the user (R16a, below): the 11 restorations listed here were reverted as intended omissions.** The table records what was checked.
+
+**Restored, then reverted: content the check found absent (11 sites).**
+
+| Site | Outline content restored | How it was lost |
+|---|---|---|
+| §2.4 | The cited connectomes supply no language circuit implementing scalar resolution | MC28 intended the bounded form; later review dropped it |
+| §3.3 | The clamp is a stipulation motivated by the paper's scope | Status word lost (guide Entry 2c) |
+| §3.3 | The coupling restriction is stipulated | Status word lost |
+| §3.7 | The architecture does not implement RSA's goal, and its results alone do not refute RSA | R1b moved the point from §0 to §3.7; R7 did not render it, because the outline's §3.7 lacks it |
+| §5.1.4 | Affirmability can be mapped to Boolean logic and is not reduced to it (R2-110) | Not rendered |
+| §5.1.5 | No position is taken between the candidates | Removed in R13a's transition |
+| §5.2.3 | No contradiction arises under the stipulated reading | Not rendered |
+| §5.2.3 | A presupposition denial is felicitous only with *because*; withdrawal requires a marker of revision | F15 softened the user's ruling (revision 2 §§22.36–22.41). The passage is marked as the author's judgement, so the stronger wording claims no sourced universal |
+| §5.2.4 | The logarithmic estimate is neither a derived bound nor an empirical result | Removed in R13a |
+| §5.4 | The level is a specification, not an implemented result; no evaluation result depends on it | Replaced in R13a |
+| §6.7 | “Arguably” for algorithmic-level peculiarities | This agent's omission in R15b |
+
+**Left as they are, for the record.**
+
+- User-directed: §0's removal of “the term does not assert that the constraints cause the pattern” and of “the results do not show that implicature is a consequence of the constraint” (R1b, D11). The draft says “the account attributes … under the constraint”, which is the user's formulation.
+- Logged corrections: §2.3.3's “has not been observed” (MC27); §4.1.1's Gaussian and skewed priors at \(\Lambda=8\) (MC47); §4.1.7's correction at \(s=0.9405\); §4.2.5's dependence on \(n\) (MC62); §5.2.7's *not most* (MC77); §6.2's two timescales (MC93).
+- Not restored, minor: §3.4's reference to the second ground of §2.3.3; §4.1.5's “is and only is legitimate”, rendered as “follows from”; §4.2.6's “only the minimum class involves the flip”, whose content is carried by §§5.1.1 and 5.3.2; §5.2.1's “not in human processing”, covered by §0's many-to-one paragraph.
+- Consequences of later rulings that make the outline's wording inapplicable: §5.2.7's “two interpretations answer to Katzir's two symmetric alternatives” (F18).
+
+**Limit.** Agreement was checked against the outline and the log, not re-derived from the notebook. No notebook was edited or executed.
+
+**Verification.** The changes are at lines [373, 474, 520, 615, 1026, 1054, 1121, 1123, 1137, 1247, 1381]. Line count, headings, 45 displayed equations and 24 footnote definitions are unchanged, and mathematical delimiters remain paired. The draft contains **47,496 words**. The outline retains its hash. No commit was made; R14 through R16 are uncommitted.
+
+```text
+3692c1a8091f365f9b48a1d57f81b872b268270326f3c4cd393be506e60caef6  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
+
+
+### 2026-11-01 — R16a: restorations undone
+
+**User instruction:** “undo all restorations, they are intended omits.”
+
+`thesis_outline/draft1.md` is byte-identical to the R15b checkpoint, restored from the copy taken before R16. The omissions listed in R16's table are intended: later work must not restore them from the outline. The outline is unchanged.
+
+```text
+abb91bfddaf8957766d85e9e72330d803b5a9321c4c7aeaa7916b3edc93e11ec  thesis_outline/draft1.md
+48c4da387b186d710f046cfe867def83c376230b50ba474b06410819bc57e8d9  thesis_outline/integrated_outline.md
+```
