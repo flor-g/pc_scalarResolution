@@ -7,7 +7,8 @@ Usage, from the repository root:
 
 The draft is read and never written. Nothing is deleted from the draft. The conversion and the
 format are those of the progress report (agent/audits/2026-10-09-progress-report/outline_to_tex.py);
-this script adds the title block, the one Markdown link, one Greek letter and the sign \neq.
+this script adds the title block, the contents page with its links, the one Markdown link, one
+Greek letter and the sign \neq.
 """
 import importlib.util
 import json
@@ -34,11 +35,19 @@ base.PREAMBLE = base.PREAMBLE.replace(old, r'\do\iota{"03B9}' + old)
 PREAMBLE = base.PREAMBLE + (
     # \neq from Arial's own glyph; the slash of \not does not centre on Arial's equals sign
     "\\AtBeginDocument{\\Umathchardef\\neq=\"3 \\symoperators \"2260\\relax}\n"
-    "\\hypersetup{pdftitle={%s},pdfauthor={%s}}\n" % (TITLE, AUTHOR)
-    + "\\title{%s}\n\\author{%s}\n\\date{%s}\n" % (TITLE, AUTHOR, DATE)
+    # both the title and the page number of a contents entry are links
+    "\\hypersetup{pdftitle={%s},pdfauthor={%s},linktoc=all}\n" % (TITLE, AUTHOR)
+    # less space above the entry of a section, so that the contents hold on the first page
+    + "\\makeatletter\\patchcmd{\\l@section}{1.0em}{0.45em}{}"
+      "{\\errmessage{contents patch}}\\makeatother\n"
 )
+# set by hand: the spacing of \maketitle would push the contents past the first page
+TITLE_BLOCK = ("\\begin{center}{\\LARGE %s\\par}\\vspace{0.5em}{\\large %s\\par}\\vspace{0.1em}"
+               "{\\large %s\\par}\\end{center}\n" % (TITLE, AUTHOR, DATE))
 
 # base.convert treats the first heading as the title and follows it with a table of contents.
+# The contents list the sections and the subsections (tocdepth 2): adding the 49 third-level
+# headings would take them beyond one page.
 SENTINEL = "SENTINELTITLE"
 GENERATED = ("\\begin{center}{\\LARGE\\bfseries " + SENTINEL + "\\par}\\end{center}\n"
              "{\\setlength{\\parskip}{0pt}\\linespread{1.15}\\selectfont\\tableofcontents}\n"
@@ -47,7 +56,8 @@ GENERATED = ("\\begin{center}{\\LARGE\\bfseries " + SENTINEL + "\\par}\\end{cent
 
 def finish(body):
     assert body.count(GENERATED) == 1
-    body = body.replace(GENERATED, "\\maketitle")
+    body = body.replace(GENERATED, TITLE_BLOCK + "{\\setlength{\\parskip}{0pt}\\linespread{1.0}\\small"
+                        "\\selectfont\\tableofcontents}\n\\clearpage")
     # the one Markdown link in the draft
     body, links = re.subn(r"\[(\\emph\{[^{}]*\})\]\(\\url\{([^{}]*)\}\)", r"\\href{\2}{\1}", body)
     assert links == 1, links

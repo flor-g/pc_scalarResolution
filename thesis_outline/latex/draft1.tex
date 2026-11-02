@@ -71,13 +71,13 @@
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.15}
 \AtBeginDocument{\Umathchardef\neq="3 \symoperators "2260\relax}
-\hypersetup{pdftitle={ThisIsTitle},pdfauthor={Flora Gu}}
-\title{ThisIsTitle}
-\author{Flora Gu}
-\date{Nov 1st 2026}
+\hypersetup{pdftitle={ThisIsTitle},pdfauthor={Flora Gu},linktoc=all}
+\makeatletter\patchcmd{\l@section}{1.0em}{0.45em}{}{\errmessage{contents patch}}\makeatother
 \begin{document}
 
-\maketitle
+\begin{center}{\LARGE ThisIsTitle\par}\vspace{0.5em}{\large Flora Gu\par}\vspace{0.1em}{\large Nov 1st 2026\par}\end{center}
+{\setlength{\parskip}{0pt}\linespread{1.0}\small\selectfont\tableofcontents}
+\clearpage
 
 \section{0. Introduction: three questions and the level at which they are asked}
 
