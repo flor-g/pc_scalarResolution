@@ -278,9 +278,9 @@ section of the paper, in a pointer or inside a sentence, is written with "§": *
 
 **Notebook pointers use two declared acronyms** (the user's rule, 2026-09-28). The first pointer
 to a text cell of `main.ipynb` declares *nbtc* ("notebook text cell 3 of main.ipynb, hereafter
-nbtc 3"), and the first pointer to one of its appendices declares *nb appdx.* ("main.ipynb
-appendix C, hereafter nb appdx. C"). Every later pointer uses them: *(nbtc 4, Part C)*, *(nb
-appdx. B, Locality)*. (`appendix_E.ipynb`, once named by its file name, was retired to `archive/` on 2026-09-29 and is not cited.)
+nbtc 3"), and the first pointer to one of its appendices declares *nbax* ("main.ipynb
+appendix C, hereafter nbax C"). Every later pointer uses them: *(nbtc 4, Part C)*, *(nbax
+B, Locality)*. *(Acronym changed from *nb appdx.* to *nbax*, 2026-11-30, the user's rule.)* (`appendix_E.ipynb`, once named by its file name, was retired to `archive/` on 2026-09-29 and is not cited.)
 
 ---
 
@@ -309,7 +309,7 @@ Planning and moving content:
       design descriptions moved to the proposal sections
 - [ ] Entry 9 — every reference to content not elaborated in the present subsection carries a
       pointer, and every pointer resolves; section references use "§"; notebook pointers use
-      nbtc / nb appdx. after their declaration
+      nbtc / nbax after their declaration
 - [ ] Entry 10 — the notebook states no conjecture: each is a pointer to the accompanying paper;
       the notebook holds the implementation and the mathematics the paper leaves out
 
