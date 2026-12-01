@@ -39,15 +39,16 @@ To be folded into `agent/history.md` (§5.3); nothing in `agent/decisions.md` wa
 - **F2. The item file can be re-derived.** A rebuild from the OSF node (osf.io/nr6a4: `Model.predictions/Expt1.prior.df.smoothed.csv`, `Expt2.adjTVJ.csv`, `Expt3.posterior_degrees/adj.posterior.judgment.results.csv`) matches `xiang_items.csv` in every key, to within 1e-5, including the ten blank cells of F1. The README says the derivation is not re-runnable here; the script that does it (`fetch_xiang_data.py`) was **not** added, because the user settled on 2026-09-22 to ship the aggregate, and its default output path would overwrite the shipped file. **Open:** whether to add it, with an output path that cannot overwrite.
 - **F3. The notebook's own figures plot densities in s.** Text cells 4 and 4b divide by ds/dζ, so a visible peak is not the ζ-mode the mode criteria use (§3.6). The paper's figures plot over ζ.
 - **F4. Two notebook figures are at Λ = 8** (Text cell 4), which the paper uses only as an override example.
+- **F5. The paper states the limit condition loosely.** Draft 1 §1.5.2 and draft 2 §1.5 say that, at a fixed prior and costs, exclusion of the all-state is approached only as α_rsa → ∞ "and then only where *all* is an optimal utterance" at that state. The exact condition is that *some* is **not** an optimal utterance there: if *all* and *some* tie, *all* is optimal and *some* keeps positive probability at every α_rsa. Appendix D §6 (Eq. D8 and the paragraph after it) states the exact condition. **Open, for the user (agent.md §5.4):** whether to reword §1.5 of the paper to match.
 
 ## 5. Material moved out of the paper, to be merged into `main.ipynb`
 
-Under Entry 10, the derivations removed from §§1.4–1.5 and §2.2 belong in the notebook: the context-set/prior kernel construction (nbax D §6, which the draft already cited), the RSA kernel-preservation derivation (Eqs. 1.7–1.8 of draft1; **not yet in nbax D §6**, which §1.5 of draft2 now cites twice), and Bogacz's scalar construction with Eqs. 2.2–2.7 (nbtc 2). The removed text is in the session's `moved_to_notebook.md`, not committed here. **Open:** add the RSA derivation to nbax D §6, or the pointer does not resolve (Entry 9).
+Under Entry 10, the derivations removed from §§1.4–1.5 and §2.2 belong in the notebook: the context-set/prior kernel construction (nbax D §6, which the draft already cited), the RSA kernel-preservation derivation (Eqs. 1.7–1.8 of draft1; **not yet in nbax D §6**, which §1.5 of draft2 now cites twice), and Bogacz's scalar construction with Eqs. 2.2–2.7 (nbtc 2). The removed text is in the session's `moved_to_notebook.md`, not committed here. **Done 2026-12-01 (the user's instruction "add the RSA derivation to nbax D §6"):** Appendix D §6 now derives Eq. (D8), RSA's pragmatic listener has the literal listener's support and kernel, and Eq. (D9), exhaustification's truth set, and states when the kernel grows. Its pointer to the paper now reads §1.5. Prose only: no code cell changed and the notebook was not re-executed; the dangling-reference check of §2 (coupling 5) returns [] and the file validates at nbformat 4.5.
 
 ## 6. Open items
 
 1. F1 and F2 above.
-2. The RSA derivation into nbax D §6 (§5).
+2. ~~The RSA derivation into nbax D §6 (§5).~~ Done; see §5. F5 is new.
 3. Fold this record into `agent/history.md`.
 4. `figures/out/cache/` shows as untracked after a run. Ignoring it needs a `.gitignore` change, which needs the user's approval (`agent/agent.md` §4.5).
 5. The author line of the title page is empty; `build_tex.py --author` fills it.
