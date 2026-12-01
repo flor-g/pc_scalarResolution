@@ -1,0 +1,53 @@
+# Change record: draft2, its figures, and the nbax acronym
+
+Opened 2026-11-30, closed 2026-12-01. Worked in a cloud session, first on copies outside this
+repository (the uploaded `thesis_outline/draft1.md`, the uploaded composition guide, and
+`main.ipynb` as published on the user's site), then brought in here. Every copy was checked
+byte-identical to this repository's file before the work was moved: `main.ipynb`,
+`thesis_outline/draft1.md`, `agent/composition guide.md`, `data/xiang_2022/Expt2.adjTVJ.csv`.
+To be folded into `agent/history.md` (§5.3); nothing in `agent/decisions.md` was changed.
+
+## 1. The user's instructions (verbatim, in order)
+
+1. "I want to shorten my section 1 and 2. Refer to the papers on nature for how they present background literature and suggest how I can trim down sections 1 and 2."
+2. "start a background_trim.md and list all the planned changes with task numbers." Then "look at the composition guide and start A1-A12", "start B1-B15", "start C1-C9", "start D".
+3. "rename nb appdx to nbax. Then do an overall edit pass for the full draft and list any edit problems that needs my ruling. Fix the small issues yourself."
+4. Rulings: "R1-R3 goes with your recommendations. R4: check what the reference list says R5: yes, add the year R6: delete them from the list R7: keep it R8: no action needed". Then "do another edit pass on sections 3-6"; "S1 is approved. I agree with you on S2, but the sentence needs a bit more thought. Firstly, a negation may occur at different constituent levels, which Katzir already discussed. This lies outside of our scope. Secondly, within a constituent, a negation may resolve along several possible scales. For our paper, we naively assume one unique scale."
+5. "now review the paper and see where data visualization is needed"; "draft the plotting code and save them all in a folder"; "you shouldn't put that many words on the top of the chart. Put words in legend."
+6. "all figures are approved besides the first visualization of the network. Now compile the draft2.tex with the approved figures in them. The tables are no longer needed if the information is already visualized."
+7. "access the Xiang et al. figure from their repo"; "give the tex a title page with date"; "push to the pc repo".
+
+## 2. What was added
+
+| Path | What |
+|---|---|
+| `thesis_outline/draft2.md` | Draft 2, the source of the LaTeX. §§1–2 shortened (§1 7,821 → 3,925 words, §2 3,842 → 1,982); material relocated to §§3–6 and to the notebook (§5 below); two edit passes; ten figure pointers and placement markers; four tables replaced by figures. |
+| `thesis_outline/latex/build_tex.py` | Builds `draft2.tex` from `draft2.md` (pandoc) and compiles it (XeLaTeX, STIX). Title page from the site's thesis title, dated. |
+| `thesis_outline/latex/draft2.tex`, `draft2.pdf` | The compiled draft, 79 pages with the title page. |
+| `figures/` | Plotting code (one module per figure), `nbenv.py` (loads main's definitions without running its reports), `common.py`, `make_figures.py`, `README.md` (status, numbering, captions), `figure_plan.md`, and the rendered `out/*.pdf`, `out/*.png`. `out/cache/` is generated and not committed. |
+| `agent/composition guide.md` | Entry 9: the appendix acronym is *nbax*, not *nb appdx.* (instruction 3). |
+
+## 3. Verification
+
+- **Quantifier figures** (paper Figs. 1–7) regenerate from this repository's `main.ipynb` and reproduce the paper's numbers: §4.1.4 θ\*, modes, criteria and all-region masses; §4.1.5 counts 66 / 9 / 59 / 13 / 33 / 77 / 15, 50 domain cells, the half-width table row for row, the floor crossing between α = 8 and 16; §4.1.6 onsets 2.024 and 2.126, halt at 34.695 after 7 updates, separations 4,823 and 7.9×10⁶; §4.1.7 least n 7, 8, 7, 8, 10 and the 117 moving cells.
+- **Adjective figures** (paper Figs. 8–10) from `data/xiang_2022/`: scored rows 155 / 115; R² 0.993 / 0.990 / 0.993 and 0.108 / 0.253 / 0.456; 0.094 / 0.879 by image type; `locate_fit` re-locates n = 16, Λ = 7.22 and n = 4, Λ = 23.11; the 23 participants (9 + 14); the §4.2.6 sums and TVDs 0.06 / 0.35 and 0.15 / 0.48.
+- **LaTeX:** no missing glyphs, no unresolved references, one overfull box of 4 pt in a table.
+
+## 4. Findings
+
+- **F1. `curved_greenline` is a join artefact, not an absence of responses.** Experiments 2 and 3 name the set `curved-greenline`; Experiment 1 names it `curved_greenline`. The authors' Experiment 3 file holds responses for it (35 participants for *straight*, about 20–30 per position for *curved*), and their Experiment 2 file holds its truth judgements. `data/xiang_2022/README.md` ("Ten of the 480 item × position cells drew no response") and §4.2.1 ("received no Experiment 3 response for either adjective") describe the result of joining on the underscore name. The same join left the set's `tvj` empty, which is why §4.2.6 counts 11 shape sets. **Open, for the user's ruling:** keep the item file as shipped, or rebuild it with the set's responses, which changes the scored rows, the fits and §§4.2.1–4.2.6.
+- **F2. The item file can be re-derived.** A rebuild from the OSF node (osf.io/nr6a4: `Model.predictions/Expt1.prior.df.smoothed.csv`, `Expt2.adjTVJ.csv`, `Expt3.posterior_degrees/adj.posterior.judgment.results.csv`) matches `xiang_items.csv` in every key, to within 1e-5, including the ten blank cells of F1. The README says the derivation is not re-runnable here; the script that does it (`fetch_xiang_data.py`) was **not** added, because the user settled on 2026-09-22 to ship the aggregate, and its default output path would overwrite the shipped file. **Open:** whether to add it, with an output path that cannot overwrite.
+- **F3. The notebook's own figures plot densities in s.** Text cells 4 and 4b divide by ds/dζ, so a visible peak is not the ζ-mode the mode criteria use (§3.6). The paper's figures plot over ζ.
+- **F4. Two notebook figures are at Λ = 8** (Text cell 4), which the paper uses only as an override example.
+
+## 5. Material moved out of the paper, to be merged into `main.ipynb`
+
+Under Entry 10, the derivations removed from §§1.4–1.5 and §2.2 belong in the notebook: the context-set/prior kernel construction (nbax D §6, which the draft already cited), the RSA kernel-preservation derivation (Eqs. 1.7–1.8 of draft1; **not yet in nbax D §6**, which §1.5 of draft2 now cites twice), and Bogacz's scalar construction with Eqs. 2.2–2.7 (nbtc 2). The removed text is in the session's `moved_to_notebook.md`, not committed here. **Open:** add the RSA derivation to nbax D §6, or the pointer does not resolve (Entry 9).
+
+## 6. Open items
+
+1. F1 and F2 above.
+2. The RSA derivation into nbax D §6 (§5).
+3. Fold this record into `agent/history.md`.
+4. `figures/out/cache/` shows as untracked after a run. Ignoring it needs a `.gitignore` change, which needs the user's approval (`agent/agent.md` §4.5).
+5. The author line of the title page is empty; `build_tex.py --author` fills it.
