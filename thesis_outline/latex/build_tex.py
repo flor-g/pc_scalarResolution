@@ -1,0 +1,164 @@
+"""Build thesis_outline/latex/draft2.tex (and .pdf) from thesis_outline/draft2.md with the figures.
+
+    python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex
+    python build_tex.py --no-pdf   # writes draft2.tex only
+
+thesis_outline/draft2.md stays the single source. Figure placements are marked in it by HTML comments,
+`<!-- FIGURE key -->`, which this script replaces by LaTeX figure environments; references
+written "Fig. N" become \\ref's, so LaTeX keeps the numbering. Figures are read from
+figures/out/ (from the repository root). A figure whose PDF does not exist yet (Figs. 8-10 need the Xiang et al.
+data) is set as a framed placeholder that says how to produce it.
+
+Requires pandoc and xelatex (TeX Live with unicode-math), and the STIX fonts.
+"""
+
+import argparse
+import datetime
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIGDIR = "../../figures/out"      # figures/out/, relative to thesis_outline/latex/
+
+# key -> (file, width, caption). Order of keys = order of first appearance in the text.
+FIGURES = {
+    "scale": ("fig06_scale", r"0.92\linewidth",
+              r"\textbf{The represented scale.} (a) The logit coordinate $\zeta$ on $[-Z,Z]$, $Z=6$, with the "
+              r"proportion $s$ on the top axis: the Voronoi boundaries between the counts $k/n$ at $n=10$, the "
+              r"threshold $\pm\theta_L=\pm\log(2n-1)$, and the region each entry excludes ($\chi_y=1$; §3.2). "
+              r"(b) The two columns of the utility basis $B$: the odd column (tilt) and the even column (width), "
+              r"orthonormal under the quadrature and orthogonal to the constant field (§3.5; nbax C)."),
+    "fivepriors": ("fig02_five_priors", r"\linewidth",
+                   r"\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over "
+                   r"$\zeta=\operatorname{logit}s$ (log scale) of the base world prior, the literal listener "
+                   r"$q_{\mathrm{lit}}$ and the full network $q_H$, each configuration at its own learned gain, "
+                   r"$\theta_u^\ast=1580.81$, $1521.48$, $1589.49$, $1499.37$ and $1407.77$ from left to right; "
+                   r"$n=10$, $Z=6$, $K=101$. Shading: the cell of \textit{all}, $[\theta_L,Z]$. Triangles: literal "
+                   r"and settled modes. Panel legends: each read-out's mass on the cell of \textit{all} "
+                   r"(§4.1.4; nbtc 4b)."),
+    "plane": ("fig03_plane", r"\linewidth",
+              r"\textbf{The concentration--lexical-strength plane.} (a) The criteria satisfied under \textit{some} "
+              r"in each cell of the $\mathrm{Beta}(\alpha,1)\times\Lambda$ plane at $Z=6$, $K=101$, each cell at "
+              r"its own $\theta_u^\ast$. Hatching: the entry for \textit{no} is overridden (outside H1's domain). "
+              r"Dots: the base-prior mode lies inside the cell of \textit{all}. (b) The least sampled $\Lambda$ "
+              r"from which each criterion holds at every larger sampled $\Lambda$ (§4.1.5; nbtc 6)."),
+    "planeZ": ("fig03s_plane_by_half_width", r"\linewidth",
+               r"\textbf{The plane at five half-widths.} Panel (a) of Fig.~\ref{fig:plane} at $Z=5$, 6, 7, 8 and "
+               r"10, with the node spacing held at $0.12$; encoding as in Fig.~\ref{fig:plane}a "
+               r"(§§4.1.5 and 4.1.7; nbax A)."),
+    "cost": ("fig09_cost", r"\linewidth",
+             r"\textbf{Where the criteria first hold, and what learning costs.} Under $\mathrm{Beta}(64,1)$ at "
+             r"$\Lambda=512$, the state-to-error timescale separation that Eq.~(3.9) requires along the gain ray "
+             r"from $0$ to $\theta_u^\ast$, with the condition number of Eq.~(6.2). Markers: onset of the mode "
+             r"and mass conjunctions, the halt of the slow flow under the implemented tolerance, and "
+             r"$\theta_u^\ast$ (§4.1.6; nbtc 4, 4b; nbax G)."),
+    "atoms": ("fig08_atoms", r"\linewidth",
+              r"\textbf{The least number of atoms.} (a) The full network's mass on the cell of \textit{all} under "
+              r"\textit{some} against $n$ at $\Lambda=512$, $Z=6$; filled markers: mode position holds; ticks: "
+              r"each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$; open markers: a lexical "
+              r"entry fails to hold at that $n$ (§4.1.7; nbax A)."),
+    "direction": ("fig07_mode_direction", r"0.62\linewidth",
+                  r"\textbf{Direction of mode displacement under \textit{some}.} Displacement of the settled mode "
+                  r"from the literal mode, in grid nodes, against the literal mode's location, for every cell of "
+                  r"the $Z=6$ plane in which the mode moves (filled: in H1's domain; open: entry overridden), "
+                  r"coloured by $\Lambda$, and for the four diffuse priors at $\Lambda=512$ (§4.1.7; nbax C §8)."),
+    "landscape": ("fig10_fit_landscape", r"0.9\linewidth",
+                  r"\textbf{The $R^2$ landscape.} $R^2$ against Experiment~3 over Appendix F's ladder of $n$ and "
+                  r"$\Lambda$, for each class and read-out. Outlined: cells within $0.005$ of the panel's maximum. "
+                  r"Star: the located full-network fit (§4.2.2; nbax F §3)."),
+    "profiles": ("fig04_profiles", r"0.9\linewidth",
+                 r"\textbf{Degree profiles by class and image type.} Mean mass at each image position, in the "
+                 r"adjective's own ordering: Experiment~1's elicited prior, the literal listener, the tempered "
+                 r"control, the full network and Experiment~3's response proportions, at each class's located "
+                 r"full-network fit (§§4.2.2--4.2.4; nbax F §§4--5)."),
+    "antonyms": ("fig05_antonyms", r"0.9\linewidth",
+                 r"\textbf{The antonym relation in Experiment~2.} Top: the summed mean truth judgements of a "
+                 r"maximum adjective at position $k$ and its minimum antonym at $6-k$, against complementarity, "
+                 r"with and without the participants who mark only the top image for minimum adjectives. Bottom: "
+                 r"after that exclusion, minimum-adjective cuts against maximum-adjective cuts mapped by "
+                 r"$k\mapsto7-k$ (§4.2.6; nbax F §§8, 11)."),
+}
+NUMBER = {i + 1: key for i, key in enumerate(FIGURES)}
+
+TITLE = ("Scalar Resolution under Local Computation: A Free-Energy Predictive-Coding Model "
+         "of Implicature and Gradable Adjectives")
+SUBTITLE = "Undergraduate thesis, Draft 2"
+
+PREAMBLE = r"""
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\emergencystretch}{3em}
+% unicode-math names the white square brackets \lBrack/\rBrack
+\AtBeginDocument{\providecommand{\llbracket}{\lBrack}\providecommand{\rrbracket}{\rBrack}}
+"""
+
+
+def figure_block(key):
+    name, width, caption = FIGURES[key]
+    path = f"{FIGDIR}/{name}.pdf"
+    missing = (r"\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs "
+               r"Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} "
+               r"from the repository root.\vspace{1.5em}}}")
+    return ("\n```{=latex}\n\\begin{figure}[tbp]\n\\centering\n"
+            f"\\IfFileExists{{{path}}}{{\\includegraphics[width={width}]{{{path}}}}}{{{missing}}}\n"
+            f"\\caption{{{caption}}}\n\\label{{fig:{key}}}\n\\end{{figure}}\n```\n")
+
+
+def prepare(md):
+    md = "\n".join(line for line in md.split("\n") if line.strip() != "---")
+    md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
+    md = re.sub(r"<!-- FIGURE (\w+) -->", lambda m: figure_block(m.group(1)), md)
+    # "Fig. 3a" -> Fig.~\ref{fig:plane}a ; the no-break space becomes ~ in LaTeX
+    md = re.sub(r"\bFig\. (\d+)", lambda m: "Fig.\u00a0\\ref{fig:" + NUMBER[int(m.group(1))] + "}", md)
+    return md
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--no-pdf", action="store_true")
+    parser.add_argument("--date", default=None, help='date on the title page (default: today, e.g. "30 November 2026")')
+    parser.add_argument("--author", default=None, help="author line on the title page (omitted by default)")
+    args = parser.parse_args(argv)
+    os.chdir(HERE)
+    with open("../draft2.md", encoding="utf-8") as handle:
+        md = prepare(handle.read())
+    with open("_draft2.pandoc.md", "w", encoding="utf-8") as handle:
+        handle.write(md)
+    with open("_preamble.tex", "w", encoding="utf-8") as handle:
+        handle.write(PREAMBLE)
+    subprocess.run([
+        "pandoc", "_draft2.pandoc.md",
+        "-f", "markdown+tex_math_single_backslash+raw_attribute+raw_tex+autolink_bare_uris-implicit_figures",
+        "-t", "latex", "--standalone", "-o", "draft2.tex",
+        "--pdf-engine=xelatex",
+        "-V", "documentclass=article", "-V", "papersize=a4", "-V", "fontsize=11pt",
+        "-V", "geometry:margin=2.5cm", "-V", "linestretch=1.15",
+        "-V", "mainfont=STIXGeneral", "-V", "mathfont=STIX Math",
+        "-V", "colorlinks=true", "-V", "linkcolor=black", "-V", "urlcolor=blue",
+        "-H", "_preamble.tex",
+        # title page: article's `titlepage` option puts \maketitle on a page of its own
+        "-V", "classoption=titlepage",
+        "-M", f"title={TITLE}", "-M", f"subtitle={SUBTITLE}",
+        "-M", f"date={args.date or datetime.date.today().strftime('%-d %B %Y')}",
+    ] + (["-M", f"author={args.author}"] if args.author else []), check=True)
+    os.remove("_draft2.pandoc.md")
+    os.remove("_preamble.tex")
+    print("wrote draft2.tex")
+    if not args.no_pdf:
+        for run in (1, 2):              # twice, so figure references resolve
+            result = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "draft2.tex"],
+                                    capture_output=True, text=True)
+            if result.returncode:
+                sys.stdout.write(result.stdout[-4000:])
+                sys.exit("xelatex failed; see draft2.log")
+        print("wrote draft2.pdf")
+
+
+if __name__ == "__main__":
+    main()
