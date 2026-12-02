@@ -5,8 +5,8 @@
 
 thesis_outline/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
 $$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Figure placements are marked in it by HTML comments,
-`<!-- FIGURE key -->`, which this script replaces by LaTeX figure environments; the image line under each marker,
-`![Fig. N. ...](../figures/out/....png)`, shows the figure in Obsidian and is dropped here. References
+`<!-- FIGURE key -->`, which this script replaces by LaTeX figure environments; the Obsidian embed under each marker,
+`![[figNN_name.png|Fig. N. Title]]` after a blank line, shows the figure while editing and is dropped here. References
 written "Fig. N" become \\ref's, so LaTeX keeps the numbering. Figures are read from
 figures/out/ (from the repository root). A figure whose PDF does not exist yet (Figs. 8-10 need the Xiang et al.
 data) is set as a framed placeholder that says how to produce it.
@@ -115,7 +115,7 @@ def figure_block(key):
 def prepare(md):
     md = "\n".join(line for line in md.split("\n") if line.strip() != "---")
     # the image lines under each FIGURE marker are for viewing in Obsidian; the LaTeX figure replaces them
-    md = re.sub(r"^!\[[^\]\n]*\]\([^)\n]*figures/out/[^)\n]*\)[ \t]*\n?", "", md, flags=re.M)
+    md = re.sub(r"^!\[\[[^\]\n]+\.png(?:\|[^\]\n]*)?\]\][ \t]*\n?", "", md, flags=re.M)
     md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
     # draft2.md writes the semantic brackets as ⟦ ⟧ so that Obsidian's MathJax renders them (it has no
     # \llbracket); map them back to the macros, with a space only where a letter would otherwise join the name

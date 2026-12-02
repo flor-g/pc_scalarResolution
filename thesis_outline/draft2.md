@@ -237,7 +237,8 @@ $$
 The uniqueness of the formula follows from the equal-spacing and endpoint-cell requirements; these requirements are stipulated (nbax A, Eq. A5). The relation connects the number of atoms a predicate resolves to the threshold used for a gradable scale. The default $n=10$ is also stipulated, while what determines $n$ remains open. §4.1.7 examines the dependence of scalar implicature on $n$, and §5.3.1 proposes a later account of learning $\theta_L$. Two limits at the endpoints must be distinguished. Exact zero and one lack logit coordinates regardless of $n$. Separately, at finite resolution, *no* leaves open a cell of width $1/(2n)$, within which the architecture does not distinguish exact zero from the other proportions; *all* has the corresponding cell at the opposite end. This indistinguishability follows from the endpoint-cell stipulation. If humans use this architecture, then the same resolution limit applies to their representation of absolute zero (nbax A). The implemented endpoints are symmetric because one $\theta_L$ determines both cells. An alternatives level that fixes the two ends separately need not preserve this symmetry (§5.2.5).
 
 <!-- FIGURE scale -->
-![Fig. 1. The represented scale](../figures/out/fig06_scale.png)
+
+![[fig06_scale.png|Fig. 1. The represented scale]]
 
 Utility predicts the situation field through
 
@@ -458,7 +459,8 @@ Whereas the half-width comparisons change the represented domain, node-count ref
 At $\Lambda=512$, the settled mode under *some* lies outside the cell of *all* for each of the five priors. The contribution of inference beyond literal conditioning nevertheless differs across the priors. Under the four diffuse priors, the literal mode already lies outside *all*, and the settled mode moves upwards by 19, 20, 27 and 11 grid nodes, respectively. The mode position criterion is therefore satisfied without the downward shift that would constitute the signature of strengthening. Under $\mathrm{Beta}(64,1)$, by contrast, the literal mode lies inside *all* and inference moves the mode downwards by 11 nodes, taking the mode outside the cell. Only the concentrated prior satisfies the mode conjunction (Fig. 2; nbtc 4b).
 
 <!-- FIGURE fivepriors -->
-![Fig. 2. Some under the five base world priors at Λ = 512](../figures/out/fig02_five_priors.png)
+
+![[fig02_five_priors.png|Fig. 2. Some under the five base world priors at Λ = 512]]
 
 
 The modes in Fig. 2 are maxima of fields on the $\zeta$ coordinate, the coordinate over which the figure plots the densities; the literal mode coincides with the mode of $\ell_0$. Under the concentrated prior, the settled mode is only one node below the first node inside *all*. Refinement to 201, 401 and 801 nodes nevertheless leaves the mode outside the cell at the same half-width. Thus, the change in classification relative to literal conditioning persists across these finer grids, despite the small margin on the default grid.
@@ -500,13 +502,15 @@ Here $I$ is the identity on the situation grid. Equation (4.5) doubles the tempe
 The five-prior comparison raises the question of how the criteria depend jointly on prior concentration and lexical strength. The $11\times11$ sweep over $\alpha$ and $\Lambda$ examines this dependence within the family $\mathrm{Beta}(\alpha,1)$. At the default $Z=6$, $K=101$, the base-prior mode lies inside *all* in 66 cells. Inference moves the mode outside *all* in nine of these cells, satisfying mode shift in all nine. Across the full 121-cell plane, mode position holds in 59 cells and the mode conjunction in 13. The corresponding mass conjunction holds in 33 cells. Of the 77 cells where the literal listener places at least half its mass in the all-region, 15 fall below one half after inference, necessarily satisfying mass shift. The nine cells where inference changes mode position form a subset of these 15 mass changes (Fig. 3a; nbtc 6). These counts distinguish a criterion satisfied by the settled state from a criterion newly satisfied through inference. The counts also depend on the represented domain. Varying the half-width at approximately fixed node spacing changes them over the full plane (Fig. 4; nbax A). At $Z=5$, mode position holds in 77 cells, the mode conjunction in 37 and the mass conjunction in 68; at $Z=7$, 8 and 10, mode position holds in 26, 14 and 12 cells.
 
 <!-- FIGURE plane -->
-![Fig. 3. The concentration–lexical-strength plane](../figures/out/fig03_plane.png)
+
+![[fig03_plane.png|Fig. 3. The concentration–lexical-strength plane]]
 
 
 At the three larger tested half-widths, neither conjunction is satisfied. The absence of conjunctions also constrains changes beyond the literal baseline: moving a mode from inside to below *all* necessarily entails a downward shift, just as reducing all-region mass from at least one half to below one half entails a negative mass shift. A position criterion newly satisfied through inference must therefore satisfy the corresponding conjunction. Since both conjunctions are absent at these half-widths, inference produces no new satisfaction of either position criterion there.
 
 <!-- FIGURE planeZ -->
-![Fig. 4. The plane at five half-widths](../figures/out/fig03s_plane_by_half_width.png)
+
+![[fig03s_plane_by_half_width.png|Fig. 4. The plane at five half-widths]]
 
 Returning to the default half-width $Z=6$, the dependence on lexical strength can be summarized by a *floor*: the least sampled $\Lambda$ at and above which a criterion holds throughout the sampled ladder (Fig. 3b). Where such a floor exists, mode position and mass position have the same floor at every $\alpha$. Empirically, from $\alpha=16$ to 128, their sampled floors also coincide with the sampled strength required to retain the lexical entry. Mode shift is never satisfied at $\alpha\le8$, so no mode-conjunction floor exists there. Some criteria also have no floor within the sampled range at the highest concentrations (nbtc 6). The mass criteria impose opposing requirements as concentration increases. More prior mass on *all* allows a negative shift at a lower lexical strength, while reducing the remaining all-region mass below one half requires a higher strength. The mass-shift floor consequently falls as the mass-position floor rises, with the two crossing between $\alpha=8$ and 16. Their maximum, the floor for the mass conjunction, traces a V over the concentrations where the conjunction is attainable. The mode conjunction lacks the descending branch because the modes of the diffuse priors move upwards. From $\alpha=32$, the mode and mass conjunctions share the ascending branch set by position; at $\alpha=16$, the mode conjunction requires $\Lambda=256$, compared with 64 for the mass conjunction. At the highest concentration, $\alpha=1024$, saturation also interrupts the falling mass-shift floor: only the final strength, 2048, produces a shift resolved beyond the numerical zero band (nbtc 6).
 
@@ -524,7 +528,8 @@ Lexical strength must therefore increase approximately linearly with concentrati
 The preceding results describe the settled fields at the asymptotic gain. A further question is how far learning must proceed before the conjunctions are satisfied, since the gain also determines inference cost. Under $\mathrm{Beta}(64,1)$ at $\Lambda=512$, mode position and the mode conjunction first hold at $|\theta_u|=2.024$, where $\lambda_{\max}(H)=6.1$. The mass conjunction first holds at $|\theta_u|=2.126$, where $\lambda_{\max}(H)=6.5$, requiring a state-to-error timescale separation of approximately 26 under Eq. (3.9). The slow update crosses both gain thresholds on its first update, and the criteria remain satisfied at every subsequently checked point along the gain ray to $\theta_u^\ast$ (nbtc 4b). With the implemented stopping tolerance, the slow flow halts at $\theta_u=34.695$ after seven updates. The integrated inference dynamics at this gain satisfy both conjunctions, with a required timescale separation of 4,823. By comparison, the asymptotic gain is $\theta_u^\ast=1407.77$. Inference at this gain is estimated to require $3.98\times10^8$ steps with the implemented integrator and a separation of $7.9\times10^6$ (Fig. 5; nbtc 4, *Integration cost and conditioning*; nbtc 4b). Thus, the conjunctions are demonstrated in integrated dynamics well before the asymptotic gain, whose results are reported from the closed form. Along the checked continuation towards the asymptote, further gain growth leaves the conjunction classifications unchanged while increasing inference cost.
 
 <!-- FIGURE cost -->
-![Fig. 5. Where the criteria first hold, and what learning costs](../figures/out/fig09_cost.png)
+
+![[fig09_cost.png|Fig. 5. Where the criteria first hold, and what learning costs]]
 
 ### 4.1.7 What the results support
 
@@ -538,12 +543,14 @@ The number of atoms imposes a further condition on the result. H1 was tested at 
 In Fig. 6b, an open marker indicates that at least one lexical entry fails to hold at the least $n$, placing the configuration outside H1's domain. At $\Lambda=512$, $Z=6$, ten atoms are required before mode position is satisfied under all five priors. Below the respective thresholds, the result can reverse the literal classification: from three to six atoms, each of the four diffuse priors places the literal mode outside *all*, but the settled mode lies inside *all*. Under the Gaussian prior, all-region mass rounds to 1.00 for $n=2,3,4$, then falls to 0.98 at five atoms, 0.91 at six, 0.43 at seven, 0.18 at eight and 0.01 at ten. These changes concern the settled interpretation itself, beyond the absence of a downward shift. A smaller $n$ and a larger $Z$ both widen the cell of *all* in $\zeta$, although the present comparisons do not establish that the two dependencies share a cause. The least-atom result arises in an architecture with no implemented exhaustification mechanism (§5.2.3). Whether such a threshold is a desirable prediction of scalar resolution is considered in §6.6.
 
 <!-- FIGURE atoms -->
-![Fig. 6. The least number of atoms](../figures/out/fig08_atoms.png)
+
+![[fig08_atoms.png|Fig. 6. The least number of atoms]]
 
 The assessment of H1 concerns mode position; the additional finding on strengthening concerns the direction of mode displacement relative to the literal baseline. At $Z=6$, the concentration–strength plane and the diffuse-prior comparisons show upward shifts from literal modes below approximately $s=0.9405$ and downward shifts from modes above this location (Fig. 7; nbax C §8). At a literal mode of $s=0.9405$, however, lexical strength affects the direction: the plane contains upward, downward and unchanged modes. The transition therefore lies near this location. A first-order analysis explains the directional pattern through the slope of the added utility field at the literal maximum: a positive slope moves a smooth maximum upwards, while a negative slope moves the maximum downwards. Empirically, the summed tilt and width slopes have the observed displacement's sign in all 117 plane cells where the mode moves. The calculation explains the local direction, while the sampled results locate the transition and assess the finite displacement on the grid. The broad pattern is movement towards the vicinity of the lower boundary of *all*, with the mode shift criterion identifying the downward part of this pattern.
 
 <!-- FIGURE direction -->
-![Fig. 7. Direction of mode displacement under some](../figures/out/fig07_mode_direction.png)
+
+![[fig07_mode_direction.png|Fig. 7. Direction of mode displacement under some]]
 
 ## 4.2 Scale classes and Xiang et al. (2022)
 
@@ -599,7 +606,8 @@ The bars denote means over the scored rows. After evaluating the parameter ladde
 The maximum-class fits occupy a broad plateau. The score band spans the entire local $n$ search, 16–64 for the full network and 64–128 for the literal listener, and the $\Lambda$ band reaches the search's upper boundary. Every ladder point with $\Lambda\ge16$ gives 0.992 for both read-outs at every $n$, while the full-network fit deteriorates at large $n$ below this strength. The data are therefore consistent with the hard-entry limit and supply a lower bound on lexical strength without an upper bound within the evaluation. In the minimum class, by contrast, the full-network fit lies at the smallest sampled $n$, with an interior $\Lambda$ band from 21.72 to 26.91. The separately fitted literal listener reaches its maximum at $n=9$, while $\Lambda$ is flat over 32–128 (nbax F §§4–5).
 
 <!-- FIGURE landscape -->
-![Fig. 8. The R² landscape](../figures/out/fig10_fit_landscape.png)
+
+![[fig10_fit_landscape.png|Fig. 8. The R² landscape]]
 
 To identify what contributes to the full-network fit, the three comparison states must also be evaluated at the same parameters. The following scores use each class's full-network fit, including when the literal listener is evaluated:
 
@@ -616,7 +624,8 @@ In the minimum class, tempering increases $R^2$ by 0.146 and utility adds 0.203,
 The observed degree profiles are broadly consistent with the stipulated class-to-entry map. In the maximum class, the top image receives 0.960 of responses for shapes and 0.929 for artefacts. In the minimum class, responses spread across the four non-zero images, with only 0.019 and 0.015 at the bottom image, corresponding to the region excluded by *some* (Fig. 9; nbax F §4). The contrast between endpoint concentration and exclusion of the bottom cell thus supports the different entries assigned to the two classes.
 
 <!-- FIGURE profiles -->
-![Fig. 9. Degree profiles by class and image type](../figures/out/fig04_profiles.png)
+
+![[fig04_profiles.png|Fig. 9. Degree profiles by class and image type]]
 
 H2 holds in all four conditions at every $n$ on the ladder. The literal listener's upward displacement is +0.67 for maximum-standard shapes and +1.41 to +1.45 for maximum-standard artefacts; for minimum-standard adjectives, the corresponding ranges are +2.24 to +2.26 and +1.04 to +1.07. The direction follows from the stipulated entry: a positive lexical penalty downweights the lower excluded region. If the prior assigns mass to both excluded and retained regions, then this reweighting raises mean position. The simulations supply the displacement magnitudes. At the located full-network parameters, the comparison is:
 
@@ -672,7 +681,8 @@ To assess the contribution of variation between participants, Experiment 2 is al
 The remaining gap can also be examined by comparing the locations and concentration of the cut distributions. Complementarity on the five images maps a maximum cut at $k$ to a minimum cut at $7-k$. After excluding the 23 participants, the mean total-variation distance between the observed minimum cuts and the mapped maximum cuts is 0.06 for shapes and 0.35 for artefacts, compared with 0.15 and 0.48 with all participants. The mean share at the modal cut is 0.94 for minimum adjectives and 1.00 for maximum adjectives under shapes, and 0.79 and 0.86 under artefacts. The modal cuts differ in none of 11 shape sets and three of 12 artefact sets (Fig. 10, bottom; nbax F §11). Thus, after the exclusion, shapes show close agreement in both cut locations and distributions, while a larger discrepancy remains for artefacts.
 
 <!-- FIGURE antonyms -->
-![Fig. 10. The antonym relation in Experiment 2](../figures/out/fig05_antonyms.png)
+
+![[fig05_antonyms.png|Fig. 10. The antonym relation in Experiment 2]]
 
 The antonym relation also defines the *flip* relevant to interpreting the class asymmetry. Every minimum adjective in the stimulus set has a maximum antonym on the same images: *bent* and *curved* pair with *straight*, *open* with *closed*, *striped* and *spotted* with *plain*, and *bumpy* with *smooth*. Reversing the order puts the minimum adjective's zero at the maximum adjective's upper endpoint. The elicited priors mirror one another exactly to the reported precision, with a largest difference of 0.000. Under the stipulated mapping, the minimum truth region is obtained by complementing the maximum region and reversing orientation. This combined operation is the flip. Full–empty reverses orientation while retaining maximum-standard status, providing a comparison in which orientation changes without a change between minimum and maximum standards (§5.1.1; nbax F §9).
 
