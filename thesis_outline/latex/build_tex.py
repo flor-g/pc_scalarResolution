@@ -3,7 +3,8 @@
     python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex
     python build_tex.py --no-pdf   # writes draft2.tex only
 
-thesis_outline/draft2.md stays the single source. Figure placements are marked in it by HTML comments,
+thesis_outline/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
+$$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Figure placements are marked in it by HTML comments,
 `<!-- FIGURE key -->`, which this script replaces by LaTeX figure environments; references
 written "Fig. N" become \\ref's, so LaTeX keeps the numbering. Figures are read from
 figures/out/ (from the repository root). A figure whose PDF does not exist yet (Figs. 8-10 need the Xiang et al.
@@ -113,6 +114,10 @@ def figure_block(key):
 def prepare(md):
     md = "\n".join(line for line in md.split("\n") if line.strip() != "---")
     md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
+    # draft2.md writes the semantic brackets as ⟦ ⟧ so that Obsidian's MathJax renders them (it has no
+    # \llbracket); map them back to the macros, with a space only where a letter would otherwise join the name
+    md = re.sub(r"[⟦⟧](?=([A-Za-z])?)",
+                lambda m: {"⟦": r"\llbracket", "⟧": r"\rrbracket"}[m.group(0)] + (" " if m.group(1) else ""), md)
     md = re.sub(r"<!-- FIGURE (\w+) -->", lambda m: figure_block(m.group(1)), md)
     # "Fig. 3a" -> Fig.~\ref{fig:plane}a ; the no-break space becomes ~ in LaTeX
     md = re.sub(r"\bFig\. (\d+)", lambda m: "Fig.\u00a0\\ref{fig:" + NUMBER[int(m.group(1))] + "}", md)
