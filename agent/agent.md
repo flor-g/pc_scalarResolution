@@ -36,7 +36,7 @@ agent works **from**.
 | `data/xiang_2022/` | The two data files in the repository: the derived item aggregate of Xiang, Kennedy, Xu & Leffel (2022), and the authors' per-participant file of their Experiment 2, read by block F.15 only (decision B17); with the README and `check_data.py`. Code Cell F opens it **relative to the root**, so the working directory matters. | Before touching Appendix F or anything it prints. |
 | `runnb.py` | The executor: `.venv/bin/python runnb.py NOTEBOOK`, in place, one line of verification per run (§5.1). | Every execution. |
 | `backups/` | Folder and file snapshots from before, and during, the life of the repository. Historical: never modify (§4.7). Read a folder's README before trusting its name. | Only to recover something a commit does not hold. |
-| `.gitignore`, `.gitattributes` | Git configuration: what is excluded (`.venv/`, `.DS_Store`, notebook checkpoints, caches), and the nbdime diff and merge drivers for notebooks. | Before changing what git tracks (§4.5). |
+| `.gitignore`, `.gitattributes` | Git configuration: what is excluded (`.venv/`, `.DS_Store`, notebook checkpoints, caches, Obsidian's `.obsidian/` vault settings), and the nbdime diff and merge drivers for notebooks. | Before changing what git tracks (§4.5). |
 | **`agent/`** | **Everything below sits in this folder.** | |
 | `agent/agent.md` | This file. | First, every session. |
 | `agent/decisions.md` | Every architectural and implementation decision, who made it, why, and every open decision. Also the Bogacz divergence register and the quantity trace register. | Before any change that touches the architecture, an evaluation, or a quantity. |
