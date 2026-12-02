@@ -1,6 +1,6 @@
 """Build thesis_outline/latex/draft2.tex (and .pdf) from thesis_outline/draft2.md with the figures.
 
-    python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex
+    python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex, else tectonic
     python build_tex.py --no-pdf   # writes draft2.tex only
 
 thesis_outline/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
@@ -11,13 +11,14 @@ written "Fig. N" become \\ref's, so LaTeX keeps the numbering. Figures are read 
 figures/out/ (from the repository root). A figure whose PDF does not exist yet (Figs. 8-10 need the Xiang et al.
 data) is set as a framed placeholder that says how to produce it.
 
-Requires pandoc and xelatex (TeX Live with unicode-math), and the STIX fonts.
+Requires pandoc, and xelatex (TeX Live with unicode-math) or tectonic, and the STIX fonts.
 """
 
 import argparse
 import datetime
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -130,6 +131,8 @@ def prepare(md):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-pdf", action="store_true")
+    parser.add_argument("--engine", choices=("xelatex", "tectonic"), default=None,
+                        help="TeX engine (default: xelatex if installed, else tectonic)")
     parser.add_argument("--date", default=None, help='date on the title page (default: today, e.g. "30 November 2026")')
     parser.add_argument("--author", default=None, help="author line on the title page (omitted by default)")
     args = parser.parse_args(argv)
@@ -147,7 +150,7 @@ def main(argv=None):
         "--pdf-engine=xelatex",
         "-V", "documentclass=article", "-V", "papersize=a4", "-V", "fontsize=11pt",
         "-V", "geometry:margin=2.5cm", "-V", "linestretch=1.15",
-        "-V", "mainfont=STIXGeneral", "-V", "mathfont=STIX Math",
+        "-V", "mainfont=STIXGeneral", "-V", "mathfont=STIX Two Math",
         "-V", "colorlinks=true", "-V", "linkcolor=black", "-V", "urlcolor=blue",
         "-H", "_preamble.tex",
         # title page: article's `titlepage` option puts \maketitle on a page of its own
@@ -159,13 +162,17 @@ def main(argv=None):
     os.remove("_preamble.tex")
     print("wrote draft2.tex")
     if not args.no_pdf:
-        for run in (1, 2):              # twice, so figure references resolve
-            result = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "draft2.tex"],
-                                    capture_output=True, text=True)
+        engine = args.engine or ("xelatex" if shutil.which("xelatex") else "tectonic")
+        if engine == "xelatex":
+            runs = [["xelatex", "-interaction=nonstopmode", "-halt-on-error", "draft2.tex"]] * 2  # twice, so references resolve
+        else:
+            runs = [["tectonic", "--keep-logs", "draft2.tex"]]    # tectonic reruns until references resolve
+        for command in runs:
+            result = subprocess.run(command, capture_output=True, text=True)
             if result.returncode:
-                sys.stdout.write(result.stdout[-4000:])
-                sys.exit("xelatex failed; see draft2.log")
-        print("wrote draft2.pdf")
+                sys.stdout.write((result.stdout + result.stderr)[-4000:])
+                sys.exit(f"{engine} failed; see draft2.log")
+        print(f"wrote draft2.pdf ({engine})")
 
 
 if __name__ == "__main__":
