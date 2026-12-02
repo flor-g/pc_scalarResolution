@@ -1,0 +1,57 @@
+## as spelled (reproduces the file shipped before 2026-12-01)
+source  18229b27316d6559cc93177826a1b596e05d14b071d521051468ea522b499d76  expt1.priors.adjsplitted.byitem.csv
+source  3afc3d38de20d4d0defdbd3d94322a500eb6db2514b04652018a030f857e6cf3  adj_info.csv
+source  f45c648761676b4272f74c54ba029dcf9a10e069b0e47b38565ac2b4961c852e  adj.posterior.judgment.results.csv
+source  0b4827f8b2ce1b37eb1a89ca2d3d3d3cc6593de9c19b159d39824c50ddc4b423  Expt2.adjTVJ.csv
+join    as spelled
+output  c23d930d48357455b797a953651459e97b4371ef53de00b745cafbeb792004a0  check_underscore.csv: 480 rows, 10 absent Experiment 3 cells
+compare data/xiang_2022/xiang_items.csv: 480 rows, 0 differing cells
+
+## - read as _ (the rebuilt file)
+source  18229b27316d6559cc93177826a1b596e05d14b071d521051468ea522b499d76  expt1.priors.adjsplitted.byitem.csv
+source  3afc3d38de20d4d0defdbd3d94322a500eb6db2514b04652018a030f857e6cf3  adj_info.csv
+source  f45c648761676b4272f74c54ba029dcf9a10e069b0e47b38565ac2b4961c852e  adj.posterior.judgment.results.csv
+source  0b4827f8b2ce1b37eb1a89ca2d3d3d3cc6593de9c19b159d39824c50ddc4b423  Expt2.adjTVJ.csv
+join    - read as _
+output  865ee7aef7e12e3aa9d31c7f7e40b6ad5d3ad3d7cc2544128a7cc9d711599999  xiang_items.rebuilt.csv: 480 rows, 0 absent Experiment 3 cells
+compare data/xiang_2022/xiang_items.csv: 480 rows, 40 differing cells
+     curved  curved_greenline  1  posterior    0.000000
+     curved  curved_greenline  1  n_post    29
+     curved  curved_greenline  1  tvj    0.000000
+     curved  curved_greenline  1  n_tvj    24
+     curved  curved_greenline  2  posterior    0.206897
+     curved  curved_greenline  2  n_post    29
+     curved  curved_greenline  2  tvj    0.875000
+     curved  curved_greenline  2  n_tvj    24
+     curved  curved_greenline  3  posterior    0.344828
+     curved  curved_greenline  3  n_post    29
+     curved  curved_greenline  3  tvj    0.875000
+     curved  curved_greenline  3  n_tvj    24
+     curved  curved_greenline  4  posterior    0.241379
+     curved  curved_greenline  4  n_post    29
+     curved  curved_greenline  4  tvj    1.000000
+     curved  curved_greenline  4  n_tvj    24
+     curved  curved_greenline  5  posterior    0.206897
+     curved  curved_greenline  5  n_post    29
+     curved  curved_greenline  5  tvj    0.875000
+     curved  curved_greenline  5  n_tvj    24
+     straight  curved_greenline  1  posterior    0.000000
+     straight  curved_greenline  1  n_post    35
+     straight  curved_greenline  1  tvj    0.000000
+     straight  curved_greenline  1  n_tvj    35
+     straight  curved_greenline  2  posterior    0.000000
+     straight  curved_greenline  2  n_post    35
+     straight  curved_greenline  2  tvj    0.000000
+     straight  curved_greenline  2  n_tvj    35
+     straight  curved_greenline  3  posterior    0.000000
+     straight  curved_greenline  3  n_post    35
+     straight  curved_greenline  3  tvj    0.000000
+     straight  curved_greenline  3  n_tvj    35
+     straight  curved_greenline  4  posterior    0.000000
+     straight  curved_greenline  4  n_post    35
+     straight  curved_greenline  4  tvj    0.000000
+     straight  curved_greenline  4  n_tvj    35
+     straight  curved_greenline  5  posterior    1.000000
+     straight  curved_greenline  5  n_post    35
+     straight  curved_greenline  5  tvj    1.000000
+     straight  curved_greenline  5  n_tvj    35

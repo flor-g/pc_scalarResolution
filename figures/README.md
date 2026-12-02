@@ -18,7 +18,7 @@ Run from the repository root, next to `main.ipynb`; Appendix F's data are read f
 |---|---|
 | `--only 2 3 7` | draw selected figures |
 | `--data-root DIR` | read `data/xiang_2022/` from `DIR` instead of the repository root |
-| `--refit` | recompute each class's located full-network fit with the notebook's `locate_fit`; otherwise the paper's values are used (max n = 16, Λ = 7.22; min n = 4, Λ = 23.11, in `common.FIT`) |
+| `--refit` | recompute each class's located full-network fit with the notebook's `locate_fit`; otherwise the paper's values are used (max n = 16, Λ = 7.19; min n = 4, Λ = 21.55, in `common.FIT`, since the 2026-12-01 rebuild of the item file) |
 | `--refresh` | recompute the cached Λ×α planes in `out/cache/` (generated; not committed) |
 | `--no-z` | skip the supplementary plane at five half-widths |
 | `--verbose` | print the values each figure shows |
@@ -41,13 +41,13 @@ Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A ful
 | 1 Architecture | 3.3 | Drawn (diagram), **not approved**; not used in the paper | — |
 | 2 Five priors at Λ = 512 | 4.1.4 | **Drawn** | θ\*, literal and settled modes, mode criteria and all-region masses match both §4.1.4 tables exactly. |
 | 3 Λ×α plane (+ fig03s by Z) | 4.1.5 | **Drawn** | 66 / 9 / 59 / 13 / 33 / 77 / 15 match §4.1.5; 50 domain cells; the Z = 5, 6, 7, 8, 10 counts match the §4.1.5 table row for row; the floors show the crossing between α = 8 and 16 and the V. |
-| 4 Degree profiles | 4.2.3–4.2.4 | **Drawn** | Scored rows 155 / 115; full-network R² 0.993 / 0.456, and 0.094 (shapes) / 0.879 (artefacts) for the minimum class; profile shares 0.960, 0.929, 0.019, 0.015. |
-| 5 Antonym relation | 4.2.6 | **Drawn** | 23 participants (9 + 14); 11 shape and 12 artefact sets; the sums at positions 1–4 with and without them; mean TVD 0.06 / 0.35 without and 0.15 / 0.48 with them. |
+| 4 Degree profiles | 4.2.3–4.2.4 | **Drawn** | Scored rows 160 / 120; full-network R² 0.993 / 0.442, and 0.101 (shapes) / 0.870 (artefacts) for the minimum class; profile shares 0.962, 0.929, 0.017, 0.015 (nbax F after the 2026-12-01 rebuild; the paper's prose is under review). |
+| 5 Antonym relation | 4.2.6 | **Drawn** | 23 participants (9 + 14); 12 shape and 12 artefact sets; the sums at positions 1–4 with and without them; mean TVD 0.06 / 0.35 without and 0.14 / 0.48 with them (nbax F after the 2026-12-01 rebuild). |
 | 6 Scale and utility basis | 3.2–3.3, 3.5 | **Drawn** | Exclusion regions come from the notebook's `exclusion_indicator`; basis parity is checked numerically. |
 | 7 Direction of mode displacement | 4.1.7 | **Drawn** | 117 plane cells where the mode moves, as in §4.1.7; the transition lies near s = 0.9405. |
 | 8 Least number of atoms | 4.1.7 | **Drawn** | Least n = 7, 8, 7, 8, 10 at Λ = 512, Z = 6; the Λ = 8–128 rows and asterisks match the table. |
 | 9 Learning and cost | 4.1.6, 6.2–6.3 | **Drawn** | Onsets at \|θ_u\| = 2.024 (λ_max 6.1) and 2.126 (6.5); halt at 34.695 after 7 updates; separations 4,823 and 7.9×10⁶. |
-| 10 R² landscape | 4.2.2 | **Drawn** | `--refit` re-locates n = 16, Λ = 7.22 and n = 4, Λ = 23.11. |
+| 10 R² landscape | 4.2.2 | **Drawn** | `--refit` re-locates n = 16, Λ = 7.19 and n = 4, Λ = 21.55 (after the 2026-12-01 rebuild). |
 
 **Numbering in the paper.** Fig. 1 is not used. `thesis_outline/latex/draft2.pdf` numbers the others by first mention: Fig. 6 here is the paper's Fig. 1, then Figs. 2, 3, 3s, 9, 8, 7, 10, 4 and 5 here are the paper's Figs. 2–10.
 

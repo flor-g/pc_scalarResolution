@@ -46,7 +46,7 @@ IMG_LABELS = {"shape": "shapes", "artifact": "artefacts"}
 # Located full-network fits (paper, Sec. 4.2.2). Appendix F computes these inside
 # `appendix_f_report` without storing them; pass --refit to make_figures.py to
 # recompute them with the notebook's `locate_fit`.
-FIT = {"absolute_max": (16, 7.22), "absolute_min": (4, 23.11)}
+FIT = {"absolute_max": (16, 7.19), "absolute_min": (4, 21.55)}
 
 
 def style():
