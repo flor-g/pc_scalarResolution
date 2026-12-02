@@ -36,6 +36,7 @@ FIGURES = {
     8: "fig08_atoms",
     9: "fig09_cost",
     10: "fig10_fit_landscape",
+    11: "fig11_network",
 }
 
 

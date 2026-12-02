@@ -1388,13 +1388,14 @@ locality}\label{dynamics-convergence-learning-and-locality}
 
 The architecture operates on three timescales. Error units relax towards
 the residuals associated with their levels, situation and utility units
-change in response to these errors, and the gain changes through slower
-learning. When error relaxation is instantaneous, the state updates are
-gradient ascent on \(F\). With finite relaxation times, however, error
-activity can lag behind the current residual, so the state trajectory
-need not follow the instantaneous gradient (nbtc 3 §§7--8.2). To state
-the separation assumed here, let \(\tau_\varepsilon\), \(\tau_\varphi\)
-and \(\tau_\theta\) be the positive time constants of errors, states and
+change in response to these errors (Fig.~\ref{fig:network}), and the
+gain changes through slower learning. When error relaxation is
+instantaneous, the state updates are gradient ascent on \(F\). With
+finite relaxation times, however, error activity can lag behind the
+current residual, so the state trajectory need not follow the
+instantaneous gradient (nbtc 3 §§7--8.2). To state the separation
+assumed here, let \(\tau_\varepsilon\), \(\tau_\varphi\) and
+\(\tau_\theta\) be the positive time constants of errors, states and
 learning. For the combined state \(x=(\varphi_S,\varphi_u)\), the metric
 \(G=\operatorname{diag}(W,I_m)\) combines the quadrature-weighted inner
 product for the field with the Euclidean inner product for utility.
@@ -1405,6 +1406,13 @@ evaluated at the current gain. The architecture assumes
 \[\tau_\varepsilon\leq\frac{\tau_\varphi}{4\lambda_{\max}(H)}
 \ll\tau_\varphi\ll\tau_\theta.
 \tag{3.9}\]
+
+\begin{figure}[tbp]
+\centering
+\IfFileExists{../../figures/out/fig11_network.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig11_network.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{The network in the convention of Bogacz (2017).} Each circle is a group of units, $K$ at the lexical and situation levels and their errors, one per grid node, and $m$ at utility and its errors. Parallel lines are reciprocal connections, and a single line is a one-way connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through $\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights (§3.4; nbtc 3 §7).}
+\label{fig:network}
+\end{figure}
 
 The critical-damping bound in Eq. (3.9) is a quantitative commitment of
 this architecture (nbtc 3 §8.3).\footnote{Bogacz (2017, §§5.1, 6)

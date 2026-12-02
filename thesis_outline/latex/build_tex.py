@@ -33,6 +33,14 @@ FIGURES = {
               r"threshold $\pm\theta_L=\pm\log(2n-1)$, and the region each entry excludes ($\chi_y=1$; §3.2). "
               r"(b) The two columns of the utility basis $B$: the odd column (tilt) and the even column (width), "
               r"orthonormal under the quadrature and orthogonal to the constant field (§3.5; nbax C)."),
+    "network": ("fig11_network", r"\linewidth",
+                r"\textbf{The network in the convention of Bogacz (2017).} Each circle is a group of units, $K$ "
+                r"at the lexical and situation levels and their errors, one per grid node, and $m$ at utility and "
+                r"its errors. Parallel lines are reciprocal connections, and a single line is a one-way "
+                r"connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through "
+                r"$\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ "
+                r"is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights "
+                r"(§3.4; nbtc 3 §7)."),
     "fivepriors": ("fig02_five_priors", r"\linewidth",
                    r"\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over "
                    r"$\zeta=\operatorname{logit}s$ (log scale) of the base world prior, the literal listener "

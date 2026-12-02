@@ -31,7 +31,7 @@ Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A ful
 |---|---|
 | `nbenv.py` | Loads `main.ipynb`'s definitions without running its reports or plots. It executes each code cell statement by statement and skips report calls (`*_report`, `*_probe`, `*_sweep`, …) and the notebook's `try:` plotting blocks. |
 | `common.py` | Shared style and visual encoding, read-out helpers, and the cached Λ×α plane with the notebook's definitions of the four criteria, the conjunctions, the domain and the floors. |
-| `fig01_architecture.py` … `fig10_fit_landscape.py` | One module per figure, each with `make(ns, args)`. |
+| `fig01_architecture.py` … `fig11_network.py` | One module per figure, each with `make(ns, args)`. |
 | `make_figures.py` | Command-line runner. |
 
 ## Status
@@ -48,6 +48,7 @@ Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A ful
 | 8 Least number of atoms | 4.1.7 | **Drawn** | Least n = 7, 8, 7, 8, 10 at Λ = 512, Z = 6; the Λ = 8–128 rows and asterisks match the table. |
 | 9 Learning and cost | 4.1.6, 6.2–6.3 | **Drawn** | Onsets at \|θ_u\| = 2.024 (λ_max 6.1) and 2.126 (6.5); halt at 34.695 after 7 updates; separations 4,823 and 7.9×10⁶. |
 | 10 R² landscape | 4.2.2 | **Drawn** | `--refit` re-locates n = 16, Λ = 7.19 and n = 4, Λ = 21.55 (after the 2026-12-01 rebuild). |
+| 11 Network (Bogacz's convention) | short version 3.3 | Drawn from the user's sketch, 2026-12-02; φ_S→ε_L excitatory and ε_L→φ_S inhibitory (g_L = ℓ₀ − φ_S); ℓ₀ not drawn (constant of g_L); each direction labelled, g on the prediction and g′ on the error; legend with the definitions on the right | nbtc 3 §7, Eqs. 18–19 |
 
 **Numbering in the paper.** Fig. 1 is not used. `thesis_outline/latex/draft2.pdf` numbers the others by first mention: Fig. 6 here is the paper's Fig. 1, then Figs. 2, 3, 3s, 9, 8, 7, 10, 4 and 5 here are the paper's Figs. 2–10.
 
