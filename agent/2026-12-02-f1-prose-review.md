@@ -1,7 +1,7 @@
 # F1 prose review: what the rebuilt item file changes in the text
 
 Task (e) of item 8, `agent/2026-12-01-draft2-and-figures.md`. Written 2026-12-02 against the executed
-outputs of commit `3ca9fdf` (Code Cell F of `main.ipynb`). **Nothing below has been applied.** Part A
+outputs of commit `3ca9fdf` (Code Cell F of `main.ipynb`). **Applied 2026-12-02 as proposed** (the user: "Accept all, do A5"): `57bfc66` (Appendix F, A5), `b3c55b8` (draft 2). Part A
 needs the user's ruling; Part B is number-for-number substitution, applied only on the user's word.
 
 Sites: `thesis_outline/draft2.md` by line; Appendix F by line of `main.ipynb` cell 22's source
