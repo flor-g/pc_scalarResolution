@@ -15,6 +15,10 @@ The record of architectural, evaluation, and implementation decisions for `main.
 > R3-1–R3-10), maps the original's headings so that a section number still finds its place, and gives
 > the command that prints the full original.
 >
+> **Earlier versions of the paper archived on 2026-12-03.** `thesis_outline/sections_3-6.md`,
+> `background_sections.md`, `integrated_outline.md` and `draft1.md`, cited below, are now under
+> `archive/thesis_outline/`, at the same names (`archive/README.md`).
+>
 > **Outline section numbers changed on 2026-09-24 (OR9).** References to `sections_3-6.md` below use
 > the new numbers where they were rewritten: §4.x became §4.1.x, and §5.2's measurements against
 > Xiang et al. (2022) became §4.2, §5.2 keeping the discussion. Dated findings that name the old
