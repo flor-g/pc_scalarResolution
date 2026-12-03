@@ -9,7 +9,7 @@ to be present.
 
 | file | bytes | sha256 |
 |---|---|---|
-| `xiang_items.csv` | 34803 | `c23d930d48357455b797a953651459e97b4371ef53de00b745cafbeb792004a0` |
+| `xiang_items.csv` | 35003 | `865ee7aef7e12e3aa9d31c7f7e40b6ad5d3ad3d7cc2544128a7cc9d711599999` |
 | `Expt2.adjTVJ.csv` | 1280964 | `0b4827f8b2ce1b37eb1a89ca2d3d3d3cc6593de9c19b159d39824c50ddc4b423` |
 
 480 rows = 96 items × 5 scale positions. One header row. Columns:
@@ -39,7 +39,7 @@ reads these columns only:
 |---|---|
 | `subj` | the participant's id |
 | `adj` | the adjective |
-| `img_set` | the image set; `curved-greenline` here is `curved_greenline` in `xiang_items.csv` |
+| `img_set` | the image set; `curved-greenline` here is `curved_greenline` in `xiang_items.csv`, and the derivation reads `-` as `_` |
 | `img_type` | `shape` or `artifact` |
 | `adj_type` | `Maximum`, `Minimum` or `Relative` |
 | `scale_updated` | the image's position 1…5 in the adjective's own orientation |
@@ -53,7 +53,7 @@ responses together, and keeps their rows in the mean judgements, as the aggregat
 
 Both files come from the authors' public OSF repository, **https://osf.io/nr6a4/**, licensed **CC-BY**.
 `Expt2.adjTVJ.csv` is `Expt2.Truth_value_judgment/Expt2.adjTVJ.csv` there, downloaded 2026-10-04.
-`xiang_items.csv` is derived from it and three other files.
+`xiang_items.csv` is derived from it and three other files, by `agent/audits/2026-12-01-xiang-rebuild/rebuild_xiang_items.py`.
 Cite the article, not this file:
 
 > Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention:
@@ -73,19 +73,20 @@ Two transformations were applied, both following the authors' own treatment:
 
 1. **Prior smoothing.** Zero prior cells are smoothed as the authors smooth them: `+1e-5`, taken off
    the largest cell, and the five cells renormalized.
-2. **Missing Experiment 3 responses.** Ten of the 480 item × position cells drew no response and are
-   read as `0`. They are stored as the empty string, not as `0`, so that a reader can tell a
-   measured zero from an absent one; `n_post` is never zero.
+2. **Image-set names.** Experiments 2 and 3 spell one image set `curved-greenline` where Experiment 1
+   spells it `curved_greenline`; the derivation reads `-` as `_`, so every one of the 480 cells has
+   Experiment 3 and Experiment 2 responses. (The file shipped from 2026-09-17 to 2026-12-01 joined on
+   the names as spelled and left that set's ten cells empty; finding F1 of
+   `agent/2026-12-01-draft2-and-figures.md`.)
 
 ## What is *not* here, and why
 
-**The step from those four files to `xiang_items.csv` is documented above but not re-runnable in
-this repository.** The derivation was performed once, in the 2026-09-17 audit, and only its result
-was kept; three of the source files are not vendored and the script that read them was not saved.
-The fourth, `Expt2.adjTVJ.csv`, has been vendored since 2026-10-04 for block F.15. Settled by the
-user 2026-09-22: ship the aggregate with its provenance rather than re-derive it. So the sha256
-above pins `xiang_items.csv` against later drift — it does not certify the derivation. Anyone needing that
-guarantee should go to the OSF node.
+**Three of the four source files are not vendored.** Settled by the user 2026-09-22: ship the
+aggregate with its provenance. The fourth, `Expt2.adjTVJ.csv`, has been vendored since 2026-10-04 for
+block F.15. The derivation is re-runnable since 2026-12-01: `agent/audits/2026-12-01-xiang-rebuild/`
+holds the script, the download address and sha256 of each source file, and the script's output. Run
+on names as spelled, it reproduces the file shipped before 2026-12-01 byte for byte; the sha256 above
+is that of its output with `-` read as `_`.
 
 Both files are the authors' measurements only. **No published statistic of theirs is stored here or
 printed by any cell** (S-5): their LG/QF/ST/hybrid R² values are cited in §5.2's prose. What Code

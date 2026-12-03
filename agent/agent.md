@@ -31,16 +31,16 @@ agent works **from**.
 | Path | What it is | Read it when |
 |---|---|---|
 | `main.ipynb` | The primary text: prose, architecture code, evaluation code. | Always. |
-| `archive/` | Retired material, **not part of the paper's materials** (`archive/README.md`). `appendix_E.ipynb`, the relay, was retired there on 2026-09-29 because the relay does not make the update of θ_u local (`thesis_outline/revision 3.md`). Not maintained, not executed. | Any change to main's code or to Eq. (20). |
-| `thesis_outline/` | The dissertation outline. **`integrated_outline.md` is the outline now maintained** (the user, 2026-09-27); it consolidates `sections_3-6.md` and `background_sections.md`, which are **kept as reference only**, in case anything is needed from them. The paper's reference list is at the end of `integrated_outline.md` (moved from `background_sections.md` on 2026-09-27; coupling 11). `revision 2.md` is the procedure record for revising the integrated outline: every change is specified there first and applied only on the user's word. `revisions.md` is the earlier plan and its task blocks, the record of what each change to the two older outlines did. The composition guide covers the outlines. | Before any claim about the paper's argument. Before editing `integrated_outline.md`: read `revision 2.md` first. |
+| `archive/` | Retired material, **not part of the paper's materials** (`archive/README.md`): the retired notebook and, from 2026-12-03, the earlier versions of the paper under `archive/thesis_outline/`. `appendix_E.ipynb`, the relay, was retired there on 2026-09-29 because the relay does not make the update of θ_u local (`agent/history.md` §27). Not maintained, not executed. | Any change to main's code or to Eq. (20). |
+| `thesis/` | The paper (the folder was `thesis_outline/` until 2026-12-03). **`draft2.md` is the current text** and `short_version.md` the 6,000-word submission (with `contribution_statement.md`); the earlier versions (`draft1.md` and the outlines `integrated_outline.md`, `sections_3-6.md` and `background_sections.md`, with the progress report) were moved to `archive/thesis_outline/` on 2026-12-03 and are not maintained. The outline's process records (`revisions.md` for the two older outlines, `revision 2.md` and `revision 3.md` for the integrated outline, `render_paragraphs.md` for draft 1) were folded into `agent/history.md` §§24 and 26–28 on 2026-12-03 and removed; the full originals stay in git. The rule they followed for the outline stands: every change was specified first and applied only on the user's word. The composition guide covers the paper. `draft2.md` (branch `draft2-figures`) is the single source of `latex/draft2.tex` and `.pdf`, which `latex/build_tex.py` builds. The user edits it in Obsidian (from 2026-12-02), so its math is written `$…$` and `$$…$$` and the semantic brackets as `⟦ ⟧`, which the build maps to `\llbracket`/`\rrbracket`; never reintroduce `\(…\)`, `\[…\]` or `\llbracket`, which Obsidian does not render. Each `<!-- FIGURE key -->` marker is followed, after a blank line, by an Obsidian embed, `![[figNN_name.png|Fig. N. Title]]`, for viewing while editing. The Obsidian vault is `thesis/` itself, so it cannot see `figures/out/`; the committed symlink `thesis/figures → ../figures/out` puts the PNGs inside the vault, and that link, not the embed syntax, is what makes them render (both a `../` link and a bare embed failed without it). Keep it. The build drops the embed and sets the LaTeX figure, so a figure added to `FIGURES` in `build_tex.py` needs both. Fetch before editing it: the user's edits arrive between sessions. | Before any claim about the paper's argument. Before editing `draft2.md` or `short_version.md`: fetch first, since the user edits them in Obsidian. |
 | `data/xiang_2022/` | The two data files in the repository: the derived item aggregate of Xiang, Kennedy, Xu & Leffel (2022), and the authors' per-participant file of their Experiment 2, read by block F.15 only (decision B17); with the README and `check_data.py`. Code Cell F opens it **relative to the root**, so the working directory matters. | Before touching Appendix F or anything it prints. |
 | `runnb.py` | The executor: `.venv/bin/python runnb.py NOTEBOOK`, in place, one line of verification per run (§5.1). | Every execution. |
 | `backups/` | Folder and file snapshots from before, and during, the life of the repository. Historical: never modify (§4.7). Read a folder's README before trusting its name. | Only to recover something a commit does not hold. |
-| `.gitignore`, `.gitattributes` | Git configuration: what is excluded (`.venv/`, `.DS_Store`, notebook checkpoints, caches), and the nbdime diff and merge drivers for notebooks. | Before changing what git tracks (§4.5). |
+| `.gitignore`, `.gitattributes` | Git configuration: what is excluded (`.venv/`, `.DS_Store`, notebook checkpoints, caches, Obsidian's `.obsidian/` vault settings), and the nbdime diff and merge drivers for notebooks. | Before changing what git tracks (§4.5). |
 | **`agent/`** | **Everything below sits in this folder.** | |
 | `agent/agent.md` | This file. | First, every session. |
 | `agent/decisions.md` | Every architectural and implementation decision, who made it, why, and every open decision. Also the Bogacz divergence register and the quantity trace register. | Before any change that touches the architecture, an evaluation, or a quantity. |
-| `agent/history.md` | The closed working records in one file (twenty-three by 2026-09-30), oldest first, each with when it was opened and closed, what it settled, and its numbered findings, which `agent/decisions.md` cites as evidence. It replaced `procedure_records/` on 2026-09-23; the full originals stay in git and each section gives the command. §3 is the record of the change that made θ_u learned everywhere: tasks T0-T11, findings F1-F34, and the table of retained fixed-θ controls. | As the model for a change record (§5.3), for the evidence behind decisions A9-A11 and I1-I5, and to find when a change happened. |
+| `agent/history.md` | The closed working records in one file (thirty-two by 2026-12-03, the outline's own records included), oldest first, each with when it was opened and closed, what it settled, and its numbered findings, which `agent/decisions.md` cites as evidence. It replaced `procedure_records/` on 2026-09-23; the full originals stay in git and each section gives the command. §3 is the record of the change that made θ_u learned everywhere: tasks T0-T11, findings F1-F34, and the table of retained fixed-θ controls. | As the model for a change record (§5.3), for the evidence behind decisions A9-A11 and I1-I5, and to find when a change happened. |
 | `agent/composition guide.md` | The five-entry prose standard, applied in its stated order. | Before drafting or editing any prose or code comment. |
 | `agent/audits/` | One folder per audit run, holding its scripts and their output, which the registers of `agent/decisions.md` cite. Some carry a README; the rest are read from their `output.txt`. | To reproduce or rerun an audit. |
 | `agent/Bogacz_2017_Free_Energy_Tutorial.md` | The tutorial the architecture is built against. The reference for §3.2 below. | Any claim about, or check against, Bogacz. Cite from this file, never from memory. |
@@ -76,7 +76,7 @@ commit is 499918c (2026-09-13). Procedures are in §4.
 
 ### `appendix_E.ipynb` (10 cells) — RETIRED 2026-09-29
 
-**Moved to `archive/appendix_E.ipynb` (the user, R3-2 in `thesis_outline/revision 3.md`).** The description below is kept as history. Couplings 1–4, 7 and 9 of §2, which tie main to it, no longer apply.
+**Moved to `archive/appendix_E.ipynb` (the user, R3-2; `agent/history.md` §27).** The description below is kept as history. Couplings 1–4, 7 and 9 of §2, which tie main to it, no longer apply.
 
 Intro, E.1 equations (E1-E6), **Code Cell E1** (architecture with the relay), **Code Cell E2** (main's
 Code Cell 2 plus four checks), **Code Cell E2b** (main's Code Cell 2b, verbatim), **Code Cell E3**
@@ -88,7 +88,7 @@ main restated, references.
 
 - **Not maintained, do not edit or treat as current:** `~/Desktop/sections_3-5_outline.md`,
   `~/Desktop/background_sections_outline.md` and their `_copy` versions (drafts of 2026-09-01,
-  superseded by `thesis_outline/`), `~/Desktop/revision*.ipynb`,
+  superseded by `thesis/`, then named `thesis_outline/`), `~/Desktop/revision*.ipynb`,
   `revision2 copy.ipynb`, `scalar_implicature_PC_annotated-7*`, `cell7_rebuilt_spec.md`,
   `mu_u_probe_report.md`.
 
@@ -144,7 +144,7 @@ Each of these has broken at least once. **Couplings 1–4, 7 and 9 concern `appe
 
    A bare integer left over is Bogacz's (he is cited as "Bogacz Eq. 54", and 42, 50-61 and 71 are
    his); a leftover carrying a letter is ours and is a real dangling reference. The same check over
-   `thesis_outline/*.md` is worth running by eye when an appendix equation is deleted, since the
+   `thesis/*.md` is worth running by eye when an appendix equation is deleted, since the
    outline cites them too — that is where two of the four A6 citations were.
 6. **Anchors and the table of contents.** Every link target is an explicit inline anchor inside the
    heading (`### <a id="..." name="..."></a>Title`). Code cells cannot hold anchors, so `code1`..
@@ -178,8 +178,9 @@ Each of these has broken at least once. **Couplings 1–4, 7 and 9 concern `appe
 11. **Three reference lists, with a declared division of labour** (two since 2026-09-29, when
    `appendix_E.ipynb` and its cell 9 were retired to `archive/`). `main.ipynb` cell 26 is the
    **notebook's** list, for its own text. The
-   **paper's** list is the one at the end of `thesis_outline/integrated_outline.md` (moved there
-   from `background_sections.md` on 2026-09-27, at the user's instruction), and it covers the
+   **paper's** list is the one at the end of `thesis/draft2.md` (it was at the end of
+   `integrated_outline.md` from 2026-09-27 until the outlines were archived on 2026-12-03;
+   `short_version.md` keeps only the works it cites), and it covers the
    background, §§3–6 *and* the appendices as both notebooks carry them. A new citation in a
    notebook therefore needs an entry in **two** lists, that notebook's and the paper's; a new
    citation in the outline needs one in the paper's alone. *(Corrected 2026-09-27: this item said
@@ -320,22 +321,23 @@ or use as a default, and to every number the prose quotes.
   survived into 2026-09-22 undetected, two quoting the fixed `1e-9` tolerance that I3 replaced, and
   one an E4a gap that had drifted 1.90e-15 → 1.84e-15. **Sweep the outline too, not only the
   notebooks.** The 2026-09-22 sweep covered `main.ipynb` and `appendix_E.ipynb` and stopped there;
-  `thesis_outline/sections_3-6.md` §4.3 kept three more of the same I3 casualties — a closed-form
+  `archive/thesis_outline/sections_3-6.md` §4.3 kept three more of the same I3 casualties — a closed-form
   agreement quoted as an absolute 6.0e-11 where Part A now reports 4.45e-09 = 1.00 × a tolerance
   that moves, and two grid-refinement figures, 1.6e-3 and 1.8e-6, against a printed 1.7e-03 and
   3.3e-06. They survived a further five commits of prose work before a readiness check found them.
   The outline quotes the same numbers as the notebooks and goes stale the same way.
 
 - **A checklist certifies the list it was written against and nothing else.** The drafting
-  checklist at the foot of `thesis_outline/background_sections.md` was audited item by item on
+  checklist at the foot of `archive/thesis_outline/background_sections.md` was audited item by item on
   2026-09-22 and every box ticked with its evidence, which is why the background was reported
   "complete as an outline". It audits the Revision-4 rewrite tiers of 2026-09-11. **Six items of
   `revisions.md` §6 — that file's own revision plan for the background — had never been applied**,
   and one of them, the §2.7 relay-speed close, is called stale in §6 in so many words. The same
   gap put three unapplied items in `sections_3-6.md` §3.4 past a readiness pass that checked C6,
   cross-references, equation tags, citations and the word table, and read no task block at all.
-  **Before calling any outline draftable, read `revisions.md`'s §4 and §6 site by site.** The tasks
-  are BG1–BG13, in that file's §10.
+  **Before calling any outline draftable, read its revision record's task blocks site by site** (for
+  the two older outlines, `revisions.md` §§4 and 6: `agent/history.md` §24 and the original it
+  names). The tasks were BG1–BG13, in that file's §10.
 
   ```python
   # C6 sweep: measured-looking numbers in a notebook's markdown that no cell prints

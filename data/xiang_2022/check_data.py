@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSV = os.path.join(HERE, "xiang_items.csv")
-SHA256 = "c23d930d48357455b797a953651459e97b4371ef53de00b745cafbeb792004a0"
+SHA256 = "865ee7aef7e12e3aa9d31c7f7e40b6ad5d3ad3d7cc2544128a7cc9d711599999"
 CLASSES = ("absolute_max", "absolute_min", "relative")
 EXPECTED_ITEMS = {("absolute_max", "shape"): 16, ("absolute_max", "artifact"): 16,
                   ("absolute_min", "shape"): 12, ("absolute_min", "artifact"): 12,
@@ -38,7 +38,7 @@ for r in rows:
 counts = {k: sum(1 for key in items if (key[3], key[2]) == k) for k in EXPECTED_ITEMS}
 blank = sum(1 for r in rows if not r["posterior"])
 print(f"{len(rows)} rows, {len(items)} items, {blank} absent Experiment 3 cells "
-      f"(README says 480, 96, 10)")
+      f"(README says 480, 96, 0)")
 print("  item counts " + ("match" if counts == EXPECTED_ITEMS else f"DIFFER: {counts}"))
 
 worst = max(abs(sum(it["prior"]) - 1.0) for it in items.values())

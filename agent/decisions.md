@@ -10,15 +10,25 @@ The record of architectural, evaluation, and implementation decisions for `main.
 > may wish to fill these in. Registers D and E were audited on 2026-09-13; their verdicts are
 > the agent's and have not been confirmed by the user.
 >
+> **Records folded into `agent/history.md` on 2026-12-03.** The records cited below as revisions.md,
+> the proof-scope review, revision 2 and revision 3 are `agent/history.md` §§24, 25, 26 and 27. Each section keeps the rulings and IDs cited here (R1–R28, PS/PSF, R2-1–R2-264,
+> R3-1–R3-10), maps the original's headings so that a section number still finds its place, and gives
+> the command that prints the full original.
+>
+> **Earlier versions of the paper archived on 2026-12-03.** `thesis_outline/sections_3-6.md`,
+> `background_sections.md`, `integrated_outline.md` and `draft1.md`, cited below, are now under
+> `archive/thesis_outline/`, at the same names (`archive/README.md`). The folder `thesis_outline/` itself
+> was renamed `thesis/` the same day, so other `thesis_outline/` paths below now mean `thesis/`.
+>
 > **Outline section numbers changed on 2026-09-24 (OR9).** References to `sections_3-6.md` below use
 > the new numbers where they were rewritten: §4.x became §4.1.x, and §5.2's measurements against
 > Xiang et al. (2022) became §4.2, §5.2 keeping the discussion. Dated findings that name the old
-> §5.2 meant both halves; the mapping is in `thesis_outline/revisions.md` §16.
+> §5.2 meant both halves; the mapping is in revisions.md §16.
 >
 > **Outline §5 renumbered on 2026-09-24 (CX7).** A new §5.4, *Cost in the dynamics*, moved the old
 > §5.4 (what an algorithmic account makes posable) to §5.5, §5.5 (Limits) to §5.6 and §5.6
 > (Predictions) to §5.7. Live "Depends on it" lines use the new numbers; dated findings and the
-> records keep the numbers of their day. The mapping is in `thesis_outline/revisions.md` §18.
+> records keep the numbers of their day. The mapping is in revisions.md §18.
 
 ## Entry template
 
@@ -50,7 +60,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Theoretical reason: the map from lexical field to word form belongs to a word-recognition model
   that can be stacked beneath; unclamping φ_L later reopens the channel without changing anything
   below it.
-- **2026-09-28, corrected (the user; `thesis_outline/revision 2.md` §14 F5, F6).** A word-recognition
+- **2026-09-28, corrected (the user; revision 2 §14 F5, F6).** A word-recognition
   model maps an auditory input to word forms: it would be stacked beneath the **y** level and would
   unclamp **y**, not φ_L. g_y is this network's own map (Appendix A), not the word-recognition model's.
   The clamp on φ_L is a stipulation motivated by **the scope of this study**; the model's more general
@@ -76,7 +86,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Decided by: user accepted the relocation (2026-09-06); reasons extended by the user (2026-09-17)
 - Decision: the base prior enters as the reference point of the lexical complement (Eq. 9), not in
   g_S. **It is a choice, not a consequence**, and the paper states it as a commitment
-  (`thesis_outline/revisions.md` R18).
+  (revisions.md R18).
 - Theoretical reason: four, the first recorded in 2026-09-06 and the rest on 2026-09-17.
   1. x ↦ ℓ₀ − x is the order-reversing affine involution on log-weights, the transport of set
      complement; g_L′ = −I, so ε_L reaches φ_S inhibitorily. Its fixed point ℓ₀/2 is a field the
@@ -202,7 +212,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Implementational reason: none.
 - Bogacz status: not applicable.
 - Depends on it: Part A's parity argument, Appendix C, the need for Appendix E's relay.
-- Findings added later: **2026-09-23 (agent, raised with the user; `agent/review_2026-09-23_proof_scope.md` PSF3).** The theoretical
+- Findings added later: **2026-09-23 (agent, raised with the user; the proof-scope review PSF3).** The theoretical
   reason overstates. One mixed-parity column, (b₁ + b₂)/√2, separates *no*, *some* and *all*
   (+2.3697, −2.3697, −10.5266 at Λ = 8), and Text cell 5 already chooses m = 2 for tilt and width
   as independent coordinates. The parity argument makes m ≥ 2 necessary only within a basis of
@@ -225,7 +235,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Bogacz status: the map is an instance of Eq. (42); its gradient, Eq. (A4), is a locality
   divergence the prose does not register, see D10.
 - Findings added later: 2026-09-13, Appendix A now states the divergence (A17).
-- **2026-09-28, why Eq. (A5) has its form (the user; `thesis_outline/revision 2.md` R2-41).** The
+- **2026-09-28, why Eq. (A5) has its form (the user; revision 2 R2-41).** The
   Voronoi partition is part of the stipulation, not a consequence of it: θ_L is defined as a function
   of n such that the region *all* leaves open is exactly the Voronoi cell of the count n (and that of
   *no* the cell of the count 0). Since ς is strictly monotone, that condition fixes θ_L = log(2n − 1)
@@ -243,7 +253,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Bogacz status: see D2.
 - Depends on it: every reported result.
 - Evidence: `agent/history.md` §3 §1, T0-T11.
-- Findings added later: 2026-09-13 (agent). The outline revision (`thesis_outline/revisions.md`
+- Findings added later: 2026-09-13 (agent). The outline revision (revisions.md
   R9, item 2) argues that the slow flow of Eq. (20) never arrives at θ\* (F15) and that, without an
   alternatives level, a mechanism outside F̃ must halt it. A flow halted short of θ\* holds θ_u at
   the halting value, which is not the θ\* this entry defines as learned. Raised with the user as
@@ -252,7 +262,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   change to the model.
 - Findings added later: 2026-09-13, **Q5 settled by the user: θ\* stays the commitment; this entry
   is unchanged.** The user's reason, to be explained in the paper at an appropriate place
-  (`thesis_outline/revisions.md` R10): the mathematical model predicts θ\* as the halting value, and
+  (revisions.md R10): the mathematical model predicts θ\* as the halting value, and
   the simulation exposes a cost problem. No self-contained halting mechanism for the simulation has
   been determined. Every "realizable" θ_u is defined ad hoc, given θ\* already known in closed form.
   A simulated system should be assumed agnostic to that closed-form value, so an ad hoc realizable
@@ -283,7 +293,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   F non-monotone (§8.2 check failed, min step −18.3).
 - Implementational reason: `fast_time_constant()`, dt = τ_ε/2 (I4).
 - Bogacz status: instance under restriction, see D4; §8.3's attribution overstates, see CF2.
-- Findings added later: **2026-09-23 (user approved the restructure, `agent/review_2026-09-23_proof_scope.md` PS7).** The commitment is
+- Findings added later: **2026-09-23 (user approved the restructure, the proof-scope review PS7).** The commitment is
   a precondition of the monotone rise of F, not a sufficient condition: monotonicity also uses
   `infer`'s silent start of the error units, and is measured (Part A), not proved. Convergence of
   the coupled network needs no separation at all, the characteristic equation's coefficients being
@@ -292,7 +302,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### A12. main keeps the non-local form of Eq. (20); Appendix E is a bonus
 - Status: Superseded 2026-09-29 (R3-1, R3-2): the relay is retired; the departure at m = 2 is stated
-- **2026-09-29, superseded (the user, R3-1, R3-2; `thesis_outline/revision 3.md`).** The relay does not make the update local: Eq. (E4)'s ⟨ε_S,r⟩ equals Eq. (B4)'s sum (E4a), and no unit receives it; the r→ε_S connection shares one gain across synapses on K different neurons. `appendix_E.ipynb` moved to `archive/`. main states the departure at m = 2 (text cell 3 §7; appendix B, *A relay does not repair it*, *The departure, stated*). The agent's error, from the relay's design on 2026-09-08.
+- **2026-09-29, superseded (the user, R3-1, R3-2; revision 3).** The relay does not make the update local: Eq. (E4)'s ⟨ε_S,r⟩ equals Eq. (B4)'s sum (E4a), and no unit receives it; the r→ε_S connection shares one gain across synapses on K different neurons. `appendix_E.ipynb` moved to `archive/`. main states the departure at m = 2 (text cell 3 §7; appendix B, *A relay does not repair it*, *The departure, stated*). The agent's error, from the relay's design on 2026-09-08.
 - Decided by: user (2026-09-08)
 - Decision: `main.ipynb` implements Eq. (20) as Σ_j φ_u,j⟨ε_S, b_j⟩, non-local at m > 1, with pointers
   to Appendix E, which makes it local with a descending relay r = Bφ_u.
@@ -303,7 +313,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Findings added later: under A11 the relay needs only τ_r ≤ τ_ε, for monotone F (F26, 2026-09-11).
   2026-09-13: at τ_r = τ_ε F is monotone under *some* only; under *no* and *all* three steps fall
   (Code Cell E4). Eq. (E6) keeps ≤ for stability, with the exception stated (O6).
-  2026-09-23 (`agent/review_2026-09-23_proof_scope.md` PSF5, PS4): Eq. (E5) holds φ_S fixed and so is a subsystem spectrum; E.1 and E.3
+  2026-09-23 (the proof-scope review PSF5, PS4): Eq. (E5) holds φ_S fixed and so is a subsystem spectrum; E.1 and E.3
   now say so. The full linear network with the relay is stable at the four θ_u of E.1 for
   τ_r/τ_ε ∈ {1, 2, 10} (agent's check, printed by no cell; PS10 would print it).
 
@@ -329,7 +339,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   `base_prior` is given.
 - Bogacz status: not an operation.
 - Depends on it: every result reported "under the default Gaussian prior".
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.19, R2-96; the user).** §4.1 is a model-primitive evaluation and uses no
+- **Finding, 2026-09-30 (revision 2 §16.19, R2-96; the user).** §4.1 is a model-primitive evaluation and uses no
   elicited prior. Degen et al.'s (2015) priors are pooled from one slider response per participant
   (§2.5), and their repository's second task disagrees at the all-state (§1.3). Elicited priors enter
   only in §4.2, under a stated stipulation that carries the same caveat (R2-97). The outline now calls
@@ -444,7 +454,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     `thesis_outline/background_sections.md` 2.2 (what commitment 3 is a commitment about). **The
     notebooks are untouched: B10 keeps positions out of them.**
   - **2026-09-23, an external review finds reason 3 false of this implementation (agent, raised
-    with the user; `agent/review_2026-09-23_proof_scope.md` PSF1, PSF2, PSQ1, PSQ2).** The delta is over x = (φ_S, φ_u), K + m = 103 numbers
+    with the user; the proof-scope review PSF1, PSF2, PSQ1, PSQ2).** The delta is over x = (φ_S, φ_u), K + m = 103 numbers
     at the defaults, so it carries the whole field q normalizes; it does not reduce a distribution to
     a mode and a variance. And the delta is not a consequence of Gaussianity: Bogacz adopts it "for
     simplicity" (tutorial line 297), and a Laplace approximation keeps a covariance. Reasons 1 and 2
@@ -463,7 +473,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     situation level and the delta does not avoid it. Reason 3 now rests on his second cost: q adds a
     normalization the network never performs. §3.6 must not say the model avoids representing a
     distribution over states; background §2.2's pointer names the normalization argument.
-  - **2026-09-28, the headline (the user; `thesis_outline/revision 2.md` R2-55).** Both read-outs are
+  - **2026-09-28, the headline (the user; revision 2 R2-55).** Both read-outs are
     reported (confirmed). The **mode position criterion is the headline** of the reported results,
     and the mass-based criteria on q are stated as **auxiliary**, for comparison with RSA. This
     supersedes limit (a) above ("the criterion stays stated on q"), which was the agent's reading of
@@ -599,7 +609,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - **What stays a stipulation here.** That the inventory contains the pair at all is this phase's
   stipulation, in O2's sense, and is labelled as one. This phase models no exposure statistics; it
   declines to derive the inventory and declines to invent frequencies for it (O2).
-- **2026-09-28, the definition of ker corrected (user's instruction; `thesis_outline/revision 2.md`
+- **2026-09-28, the definition of ker corrected (user's instruction; revision 2
   §12, T-ER4 item 6).** Appendix D §1 had read a set as a mask on *states*, the identity on the set
   and 0 elsewhere. Wherever the set contains the state 0, that map sends 0 to 0, so read literally
   ker T_no = ker E_some = [0,1] and ker E_all = {0,1}, against the (0,1], (0,1] and {1} that Eq. (D2)
@@ -619,7 +629,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Evidence: F20 and F1 in `agent/history.md` §12; the ensemble probes of
   `agent/audits/2026-09-13-scale-structure/` (|θ\*| 4.6 to 91 across candidate ensembles, verdicts
   unchanged in what was tested). Tasks: `agent/history.md` §15 X6–X8.
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.18, R2-94; Code Cell F, block F.12).** The architecture predicts the
+- **Finding, 2026-09-30 (revision 2 §16.18, R2-94; Code Cell F, block F.12).** The architecture predicts the
   relation between a maximum adjective and its minimum antonym: χ_some is the reflection of ker χ_all,
   node for node, at every n. Their truth regions on one physical scale are therefore complementary,
   and at the five positions their truth values sum to 1. Experiment 2 contradicts this. The sums fall
@@ -659,7 +669,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   are cited in §5.2's prose.
 - **One item is scored nowhere.** The image set `curved_greenline` drew no Experiment 3 response at
   all, for both of its adjectives — 2 of the 56 modelled items, 10 of the 280 rows. See **E16**.
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.9, R2-80; the user).** "n = 4 is a setting" is withdrawn as a translation
+- **Finding, 2026-09-30 (revision 2 §16.9, R2-80; the user).** "n = 4 is a setting" is withdrawn as a translation
   of the measurement. n is the predicate's atomicity, which the five-point measurement does not fix and
   which is unstable for gradable adjectives, so n is swept with Λ. "A ladder brackets an optimum" is
   replaced by a fit located between the plane's points. The data file, the scope (O14), the unscored
@@ -668,7 +678,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### A23. Appendix F's configuration: n × Λ swept on powers of two, partition R1, a located fit, and both read-outs
 - Status: **Settled 2026-09-30.** Supersedes A20. Printed by **Code Cell F**, blocks F.1–F.12.
-- Decided by: the **user** (2026-09-30; `thesis_outline/revision 2.md` §16.9–16.18, R2-80 to R2-94).
+- Decided by: the **user** (2026-09-30; revision 2 §16.9–16.18, R2-80 to R2-94).
 - **n and Λ are swept, on the same powers of two** (R2-83, R2-87). n ∈ {2^2,…,2^7} and
   Λ ∈ {2^2,…,2^10}, at Z = 6. n = 2^8 and above give θ_L ≥ Z and are outside the ladder. The sweep
   stands in for a variable n, which the architecture cannot represent while φ_L is clamped (S4-11).
@@ -712,7 +722,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   soft mask as a nonlinear log-likelihood, which Bogacz's framework admits (his first example has a
   nonlinear g). Its update is local and its settled activity is the most likely ζ, the ζ mode of
   B8/B13, with no read-out step. It loses concavity (under *no* and *all* the log-posterior in ζ has
-  two to four local maxima, `agent/review_2026-09-23_proof_scope.md` PSF16), the closed forms, every mass statistic, and the width channel.
+  two to four local maxima, the proof-scope review PSF16), the closed forms, every mass statistic, and the width channel.
 - What it costs, stated so that no sentence claims otherwise: the construction **represents a
   distribution over s, value by value** (K numbers, unnormalized). Bogacz's first reason against
   computing the posterior (§2.2: infinitely many values rather than a few summary statistics) is
@@ -724,7 +734,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   (D13).
 - Depends on it: every equation of Text cell 3; the need for any read-out at all (A13, A16, B7, B8,
   B13); `thesis_outline/sections_3-6.md` 3.6 and Conclusion item 1.
-- Evidence: `agent/review_2026-09-23_proof_scope.md` §5 and the exchange of 2026-09-23; `agent/audits/2026-09-23-mode-coordinate/`local_maxima_output.txt.
+- Evidence: the proof-scope review §5 and the exchange of 2026-09-23; `agent/audits/2026-09-23-mode-coordinate/`local_maxima_output.txt.
 - Findings added later: **2026-09-24 (user request).** Text cell 3 §1 now closes on "Why the
   situation level carries a field over ζ": the single-node alternative, and three reasons it is not
   taken (the entry is a set, so a single node makes F non-concave and loses §8.1, §6 and the exact
@@ -783,7 +793,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   differential, is the statistic that isolates θ_u.
 - Depends on it: Parts C and D, Text cell 6, the verdict.
 - Findings added later: 2026-09-13, the prose no longer calls q_lit a posterior (A16, C3).
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.19, R2-95; the user).** Outline §4.1.1 states both choices of baseline as
+- **Finding, 2026-09-30 (revision 2 §16.19, R2-95; the user).** Outline §4.1.1 states both choices of baseline as
   stipulations, with their reasons: q_lit rather than the tempered control, and q_lit rather than the
   raw base world prior. Under *some* the latter two nearly coincide on the cell of *all*. §4.2 judges
   its H1 against the elicited prior instead (B15).
@@ -846,7 +856,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Evidence: `agent/history.md` §4 F2-F4.
 
 ### B8. The delta read-out carries two criteria of its own
-- Status: Settled as a definition. Where and how the paper uses them is open (`thesis_outline/revisions.md` Q2, Q6). Reported without position in the notebooks (B10).
+- Status: Settled as a definition. Where and how the paper uses them is open (revisions.md Q2, Q6). Reported without position in the notebooks (B10).
 - Decided by: user (2026-09-13)
 - Decision: under *some*, (a) mode(φ_S\*) − mode(ℓ₀) < 0, the delta analogue of the shift; (b)
   mode(φ_S\*) outside the cell of *all*, ζ < θ_L (Appendix A). The mode is the grid node where the
@@ -907,7 +917,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     - T6 (af971c4): Text cell 4 Parts C and D, Text cell 4b and Text cell 6 carry the criteria in
       prose, under C7's names and B10's stance.
     - Every number in this entry's *Evidence* and in the F4 and F5 findings above is therefore printed
-      by a cell, and the numbers Q2 and Q6 of `thesis_outline/revisions.md` quote are sourced (C6).
+      by a cell, and the numbers Q2 and Q6 of revisions.md quote are sourced (C6).
   - **2026-09-23, two measurements read off the executed notebooks for `thesis_outline` 4.4, 5.1
     and B11.** Both are printed; neither is new code.
     - *The five priors at Lambda = 512, from Code Cell 2b's mode block.* The mode position
@@ -936,7 +946,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
       and it is the n guard of `sections_3-6.md` 4.2 made concrete.
   - **2026-09-23: how the paper reads these two criteria is B11**, not this entry. B8 stays a
     definition.
-  - **2026-09-23, the mode is coordinate-dependent (agent, raised with the user; `agent/review_2026-09-23_proof_scope.md` PSF6, PSQ5).**
+  - **2026-09-23, the mode is coordinate-dependent (agent, raised with the user; the proof-scope review PSF6, PSQ5).**
     "The grid node where the field is largest" is the mode of q in ζ. On the delta-like row under
     *some* it maps to s = 0.94685, outside the cell of *all*; the mode of the same distribution as a
     density over s, which carries the Jacobian 1/s(1−s), is at s = 0.95257, inside it. The mode
@@ -949,7 +959,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### B13. The mode criteria are read over ζ, and the notebook says why
 - Status: Settled
-- Decided by: user (2026-09-23), on the evidence of `agent/review_2026-09-23_proof_scope.md` PSF9-PSF14
+- Decided by: user (2026-09-23), on the evidence of the proof-scope review PSF9-PSF14
 - Decision: the mode of B7/B8 stays the grid node where φ_S\* is largest, i.e. the mode of q over ζ,
   and Text cell 4 carries a paragraph, "Why the mode is read over ζ and not over s", giving the reason.
 - Theoretical reason: φ_S\* is a log-density against the quadrature measure of Eq. (2), uniform in
@@ -992,7 +1002,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### B16. §4.2's prior is varied once: a uniform prior over the five positions, as a control (block F.14)
 - Status: **Settled 2026-10-02.**
-- Decided by: the **user** (2026-10-02; `thesis_outline/revision 2.md` §§18.17–18.18, JP-3, R2-168), for
+- Decided by: the **user** (2026-10-02; revision 2 §§18.17–18.18, JP-3, R2-168), for
   running §4.2's comparison again under a uniform prior over the five positions, and for the block's
   three parts, proposed by the agent and approved by the user (R2-171): (a) R² at F.3's located fit under both priors, by class and
   image type, for the literal listener, the tempered control and the full network; (b) the fit located
@@ -1020,7 +1030,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### B17. Experiment 2 is read participant by participant from the authors' file (block F.15)
 - Status: **Settled 2026-10-04.**
-- Decided by: the **user** (2026-10-04; `thesis_outline/revision 2.md` §§19.4–19.6, R2-183 to R2-185):
+- Decided by: the **user** (2026-10-04; revision 2 §§19.4–19.6, R2-183 to R2-185):
   the per-participant data sought (Q153) and downloaded (Q155) to check option (a) of outline §5.3.2;
   the finding put into the paper (Q157); the specification N1 to N4 and OT1-5 to OT1-9 approved (Q159).
   The two readings of the participants who mark only the top image are left open (Q156).
@@ -1045,7 +1055,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   at least half their minimum items and on 95 to 100% of their relative items; without them it is
   rejected for no item, and the antonym sums at positions 1 to 4 are 0.98, 0.97, 0.95, 0.93 (shapes) and
   0.99, 0.97, 0.87, 0.77 (artefacts). §4.2.6's departure stands without them (+0.28, +0.88).
-- Findings added later: **2026-10-06, part (g)** (the user, `thesis_outline/revision 2.md` §22.9 Q198 and
+- Findings added later: **2026-10-06, part (g)** (the user, revision 2 §22.9 Q198 and
   §22.10, R2-217; class (b), reported statistics). The pairs of (e) are read cut by cut: if a minimum
   adjective's truth region were the complement of its maximum antonym's on the same images, a maximum cut
   at k would be a minimum cut at 7 - k. Per image set the block prints the total-variation distance
@@ -1060,7 +1070,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### B18. Degen et al.'s two elicited priors are read from the authors' repository when the cell runs (block F.16)
 - Status: **Settled 2026-10-06.**
-- Decided by: the **user** (2026-10-06; `thesis_outline/revision 2.md` §§22.15–22.17, R2-222 to R2-224):
+- Decided by: the **user** (2026-10-06; revision 2 §§22.15–22.17, R2-222 to R2-224):
   the comparison moved into the notebook (Q205, M3); the files read at run time, because the repository
   carries no licence (Q207).
 - Decision: block F.16 of Code Cell F reads `priors_gan_smoothed.csv` and `priors_fourstep_smoothed.csv`
@@ -1086,7 +1096,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### B19. The least n at which the mode position criterion is met is printed for every n on a range (block `atoms_threshold_report`)
 - Status: **Settled 2026-10-09**, with four choices of the agent that await the user's confirmation (below).
-- Decided by: agent, confirmed by user (2026-10-07, `thesis_outline/revision 2.md` §22.28, R2-234: the
+- Decided by: agent, confirmed by user (2026-10-07, revision 2 §22.28, R2-234: the
   table is to be reported in the paper; 2026-10-09, §22.54, R2-260: the block is to be written and the
   notebook run).
 - Decision: Code Cell A's block `atoms_threshold_report` runs every n from 2 to 40 at the settings
@@ -1372,7 +1382,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     "neither".)
 - Depends on it: every site of `agent/history.md` §8 §2; printed lines of Code Cells
   2, 2b and 4 and of E2, E2b; decisions B2, B8 keep their historical wording.
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.3–16.5, R2-68, R2-69; S4-T1).** "q criteria" became **mass criteria**:
+- **Finding, 2026-09-30 (revision 2 §16.3–16.5, R2-68, R2-69; S4-T1).** "q criteria" became **mass criteria**:
   the mass shift criterion, the mass position criterion and the mass conjunction. This holds in the
   outline, the notebook's markdown and comments, and, since 45fea0e, its printed labels. "Peak"
   became **mode**, or "global maximum" or "local maximum" where it is not the field's mode. No
@@ -1532,7 +1542,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### C12. The architecture's prior over the world scale is the "base world prior"; no bare "the prior"
 - Status: **Settled 2026-10-06.**
-- Decided by: the **user** (2026-10-06; `thesis_outline/revision 2.md` §§22.18–22.20, R2-225 to R2-227):
+- Decided by: the **user** (2026-10-06; revision 2 §§22.18–22.20, R2-225 to R2-227):
   "we want to align all references to the base world prior with the coined term 'base world prior'";
   "ell_0 is fine, but where possible change 'the prior' to ell_0 to avoid confusion with other priors.
   Make sure you verify which prior does each 'the prior' refer to, and avoid any such usage because it is
@@ -1558,7 +1568,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Decided by: user (2026-09-13)
 - A number computed off-notebook, or only by a script recorded in a change record, does not count
   as sourced. Supersedes the allowance of I8.
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.19, R2-96; the user).** Exception: a number computed from another source's
+- **Finding, 2026-09-30 (revision 2 §16.19, R2-96; the user).** Exception: a number computed from another source's
   data (Degen et al.'s repository, in §1.3) is not printed by the notebook. The prose cites the source,
   and a committed audit script computes the number (`agent/audits/2026-09-30-degen-priors/`). Recorded
   in `agent/agent.md` §3.3.
@@ -1765,7 +1775,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     with K = 801 in 30 to 32 of its 32 statuses per rung, although the all-region holds 26 nodes
     at n = 10 and 1 at n = 201; holding 21 nodes in it would need K = 39747 at n = 201, which is
     why the proposal is joint. The constants stay as this entry states them.
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.7, §16.13; R2-79, R2-88).** Z = 6 is not a safe constant for §4.1's
+- **Finding, 2026-09-30 (revision 2 §16.7, §16.13; R2-79, R2-88).** Z = 6 is not a safe constant for §4.1's
   global H1, which holds over its domain only at Z ≤ 6. At Z = 6 it needs K ≥ 201 for one cell. The
   mode moves through the utility field's re-projection on the wider grid. At Z = 7 that is the basis's
   re-orthonormalization; from Z = 8 the wider domain enters the projection as well. θ_u*'s growth plays
@@ -1969,7 +1979,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 ### I15. The progress report is generated from the outline and is never edited by hand
 - Status: **Settled 2026-10-09**, with choices of the agent that await the user's confirmation (below).
 - Decided by: agent, pending user confirmation (the instruction: 2026-10-09,
-  `thesis_outline/revision 2.md` §22.59, R2-264).
+  revision 2 §22.59, R2-264).
 - Decision: `agent/audits/2026-10-09-progress-report/outline_to_tex.py` reads
   `thesis_outline/integrated_outline.md`, applies seven deletion rules (each anchor must occur exactly
   once), converts the result to `thesis_outline/progress_report/integrated_outline.tex` and compiles
@@ -2059,7 +2069,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 
 ### O3. The outline pointer for the cost of realizability
 - Status: **Settled 2026-09-22** (user). The condition this was left open on is met: the settling-cost
-  argument now has a destination. `thesis_outline/revisions.md` §5 Item 2 specifies **§5.3
+  argument now has a destination. revisions.md §5 Item 2 specifies **§5.3
   (Realizability, halting, and the plausibility commitment)** with content — the cost that rises
   while the verdict stands still, what halts the flow, why θ\* stays the commitment, and A19's
   demotion with D12's unsettled locality violation.
@@ -2095,7 +2105,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Findings added later: 2026-09-13 (agent), the outline is now `thesis_outline/sections_3-6.md` and
   the section numbers above no longer apply. Neither current outline contains the settling-cost
   argument this pointer defers to: §5.1's complexity case concerns branching, not settling time. The
-  planned §5.3 of `thesis_outline/revisions.md` would supply the target. The pointer stays bare, and
+  planned §5.3 of revisions.md would supply the target. The pointer stays bare, and
   the term itself is O7.
 
 ### O5. Appendix B's sign sentence
@@ -2126,7 +2136,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   a contrast between exclusion sets", and sense 2 keeps "realizability". Opened 2026-09-13.
 - Decided by: not decided. Opened on the user's instruction (2026-09-13): "The terminology clash
   needs to be handled more carefully, so mark it as open decision." Raised while planning the outline
-  revision, `thesis_outline/revisions.md` §5 item 2.
+  revision, revisions.md §5 item 2.
 - The term carries three senses across the notebooks:
   1. **Exact realizability.** Appendix B: a θ at which both residuals vanish and F = 0, which is what
      identifies θ there ("it is realizability that identifies θ"; "what μ_u ≠ 0 buys is not
@@ -2154,7 +2164,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Needed to decide: the user's choice among (a)-(c), and the replacement term if (a) or (b).
 - Interim rule: the outline revision does not introduce "realizability" in a new sense. Its new §5.3
   names the cost sense descriptively until O7 is settled.
-- Depends on it: `thesis_outline/revisions.md` §5 item 2 and §3's §5.3 title; Text cell 4; Appendices
+- Depends on it: revisions.md §5 item 2 and §3's §5.3 title; Text cell 4; Appendices
   B and C; Code Cells 2 and B; E2 and E3; B7; O3.
 - Findings added later: 2026-09-13 (agent), elaborating the issue at the user's request.
   - **Senses 1 and 2 contradict each other, not only differ.** Appendix B argues that the model's
@@ -2197,7 +2207,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
     §1 uses it for the span, which §7 contrasts with the lattice) and "representable" (already used
     for s = 1 and in Appendix A, and the planned §5.4 argues about representation).
   - **O7 stays Open for sense 2**, which is now the only use of the word. R10 of
-    `thesis_outline/revisions.md` adds that every "realizable θ_u" is located by the evaluator,
+    revisions.md adds that every "realizable θ_u" is located by the evaluator,
     using θ\* or Part C's criterion, not by the simulated system.
 - Findings added later: 2026-09-13, **sense 2 settled by the user: the cost sense keeps
   "realizability" as it is; no change.** Code Cell 2, E2, E3, Text cell 4 Part D, B7 and O3 stay as
@@ -2209,7 +2219,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
 - Status: **Settled 2026-09-21**, in both halves: Λ by the user's S-9 and the narrowing below, the
   ensemble by decision **A18**. Raised 2026-09-14.
 - Decided by: not decided. Raised by the agent while re-examining `thesis_outline/sections_3-6.md`
-  §5.2 (`thesis_outline/revisions.md` Q7).
+  §5.2 (revisions.md Q7).
 - **The question.** A9 requires every configuration to carry its own θ\*, the maximizer of F̃ over an
   exposure ensemble. §5.2 evaluates predicates the notebooks do not contain (one threshold at an
   arbitrary cut), so two things are unfixed:
@@ -2594,7 +2604,7 @@ IDs: **A** architecture, **B** evaluation, **C** conventions, **I** implementati
   the model) are the two that reach back into this entry. **Both are now answered** (same record, §8): Λ is
   fitted for H1 and nowhere else, and *t* does not enter — the relative class is not modelled, so
   H2's open-scale half is stated and left untested (**O14**).
-- **Finding, 2026-09-30 (`thesis_outline/revision 2.md` §16.7–16.18; R2-78, R2-80 to R2-94).** H1 and H2 are renamed **Conjectures I and
+- **Finding, 2026-09-30 (revision 2 §16.7–16.18; R2-78, R2-80 to R2-94).** H1 and H2 are renamed **Conjectures I and
   II** in nb appdx. F and outline §4.2 (§5 under T5-4). They motivate the set-up and are not tested.
   - n is now swept with Λ (A23), so Conjecture I's variable varies across runs, though not within one.
   - The maximum class fixes neither n nor Λ from above.
@@ -2833,7 +2843,7 @@ same review found background §§2.2 and 2.4 and `appendix_E.ipynb` E.2 saying R
 did not impose locality; the tutorial (line 37) says their model fully satisfied it and Friston's
 (2005) did not. Corrected at all three sites.
 
-**CF1 resolved 2026-10-02** (the user, R2-150; `thesis_outline/revision 2.md` §17.69). Text cell 3 §7 now says
+**CF1 resolved 2026-10-02** (the user, R2-150; revision 2 §17.69). Text cell 3 §7 now says
 that Eqs. (25) and (29) "are stated for his single-node example (§2.5)". The same check of the
 notebook's citations corrected five other attributions (Friston's variance minimum, as Bogacz reports
 it; Gazdar's scalar implicature, the strong one; Katzir (2007), not a grammatical account; Grice, who
@@ -2879,7 +2889,7 @@ the matching pairing, and Text cell 3 wrote neither. Eqs. (21)–(22) wrote an o
 θ\* the ordinary symmetric part of H has least eigenvalue −0.7109 while H's is 1.0000. The equations
 now write the coordinate Hessian ∂²F/∂x², and §8 says the form equals the G-pairing of ∇²F and that
 H is positive definite in G.
-**Resolved 2026-09-23** (user approved the §8 restructure, `agent/review_2026-09-23_proof_scope.md` PS7): Text cell 3 §8 now states
+**Resolved 2026-09-23** (user approved the §8 restructure, the proof-scope review PS7): Text cell 3 §8 now states
 the metric G = diag(W, I_m) and defines H in it, and commitment 7 and §8.3 cite that H.
 
 **E2. The first line of Eq. (19) is not ∂F/∂φ_S.** Class (e); the code is right and the prose would
@@ -3193,14 +3203,14 @@ a number from it.
   and §4.1.2's guard is sourced at both ends. The audit keeps its class for everything the cells do
   not print, which is most of this entry: the mechanism blocks, the projection measurements, the
   32-configuration agreement count and the Appendix F brackets. Recorded as Z1-Z6 of
-  `thesis_outline/revisions.md` §13.
+  revisions.md §13.
 - **And the reopening corrected B12.** The counts printed at other half-widths show that the
   baseline-conditioned counts empty as fast as the conjunction does, which is the opposite of the
   Z robustness B12 first recorded as its reason. See B12's own correction; nothing in any section
   had relied on it.
 
 **E18. The quantities `peak_locality_report` adds (2026-09-23, PS11 of
-`agent/review_2026-09-23_proof_scope.md`).** Classed by the agent.
+the proof-scope review).** Classed by the agent.
 - **(b) reported statistics**, defined in Appendix A's closing paragraph: the number of strict
   local maxima of φ_S\* and of ℓ₀ under *some* (a run of equal values counting once, at its first
   node, which is the argmax's tie-break of I12), and the agreement of the two neighbour rules with
