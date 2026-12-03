@@ -1,6 +1,6 @@
 # What the short version abridges from Draft 2
 
-Sicong Gu, 3 December 2026
+Sicong Flora Gu, 3 December 2026
 
 The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of about 6,000 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
 

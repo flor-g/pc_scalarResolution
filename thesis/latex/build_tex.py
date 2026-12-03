@@ -1,7 +1,7 @@
 """Build thesis/latex/draft2.tex (and .pdf) from thesis/draft2.md with the figures.
 
     python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex, else tectonic
-    python build_tex.py --doc short --author "Sicong Gu"   # the same for short_version.md
+    python build_tex.py --doc short   # the same for short_version.md (author: Sicong Flora Gu)
     python build_tex.py --no-pdf   # writes draft2.tex only
 
 thesis/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
@@ -206,7 +206,7 @@ def main(argv=None):
     parser.add_argument("--engine", choices=("xelatex", "tectonic"), default=None,
                         help="TeX engine (default: xelatex if installed, else tectonic)")
     parser.add_argument("--date", default=None, help='date on the title page (default: today, e.g. "30 November 2026")')
-    parser.add_argument("--author", default=None, help="author line on the title page (omitted by default)")
+    parser.add_argument("--author", default="Sicong Flora Gu", help="author line on the title page")
     parser.add_argument("--doc", choices=tuple(DOCS), default="draft2", help="document to build (default: draft2)")
     parser.add_argument("--word-count", default=None, help="word count on the short version's title page")
     args = parser.parse_args(argv)
