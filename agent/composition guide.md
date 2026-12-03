@@ -7,7 +7,7 @@ written. **Section 2, Dissertation content organization** (Entries 7–10), gove
 belongs in the dissertation and how a section refers to content it does not elaborate. Entry
 numbers run on across the two sections, so a citation such as "Entry 3b" written before
 2026-09-27 keeps its meaning. *(Sectioned 2026-09-27 at the user's instruction; the record is
-`thesis_outline/revision 2.md` §2.)*
+`revision 2.md` §2, now in `agent/history.md` §26.)*
 
 ---
 
@@ -65,8 +65,8 @@ assumptions are counted, and the reader should not be left to discover that.
 Both directions are corrected the same way — by making the assumption ledger explicit — so
 when a claim's strength is in doubt, write out what it rests on before choosing the verb.
 
-**c. Status of a statement.** *(Added 2026-09-30, the user's rule; `thesis_outline/revision 2.md`
-§16, S4-9.)* For every statement about the model, make clear which of three kinds it is:
+**c. Status of a statement.** *(Added 2026-09-30, the user's rule; `revision 2.md`
+§16, S4-9, now in `agent/history.md` §26.)* For every statement about the model, make clear which of three kinds it is:
 
 1. **a commitment or stipulation**: what the construction is built on or chooses (forced or
    stipulated);
@@ -135,7 +135,7 @@ carrying the reader through the logical progression of the argument instead of l
 relation between the two halves to be inferred from their shape.
 
 **d. Flow between sentences and paragraphs.** *(Added 2026-10-30, the user's rule;
-recorded in `thesis_outline/render_paragraphs.md`, flow inspection after R4.)* Review the
+recorded in `render_paragraphs.md`, flow inspection after R4, now in `agent/history.md` §28.)* Review the
 argument in continuous prose, not only sentence by sentence. A paragraph should develop
 an identifiable claim or question, and its successor should make clear what is being
 carried forward, qualified, contrasted or left unresolved. Use that substantive relationship
@@ -256,7 +256,7 @@ design, the mention is brief and carries a pointer under Entry 9.
 **A background section is faithful to the literature it reports.** Any divergence of the
 proposal from that literature is dealt with in Section 3, not in the background, so a background
 section neither qualifies a source's claim on the proposal's behalf nor defends the proposal
-against it. *(The user's ruling, 2026-09-27; `thesis_outline/revision 2.md`, R2-1.)*
+against it. *(The user's ruling, 2026-09-27; `revision 2.md`, R2-1, now in `agent/history.md` §26.)*
 
 ---
 
@@ -286,7 +286,7 @@ B, Locality)*. *(Acronym changed from *nb appdx.* to *nbax*, 2026-11-30, the use
 
 ## 10. The notebook and the paper carry different information
 
-*(Added 2026-10-01, the user's rule; `thesis_outline/revision 2.md` §17.53, R2-134.)* **The notebook
+*(Added 2026-10-01, the user's rule; `revision 2.md` §17.53, R2-134, now in `agent/history.md` §26.)* **The notebook
 text carries different information than the paper.** The notebook focuses on implementation
 specifications and the mathematical details that the paper leaves out. **A conjecture is stated in
 the paper; in the notebook it is a pointer to the paper.**

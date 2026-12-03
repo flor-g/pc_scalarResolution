@@ -7,7 +7,12 @@ The closed working records of this project, in one file, ordered by when each wa
 verbatim, the decisions it rested on, a numbered task list, the verification, and numbered
 findings. All sixteen closed. They are consolidated here on 2026-09-23 and the directory is
 removed. Records opened since are written in `agent/` and folded in here as they close (§§17–22
-on 2026-09-24).
+on 2026-09-24). On 2026-12-03, at the user's instruction, the remaining process records were
+folded in as §§24–32: the outline records that lived in `thesis_outline/` (`revisions.md`,
+`revision 2.md`, `revision 3.md`, `render_paragraphs.md`) and the records still in `agent/`. Their
+numbers follow the order of folding, not of opening. For the larger records each section also keeps
+the rulings verbatim and a map of the original's headings, so that a citation such as "revision 2
+§16.19" or "revisions.md R18" still finds its place.
 
 **What was kept, and what was not.** Each record keeps its **findings** and task outcomes,
 because those carry numbered IDs that `agent/decisions.md` and `thesis_outline/revisions.md` cite
@@ -52,6 +57,15 @@ written to, and it still governs any new one.
 | 21 | [The central claim reframed by the three questions, and the terms kept apart](#r21) | 2026-09-24 | 2026-09-24 | 8 | C10, C11; B12 finding; revisions.md §20 |
 | 22 | [The introduction brought into line with C10 and C11](#r22) | 2026-09-24 | 2026-09-24 | 2 | C10 findings; revisions.md §20 |
 | 23 | [Round S4: Section 4, Appendix F's sweep, and the set-ups of §§4.1 and 4.2](#r23) | 2026-09-30 16:22 | 2026-09-30 | 11 | A23, B14, B15; findings on B1, C6, C7, A15, A18, I6, O13; revision 2 §16 |
+| 24 | [Revising the two earlier outlines: `revisions.md`](#r24) | 2026-09-13 21:16 | 2026-09-24 21:32 | 83 | R1–R28; Q1–Q8; BG1–BG13; outline side of PP, CR, Z, PS |
+| 25 | [The proof-scope and read-out review](#r25) | 2026-09-23 21:16 | 2026-09-24 13:53 | 13 | PS1–PS14 (PS10 not done); PSF1–PSF18; A21, D13, B13, C9 |
+| 26 | [Revision 2: reorganizing and revising the integrated outline](#r26) | 2026-09-27 18:59 | 2026-10-09 14:21 | 233 | R2-1–R2-264; rounds to EP |
+| 27 | [Revision 3: the relay does not make the update of θ_u local](#r27) | 2026-09-29 15:31 | 2026-09-29 20:54 | 12 | R3-1–R3-10; R3-T1–R3-T9 |
+| 28 | [Rendering the integrated outline into paragraphs: draft 1](#r28) | 2026-10-29 | 2026-11-01 22:03 | 7 | D1–D17; F1–F20; R0–R18 |
+| 29 | [Draft 2, its figures, and the rebuilt Xiang et al. item file](#r29) | 2026-11-30 | 2026-12-02 12:15 | 10 | F1–F5 |
+| 30 | [The prose sites of the rebuilt item file](#r30) | 2026-12-02 00:09 | 2026-12-02 00:26 | 2 | A1–A7, B |
+| 31 | [The colon review of draft 2](#r31) | 2026-12-02 00:55 | 2026-12-02 00:55 | 1 | Parts A–C |
+| 32 | [The 6,000-word short version: the plan](#r32) | 2026-12-02 13:00 | 2026-12-02 13:00 | 1 | the short version's plan |
 
 ---
 
@@ -5885,3 +5899,1340 @@ the Code Cell F sweep; the notebook renames; the outline's §3 terminology and �
   code change and needs a re-run.
 
 *Full original:* `git show ffbb0be:agent/S4_application.md`
+
+---
+
+<a id="r24" name="r24"></a>
+
+## 24. Revising the two earlier outlines: `revisions.md`
+
+*Was* `thesis_outline/revisions.md`
+
+**Opened** 2026-09-13 21:16 · **Closed** 2026-09-24 21:32 · 83 commits
+
+**Settled** rulings R1–R28; questions Q1–Q8; BG1–BG13; the outline side of PP1–PP8, CR1–CR5, Z1–Z6
+and PS1–PS11; tasks U0–U14 and T0–T13 through the records of §§13 and 12
+
+**Opened by**
+
+> the outline files in thesis_outline\ are stale in some contents since they were last updated
+> before the changes recorded in theta_u_learned_reach.md. Specifically, after the change, we have
+> found that the evaluation gives close form theta_u produces a posterior that satisfy both criteria
+> (verify this). We need to change the outline in accordance with this updated finding. However,
+> this updated finding does not undermine the motivation we provided for an added alternatives
+> level, since the motivation mainly comes from the complexity it saves. There are several other
+> added implications that should be discussed in the paper:
+>
+> 1. the two forms of read-out we provided in the codes and the theoretical assumptions that each
+> entails.
+> 2. the realizability issue and what it bears on our commitment to neural plausibility. Firstly, we
+> had earlier wanted to claim that a halting mechanism is supplied by the maximizer of F. Given the
+> realizability finding, this is not true any more. We would need a standalone halting mechanism if
+> we don't implement the proposed alternatives level.
+> 3. On a philosophical level, these points illustrate why attempts on algorithmic representation is
+> needed besides computational representation. Under a computational modeling, all the questions
+> raised above would be collapsed.
+>
+> based on these, would you propose what parts of the current outline files need to be changed?
+> Don't edit the outlines themselves yet.
+
+#### 1. What the record was
+
+The plan, and then the task record, for revising the two outlines that preceded
+`integrated_outline.md`: `sections_3-6.md` (Sections 3–6) and `background_sections.md` (the
+background). It listed what the model changes of September 2026 had made stale, where each change went
+site by site (§4 for Sections 3–6, §6 for the background), the new material (§5: the two read-outs;
+settling cost, halting and the plausibility commitment; what an algorithmic account makes posable), the
+user's rulings (§1) and questions (§7), and where each quoted number is printed (§8). Later work was
+added as blocks, numbered from §10 upwards and written newest first.
+
+#### 2. Its blocks
+
+- **§§1–9, the plan (2026-09-13 to 2026-09-22).** The sites of §4 and the items of §5 were worked
+  through by 2026-09-22, and the original marks each one's state; §5.2's prediction was closed by tasks
+  T0–T13 (record §12 here) and the Λ–ℓ₀ material by U0–U14 (record §13).
+- **§10, BG1–BG13 (2026-09-22).** Six items of §6 had never been applied, because the background's
+  drafting checklist audited a different list; all thirteen tasks were applied that day. The lesson,
+  carried into `agent/agent.md`: a checklist certifies the list it was written against and nothing
+  else.
+- **§11, PP1–PP8 (2026-09-23).** Two positions the paper takes, stated in the outline: the reporting of
+  both read-outs (decision A16's findings) and decision B11.
+- **§12, CR1–CR5 (2026-09-23).** The constructive claim led by the position criterion (decision B12);
+  CR1 made a cell print the baseline count the claim conditions on.
+- **§13, Z1–Z6 (2026-09-23).** The half-width printed by each cell for its own statistic; the second
+  ruling of E17 superseded on the entry.
+- **§14, PS1–PS11 (2026-09-23).** The outline side of the proof-scope review, record §25 here.
+- **§§15–20 (2026-09-24).** The node count (NK), the outline's reorganization (OR), complexity (CX,
+  CX7), the external review of cost (RV) and the central claim (CC): records §§17–22 here.
+
+The record closed on 2026-09-24. From 2026-09-27 the outline maintained was `integrated_outline.md`,
+revised under `revision 2.md` (§26 here); the two older outlines are kept as reference only.
+
+#### 3. The rulings, verbatim
+
+| ID | Decision | Decided by |
+|---|---|---|
+| R1 | The word budget for §§3–6 rises from 2,400 to 3,000 (§3 below). | user (2026-09-13) |
+| R2 | The motivation for the alternatives level is the complexity it saves. That motivation does not depend on the criterion failing, so the level stays. | user (2026-09-13) |
+| R3 | The paper discusses the two read-outs, the settling cost and halting, and why an algorithmic account is needed. | user (2026-09-13) |
+| R4 | The link between q's normalization and §5.1's binarity argument is stated (§5, item 1). | user (2026-09-13) |
+| R5 | Where the computational level cannot express a question, the text says the question is **not posable** there. It does not say the question "collapses". | user (2026-09-13) |
+| R6 | The three uses of "realizability" are an open decision, `agent/decisions.md` **O7**. Until O7 is settled, the outline does not introduce the term in a new sense. | user (2026-09-13) |
+| R7 | **Q1.** The Cremers parallel is kept, and moves into the discussion of the q read-out. It is stated about q against q_lit, where the tempering lives, and not about the utility level. It no longer serves §5.1 as corroboration. | user (2026-09-13) |
+| R8 | **Q3.** The background states only its own length and assumes no combined word count. **Applied** to `background_sections.md` lines 13–14, 2026-09-13. | user (2026-09-13) |
+| R9 | **Q4.** The halting claim concerned the **slow** maximizer: θ\* of F̃, in closed form (Eq. B2). The model commits to a learned θ_u; a fixed θ_u appears only as a stated control (A9, B4), and the outline's wording follows that. | user (2026-09-13) |
+| R10 | **Q5.** θ\* stays the commitment, and A9 is unchanged. The paper explains why at an appropriate place, recommended §5.3 (item 2). The model predicts θ\* as the halting value, but the simulation exposes a cost problem, and no self-contained halting mechanism for the simulation has been determined. Every "realizable" θ_u is defined ad hoc, given the closed-form θ\*. A simulated system should be assumed agnostic to that value, so an ad hoc θ_u cannot yet be adopted as the commitment. | user (2026-09-13) |
+| R11 | **O7.** The cost sense keeps "realizability" unchanged. Senses 1 and 3 were renamed ("exact solvability"; "collapses a contrast between exclusion sets"). | user (2026-09-13) |
+| R12 | **The delta read-out's two criteria** (`agent/decisions.md` B8), under *some*: (a) mode(φ_S\*) − mode(ℓ₀) < 0, the delta analogue of the shift; (b) mode(φ_S\*) outside the cell of *all*. They mirror Part C's two conditions, and satisfying one need not mean satisfying the other. | user (2026-09-13) |
+| R13 | **The V shape is discussed in the paper** (Q2). | user (2026-09-13) |
+| R14 | **Q2, option (a).** §4.5 reports the V under both read-outs as a result: the shared right arm, the left arm that exists only under q, and the 20 cells where the conjunctions part. §5.1 does not use the V, and its lines 329–338 go. **No evidence for a missing level is derived from the V.** Budget: §4.5 240, §5.1 350, §4.3 70. The code edits that let the prose quote these numbers are open tasks in `agent/history.md` §6. | user (2026-09-13) |
+| R15 | **Q6, option (i).** The Cremers parallel stays with q, and item 1's sentence is corrected. Under q the positive shift is the tempering. Under the delta read-out the mode's upward movement is the utility level's, and is not a probability of *all*. **Why a similar movement emerges under the delta read-out is to be investigated** (open task in the same record). | user (2026-09-13) |
+| R16 | **Q7.** §5.2 states H1 (expressions with unstable atomicity carry weaker lexical strength) and H2 (open-scale adjectives behave like *some*; complete-scale adjectives like endpoint(s) + *some*), then reports where the model's prediction matches Xiang et al.'s data and where it does not, **making no claim about the nature of the mismatch**. Every number it quotes is printed by a new Appendix F and Code Cell F in `main.ipynb`. Tasks and blocking decisions: `agent/history.md` §12 §§7–10. | user (2026-09-17) |
+| R17 | **S-2 and S-7.** §5.2 models the two **absolute** classes only. The relative class is not modelled, so no context cut *t* enters and Appendix A is untouched; H2 is stated in full and its open-scale half is left untested. The κ parity paragraph stays in §5.2, restated at n = 4, where it states the symmetry the user's instinct doubts. That instinct — that the two endpoints are not symmetric, the **0** boundary being the lexical level's θ_L and the **1** boundary an alternatives level's θ_A — is stated once, as an instinct, with no promise and no claim that it accounts for the mismatch (`agent/decisions.md` **O14**). | user (2026-09-17) |
+| R18 | **The Λ–ℓ₀ counterforce is stated as a commitment.** Under a strong Λ the q shift criterion is met under more priors, and the mechanism is that Λ and ℓ₀ counteract each other. The reader is told that this is a **choice not forced by construction**: ℓ₀ could have been placed at g_S, which would not have let the two counteract as directly. The reasons given are (a) putting ℓ₀ at g_S is messy node-wise and leaves the architecture less clean, and (b) it is intuitive to hypothesize that the world prior and lexical strength have counteractive dynamics. §§3–4 also say whether the commitment has a parallel in RSA. `agent/decisions.md` **A3** is confirmed, not reopened. Tasks U0–U14 and the blocking decisions P-1 to P-7: `agent/history.md` §13. | user (2026-09-17) |
+| R19 | **The RSA projection parallel is stated, with an explicit warning.** The paper says that the utility level reads a **linear projection of the same log quantity** S₁ reads, log L₀(s|u). The background **foreshadows** the similarity. Both places warn the reader explicitly that, mathematically, **a projection does not imply an equivalence**, and that forgetting the difference is dangerous. The warning has an exact form: BᵀW1 = 0, so the coupling is rank 2 and blind to the constant direction — the one the normalizer lives in (G10 of the record). The coupling is constant-invariant; **the model is not** (§9.1, no flat direction). | user (2026-09-17) |
+| R24 | **Both of this phase's ensemble stipulations are stated and labelled** (`agent/decisions.md` **O2** for the weights, **A18** for the membership). *Weights*: $p(y)$ is uniform, which is the same move as fixing every σ at 1 — a quantity the phase does not model set to the value that treats every utterance alike, and which makes the ensemble vanish from Eq. (B2). The paper does not measure how far a non-uniform $p(y)$ would move θ\*; it claims only that it would, which is what makes §5.6's exposure prediction a prediction **about departures from a stipulated uniform**. One asymmetry is stated rather than smoothed: σ is a variable with a default, so a precision-bearing phase changes defaults, whereas $p(y)$ is not a variable at all but implicit in the batched sum, so a frequency-bearing phase adds a weight vector — and Appendix B's per-presentation check is the one place that would feel it. *Membership*: the inventory holds at least $\{\chi,\ker\chi\}$ for any entry; an antonym is never needed to define one, ker is an involution where antonymy is not, and the pair is present whether or not a word lexicalizes the second member (ker E_all = {1}, the O corner). Membership follows from exposure **somewhere**, not from exposure in a given experiment, and the converse does not hold. Sites: Appendix B, Appendix D §2, Text cell 3's preamble items 3 and 6, §5.1's cascade, §5.5 Limits, §5.6 Predictions, and a wording constraint on §5.2 carried by `scale_classes_hypothesis.md` T10. Markdown only — no coupling fires and no cell is re-executed. | user (2026-09-21), applied 2026-09-22 |
+| R25 | **§4.2 gains a second guard: the evaluation's verdicts are relative to n** (`agent/decisions.md` **O1**, **O10**; S-8, tasks T14–T16 of `scale_classes_hypothesis.md`). θ_L = log(2n − 1) fixes the cell of *all*, and n = 10 is a stipulation, not a measurement. Code Cell A's `granularity_report` now prints all four criteria at every (n, Λ, ℓ_0) — 80 rows over n ∈ {2,3,4,5,10,15,20,50,100,201}, Λ ∈ {8, 512} and all four `BASE_WORLD_PRIORS` — and the q shift criterion changes status somewhere on the sweep in every one of the eight (Λ, ℓ_0) blocks, while **where** it changes depends on Λ: **granularity and lexical strength are not separable** in what §4 reports. Two cautions the prose must carry, neither visible in a status column: a ladder **brackets** a change rather than locating it, and a status change may be the sign flip of a quantity already decayed to −7.593e-07 (N(0,1) at Λ = 8) as against −9.546e-02 (*skewed high* at Λ = 512) — not findings of equal weight. Sites: §4.2 (about 90 words, 170 → 260, total → 3,610), a clause in §5.2's *Calibrate the claim* bullet, Appendix A's markdown cell, and Code Cell A. **Not claimed:** anything about what should fix n; O1's two parts stand. | user (2026-09-21, "that cost … worth reporting… they need to be mentioned in the paper"; scope set at S-8), applied 2026-09-22 |
+| R26 | **§5.2 is rewritten against Code Cell F, and Appendix F is added** (`agent/decisions.md` **A20**, **O13**, **O14**; S-1 to S-9, tasks T0–T13 of `scale_classes_hypothesis.md`). Two new cells in `main.ipynb` (22, 23; cell count 23 → 25), one new data file (`data/xiang_2022/`, the only file either notebook reads), and §5.2 at 400 → **550 words** (total → 3,760). §5.2 states H1 and H2 as hypotheses and adopts neither, reports match and mismatch, and **says nothing about what any mismatch is due to** (R16). Λ is fitted per class — here and nowhere else in the dissertation, because H1 is a claim about Λ — and the ladder is reported as a **bracket**, not a location (R25's lesson, applied again). The relative class is **not modelled**, so H2's open-scale half is stated and left untested, and the instinct about separating θ_L from θ_A closes the section with no promise attached (O14; site confirmed by the user, 2026-09-22). **Two corrections carried:** the source audit had scored the model against 10 rows of an item with no Experiment 3 data, which moves the maximum class's R² 0.953 → **0.993** and the minimum class's 0.401 → **0.434** (`agent/decisions.md` E16); and F12's backwards prior-manipulation sentence is fixed here and in background §1.7. Sites: §5.2, the scope-tier row, the word table, background §1.7, the References of both the notebook and the outline (Kennedy 2007; Xiang et al. 2022, the Leffel et al. manuscript dropped at T5). | user (2026-09-17, "state both H1 and H2… refrain from making any claims on the nature of this mismatch"; S-1 to S-9), applied 2026-09-22 |
+| R27 | **The dissertation takes no position on H1, and says why** (`agent/decisions.md` **O13**; probes in `agent/audits/2026-09-22-o13-options/`). Two things prompted it. §5.2 said the finite-versus-unbounded Λ contrast "is H1's content", which credits the hypothesis with more than the maximum class can carry: that class's R² stays between 0.989 and 0.993 for **every** cut from ζ = −1.0 to +4.0, and its literal, tempered and settled beliefs agree to three decimals, so it fixes a lower bound on Λ and **does not** establish that its threshold is endpoint-anchored. And the agent proposed rejecting H1 outright, on the ground that one shared Λ costs 0.001 of R². **The user refused the rejection**, and the reason is now stated in the paper rather than left to inference: the comparison runs at a **single n**, so the quantity H1 is about does not vary across the classes compared; and it runs under architectural commitments — one θ_L fixing both endpoints, no alternatives level — that §5.1 and §5.2's own instinct put in doubt, so a match or mismatch obtained under them is evidence about **this phase**. H1 is posed for what it would mean for how the model develops, and is left open on purpose. Sites: §5.2 gains a *Why no position is taken* bullet and its *Calibrate the claim* bullet now guards **both** directions; the max-class sentence is softened; §5.6's prediction bullet, §6 item 4, the scope-tier row and Appendix F's opening all carry the reservation. §5.2 550 → **650**, §6 165 → **185**, total → **3,880**. | user (2026-09-22, "it is a bit rash to commit to a position that rejects H1 completely at this phase") |
+| R28 | **A mechanism reaches §5.2, and one hedged causal statement with it** (`agent/decisions.md` **O13**, **A5**; probes in `agent/audits/2026-09-22-theta-u-sign/`, printed by Appendix F block **F.9** and Eq. **(F3)**). The user relaxed R16's bar: *"The R16 bar on section 5.2 is a soft one, so we might consider promoting a mechanism claim to be included by section 5.2 if it is sufficently plausible."* **What is promoted.** (i) Eq. (F3): because the ensemble is $\{\chi,\ker\chi\}$, $\sum_y c_y = 2B^{\mathsf T}W\ell_0$ exactly (7.4e-13), so **$\theta_u^\ast$'s sign is fixed by the prior alone**, independent of $\Lambda$ and of the entry uttered; and the sign does not reach the belief, the settled field sitting within 4.9e-03 of Eq. (24)'s two-sided limit. (ii) Eq. (24)'s doubling displaces the read-out **+1.12** under shapes and **+1.39** under artifacts against data displacements of **+0.16** and **+1.06**, and §5.2 now says **"we think"** that near-constant displacement is the cause of the minimum class's misfit — the one causal statement the section makes, framed as a belief about **this phase**, since the class concerned is the one whose threshold O14 would reassign to $\theta_A$. §§5.1, 5.6 and 6 may not restate it as established. **What this corrects:** the agent had reported a $\theta_u^\ast$ sign flip between image conditions (−871 against +1605) and offered it as the mechanism; those were means of a sign-varying, ray-divergent quantity, and by median both conditions are negative (−720.9, −769.8). **B10/C7 is untouched** — the cell prints the quantities, Appendix F §6 describes them, and no notebook text says what the mismatch is due to. §5.2 650 → **800**, total → **4,030**; Appendix F gains §6 and Eq. (F3), cell count unchanged. | user (2026-09-22), applied the same day |
+| R23 | **A footnote to §5.3 states the hypothesis that a case's representative tolerance scales with that case's Λ**, and the notebook demonstrates at two named ad hoc values, 1e-1 at Λ = 8 and 1 at Λ = 512. **The footnote states the claim qualitatively and cites the audit for numbers** (`agent/audits/2026-09-21-tolerance-halting/lambda_and_tolerance.py`), because nothing in the notebooks prints a *matched* comparison — the Λ = 8 table reports updates at 1e-1 and the Λ = 512 table at 1, which is the keying itself. What the audit shows, matched by prior: at a fixed tolerance of 1 **every** prior takes three times as many updates at Λ = 512 as at Λ = 8, and at 1e-2 the rows that are not slow-started take eleven to seventeen times as many. The sharper form, and the one the footnote should lead with: **at Λ = 512 the flow halts at between 3.5% and 5% of θ\* under every prior and across a tenfold change of tolerance, while at Λ = 8 the same tolerances land anywhere from 0% to 30%** — so at large Λ the tolerance barely moves where the flow lands. The footnote is careful on four points. (i) It is a **hypothesis, not a fit**: two demonstration values are named, nothing is interpolated, no functional form is claimed, and the notebook raises on an unlisted Λ rather than guessing. (ii) It is **not** the relative tolerance |Δθ| < tol·|θ| that A19 rejects as a guard — Λ is a standing property of the configuration, fixed before the flow starts, whereas |θ| is where the trajectory has got to. (iii) It does **not** rest on any claim that integration cost is super-linear in Λ; that claim was the agent's error and is withdrawn (H9). (iv) It does **not** rest on the comparison the first draft gave — "the same 1e-1 halts the Λ = 8 flow after 15 updates and the Λ = 512 flow only after 61 to 173" — which set the gaussian prior at Λ = 8 against three *different* priors at Λ = 512. Matched by prior, two of the five go **down** at 1e-1, because prior-specific slow starts (H5) dominate at that tolerance. **Corrected 2026-09-22.** | user (2026-09-21), evidence corrected 2026-09-22 |
+| R22 | **The paper OFFERS halting by tolerance as a direction, not a commitment** (`agent/decisions.md` **A19**, demoted 2026-09-22; **D12**). The flow halts when its own update falls below a tolerance; θ\* stays the commitment (R10 unchanged); the tolerance is **ad hoc**, so no reported result depends on it. **The paper admits an unsettled locality violation and presents the hypothesis as a direction that could resolve the halting problem**: the *fast* loop's tolerance is keyed to λ_max(H), a global spectral quantity, which is a problem of the same kind as D4 and is not licensed by it, since D4 is itself an instance only under restriction. The *slow* rule |Δθ_u| < tol carries no such debt — it reads only the magnitude of the update the plasticity rule already forms — and the paper says which of the two is clean rather than treating them alike. The halting problem itself is **not** written off as an artefact of batching: it is real for the organism as well as the simulation (user, 2026-09-22), and Bogacz's own remark that parameters never converge is context in D12, not a dissolution. Beyond that, and the paper declines both to claim that an organism needs a tolerance for a computer's reason and to stipulate a value representative of the brain. What it argues is that a representative tolerance is almost certainly greater than 1e-9, so a real system halts earlier than the asymptote. §5.3 rests on the measured agreement (H2–H4 of `agent/history.md` §16): the verdicts at a halted θ_u are the verdicts at θ\*, at about **1e-3** of the cost. **Corrected 2026-09-21**: this row first said 1e-4, which overstates it by an order of magnitude — the separation 4λ goes 9.3e6 at θ\* to 1.19e4 at the halt, and the step count 4.48e8 to 5.74e5, both ratios near 1/780. | user (2026-09-21) |
+| R21 | **RSA's speaker-optimality parameter is written α_rsa throughout the dissertation** (Q8). The bare α stays the concentration of the prior Beta(α,1), as `main.ipynb` and `sections_3-6.md` §§4.5 and 5.2 write it, so Eq. (41)'s Λ_crit ≈ α log 2n is unambiguous where §1.3 cites it. Applied to `background_sections.md` §1.2 (the S₁ equation and its gloss) and §1.3; the notebooks never use α in the RSA sense, so none of them changes. | user (2026-09-21) |
+| R20 | **Every verdict is reworked on the Λ = 512 data.** The conjunction holds under three of five priors, not none and not one, and the q position criterion under all five, so no prior meets the shift criterion alone. Sites V1–V13 and the three choices this opens (P-8 to P-10) are in the record §§9–10. §4.5's opposing floors are untouched and are where the trade-off claim is now sourced. The notebooks are **not** verdict sites (B10/C7). | user (2026-09-17) |
+
+#### 4. Section map of the original
+
+Citations of the form "revisions.md §N" or "revisions.md Q7" resolve through this map and the full
+original.
+
+- l. 13: 0. Instructions (the user's, verbatim, 2026-09-13)
+- l. 81: 1. Decisions this plan rests on
+- l. 119: 2. The finding, checked
+- l. 165: 3. Word allocation at 3,000, raised to 3,200 on 2026-09-17 (S-6), then to 3,450 the same day (P-3), then to 3,520 on 2026-09-22 (§5.5, for A19), then to 3,610 the same day (§4.2, for S-8/T15's n guard), then to 3,760 the same day (§5.2, for T10), then to 3,880 the same day (§5.2 and §6, for R27), then to 4,030 the same day (§5.2, for R28), then to 4,100 (§4.4, for item 1's delta read-out results once §3.6 existed)
+- l. 218: 4. `sections_3-6.md`, site by site
+  - l. 220: Header and central claim
+  - l. 251: Scope tiers (lines 41–77)
+  - l. 274: Word allocation table (lines 81–103)
+  - l. 287: §3.2 (lines 124–141) and §3.3's g_S bullet (lines 155–165): new, 2026-09-17 (R18)
+  - l. 315: §3.4 (lines 166–196) — **APPLIED 2026-09-22 at BG13**
+  - l. 335: §3.5 (lines 197–213)
+  - l. 344: §3.6 Two read-outs (new, about 100 words)
+  - l. 349: §4.1 (lines 218–232)
+  - l. 364: §4.2 (lines 234–253)
+  - l. 384: §4.3 (lines 254–263)
+  - l. 391: §4.4 (lines 265–297): rewrite
+  - l. 436: §4.5 (lines 298–317)
+  - l. 471: §4.6 What the verdict needs, against what θ\* costs — **WRITTEN 2026-09-22** (about 100 words)
+  - l. 512: §5.1 (lines 322–435)
+  - l. 539: §5.2: **CLOSED 2026-09-22 by T0–T13** (re-examined 2026-09-14, rewritten at T10)
+  - l. 753: §5.3 and §5.4 (new)
+  - l. 757: §5.5 Limits (was §5.3, lines 478–489)
+  - l. 767: §5.6 Predictions (was §5.4, lines 490–500)
+  - l. 774: §6 Conclusion (lines 503–518)
+  - l. 805: Open items (lines 539–569)
+- l. 818: 5. The new material
+  - l. 820: Item 1. The two read-outs — **CLOSED 2026-09-22.** §3.6 written, results applied in §4.4, link written in §5.1
+  - l. 941: Item 2. Settling cost, halting, and the plausibility commitment — **WRITTEN 2026-09-22** (§5.3, about 170 words)
+  - l. 1062: Item 3. What an algorithmic account makes posable — **WRITTEN 2026-09-22** (§5.4, about 120 words)
+- l. 1105: 6. `background_sections.md`
+- l. 1195: 7. Questions for the user
+  - l. 1199: Q2. The "shape of absence" argument, the delta criteria, and the V (resolved, R14)
+  - l. 1309: Q6. Does R7's supporting sentence survive the delta criteria? (resolved, R15; investigation closed 2026-09-15)
+  - l. 1359: Q5. How a halting mechanism stands with A9 (resolved, R10)
+  - l. 1364: O7. The three senses of "realizability" (settled, in `agent/decisions.md`)
+  - l. 1371: Q7. How to rebuild §5.2's prediction — **CLOSED 2026-09-22** (answered by the user 2026-09-17 as R16; implemented by T0–T13)
+  - l. 1418: Q8. α names two quantities (settled by the user 2026-09-21 → R21)
+- l. 1429: 8. Where the numbers are printed
+- l. 1456: 9. Other stale pointers found
+- l. 1466: 10. BG1–BG13: the background to a draftable state (2026-09-22)
+  - l. 1483: Tier 1 — §6's unapplied items — **ALL SIX APPLIED 2026-09-22**
+  - l. 1514: BG7 — the word table, under the user's ruling — **APPLIED 2026-09-22**
+  - l. 1557: Tier 2 — bookkeeping — **BG8–BG12 APPLIED 2026-09-22**
+- l. 1624: 20. CC: the central claim reframed by the three questions (2026-09-24)
+- l. 1657: 19. RV: cost, attribution and scope, after an external review (2026-09-24)
+- l. 1691: 18. CX7: cost in the dynamics, a new §5.4 (2026-09-24)
+- l. 1715: 17. CX: the computational complexity of the simulation (2026-09-24)
+- l. 1739: 16. OR: the outline reorganized (2026-09-24)
+  - l. 1750: Moved from sections_3-6.md, word allocation: the raise chain and its reconciliation note
+  - l. 1770: Moved from sections_3-6.md, word allocation: "What this table does not do"
+  - l. 1782: Moved from sections_3-6.md: Open items (all four closed)
+- l. 1784: Open items
+  - l. 1819: Moved from sections_3-6.md: "Sources for §5.2"
+- l. 1821: Sources for §5.2
+  - l. 1836: Moved from background_sections.md: header revision note
+  - l. 1846: Moved from background_sections.md: the target length's raise history
+  - l. 1856: Moved from background_sections.md: the drafting checklist (all thirteen ticked)
+  - l. 1910: Moved from background_sections.md: the reference list's verification log
+  - l. 1939: The section numbers of `sections_3-6.md`, before and after OR9
+  - l. 1955: Moved from sections_3-6.md, the word table as it stood before OR9 (its Function column held the raise history)
+- l. 1986: 15. NK1–NK10: the node count, printed and discussed (2026-09-24)
+- l. 2023: 14. PS1–PS11: the proof-scope review, as it bears on the outlines (2026-09-23)
+- l. 2067: 13. Z1–Z6: the half-width, printed (2026-09-23)
+- l. 2126: 12. CR1–CR5: the constructive claim, led by the position criterion (2026-09-23)
+- l. 2165: 11. PP1–PP8: two positions the outline did not yet state (2026-09-23)
+
+*Full original:* `git show 96d3150:thesis_outline/revisions.md`
+
+---
+
+<a id="r25" name="r25"></a>
+
+## 25. The proof-scope and read-out review
+
+*Was* `agent/review_2026-09-23_proof_scope.md`
+
+**Opened** 2026-09-23 21:16 · **Closed** 2026-09-24 13:53 · 13 commits
+
+**Settled** PS1–PS9, PS11–PS14; PSQ1–PSQ6; findings PSF1–PSF18; decisions A21, D13, B13, C9 and
+findings under A7, A11, A16
+
+**Opened by**
+
+> Here is another agent's feedback that we should address:
+
+The feedback made eight points, P1–P8, which treat the Z-dependence and the exposure ensemble as closed:
+three objects conflated (the conditional posterior over field configurations, Bogacz's delta, the
+read-out q over the world coordinate); the "two numbers against a whole field" argument; m = 2 called
+forced; the scope of the concavity and monotonicity proofs; Appendix E's subsystem; the read-out the
+mode criteria need; Appendix B's μ_u = 0 case and "no learning rate"; and the claim of no semantic stage.
+
+#### 1. Outcome
+
+Every point was confirmed against the files (PSF1–PSF8) and applied under the user's rulings:
+
+- **PS1–PS4.** Appendix B's μ_u = 0 and orthogonal cases; the learning rate stated as τ_φ/τ_θ;
+  Appendix C's "spanning" defined (the word kept, confirmed 2026-09-24); Appendix E's subsystem and
+  its scope.
+- **PS5–PS7.** The delta stated as Bogacz's further simplification, not a consequence of Gaussianity,
+  with the sign bridge to the maximized F; m = 2 recast as a design choice for independent tilt and
+  width, necessary only within a definite-parity basis (§3.5 retitled); Text cell 3 §§8.2–8.3 split
+  into four results, closing E1 and E2.
+- **PS8 (PSQ5).** The mode position criterion depends on the coordinate (PSF6, PSF9). The user ruled
+  that the mode is read over ζ and that the notebook says why (decision B13; MacKay, 1998, read in
+  full); whether a read-out falls under locality was posed as an open question in the outline's
+  §5.5, with the unimodality and neighbour-rule evidence (PSF16–PSF18).
+- **PS9.** The no-semantic-stage claim narrowed to joint inference given the clamped lexical input.
+- **PS11.** `peak_locality_report` in Code Cell A prints the counts of PSF17 and PSF18 (767
+  configurations under *some*; checkpoint e403106).
+- **PS12–PS14 (2026-09-24).** Why the situation level carries a field over ζ, in Text cell 3 §1
+  (decision A21, D13 in the divergence register); the design strategy relative to Bogacz's
+  construction opens the outline's §3 (decision C9).
+
+**Not done:** PS10, optional, a full-network spectrum with the relay. The relay it concerned was
+retired on 2026-09-29 (§27, R3-2).
+
+#### 2. Findings, by label
+
+- **PSF1.** (P1) Confirmed: Bogacz adopts the delta for simplicity, not as a consequence of Gaussianity, and calls F the negative free energy.
+- **PSF2.** (P2) Confirmed: x has K + m = 103 components, which contradicts the third reason of A16's finding of 2026-09-23.
+- **PSF3.** (P3) Confirmed: one mixed-parity column separates the three entries; m = 2 is chosen for tilt and width, not forced.
+- **PSF4.** (P4) Confirmed: the metric half was on record as E1 and E2; the monotonicity claim silently uses the error units' zero start.
+- **PSF5.** (P5) Confirmed: Eq. (E5) holds φ_S; the full linear network with the relay is stable.
+- **PSF6.** (P6) Confirmed: on the delta-like row the mode lies outside *all* read in ζ (s = 0.94685) and inside it read as a density over s (s = 0.95257), so mode position depends on the coordinate.
+- **PSF7.** (P7) Confirmed: at ⟨μ_u, Σc_y⟩ = 0 the one finite root is θ = 0, a maximum or a minimum by a stated inequality; at μ_u = 0 it is a minimum.
+- **PSF8.** (P8) Confirmed: background §2.6's claim about staging.
+- **PSF9.** The coordinate dependence is not confined to the delta-like row: it changes criteria in 20 to 54 of the plane's 121 cells and in 5 of Part D's 9 rows.
+- **PSF10.** In s the baselines sit on the grid's edge, so the s-read shift criterion compares against an endpoint the open scale excludes; in ζ every Beta(α, β) has an interior mode, at log(α/β).
+- **PSF11.** What fixes ζ in the model: φ_S is a log-density against the quadrature measure in ζ, so the most active unit is the ζ mode.
+- **PSF12.** The argmax is an operation across nodes, as q's normalizer is.
+- **PSF13.** The s-read baselines are exactly the grid's edge nodes and move with Z; only the Gaussian prior keeps an interior s mode.
+- **PSF14.** MacKay (1998): MAP and Laplace approximations are basis-dependent, and the softmax basis, logit for two outcomes, suits probabilities; later confirmed in the full text.
+- **PSF15.** Bogacz's tutorial has no read-out stage and no discussion of one; its normalization argument is q's cost, and it names a basal-ganglia circuit for discrete normalization.
+- **PSF16.** Under *some*, φ_S* has exactly one strict local maximum in all of Part D's rows and the plane's cells.
+- **PSF17.** Under *some*, in 265 configurations, φ_S* and ℓ₀ are unimodal and the neighbour rule agrees with the argmax on both mode criteria.
+- **PSF18.** Unimodality under *some* fails where prior and utility peak inside the excluded region: Beta(1, 64) and Beta(1, 256) at Λ = 8.
+
+*Full original:* `git show 7c3d759:agent/review_2026-09-23_proof_scope.md`
+
+---
+
+<a id="r26" name="r26"></a>
+
+## 26. Revision 2: reorganizing and revising the integrated outline
+
+*Was* `thesis_outline/revision 2.md`
+
+**Opened** 2026-09-27 18:59 · **Closed** 2026-10-09 14:21 · 233 commits
+
+**Settled** rulings R2-1–R2-264; questions Q1–Q253 as answered in the record; the rounds of the table
+below
+
+**Opened by**
+
+> I have reviewed the integrated outline and there some major organization issues to be resolved
+> before we can start drafting.
+>
+> To start the outline revision process, first create a procedure documentation md named
+> "revision 2.md". For now, any revision should be specified here and should not reach the
+> integrated outline yet. Then name the existing content in composition guide.md section 1:
+> 'general'; then add a new section, section 2: 'dissertation content organization'.
+> Let's start with the two background sections first.
+>
+> { The following is an overview list of things that should be relocated or added:
+>
+> Introduction section:
+> The introduction (currently named "opening" should start with the current opening and then
+> followed by contents that are currently under "Dissertation thesis and structure". Add this rule
+> to composition guide: ''an introduction always explicitly states the thesis'. The introduction
+> section should be numbered section 0. In addition to the above, one point about Marr's three
+> levels should be called to the reader's attention: we cannot comfortably take for granted that it
+> is in the first place possible that a computational goal can be well-defined while agnostic of
+> the algorithm it takes, or that an algorithmic goal can be well-defined while agnostic of the
+> implementation it takes. Hence, the Marr's level is at best a conjecture that attempts to work
+> around the current bound of observability. Since we are short of a better alternative, we adopt
+> this three-level distinction.  Section 1:
+> In section 1.4, define what property does 'grammatical' refer to per the Chierchia, Fox & Spector
+> paper. Then add this discussion: grammatical accounts claim themselves to be a priori or
+> prior-independent, but what identifies 'coherence' and 'add information' if the process avoids
+> reference to a prior?
+>
+> In section 1.5, be explicit on the tension between the grammatical account and standard RSA.
+>
+> In section 6, we want to pose the following questions (and any major proposals regarding them in
+> literature if any): Suppose scalar resolution involves an alternatives set, then (a) does this
+> alternative set has a maximum and minimum cardinality of this set; (b) does this set include all
+> entries in the lexicon that belong to the given scale?; (c) if not, by what process does this set
+> select its members?; (b) given that it takes effort to compute such a set, what would be a
+> system's motivation to compute such a set?
+>
+> We need one additional discussion in section 1.7: current literature on how is a scale formally
+> defined, and what does it mean to belong to the same scale. This waned definition consists of two
+> questions: what is the category(plain set? field? open subset of a field? Real number space?
+> Binary boolean?) and identity of a scale, and what defines a lexical item's belonging to a given
+> uniquely identifiable scale.
+> Rename section 1.8 to section 1 synthesis. The third item in section 1.8 is misleading if not
+> inaccurate. Remove it. The fourth item does not belong to section 1, remove it.
+>
+> Section 2:  This section needs substantive revision. All contents concerning the architectural
+> decisions of our current model needs to be moved to section 3 instead. Add this to composition
+> guide.md: a background section only concerns how existing literature establishes the motivations
+> of the undertaken proposal.  Here are several explanatory goals of section 2: 1. The standard
+> definition of Gaussian distribution and the space this distribution lives in. The bayesian brain
+> hypothesis. 2. The general form of pc with FEP as defined by Bogacz. You can refer to Bogacz's
+> sequence of presenting the major components of his construction. No need to mention anything
+> about matrix. Expain everything in his one-dimensional version. Clarify that this construction
+> assumes hidden states are represented in Gaussian form and why the construction would break if
+> assumption unmet. 3. The general progression of pc with FEP literature. Start with Rao & Ballard
+> and their canonical visual processing network. Then, what does FEP proposes in addition to the
+> canonical pc. How was Friston's reception. What is locality's role in this landscape. Where does
+> Bogacz's construction stand in this landscape? 4. The challenges that the pc with FEP framework
+> faces. Short of implementation level specifications. Underconstrained with precision learning.
+> The lack of empirical evidence for the Gaussian and locality stipulations.  5. Among all empirical
+> data and methodologies we have access to, is elicitation a good choice to tell us about what
+> happened during sensory inference? And more generally, what philosophy should be adopted when we
+> consider the falsifiability of a proposed network in relation to the range of empirical
+> observations available to us. Should we be comfortable with the empiricist assumption that a
+> unique interpretation follows from a given observation. Given this question, how should
+> stipulations be treated when we consider the representational appropriateness of a given
+> construction. }
+> ;
+> { The following are language usages and composition things that needs to be revised:
+> Add to composition guide.md: the dissertation and its outline uses academic English and APA 7th
+> edition in-text citation standard throughout. Use complete and grammatical sentences. Spelling
+> and punctuation should adhere to standard British English.
+>  Whenever a description of the proposed model is mention in the background section, add a
+> pointer to relevant subsequent sections or notebook text cells that first formally describe this
+> design. Add this as a rule to composition guide.md: 'always add a pointer when referencing
+> contents that are not elaborated in the present subsection. A pointer takes the form such as (see
+> section x; main.ipynb text cell x ) or (cf. section x) or (section x). A pointer can point to a
+> preceding section, a subsequent section, or a notebook text cell.'
+>
+> In the end of section2, Add a footnote defining the senses in which the following terms are used:
+> 'the simulation', 'the architecture', and 'the model' are not used interchangeably. All three are
+> part of this dissertation's proposal, but they differ in their generality. 'The simulation'
+> refers to the main.ipynb and Appendix_E.ipynb python implementation of the architecture. 'The
+> architecture' refers to the presently specified and defined mathematical model, it includes the
+> simulation as well as all the simulation-independent convergence and identifiability claims. 'The
+> model' refers to the collection of all proposed mechanisms in this dissertation that are
+> specified or underspecified. Also 'the construction' should be used in the sense that is defined
+> in the notebook. The four terms' relation is that the narrower term is an instantiation of the
+> broader term.
+> }
+
+#### 1. What the record was
+
+The procedure record for revising `thesis_outline/integrated_outline.md`, the outline maintained from
+2026-09-27. Its rule (§1.1): every change was specified in the record first and reached the outline
+only on the user's word. Work ran in rounds, each with its own instruction quoted verbatim, its tasks,
+its questions, the user's rulings and an application log with the commits.
+
+#### 2. The rounds
+
+| § | Round | Opened | Outcome |
+|---|---|---|---|
+| 2–11 | Composition guide; Sections 0–2; pointers; language (CG1–CG5, IN1–IN5, S1-1–S1-9, S2-0–S2-6, P1, L1–L5; Q1–Q18) | 2026-09-27 | Applied 2026-09-27 (§11); the composition guide gains Section 2 (Entries 7–9) |
+| 12 | ER: an external review of Sections 1–2 | 2026-09-28 | Each point checked against the sources before advising; ruled and applied as the original's log records |
+| 13–14 | Section 3, and its follow-up | 2026-09-28 | Ruled and applied as the original's log records |
+| 15 | S3R: an external review of Section 3 | 2026-09-29 | Applied with revision 3 (§27 here); S3R7 superseded by it |
+| 16 | S4: Section 4, Appendix F's sweep, the set-ups of §§4.1 and 4.2 | 2026-09-30 | Closed 2026-09-30; record §23 here |
+| 17 | S5: Sections 5–6 | 2026-09-30 | Applied 2026-10-01; carried revision 3's tasks R3-T1–R3-T9 |
+| 18 | BL: literature that Sections 3–6 introduce on the point | 2026-10-02 | Closed 2026-10-02; the [verify] marks cleared as sources were supplied |
+| 19 | OT: open tasks after round BL | 2026-10-03 | Closed 2026-10-04 (R2-190): the roadmap, the individual responses of Experiment 2 |
+| 20 | LC: the forms of locality | 2026-10-04 | Closed 2026-10-05: §§2.3.1–2.3.3; the m = 2 departure is weight sharing in form |
+| 21 | MR: Marr's levels and the relation to RSA | 2026-10-05 | Closed 2026-10-05 (R2-201 records three positions of the user) |
+| 22 | EP: a full edit pass of the outline | 2026-10-06 | Applied by 2026-10-09; the outline at 40,170 words; compiled into the progress-report PDF (R2-264, §22.59) |
+
+**Left open when the record closed** (§22.58): task EP-T1, the candidate cuts of §22.26 (Q220, Q221);
+the user's confirmation of the four choices of decision B19 (§22.54); the title of the volume of
+Sauerland (2008); Q253; and the progress report's deletion rules D5 and D6, the agent's choice
+awaiting the user's confirmation (§22.59). The outline was rendered into prose from 2026-10-29
+(§28 here) and is no longer maintained; `draft2.md` is the current text.
+
+#### 3. The rulings R2-1 to R2-180, verbatim (§10 of the original)
+
+| Ruling | Date | Content | Site |
+|---|---|---|---|
+| R2-1 | 2026-09-27 | The background is about the literature and faithful to it; divergences go to Section 3 | S2-0; Entry 8 |
+| R2-2 | 2026-09-27 | The four-term footnote stays at the end of Section 2; qualified forms before it | S2-6; L4 |
+| R2-3 | 2026-09-27 | The order simulation, architecture, model, construction; Appendix E's relay in both the architecture and the simulation | S2-6 |
+| R2-4 | 2026-09-27 | The footnote names "the process" | S2-6 |
+| R2-5 | 2026-09-27 | L4's terms and the generic "process" before the footnote approved | S2-6; L4 |
+| R2-6 | 2026-09-27 | **Applied.** The reference list moved from `background_sections.md` to the end of `integrated_outline.md`, unchanged but for its scope paragraph; outline line 3 and `agent/agent.md` (file map, coupling 11) updated; `background_sections.md` keeps a one-line note. Checkpoint 054d7e4; commit 5bb5c22 | §1.1 |
+| R2-7 | 2026-09-27 | "This paper", never "this dissertation" | Entry 6; L5 |
+| R2-8 | 2026-09-27 | "Local" in the grammatical sense is kept, with a footnote separating it from the locality argued for | S1-1 |
+| R2-9 | 2026-09-27 | The thesis statement in the user's revised wording | IN3 |
+| R2-10 | 2026-09-27 | Stalnaker's possible worlds: not a priori, antecedently given, not a Bayesian prior | S1-8 |
+| R2-11 | 2026-09-27 | A footnote: μ_u is context-blind, so our present architecture need not commit on compositionality; O's resolution against context maps to the L–S path | S1-9 |
+| R2-12 | 2026-09-27 | The "local" footnote also separates the scope sense from Chomskian locality | S1-1 |
+| R2-13 | 2026-09-27 | S1-8 concerns Stalnaker's context set; the argument's integrity examined there | S1-8 |
+| R2-14 | 2026-09-27 | S1-9: "the resolution of O's output against the context" approved; the supplied-lexical-field clause not added, since the composition distinction is suspended at a different level | S1-9 |
+| R2-15 | 2026-09-27 | S1-8 keeps the Latin, in the standard senses, fixed by one opening sentence | S1-8 |
+| R2-16 | 2026-09-27 | The user's "priori" is epistemological (resolved against prior knowledge, i.e. a posteriori), never "antecedently given"; depending on experience entails being contextual or antecedently given. The agent's equivocation charge withdrawn | S1-8 |
+| R2-17 | 2026-09-27 | S1-8's outline text: the user's paragraph verbatim, followed by the set-versus-measure analysis | S1-8 |
+| R2-18 | 2026-09-27 | S1-8 ends: "The context set and the Bayesian prior share the same kernel", with the condition and the definition of kernel drafted | S1-8 |
+| R2-19 | 2026-09-27 | "Kernel" in S1-8 is the standard mathematical definition, stated in place; no notebook pointer | S1-8 |
+| R2-20 | 2026-09-27 | S1-3 revised in the light of S1-8: the tension read at the level of kernel and measure | S1-3 |
+| R2-21 | 2026-09-27 | The background does not tell the reader the alternatives proposal's answers to S1-4's questions ((a) two and only two; (b) no); line 118's sentence and pointer rows 1-11, 1-13 withdrawn; Section 5.1 states them and compares with Katzir (K16) | S1-4; §8 |
+| R2-22 | 2026-09-27 | The proposal is most aligned with Kennedy and McNally (2005); stated in Section 3, not in Section 1.7 (R2-21); pointer row 1-14 withdrawn | S1-5; §8 K17 |
+| R2-23 | 2026-09-27 | Correction: the architecture initializes the complete scale as the closed interval [0, 1] (Eq. (5)); the logit mapping and \(\theta_L\) come afterwards. The agent's first K17, which called the scale open with approximated closed ends, was wrong | §8 K17 |
+| R2-24 | 2026-09-27 | Line 128 moves out of Section 1.7 (Q17); in Section 3 the continuous state is attributed mainly to the framework's requirement, not to the shared scale structure | S1-5; §8 K18 |
+| R2-25 | 2026-09-27 | The continuous state is required by the construction: the discrete-state notebook (Gu, 2026b) failed its constraints and was abandoned for that reason | §8 K18 |
+| R2-26 | 2026-09-27 | Line 208's connectome sentence replaced by S2-4a, approved, with "scalar resolution" | S2-4a |
+| R2-27 | 2026-09-27 | S2-5 gains point 1a: at most three sentences of evidence on whether an elicited prior matches the prior used in inference, with the stance suspended | S2-5 |
+| R2-28 | 2026-09-27 | The suspension suffices to support rejecting the empiricist assumption; rejecting it means inquiry is bounded by observability, and any standard of falsifiability beyond this bound is made null by the bound | S2-5 |
+| R2-29 | 2026-09-27 | S2-5 carries no forward pointers to the paper's own method; the later sections point back to Section 2.5 instead (K19). P1 row 2-6 withdrawn | S2-5; §8 K19 |
+| R2-30 | 2026-09-28 | ER1 approved: the classification does not fix the processing architecture; our recurrence is one implementation and does not adjudicate it | §12 ER1 |
+| R2-31 | 2026-09-28 | ER5 approved: plausibility needs a grading, of which a measure is one kind; the \(\alpha_{\mathrm{rsa}}\) limit carries its condition | §12 ER5 |
+| R2-32 | 2026-09-28 | Point 4 held for a closer look this round, as task T-ER4 | §12 ER4 |
+| R2-33 | 2026-09-28 | ER7 approved: identifiability relative to observations and auxiliary assumptions; whether the assumption is empiricism's is task T-ER7 | §12 ER7 |
+| R2-34 | 2026-09-28 | ER8 approved: three kinds of prior kept apart; the evidence motivates testing the link | §12 ER8 |
+| R2-35 | 2026-09-28 | ER12 approved: Bogacz's constraints are necessary conditions; §2.4's headings, connectome and three-factor sentences narrowed | §12 ER12 |
+| R2-36 | 2026-09-28 | ER13 and ER14 approved as the agent recommended | §12 ER13, ER14 |
+| R2-37 | 2026-09-28 | ER2, ER3, ER6, ER9, ER10 and ER11 are fixed as is accurate to the literature and to fact; the agent checks each against its source before applying | §12 |
+| R2-38 | 2026-09-28 | T-ER4 items 1–3: "kernel" is the kernel of a homomorphism on propositions (restriction; the prior's null ideal), the Boolean version in the text and the linear version as a footnote under it; the agent to inspect the consequence for {χ, ker χ} | §12 ER4 |
+| R2-39 | 2026-09-28 | T-ER4 item 4: the condition \(C=\operatorname{supp}P\) carried into the synthesis; the Eq. (6) \(\chi_y\) problem and its fix recorded under T-ER4 | §12 ER4 |
+| R2-40 | 2026-09-28 | T-ER7 option (A): the assumption is named as the idea of a crucial experiment (Bacon, 1620), which Duhem (1954) rejects; "empiricist" dropped | §12 ER7 |
+| R2-41 | 2026-09-28 | Q24: the Voronoi cell is part of the stipulation, not a consequence: \(\theta_L\) is defined through \(n\) so that the all-region is the Voronoi cell of *all* given \(n\), which is why Eq. (A5) has its form | §13 S3-3, S3-6, S3-9 |
+| R2-42 | 2026-09-28 | Q19: Bogacz footnotes cite sections and equations, not pages | §13 S3-R4 |
+| R2-43 | 2026-09-28 | Q21: the outline uses the notebook's "base world prior" | §13 S3-R5, S3-2 |
+| R2-44 | 2026-09-28 | Q22: the relay moves from 3.0's costs to 3.4 with its attribution; a free matrix's unidentifiability is written into appendix B, and the relay's introduction points there | §13 S3-0, S3-4, S3-10 |
+| R2-45 | 2026-09-28 | Q23: *Stipulations* removed from 5.6 with no pointer; the O corner moves to 5.2 | §13 S3-7 |
+| R2-46 | 2026-09-28 | Q25: some unbounded coordinate is forced; choosing logit is the stipulation, named in Section 3; matching notebook fix | §13 S3-2, S3-11 |
+| R2-47 | 2026-09-28 | Q26: \(m=2\) is stipulated, motivated by independent tilt and width | §13 S3-5 |
+| R2-48 | 2026-09-28 | Q27: K17 (ii), Kennedy and McNally's dimension as the proportion \(s\), is included | §13 S3-2 |
+| R2-49 | 2026-09-28 | Q28: K12, K15, K16 and K19 wait for the Section 5.1 and Section 4 rounds | §13 S3-8 |
+| R2-50 | 2026-09-28 | Q29: the motivation for choosing logit confirmed (log-gain threshold; reflection symmetry; the standard coordinate for a proportion) | §13 S3-2, S3-11 |
+| R2-51 | 2026-09-28 | Q20: the framing of \(\varphi_S\) confirmed (a variational belief, not a prior; \(\ell_0\) plays RSA's \(P(s)\) only in the literal-listener limit) | §13 S3-2 |
+| R2-52 | 2026-09-28 | Section 3 as applied at efa2ba3 approved, apart from the seven points of §14; the earlier notebook is never mentioned in main or the paper (point 1) | §14 |
+| R2-53 | 2026-09-28 | Q30: "§" for every reference to a paper section, inside sentences too | §14.3 F2 |
+| R2-54 | 2026-09-28 | Q31: main.ipynb's appendices are "nb appdx. X", declared at first mention; text cells "nbtc N" | §14.3 F3 |
+| R2-55 | 2026-09-28 | Q32: both read-outs reported (confirmed); the mode position criterion is the headline and the q criteria are auxiliary, for comparison with RSA, across Sections 3–6; 3.6 now, Sections 4–6 as tasks T4-1 to T6-1 | §14.3 F7 |
+| R2-56 | 2026-09-28 | Q33: the "§" and nbtc / nb appdx. rules enter the composition guide's Entry 9 | §14.3 CG7 |
+| R2-57 | 2026-09-28 | No citation of Gu anywhere in the paper; *Project materials consulted* removed with its last entry | §14.5 |
+| R2-58 | 2026-09-29 | Q34: the state variables are real-valued (forced); the continuity of the world scale is stipulated, motivated by §1.7; logit is stipulated. Corrects R2-46 | §15 S3R1 |
+| R2-59 | 2026-09-29 | Q35: the reflection-symmetry motivation for logit is dropped (amends R2-50); two motivations remain | §15 S3R1 |
+| R2-60 | 2026-09-29 | Q37: the coupling condition \(\langle\mu_u,\sum_yc_y\rangle\neq0\) is a stipulated restriction, not forced; the Bogacz attribution is narrowed in the outline and the notebook | §15 S3R3 |
+| R2-61 | 2026-09-29 | Q40: the stipulated rule is that the inventory contains *at least one* entry together with its kernel, not every entry with its kernel; *all* is not an exception. Under the proposed alternatives level, each level contains a pair and only a pair of entries, each the kernel of the other | §15 S3R11(c) |
+| R2-62 | 2026-09-29 | Q41: the objective and the two conditions on \(B\) enter 3.3; 3.5 stays where it is | §15 S3R12 |
+| R2-63 | 2026-09-29 | Q37, reconfirmed: the coupling condition is marked as a stipulation, and the Bogacz attribution is narrowed | §15 S3R3 |
+| R2-64 | 2026-09-29 | Q38: appendix A's sentence reads "exact zero is not distinguished from proportions below half an atom; if the language user's resolution is the architecture's, natural language shares that limit" (applied) | §15 S3R6 |
+| R2-65 | 2026-09-29 | The relay finding moves to `revision 3.md`, which lists what is known; S3R7 and Q39 are superseded there; the plan is set later | §15 S3R7; revision 3 |
+| R2-66 | 2026-09-29 | Q36: the default base world prior's motivation confirmed as proposed (symmetric about the midpoint; unimodal; positive at every node, so \(\ell_0\) is finite); applied to 3.2 and text cell 3 §3 item 4 (S3R-NB2) |
+| R2-67 | 2026-09-30 | Round S4 opened: carried tasks (T4-1 to T4-4, K19, R3-T5), the agent's review items recorded as tasks S4-a to S4-c, and the user's ten points S4-1 to S4-10; Q42–Q50 open | §16 |
+| R2-68 | 2026-09-30 | Q42: mass criteria renamed in main.ipynb markdown and comments; print labels and outputs later (S4-T1) | §16.5 |
+| R2-69 | 2026-09-30 | Q43: peak→mode and no bare criterion applied to §3 in this round; §§5–6 sites are T5-3, T6-2 | §16.5 |
+| R2-70 | 2026-09-30 | Q44: §4.1's hypothesis concerns implicature, stated globally; strengthening is an additional finding stated as a directional prediction; the agent's change-against-baseline H1 withdrawn | §16.5 |
+| R2-71 | 2026-09-30 | Q45: "extreme-favouring" is reading (iii), movement toward the upper extreme relative to the elicited prior; checked against our data and Xiang et al. | §16.5 |
+| R2-72 | 2026-09-30 | Q46: rows named Beta(1,1) and N(0,1) in ζ | §16.5 |
+| R2-73 | 2026-09-30 | Q47: §3.2 names the finite-Λ stipulation the override stipulation | §16.5 |
+| R2-74 | 2026-09-30 | Q48: "empirically" kept for simulation results, with a footnote: empirical = not knowable by reasoning alone, human data and simulation alike | §16.5 |
+| R2-75 | 2026-09-30 | Q49 suspended for further examination | §16.5 |
+| R2-76 | 2026-09-30 | Q50: composition guide Entry 2c as proposed | §16.5 |
+| R2-77 | 2026-09-30 | Q51: §4.1's domain is where the lexical entries hold (above the override threshold) | §16.7 |
+| R2-78 | 2026-09-30 | Q53 (second item): H1/H2 become Conjectures I and II in nb appdx. F now and in §5 as T5-4 | §16.7 |
+| R2-79 | 2026-09-30 | Q52: the (256, 2048) check run; at Z=6 the counterexample is a resolution effect (H1 holds over the whole domain at K≥201), and from Z=7 H1 fails over most of the domain; §4.1.0 states H1's support conditional on Z | §16.7 |
+| R2-80 | 2026-09-30 | Q55: §4.2's H1 is judged against the elicited prior with the literal listener as the model quantity (a qualitative decision); Appendix F to sweep n and Λ (S4-11); no statistic compared with LG/QF (S4-13); the endpoint convention is the architecture's scale structure (S4-14); flip probe recorded; Q56–Q58 open | §16.9 |
+| R2-81 | 2026-09-30 | Candidate (b) corrected: it asks where a mechanism not yet in the architecture would act (at the flip); (a) may instantiate it; presented to the reader as a conjecture (T5-7) | §16.11 |
+| R2-82 | 2026-09-30 | Q56: no principled answer on whether Experiment 3 is literal; §4.2 reports a fixed-θ_u result and the full network's | §16.11 |
+| R2-83 | 2026-09-30 | Q57: n and Λ swept on the same powers of two, 2^2 to 2^10; the fit located between the plane's points and stated apart from it | §16.11 |
+| R2-84 | 2026-09-30 | Q58: the flip findings belong in §4.2; held in the audit for now | §16.11 |
+| R2-85 | 2026-09-30 | Q59: §4.2 reports the literal listener beside the full network | §16.13 |
+| R2-86 | 2026-09-30 | Q60: the fit located between the plane's neighbouring points, reported apart from the plane | §16.13 |
+| R2-87 | 2026-09-30 | Q61: n from 2^2 to 2^7 at Z=6 (θ_L < Z), Λ from 2^2 to 2^10 | §16.13 |
+| R2-88 | 2026-09-30 | Q54 run: θ_u's growth does not move the mode (the field is at Eq. 24's limit); the utility field's re-projection on the wider grid does, through the basis's centring from Z=7 and the wider domain from Z=8 | §16.13 |
+| R2-89 | 2026-09-30 | Q62: the degree-zero endpoint image takes its endpoint count's Voronoi cell at the given n; the other four positions are equally spaced (R1/R2 reading open, Q64) | §16.15 |
+| R2-90 | 2026-09-30 | Note: the striped/spotted sets are count scales, carrying an atomicity of their own; recorded for when the sweep is read | §16.15 |
+| R2-91 | 2026-09-30 | Q64: partition R1 (endpoint cell at n, four equal-width cells over the rest), in both roles, for the n × Λ sweep | §16.17 |
+| R2-92 | 2026-09-30 | Q65: the elicited prior stays uniform in s within each cell; round S4 fully specified, awaiting the word to apply | §16.17 |
+| R2-93 | 2026-09-30 | S4-F4 held as an open task until a code change; §4.2 states every new result and the pooled figure (Q49 resolved: stated with the results); §4.2.1 describes the set-up (S4-15 to S4-22) | §16.18 |
+| R2-94 | 2026-09-30 | Point 7 needs numbers only the flip audit printed, so Code Cell F gains block F.12 (the antonym relation); S4-F4 is fixed in the same change; the flip audit's F2 and F5 move to §4.2 and nb appdx. F §8, F3 and F4 stay held (Q58) | §16.18 |
+| R2-95 | 2026-09-30 | §4.1.1 becomes the set-up: roles of q_lit and the tempered control, both baseline choices as stipulations, the name 'literal listener', the five priors (Gaussian as stipulated default, §3.2), why not Degen et al.'s priors; §4.1.4's set-up bullets move there (S4-25 to S4-30); Q66 open | §16.19 |
+| R2-96 | 2026-09-30 | Q66: the principled reason is how Degen et al.'s prior is collected (one slider response per participant; §2.5), so §4.1 is a model-primitive evaluation; R2 goes into the paper, in §1.3's wonky-world background, citing their repository, and §4.1.1 points there; numbers computed from another source's data need no notebook print (agent.md rule exception) | §16.19 |
+| R2-97 | 2026-09-30 | Q67: §4.2.1's stipulation (a) carries the caveat that Xiang et al.'s prior is also pooled from single responses; §4.2's results conditional on it | §16.19 |
+| R2-98 | 2026-09-30 | Q58 settled: the flip findings go to §4.2 now; §4.2.6 *The antonym flip* added (F1, F3, F4; F2 and F5 already in §4.2.1), pointer in §4.2.1 (S5-1); the notebook prints them under open task S5-2 (block F.13, nb appdx. F §9); R2-96's exception does not apply | §17.1 |
+| R2-99 | 2026-09-30 | The agent's eight findings from reading §§5–6 as they stand are recorded as tasks S5-3 to S5-10 (the user: "yes, record those as tasks") | §17.2 |
+| R2-100 | 2026-09-30 | The new discussion is §5.0, *Locating the asymmetry between zero and one by elimination*, so §§5.1–5.7 keep their numbers (S5-12 withdrawn); both candidates listed, no position; Q72 confirmed (one candidate suffices, with the width qualification); Q74 confirmed and the two citations verified; Q71 agreed (the O-corner sentence sits beside the μ_u sentence); §5.1 introduces the alternatives level as one resolution (S5-13) | §§17.5–17.6 |
+| R2-101 | 2026-09-30 | Q68: §5.2 reports the difference between the classes and reads it neither way, mentions §5.0's observation on the minimum adjective's cut with a pointer, and suspends a conclusion until φ_L is unclamped and the difference is viewed with the relative class. Q69: option (c), the pattern by image type, the prior named as the suspect, and no causal claim, the evidence being insufficient | §17.8 |
+| R2-102 | 2026-10-01 | §5.1's primary motivation is both locality and the asymmetry between antonyms (the user); §5.1 specified on that basis; the agent's observation on the reference point c is withdrawn as stated; Q75–Q78 open | §17.9 |
+| R2-103 | 2026-10-01 | Q75 approved (item 7). Q76: one cut per level and one gain for the architecture; two options for θ_A are left open, each with its consequence stated. Q77: the four motivations are stated together, each with its ground and the robustness of that ground, with no primary/secondary split. Q78: the Katzir comparison is to be looked into further (findings in §17.11) | §17.11 |
+| R2-104 | 2026-10-01 | Q80 confirmed. Q81/Q84: the precedent for locality as a bound on computation goes in a footnote to §5.1, referring to two lines of literature, syntax and cognitive science; whether to promote it to text in Section 2 is decided later (S5-15) | §§17.13–17.14 |
+| R2-105 | 2026-10-01 | The footnote also carries the probabilistic-inference line; it no longer says the cited senses of 'local' differ from Bogacz's, because the user's intuition is that several are the same sense or its predecessors; the concept of locality across these papers is examined later (S5-17) | §17.15 |
+| R2-106 | 2026-10-01 | No derivation of θ_A's dynamics: outside this paper's scope. §5 states the conjecture on θ_A as it is, with what remains to be derived listed explicitly. On affirmability the paper makes no causal claim and no claim of its absence; that could be established only after the dynamics are derived in full and compared with Vickers; the suspension is stated explicitly. The probe of §17.17 is not used in the paper | §17.18 |
+| R2-107 | 2026-10-01 | Zero and one in §5.0's title are the two endpoints of a scale: a minimum-class adjective is truer towards zero, a maximum-class adjective truer towards one; the agent's gloss (one endpoint taken as false and as true) is withdrawn. The point about Vickers is not whether affirmability causes the asymmetry but whether §5.0's two candidates are essentially the same solution; R2-106's sentence on a causal claim is replaced, the rest of R2-106 stands | §17.19 |
+| R2-108 | 2026-10-01 | Q88: antonyms share one scale, whose two endpoints are zero and one; sharing does not make the pair a partition, which always rests on an entry and its kernel, not on antonymy; the user's conjecture is that the pair shares the scale without partitioning it; sharing is defined on the scale's identity, not on the pair's presence in one ensemble during inference. Q89: 'What the conjecture connects' stays. Q87: the conjecture is its own subsection of §5.1 | §17.20 |
+| R2-109 | 2026-10-01 | Q90: in §5.0 'scale' means the degrees and the dimension under one order, orientation belonging to the entry; the well-definedness of that identity is to be examined (S5-24). Q92: the conjecture that an antonym pair shares a scale without partitioning it carries a number; its wording waits on S5-24 | §17.21 |
+| R2-110 | 2026-10-01 | Degree semantics is a source of inspiration, not the ground of scale identity: well-definedness is an algebraic property, and several definitions of identity can each be well defined (S5-24 restated). The user rejects 'not open' = 'closed': a half-shut door is neither. Affirmability is the user's own notion: not being false does not suffice to affirm as true; it maps to Boolean logic and is not reduced to it; Vickers is a comparison, not the definition (S5-26). The user: affirming *empty* rests on affirming absence, the zero of the scale | §17.22 |
+| R2-111 | 2026-10-01 | The user withdraws R2-107's sentence on the classes (a misremembered meaning of minimum-class); the rest of R2-107 stands. Full and empty occupy the same scale and have different orderings: the scale is the degrees and the dimension, the ordering belongs to the adjective (corrects R2-109's 'under one order'). S5-22 is withdrawn, so §4.2's 'degree zero' stands. Q97: S5-26 approved | §17.23 |
+| R2-112 | 2026-10-01 | Q98: in §5.0's title zero and one are the minimum and maximum of an adjective's own ordering. Q96: the table of identities is the examination of well-definedness, and §5.0 states at which level its notions are defined (S5-28; S5-24 closed). Q94: Rotstein and Winter (2004) cited in a footnote as a precedent (S5-27) | §17.24 |
+| R2-113 | 2026-10-01 | Q83 (a): reading A, the second interpretation of *some* is the whole domain its entry leaves open. Q83 (b): all three reasons accepted (cardinality, kernel, affirmability). A third solution: the negation takes in both *all* and *not all*, θ_A sits at −θ_L and the resolved region is false everywhere; the user's conjecture is that utility resists it, to be verified when the dynamics are derived. Q82, Q79 (c), Q79 (d) approved | §17.25 |
+| R2-114 | 2026-10-01 | A θ_A at −θ_L is not contradictory: the structure forbids the region below −θ_L from being readmitted at the alternatives level, whatever the solution of θ_A; this is where the proposal differs from Katzir. §17.25's 'contradictory outcome' is withdrawn; §17.26 amended in place | §17.27 |
+| R2-115 | 2026-10-01 | No readmission holds at high lexical strength, where the framing denies a crossing of −θ_L; at soft lexical strength a crossing may still happen. Answers Q100; §17.26 amended in place | §17.28 |
+| R2-116 | 2026-10-01 | Q99: the upper bound is answered as the lower. The proposal is that at high lexical strength a crossing of either lexical cut is resisted, and at low lexical strength it is possible; the bound stays ±θ_L. §17.26 amended in place | §17.30 |
+| R2-117 | 2026-10-01 | θ_A is inclusive: the resolved region contains the degree at which the cut sits, so at +θ_L it admits the *all* reading. §17.30's consequence (all excluded at high lexical strength) is withdrawn; the user's [−θ_L, θ_L] is restored; §17.26 amended in place | §17.31 |
+| R2-118 | 2026-10-01 | The point of the flip: a minimum adjective is evaluated as true on [θ_A, θ_L], the alternative cut at its zero end and the lexical cut at the other. It had not been framed so; §17.26's conjecture bullet, first placement and *some* bullet are amended in place | §17.32 |
+| R2-119 | 2026-10-01 | Q101: the flip is the difference at the alternatives level between *some*, [−θ_L, θ_A], and a minimum adjective, [θ_A, θ_L]. Conjecture II is to be revised: a minimum-class adjective is comparable to a flipped *some*, a maximum-class adjective to *some*, a relative adjective probably to *most* | §17.33 |
+| R2-120 | 2026-10-01 | Conjecture II takes §17.34's wording: in its own ordering an adjective of any class is true from a cut up to the top, the form [θ_A, θ_L] of a flipped *some*; the cut lies just above zero (minimum), in the interior, probably as *most* (relative), at one, coinciding with *all* (maximum); on a shared scale the minimum adjective has the form of a flipped *some* and its maximum antonym that of *some*. Relocation to Section 5 under consideration | §17.35 |
+| R2-121 | 2026-10-01 | Q103: the map §4.2 ran is the case of Conjecture II in which each class's cut rests on a lexical cut. Q105: Conjecture II is stated without figures. Notebook appendix F: not 'the data show' but 'what the data also suggest'. The split of §17.35 (map as a stipulation in §4.2.1; conjectures in Section 5) is the specification | §17.36 |
+| R2-122 | 2026-10-01 | The O corner enters Section 5 as a conjecture (Conjecture IV, §5.1): an entry whose literal reading requires the alternative cut to rest on zero is not lexicalized; *some* reaches its literal reading at +θ_L, *not all* would need −θ_L. What remains to be derived for it is stated with it | §17.41 |
+| R2-123 | 2026-10-01 | What separates *not all* from a minimum adjective is the type, not an observation at zero: an entry of the type of quantification requires a settled literal reading to be lexicalized; an adjective does not. §17.41's sentence on the minimum adjective is withdrawn; §17.26 amended in place | §17.42 |
+| R2-124 | 2026-10-01 | The pointer from Conjecture IV's open point to Conjecture I is kept. Chierchia (2010) is read for comparison; five points of comparison found, none specified (Q106) | §17.43 |
+| R2-125 | 2026-10-01 | Conjecture I is taken from Chierchia (2010) and cites it where it is stated (S5-34). Of §17.43's candidates: (b) the counting precedent is a footnote to Conjecture IV's open point; (c) is not carried; (d) supervaluation is a footnote in §5.0 (S5-35) | §17.44 |
+| R2-126 | 2026-10-01 | Conjecture I's citation is worded "Atomicity here follows the definition by Chierchia (2010, pp. 120–122)"; §17.44's draft amended in place | §17.45 |
+| R2-127 | 2026-10-01 | The present Section 5 is broken into two sections. Section 5 keeps §§5.0–5.2. From *Realizability, halting, and plausibility* on, the subsections belong to Section 6: §§5.3–5.7 become §§6.1–6.5, and the Conclusion becomes §6.6, the last subsection of Section 6. The two section titles are open (Q107) | §17.46 |
+| R2-128 | 2026-10-01 | Section 5 is named "Conjectures regarding an additional level" and Section 6 "Limitations and conclusion" (Q107 closed). The subsections of Section 5 as drafted are too long and are to be reorganized; a structure is proposed in §17.47 and awaits the user (Q108–Q110) | §17.47 |
+| R2-129 | 2026-10-01 | Q108: the gathered structure is taken (§5.0 the conjectures; §5.1 the problem; §5.2 the proposal; §5.3 the four conjectures; §5.4 what remains). Q109: the part of the old §5.2 that is not Conjecture I goes to Section 6 as its first subsection, so §§6.1–6.6 of R2-127 become §§6.2–6.7. Q110: §5.1 is "The problem of asymmetry between zero and one" and §5.2 is "The proposal: an additional level representing alternatives" | §17.48 |
+| R2-130 | 2026-10-01 | The user has nothing in particular to change in §§6.2–6.7; they are brought into line with Sections 1–5 and nothing else is changed. The aligned text and the list of every change are §17.49 | §17.49 |
+| R2-131 | 2026-10-01 | The user: "apply the section 4 changes and reference-list entries first." Applied at commit e281ddc: S5-30 with S5-34's clause, Section 4's pointers into Sections 5–6, and four reference-list entries. Sections 5 and 6, S5-25, S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.50 |
+| R2-132 | 2026-10-01 | The user: "Update the setion 2 and 3.2 things." S5-25 applied at commit 18a7bd0: §2's row cites Kennedy and McNally (2005, pp. 351, 354) and §3.2 cites (2005, p. 354), both without the mark | §17.51 |
+| R2-133 | 2026-10-01 | The user: "now go ahead with the Section 5 and 6 text with its headings and remaining pointers", in academic English, complete sentences, concise and without redundancy. §17.48's and §17.49's text applied after a language pass of 49 listed edits, none changing a claim; S5-36's headings, seven pointers in Sections 0–3, R3-T7's pointers and the word table applied (commit 70c030d). S5-10, S5-37, the thesis's half of S4-e and the notebook's prose are not applied | §17.52 |
+| R2-134 | 2026-10-01 | The user: "Now apply the four items left"; the notebook carries different information than the paper, its conjectures are pointers to the paper, and it holds implementation specifications and mathematical details the paper leaves out. S5-10, S5-37 and the thesis's half of S4-e applied to the outline; the notebook's prose applied with S5-32 and S5-34 revised under the rule (appendix F no longer states a conjecture) | §17.53 |
+| R2-135 | 2026-10-01 | The user: "can you review the indicative word allocation and update it?" The table is re-derived, one row per section: the outline's present words (30,751), each section's share, and a target that applies the share to the previous total of 11,045. The previous targets predate revision 2 and total 36 per cent of the outline's length. The total itself is left to the user (Q111) | §17.54 |
+| R2-136 | 2026-10-01 | The user: "its unlikely that we can fit all these content into a 10000ish words paper. So let's aim at 20000 words for now." Q111 answered for now: the allocation is each section's share applied to 20,000 words (530, 3,400, 1,830, 3,100, 5,140, 4,310, 1,690). §0, item 3 declares the appendix acronym with the file's name | §17.55 |
+| R2-137 | 2026-10-01 | The user: "now verify the citations that need to be verified." 61 marks on 56 works checked against each work's registration record and its own text. 31 works verified: 33 marks removed, 31 entries added. 25 works keep 28 marks: 22 whose text could not be read, and three findings awaiting a ruling (Franke et al., 2016, concludes the reverse of what it is cited for; Spohn's 1988 term; Bruineberg et al., 2022) | §17.56 |
+| R2-138 | 2026-10-01 | The user supplied the sources of §1.4 except Stalnaker (1978). Kratzer (1981, pp. 47–48) and Spohn (1988, p. 115) verified and applied; Spohn's term is "ordinal conditional functions". The Yalcin file is "Bayesian expressivism" and carries the claim more exactly than the outline states it; Lassiter's chapter 4 does not concern the context; the Rizzi file is the 2001 handbook chapter (Q112, Q113 open) | §17.57 |
+| R2-139 | 2026-10-01 | The user: "all approved. Suspend Stalnaker's [verify]. I will try to find it later." Q112: §1.4's sentence on context and measure reworded to Yalcin's text, cited with pages; Lassiter (2017) dropped. Q113: the locality footnote cites Rizzi (2001, p. 89). Stalnaker (1978) keeps its mark, suspended. 23 marks stand on 20 works | §17.58 |
+| R2-140 | 2026-10-01 | The user: "drop Franke." Franke et al. (2016) removed from §§1.3 and 2.5; §2.5's clause now rests on §1.3's computation and is limited to the one set of items (the agent's wording, open to the user). 21 marks stand on 19 works | §17.59 |
+| R2-141 | 2026-10-01 | The user: "drop Bruineberg then. I added Bott and Hirschbeg but I can't find Krantz DH." Bruineberg et al. (2022) dropped from §2.3. Bott and Noveck (2004) verified, both marks removed. Hirschberg (1985, p. 125) verified in the ProQuest scan. Krantz et al. (1971) cannot be found by the user; its mark stands (Q114). 17 marks on 16 works | §17.60 |
+| R2-142 | 2026-10-01 | The user: "drop Krantz(1971) then. For the section 2.5 citations, I can't find Duhem." Krantz et al. (1971) dropped. Tomlinson et al. (2013), Anderson (1978, p. 263), Popper (1959/2002, p. 18) and Lakatos (1970) verified in the user's files. Duhem (1954) cannot be found; two marks stand (Q115). 12 marks on 11 works | §17.61 |
+| R2-143 | 2026-10-02 | The user supplied the sources of the footnote of §5.2.4. Chomsky (2008, pp. 138, 143), Fodor (1983, p. 70), Simon (1962, p. 474) and Pearl (1988, pp. 145–146) verified. The Berwick and Weinberg file is Smith's (1986) review, so that claim is cited at second hand. Chomsky's sentence on binary Merge takes his hedge. 7 marks on 6 works | §17.62 |
+| R2-144 | 2026-10-02 | The user supplied the sources of §§2.1–2.3 except Doya et al. (2007). Amari and Nagaoka (1993/2000, p. vii), Amari (2016, p. vi) and Gershman (2019) verified. The file named for Richmond is the *Encyclopedia of computational neuroscience* (2nd ed., 2022); Doya et al. is cited as reported by Wimmer (2022, p. 163), or may be dropped (Q116). 3 marks on 2 works | §17.63 |
+| R2-145 | 2026-10-02 | Stalnaker's "Assertion" found by the user in its 1999 reprint and verified: "Stalnaker (1978/1999, p. 84)"; the suspension is lifted. The user's paper on Duhem (Maiocchi, 1990) supports the citation on the crucial experiment (p. 392) and tells against citing Duhem for underdetermination (pp. 385, 395). Q115 restated; 2 marks stand, both on Duhem | §17.64 |
+| R2-146 | 2026-10-02 | The user: "Do as you recommended. Also, you can drop Doya." Q115: underdetermination cited to Quine (1951) alone; Duhem's rejection of the crucial experiment cited as reported by Popper (1959/2002, p. 58). Q116: Doya et al. (2007) and the entry for Wimmer (2022) dropped. No [verify] mark remains in the outline; the check of §17.56 is closed | §17.65 |
+| R2-147 | 2026-10-02 | The user: "now check the notebook citations." `main.ipynb`'s 21 reference entries and the citations of its text checked against Crossref, PubMed, Bogacz's tutorial and the sources held. Nothing applied to the notebook; thirteen findings and a list of sources wanted are in §17.66 (Q117). Three qualified marks the check of §17.56 had missed in the outline's list are cleared at 733cc46 | §17.66 |
+| R2-148 | 2026-10-02 | The user supplied Xiang et al. (2022), Sauerland (2004), Levinson (2000, ch. 1), MacKay (1998), Bogacz (2017) in the journal's pagination, Friston (2005), Salinas & Thier (2000), and Stalnaker's (1980) review in place of Gazdar (1979). All eight are the works named. N5 is closed (the pages stand); N11 is confirmed (Gazdar's implicature is the strong one); N8 and N13 are narrowed. Fourteen edits to the notebook and six to the outline's list are specified in §17.67 and await the user's word (Q117) | §17.67 |
+| R2-149 | 2026-10-02 | The user supplied Frank & Goodman (2012), Goodman & Frank (2016), Geurts (2010, ch. 1), Davey & Priestley (2002, ch. 1) and Danskin (1967); Grice (1975) is not supplied. Two new findings: Frank & Goodman (2012) has no literal listener (N14); the result used from Danskin is his Theorem II, whose standing hypothesis is a compact set (N15). S2 is revised and S15–S17 added; the user will look at all the changes together (Q117) | §17.68 |
+| R2-150 | 2026-10-02 | The user: "Grice is added. Now check it. S9 and S13 are approved. Double check your S2 addition. If it is correct, then apply it." Grice (1975) read in full: S15 keeps its Gricean clause with p. 44, and S18 is added (N16). S2 checked and correct. Asked which edits to apply, the user chose all. Q117 closed: S1–S18 applied to `main.ipynb` at 74ba898, the outline's six at 3d16f25 | §17.69 |
+| R2-151 | 2026-10-02 | The user opens a new task: review §§3–6 for background literature that is introduced on the point and should be declared in the background sections. A review, not an edit: fifteen findings (BL-1 to BL-15) in three groups, with what was checked and left; nothing is applied (Q118–Q121) | §18.1 |
+| R2-152 | 2026-10-02 | The user rules on §18.1. Q118: Vickers's account goes to the background with supervaluation, in a new subsection after §1.7. Q119: §1.7 is divided into subsections, and so are §1.3 (three, by its sub-headings), §1.4 and §1.5 (two: the first four entries, and the rest). Q121 approved. BL-10 to BL-15 are to be addressed; BL-14 and BL-15 are tasks to look into, since they may need no citation. §§1.1–1.2 need citations (open task). §1.1 is to be reworked for the widened explanandum, with a §1.0 if needed. Section 1's word budget may be raised. Q120 is asked to be explained. Fifty-three edits are specified in §18.2; nothing is applied (Q120, Q122–Q124) | §18.2 |
+| R2-153 | 2026-10-02 | The user: "Q120: restore. Q122: approved. Q123: approved. Q124: approved." The division of §1.4 and the placing of atomicity in §1.8 stand as specified. BL-13 (the citations of §§6.3–6.4 restored, seven of them marked [verify] until their sources are supplied), BL-16 (citations for §§1.1–1.2) and BL-17 (a new §1.0, §1.1 retitled and reworked) are specified as nineteen further edits in §18.3. Seventy-two edits now stand specified; nothing is applied | §18.3 |
+| R2-154 | 2026-10-02 | The user: "Before you apply, list Franke(2016) which we dropped earlier for the elicitation point as an open task. We want to look more closely at what he claimed and see if we want to incorporate the claim into section 2." Task BL-20 opened. "Before you apply" is taken as the word to apply: the seventy-two edits of §§18.2–18.3 are applied to `integrated_outline.md` at fb3c3a2, with the table of word allocation re-derived (Section 1's target rises from 3,400 to 4,280 words) | §18.4 |
+| R2-155 | 2026-10-02 | The user asks for the agent's view on whether BL-14 and BL-15 need citations. The agent's view: neither needs a citation for the argument it makes. One clause of §3.2 is not an argument but an appeal to practice, unsupported and at odds with the one held source, and should be reworded; §6.5 uses an undefined term and should say what it means. Four edits proposed in §18.5, two of them optional; nothing is applied (Q125) | §18.5 |
+| R2-156 | 2026-10-02 | The user: "BL-14a, BL-14-b are approved. c is not needed. Can you survey the literature to see if there is anything relevant to BL-15a?" Q125 closed: BL-14a and BL-14b applied at 1624c90, BL-14c dropped. The survey finds an established literature on multidimensional adjectives (Sassoon, 2013; D'Ambrosio & Hedden, 2024) and one on conceptual spaces (Gärdenfors, 2000; Douven et al., 2013); none of it is held, and each claim is from an abstract. BL-15a is redrafted; two leads beyond it are listed as BL-21 and BL-22 (Q126) | §18.6 |
+| R2-157 | 2026-10-02 | The user: "BL-15a's discussion should be a footnote. For the text, just revise the stated limit so that it's not too wide. BL-21 and BL-22 are not needed." Q126 closed: §6.5 states the narrowed limit in one sentence and the discussion is footnote `multidim`, applied at bb56811; Sassoon (2013) enters the reference list and carries [verify]. BL-21 and BL-22 are closed, not pursued | §18.7 |
+| R2-158 | 2026-10-02 | The user asks for more on BL-18. The term *contraries* is used three times in the outline and never defined, beside two other vocabularies for the same distinction. A held source defines both terms and presents the square: Levinson (2000, pp. 64–70), who also reports the unlexicalized O corner across quantifiers, modals and connectives. Five edits proposed in §18.8; nothing is applied (Q127) | §18.8 |
+| R2-159 | 2026-10-02 | The user: "Q127: all approved. Then look at the undeclared change of vocab starting from 4.2.1 and see if the language should be aligned or that there are better reasons for keeping the current switch." BL-18a to BL-18e applied at a8f1587. The agent's finding on the vocabulary: keep both, and declare the correspondence once. The set vocabulary is the architecture's own and is neutral between the two candidates of §5.1, which the logical one is not. Three edits proposed in §18.9; nothing further is applied (Q128) | §18.9 |
+| R2-160 | 2026-10-02 | The user: "Approved, but V-3 should be a footnote." Q128 closed: V-1 and V-2 applied to §4.2.1 as proposed, V-3 as footnote `regions` on Conjecture III (§5.3.3), at 08aa35e | §18.10 |
+| R2-161 | 2026-10-02 | The user asks, for BL-19, whether anything in the uncited entries should have been cited; whether Chierchia (2017) adds arguments to his earlier work; and whether ignorance implicature is relevant and should be mentioned. Findings: two entries were cited at the user's instruction and lost in the consolidation (Bogacz & Gurney, 2007; Lewis & Bastiaansen, 2015); the claims once cited to Chierchia (2017) are all in the held 2012 chapter, and one of them now has no citation; Chierchia (2017) could not be read beyond its abstract; ignorance inference is relevant as a boundary of the architecture and not as an explanandum. Six edits proposed in §18.11; nothing is applied (Q129–Q131) | §18.11 |
+| R2-162 | 2026-10-02 | The user supplies Chierchia (2017) and rejects IG-2: "I don't hold the position that an agent holds two representations of prior-knowledge. My conjecture is that the representation variational but it is one quantity." The agent is to double check whether the difference between ignorance and scalar implicature really does not concern the paper. Chierchia (2017) read in full: it adds five things to the 2012 chapter, and two entries of §1.4.1 follow its text and lack its citation, which corrects §18.11. The difference does concern the paper, in two ways. IG-1 and BL-19a are replaced; five edits proposed in §18.12; nothing is applied (Q130, Q132) | §18.12 |
+| R2-163 | 2026-10-02 | The user: "Q132: approved. Q130: the basal point was about normalization, not about sum. Why is global sum pointed back to it?" Q132 closed: BL-19a′, BL-19a″, IG-1′ and IG-3 applied at 31d06a1. On Q130 the user is right: BL-19c put the pointer on the word "sum". BL-19c is withdrawn and replaced by BL-19c′, which puts it on §3.6's "normalization"; Q130 stays open | §18.13 |
+| R2-164 | 2026-10-02 | The user agrees with BL-19c′ "mostly" and clarifies: "our delta read-out is not local either given without our the neighbour max conjecture". The outline agrees in substance and never says "not local" of the mode; with BL-19c′ the word would stand on \(q\)'s side alone. Two clarifications proposed (CL-1, CL-2); nothing is applied (Q130) | §18.14 |
+| R2-165 | 2026-10-02 | The user: "Say 'Neither operation is local without qualifications'. Q130 is approved." Q130 closed: BL-19b, BL-19c′, BL-19d, CL-1 and CL-2 (in the user's wording) applied and Franke (2011) removed from the list, at d227c68. BL-19 is closed. Nine [verify] marks stand | §18.15 |
+| R2-166 | 2026-10-02 | The user: "Now can you tell me more about Franke(2016)?" BL-20 examined: the paper read in full in the authors' open copy. Its claim is that three kinds of response are compatible with one latent belief given a link function for each task, not that the responses agree. Three edits to §2.5 proposed (FR-1 to FR-3) and one question for §4.2.1 raised (FR-4); nothing applied (Q133, Q134, Q135) | §18.16 |
+| R2-167 | 2026-10-02 | The user: "Q133: approved. Q134: clause. Q135: yes. We should also pay attention to how we justify not using Degen's collected result but using Xiang et al"s." FR-1 to FR-4 applied and the reference entry added, at 817e3af; the paper is held as `agent/literature/Franke_et_al_2016.pdf`. BL-20 is closed. The justification examined: §4.1.1's two reasons apply to Xiang et al.'s prior as well, so they do not separate the two evaluations; four edits proposed (JP-1 to JP-4), none applied (Q136, Q137) | §18.17 |
+| R2-168 | 2026-10-02 | The user: "JP-1 and JP-2 contain repetitive information. Only JP-2 is needed. Your two entries about what does separate them are worth mentioning where they belong respectively in 4.1 and 4.2. Do not repeat things though. JP-3 is approved. JP-4 is approved." JP-1 withdrawn. JP-2′, JP-4 and JP-5a to JP-5c applied at 856416e. JP-3 done: Code Cell F block F.14 and nb appdx. F §10 at f6c4c52 (decision B16), and its result reported in §4.2.1 at 54dbfd2. The control bears on §6.1 and on JP-4 (Q138) | §18.18 |
+| R2-169 | 2026-10-02 | The user: "JP-6 is alright, but it is not clear to me what you want to say with that, and your grammar and punctuation is wrong." JP-6 withdrawn; its point stated, and JP-6′ drafted in short sentences. Not applied (Q138′) | §18.19 |
+| R2-170 | 2026-10-02 | The user: "Q138: approved." JP-6′ applied to §6.1 at 0246c00 | §18.20 |
+| R2-171 | 2026-10-02 | The user: "B16 is approved. Now apply BL-14." Decision B16 confirmed. BL-14n applied to Text cell 3 §1 of `main.ipynb` at 5984ee9; BL-14 is closed | §18.21 |
+| R2-172 | 2026-10-02 | The user: "The literature are now added." Seven of the nine works are held. Rosen (1985), Kauffman (2005) and Sassoon (2013) verified and their marks cleared at f06e477. Russell & Subramanian (1995), Griffiths et al. (2015), Turing (1936) and Hofstadter (1979) do not say what the outline says; corrections proposed (R-1, G-1, T-1, H-1), not applied (Q139). The file for Lewis & Bastiaansen (2015) is another paper; Wolpert (2008) is not supplied (Q140) | §18.22 |
+| R2-173 | 2026-10-02 | The user: "both works are now added." Q140 closed. Lewis & Bastiaansen (2015) and Wolpert (2008) verified and their marks cleared at 239ab68. Four marks stand, on R-1, G-1, T-1 and H-1 (Q139) | §18.23 |
+| R2-174 | 2026-10-02 | The user: "can you tell me more about R-1 and G-1". Both explained against the sources and against §§6.3–6.4. G-1′ proposed in place of G-1, so that Lieder & Griffiths (2020), not held, carries no claim read only in Griffiths et al. (2015). An optional footnote R-1f proposed on metalevel rationality. Nothing applied (Q139′) | §18.24 |
+| R2-175 | 2026-10-02 | The user asks that Turing, Wolpert, the opposition between Russell & Subramanian and Griffiths et al., then Rosen, Kauffman and Hofstadter be presented in that order, with the tension between them articulated rather than listed. A new §1.6.2 is drafted, with four companion edits that remove the repetition from §§1.6.1, 6.3, 6.4 and footnote `selfref`. R-1, R-1f, G-1′, T-1 and H-1 are superseded; the draft clears the four remaining marks. Nothing applied (Q141, Q142) | §18.25 |
+| R2-176 | 2026-10-02 | The user: the passage goes to Section 6, not the background; the argument is on the plausibility of cost-inference as an instance of self-inference; Turing and Wolpert bound it; within the bound R&S and Griffiths et al. are two positions on representing cost, with Griffiths et al.'s stated explicitly; then how a self-referring device may be plausible. §18.25's draft withdrawn. §6.3 redrafted as one argument, with §1.6 item 4, §6.4 and footnote `selfref` adjusted. Nothing applied (Q143) | §18.26 |
+| R2-177 | 2026-10-02 | The user: Turing opens the halting problem; cost as a halting mechanism in pragmatic accounts; the architecture halts by a tolerance on the last update, so cost is not necessary to it; nevertheless, what it takes for an inference system to represent its own cost; then the bound from Wolpert; and the dynamics among Rosen, Kauffman and Hofstadter made apparent. §6.3 redrafted again. Nothing applied (Q144, Q145) | §18.27 |
+| R2-178 | 2026-10-02 | The user: "This is too long. And double check your characterization of Wolpert. Swap entry three with entry two." §6.3 shortened from about 940 to about 635 words; the architecture's tolerance now precedes the pragmatic stopping rule; Wolpert restated from his definitions. Nothing applied (Q146) | §18.28 |
+| R2-179 | 2026-10-02 | The user: "sounds good. apply it." Q146 closed: §18.28's §6.3, footnote `selfref`, §1.6 item 4 and §6.4 applied at 50ff2b0. No [verify] mark is left in the outline; round BL's open tasks are closed | §18.29 |
+| R2-180 | 2026-10-03 | The user: "I have renamed the uncited one. Let's put the following on open task: 1. give proposal (or clarify in remaining to be derived section) on what causes the difference of theta_A location between different adjective classes. 2. Add a roadmap subsection in section 0. Characterize the four conjectures in section five as part of the proposal. We still need to figure out whether they are part of the thesis." Round OT opened with two tasks, OT-1 and OT-2; nothing specified or applied yet | §19.1 |
+
+#### 4. The rulings R2-181 to R2-264
+
+These are recorded in the rounds' own subsections; each line gives the subsection and the ruling's
+first sentence.
+
+- **R2-181** (§19.2). Directions are laid out below.
+- **R2-182** (§19.3). D4 is dropped.
+- **R2-183** (§19.4). Direction M is OT-1's proposal (Q151, which also settles Q148).
+- **R2-184** (§19.5). OT1-1 to OT1-4 applied (outline 0d1967c), with (b)'s sentence on determinacy
+- **R2-185** (§19.6). The two readings of the 23 participants stay open, stated side by side (Q156).
+- **R2-186** (§19.7). N1 to N4 and OT1-5 to OT1-9 applied: notebook, data and records 8f9ad21, outline
+- **R2-187** (§19.8). A survey for Q147; nothing specified or applied.
+- **R2-188** (§19.9). Q147 settled: Conjectures I–IV are not part of the thesis.
+- **R2-189** (§19.10). OT2-2 and OT2-3 applied (outline 584a6bd).
+- **R2-190** (§19.11). OT2-1′ applied (outline 45bc062): Section 0 ends with a roadmap after *Core terminology*.
+- **R2-191** (§20.1). An evaluation; nothing specified or applied.
+- **R2-192** (§20.2). An evaluation; nothing specified.
+- **R2-193** (§20.3). A structure is proposed; no text is specified.
+- **R2-194** (§20.4). Sub-subsections §2.3.1 to §2.3.3 (Q165); goal 5 in §3.4, with a pointer from §2.3.3
+- **R2-195** (§20.5). The phrase is explained, and the text specified in §20.4 is rewritten without
+- **R2-196** (§20.6). The block is shortened (version 3 below replaces version 2 of §20.5).
+- **R2-197** (§20.7). LC-1 to LC-8 are applied in version 3 (§20.6), with LC-5 as worded in §20.5 (outline
+- **R2-198** (§20.8). A draft is given below (LC-9).
+- **R2-199** (§20.9). LC-9 is applied as drafted in §20.8 (outline 950dbd6).
+- **R2-200** (§21.1). An evaluation; nothing is specified or applied.
+- **R2-201** (§21.2). Three positions of the user are recorded, and §21.1 is corrected by them.
+- **R2-202** (§21.3). The draft of §21.2 is rewritten so that no sentence of the new text uses "it", "its",
+- **R2-203** (§21.4). The draft of MR-2 claimed that the results show that some patterns can be understood
+- **R2-204** (§21.5). The second place of MR-4 takes the user's wording.
+- **R2-205** (§21.6). (set out as a list in that subsection)
+- **R2-206** (§21.7). The item compared a log-weight, called "finite", with probabilities, called "zero".
+- **R2-207** (§21.8). The three drafts are applied (outline cad0351).
+- **R2-208** (§22.1). An evaluation.
+- **R2-209** (§22.2). (set out as a list in that subsection)
+- **R2-210** (§22.3). The user's clause replaces versions 1 and 2 of §22.2.
+- **R2-211** (§22.4). The user's sentence replaces the three sentences of §22.3 that followed the user's
+- **R2-212** (§22.5). Applied (outline cb2c8cf).
+- **R2-213** (§22.6). Groups B and C are specified as follows and await the user's word.
+- **R2-214** (§22.7). An evaluation.
+- **R2-215** (§22.8). A clarification.
+- **R2-216** (§22.9). Q190 is settled: §5.3.2 is written under the second placement of §5.2.5, and the
+- **R2-217** (§22.10). (set out as a list in that subsection)
+- **R2-218** (§22.11). Applied (outline b69860f): groups B and C (§22.6), EP-6 (§22.9) and the asymmetry
+- **R2-219** (§22.12). Applied (outline b8f0dbe).
+- **R2-220** (§22.13). Stage 1 is specified as follows and awaits the user's word.
+- **R2-221** (§22.14). Applied (outline 57b45ae).
+- **R2-222** (§22.15). Stage 2 and the plan are specified as follows and await the user's word.
+- **R2-223** (§22.16). (set out as a list in that subsection)
+- **R2-224** (§22.17). Applied (notebook 3c274f8; outline 5dcb30f).
+- **R2-225** (§22.18). Applied (outline 85a8c5b).
+- **R2-226** (§22.19). Applied (notebook and outline, dce586b).
+- **R2-227** (§22.20). Applied (notebook 1c55876; decision C12).
+- **R2-228** (§22.22). Applied (outline 5154caf).
+- **R2-229** (§22.23). The 78 edits of §22.22 (`lp_s2.py`, `lp_s3.py`) are applied as drafted (outline
+- **R2-230** (§22.24). (set out as a list in that subsection)
+- **R2-231** (§22.25). The 261 edits of §§22.23 and 22.24 (`lp_s4a.py`, `lp_s4b.py`, `lp_s5a.py`,
+- **R2-232** (§22.26). The table of §22.25 and the note under the table replace the table and the note at
+- **R2-233** (§22.27). (set out as a list in that subsection)
+- **R2-234** (§22.28). (set out as a list in that subsection)
+- **R2-235** (§22.29). The sentence was unclear and is explained here.
+- **R2-236** (§22.30). Two checks are made and recorded.
+- **R2-237** (§22.31). §1.3.2 is to state the form of the utterance of Degen et al.
+- **R2-238** (§22.32). (set out as a list in that subsection)
+- **R2-239** (§22.33). The drafts of §22.32 for Q227 are replaced by the drafts below, in which the
+- **R2-240** (§22.34). The agent's caution of §22.33 (item 3) is withdrawn: the caution set two uses of
+- **R2-241** (§22.35). The record of §22.34 is corrected in one respect, and the user's argument is recorded
+- **R2-242** (§22.36). The agent's objection to "entails" (§22.35) is withdrawn on the user's three
+- **R2-243** (§22.37). The agent's account of the "premise between steps 2 and 3" (§§22.35 and 22.36) had
+- **R2-244** (§22.38). (set out as a list in that subsection)
+- **R2-245** (§22.39). Q241 is settled with one addition.
+- **R2-246** (§22.40). Q243 is settled by "Good": the sentence that defines the affirmability of an
+- **R2-247** (§22.41). The third consequence of §22.40 takes the user's wording.
+- **R2-248** (§22.42). A question; the agent answers, and nothing is applied.
+- **R2-249** (§22.43). Q246 is answered.
+- **R2-250** (§22.44). Q247 is answered: the agent's statement of §22.43 is corrected in three points.
+- **R2-251** (§22.45). The explanation follows the five steps.
+- **R2-252** (§22.46). The first half of Q250 is settled: the draft of §22.45 and the computation that both
+- **R2-253** (§22.47). The second half of Q250 is answered, and with it Q244.
+- **R2-254** (§22.48). Q251 is settled: the override is available on scale A only, because on scale B every
+- **R2-255** (§22.49). The passage on Experiment 1 of Goodman and Stuhlmüller (2013), which is the six
+- **R2-256** (§22.50). The nine additions of §22.40 are restated below after a language pass.
+- **R2-257** (§22.51). The user's sentences replace the sentences of §22.50 in additions 4 and 5, and the
+- **R2-258** (§22.52). (set out as a list in that subsection)
+- **R2-259** (§22.53). Q255 and Q258 are settled.
+- **R2-260** (§22.54). Open task EP-T2 is carried out.
+- **R2-261** (§22.56). (set out as a list in that subsection)
+- **R2-262** (§22.57). The position is recorded.
+- **R2-263** (§22.58). (set out as a list in that subsection)
+- **R2-264** (§22.59). The outline is compiled into `thesis_outline/progress_report/integrated_outline.tex`
+
+#### 5. Section map of the original
+
+Citations of the form "revision 2 §16.19" resolve through this map and the full original.
+
+- l. 27: 0. Instructions (the user's, verbatim, 2026-09-27)
+- l. 126: 1. Procedure
+  - l. 128: 1.1 The rule of this revision
+  - l. 145: 1.2 Task identifiers and status
+  - l. 154: 1.3 Order of application
+  - l. 167: 1.4 Checkpoint and backups
+  - l. 177: 1.5 Verification after each application
+  - l. 187: 1.6 New citations
+- l. 203: 2. Composition guide (applied 2026-09-27)
+- l. 234: 3. Section 0: Introduction
+  - l. 239: IN1. Renumber, retitle and merge (user, 2026-09-27)
+  - l. 250: IN2. Remove what the merge duplicates (agent addition)
+  - l. 262: IN3. State the thesis explicitly (user's rule, Entry 7; wording is an agent draft)
+  - l. 286: IN4. The status of Marr's levels (user, 2026-09-27)
+  - l. 321: IN5. Pointers in Section 0
+- l. 327: 4. Section 1
+  - l. 329: S1-1. Section 1.4: what "grammatical" names (user, 2026-09-27)
+  - l. 392: S1-2. Section 1.4: prior-independence and what fixes "coherence" and "adds information" (user, 2026-09-27; position taken, Q4)
+  - l. 430: S1-8. Section 1.4: Stalnaker's possible worlds, a priori knowledge, and a Bayesian prior (the user, 2026-09-27; R2-10)
+  - l. 588: S1-9. Section 1.4: a footnote on context-blindness and our present architecture (the user, 2026-09-27; R2-11)
+  - l. 627: S1-3. Section 1.5: the tension between grammatical accounts and standard RSA (user, 2026-09-27; revised after S1-8, R2-20)
+  - l. 686: S1-4. Section 1.6: four questions about the alternatives set (user, 2026-09-27)
+  - l. 707: S1-5. Section 1.7: what a scale is, formally (user, 2026-09-27)
+  - l. 754: S1-6. Section 1.8: rename and remove two items (user, 2026-09-27)
+  - l. 768: S1-7. Pointers in Section 1
+- l. 774: 5. Section 2
+  - l. 776: S2-0. Scope, and where the current content goes (user, 2026-09-27; Entry 8)
+  - l. 829: S2-1. Section 2.1: the Gaussian density and the Bayesian brain hypothesis (user's goal 1)
+  - l. 857: S2-2. Section 2.2: Bogacz's construction in one dimension (user's goal 2)
+  - l. 909: S2-3. Section 2.3: from Rao and Ballard to the free-energy principle (user's goal 3)
+  - l. 940: S2-4. Section 2.4: the challenges (user's goal 4)
+  - l. 982: S2-5. Section 2.5: elicitation, falsifiability, and stipulations (user's goal 5)
+  - l. 1049: S2-6. The footnote on four terms, at the end of Section 2 (user, 2026-09-27)
+- l. 1109: 6. Pointers
+  - l. 1111: P1. Pointers to add in Sections 0–2 (user's rule, Entry 9)
+- l. 1143: 7. Language sweep (Entry 6), applied last
+  - l. 1145: L1. British spelling
+  - l. 1156: L2. APA 7th in-text citations
+  - l. 1166: L3. Complete sentences, and the four terms after the footnote
+  - l. 1176: L4. The four terms before the footnote (user's ruling R2-2)
+  - l. 1208: L5. "This paper", never "this dissertation" (the user's rule, 2026-09-27; R2-7)
+- l. 1220: 8. Section 3 intake: content moved out of Section 2
+  - l. 1248: 8.1 Verbatim text of lines leaving Sections 0–2 (baseline 7ecc834)
+- l. 1263: 2.1 Free energy, generative models, and model inversion
+- l. 1271: 2.2 Three commitments of the canonical framework
+- l. 1283: 2.3 Variational free energy
+- l. 1298: 2.4 Local, error-driven message passing
+- l. 1308: 2.5 Excluded machinery
+- l. 1313: 2.6 Timescales, recurrence, and joint settlement
+- l. 1326: 2.7 Limits of the framework and the level of the claim
+- l. 1336: 9. Questions for the user
+- l. 1383: 10. Rulings
+- l. 1572: 11. Application log
+- l. 1637: 12. Review round ER: an external review of Sections 1–2 (2026-09-28)
+  - l. 1669: ER1. Section 1.5: the classification does not fix the architecture (approved, R2-30)
+  - l. 1690: ER2. Section 2.2: the delta approximation and the bound (specified)
+  - l. 1712: ER3. Section 1.3: what the limits recover (specified)
+  - l. 1726: ER4. Section 1.4: the context set and the prior (task T-ER4, held for this round)
+  - l. 1850: ER5. Sections 1.4–1.5: grading without a measure (approved, R2-31)
+  - l. 1882: ER6. Section 2.2: what Gaussianity supplies (specified)
+  - l. 1898: ER7. Section 2.5: identifiability relative to observations (approved, R2-33; task T-ER7)
+  - l. 2007: ER8. Section 2.5: elicitation (approved, R2-34)
+  - l. 2037: ER9. Section 1.4: innocent exclusion (specified)
+  - l. 2052: ER10. Section 1.3: the evidence tied to its tasks (specified)
+  - l. 2067: ER11. Sections 1.6–1.7: alternatives and scales (specified)
+  - l. 2094: ER12. Sections 2.2–2.4: biological plausibility (approved, R2-35)
+  - l. 2114: ER13. Section 1.1: the criteria are an operational signature (approved as recommended, R2-36)
+  - l. 2120: ER14. Footnote [^contextblind]: an analogy (approved as recommended, R2-36)
+  - l. 2126: ER application (2026-09-28)
+  - l. 2160: T-ER4 and T-ER7 application (2026-09-28)
+  - l. 2181: T-ER4 item 6 in main.ipynb (2026-09-28)
+  - l. 2203: The two new citations verified (2026-09-28, the user's instruction)
+  - l. 2228: Givant and Halmos (2009) checked against the text; Appendix A reworded (2026-09-28)
+- l. 2255: 13. Section 3 round (opened 2026-09-28)
+  - l. 2257: 13.0 The user's instructions (verbatim, 2026-09-28)
+  - l. 2270: 13.1 Rules of this round (the user's points 5 and 6)
+  - l. 2296: 13.2 Status ledger of Section 3's design elements
+  - l. 2341: 13.3 Blocks
+  - l. 2668: 13.4 Questions for the user (Section 3 round)
+  - l. 2715: 13.5 Application log (2026-09-28)
+- l. 2756: Section strategy: determinacy
+- l. 2766: 3.1 Design requirements
+- l. 2773: 3.2 Continuous state and soft lexical field
+- l. 2783: 3.3 Prediction chain and semantic threshold
+- l. 2799: 3.4 Dynamics, convergence, and locality
+- l. 2808: 3.5 Utility basis: tilt and width
+- l. 2815: 3.6 Two read-outs
+  - l. 2830: Stipulations
+- l. 2840: 14. Section 3 follow-up (2026-09-28)
+  - l. 2842: 14.0 The user's instructions (verbatim, 2026-09-28)
+  - l. 2858: 14.1 Blocks
+  - l. 2920: 14.2 Questions
+  - l. 2936: 14.3 The user's answers (2026-09-28), and the blocks as amended
+  - l. 3006: 14.4 Application log (2026-09-28)
+  - l. 3031: 14.5 No citation of Gu (2026-09-28)
+- l. 3042: 15. Review round S3R: an external review of Section 3 (2026-09-29)
+  - l. 3073: S3R1. Section 3.1–3.2: Gaussianity is over field amplitudes, not over the world scale (point 1)
+  - l. 3138: S3R2. Section 3.2: the two priors are over different domains (point 2)
+  - l. 3175: S3R3. Section 3.3: the coupling condition, stipulated (point 3)
+  - l. 3208: S3R4. Section 3.2: the literal-listener limit at line 306 (point 4)
+  - l. 3221: S3R5. Section 3.3: zero utterance error needs the decoder too (point 5)
+  - l. 3247: S3R6. Section 3.3: endpoints — coordinate, resolution, representability (point 6)
+  - l. 3283: S3R7. Section 3.4: the relay's locality (point 7) — more serious than the review states
+  - l. 3360: S3R8. Section 3.4: three scopes of convergence (point 8)
+  - l. 3388: S3R9. Section 3.0: determinacy of the target versus of learning (point 9)
+  - l. 3421: S3R10. Section 3.6: the peak needs a selection operation (point 10)
+  - l. 3464: S3R11. The table: five smaller qualifications
+  - l. 3523: S3R12. Structure: state the objective (structural suggestion)
+  - l. 3557: 15.1 Questions for the user
+  - l. 3594: 15.2 The user's answers (2026-09-29), and the blocks as amended
+  - l. 3644: 15.3 Application log (2026-09-29)
+- l. 3681: 16. Round S4: Section 4 (opened 2026-09-30)
+  - l. 3687: 16.0 The user's instruction (verbatim, 2026-09-30)
+  - l. 3706: 16.1 Carried tasks
+  - l. 3717: 16.2 Tasks from the agent's review (the user: "record those as tasks")
+  - l. 3734: 16.3 The user's points, with what the agent found
+  - l. 3930: 16.4 Questions for the user
+  - l. 3956: 16.5 The user's answers (2026-09-30), and the blocks as amended
+  - l. 4092: 16.6 Questions still open
+  - l. 4101: 16.7 The user's answers (2026-09-30, second set), and the check of Q52
+  - l. 4178: 16.8 Questions still open
+  - l. 4185: 16.9 The user's points on Appendix F's setup, Q55, and the antonym flip (2026-09-30)
+  - l. 4280: 16.10 Questions still open
+  - l. 4289: 16.11 The user's answers (2026-09-30, third set)
+  - l. 4342: 16.12 Questions still open
+  - l. 4349: 16.13 The user's answers (2026-09-30, fourth set), Q54's separation, and Q62's options
+  - l. 4425: 16.14 Questions still open
+  - l. 4429: 16.15 Q62 answered (2026-09-30), and the count scales
+  - l. 4466: 16.16 Questions still open
+  - l. 4470: 16.17 What R1 does at \(n=4\) (probe, 2026-09-30)
+  - l. 4535: 16.18 The user's instruction on §4.2 (2026-09-30)
+  - l. 4628: 16.19 §4.1.1, the set-up (2026-09-30)
+- l. 4826: 17. Round S5: Sections 5–6 (opened 2026-09-30)
+  - l. 4828: 17.0 Carried tasks
+  - l. 4833: 17.1 The flip audit in §4.2 (the user, 2026-09-30)
+  - l. 4908: 17.2 Tasks from the agent's reading of §§5–6 (the user, 2026-09-30: "yes, record those as tasks")
+  - l. 4940: 17.3 §5.2, *Interpretation of the scale-class comparison* (specified 2026-09-30; not applied)
+  - l. 5002: 17.4 A new §5.1 (the user, 2026-09-30; opened, not yet specified)
+  - l. 5022: 17.5 The new §5.1 specified (2026-09-30; not applied)
+  - l. 5106: 17.6 The user's rulings on §17.5, and the citations verified (2026-09-30)
+  - l. 5169: 17.7 Vickers (1989) read in the book (2026-09-30)
+  - l. 5214: 17.8 §5.2: the user's rulings on Q68 and Q69, and the final text (2026-09-30; not applied)
+  - l. 5252: 17.9 §5.1, *Specification of an alternatives level* (specified 2026-10-01; not applied)
+  - l. 5394: 17.10 Two examples for §5.1 (the user, 2026-10-01; opened, not yet specified)
+  - l. 5477: 17.11 §5.1: the user's rulings on Q75–Q78, and the comparison with Katzir (2026-10-01; not applied)
+  - l. 5612: 17.12 The user's correction on the *some* example and on Katzir (2026-10-01)
+  - l. 5656: 17.13 Q80 confirmed; Q81, a survey of the literature on locality and complexity (2026-10-01)
+  - l. 5732: 17.14 The footnote on locality and complexity (the user, 2026-10-01; not applied)
+  - l. 5756: 17.15 The footnote, amended (the user, 2026-10-01; not applied)
+  - l. 5783: 17.16 Three loose thoughts on level A, exclusion and \(\theta_A\) (the user, 2026-10-01; under discussion)
+  - l. 5859: 17.17 The model probe on \(\theta_A\) (2026-10-01; an audit, not a result)
+  - l. 5949: 17.18 The conjecture on \(\theta_A\), stated as it is; the suspension on affirmability (2026-10-01; not applied)
+  - l. 6001: 17.19 Two corrections by the user: what zero and one are, and what is suspended about Vickers (2026-10-01; not applied)
+  - l. 6083: 17.20 The shared scale, and the partition by kernel (the user, 2026-10-01; not applied)
+  - l. 6164: 17.21 The user's four replies; scale identity examined against two sources (2026-10-01; not applied)
+  - l. 6304: 17.22 Identity as an algebraic property; the half-shut door; affirmability; why *empty* is maximum-class (the user, 2026-10-01; not applied)
+  - l. 6439: 17.23 The class sentence withdrawn by the user; Q97 approved (2026-10-01; not applied)
+  - l. 6496: 17.24 Q98, Q96, Q94 ruled; the three open questions on §5.1, elaborated (2026-10-01; not applied)
+  - l. 6618: 17.25 Reading A; a third solution for *some*; Q82 and Q79 approved (the user, 2026-10-01; not applied)
+  - l. 6698: 17.26 §5.0 and §5.1: the consolidated text (2026-10-01; not applied; awaits the user's word)
+  - l. 6870: 17.27 The solution at \(-\theta_L\) is not a contradiction (the user, 2026-10-01; §17.26 amended)
+  - l. 6908: 17.28 No readmission holds at high lexical strength (the user, 2026-10-01; §17.26 amended)
+  - l. 6934: 17.29 Q99 elaborated (2026-10-01; no ruling yet)
+  - l. 6987: 17.30 The upper bound is answered as the lower (the user, 2026-10-01; §17.26 amended)
+  - l. 7015: 17.31 \(\theta_A\) is inclusive (the user, 2026-10-01; §17.26 amended)
+  - l. 7059: 17.32 The point of the flip: a minimum adjective is true on \([\theta_A,\theta_L]\) (the user, 2026-10-01; §17.26 amended)
+  - l. 7114: 17.33 Q101 confirmed; Conjecture II to be revised (the user, 2026-10-01; not applied)
+  - l. 7186: 17.34 Which class-to-form maps are available, and which fits (the user, 2026-10-01; an evaluation, no ruling)
+  - l. 7275: 17.35 The map approved; where Conjectures I and II should be stated (the user, 2026-10-01; an evaluation, not applied)
+  - l. 7367: 17.36 Q103 and Q105 ruled; the split between Sections 4 and 5, as text (the user, 2026-10-01; not applied)
+  - l. 7437: 17.37 Kennedy and McNally (2005) read in the user's copy (2026-10-01; S5-25 ready, not applied)
+  - l. 7493: 17.38 Rotstein and Winter (2004) read in the published version (2026-10-01; §17.26's footnote amended)
+  - l. 7539: 17.39 The O corner (the user, 2026-10-01; a discussion, nothing specified)
+  - l. 7602: 17.40 Three questions on §17.39: Horn, Katzir and Singh's primitives, and where the O corner's cut lies (the user, 2026-10-01; a discussion, nothing specified)
+  - l. 7678: 17.41 The O corner framed as a conjecture (the user, 2026-10-01; §17.26 amended, not applied)
+  - l. 7714: 17.42 What separates *not all* from a minimum adjective is the type (the user, 2026-10-01; §17.26 amended)
+  - l. 7748: 17.43 The pointer to Conjecture I kept; Chierchia (2010) read for comparison (the user, 2026-10-01; nothing specified)
+  - l. 7830: 17.44 Conjecture I cites Chierchia (2010); two footnotes (the user, 2026-10-01; §17.26 amended, not applied)
+  - l. 7878: 17.45 The wording of Conjecture I's citation (the user, 2026-10-01; §17.44's draft amended)
+  - l. 7890: 17.46 Section 5 broken into two sections (the user, 2026-10-01; not applied)
+  - l. 7981: 17.47 The two titles; Section 5's subsections to be reorganized (the user, 2026-10-01; a proposal, not applied)
+  - l. 8120: 17.48 Section 5 under the new structure: the consolidated text (the user, 2026-10-01; not applied; awaits the user's word)
+  - l. 8417: 17.49 §§6.2–6.7 aligned with Sections 1–5 (the user, 2026-10-01; not applied; awaits the user's word)
+  - l. 8577: 17.50 Applied: Section 4's changes and four reference-list entries (the user, 2026-10-01)
+  - l. 8629: 17.51 Applied: S5-25, the two marks on Kennedy and McNally (the user, 2026-10-01)
+  - l. 8643: 17.52 Sections 5 and 6 applied, after a language pass (the user, 2026-10-01)
+  - l. 8874: 17.53 The four items left: three sites in the outline, and the notebook's prose (the user, 2026-10-01)
+  - l. 9151: 17.54 The indicative word allocation, reviewed and re-derived (the user, 2026-10-01)
+  - l. 9210: 17.55 The allocation at 20,000 words; the appendix declaration in §0 (the user, 2026-10-01)
+  - l. 9246: 17.56 The citations marked [verify], checked (the user, 2026-10-01)
+  - l. 9366: 17.57 The sources of §1.4, read in the user's copies (the user, 2026-10-01)
+  - l. 9436: 17.58 Q112 and Q113 approved; Stalnaker's mark suspended (the user, 2026-10-01)
+  - l. 9462: 17.59 Franke et al. (2016) dropped (the user, 2026-10-01)
+  - l. 9482: 17.60 Bruineberg dropped; Bott and Noveck, and Hirschberg, read (the user, 2026-10-01)
+  - l. 9514: 17.61 Krantz dropped; four sources of §2.5 read; Duhem cannot be found (the user, 2026-10-01)
+  - l. 9553: 17.62 The sources of the footnote of §5.2.4, read in the user's copies (the user, 2026-10-02)
+  - l. 9589: 17.63 The sources of §§2.1–2.3, read in the user's copies (the user, 2026-10-02)
+  - l. 9629: 17.64 Stalnaker found; a paper on Duhem checked (the user, 2026-10-02)
+  - l. 9676: 17.65 Q115 and Q116 ruled; no mark remains (the user, 2026-10-02)
+  - l. 9712: 17.66 The notebook's citations checked; three marks the outline's check had missed (the user, 2026-10-02)
+  - l. 9797: 17.67 The notebook's sources read in the user's copies; the edits specified (the user, 2026-10-02)
+  - l. 9851: 17.68 The remaining sources read; two more findings (the user, 2026-10-02)
+  - l. 9889: 17.69 Grice read; S2 checked; all edits applied (the user, 2026-10-02)
+- l. 9945: 18. Round BL: literature that Sections 3–6 introduce on the point (opened 2026-10-02)
+  - l. 9947: 18.1 The review (the user, 2026-10-02)
+  - l. 10024: 18.2 The rulings on §18.1; the structure and the text specified (the user, 2026-10-02)
+  - l. 10265: 18.3 Q120 and Q122–Q124 ruled; §1.0, §1.1, §1.2 and the cost citations specified (the user, 2026-10-02)
+  - l. 10387: 18.4 Franke et al. (2016) listed as a task; the seventy-two edits applied (the user, 2026-10-02)
+  - l. 10455: 18.5 BL-14 and BL-15: is a citation needed? (the user, 2026-10-02)
+  - l. 10512: 18.6 BL-14a and BL-14b applied; a survey of the literature for BL-15a (the user, 2026-10-02)
+  - l. 10589: 18.7 BL-15a applied as a sentence and a footnote; BL-21 and BL-22 closed (the user, 2026-10-02)
+  - l. 10620: 18.8 BL-18 examined: *contrary* and *contradictory* (the user, 2026-10-02)
+  - l. 10680: 18.9 BL-18 applied; the two vocabularies for an antonym pair (the user, 2026-10-02)
+  - l. 10751: 18.10 V-1 to V-3 applied, V-3 as a footnote (the user, 2026-10-02)
+  - l. 10770: 18.11 BL-19: the uncited entries; Chierchia (2017); the ignorance inference (the user, 2026-10-02)
+  - l. 10860: 18.12 Chierchia (2017) read; IG-2 rejected; the two implicatures under one representation (the user, 2026-10-02)
+  - l. 10974: 18.13 Q132 applied; the pointer of BL-19c corrected (the user, 2026-10-02)
+  - l. 11013: 18.14 The mode is not local either (the user, 2026-10-02)
+  - l. 11050: 18.15 Q130 applied; BL-19 closed (the user, 2026-10-02)
+  - l. 11077: 18.16 Franke et al. (2016) read; what it claims and where it could enter §2.5 (the user, 2026-10-02)
+  - l. 11200: 18.17 Franke et al. (2016) cited; how the two choices of prior are justified (the user, 2026-10-02)
+  - l. 11299: 18.18 The two grounds placed; the prior varied once (the user, 2026-10-02)
+  - l. 11404: 18.19 JP-6 redrafted (the user, 2026-10-02)
+  - l. 11427: 18.20 JP-6′ applied (the user, 2026-10-02)
+  - l. 11438: 18.21 B16 confirmed; BL-14n applied (the user, 2026-10-02)
+  - l. 11461: 18.22 The nine marks checked against the user's copies (the user, 2026-10-02)
+  - l. 11542: 18.23 Lewis and Bastiaansen (2015) and Wolpert (2008) verified (the user, 2026-10-02)
+  - l. 11571: 18.24 R-1 and G-1 explained (the user, 2026-10-02)
+  - l. 11633: 18.25 The literature on self-inference and cost, as one argument (the user, 2026-10-02)
+  - l. 11681: 18.26 §6.3 rebuilt: the plausibility of cost-inference (the user, 2026-10-02)
+  - l. 11740: 18.27 §6.3 redrafted: halting first, then the bound (the user, 2026-10-02)
+  - l. 11798: 18.28 §6.3 shortened; Wolpert restated (the user, 2026-10-02)
+  - l. 11838: 18.29 §6.3 applied; round BL's tasks closed (the user, 2026-10-02)
+- l. 11860: 19. Round OT: open tasks after round BL (opened 2026-10-03)
+  - l. 11862: 19.1 Two tasks listed (the user, 2026-10-03)
+  - l. 11899: 19.2 OT-1: directions laid out (the user, 2026-10-03)
+  - l. 11968: 19.3 OT-1: D4 dropped; the lexical cuts as attractors (the user, 2026-10-03)
+  - l. 12029: 19.4 OT-1: M approved; two options; the data sought (the user, 2026-10-04)
+  - l. 12077: 19.5 OT-1 applied; option (a) checked against individual responses (the user, 2026-10-04)
+  - l. 12143: 19.6 OT-1: the 23 left open; the finding into the paper; a claim withdrawn (the user, 2026-10-04)
+  - l. 12226: 19.7 OT-1's finding applied (the user, 2026-10-04)
+  - l. 12259: 19.8 OT-2: how published works frame conjectures (the user, 2026-10-04)
+  - l. 12311: 19.9 OT-2: Q147 settled; the roadmap specified (the user, 2026-10-04)
+  - l. 12356: 19.10 OT-2: §5.0 and §6.7 applied; the roadmap reworded (the user, 2026-10-04)
+  - l. 12373: 19.11 Round OT closed (the user, 2026-10-04)
+- l. 12381: 20. Round LC: the forms of locality (opened 2026-10-04)
+  - l. 12383: 20.1 The notions of §2.3 compared in form (the user, 2026-10-04)
+  - l. 12478: 20.2 Weight sharing: the debate, the biological evidence, and the violations under the other forms (the user, 2026-10-05)
+  - l. 12560: 20.3 How the locality material is to be structured (the user, 2026-10-05)
+  - l. 12642: 20.4 The locality block specified (the user, 2026-10-05)
+  - l. 12762: 20.5 The block rewritten in full sentences (the user, 2026-10-05)
+  - l. 12848: 20.6 The block shortened; the remaining sources held and the carried sentences checked (the user, 2026-10-05)
+  - l. 12960: 20.7 The locality block applied (the user, 2026-10-05)
+  - l. 12995: 20.8 §5.2.4: the two arguments separated by form (the user, 2026-10-05)
+  - l. 13028: 20.9 LC-9 applied; round LC closed (the user, 2026-10-05)
+- l. 13041: 21. Round MR: Marr's levels and the relation to RSA (opened 2026-10-05)
+  - l. 13043: 21.1 Whether the architecture is inconsistent with RSA's computational goal (the user, 2026-10-05)
+  - l. 13144: 21.2 Local computation as the generating constraint; the line between the levels; what "algorithmic peculiarity" means (the user, 2026-10-05)
+  - l. 13214: 21.3 Pronouns removed from the draft (the user, 2026-10-05)
+  - l. 13250: 21.4 What the result shows and what the conjectures suggest (the user, 2026-10-05)
+  - l. 13283: 21.5 MR-4, the second place, reworded (the user, 2026-10-05)
+  - l. 13297: 21.6 MR-1 to MR-6 applied; the differences from RSA and the pronoun revision drafted (the user, 2026-10-05)
+  - l. 13388: 21.7 Two items of MR-7 reworded: quantities compared on one scale (the user, 2026-10-05)
+  - l. 13414: 21.8 MR-7, MR-8, LC-10 and the wording of §6.7 applied; round MR closed (the user, 2026-10-05)
+- l. 13432: 22. Round EP: a full edit pass of the outline (opened 2026-10-06)
+  - l. 13434: 22.1 Findings of the full edit pass (the user, 2026-10-06)
+  - l. 13726: 22.2 Rulings on Q182 to Q188; the thesis statement proposed; group A drafted (the user, 2026-10-06)
+  - l. 14005: 22.3 The thesis statement: the user's clause, and the concept of algorithmic-level peculiarity invoked (the user, 2026-10-06)
+  - l. 14089: 22.4 The sentence on algorithmic-level peculiarity in the user's wording (the user, 2026-10-06)
+  - l. 14119: 22.5 The thesis statement, the supporting sentences and group A applied (the user, 2026-10-06)
+  - l. 14159: 22.6 Groups B and C drafted (2026-10-06)
+  - l. 14473: 22.7 Two types of asymmetry, checked against Experiment 2 (the user, 2026-10-06)
+  - l. 14555: 22.8 Two statements of §22.7 clarified; the reading of *full* and *empty* withdrawn (the user, 2026-10-06)
+  - l. 14611: 22.9 The placement approved; the problem of §5.1.3 set out (the user, 2026-10-06)
+  - l. 14708: 22.10 The first course taken; the reading of zero and one made explicit; the cut-by-cut comparison in the notebook (the user, 2026-10-06)
+  - l. 14866: 22.11 Groups B and C, EP-6 and the asymmetry drafts applied, with two changes by the user (the user, 2026-10-06)
+  - l. 14924: 22.12 The degree-zero image; "What a scale's identity can be" (the user, 2026-10-06)
+  - l. 14954: 22.13 Group D, stage 1: the drops of Section 3 drafted (2026-10-06)
+  - l. 15125: 22.14 Stage 1 and the opening of the identity bullet applied (the user, 2026-10-06)
+  - l. 15151: 22.15 Group D, stage 2 (Section 4) drafted; the plan of what is to be moved into the notebook (2026-10-06)
+  - l. 15322: 22.16 Stage 2 applied; a sourcing claim corrected; the moves specified in part (the user, 2026-10-06)
+  - l. 15443: 22.17 M1, M2, M3, M6 and the drop of the margin applied; M5 withdrawn (the user, 2026-10-06)
+  - l. 15487: 22.18 The coined term "base world prior" aligned; the third stage of drops (the user, 2026-10-06)
+  - l. 15544: 22.19 The notebook's text aligned with the coined term; no bare "the prior" (the user, 2026-10-06)
+  - l. 15603: 22.20 The code cells aligned with the coined term; a sentence of Text cell 2 removed (the user, 2026-10-06)
+  - l. 15645: 22.21 The language pass begun: Section 0, Section 1 and the variants of spelling drafted (the user, 2026-10-06)
+  - l. 15728: 22.22 Sections 0 and 1 applied; "§" throughout; Sections 2 and 3 drafted (the user, 2026-10-06)
+  - l. 15780: 22.23 Sections 2 and 3 applied; Sections 4 to 6 drafted (the user, 2026-10-07)
+  - l. 15853: 22.24 The wording of LP4-42; the reading of "the band" confirmed (the user, 2026-10-07)
+  - l. 15869: 22.25 Sections 4 to 6 applied; the language pass complete; the word-allocation table drafted (the user, 2026-10-07)
+  - l. 15929: 22.26 The table applied; a list of contents that could be dropped (the user, 2026-10-07)
+  - l. 16034: 22.27 The list saved as an open task; the user's argument on the number of atoms, and what the notebook shows (the user, 2026-10-07)
+  - l. 16133: 22.28 The table to be reported; the argument, the user's judgement and the literature; drafts (the user, 2026-10-07)
+  - l. 16248: 22.29 A sentence of the agent's report explained; one ground withdrawn; the last part of Draft B redrafted (the user, 2026-10-07)
+  - l. 16286: 22.30 The form of *some* in Degen et al. (2015); the partitive and the proper part (the user, 2026-10-07)
+  - l. 16335: 22.31 The four works on the partitive read; the addition to §1.3.2 drafted (the user, 2026-10-07)
+  - l. 16410: 22.32 Three rulings; Marty's argument against Barker; the thesis statement and §6.7 drafted (the user, 2026-10-07)
+  - l. 16485: 22.33 Q231 redrafted; Barker's entailment stated; what "competition" means at the two levels (the user, 2026-10-07)
+  - l. 16579: 22.34 The two marked negations are of different kinds; stress and the exhaustive reading of the bare *some* (the user, 2026-10-07)
+  - l. 16651: 22.35 The difference between the two negations restated; the user's argument from affirmability (the user, 2026-10-07)
+  - l. 16721: 22.36 The user's replies on "entails"; the premise between steps 2 and 3 clarified (the user, 2026-10-07)
+  - l. 16792: 22.37 The direction between exhaustivity and the affirmability of the negated alternative (the user, 2026-10-07)
+  - l. 16845: 22.38 The table confirmed; the argument is to enter the paper; affirmability per Vickers; placement and a draft (the user, 2026-10-07)
+  - l. 16913: 22.39 Affirmability of an entry and of the kernel of the entry (the user, 2026-10-07)
+  - l. 16959: 22.40 An overview of what this round would add; the partitive studies read through affirmability (the user, 2026-10-07)
+  - l. 17040: 22.41 The third consequence of §22.40 in the user's wording (the user, 2026-10-07)
+  - l. 17064: 22.42 What the problem with the second condition of Goodman and Stuhlmüller is (the user, 2026-10-07)
+  - l. 17132: 22.43 The two readings of "the letters"; Q246 answered (the user, 2026-10-07)
+  - l. 17196: 22.44 Three corrections: exhaustivity and affirmability are equivalent; both are defined within the domain; access is not divided (the user, 2026-10-07)
+  - l. 17239: 22.45 The explanation in five steps: two maximal individuals, two scales, blind exhaustification (the user, 2026-10-07)
+  - l. 17311: 22.46 The computation confirmed; the result of Goodman and Stuhlmüller's Experiment 1 restated (the user, 2026-10-07)
+  - l. 17337: 22.47 A declared ignorance may override the affirmability that the partitive gives (the user, 2026-10-07)
+  - l. 17381: 22.48 Scale B and the response format; what a listener without exhaustification favours; declarations of existence and of property (the user, 2026-10-07)
+  - l. 17437: 22.49 The passage on the experiment with the letters is kept outside the paper (the user, 2026-10-07)
+  - l. 17462: 22.50 A language pass on the drafted additions (the user, 2026-10-08)
+  - l. 17609: 22.51 The user's revisions to additions 2, 4 and 5 (the user, 2026-10-09)
+  - l. 17735: 22.52 The sentence on the two readings deleted; the ground of "arguably" as a footnote (the user, 2026-10-09)
+  - l. 17784: 22.53 The word to apply; what is applied and what is held (the user, 2026-10-09)
+  - l. 17836: 22.54 Open task EP-T2: the notebook block for the least number of atoms, specified (the user, 2026-10-09)
+  - l. 17905: 22.55 Open task EP-T2 closed: the run, and the additions applied after the run (2026-10-09)
+  - l. 17966: 22.56 Rulings on the bullet of §6.6; the works needed; the second ground explained (the user, 2026-10-09)
+  - l. 18045: 22.57 The input is text: stress is not known to the present architecture (the user, 2026-10-09)
+  - l. 18095: 22.58 The drafts approved; the three works supplied and read; the last additions applied (the user, 2026-10-09)
+  - l. 18165: 22.59 The outline as a PDF for a progress report (the user, 2026-10-09)
+
+*Full original:* `git show 422ce72:"thesis_outline/revision 2.md"`
+
+---
+
+<a id="r27" name="r27"></a>
+
+## 27. Revision 3: the relay does not make the update of θ_u local
+
+*Was* `thesis_outline/revision 3.md`
+
+**Opened** 2026-09-29 15:31 · **Closed** 2026-09-29 20:54 · 12 commits
+
+**Settled** R3-1–R3-10; R3-T1–R3-T9 (applied in round S5, §26); U2 and U3 examined
+
+**Opened by**
+
+> Start a new revision3.md for this new finding on relay. We wouldn't want to hide anything. List
+> what we currently know in it and we will figure out a plan from there.
+
+#### 1. The finding and its outcome
+
+An external review of Section 3 (revision 2 §15, point S3R7) noted that the relay's learning rule pools
+products across K relay–error pairs. Checked against Appendix B's own criterion, the problem was more
+serious than the review stated: the relay does not make the update of θ_u local. The record listed
+every place the contrary claim appeared (§4), what the finding implies for the commitment to locality
+(§5) and the options (§6), without a plan until the user ruled.
+
+- **R3-1.** The departure is stated as it is.
+- **R3-2.** The relay is retired: `appendix_E.ipynb` moved to `archive/`, with a README.
+- **R3-3.** θ_u is the gain of the one projection as a whole, applied at the utility unit after
+  pooling, a commitment that extends Bogacz's synaptic statement of local plasticity.
+- **R3-4.** Sections 0–3 and the notebook changed in one pass (commits 1eb0212, 6554e93, 6ca4a7a);
+  Sections 4–6 listed as tasks R3-T1–R3-T5, applied in round S5.
+- **R3-6, R3-7.** U2 (weight transport) and U3 (literature on a gain shared across a projection)
+  examined; the literature goes into the footnote `[^sharedgain]`.
+- **R3-8, R3-9, R3-10.** Notes for the Section 5 round: m = 1 for the whole architecture, so μ_u
+  becomes one real value; tilt and width restated as patterns across the alternatives levels'
+  log-odds units; a new open item on how one utility column serves several domains (R3-T9).
+
+#### 2. The decisions, verbatim
+
+| # | Date | Decision |
+|---|---|---|
+| R3-1 | 2026-09-29 | Option (i), §6.2: the departure is stated as it is. The user: "We want to state the departure as is." |
+| R3-2 | 2026-09-29 | Q-R3-1: the relay is retired. `appendix_E.ipynb` moves to `archive/`, outside the paper's materials, with a README saying why. The user: "The relay should be retired. Move it to an archive folder outside the paper's materials. Then plan what should be changed in main.ipynb and in the outline." **Applied** (`git mv`; `archive/README.md`) |
+| R3-3 | 2026-09-29 | Q-R3-2: the commitment of §10.0 is accepted: \(\theta_u\) is the gain of the one projection as a whole, applied at the utility unit after pooling, a commitment that extends Bogacz's synaptic statement of local plasticity |
+| R3-4 | 2026-09-29 | The user: "Now apply all changes to relevant places in section 1-3. Any changes that are to be made to sections 4-6 should be listed as pending tasks and applied when we move on to those sections." Applied (§11); Sections 4–6 listed as tasks R3-T1 to R3-T5 |
+| R3-5 | 2026-09-29 | Q-R3-3: yes. Conclusion 5 leads with removing the locality departure, the complexity saving second. R3-T4 is now specified as O12 and waits for the Section 6 round |
+| R3-6 | 2026-09-29 | The user: "Examine U2 and U3." (§12) |
+| R3-7 | 2026-09-29 | Q-R3-5 and Q-R3-6: both approved. The user: "both approved. The literature on gain shared across units is worth mentioning in a footnote." U3-1 and U3-2's outline text therefore go into one footnote, `[^sharedgain]`, rather than inline. Applied (§12.5); R3-T6 recorded for Section 5 |
+| R3-8 | 2026-09-29 | The user: "record it as a note for the section 5.1 round. We want to present this conjecture to the reader so that the prior discussion on tilt and width don't end abruptly. Also we would want to clarify whether mu_u, the terminating prior, would become a single real value once there is an alternative level and m=1." Recorded as R3-T7 and R3-T8 (§11.1); nothing applied |
+| R3-9 | 2026-09-29 | Q-5.1-a answered (a): \(m=1\) for the whole architecture. The user: "I thought we meant m=1 for the whole architecture. If m=1 per level, then the S level would also get its own. That doesn't sound right." R3-T8 settled; R3-T7 restated (§11.4) |
+| R3-10 | 2026-09-29 | The user: "record the new open item as task for section 5's turn." Recorded as R3-T9 (§11.1) |
+
+#### 3. Section map of the original
+
+- l. 7: 0. The user's instruction (verbatim, 2026-09-29)
+- l. 14: 1. How the finding arose
+- l. 27: 2. The finding
+  - l. 29: 2.1 The equations involved
+  - l. 48: 2.2 Why the relay does not make Eq. (E4) local
+  - l. 77: 2.3 Where appendix_E's argument went wrong
+- l. 97: 3. What stands
+- l. 116: 4. What is now incorrect: every place the claim appears
+  - l. 118: 4.1 `appendix_E.ipynb`
+  - l. 146: 4.2 `main.ipynb`
+  - l. 161: 4.3 `thesis_outline/integrated_outline.md` (at c02c905)
+  - l. 177: 4.4 Agent records
+- l. 189: 5. What the finding implies for the commitment to locality
+- l. 206: 6. Options known so far (not a plan)
+  - l. 208: 6.1 Conditional wording, withdrawn
+  - l. 214: 6.2 (i) State the departure
+  - l. 223: 6.3 (ii) A gain per column
+  - l. 247: 6.4 (iii) \(m=1\) per level through the alternatives level
+  - l. 253: 6.5 Mechanisms outside the construction
+- l. 259: 7. Open questions, not yet checked
+- l. 286: 8. Decisions
+- l. 301: 9. Is there any reason to keep the relay? (the user's question, 2026-09-29)
+  - l. 337: Questions
+- l. 343: 10. Plan of changes (specified 2026-09-29; nothing applied)
+  - l. 352: 10.0 U1 first: where the gain sits
+  - l. 376: 10.1 `main.ipynb` (markdown, plus comments in one code cell; not re-executed)
+  - l. 454: 10.2 `thesis_outline/integrated_outline.md`
+  - l. 536: 10.3 Agent records (housekeeping, same pass)
+  - l. 554: 10.4 Order
+  - l. 565: 10.5 Questions
+- l. 575: 11. Application log (2026-09-29)
+  - l. 633: 11.1 Pending tasks for Sections 4–6 (to be applied in those rounds)
+  - l. 667: 11.2 Still open
+- l. 675: 12. U2 and U3 examined (2026-09-29, the user's instruction, R3-6)
+  - l. 680: 12.1 U2: weight transport
+  - l. 750: 12.2 U3: literature on a gain shared across a projection
+  - l. 811: 12.3 Proposals (specified; nothing applied)
+  - l. 828: 12.4 Questions
+  - l. 835: 12.5 Application (2026-09-29, R3-7)
+  - l. 867: 11.3 Notes for the Section 5.1 round (recorded 2026-09-29, R3-8)
+  - l. 961: 11.4 After R3-9: \(m=1\) for the whole architecture (2026-09-29)
+
+*Full original:* `git show b5f2c81:"thesis_outline/revision 3.md"`
+
+---
+
+<a id="r28" name="r28"></a>
+
+## 28. Rendering the integrated outline into paragraphs: draft 1
+
+*Was* `thesis_outline/render_paragraphs.md`
+
+**Opened** 2026-10-29 (the record's own date; first commit 2026-11-01 15:25) · **Closed** 2026-11-01
+22:03 · 7 commits
+
+**Settled** rendering decisions D1–D17; findings F1–F20; batches R0–R18; minor corrections MC1–MC112
+(logged in the original)
+
+**Opened by**
+
+> Compile the intergrated_outline.md bullet-points into paragraphs-style and put your result in a draft1.md. Refer to the composition guide.md and to Bogacz.md for writing/composition style. Be careful when you add a connecting-claim that was not in the bulletpoints. Document your work progress in a render_paragraphs.md. In this md, you can flag things/decisions that you are uncertain about to the user. You can also flag things in the bullet-points that you find problematic. You can fix the problems in the draft if you think they are minor and does not require the user' ruling; document any of these changes in render_paragraphs.md; remember do not change the integrated_outline.md file.
+>
+> To start, plan your rendering process in the render_paragraphs.md and include checkpoints and tasks for alignment inspection. This is a multi-step workflow because of hourly token limit, so you will want to plan your work as such.
+
+#### 1. Outcome
+
+`thesis_outline/draft1.md` was written from `integrated_outline.md` in inspected batches, R1–R15
+(§§0–6.7 and the reference list), with an alignment check (R16), an editing pass (R17) and a pass on
+flow and demonstratives (R18), all on 2026-10-29 to 2026-11-01. The outline was read-only throughout
+and kept its hash. Every added connecting claim went through a ledger (J1 onward); every minor
+correction was logged (MC1–MC112); questions went to the user as findings.
+
+- **R16 and R16a.** The alignment check restored eleven passages of the outline that the draft
+  lacked; the user reverted all eleven as intended omissions. Later work must not restore them.
+- **R17.** 49 targeted edits for register, flow and defensive writing; 47,379 → 46,881 words.
+- **R18.** 62 paragraph merges kept, about 260 demonstratives changed to *this* or *these*, with
+  *that* and *those* for a distant antecedent.
+
+The record was kept outside `agent/` at the user's request; it is folded in here at the user's
+instruction of 2026-12-03. Draft 1 was shortened into draft 2 from 2026-11-30 (§29).
+
+#### 2. Rendering decisions
+
+- **D1.** Preserve the argument before optimizing length
+- **D2.** Preserve section numbering and argumentative order
+- **D3.** Give each paragraph an argumentative purpose
+- **D4.** Follow Bogacz's explanatory method without importing content
+- **D5.** Keep editorial decisions separate from scientific decisions
+- **D6.** Preserve the project's naming and claim conventions
+- **D7.** Phenomena and generalization, not ranked demonstrations (user, R1a; terminology corrected by user, R1b)
+- **D8.** Develop the problem before giving the answer; connect paragraphs by their reasoning (user, R1a)
+- **D9.** Word choice carries theoretical scope (user, R1b)
+- **D10.** Introduce locality generally; state the implementation boundary as work still needed (user, R1b)
+- **D11.** Calibrate a qualification to the inference it actually limits (user, R1b)
+- **D12.** Scope limitations to the specified architecture (user, R1c)
+- **D13.** Equation convention
+- **D14.** selective connectors and academic voice
+- **D15.** findings before methods and explicit attribution
+- **D16.** explicit referents and developed qualifications (user, R7a)
+- **D17.** Qualifications need an explicit role (user, R9a)
+
+#### 3. Findings and questions
+
+- **F1.** Length versus coverage
+- **F2.** Status of Marr's distinction (§0)
+- **F3.** Global locality wording (§§0, 3.1, 3.4, 6.7)
+- **F4.** Bounded-scale motivation (§3.2)
+- **F5.** Small-domain evidence and the partitive (§§1.1, 6.6)
+- **F6.** Cost inference
+- **F7.** inherited argumentative connection, retained for review
+- **F8.** inherited scope of “not yet … checked quantitatively”
+- **F9.** source pointer repaired
+- **F10.** Vickers's negation and the scope of the comparison
+- **F11.** Full inference equivariance remains unestablished
+- **F12.** Boundary width and endpoint affirmability require further specification
+- **F13.** Endpoint convention for the empty solution (§5.2.3)
+- **F14.** Constituent alternatives and complementation (§5.2.3)
+- **F15.** Maximality and the lawyers example
+- **F16.** Interior cut and consistent strengthening
+- **F17.** Empty output and the symmetry problem
+- **F18.** Label of the second reading (§5.2.3), awaiting the user's ruling
+- **F19.** The form \([\theta_A,\theta_L]\) has two uses in the outline, for R13
+- **F20.** Meaning of all at an interior cut (flagged; interpretation unchanged)
+
+#### 4. Batches
+
+- R0, initial planning
+- R1, introduction rendered and inspected
+- R1a, revision following composition feedback
+- R1b, terminology, locality and explanatory significance
+- R1c, scope of the semantic–pragmatic question
+- R2, phenomena, scalar implicature and the probabilistic baseline
+- R3 opened; equation labels and §§1.4–1.6
+- R4 opened, scales, adjective evidence and borderline cases
+- R5: predictive-coding background, §§2.1–2.5
+- R6: proposed architecture, §§3.0–3.3
+- R7: dynamics, utility basis, read-outs and RSA comparison
+- R7a: academic prose and caveat review of §§2–3
+- R8: evaluation opening and §§4.1.0–4.1.3
+- R9: §§4.1.4–4.1.7
+- R9a: §4.1 flow and connector review
+- R9b: concise absolute-zero condition
+- R10: §4.2 opening and §§4.2.0–4.2.6
+- R10a: §4.2 defensive writing and connector review
+- R11: §§5.0–5.1
+- R11a: user rulings on F11/F12
+- R11b: section 5 prose review
+- R12: §5.2 opening and §§5.2.1–5.2.7
+- R12a: user ruling on F13
+- R12b: user ruling on F18
+- R13: review of intervening changes and §§5.3–5.4
+- R13a: whole-section review of §5
+- R14: discussion §§6.1–6.4
+- R14a: six user rulings on §5
+- R14b: user rulings on F14, F16 and F17
+- R14c: §5.4 requirements and the comparison class of Conjecture I
+- R15: §§6.5–6.7, the multidim footnote and the reference list
+- R15a: secondary citations
+- R15b: §0 against §6.7, and secondary citations
+- R16: full-draft alignment check against the outline
+- R16a: restorations undone
+- R17: editing pass of the full draft
+- R18: Flow and demonstratives (2026-11-01)
+
+*Full original:* `git show 3f9bdae:thesis_outline/render_paragraphs.md`
+
+---
+
+<a id="r29" name="r29"></a>
+
+## 29. Draft 2, its figures, and the rebuilt Xiang et al. item file
+
+*Was* `agent/2026-12-01-draft2-and-figures.md`
+
+**Opened** 2026-11-30 (worked in a cloud session; first commit 2026-12-01 18:36) · **Closed**
+2026-12-02 12:15 · 10 commits
+
+**Settled** F1–F5; items 1–10
+
+**Opened by**
+
+> I want to shorten my section 1 and 2. Refer to the papers on nature for how they present background
+> literature and suggest how I can trim down sections 1 and 2.
+
+#### 1. What was done
+
+- **Draft 2.** §§1–2 shortened (§1 7,821 → 3,925 words; §2 3,842 → 1,982), the removed derivations
+  moved to the notebook (Appendix D §6, Eqs. D8–D9); two edit passes; the appendix acronym renamed
+  *nbax*.
+- **Figures.** `figures/` holds one plotting module per figure, reading `main.ipynb`'s own
+  definitions; four tables replaced by figures; captions in `build_tex.py`.
+- **Build.** `thesis_outline/latex/build_tex.py` builds `draft2.tex` and `.pdf`; from 2026-12-02 with
+  Tectonic (no XeLaTeX on the machine) and STIX Two Math; author "Sicong Gu".
+- **The calligraphic F.** Replaced by Bogacz's plain F in draft 2 and in `main.ipynb`'s markdown,
+  except the two minimized free energies F(q) of Text cell 2.
+
+#### 2. Findings
+
+- **F1.** `curved_greenline` was a join artefact (Experiments 2 and 3 spell it with a hyphen), not an
+  absence of responses. The item file was rebuilt (audit `2026-12-01-xiang-rebuild`, checkpoint
+  `abba4cc`): scored rows 155/115 → 160/120; minimum class R² 0.456 → 0.442; located fits n = 16,
+  Λ = 7.19 and n = 4, Λ = 21.55; one sign flip (model − data, minimum artefacts, +0.03 → −0.02). The
+  prose sites were reviewed and applied (§30).
+- **F2.** The item file can be re-derived from the OSF node; the rebuild script was added with an
+  output path that cannot overwrite the shipped file.
+- **F3, F4.** The notebook's own figures plot densities in s and two of them sit at Λ = 8; the paper's
+  figures plot over ζ.
+- **F5.** Draft 2 §1.5 stated RSA's limit condition loosely; it now says that exclusion of the
+  all-state requires that *some* not be an optimal utterance there, matching Appendix D §6.
+
+*Full original:* `git show 169cdce:agent/2026-12-01-draft2-and-figures.md`
+
+---
+
+<a id="r30" name="r30"></a>
+
+## 30. The prose sites of the rebuilt item file
+
+*Was* `agent/2026-12-02-f1-prose-review.md`
+
+**Opened** 2026-12-02 00:09 · **Closed** 2026-12-02 00:26 · 2 commits
+
+**Settled** A1–A7; Part B
+
+**Opened by** task (e) of item 8 of §29: list the prose sites the F1 rebuild changes, for the user's
+rulings before any rewrite.
+
+Part A listed seven sites needing a ruling, among them the sign flip of §29 F1, the claim that the
+large-gain limit leaves R² unchanged "in the third decimal" (false after the rebuild, so replaced by
+"by more than 0.001"), and A5, the print of Code Cell F. Part B listed the number-for-number
+substitutions in draft 2 and in Appendix F; Part C the sites checked and unchanged. The user: "Accept
+all, do A5". Applied in `57bfc66` (Appendix F and Code Cell F) and `b3c55b8` (45 edits to draft 2).
+
+*Full original:* `git show 39f42fa:agent/2026-12-02-f1-prose-review.md`
+
+---
+
+<a id="r31" name="r31"></a>
+
+## 31. The colon review of draft 2
+
+*Was* `agent/2026-12-02-colon-review.md`
+
+**Opened** 2026-12-02 00:55 · **Closed** 2026-12-02 00:55 · 1 commit
+
+**Settled** Parts A, B and C
+
+**Opened by**
+
+> before you rebuild the pdf, take a look at all the colons in the draft. I have made some edits in
+> places where a colon was but shouldn't have been. In particular, these are occurences where a logical
+> connection would present the reasoning in a clearer way, or that the content before and after the
+> colon is repetitive and should be combined into one phrase. Review all colon usages starting from
+> section 1.3 using the principle above specified
+
+From §1.3 to the end of §6, 153 prose colons: 99 replaced by an explicit connection or a merged phrase
+(Part A); 44 lead clauses rewritten after the user's second instruction, "there are usually better ways
+to achieve this end than using a colon lazily" (Part B); 10 kept, before displays, tables and one
+example sentence (Part C). The user: "Apply A and B". Applied in `2a3574d`, with six wordings that
+differ from the proposals, each listed in the original.
+
+*Full original:* `git show 2a3574d:agent/2026-12-02-colon-review.md`
+
+---
+
+<a id="r32" name="r32"></a>
+
+## 32. The 6,000-word short version: the plan
+
+*Was* `agent/2026-12-02-submission-plan.md`
+
+**Opened** 2026-12-02 13:00 · **Closed** 2026-12-02 13:00 · 1 commit
+
+**Settled** the short version's sections, budgets and contents; the five additions
+
+**Opened by**
+
+> now we need to prepare a 6000 words version for submission. We could select sections to be read.
+> Alternatively, we can just compile a new doc. What do you think
+
+The plan: a new document, `thesis_outline/short_version.md`, condensed from draft 2, not a selection
+of its sections; seven sections with budgets; for each, what is kept and what is left out. The user
+kept both evaluations and the conjectures, and ruled that captions, equations and footnotes do not
+count. Five additions followed ("Add all five"): the locality of inference, the timescale bound and
+the cost of the asymptote, the parity argument for two utility columns, RSA against the architecture
+on *some*, and two robustness results for the adjective comparison.
+
+Later work on the short version, after the record's last commit (all 2026-12-02 and 2026-12-03): the
+network figure in Bogacz's convention (also draft 2's Fig. 2); 13 of draft 2's 22 footnotes; "absolute
+adjectives" for the class; APA 7 citations; the submission PDF with title page, acknowledgement, linked
+contents page and contribution statement; a body of 5,999 words. Draft 2 took the corrections that
+apply to it. What the short version keeps and leaves out is reported for the supervisor in
+`thesis_outline/latex/short_version_abridgements.md`.
+
+*Full original:* `git show f45fd06:agent/2026-12-02-submission-plan.md`
+
+---
