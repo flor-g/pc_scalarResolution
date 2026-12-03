@@ -99,6 +99,12 @@ the aggregate from the source files. Please cite the article:
 | `archive/` | Retired material: Appendix E and the earlier versions of the paper (the outlines and Draft 1) |
 | `backups/` | Snapshots from before and during the repository's life, kept unchanged |
 
+## Licence
+
+The code and text of this repository are released under the [MIT License](LICENSE). The data in
+`data/xiang_2022/` are Xiang et al.'s, under their CC-BY licence (see *Data* above), and the files
+that block F.16 reads remain in Degen et al.'s repository.
+
 ## Reference
 
 Bogacz, R. (2017). A tutorial on the free-energy framework for modelling perception and learning.
