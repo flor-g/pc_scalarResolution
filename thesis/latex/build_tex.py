@@ -1,10 +1,10 @@
-"""Build thesis_outline/latex/draft2.tex (and .pdf) from thesis_outline/draft2.md with the figures.
+"""Build thesis/latex/draft2.tex (and .pdf) from thesis/draft2.md with the figures.
 
     python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex, else tectonic
     python build_tex.py --doc short --author "Sicong Gu"   # the same for short_version.md
     python build_tex.py --no-pdf   # writes draft2.tex only
 
-thesis_outline/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
+thesis/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
 $$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Figure placements are marked in it by HTML comments,
 `<!-- FIGURE key -->`, which this script replaces by LaTeX figure environments; the Obsidian embed under each marker,
 `![[figNN_name.png|Fig. N. Title]]` after a blank line, shows the figure while editing and is dropped here. References
@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIGDIR = "../../figures/out"      # figures/out/, relative to thesis_outline/latex/
+FIGDIR = "../../figures/out"      # figures/out/, relative to thesis/latex/
 
 # key -> (file, width, caption). Order of keys = order of first appearance in the text.
 FIGURES = {
@@ -98,7 +98,8 @@ NUMBER = {}      # figure number -> key, set per document from the order of its 
 # since FIGURES' captions point to draft 2's sections; its title page carries the submission details.
 DOCS = {
     "draft2": dict(source="../draft2.md", out="draft2", subtitle="Undergraduate thesis, Draft 2",
-                   md_captions=False, titlepage_lines=None, contents_before=None, unlisted=(), appendices=()),
+                   md_captions=False, titlepage_lines=None, contents_before="# 0. Introduction",
+                   unlisted=(), appendices=()),
     # The short version's title page puts a left-aligned block of submission details under the author;
     # a linked contents page follows the acknowledgement, and the contribution statement follows the
     # reference list on a page of its own.
@@ -159,8 +160,8 @@ def prepare(md, doc):
     for heading in doc["unlisted"]:                 # kept out of the contents
         md = re.sub(rf"(?m)^{re.escape(heading)}[ \t]*$", heading + " {.unnumbered .unlisted}", md, count=1)
     if doc["contents_before"]:                       # a contents page of its own, linked to each heading
-        md = md.replace("\n" + doc["contents_before"],
-                        "\n```{=latex}\n\\newpage\n\\tableofcontents\n\\newpage\n```\n\n" + doc["contents_before"], 1)
+        md = re.sub(rf"(?m)^(?={re.escape(doc['contents_before'])})",
+                    lambda m: "```{=latex}\n\\newpage\n\\tableofcontents\n\\newpage\n```\n\n", md, count=1)
     for path in doc["appendices"]:                   # each on a new page after the reference list
         with open(path, encoding="utf-8") as handle:
             md = md.rstrip("\n") + "\n\n```{=latex}\n\\newpage\n```\n\n" + handle.read()

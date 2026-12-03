@@ -169,5 +169,4 @@ Word counts are of body prose and exclude headings, captions, equations, tables,
 ## Differences other than abridgement
 
 - **Title.** The short version is titled *A Predictive Coding Model of Scalar Resolution*.
-- **Terminology and citations.** Both versions now call the modelled classes "absolute adjectives", following Kennedy and McNally (2005) and Xiang et al. (2022), and both give locators in other works as "Section" and "Equation", following APA 7. "Complete scale" names only the architecture's representation of the scale, which is totally closed, whereas absolute adjectives need only be closed at the end that fixes their standard.
 - **Additions for the submission.** An acknowledgement, a linked contents page, and a contribution statement after the references.

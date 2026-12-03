@@ -14,7 +14,8 @@ numbers follow the order of folding, not of opening. For the larger records each
 the rulings verbatim and a map of the original's headings, so that a citation such as "revision 2
 §16.19" or "revisions.md R18" still finds its place. The same day the earlier versions of the paper
 (`draft1.md` and the three outlines) moved to `archive/thesis_outline/`, at the same names; paths
-below that begin `thesis_outline/` and name them now mean that folder.
+below that begin `thesis_outline/` and name them now mean that folder. The folder `thesis_outline/` itself
+was then renamed `thesis/`, so its other paths below now mean `thesis/`.
 
 **What was kept, and what was not.** Each record keeps its **findings** and task outcomes,
 because those carry numbered IDs that `agent/decisions.md` and `thesis_outline/revisions.md` cite

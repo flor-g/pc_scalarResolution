@@ -17,7 +17,8 @@ The record of architectural, evaluation, and implementation decisions for `main.
 >
 > **Earlier versions of the paper archived on 2026-12-03.** `thesis_outline/sections_3-6.md`,
 > `background_sections.md`, `integrated_outline.md` and `draft1.md`, cited below, are now under
-> `archive/thesis_outline/`, at the same names (`archive/README.md`).
+> `archive/thesis_outline/`, at the same names (`archive/README.md`). The folder `thesis_outline/` itself
+> was renamed `thesis/` the same day, so other `thesis_outline/` paths below now mean `thesis/`.
 >
 > **Outline section numbers changed on 2026-09-24 (OR9).** References to `sections_3-6.md` below use
 > the new numbers where they were rewritten: §4.x became §4.1.x, and §5.2's measurements against

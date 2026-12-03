@@ -1,6 +1,6 @@
 # Composition guide
 
-Working rules for prose in `main.ipynb` (text cells, appendices, and in-code comments), the paper (`thesis_outline/draft2.md` and `thesis_outline/short_version.md`), and the outlines it was drafted from (archived in `archive/thesis_outline/` on 2026-12-03). *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained. `integrated_outline.md` added 2026-09-27.)*
+Working rules for prose in `main.ipynb` (text cells, appendices, and in-code comments), the paper (`thesis/draft2.md` and `thesis/short_version.md`), and the outlines it was drafted from (archived in `archive/thesis_outline/` on 2026-12-03). *(Filenames corrected at BG8–BG12, 2026-09-22; the two named before were the 2026-09-01 Desktop drafts, which `agent/agent.md` §1 lists as not maintained. `integrated_outline.md` added 2026-09-27.)*
 
 The guide has two sections. **Section 1, General** (Entries 1–6), governs how any sentence is
 written. **Section 2, Dissertation content organization** (Entries 7–10), governs where content
