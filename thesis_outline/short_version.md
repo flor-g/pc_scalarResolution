@@ -1,12 +1,14 @@
+# Acknowledgement 
+I had chosen to pursue the study of Linguistics with the hope of some day pursuing the very question asked by this thesis. I owe my greatest thanks to my supervisor Yasu for granting me the opportunity, freedom, and trust to pursue the question of scale in a non-canonical and somewhat risky approach. There are so many questions one might ask of the faculty of language, and so many approaches we might take for a given question. He has offered me an understanding, amidst this sea of paths, of how good taste paves a path to good research (the threshold of which I hope this thesis lies adjacent to). For countless moments I was overcome with the fear of having chosen a wrong path, with all the days and nights devoted to this question thus wasted and permanently lost to me. I am thankful to my best friend Stella for challenging me with a lens of mathematics throughout the development of my ideas. Finally, I also would not have managed to stick through the fear of the unknown if not for the faith that Moon Jin Tae has in me. 
 # 1. Introduction
 
-Although *some* is compatible with *all*, a listener who hears *some* often understands *some but not all*. The question is how the listener arrives at *some but not all* when the lexical meaning permits *all*. In this paper, *scalar resolution* names the selection of a value on a scale, and *scalar implicature* names the pattern in which the interpretation of *some* falls outside the region associated with *all* (§4.1). *Scalar strengthening* is a proposed mechanism for producing this pattern by shifting belief away from the stronger alternative. Gradable adjectives raise the same question, since the listener also resolves an adjective along a scale, and absolute adjectives are interpreted towards a scale endpoint (Xiang et al., 2022; see §1.2).
+Although the truth states of *some* include those of *all*, a listener who hears *some* often understands *some but not all*. Thus arises the question of how the listener arrives at *some but not all* when the lexical meaning permits *all*. In this paper, *scalar resolution* names the selection of a value on a scale, and *scalar implicature* names the pattern in which the interpretation of *some* falls outside the region associated with *all* (§4.1). *Scalar strengthening* is a proposed mechanism for producing this pattern by shifting belief away from the stronger alternative. Gradable adjectives raise the same question, since the listener also resolves an adjective along a scale, and absolute adjectives are interpreted towards a scale endpoint (Xiang et al., 2022; see §1.2).
 
 Existing explanations of scalar implicature assign different roles to lexical meaning, alternatives, assumptions about speakers and world knowledge. Gricean reasoning relates the inference to the speaker's choice of a weaker expression when a stronger one was available (Grice, 1975). Grammatical accounts derive the inference through an exhaustification operator (Chierchia et al., 2012), and the Rational Speech Act framework (RSA) recovers a posterior over states by inverting a speaker model (Goodman & Frank, 2016). Assigning content to semantics or pragmatics does not by itself determine the process by which an interpretation is reached. RSA, for example, specifies the posterior to be recovered without fixing the resources, representations or information available to individual operations.
 
-An account of the process must therefore specify what information each operation can use. One possible restriction is locality, which limits the reach of a computation (§2). The first question of this paper is which computational constraint the process might obey. The second is whether scalar resolution is a single feedforward pass, that is, computing lexical, situational, and utility representations in succession, or whether the interpretation can be reached through recurrent interaction. The third is whether patterns of scalar resolution can arise as algorithmic-level peculiarities, namely produced by a model's representations and operations under limits on computational resources. The questions above presumes Marr's (1982) distinction between a computational-level account, which specifies a goal, and an algorithmic-level account, which specifies representations and a process operating under resource constraints.
+An account of the process must therefore specify what information each operation can use. One possible restriction is locality, which limits the reach of a computation (§2). The first question of this paper is which computational constraint the process might obey. The second is whether scalar resolution is a single feedforward pass, that is, computing lexical, situational, and utility representations in succession, or whether the interpretation can be reached through recurrent interaction. The third is whether patterns of scalar resolution can arise as algorithmic-level peculiarities, namely produced by a model's representations and operations under limits on computational resources. The questions above presume Marr's (1982) distinction between a computational-level account, which specifies a goal, and an algorithmic-level account, which specifies representations and a process operating under resource constraints.
 
-The thesis of this paper is that scalar resolution can be represented by a predictive-coding network whose structure is generated by local computation and the free-energy objective, and that such an architecture can account for scalar implicature through joint settlement while also predicting the extreme-favouring posterior of complete-scale adjective from its own scale structure. The claim that the present architecture instantiates concerns the free-energy objective and the predictive-coding algorithm, and does not extend to the implementation in neural circuits. In the proposed architecture, the utterance clamps the lexical representation. At a fixed value of the learned parameter, the situation and utility states settle jointly as the unique maximizer of one objective (§3.3). Scalar resolution in this architecture is consequently not a feedforward pass that settles a literal mean before revising it pragmatically. Furthermore, scalar implicature can arise from the joint settlement without explicit within-trial competition among alternative utterances (§4).
+The thesis of this paper is that scalar resolution can be represented by a predictive-coding network whose structure is generated by local computation and the free-energy objective, and that such an architecture can account for scalar implicature through joint settlement while also predicting the extreme-favouring posterior of absolute adjectives from its own scale structure.[^terms] The claim that the present architecture instantiates concerns the free-energy objective and the predictive-coding algorithm, and does not extend to the implementation in neural circuits. In the proposed architecture, the utterance clamps the lexical representation. At a fixed value of the learned parameter, the situation and utility states settle jointly as the unique maximizer of one objective (§3.3). Scalar resolution in this architecture is consequently not a feedforward pass that settles a literal meaning before revising it pragmatically. Furthermore, scalar implicature can arise from the joint settlement without explicit within-trial competition among alternative utterances (§4).
 
 Several features of the architecture delimit the thesis. The implicature result depends on the number of atoms that a predicate resolves and on the stipulated boundary of the represented scale (§4.4). The lexical entry is supplied rather than inferred, so the architecture leaves open how or whether interpretation divides between semantics and pragmatics. The learning rule also satisfies local plasticity only at one utility dimension, whereas the implemented architecture uses two (§3.4). The locality departure, together with an asymmetry between adjective classes that the architecture does not predict (§5.2), motivates the additional level proposed in §6.
 
@@ -36,7 +38,7 @@ Since *some* eliminates only the zero-state while competition with *all* targets
 
 ## 1.2 Absolute adjectives
 
-Xiang et al. (2022) found distinct patterns of scalar interpretation across adjective classes. When participants inferred an object's degree from an utterance containing a gradable adjective, maximum-standard adjectives elicited choices concentrated at the maximum, and minimum-standard adjectives elicited choices across the non-minimal degrees (Xiang et al., 2022, §2.3.2). Maximum-standard adjectives conventionally require the maximal degree of a property, and minimum-standard adjectives a non-zero degree (Kennedy & McNally, 2005, p. 356; Kennedy, 2007). Thresholds reconstructed from mean truth judgements concentrated at the maximum for maximum-standard adjectives and at the first non-zero degree for minimum-standard adjectives. Xiang et al. accordingly argue for combining Bayesian inference with semantic conventions governing thresholds. The RSA models they examined fitted the degree judgements relatively well, but their fits to truth-value judgements differed between the classes (Xiang et al., 2022, §4). Whether a minimum adjective and its maximum antonym divide a scale without remainder is also disputed (Rotstein & Winter, 2004, p. 280; Kennedy & McNally, 2005, p. 359), and Xiang et al.'s truth-value data bear on the question in aggregate (§5.2).
+Xiang et al. (2022) found distinct patterns of scalar interpretation across adjective classes. When participants inferred an object's degree from an utterance containing a gradable adjective, maximum-standard adjectives elicited choices concentrated at the maximum, and minimum-standard adjectives elicited choices across the non-minimal degrees (Xiang et al., 2022, Section 2.3.2). Maximum-standard adjectives conventionally require the maximal degree of a property, and minimum-standard adjectives a non-zero degree (Kennedy, 2007; Kennedy & McNally, 2005, p. 356). Thresholds reconstructed from mean truth judgements concentrated at the maximum for maximum-standard adjectives and at the first non-zero degree for minimum-standard adjectives. Xiang et al. accordingly argue for combining Bayesian inference with semantic conventions governing thresholds. The RSA models they examined fitted the degree judgements relatively well, but their fits to truth-value judgements differed between the classes (Xiang et al., 2022, Section 4). Whether a minimum adjective and its maximum antonym divide a scale without remainder is also disputed (Kennedy & McNally, 2005, p. 359; Rotstein & Winter, 2004, p. 280), and Xiang et al.'s truth-value data bear on the question in aggregate (§5.2).
 
 ---
 
@@ -44,9 +46,9 @@ Xiang et al. (2022) found distinct patterns of scalar interpretation across adje
 
 Rao and Ballard's (1999) hierarchical model of visual cortex provides the canonical predictive-coding architecture, in which higher levels send predictions to lower levels and residual errors return upwards to update estimates of latent states. Friston's (2005, 2010) free-energy framework places inference and learning under a common variational objective. Bogacz (2017) presents a minimal formulation of Friston's (2005) model, modified to satisfy two conditions on biological plausibility. *Local computation* permits a neuron to use only the activities of its input neurons and the weights of the synapses carrying these inputs. *Local plasticity* restricts the activity dependence of a synaptic update to the two neurons that the synapse connects (Bogacz, 2017, p. 199). Bogacz's formulation is the basis of the architecture in §3, and the accompanying notebook gives the formulation step by step with his equation numbers (notebook text cell 2 of `main.ipynb`, hereafter nbtc 2).
 
-In Bogacz's scalar example, an organism infers the size of a food item from an observed light intensity, under a Gaussian prior over size and a Gaussian likelihood whose mean is a generative mapping from size to intensity (Bogacz, 2017, Eqs. 1–3). The normalization integral of the exact posterior is the obstacle to implementing the posterior in a simple network. Bogacz therefore seeks a point estimate that maximizes the logarithm of the joint density, which does not depend on the normalizer. Because the Gaussian log-densities are quadratic, the gradient of the objective is a sum of prediction errors, each a residual weighted by an inverse variance, and recurrent dynamics compute the errors as their stationary values (Bogacz, 2017, Eqs. 6–14). Estimates and errors are node activities, whereas longer-lived parameters are connection strengths. On a slower timescale, learning follows gradients of the same objective, updating the weight of a linear generative mapping by the product of an error and a state activity (Bogacz, 2017, Eq. 25).
+In Bogacz's scalar example, an organism infers the size of a food item from an observed light intensity, under a Gaussian prior over size and a Gaussian likelihood whose mean is a generative mapping from size to intensity (Bogacz, 2017, Equations 1–3). The normalization integral of the exact posterior is the obstacle to implementing the posterior in a simple network. Bogacz therefore seeks a point estimate that maximizes the logarithm of the joint density, which does not depend on the normalizer. Because the Gaussian log-densities are quadratic, the gradient of the objective is a sum of prediction errors, each a residual weighted by an inverse variance, and recurrent dynamics compute the errors as their stationary values (Bogacz, 2017, Equations 6–14). Estimates and errors are node activities, whereas longer-lived parameters are connection strengths. On a slower timescale, learning follows gradients of the same objective, updating the weight of a linear generative mapping by the product of an error and a state activity (Bogacz, 2017, Equation 25).
 
-The variational formulation explains how one objective serves both purposes. Variational free energy is an upper bound on surprisal, the negative log probability density of an observation. Minimizing the bound fits an approximating density to the posterior, and varying the generative parameters optimizes the same bound for learning (Bogacz, 2017, Eqs. 30–35). Bogacz maximizes the negative of the bound, written $F$, and this paper follows his sign convention. The construction extends to a hierarchy in which a matrix carries predictions downwards and its transpose carries errors upwards (Bogacz, 2017, §4.2). Bogacz (2017, pp. 207, 209) identifies violations of locality in which a computation requires a parameter stored elsewhere or the update of one parameter requires another. A shared parameter that receives update contributions from several sites violates local plasticity in a third way, which arises in §3.4.
+The variational formulation explains how one objective serves both purposes. Variational free energy is an upper bound on surprisal, the negative log probability density of an observation. Minimizing the bound fits an approximating density to the posterior, and varying the generative parameters optimizes the same bound for learning (Bogacz, 2017, Equations 30–35). Bogacz maximizes the negative of the bound, written $F$, and this paper follows his sign convention. The construction extends to a hierarchy in which a matrix carries predictions downwards and its transpose carries errors upwards (Bogacz, 2017, Section 4.2). Bogacz (2017, pp. 207, 209) identifies violations of locality in which a computation requires a parameter stored elsewhere or the update of one parameter requires another. A shared parameter that receives update contributions from several sites violates local plasticity in a third way, which arises in §3.4.
 
 ---
 
@@ -54,7 +56,7 @@ The variational formulation explains how one objective serves both purposes. Var
 
 ## 3.1 Design strategy and the represented scale
 
-The architecture selects among the choices left open by Bogacz's construction according to a preference for determinacy. A configuration should fix a reporting target against which the recurrent dynamics can be checked, without making the target depend on initialization, integration path or an arbitrary stopping tolerance. Three choices implement the strategy. Affine generative mappings and Gaussian densities make the objective a strictly concave quadratic in the state when the plastic gain is fixed, so a unique maximizer exists and solves linear stationarity equations. The situation level carries a field over world states, which preserves the affine mappings. Predictions are reported at the asymptotic gain $\theta_u^\ast$, a value fixed by the configuration and NOT by the tolerance used to halt a numerical trajectory (nbtc 3 §8.5). Every variance $\sigma$ is fixed at one; thus the architecture performs no precision inference.
+The architecture selects among the choices left open by Bogacz's construction according to a preference for determinacy. A configuration should fix a reporting target against which the recurrent dynamics can be checked, without making the target depend on initialization, integration path or an arbitrary stopping tolerance. Three choices implement the strategy. Affine generative mappings and Gaussian densities make the objective a strictly concave quadratic in the state when the plastic gain is fixed, so a unique maximizer exists and solves linear stationarity equations. The situation level carries a field over world states, which preserves the affine mappings. Predictions are reported at the asymptotic gain $\theta_u^\ast$, a value fixed by the configuration and not by the tolerance used to halt a numerical trajectory (nbtc 3 §8.5). Every variance $\sigma$ is fixed at one; thus the architecture performs no precision inference.[^sigma]
 
 The hidden state consists of a situation field $\varphi_S\in\mathbb R^K$ and utility coordinates $\varphi_u\in\mathbb R^m$, where $K$ is the number of grid nodes and $m$ the utility dimension. A proportion $s$ on the complete scale $[0,1]$ labels the field's components, with *no* and *all* anchored at the endpoints, so the scale is totally closed in Kennedy and McNally's (2005, p. 354) typology. The interior of the scale is represented in the logit coordinate
 
@@ -66,15 +68,17 @@ s=\frac{1}{1+e^{-\zeta}},
 \tag{3.1}
 $$
 
-The grid is uniform in $\zeta$ and truncated at $\pm Z$, with positive quadrature weights collected in $W=\operatorname{diag}(w_1,\ldots,w_K)$, so the field norm is $\lVert f\rVert_W^2=f^{\mathsf T}Wf$. The node count controls numerical accuracy, whereas the half-width, $Z=6$ by default, is a stipulated truncation of the represented domain. A single point estimate would supply neither the mass in a region nor a width, both of which the evaluation and the utility level use. The situation units therefore carry log-weights at the grid nodes, and $s$ appears only as a unit's label (Fig. 1).
+The grid is uniform in $\zeta$ and truncated at $\pm Z$, with positive quadrature weights collected in $W=\operatorname{diag}(w_1,\ldots,w_K)$, so the field norm is $\lVert f\rVert_W^2=f^{\mathsf T}Wf$. The node count controls numerical accuracy, whereas the half-width, $Z=6$ by default, is a stipulated truncation of the represented domain. A single point estimate would supply neither the mass in a region nor a width, both of which the evaluation and the utility level use. The situation units therefore carry log-weights at the grid nodes, and $s$ appears only as a unit's label (Fig. 1).[^field]
 
 <!-- FIGURE scale -->
 
 ![[fig06_scale.png|Fig. 1. The represented scale]]
 
+**Fig. 1.** **The represented scale.** (a) The logit coordinate $\zeta$ on $[-Z,Z]$, $Z=6$, with the proportion $s$ on the top axis, showing the boundaries between the counts $k/n$ at $n=10$, the threshold $\pm\theta_L$ and the region each entry excludes (§3.2). (b) The odd (tilt) and even (width) columns of the utility basis $B$ (§3.3).
+
 ## 3.2 Lexical field and threshold
 
-For an utterance $y$, let $\chi_y$ be the indicator of the grid region excluded by its lexical entry. Let $\Lambda>0$ denote lexical strength, $p_0$ the base world prior over the coordinate, and $\ell_0=\log p_0$ its logarithm sampled at the nodes. The lexical field and its prediction from the situation level are
+For an utterance $y$, let $\chi_y$ be the indicator of the grid region excluded by its lexical entry. Let $\Lambda>0$ denote lexical strength, $p_0$ the base world prior over the coordinate, and $\ell_0=\log p_0$ its logarithm sampled at the nodes.[^ell0] The lexical field and its prediction from the situation level are
 
 $$
 \varphi_L=\Lambda\chi_y,
@@ -83,7 +87,7 @@ g_L(\varphi_S)=\ell_0-\varphi_S.
 \tag{3.2}
 $$
 
-At each node, the lexical residual combines the base world prior, the lexical field and the situation activity, so the competing contributions of world knowledge and lexical meaning meet at one error unit. Lexical strength is finite by stipulation, which makes the entry defeasible, since a sufficiently concentrated base world prior can override its penalty. The field $\ell_0-\Lambda\chi_y$ is a softened version of RSA's $\log L_0$, up to normalization, and increasing $\Lambda$ without bound recovers hard truth-conditional exclusion. Where no elicited prior is supplied, the base world prior is $\mathcal N(0,1)$ in $\zeta$. The levels form the prediction chain
+At each node, the lexical residual combines the base world prior, the lexical field and the situation activity, so the competing contributions of world knowledge and lexical meaning meet at one error unit. Lexical strength is finite by stipulation, which makes the entry defeasible, since a sufficiently concentrated base world prior can override its penalty. The field $\ell_0-\Lambda\chi_y$ is a softened version of RSA's $\log L_0$, up to normalization, and increasing $\Lambda$ without bound recovers hard truth-conditional exclusion. Where no elicited prior is supplied, the base world prior is $\mathcal N(0,1)$ in $\zeta$.[^neglight] The levels form the prediction chain
 
 $$
 y\leftarrow\varphi_L\leftarrow\varphi_S\leftarrow\varphi_u\leftarrow1,
@@ -105,7 +109,7 @@ g_S(\varphi_u)=\theta_u B\varphi_u,
 \tag{3.4}
 $$
 
-The profile $B$ is fixed and carries a single plastic gain $\theta_u$. The columns of $B$ are orthonormal under the quadrature and orthogonal to the constant field. The implemented basis has two columns so that tilt and width can vary independently. The odd column is a monotone ramp favouring one endpoint, and the even column raises both tails relative to the centre (Fig. 1b). Two columns are also the fewest that separate the inventory when each column has definite parity. On a grid symmetric about $\zeta=0$, an odd column cannot detect an even difference between entries, and an even column cannot detect an odd one. *Some* and *all* differ evenly, whereas *no* and *all* differ oddly, so separating the three entries requires a column of each parity (`main.ipynb` appendix C, hereafter nbax C, §5). A single column of mixed parity would separate the entries but would combine tilt and width in one coordinate. The utility state is anchored by a Gaussian prior with the fixed mean $\mu_u=\mathbf 1_m$. With unit variances, the maximized objective is
+The profile $B$ is fixed and carries a single plastic gain $\theta_u$. The columns of $B$ are orthonormal under the quadrature and orthogonal to the constant field. The implemented basis has two columns so that tilt and width can vary independently. The odd column is a monotone ramp favouring one endpoint, and the even column raises both tails relative to the centre (Fig. 1b). Two columns are also the fewest that separate the inventory when each column has definite parity. On a grid symmetric about $\zeta=0$, an odd column cannot detect an even difference between entries, and an even column cannot detect an odd one. *Some* and *all* differ evenly, whereas *no* and *all* differ oddly, so separating the three entries requires a column of each parity (`main.ipynb` appendix C, hereafter nbax C, §5). A single column of mixed parity would separate the entries but would combine tilt and width in one coordinate. The utility state is anchored by a Gaussian prior with the fixed mean $\mu_u=\mathbf 1_m$.[^muu] With unit variances, the maximized objective is
 
 $$
 F=-\frac12\lVert\varphi_S-(\ell_0-\varphi_L)\rVert_W^2
@@ -142,7 +146,7 @@ $$
 \tag{3.7}
 $$
 
-Results are reported at the asymptote $\theta_u^\ast$, which is finite under a non-zero coupling condition between $\mu_u$ and the inventory's utility projections (`main.ipynb` appendix B, hereafter nbax B). Since $F$ is not jointly concave in the gain and the utility state, reaching $\theta_u^\ast$ depends on the zero start, the inventory and equilibration of the fast subsystem between updates.
+Results are reported at the asymptote $\theta_u^\ast$, which is finite under a non-zero coupling condition between $\mu_u$ and the inventory's utility projections (`main.ipynb` appendix B, hereafter nbax B).[^converge] Since $F$ is not jointly concave in the gain and the utility state, reaching $\theta_u^\ast$ depends on the zero start, the inventory and equilibration of the fast subsystem between updates.
 
 The architecture commits to a quantitative ordering of the three timescales,
 
@@ -152,9 +156,9 @@ $$
 \tag{3.8}
 $$
 
-where $\tau_\varepsilon$, $\tau_\varphi$ and $\tau_\theta$ are the time constants of errors, states and learning, and $\lambda_{\max}(H)$ is the largest eigenvalue of the negative Hessian of $F$ in the state, taken in the quadrature metric (nbtc 3 §8.3). The first inequality is a critical-damping bound, which prevents oscillatory relaxation at a fixed gain; convergence alone holds without the bound. Because $\lambda_{\max}(H)$ grows with $\theta_u^2$, a larger learned gain tightens the bound, making inference stiffer and more costly to integrate (§4.4).
+where $\tau_\varepsilon$, $\tau_\varphi$ and $\tau_\theta$ are the time constants of errors, states and learning, and $\lambda_{\max}(H)$ is the largest eigenvalue of the negative Hessian of $F$ in the state, taken in the quadrature metric (nbtc 3 §8.3). The first inequality is a critical-damping bound, which prevents oscillatory relaxation at a fixed gain; convergence alone holds without the bound.[^timescale] Because $\lambda_{\max}(H)$ grows with $\theta_u^2$, a larger learned gain tightens the bound, making inference stiffer and more costly to integrate (§4.4).
 
-Each product in Eq. (3.7) combines a utility activity with the error pooled through that unit's own profile. At $m=1$, both factors are available at the single utility unit, provided that $B$ is read as the fixed profile of one projection whose gain is applied at the utility unit. Reading locality at the level of a projection extends Bogacz's synaptic condition and is an additional commitment. At the implemented $m=2$, however, the shared gain requires the sum of products formed at two units, and neither unit receives this sum. The gain update therefore violates local plasticity through weight sharing. A free matrix of interlevel weights would permit local Hebbian updates but would in general remove the finite maximizer on which the reporting strategy depends (nbax B). This paper states the departure without repairing it, and §6 proposes a route to one utility dimension per level.
+Each product in Eq. (3.7) combines a utility activity with the error pooled through that unit's own profile. At $m=1$, both factors are available at the single utility unit, provided that $B$ is read as the fixed profile of one projection whose gain is applied at the utility unit. Reading locality at the level of a projection extends Bogacz's synaptic condition and is an additional commitment. At the implemented $m=2$, however, the shared gain requires the sum of products formed at two units, and neither unit receives this sum. The gain update therefore violates local plasticity through weight sharing.[^sharedgain] A free matrix of interlevel weights would permit local Hebbian updates but would in general remove the finite maximizer on which the reporting strategy depends (nbax B). This paper states the departure without repairing it, and §6 proposes a route to one utility dimension per level.
 
 ## 3.5 Read-outs and the relation to RSA
 
@@ -169,7 +173,7 @@ q(\zeta_k)=
 \tag{3.9}
 $$
 
-and is written $q_H$ for the fully settled field. Exponentiation and normalization preserve the location of a maximum, so the two read-outs share their mode. Neither the selection of the mode across the grid nor the normalization belongs to the network dynamics, and the evaluation computes both from the settled state.
+and is written $q_H$ for the fully settled field.[^q] Exponentiation and normalization preserve the location of a maximum, so the two read-outs share their mode. Neither the selection of the mode across the grid nor the normalization belongs to the network dynamics, and the evaluation computes both from the settled state.
 
 The architecture differs from RSA in where alternatives and world knowledge enter interpretation. There is no speaker in the prediction chain, and the objective for a presented utterance contains no contribution from an unobserved alternative. Other entries influence interpretation only through the gain learned across exposure, whereas the normalization of $S_1$ makes RSA's $L_1$ sensitive to the alternatives within the trial.
 
@@ -177,7 +181,7 @@ The architecture's literal listener $q_{\mathrm{lit}}$ is the normalized exponen
 
 Away from this limit, the treatment of *some* shows how the accounts differ. For the inventory ⟨*no*, *some*, *all*⟩ with equal costs, *some* is the only true utterance at intermediate states, so $S_1(\textit{some}\mid s)=1$ there. With positive speaker optimality and prior support, RSA consequently preserves the literal listener's relative weights among intermediate states and lowers the all-state's weight against them. In the architecture, by Eq. (3.6), the settled field departs from the tempered control by a displacement in the span of $B$, which can alter tilt and width across the whole field, and the direction of the displacement at the all-state depends on the base world prior. The utility projection also discards the field's constant component, which contains the literal listener's log normalizer, whereas RSA's comparison of informativity depends on the normalizer (`main.ipynb` appendix D, hereafter nbax D, §5).
 
-Finally, the dependence of $L_1$ on $L_0$ through $S_1$ does not require successive processing stages here, since the architecture reaches its interpretation by recurrent settling.
+The dependence of $L_1$ on $L_0$ through $S_1$ does not require successive processing stages here, since the architecture reaches its interpretation by recurrent settling.
 
 ---
 
@@ -195,7 +199,7 @@ $$
 \tag{4.1}
 $$
 
-and the mass criteria are
+and the mass criteria are[^qmass]
 
 $$
 q_H(\text{all}\mid\textit{some})<\frac12,
@@ -210,7 +214,7 @@ Mode position tests H1. Mode shift asks whether the mode has moved downwards fro
 
 ## 4.2 Set-up
 
-The baseline is the literal listener $q_{\mathrm{lit}}$, and the tempered control separates the situation level's tempering from the contribution of utility. The comparison fixes $n=10$, $Z=6$ and $\Lambda=512$, a strength at which every entry holds under each of five base world priors (nbtc 4b). The priors are the default $\mathcal N(0,1)$ in $\zeta$, the flat $\mathrm{Beta}(1,1)$, the mirrored pair $\mathrm{Beta}(1,3)$ and $\mathrm{Beta}(3,1)$, and the concentrated $\mathrm{Beta}(64,1)$, which places 95.7 per cent of its represented mass in the cell of *all*. The concentrated prior addresses the prior sensitivity reported by Degen et al. (2015; see §1.1). Analytic families suffice because H1 concerns the production of a defined implicature and does not require an elicited prior. The implementation was checked against its closed-form fixed points and finite-difference derivatives, and for convergence under grid refinement (nbtc 3 §8; nbtc 4; nbax A).
+The baseline is the literal listener $q_{\mathrm{lit}}$, and the tempered control separates the situation level's tempering from the contribution of utility. The comparison fixes $n=10$, $Z=6$ and $\Lambda=512$, a strength at which every entry holds under each of five base world priors (nbtc 4b). The priors are the default $\mathcal N(0,1)$ in $\zeta$, the flat $\mathrm{Beta}(1,1)$, the mirrored pair $\mathrm{Beta}(1,3)$ and $\mathrm{Beta}(3,1)$, and the concentrated $\mathrm{Beta}(64,1)$, which places 95.7 per cent of its represented mass in the cell of *all*.[^gauss] The concentrated prior addresses the prior sensitivity reported by Degen et al. (2015; see §1.1). Analytic families suffice because H1 concerns the production of a defined implicature and does not require an elicited prior. The implementation was checked against its closed-form fixed points and finite-difference derivatives, and for convergence under grid refinement (nbtc 3 §8; nbtc 4; nbax A).
 
 ## 4.3 Five base world priors
 
@@ -219,6 +223,8 @@ At $\Lambda=512$, the settled mode under *some* lies outside the cell of *all* u
 <!-- FIGURE fivepriors -->
 
 ![[fig02_five_priors.png|Fig. 3. Some under the five base world priors at Λ = 512]]
+
+**Fig. 3.** ***Some* under the five base world priors at $\Lambda=512$.** Densities over $\zeta$, on a log scale, of the base world prior, the literal listener and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of *all*, and triangles mark the literal and settled modes (nbtc 4b).
 
 | Base world prior | $q_{\mathrm{lit}}(\text{all})$ | $q_H(\text{all})$ | $\Delta_{\textit{some}}$ | Tempering | Utility |
 |---|---:|---:|---:|---:|---:|
@@ -232,7 +238,7 @@ The masses give a different pattern. Mass position holds under all five priors, 
 
 ## 4.4 Lexical strength, half-width and atoms
 
-Over an $11\times11$ sweep of $\mathrm{Beta}(\alpha,1)$ priors and lexical strengths, the strength required for an entry to withstand the prior grows linearly with concentration. With utility disconnected, the override threshold is derived as $\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)$, which the simulations confirm to within about four per cent. Empirically, relearning $\theta_u^\ast$ raises the slope by 36–45 per cent (nbtc 6).
+Over an $11\times11$ sweep of $\mathrm{Beta}(\alpha,1)$ priors and lexical strengths, the strength required for an entry to withstand the prior grows linearly with concentration. With utility disconnected, the override threshold is derived as $\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)$, which the simulations confirm to within about four per cent. Empirically,[^empirical] relearning $\theta_u^\ast$ raises the slope by 36–45 per cent (nbtc 6).
 
 At $Z=6$, the results support H1 across the evaluated configurations in which the entries hold, provided the grid resolves the relevant boundary. All 50 domain cells of the sweep satisfy mode position on grids of 201 and 401 nodes. Forty of these cells already have a literal mode outside *all*, and inference moves the other ten out of the cell. The result does not generalize across half-widths. At $Z=7$, 8 and 10, only 16, eight and five domain cells satisfy mode position, out of 50, 50 and 46, and inference moves no literal mode out of *all*. The remaining cells are counterexamples to H1, so H1 fails across the architecture's full domain once the half-width may vary. Holding the gain at its $Z=6$ value gives the same counts, and further comparisons support attributing the change to the re-projection of the utility field on the wider grid rather than to growth of the gain (nbax A).
 
@@ -242,17 +248,19 @@ The number of atoms imposes a further condition. Empirically, at each tested com
 
 ![[fig08_atoms.png|Fig. 4. The least number of atoms]]
 
+**Fig. 4.** **The least number of atoms.** (a) The full network's mass on the cell of *all* under *some* against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (nbax A).
+
 The reported asymptote also carries a cost that the criteria do not require. Under $\mathrm{Beta}(64,1)$ at $\Lambda=512$, mode position and the mode conjunction first hold at $|\theta_u|=2.024$, and the mass conjunction at $|\theta_u|=2.126$, where Eq. (3.8) requires a separation of about 26 between the state and error timescales. The criteria remain satisfied at every checked point along the gain ray to $\theta_u^\ast=1407.77$, at which inference is estimated to require $3.98\times10^8$ integration steps and a separation of $7.9\times10^6$ (nbtc 4b). Learning beyond the onset of the criteria therefore raises the cost of inference without changing the classifications.
 
 Strengthening is not consistent. At $Z=6$, settlement moves the mode upwards from literal modes below approximately $s=0.94$ and downwards from modes above this location (nbax C §8). The broad pattern is movement towards the vicinity of the lower boundary of *all*, and the mode shift criterion identifies the downward part of the pattern.
 
 ---
 
-# 5. Absolute adjectives and Xiang et al. (2022)
+# 5. Absolute adjectives from Xiang et al. (2022)
 
 ## 5.1 Hypothesis and set-up
 
-The second evaluation asks whether the same architecture captures movement towards a scale's upper extreme and the differences between the absolute classes of §1.2. **H2** states that the architecture predicts *extreme-favouring* behaviour in complete-scale adjectives, conditional on the class-to-entry map and fitted lexical strength. *Extreme-favouring* denotes upward movement in mean scale position relative to the elicited prior, with positions ordered in the adjective's own orientation. H2 is assessed on the literal listener in all four conditions, the two absolute classes under two image types, at every sampled $n$.
+The second evaluation asks whether the same architecture captures movement towards a scale's upper extreme and the differences between the absolute classes of §1.2. **H2** states that the architecture predicts *extreme-favouring* behaviour in absolute adjectives, conditional on the class-to-entry map and fitted lexical strength. *Extreme-favouring* denotes upward movement in mean scale position relative to the elicited prior, with positions ordered in the adjective's own orientation. H2 is assessed on the literal listener in all four conditions, the two absolute classes under two image types, at every sampled $n$.
 
 The data contain 96 items from Xiang et al. (2022). The 56 items of the absolute classes are modelled, whereas the relative adjectives require a context-dependent threshold that the inventory does not supply. On the basis of their maximal and non-zero standards, the classes are assigned entries in each adjective's own orientation,
 
@@ -269,7 +277,7 @@ The parameter $n$ represents the predicate's atomicity, which the account takes 
 
 At the located fits, the full network reaches $R^2=0.993$ for the maximum class, at $n=16$ and $\Lambda=7.19$, and 0.442 for the minimum class, at $n=4$ and $\Lambda=21.55$. The literal listener, fitted separately, reaches 0.993 and 0.124. In the maximum class, every ladder point with $\Lambda\ge16$ gives 0.992 for both read-outs at every $n$, so the data are consistent with a hard entry and bound lexical strength only from below. In the minimum class, evaluated at the full network's parameters, tempering raises $R^2$ from 0.112 to 0.255 and utility raises it to 0.442 (nbax F §4).
 
-H2 holds in all four conditions at every $n$. The direction follows from the entry, because a positive lexical penalty downweights the excluded lower region and so raises mean position whenever the prior assigns mass to both regions. The simulations supply the magnitudes, given here at the located full-network parameters.
+H2 holds in all four conditions at every $n$. The direction follows from the entry, because a positive lexical penalty downweights the excluded lower region and so raises mean position whenever the prior assigns mass to both regions. The simulations supply the magnitudes at the located full-network parameters.
 
 | Class and image type | Literal listener minus prior | Full network minus prior | Data minus prior |
 |---|---:|---:|---:|
@@ -284,9 +292,11 @@ The data and the full network also move upwards in every condition, and the full
 
 ![[fig04_profiles.png|Fig. 5. Degree profiles by class and image type]]
 
+**Fig. 5.** **Degree profiles by class and image type.** Mean mass at each image position, in the adjective's own ordering, for Experiment 1's elicited prior, the literal listener, the tempered control, the full network and Experiment 3's responses, at each class's located full-network fit (nbax F §§4–5).
+
 The minimum class nevertheless shows substantial mismatches in profile and magnitude. At the full-network fit, its score separates into 0.101 for shapes and 0.870 for artefacts. The observed profile peaks at position 3 for shapes and position 5 for artefacts, whereas the literal listener peaks at position 3 in both conditions and the full network at position 5 in both. The full network's shape-minus-artefact difference, −0.18, has the observed sign but about one fifth of the observed −0.84, and the literal listener reverses the sign. Relative to the tempered control, utility moves the minimum-class mean upwards under both image types, whereas the data move upwards only under artefacts. The two entries also relate to the utility basis in a fixed way, since at every $n$ their indicators have identical tilt projections and opposite width projections (nbax F §7).
 
-Experiment 2's truth judgements bear on the antonym relation. At a common $n$, the class-to-entry map makes a maximum adjective and its minimum antonym contradictories, whose truth indicators sum to one at every image. Read as truth values of the image cells, the mean judgements instead sum to less than one away from the shared endpoint. In the maximum adjective's ordering, positions 1–4 sum to 0.92, 0.88, 0.84 and 0.81 for shapes, and to 0.96, 0.76, 0.63 and 0.56 for artefacts. Because counterbalancing ensured that no participant judged both antonyms of an image set, these are aggregate gaps (Xiang et al., 2022, §2.2.1). Twenty-three participants who mark only the top image on at least half of their minimum-item responses account for most of the shape gap, while a larger artefact gap remains without them (nbax F §11). A literal listener constructed for each item from its elicited prior and mean truth judgements, with the judgements read as a soft truth function, fits Experiment 3 closely for maximum adjectives, $R^2=0.995$ for shapes and 0.960 for artefacts, but not for minimum adjectives, 0.211 and 0.261 (nbax F §9). The minimum class's degree judgements lie above this empirical literal listener, by +0.28 for shapes and +0.78 for artefacts, so the minimum-class mismatch persists when measured truth judgements replace the stipulated entry.
+Experiment 2's truth judgements bear on the antonym relation. At a common $n$, the class-to-entry map makes a maximum adjective and its minimum antonym contradictories, whose truth indicators sum to one at every image. Read as truth values of the image cells, the mean judgements instead sum to less than one away from the shared endpoint. In the maximum adjective's ordering, positions 1–4 sum to 0.92, 0.88, 0.84 and 0.81 for shapes, and to 0.96, 0.76, 0.63 and 0.56 for artefacts. Because counterbalancing ensured that no participant judged both antonyms of an image set, these are aggregate gaps (Xiang et al., 2022, Section 2.2.1). Twenty-three participants who mark only the top image on at least half of their minimum-item responses account for most of the shape gap, while a larger artefact gap remains without them (nbax F §11). A literal listener constructed for each item from its elicited prior and mean truth judgements, with the judgements read as a soft truth function, fits Experiment 3 closely for maximum adjectives, $R^2=0.995$ for shapes and 0.960 for artefacts, but not for minimum adjectives, 0.211 and 0.261 (nbax F §9). The minimum class's degree judgements lie above this empirical literal listener, by +0.28 for shapes and +0.78 for artefacts, so the minimum-class mismatch persists when measured truth judgements replace the stipulated entry.
 
 ---
 
@@ -308,19 +318,45 @@ The scale-class comparison shows how much the endpoint representation accounts f
 
 The patterns arise from the representations and dynamics of the present architecture, but reproducing such patterns does not by itself identify the architecture that produces them in the brain, since different representations and processes may predict the same behaviour. The status of predictive coding as a description of cortical processing also remains contested (Millidge et al., 2021). The results are further limited by the stipulated half-width and number of atoms, by the clamped lexical entry, which leaves the division between semantics and pragmatics outside the architecture's scope, and by the absence of a context threshold, which leaves relative adjectives unmodelled. The alternatives level of §6 is a next-step specification, motivated by locality and by the asymmetry between antonyms, whose algebra and empirical consequences remain to be developed.
 
+[^terms]: The terms used for the proposal differ in generality. *The simulation* is the Python implementation in `main.ipynb`. *The architecture* is the mathematical model as presently specified, comprising the simulation and the convergence and identifiability claims that do not depend on it. *The model* comprises all proposed mechanisms, whether specified or underspecified. *The network* is the architecture regarded as units and connections. *The construction* names the general constraints that the free-energy principle imposes on a predictive-coding network, set out in §2. The simulation instantiates the architecture, the architecture instantiates the model, and the model instantiates the construction. *The process* is the true process of scalar resolution that the proposal concerns; it is not part of the proposal. The architecture is an algorithm claimed to represent this process, and the simulation represents the process through the architecture. Neither representation is unique, since other simulations could instantiate the architecture and other architectures could represent the process.
+
+[^sigma]: Bogacz (2017, Section 2.4, Equations 20–21) learns the variances, and his Section 5 introduces an interneuron construction for local covariance learning. Fixing the variances here removes this learning component.
+
+[^field]: In Bogacz's (2017, Section 2.2) examples, a state unit estimates the world quantity itself, and its settled activity is an estimate of this quantity's most likely value. Here the situation units instead represent field amplitudes.
+
+[^ell0]: Structurally, each component of $\ell_0$ is a weight from a tonic unit, as Bogacz's prior mean $v_p$ is. The components of $\ell_0$ are fixed, whereas Bogacz learns $v_p$ (Bogacz, 2017, Sections 2.3–2.4, Equation 19).
+
+[^neglight]: Bogacz (2017, Section 2) retains a Gaussian model of light intensity for simplicity despite its negative support. The architecture's default Gaussian base world prior is over $\zeta$; its transformation to $s$ lies within $(0,1)$ and assigns no mass outside the complete scale.
+
+[^muu]: Bogacz (2017, Section 2.4, Equation 19) learns his prior mean; the terminating mean $\mu_u$ is fixed in the present architecture.
+
+[^converge]: Bogacz's (2017, Section 2.4) parameters are updated after successive observations, with expected-zero-update values used to characterize learning. Reporting the asymptotic gain of the stipulated exposure flow is this paper's choice.
+
+[^timescale]: Bogacz (2017, Sections 5.1 and 6) assumes that error nodes operate faster than state units and describes the consequence qualitatively. Equation (3.8) supplies a quantitative restriction within this ordering; the particular bound belongs to this architecture.
+
+[^sharedgain]: Separate weights at each position, as considered by Millidge et al. (2022, Appendix A), would correspond here to a separate gain for each utility unit. Local equalization of untied weights offers another approach (Pogodin et al., 2021), but has not been tested here for units with different profiles.
+
+[^q]: Bogacz's (2017, Section 3, Equation 34) delta approximation is over the inferred state variables. Reinterpreting this architecture's settled field as a normalized density over the world coordinate is an additional read-out convention.
+
+[^qmass]: Here $q_H(\text{all}\mid\textit{some})$ denotes the normalized read-out's mass on the cell of *all*. The literal counterpart is $q_{\mathrm{lit}}$, and the two read-outs are compared with RSA's $L_1$ and $L_0$, respectively (§1.1). Normalizing the exponential of the field is the additional read-out convention described in §3.5, distinct from the delta approximation over inferred field variables.
+
+[^gauss]: Bogacz's (2017, Section 2, Equations 1–3) prior over his hidden world quantity is Gaussian. Here the world coordinate labels the field (§3.1), so the Gaussian densities over state amplitudes do not require a Gaussian base world prior.
+
+[^empirical]: “Empirical” qualifies a finding not established by the reasoning available in this paper. Both human observations and simulation results provide empirical evidence in this sense; the text identifies which kind of evidence supports a claim.
+
 ---
 
-# Reference list
+# References
 
 Bogacz, R. (2017). A tutorial on the free-energy framework for modelling perception and learning. *Journal of Mathematical Psychology, 76*, 198–211. https://doi.org/10.1016/j.jmp.2015.11.003
 
-Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synthese, 174*, 99–149. https://doi.org/10.1007/s11229-009-9686-6
+Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synthese, 174*(1), 99–149. https://doi.org/10.1007/s11229-009-9686-6
 
 Chierchia, G., Fox, D., & Spector, B. (2012). Scalar implicature as a grammatical phenomenon. In C. Maienborn, K. von Heusinger, & P. Portner (Eds.), *Semantics: An international handbook of natural language meaning* (Vol. 3, pp. 2297–2331). De Gruyter Mouton. https://doi.org/10.1515/9783110253382.2
 
 Cremers, A., Wilcox, E. G., & Spector, B. (2023). Exhaustivity and anti-exhaustivity in the RSA framework: Testing the effect of prior beliefs. *Cognitive Science, 47*(5), e13286. https://doi.org/10.1111/cogs.13286
 
-Degen, J., Tessler, M. H., & Goodman, N. D. (2015). Wonky worlds: Listeners revise world knowledge when utterances are odd. In D. C. Noelle et al. (Eds.), *Proceedings of the 37th Annual Meeting of the Cognitive Science Society* (pp. 548–553). Cognitive Science Society.
+Degen, J., Tessler, M. H., & Goodman, N. D. (2015). Wonky worlds: Listeners revise world knowledge when utterances are odd. In D. C. Noelle, R. Dale, A. S. Warlaumont, J. Yoshimi, T. Matlock, C. D. Jennings, & P. P. Maglio (Eds.), *Proceedings of the 37th Annual Meeting of the Cognitive Science Society* (pp. 548–553). Cognitive Science Society.
 
 Friston, K. (2005). A theory of cortical responses. *Philosophical Transactions of the Royal Society B: Biological Sciences, 360*(1456), 815–836. https://doi.org/10.1098/rstb.2005.1622
 
@@ -332,14 +368,18 @@ Grice, H. P. (1975). Logic and conversation. In P. Cole & J. L. Morgan (Eds.), *
 
 Kennedy, C. (2007). Vagueness and grammar: The semantics of relative and absolute gradable adjectives. *Linguistics and Philosophy, 30*(1), 1–45. https://doi.org/10.1007/s10988-006-9008-0
 
-Kennedy, C., & McNally, L. (2005). Scale structure, degree modification, and the semantics of gradable predicates. *Language, 81*(2), 345–381.
+Kennedy, C., & McNally, L. (2005). Scale structure, degree modification, and the semantics of gradable predicates. *Language, 81*(2), 345–381. https://doi.org/10.1353/lan.2005.0071
 
 Marr, D. (1982). *Vision: A computational investigation into the human representation and processing of visual information*. W. H. Freeman.
 
-Millidge, B., Seth, A., & Buckley, C. L. (2021). *Predictive coding: A theoretical and experimental review*. arXiv. https://doi.org/10.48550/arXiv.2107.12979
+Millidge, B., Seth, A., & Buckley, C. L. (2021). *Predictive coding: A theoretical and experimental review* (arXiv:2107.12979). arXiv. https://doi.org/10.48550/arXiv.2107.12979
+
+Millidge, B., Tschantz, A., & Buckley, C. L. (2022). Predictive coding approximates backprop along arbitrary computation graphs. *Neural Computation, 34*(6), 1329–1368. https://doi.org/10.1162/neco_a_01497
+
+Pogodin, R., Mehta, Y., Lillicrap, T. P., & Latham, P. E. (2021). Towards biologically plausible convolutional networks. *Advances in Neural Information Processing Systems, 34*, 13924–13936.
 
 Rao, R. P. N., & Ballard, D. H. (1999). Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects. *Nature Neuroscience, 2*(1), 79–87. https://doi.org/10.1038/4580
 
-Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scale structure and higher-order modifiers. *Natural Language Semantics, 12*, 259–288.
+Rotstein, C., & Winter, Y. (2004). Total adjectives vs. partial adjectives: Scale structure and higher-order modifiers. *Natural Language Semantics, 12*(3), 259–288. https://doi.org/10.1023/B:NALS.0000034517.56898.9a
 
 Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention: A case study on gradable adjectives. *Semantics and Pragmatics, 15*, Article 9. https://doi.org/10.3765/sp.15.9

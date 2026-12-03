@@ -1,6 +1,7 @@
 """Build thesis_outline/latex/draft2.tex (and .pdf) from thesis_outline/draft2.md with the figures.
 
     python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex, else tectonic
+    python build_tex.py --doc short --author "Sicong Gu"   # the same for short_version.md
     python build_tex.py --no-pdf   # writes draft2.tex only
 
 thesis_outline/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
@@ -91,11 +92,26 @@ FIGURES = {
                  r"after that exclusion, minimum-adjective cuts against maximum-adjective cuts mapped by "
                  r"$k\mapsto7-k$ (§4.2.6; nbax F §§8, 11)."),
 }
-NUMBER = {i + 1: key for i, key in enumerate(FIGURES)}
+NUMBER = {}      # figure number -> key, set per document from the order of its FIGURE markers
+
+# Documents this script builds. The short version's captions are read from its own "**Fig. N.**" lines,
+# since FIGURES' captions point to draft 2's sections; its title page carries the submission details.
+DOCS = {
+    "draft2": dict(source="../draft2.md", out="draft2", subtitle="Undergraduate thesis, Draft 2",
+                   md_captions=False, titlepage_lines=None, contents_before=None, unlisted=(), appendices=()),
+    # The short version's title page puts a left-aligned block of submission details under the author;
+    # a linked contents page follows the acknowledgement, and the contribution statement follows the
+    # reference list on a page of its own.
+    "short": dict(source="../short_version.md", out="short_version", subtitle=None, md_captions=True,
+                  titlepage_lines=["Date: {date}", "Supervisor: Yasutada Sudo", "Word count: {word_count}",
+                                   "Module code: PLIN0025"],
+                  word_count="5999", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
+                  appendices=("../contribution_statement.md",),
+                  title="A Predictive Coding Model of Scalar Resolution"),
+}
 
 TITLE = ("Scalar Resolution under Local Computation: A Free-Energy Predictive-Coding Model "
          "of Implicature and Gradable Adjectives")
-SUBTITLE = "Undergraduate thesis, Draft 2"
 
 PREAMBLE = r"""
 \usepackage{graphicx}
@@ -110,8 +126,9 @@ PREAMBLE = r"""
 """
 
 
-def figure_block(key):
-    name, width, caption = FIGURES[key]
+def figure_block(key, caption=None):
+    name, width, default_caption = FIGURES[key]
+    caption = caption or default_caption
     path = f"{FIGDIR}/{name}.pdf"
     missing = (r"\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs "
                r"Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} "
@@ -121,7 +138,32 @@ def figure_block(key):
             f"\\caption{{{caption}}}\n\\label{{fig:{key}}}\n\\end{{figure}}\n```\n")
 
 
-def prepare(md):
+def md_caption(text):
+    """A caption written in Markdown ("**bold**", "*italic*", "`code`", $math$) as LaTeX."""
+    maths = []
+
+    def hide(m):
+        maths.append(m.group(0))
+        return f"\x00{len(maths) - 1}\x00"
+    text = re.sub(r"\$[^$]+\$", hide, text)            # math is left as it is
+    text = re.sub(r"([&%#])", r"\\\1", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)
+    text = re.sub(r"\*(.+?)\*", r"\\textit{\1}", text)
+    text = re.sub(r"`([^`]+)`", r"\\texttt{\1}", text)
+    return re.sub("\x00(\\d+)\x00", lambda m: maths[int(m.group(1))], text)
+
+
+def prepare(md, doc):
+    NUMBER.clear()
+    NUMBER.update({i + 1: key for i, key in enumerate(re.findall(r"<!-- FIGURE (\w+) -->", md))})
+    for heading in doc["unlisted"]:                 # kept out of the contents
+        md = re.sub(rf"(?m)^{re.escape(heading)}[ \t]*$", heading + " {.unnumbered .unlisted}", md, count=1)
+    if doc["contents_before"]:                       # a contents page of its own, linked to each heading
+        md = md.replace("\n" + doc["contents_before"],
+                        "\n```{=latex}\n\\newpage\n\\tableofcontents\n\\newpage\n```\n\n" + doc["contents_before"], 1)
+    for path in doc["appendices"]:                   # each on a new page after the reference list
+        with open(path, encoding="utf-8") as handle:
+            md = md.rstrip("\n") + "\n\n```{=latex}\n\\newpage\n```\n\n" + handle.read()
     md = "\n".join(line for line in md.split("\n") if line.strip() != "---")
     # the image lines under each FIGURE marker are for viewing in Obsidian; the LaTeX figure replaces them
     md = re.sub(r"^!\[\[[^\]\n]+\.png(?:\|[^\]\n]*)?\]\][ \t]*\n?", "", md, flags=re.M)
@@ -130,10 +172,31 @@ def prepare(md):
     # \llbracket); map them back to the macros, with a space only where a letter would otherwise join the name
     md = re.sub(r"[⟦⟧](?=([A-Za-z])?)",
                 lambda m: {"⟦": r"\llbracket", "⟧": r"\rrbracket"}[m.group(0)] + (" " if m.group(1) else ""), md)
-    md = re.sub(r"<!-- FIGURE (\w+) -->", lambda m: figure_block(m.group(1)), md)
+    captions = {}
+    if doc["md_captions"]:
+        # a "**Fig. N.** ..." line after a FIGURE marker is that figure's caption
+        def take(m):
+            captions[m.group(1)] = md_caption(m.group(2).strip())
+            return f"<!-- FIGURE {m.group(1)} -->\n"
+        md = re.sub(r"<!-- FIGURE (\w+) -->\s*\n\*\*Fig\. \d+\.\*\* ([^\n]+)\n", take, md)
+    md = re.sub(r"<!-- FIGURE (\w+) -->", lambda m: figure_block(m.group(1), captions.get(m.group(1))), md)
     # "Fig. 3a" -> Fig.~\ref{fig:plane}a ; the no-break space becomes ~ in LaTeX
     md = re.sub(r"\bFig\. (\d+)", lambda m: "Fig.\u00a0\\ref{fig:" + NUMBER[int(m.group(1))] + "}", md)
     return md
+
+
+def title_date(doc, args):
+    """The date line, preceded on the short version by the submission details (as raw LaTeX, via -V)."""
+    if not doc["titlepage_lines"]:
+        return ["-M", f"date={args.date or datetime.date.today().strftime('%-d %B %Y')}"]
+    today = datetime.date.today()
+    day = today.day
+    suffix = "th" if 11 <= day % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    date = args.date or f"{today.strftime('%B')} {day}{suffix} {today.year}"      # "December 2nd 2026"
+    lines = [line.format(date=date, word_count=args.word_count or doc["word_count"])
+             for line in doc["titlepage_lines"]]
+    block = r"\begin{tabular}{@{}l@{}}" + r"\\".join(lines) + r"\end{tabular}"   # left-aligned lines
+    return ["-V", "date=" + block]
 
 
 def main(argv=None):
@@ -143,18 +206,22 @@ def main(argv=None):
                         help="TeX engine (default: xelatex if installed, else tectonic)")
     parser.add_argument("--date", default=None, help='date on the title page (default: today, e.g. "30 November 2026")')
     parser.add_argument("--author", default=None, help="author line on the title page (omitted by default)")
+    parser.add_argument("--doc", choices=tuple(DOCS), default="draft2", help="document to build (default: draft2)")
+    parser.add_argument("--word-count", default=None, help="word count on the short version's title page")
     args = parser.parse_args(argv)
+    doc = DOCS[args.doc]
+    out = doc["out"]
     os.chdir(HERE)
-    with open("../draft2.md", encoding="utf-8") as handle:
-        md = prepare(handle.read())
-    with open("_draft2.pandoc.md", "w", encoding="utf-8") as handle:
+    with open(doc["source"], encoding="utf-8") as handle:
+        md = prepare(handle.read(), doc)
+    with open(f"_{out}.pandoc.md", "w", encoding="utf-8") as handle:
         handle.write(md)
     with open("_preamble.tex", "w", encoding="utf-8") as handle:
         handle.write(PREAMBLE)
     subprocess.run([
-        "pandoc", "_draft2.pandoc.md",
+        "pandoc", f"_{out}.pandoc.md",
         "-f", "markdown+tex_math_single_backslash+raw_attribute+raw_tex+autolink_bare_uris-implicit_figures",
-        "-t", "latex", "--standalone", "-o", "draft2.tex",
+        "-t", "latex", "--standalone", "-o", f"{out}.tex",
         "--pdf-engine=xelatex",
         "-V", "documentclass=article", "-V", "papersize=a4", "-V", "fontsize=11pt",
         "-V", "geometry:margin=2.5cm", "-V", "linestretch=1.15",
@@ -163,24 +230,25 @@ def main(argv=None):
         "-H", "_preamble.tex",
         # title page: article's `titlepage` option puts \maketitle on a page of its own
         "-V", "classoption=titlepage",
-        "-M", f"title={TITLE}", "-M", f"subtitle={SUBTITLE}",
-        "-M", f"date={args.date or datetime.date.today().strftime('%-d %B %Y')}",
-    ] + (["-M", f"author={args.author}"] if args.author else []), check=True)
-    os.remove("_draft2.pandoc.md")
+        "-M", f"title={doc.get('title', TITLE)}",
+    ] + (["-M", f"subtitle={doc['subtitle']}"] if doc["subtitle"] else [])
+      + (["-M", f"author={args.author}"] if args.author else [])
+      + title_date(doc, args), check=True)
+    os.remove(f"_{out}.pandoc.md")
     os.remove("_preamble.tex")
-    print("wrote draft2.tex")
+    print(f"wrote {out}.tex")
     if not args.no_pdf:
         engine = args.engine or ("xelatex" if shutil.which("xelatex") else "tectonic")
         if engine == "xelatex":
-            runs = [["xelatex", "-interaction=nonstopmode", "-halt-on-error", "draft2.tex"]] * 2  # twice, so references resolve
+            runs = [["xelatex", "-interaction=nonstopmode", "-halt-on-error", f"{out}.tex"]] * 2  # twice, so references resolve
         else:
-            runs = [["tectonic", "--keep-logs", "draft2.tex"]]    # tectonic reruns until references resolve
+            runs = [["tectonic", "--keep-logs", f"{out}.tex"]]    # tectonic reruns until references resolve
         for command in runs:
             result = subprocess.run(command, capture_output=True, text=True)
             if result.returncode:
                 sys.stdout.write((result.stdout + result.stderr)[-4000:])
-                sys.exit(f"{engine} failed; see draft2.log")
-        print(f"wrote draft2.pdf ({engine})")
+                sys.exit(f"{engine} failed; see {out}.log")
+        print(f"wrote {out}.pdf ({engine})")
 
 
 if __name__ == "__main__":
