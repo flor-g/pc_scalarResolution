@@ -96,7 +96,7 @@ $$
 
 in which each level predicts the one to its left and the final $1$ denotes a tonically active unit. The observed utterance clamps the lexical field, keeping the entry fixed within a trial.
 
-The threshold $\theta_L$ that places the entries' boundaries is tied to the resolution $n$, the number of atoms that a counted predicate resolves or the number of distinguishable steps on an uncounted scale. Equally spaced counts $k/n$ divide the scale into cells. The stipulated relation makes the region left open by *all* the cell of count $n$ and the region left open by *no* the cell of count zero, so each boundary lies half a step from its endpoint and $\theta_L=\log(2n-1)$ (`main.ipynb` appendix A, hereafter nbax A). The default is $n=10$. The entry of *some* consequently excludes $\zeta\le-\theta_L$, and the cell of *all* is $[\theta_L,Z]$.
+The threshold $\theta_L$ that places the entries' boundaries is tied to the resolution $n$, the number of atoms that a counted predicate resolves. For an uncounted scale, $n$ is the number of distinguishable steps. Equally spaced counts $k/n$ divide the scale into cells. The stipulated relation makes the region left open by *all* the cell of count $n$ and the region left open by *no* the cell of count zero, so each boundary lies half a step from its endpoint and $\theta_L=\log(2n-1)$ (`main.ipynb` appendix A, hereafter nbax A). The default is $n=10$. The entry of *some* consequently excludes $\zeta\le-\theta_L$, and the cell of *all* is $[\theta_L,Z]$.
 
 ## 3.3 Utility, objective, and joint settlement
 
