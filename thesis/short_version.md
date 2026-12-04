@@ -340,7 +340,7 @@ The patterns arise from the representations and dynamics of the present architec
 
 [^ell0]: Structurally, each component of $\ell_0$ is a weight from a tonic unit, as Bogacz's prior mean $v_p$ is. The components of $\ell_0$ are fixed, whereas Bogacz learns $v_p$ (Bogacz, 2017, Sections 2.3–2.4, Equation 19).
 
-[^neglight]: Bogacz (2017, Section 2) retains a Gaussian model of light intensity for simplicity despite its negative support. The architecture's default Gaussian base world prior is over $\zeta$; its transformation to $s$ lies within $(0,1)$ and assigns no mass outside the complete scale.
+[^neglight]: Bogacz (2017, Section 2) retains a Gaussian model of the observation for simplicity, although a Gaussian includes negative values that the observed quantity cannot take. The architecture's default Gaussian base world prior is over $\zeta$; its transformation to $s$ lies within $(0,1)$ and assigns no mass outside the complete scale.
 
 [^muu]: Bogacz (2017, Section 2.4, Equation 19) learns his prior mean; the terminating mean $\mu_u$ is fixed in the present architecture.
 
