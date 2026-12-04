@@ -110,7 +110,7 @@ DOCS = {
                   placement="!htbp", float_barriers=True,
                   titlepage_lines=["Date: {date}", "Supervisor: Yasutada Sudo", "Word count: {word_count}",
                                    "Module code: PLIN0025"],
-                  word_count="5957", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
+                  word_count="5977", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
                   appendices=("../contribution_statement.md",),
                   title="A Predictive Coding Model of Scalar Resolution"),
 }

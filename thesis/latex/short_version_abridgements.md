@@ -2,7 +2,7 @@
 
 Sicong Flora Gu, 3 December 2026; revised 4 December 2026
 
-The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of 5,957 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
+The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of 5,977 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
 
 This report lists, section by section, what the short version keeps from Draft 2 and what it leaves out. Section numbers prefixed "D" refer to Draft 2, and section numbers prefixed "S" to the short version.
 
@@ -10,13 +10,13 @@ This report lists, section by section, what the short version keeps from Draft 2
 
 | Short version | Words | Draft 2 source | Words in Draft 2 |
 |---|---:|---|---:|
-| S1 Introduction (S1.1 RSA and prior-based strengthening; S1.2 Absolute adjectives) | 1,090 | D0, D1 | 5,412 |
-| S2 Predictive coding under the free-energy principle | 436 | D2 | 2,005 |
+| S1 Introduction (S1.1 RSA and prior-based strengthening; S1.2 Absolute adjectives) | 1,095 | D0, D1 | 5,412 |
+| S2 Predictive coding under the free-energy principle | 438 | D2 | 2,005 |
 | S3 Proposed architecture | 1,722 | D3 | 5,399 |
-| S4 Scalar implicature | 803 | D4.1 | 4,429 |
-| S5 Absolute adjectives from Xiang et al. (2022) | 695 | D4.2 | 4,213 |
-| S6 An additional level representing alternatives | 705 | D5 | 9,917 |
-| S7 Discussion and conclusion | 506 | D6 | 4,523 |
+| S4 Scalar implicature | 808 | D4.1 | 4,429 |
+| S5 Absolute adjectives from Xiang et al. (2022) | 715 | D4.2 | 4,213 |
+| S6 An additional level representing alternatives | 698 | D5 | 9,917 |
+| S7 Discussion and conclusion | 501 | D6 | 4,523 |
 
 Word counts are of body prose and exclude headings, captions, displayed equations, tables, footnotes and references; each inline formula counts as one word, and tokens without a letter or digit, such as dashes, are not counted. The short version's counts are those of 4 December 2026, after Section 6 was expanded. The cuts are proportionally smallest in the architecture and the two evaluations, and largest in the conjectures (D5) and the discussion (D6). Draft 2's conclusion already places the conjectures outside the thesis about the present architecture, so the short version reduces them to a statement of the proposal, its readings of *some*, its motivations, and one sentence for each conjecture.
 
