@@ -70,13 +70,13 @@ $$
 
 The grid is uniform in $\zeta$ and truncated at $\pm Z$, with positive quadrature weights collected in $W=\operatorname{diag}(w_1,\ldots,w_K)$, so the field norm is $\lVert f\rVert_W^2=f^{\mathsf T}Wf$. The node count controls numerical accuracy, whereas the half-width, $Z=6$ by default, is a stipulated truncation of the represented domain. A single point estimate would supply neither the mass in a region nor a width, both of which the evaluation and the utility level use. The situation units therefore carry log-weights at the grid nodes, and $s$ appears only as a unit's label (Fig. 1).[^field]
 
+## 3.2 Lexical field and threshold
+
 <!-- FIGURE scale -->
 
 ![[fig06_scale.png|Fig. 1. The represented scale]]
 
 **Fig. 1.** **The represented scale.** (a) The logit coordinate $\zeta$ on $[-Z,Z]$, $Z=6$, with the proportion $s$ on the top axis, showing the boundaries between the counts $k/n$ at $n=10$, the threshold $\pm\theta_L$, and the region each entry excludes (§3.2). (b) The odd (tilt) and even (width) columns of the utility basis $B$ (§3.3).
-
-## 3.2 Lexical field and threshold
 
 For an utterance $y$, let $\chi_y$ be the indicator of the grid region excluded by its lexical entry. Let $\Lambda>0$ denote lexical strength, $p_0$ the base world prior over the coordinate, and $\ell_0=\log p_0$ its logarithm sampled at the nodes.[^ell0] The lexical field and its prediction from the situation level are
 
@@ -96,7 +96,7 @@ $$
 
 in which each level predicts the one to its left and the final $1$ denotes a tonically active unit. The observed utterance clamps the lexical field, keeping the entry fixed within a trial.
 
-The threshold $\theta_L$ that places the entries' boundaries is tied to the resolution $n$, the number of atoms that a counted predicate resolves. For an uncounted scale, $n$ is the number of distinguishable steps. Equally spaced counts $k/n$ divide the scale into cells. The stipulated relation makes the region left open by *all* the cell of count $n$ and the region left open by *no* the cell of count zero, so each boundary lies half a step from its endpoint and $\theta_L=\log(2n-1)$ (`main.ipynb` appendix A, hereafter nbax A). The default is $n=10$. The entry of *some* consequently excludes $\zeta\le-\theta_L$, and the cell of *all* is $[\theta_L,Z]$.
+The threshold $\theta_L$ that places the entries' boundaries is tied to the resolution $n$, the number of atoms that a counted predicate resolves. For an uncounted scale, $n$ is the number of distinguishable steps. Equally spaced counts $k/n$ divide the scale into cells. The stipulated relation makes the region left open by *all* the cell of count $n$ and the region left open by *no* the cell of count zero, so each boundary lies half a step from its endpoint and $\theta_L=\log(2n-1)$ (Fig. 1a; `main.ipynb` appendix A, hereafter nbax A). The default is $n=10$. The entry of *some* consequently excludes $\zeta\le-\theta_L$, and the cell of *all* is $[\theta_L,Z]$.
 
 ## 3.3 Utility, objective, and joint settlement
 
@@ -127,13 +127,13 @@ $$
 \tag{3.6}
 $$
 
-Write $\varepsilon_L$, $\varepsilon_S$, and $\varepsilon_u$ for the error units of the lexical, situation, and utility levels. Error units relax towards their residuals, each comparing the activity at its level with the prediction sent from the level above, and state units ascend $F$ in the quadrature metric. The situation unit at node $k$ changes by $-\varepsilon_{S,k}-\varepsilon_{L,k}$, which uses only the two error units at that node. Utility unit $j$ changes by $-\varepsilon_{u,j}+\theta_u\,b_j^{\mathsf T}W\varepsilon_S$, where $b_j$ is column $j$ of $B$, so the unit reads the situation errors through the fixed weights of its own incoming connections (nbtc 3 §7). Every quantity that an update uses is therefore the activity of an input unit or the weight of a connection carrying it, as local computation requires (Fig. 2). The coupled dynamics converge to the maximizer (nbtc 3 §§8.1–8.4). Descending predictions and ascending errors thus infer $\varphi_S$ and $\varphi_u$ together, given the clamped lexical field.
-
 <!-- FIGURE network -->
 
 ![[fig11_network.png|Fig. 2. The network in the convention of Bogacz (2017)]]
 
 **Fig. 2.** **The network in the convention of Bogacz (2017).** Each node is a group of units, of number $K$ at the lexical and situation states and errors, one per grid node, and $m$ at the utility state and error. Parallel lines are reciprocal connections, and a single line is a one-way connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through $\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights (nbtc 3 §7).
+
+Write $\varepsilon_L$, $\varepsilon_S$, and $\varepsilon_u$ for the error units of the lexical, situation, and utility levels. Error units relax towards their residuals, each comparing the activity at its level with the prediction sent from the level above, and state units ascend $F$ in the quadrature metric. The situation unit at node $k$ changes by $-\varepsilon_{S,k}-\varepsilon_{L,k}$, which uses only the two error units at that node. Utility unit $j$ changes by $-\varepsilon_{u,j}+\theta_u\,b_j^{\mathsf T}W\varepsilon_S$, where $b_j$ is column $j$ of $B$, so the unit reads the situation errors through the fixed weights of its own incoming connections (nbtc 3 §7). Every quantity that an update uses is therefore the activity of an input unit or the weight of a connection carrying it, as local computation requires (Fig. 2). The coupled dynamics converge to the maximizer (nbtc 3 §§8.1–8.4). Descending predictions and ascending errors thus infer $\varphi_S$ and $\varphi_u$ together, given the clamped lexical field.
 
 ## 3.4 Learning and locality
 
@@ -218,13 +218,13 @@ The baseline is the literal listener $q_{\mathrm{lit}}$, and the tempered contro
 
 ## 4.3 Five base world priors
 
-The architecture predicts *some but not all* under all five priors, but inference is responsible for the reading under only one of them (Fig. 3; Table 1). Under the four diffuse priors, the literal mode already lies outside the cell of *all*, so H1 is satisfied before the network settles. Under $\mathrm{Beta}(64,1)$, world knowledge favours *all* and the literal mode lies inside the cell. Settlement moves the mode out, and the mode stays out on finer grids. Only the concentrated prior satisfies the mode conjunction.
-
 <!-- FIGURE fivepriors -->
 
 ![[fig02_five_priors.png|Fig. 3. Some under the five base world priors at Λ = 512]]
 
 **Fig. 3.** ***Some* under the five base world priors at $\Lambda=512$.** Densities over $\zeta$, on a log scale, of the base world prior, the literal listener, and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of *all*, and triangles mark the literal and settled modes (nbtc 4b).
+
+The architecture predicts *some but not all* under all five priors, but inference is responsible for the reading under only one of them (Fig. 3; Table 1). Under the four diffuse priors, the literal mode already lies outside the cell of *all*, so H1 is satisfied before the network settles. Under $\mathrm{Beta}(64,1)$, world knowledge favours *all* and the literal mode lies inside the cell. Settlement moves the mode out, and the mode stays out on finer grids. Only the concentrated prior satisfies the mode conjunction.
 
 **Table 1.** **Mass on the cell of *all* under *some* at $\Lambda=512$.** The literal listener ($q_{\mathrm{lit}}$) and the full network ($q_H$) under each base world prior. The change between them, $\Delta_{\textit{some}}$, is the sum of the contributions of tempering and utility (nbtc 4b).
 
@@ -238,19 +238,19 @@ The architecture predicts *some but not all* under all five priors, but inferenc
 
 The masses in Table 1 show the same pattern. Under the four diffuse priors, the cell of *all* holds little mass even before the network settles, whereas under the concentrated prior it holds most of the mass. The concentrated prior therefore provides the main evidence that joint settlement can produce the implicature without explicit competition. Settlement reduces the mass on *all* from 0.96 to 0.44, although no alternative utterance is evaluated within the trial. Most of the reduction comes from the utility level, which amplifies a component already present in the literal field and thereby lowers both of the field's tails (nbax C §8).
 
-## 4.4 Lexical strength, half-width, and atoms
+## 4.4 Lexical strength, atoms, and half-width
 
-Varying lexical strength, the half-width, and the number of atoms shows that the implicature is conditional on how the scale is represented. Lexical strength determines where H1 applies. The more concentrated the prior, the stronger an entry must be to withstand it, with $\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)$ when utility is disconnected (nbtc 6).
+Varying lexical strength, the number of atoms, and the half-width shows that the implicature is conditional on how the scale is represented. Lexical strength determines where H1 applies. The more concentrated the prior, the stronger an entry must be to withstand it, with $\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)$ when utility is disconnected (nbtc 6).
 
-H1 does not hold across the architecture's full domain. At $Z=6$, it holds for every tested combination of prior and lexical strength in its domain, once the grid resolves the boundary of *all*. At every larger half-width tested, H1 fails in most cases (nbax A). Since the half-width is stipulated (§3.1), this dependence is a limitation of the architecture. The evaluation shows that joint settlement can produce the implicature, but not that the architecture guarantees it.
-
-The architecture predicts that the implicature of *some* requires a sufficiently fine scale. Empirically,[^empirical] at each tested combination of prior, strength, and half-width, mode position begins to hold at a least $n$ and remains satisfied at every larger $n$ examined up to 40. At $\Lambda=512$ and $Z=6$, ten atoms are required before mode position holds under all five priors (Fig. 4). The prediction arises without an implemented exhaustification mechanism.
+The architecture predicts that the implicature of *some* requires a sufficiently fine scale (Fig. 4). Empirically,[^empirical] at each tested combination of prior, strength, and half-width, mode position begins to hold at a least $n$ and remains satisfied at every larger $n$ examined up to 40. At $\Lambda=512$ and $Z=6$, ten atoms are required before mode position holds under all five priors (Fig. 4a), and the least $n$ changes with lexical strength (Fig. 4b). The prediction arises without an implemented exhaustification mechanism.
 
 <!-- FIGURE atoms -->
 
 ![[fig08_atoms.png|Fig. 4. The least number of atoms]]
 
 **Fig. 4.** **The least number of atoms.** (a) The full network's mass on the cell of *all* under *some* against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (nbax A).
+
+H1 does not hold across the architecture's full domain. At $Z=6$, it holds for every tested combination of prior and lexical strength in its domain, once the grid resolves the boundary of *all*. At every larger half-width tested, H1 fails in most cases (nbax A). Since the half-width is stipulated (§3.1), this dependence is a limitation of the architecture. The evaluation shows that joint settlement can produce the implicature, but not that the architecture guarantees it.
 
 The implicature does not depend on learning the gain to its asymptote. Under $\mathrm{Beta}(64,1)$, every criterion is satisfied long before the gain reaches its asymptote. Further learning raises the cost of inference without changing any classification (nbtc 4b).
 

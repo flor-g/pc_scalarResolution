@@ -105,9 +105,12 @@ DOCS = {
     # a linked contents page follows the acknowledgement, and the contribution statement follows the
     # reference list on a page of its own.
     "short": dict(source="../short_version.md", out="short_version", subtitle=None, md_captions=True,
+                  # each figure stays beside the text that cites it where it fits, and never drifts
+                  # past the end of its own subsection
+                  placement="!htbp", float_barriers=True,
                   titlepage_lines=["Date: {date}", "Supervisor: Yasutada Sudo", "Word count: {word_count}",
                                    "Module code: PLIN0025"],
-                  word_count="5909", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
+                  word_count="5923", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
                   appendices=("../contribution_statement.md",),
                   title="A Predictive Coding Model of Scalar Resolution"),
 }
@@ -128,14 +131,25 @@ PREAMBLE = r"""
 """
 
 
-def figure_block(key, caption=None):
+# placeins: a \FloatBarrier at every \section and \subsection, so that no figure is set after the
+# next heading (the subsection hook is the one the placeins documentation gives)
+FLOAT_BARRIERS = r"""
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\makeatletter
+\AtBeginDocument{\expandafter\renewcommand\expandafter\subsection\expandafter{\expandafter\@fb@secFB\subsection}}
+\makeatother
+"""
+
+
+def figure_block(key, caption=None, placement="tbp"):
     name, width, default_caption = FIGURES[key]
     caption = caption or default_caption
     path = f"{FIGDIR}/{name}.pdf"
     missing = (r"\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs "
                r"Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} "
                r"from the repository root.\vspace{1.5em}}}")
-    return ("\n```{=latex}\n\\begin{figure}[tbp]\n\\centering\n"
+    return ("\n```{=latex}\n\\begin{figure}[" + placement + "]\n\\centering\n"
             f"\\IfFileExists{{{path}}}{{\\includegraphics[width={width}]{{{path}}}}}{{{missing}}}\n"
             f"\\caption{{{caption}}}\n\\label{{fig:{key}}}\n\\end{{figure}}\n```\n")
 
@@ -178,12 +192,16 @@ def prepare(md, doc):
     if doc["md_captions"]:
         # a "**Table N.** ..." line is the caption of the table below it; LaTeX supplies the number
         md = re.sub(r"^\*\*Table \d+\.\*\* ", "Table: ", md, flags=re.M)
+    if doc.get("float_barriers"):
+        # a short table is not broken across pages: a figure waiting to be set is not set while a
+        # longtable runs, so a broken table can hold the figure back past the next heading
+        md = re.sub(r"(?m)^Table: ", lambda m: "```{=latex}\n\\Needspace{14\\baselineskip}\n```\n\nTable: ", md)
         # a "**Fig. N.** ..." line after a FIGURE marker is that figure's caption
         def take(m):
             captions[m.group(1)] = md_caption(m.group(2).strip())
             return f"<!-- FIGURE {m.group(1)} -->\n"
         md = re.sub(r"<!-- FIGURE (\w+) -->\s*\n\*\*Fig\. \d+\.\*\* ([^\n]+)\n", take, md)
-    md = re.sub(r"<!-- FIGURE (\w+) -->", lambda m: figure_block(m.group(1), captions.get(m.group(1))), md)
+    md = re.sub(r"<!-- FIGURE (\w+) -->", lambda m: figure_block(m.group(1), captions.get(m.group(1)), doc.get("placement", "tbp")), md)
     # "Fig. 3a" -> Fig.~\ref{fig:plane}a ; the no-break space becomes ~ in LaTeX
     md = re.sub(r"\bFig\. (\d+)", lambda m: "Fig.\u00a0\\ref{fig:" + NUMBER[int(m.group(1))] + "}", md)
     return md
@@ -223,7 +241,7 @@ def main(argv=None):
     with open(f"_{out}.pandoc.md", "w", encoding="utf-8") as handle:
         handle.write(md)
     with open("_preamble.tex", "w", encoding="utf-8") as handle:
-        handle.write(PREAMBLE)
+        handle.write(PREAMBLE + (FLOAT_BARRIERS if doc.get("float_barriers") else ""))
     subprocess.run([
         "pandoc", f"_{out}.pandoc.md",
         "-f", "markdown+tex_math_single_backslash+raw_attribute+raw_tex+autolink_bare_uris-implicit_figures",

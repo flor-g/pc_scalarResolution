@@ -66,6 +66,12 @@
 \setlength{\emergencystretch}{3em}
 % unicode-math names the white square brackets \lBrack/\rBrack
 \AtBeginDocument{\providecommand{\llbracket}{\lBrack}\providecommand{\rrbracket}{\rBrack}}
+
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\makeatletter
+\AtBeginDocument{\expandafter\renewcommand\expandafter\subsection\expandafter{\expandafter\@fb@secFB\subsection}}
+\makeatother
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
@@ -85,7 +91,7 @@
 
 \title{A Predictive Coding Model of Scalar Resolution}
 \author{Sicong Flora Gu}
-\date{\begin{tabular}{@{}l@{}}Date: December 4th 2026\\Supervisor: Yasutada Sudo\\Word count: 5909\\Module code: PLIN0025\end{tabular}}
+\date{\begin{tabular}{@{}l@{}}Date: December 4th 2026\\Supervisor: Yasutada Sudo\\Word count: 5923\\Module code: PLIN0025\end{tabular}}
 
 \begin{document}
 \maketitle
@@ -378,15 +384,15 @@ label (Fig.~\ref{fig:scale}).\footnote{In Bogacz's (2017, Section 2.2)
   settled activity is an estimate of this quantity's most likely value.
   Here the situation units instead represent field amplitudes.}
 
-\begin{figure}[tbp]
+\subsection{3.2 Lexical field and
+threshold}\label{lexical-field-and-threshold}
+
+\begin{figure}[!htbp]
 \centering
 \IfFileExists{../../figures/out/fig06_scale.pdf}{\includegraphics[width=0.92\linewidth]{../../figures/out/fig06_scale.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
 \caption{\textbf{The represented scale.} (a) The logit coordinate $\zeta$ on $[-Z,Z]$, $Z=6$, with the proportion $s$ on the top axis, showing the boundaries between the counts $k/n$ at $n=10$, the threshold $\pm\theta_L$, and the region each entry excludes (§3.2). (b) The odd (tilt) and even (width) columns of the utility basis $B$ (§3.3).}
 \label{fig:scale}
 \end{figure}
-
-\subsection{3.2 Lexical field and
-threshold}\label{lexical-field-and-threshold}
 
 For an utterance \(y\), let \(\chi_y\) be the indicator of the grid
 region excluded by its lexical entry. Let \(\Lambda>0\) denote lexical
@@ -434,10 +440,10 @@ steps. Equally spaced counts \(k/n\) divide the scale into cells. The
 stipulated relation makes the region left open by \emph{all} the cell of
 count \(n\) and the region left open by \emph{no} the cell of count
 zero, so each boundary lies half a step from its endpoint and
-\(\theta_L=\log(2n-1)\) (\texttt{main.ipynb} appendix A, hereafter nbax
-A). The default is \(n=10\). The entry of \emph{some} consequently
-excludes \(\zeta\le-\theta_L\), and the cell of \emph{all} is
-\([\theta_L,Z]\).
+\(\theta_L=\log(2n-1)\) (Fig.~\ref{fig:scale}a; \texttt{main.ipynb}
+appendix A, hereafter nbax A). The default is \(n=10\). The entry of
+\emph{some} consequently excludes \(\zeta\le-\theta_L\), and the cell of
+\emph{all} is \([\theta_L,Z]\).
 
 \subsection{3.3 Utility, objective, and joint
 settlement}\label{utility-objective-and-joint-settlement}
@@ -483,6 +489,13 @@ strictly concave and has a unique maximizer for every lexical strength
 +\frac12\theta_uB\varphi_u^\ast.
 \tag{3.6}\]
 
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{../../figures/out/fig11_network.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig11_network.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{The network in the convention of Bogacz (2017).} Each node is a group of units, of number $K$ at the lexical and situation states and errors, one per grid node, and $m$ at the utility state and error. Parallel lines are reciprocal connections, and a single line is a one-way connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through $\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights (nbtc 3 §7).}
+\label{fig:network}
+\end{figure}
+
 Write \(\varepsilon_L\), \(\varepsilon_S\), and \(\varepsilon_u\) for
 the error units of the lexical, situation, and utility levels. Error
 units relax towards their residuals, each comparing the activity at its
@@ -499,13 +512,6 @@ requires (Fig.~\ref{fig:network}). The coupled dynamics converge to the
 maximizer (nbtc 3 §§8.1--8.4). Descending predictions and ascending
 errors thus infer \(\varphi_S\) and \(\varphi_u\) together, given the
 clamped lexical field.
-
-\begin{figure}[tbp]
-\centering
-\IfFileExists{../../figures/out/fig11_network.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig11_network.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{The network in the convention of Bogacz (2017).} Each node is a group of units, of number $K$ at the lexical and situation states and errors, one per grid node, and $m$ at the utility state and error. Parallel lines are reciprocal connections, and a single line is a one-way connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through $\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights (nbtc 3 §7).}
-\label{fig:network}
-\end{figure}
 
 \subsection{3.4 Learning and locality}\label{learning-and-locality}
 
@@ -703,6 +709,13 @@ and for convergence under grid refinement (nbtc 3 §8; nbtc 4; nbax A).
 
 \subsection{4.3 Five base world priors}\label{five-base-world-priors}
 
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{../../figures/out/fig02_five_priors.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig02_five_priors.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over $\zeta$, on a log scale, of the base world prior, the literal listener, and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of \textit{all}, and triangles mark the literal and settled modes (nbtc 4b).}
+\label{fig:fivepriors}
+\end{figure}
+
 The architecture predicts \emph{some but not all} under all five priors,
 but inference is responsible for the reading under only one of them
 (Fig.~\ref{fig:fivepriors}; Table 1). Under the four diffuse priors, the
@@ -712,12 +725,7 @@ world knowledge favours \emph{all} and the literal mode lies inside the
 cell. Settlement moves the mode out, and the mode stays out on finer
 grids. Only the concentrated prior satisfies the mode conjunction.
 
-\begin{figure}[tbp]
-\centering
-\IfFileExists{../../figures/out/fig02_five_priors.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig02_five_priors.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over $\zeta$, on a log scale, of the base world prior, the literal listener, and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of \textit{all}, and triangles mark the literal and settled modes (nbtc 4b).}
-\label{fig:fivepriors}
-\end{figure}
+\Needspace{14\baselineskip}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
@@ -788,15 +796,35 @@ reduction comes from the utility level, which amplifies a component
 already present in the literal field and thereby lowers both of the
 field's tails (nbax C §8).
 
-\subsection{4.4 Lexical strength, half-width, and
-atoms}\label{lexical-strength-half-width-and-atoms}
+\subsection{4.4 Lexical strength, atoms, and
+half-width}\label{lexical-strength-atoms-and-half-width}
 
-Varying lexical strength, the half-width, and the number of atoms shows
+Varying lexical strength, the number of atoms, and the half-width shows
 that the implicature is conditional on how the scale is represented.
 Lexical strength determines where H1 applies. The more concentrated the
 prior, the stronger an entry must be to withstand it, with
 \(\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)\) when utility is
 disconnected (nbtc 6).
+
+The architecture predicts that the implicature of \emph{some} requires a
+sufficiently fine scale (Fig.~\ref{fig:atoms}). Empirically,\footnote{``Empirical''
+  qualifies a finding not established by the reasoning available in this
+  paper. Both human observations and simulation results provide
+  empirical evidence in this sense; the text identifies which kind of
+  evidence supports a claim.} at each tested combination of prior,
+strength, and half-width, mode position begins to hold at a least \(n\)
+and remains satisfied at every larger \(n\) examined up to 40. At
+\(\Lambda=512\) and \(Z=6\), ten atoms are required before mode position
+holds under all five priors (Fig.~\ref{fig:atoms}a), and the least \(n\)
+changes with lexical strength (Fig.~\ref{fig:atoms}b). The prediction
+arises without an implemented exhaustification mechanism.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{../../figures/out/fig08_atoms.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig08_atoms.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{The least number of atoms.} (a) The full network's mass on the cell of \textit{all} under \textit{some} against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (nbax A).}
+\label{fig:atoms}
+\end{figure}
 
 H1 does not hold across the architecture's full domain. At \(Z=6\), it
 holds for every tested combination of prior and lexical strength in its
@@ -805,25 +833,6 @@ larger half-width tested, H1 fails in most cases (nbax A). Since the
 half-width is stipulated (§3.1), this dependence is a limitation of the
 architecture. The evaluation shows that joint settlement can produce the
 implicature, but not that the architecture guarantees it.
-
-The architecture predicts that the implicature of \emph{some} requires a
-sufficiently fine scale. Empirically,\footnote{``Empirical'' qualifies a
-  finding not established by the reasoning available in this paper. Both
-  human observations and simulation results provide empirical evidence
-  in this sense; the text identifies which kind of evidence supports a
-  claim.} at each tested combination of prior, strength, and half-width,
-mode position begins to hold at a least \(n\) and remains satisfied at
-every larger \(n\) examined up to 40. At \(\Lambda=512\) and \(Z=6\),
-ten atoms are required before mode position holds under all five priors
-(Fig.~\ref{fig:atoms}). The prediction arises without an implemented
-exhaustification mechanism.
-
-\begin{figure}[tbp]
-\centering
-\IfFileExists{../../figures/out/fig08_atoms.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig08_atoms.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{The least number of atoms.} (a) The full network's mass on the cell of \textit{all} under \textit{some} against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (nbax A).}
-\label{fig:atoms}
-\end{figure}
 
 The implicature does not depend on learning the gain to its asymptote.
 Under \(\mathrm{Beta}(64,1)\), every criterion is satisfied long before
@@ -890,6 +899,8 @@ shifts to the higher degrees that remain. Extreme-favouring behaviour is
 therefore a consequence of the scale structure and the class-to-entry
 map.
 
+\Needspace{14\baselineskip}
+
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
@@ -937,7 +948,7 @@ Responses to maximum adjectives concentrate at the top image, whereas
 responses to minimum adjectives spread over every image except the
 lowest.
 
-\begin{figure}[tbp]
+\begin{figure}[!htbp]
 \centering
 \IfFileExists{../../figures/out/fig04_profiles.pdf}{\includegraphics[width=0.9\linewidth]{../../figures/out/fig04_profiles.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
 \caption{\textbf{Degree profiles by class and image type.} Mean mass at each image position, in the adjective's own ordering, for Experiment 1's elicited prior, the literal listener, the tempered control, the full network, and Experiment 3's responses, at each class's located full-network fit (nbax F §§4–5).}
