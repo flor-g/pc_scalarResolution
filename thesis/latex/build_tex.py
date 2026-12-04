@@ -107,7 +107,7 @@ DOCS = {
     "short": dict(source="../short_version.md", out="short_version", subtitle=None, md_captions=True,
                   titlepage_lines=["Date: {date}", "Supervisor: Yasutada Sudo", "Word count: {word_count}",
                                    "Module code: PLIN0025"],
-                  word_count="5479", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
+                  word_count="5900", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
                   appendices=("../contribution_statement.md",),
                   title="A Predictive Coding Model of Scalar Resolution"),
 }

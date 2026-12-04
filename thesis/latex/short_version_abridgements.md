@@ -1,8 +1,8 @@
 # What the short version abridges from Draft 2
 
-Sicong Flora Gu, 3 December 2026
+Sicong Flora Gu, 3 December 2026; revised 4 December 2026
 
-The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of about 6,000 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
+The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of 5,900 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
 
 This report lists, section by section, what the short version keeps from Draft 2 and what it leaves out. Section numbers prefixed "D" refer to Draft 2, and section numbers prefixed "S" to the short version.
 
@@ -10,15 +10,15 @@ This report lists, section by section, what the short version keeps from Draft 2
 
 | Short version | Words | Draft 2 source | Words in Draft 2 |
 |---|---:|---|---:|
-| S1 Introduction (S1.1 RSA and prior-based strengthening; S1.2 Absolute adjectives) | 1,070 | D0, D1 | 5,412 |
-| S2 Predictive coding under the free-energy principle | 450 | D2 | 2,005 |
-| S3 Proposed architecture | 1,725 | D3 | 5,399 |
-| S4 Scalar implicature | 1,024 | D4.1 | 4,429 |
-| S5 Absolute adjectives from Xiang et al. (2022) | 907 | D4.2 | 4,213 |
-| S6 An additional level representing alternatives | 285 | D5 | 9,917 |
+| S1 Introduction (S1.1 RSA and prior-based strengthening; S1.2 Absolute adjectives) | 1,062 | D0, D1 | 5,412 |
+| S2 Predictive coding under the free-energy principle | 447 | D2 | 2,005 |
+| S3 Proposed architecture | 1,694 | D3 | 5,399 |
+| S4 Scalar implicature | 791 | D4.1 | 4,429 |
+| S5 Absolute adjectives from Xiang et al. (2022) | 695 | D4.2 | 4,213 |
+| S6 An additional level representing alternatives | 705 | D5 | 9,917 |
 | S7 Discussion and conclusion | 506 | D6 | 4,523 |
 
-Word counts are of body prose and exclude headings, captions, equations, tables, footnotes and references. The cuts are proportionally smallest in the architecture and the two evaluations, and largest in the conjectures (D5) and the discussion (D6). Draft 2's conclusion already places the conjectures outside the thesis about the present architecture, so the short version reduces them to a statement of the proposal.
+Word counts are of body prose and exclude headings, captions, displayed equations, tables, footnotes and references; each inline formula counts as one word, and tokens without a letter or digit, such as dashes, are not counted. The short version's counts are those of 4 December 2026, after Section 6 was expanded. The cuts are proportionally smallest in the architecture and the two evaluations, and largest in the conjectures (D5) and the discussion (D6). Draft 2's conclusion already places the conjectures outside the thesis about the present architecture, so the short version reduces them to a statement of the proposal, its readings of *some*, its motivations, and one sentence for each conjecture.
 
 ## S1 Introduction (from D0 and D1)
 
@@ -124,7 +124,7 @@ Word counts are of body prose and exclude headings, captions, equations, tables,
 - The plateau of the maximum-class fit and the half-width dependence of the scores (D4.2.2).
 - The gaps between classes by image type (D4.2.4).
 - The sign of the learned gain and its cancellation identity, and the movement from the tempered control in detail (D4.2.5).
-- The individual cut distributions and their comparison, the flip, and the antonym-based construction of the minimum truth function (D4.2.6).
+- The individual cut distributions and their comparison, except the unimodality check that S6 reports for Conjecture II, the flip, and the antonym-based construction of the minimum truth function (D4.2.6).
 - Figures: the $R^2$ landscape and the antonym relation (D Figs. 9 and 11).
 
 ## S6 An additional level representing alternatives (from D5)
@@ -132,15 +132,20 @@ Word counts are of body prose and exclude headings, captions, equations, tables,
 **Kept.**
 - The two open problems that motivate the level: the locality departure and the antonym gap.
 - The proposal in outline: a cascade of binary oppositions with one utility dimension per level, and the alternative as a cut inferred within the trial.
-- The four conjectures, one sentence each, and their status (not implemented; one limited check of Conjecture II).
+- The present gain as conventionalized alternatives: other entries act only through the gain learned across exposure, so no alternative is selected for the current utterance (D5.2.1).
+- The two readings of *some*: a cut below $+	heta_L$ gives the exhaustive reading, and a cut at $+	heta_L$ gives the reading of ignorance, so that scalar and ignorance implicatures differ within one belief (D5.2.3).
+- Affirmability as the selection between the two readings, with focus and the partitive entailing affirmation (D5.2.3).
+- The motivation from the quantifier evaluation: a cut below the cell of *all* could make mass shift hold where settlement now raises the mass on this cell, but would not supply mode shift (D5.2.5).
+- The four conjectures, one sentence each, and their status (not implemented).
+- The check of Conjecture II against Experiment 2's individual cuts: unimodality rejected for some minimum items with the participants who mark only the top image, and for no item without them (D5.3.2).
 
 **Left out.**
 - The problem of asymmetry between zero and one: scale identity, the two reversals and the flip, the elimination argument, and the two candidate explanations, including the topology of affirmable assertions (D5.1).
-- The present gain as conventionalized alternatives (D5.2.1).
-- The design of one opposition per level, the alternative as a cut with its readings, focus and the partitive (D5.2.2–D5.2.3).
-- The motivations from locality, complexity and the evaluation (D5.2.4–D5.2.5).
+- The log-odds representation of an opposition, its involution, and the composition of tilt and width across levels (D5.2.2).
+- The empty region at the lower lexical boundary, cuts at unlexicalized positions such as *most*, the partitive's scale, the objection from *some of the apples, and maybe all of them*, and the distinction between affirmed, presupposed and inferred content (D5.2.3).
+- The motivations from locality and complexity, and the motivation from the antonym asymmetry beyond the gap (D5.2.4–D5.2.5).
 - The four questions about alternatives, the symmetry problem, and the comparison with Katzir's structural alternatives (D5.2.6–D5.2.7).
-- The premises and derivational requirements of each conjecture (D5.3).
+- The premises and derivational requirements of each conjecture, including the two options for the cut dynamics (D5.3).
 - The eight requirements that remain to be derived (D5.4).
 
 ## S7 Discussion and conclusion (from D6)
