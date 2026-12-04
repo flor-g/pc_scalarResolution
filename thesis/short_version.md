@@ -218,13 +218,15 @@ The baseline is the literal listener $q_{\mathrm{lit}}$, and the tempered contro
 
 ## 4.3 Five base world priors
 
-At $\Lambda=512$, the settled mode under *some* lies outside the cell of *all* under each of the five priors. The contribution of inference nevertheless differs across the priors (Fig. 3). Under the four diffuse priors, the literal mode already lies outside *all*, and settlement moves the mode upwards by 11 to 27 grid nodes, so mode position holds without the downward shift that would signal strengthening. Under $\mathrm{Beta}(64,1)$, the literal mode lies inside *all*, and settlement moves the mode down by 11 nodes, out of the cell, where the mode remains on grids of 201, 401 and 801 nodes. Only the concentrated prior satisfies the mode conjunction.
+The architecture predicts *some but not all* under all five priors, but inference is responsible for the reading under only one of them (Fig. 3; Table 1). Under the four diffuse priors, the literal mode already lies outside the cell of *all*, so H1 is satisfied before the network settles. Under $\mathrm{Beta}(64,1)$, world knowledge favours *all* and the literal mode lies inside the cell. Settlement moves the mode out, and the mode stays out on finer grids. Only the concentrated prior satisfies the mode conjunction.
 
 <!-- FIGURE fivepriors -->
 
 ![[fig02_five_priors.png|Fig. 3. Some under the five base world priors at Λ = 512]]
 
 **Fig. 3.** ***Some* under the five base world priors at $\Lambda=512$.** Densities over $\zeta$, on a log scale, of the base world prior, the literal listener and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of *all*, and triangles mark the literal and settled modes (nbtc 4b).
+
+**Table 1.** **Mass on the cell of *all* under *some* at $\Lambda=512$.** The literal listener ($q_{\mathrm{lit}}$) and the full network ($q_H$) under each base world prior. The change between them, $\Delta_{\textit{some}}$, is the sum of the contributions of tempering and utility (nbtc 4b).
 
 | Base world prior | $q_{\mathrm{lit}}(\text{all})$ | $q_H(\text{all})$ | $\Delta_{\textit{some}}$ | Tempering | Utility |
 |---|---:|---:|---:|---:|---:|
@@ -234,15 +236,15 @@ At $\Lambda=512$, the settled mode under *some* lies outside the cell of *all* u
 | $\mathrm{Beta}(3,1)$ | 0.1368 | 0.0413 | −0.0955 | +0.0989 | −0.1943 |
 | $\mathrm{Beta}(64,1)$ | 0.9568 | 0.4351 | −0.5217 | −0.0586 | −0.4631 |
 
-The masses give a different pattern. Mass position holds under all five priors, and the mass conjunction holds under the flat, high-skew and concentrated priors. The read-outs therefore agree on position but disagree on shift under $\mathrm{Beta}(1,1)$ and $\mathrm{Beta}(3,1)$, where the all-region mass decreases while the mode moves upwards. Under the concentrated prior, tempering and utility both lower the all-region mass. The utility contribution amplifies the literal field's own projection on the basis. As $|\theta_u|$ grows, the settled field approaches the tempered control with its component in the span of $B$ doubled (nbtc 4, Eqs. 23–24). Under $\mathrm{Beta}(64,1)$ the width coordinate of the literal field's projection is negative, and amplifying the width coordinate lowers both tails of the field, including the all-region (nbax C §8).
+The masses in Table 1 show the same pattern. Under the four diffuse priors, the cell of *all* holds little mass even before the network settles, whereas under the concentrated prior it holds most of the mass. The concentrated prior therefore provides the main evidence that joint settlement can produce the implicature without explicit competition. Settlement reduces the mass on *all* from 0.96 to 0.44, although no alternative utterance is evaluated within the trial. Most of the reduction comes from the utility level, which amplifies a component already present in the literal field and thereby lowers both of the field's tails (nbax C §8).
 
 ## 4.4 Lexical strength, half-width and atoms
 
-Over an $11\times11$ sweep of $\mathrm{Beta}(\alpha,1)$ priors and lexical strengths, the strength required for an entry to withstand the prior grows linearly with concentration. With utility disconnected, the override threshold is derived as $\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)$, which the simulations confirm to within about four per cent. Empirically,[^empirical] relearning $\theta_u^\ast$ raises the slope by 36–45 per cent (nbtc 6).
+Varying lexical strength, the half-width and the number of atoms shows that the implicature is conditional on how the scale is represented. Lexical strength determines where H1 applies. The more concentrated the prior, the stronger an entry must be to withstand it, with $\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)$ when utility is disconnected (nbtc 6).
 
-At $Z=6$, the results support H1 across the evaluated configurations in which the entries hold, provided the grid resolves the relevant boundary. All 50 domain cells of the sweep satisfy mode position on grids of 201 and 401 nodes. Forty of these cells already have a literal mode outside *all*, and inference moves the other ten out of the cell. The result does not generalize across half-widths. At $Z=7$, 8 and 10, only 16, eight and five domain cells satisfy mode position, out of 50, 50 and 46, and inference moves no literal mode out of *all*. The remaining cells are counterexamples to H1, so H1 fails across the architecture's full domain once the half-width may vary. Holding the gain at its $Z=6$ value gives the same counts, and further comparisons support attributing the change to the re-projection of the utility field on the wider grid rather than to growth of the gain (nbax A).
+H1 does not hold across the architecture's full domain. At $Z=6$, it holds for every tested combination of prior and lexical strength in its domain, once the grid resolves the boundary of *all*. At every larger half-width tested, H1 fails in most cases (nbax A). Since the half-width is stipulated (§3.1), this dependence is a limitation of the architecture. The evaluation shows that joint settlement can produce the implicature, but not that the architecture guarantees it.
 
-The number of atoms imposes a further condition. Empirically, at each tested combination of prior, strength and half-width, mode position begins to hold at a least $n$ and remains satisfied at every larger $n$ examined up to 40. At $\Lambda=512$ and $Z=6$, ten atoms are required before mode position holds under all five priors (Fig. 4). From three to six atoms, below the respective thresholds, each diffuse prior places the literal mode outside *all* while the settled mode lies inside, reversing the literal classification. The least-atom result arises in an architecture with no implemented exhaustification mechanism.
+The architecture predicts that the implicature of *some* requires a sufficiently fine scale. Empirically,[^empirical] at each tested combination of prior, strength and half-width, mode position begins to hold at a least $n$ and remains satisfied at every larger $n$ examined up to 40. At $\Lambda=512$ and $Z=6$, ten atoms are required before mode position holds under all five priors (Fig. 4). The prediction arises without an implemented exhaustification mechanism.
 
 <!-- FIGURE atoms -->
 
@@ -250,7 +252,7 @@ The number of atoms imposes a further condition. Empirically, at each tested com
 
 **Fig. 4.** **The least number of atoms.** (a) The full network's mass on the cell of *all* under *some* against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (nbax A).
 
-The reported asymptote also carries a cost that the criteria do not require. Under $\mathrm{Beta}(64,1)$ at $\Lambda=512$, mode position and the mode conjunction first hold at $|\theta_u|=2.024$, and the mass conjunction at $|\theta_u|=2.126$, where Eq. (3.8) requires a separation of about 26 between the state and error timescales. The criteria remain satisfied at every checked point along the gain ray to $\theta_u^\ast=1407.77$, at which inference is estimated to require $3.98\times10^8$ integration steps and a separation of $7.9\times10^6$ (nbtc 4b). Learning beyond the onset of the criteria therefore raises the cost of inference without changing the classifications.
+The implicature does not depend on learning the gain to its asymptote. Under $\mathrm{Beta}(64,1)$, every criterion is satisfied long before the gain reaches its asymptote. Further learning raises the cost of inference without changing any classification (nbtc 4b).
 
 Strengthening is not consistent. At $Z=6$, settlement moves the mode upwards from literal modes below approximately $s=0.94$ and downwards from modes above this location (nbax C §8). The broad pattern is movement towards the vicinity of the lower boundary of *all*, and the mode shift criterion identifies the downward part of the pattern.
 
@@ -275,9 +277,9 @@ The parameter $n$ represents the predicate's atomicity, which the account takes 
 
 ## 5.2 Results
 
-At the located fits, the full network reaches $R^2=0.993$ for the maximum class, at $n=16$ and $\Lambda=7.19$, and 0.442 for the minimum class, at $n=4$ and $\Lambda=21.55$. The literal listener, fitted separately, reaches 0.993 and 0.124. In the maximum class, every ladder point with $\Lambda\ge16$ gives 0.992 for both read-outs at every $n$, so the data are consistent with a hard entry and bound lexical strength only from below. In the minimum class, evaluated at the full network's parameters, tempering raises $R^2$ from 0.112 to 0.255 and utility raises it to 0.442 (nbax F §4).
+H2 holds in all four conditions at every $n$, and the human judgements move in the same direction (Table 2). The lexical entry alone explains this. It makes the lower part of the scale less probable, so belief shifts to the higher degrees that remain. Extreme-favouring behaviour is therefore a consequence of the scale structure and the class-to-entry map.
 
-H2 holds in all four conditions at every $n$. The direction follows from the entry, because a positive lexical penalty downweights the excluded lower region and so raises mean position whenever the prior assigns mass to both regions. The simulations supply the magnitudes at the located full-network parameters.
+**Table 2.** **Movement in mean scale position relative to the elicited prior.** Positions are in the adjective's own ordering, at each class's located full-network fit (nbax F §4).
 
 | Class and image type | Literal listener minus prior | Full network minus prior | Data minus prior |
 |---|---:|---:|---:|
@@ -286,7 +288,7 @@ H2 holds in all four conditions at every $n$. The direction follows from the ent
 | Minimum, shapes | +2.24 | +3.03 | +2.39 |
 | Minimum, artefacts | +1.05 | +2.09 | +2.11 |
 
-The data and the full network also move upwards in every condition, and the full network closely reproduces the minimum class's movement under artefacts, +2.09 against +2.11. The observed profiles support the different entries assigned to the classes (Fig. 5). In the maximum class, the top image receives 0.962 of responses for shapes and 0.929 for artefacts, while in the minimum class only 0.017 and 0.015 fall at the bottom image, the region that *some* excludes.
+For minimum adjectives, the network matches the size of the movement for artefacts but overshoots it for shapes. The observed profiles support the different entries assigned to the classes (Fig. 5). Responses to maximum adjectives concentrate at the top image, whereas responses to minimum adjectives spread over every image except the lowest.
 
 <!-- FIGURE profiles -->
 
@@ -294,9 +296,13 @@ The data and the full network also move upwards in every condition, and the full
 
 **Fig. 5.** **Degree profiles by class and image type.** Mean mass at each image position, in the adjective's own ordering, for Experiment 1's elicited prior, the literal listener, the tempered control, the full network and Experiment 3's responses, at each class's located full-network fit (nbax F §§4–5).
 
-The minimum class nevertheless shows substantial mismatches in profile and magnitude. At the full-network fit, its score separates into 0.101 for shapes and 0.870 for artefacts. The observed profile peaks at position 3 for shapes and position 5 for artefacts, whereas the literal listener peaks at position 3 in both conditions and the full network at position 5 in both. The full network's shape-minus-artefact difference, −0.18, has the observed sign but about one fifth of the observed −0.84, and the literal listener reverses the sign. Relative to the tempered control, utility moves the minimum-class mean upwards under both image types, whereas the data move upwards only under artefacts. The two entries also relate to the utility basis in a fixed way, since at every $n$ their indicators have identical tilt projections and opposite width projections (nbax F §7).
+For maximum adjectives, the entry is sufficient. The literal listener and the full network match the human responses equally well, and almost perfectly ($R^2$ above 0.99, where 1 is a perfect match; nbax F §4). Given the stipulated partition, no inferred threshold is needed.
 
-Experiment 2's truth judgements bear on the antonym relation. At a common $n$, the class-to-entry map makes a maximum adjective and its minimum antonym contradictories, whose truth indicators sum to one at every image. Read as truth values of the image cells, the mean judgements instead sum to less than one away from the shared endpoint. In the maximum adjective's ordering, positions 1–4 sum to 0.92, 0.88, 0.84 and 0.81 for shapes, and to 0.96, 0.76, 0.63 and 0.56 for artefacts. Because counterbalancing ensured that no participant judged both antonyms of an image set, these are aggregate gaps (Xiang et al., 2022, Section 2.2.1). Twenty-three participants who mark only the top image on at least half of their minimum-item responses account for most of the shape gap, while a larger artefact gap remains without them (nbax F §11). A literal listener constructed for each item from its elicited prior and mean truth judgements, with the judgements read as a soft truth function, fits Experiment 3 closely for maximum adjectives, $R^2=0.995$ for shapes and 0.960 for artefacts, but not for minimum adjectives, 0.211 and 0.261 (nbax F §9). The minimum class's degree judgements lie above this empirical literal listener, by +0.28 for shapes and +0.78 for artefacts, so the minimum-class mismatch persists when measured truth judgements replace the stipulated entry.
+For minimum adjectives, the entry is insufficient. Settlement improves the fit, but the result is close only for artefacts ($R^2=0.870$) and poor for shapes (0.101). The human responses peak at different positions for shapes and artefacts, whereas the network's peak stays the same (Fig. 5). Relative to the tempered control, utility moves the mean upwards under both image types, whereas the data move upwards only under artefacts.
+
+This asymmetry does not result from the stipulated entries alone. A literal listener built from each item's elicited prior and mean truth judgements also fits Experiment 3 closely for maximum adjectives but not for minimum adjectives (nbax F §9).
+
+The truth judgements also question the assumption that antonyms divide a scale between them. The entries make a maximum adjective and its minimum antonym contradictories, so acceptance of the two should sum to one for every image. In Experiment 2, the aggregate judgements instead sum to less than one at every image except the endpoint that the two adjectives share (Xiang et al., 2022, Section 2.2.1). For shapes, most of the gap comes from nine participants who often accepted a minimum adjective only for the top image. For artefacts, a clear gap remains even without the 14 participants who did so (nbax F §11). This gap motivates the additional level of §6.
 
 ---
 

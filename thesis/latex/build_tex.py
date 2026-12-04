@@ -106,7 +106,7 @@ DOCS = {
     "short": dict(source="../short_version.md", out="short_version", subtitle=None, md_captions=True,
                   titlepage_lines=["Date: {date}", "Supervisor: Yasutada Sudo", "Word count: {word_count}",
                                    "Module code: PLIN0025"],
-                  word_count="5999", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
+                  word_count="5479", contents_before="# 1. Introduction", unlisted=("# Acknowledgement",),
                   appendices=("../contribution_statement.md",),
                   title="A Predictive Coding Model of Scalar Resolution"),
 }
@@ -175,6 +175,8 @@ def prepare(md, doc):
                 lambda m: {"⟦": r"\llbracket", "⟧": r"\rrbracket"}[m.group(0)] + (" " if m.group(1) else ""), md)
     captions = {}
     if doc["md_captions"]:
+        # a "**Table N.** ..." line is the caption of the table below it; LaTeX supplies the number
+        md = re.sub(r"^\*\*Table \d+\.\*\* ", "Table: ", md, flags=re.M)
         # a "**Fig. N.** ..." line after a FIGURE marker is that figure's caption
         def take(m):
             captions[m.group(1)] = md_caption(m.group(2).strip())
