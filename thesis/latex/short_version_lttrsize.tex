@@ -91,7 +91,7 @@
 
 \title{A Predictive Coding Model of Scalar Resolution}
 \author{Sicong Flora Gu}
-\date{\begin{tabular}{@{}l@{}}Date: December 4th 2026\\Supervisor: Yasutada Sudo\\Word count: 5923\\Module code: PLIN0025\end{tabular}}
+\date{\begin{tabular}{@{}l@{}}Date: December 4th 2026\\Supervisor: Yasutada Sudo\\Word count: 5957\\Module code: PLIN0025\end{tabular}}
 
 \begin{document}
 \maketitle
@@ -519,9 +519,12 @@ Learning operates on a slower timescale and begins at the stipulated
 value \(\theta_u(0)=0\). With utility disconnected, the equilibrated
 field is the \emph{tempered control} \(\tfrac12(\ell_0-\varphi_L)\), so
 the effect of utility can be measured as a displacement from a state
-through which learning passes. The exposure inventory contains each
-entry together with its kernel, the indicator of the complementary
-region, at equal weight. Let
+through which learning passes. Each utterance in the exposure inventory
+has equal weight, and the inventory contains at least one entry together
+with its \emph{kernel}, \(\ker\chi=\mathbf 1_K-\chi\), which excludes
+exactly the region that the entry \(\chi\) leaves open. For ⟨\emph{no},
+\emph{some}, \emph{all}⟩, the kernel of \emph{some} is \emph{no},
+whereas the kernel of \emph{all} is not in the inventory. Let
 \(\varepsilon_S=\varphi_S-\theta_uB\varphi_u\) be the situation error at
 equilibrium. For one presented utterance, the gain follows
 

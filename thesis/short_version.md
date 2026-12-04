@@ -137,7 +137,7 @@ Write $\varepsilon_L$, $\varepsilon_S$, and $\varepsilon_u$ for the error units 
 
 ## 3.4 Learning and locality
 
-Learning operates on a slower timescale and begins at the stipulated value $\theta_u(0)=0$. With utility disconnected, the equilibrated field is the *tempered control* $\tfrac12(\ell_0-\varphi_L)$, so the effect of utility can be measured as a displacement from a state through which learning passes. The exposure inventory contains each entry together with its kernel, the indicator of the complementary region, at equal weight. Let $\varepsilon_S=\varphi_S-\theta_uB\varphi_u$ be the situation error at equilibrium. For one presented utterance, the gain follows
+Learning operates on a slower timescale and begins at the stipulated value $\theta_u(0)=0$. With utility disconnected, the equilibrated field is the *tempered control* $\tfrac12(\ell_0-\varphi_L)$, so the effect of utility can be measured as a displacement from a state through which learning passes. Each utterance in the exposure inventory has equal weight, and the inventory contains at least one entry together with its *kernel*, $\ker\chi=\mathbf 1_K-\chi$, which excludes exactly the region that the entry $\chi$ leaves open. For ⟨*no*, *some*, *all*⟩, the kernel of *some* is *no*, whereas the kernel of *all* is not in the inventory. Let $\varepsilon_S=\varphi_S-\theta_uB\varphi_u$ be the situation error at equilibrium. For one presented utterance, the gain follows
 
 $$
 \tau_\theta\dot\theta_u
