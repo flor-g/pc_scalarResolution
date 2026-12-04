@@ -699,17 +699,14 @@ and for convergence under grid refinement (nbtc 3 §8; nbtc 4; nbax A).
 
 \subsection{4.3 Five base world priors}\label{five-base-world-priors}
 
-At \(\Lambda=512\), the settled mode under \emph{some} lies outside the
-cell of \emph{all} under each of the five priors. The contribution of
-inference nevertheless differs across the priors
+The architecture predicts \emph{some but not all} under all five priors,
+but inference is responsible for the reading under only one of them
 (Fig.~\ref{fig:fivepriors}). Under the four diffuse priors, the literal
-mode already lies outside \emph{all}, and settlement moves the mode
-upwards by 11 to 27 grid nodes, so mode position holds without the
-downward shift that would signal strengthening. Under
-\(\mathrm{Beta}(64,1)\), the literal mode lies inside \emph{all}, and
-settlement moves the mode down by 11 nodes, out of the cell, where the
-mode remains on grids of 201, 401 and 801 nodes. Only the concentrated
-prior satisfies the mode conjunction.
+mode already lies outside the cell of \emph{all}, so H1 is satisfied
+before the network settles. Under \(\mathrm{Beta}(64,1)\), world
+knowledge favours \emph{all} and the literal mode lies inside the cell.
+Settlement moves the mode out, and the mode stays out on finer grids.
+Only the concentrated prior satisfies the mode conjunction.
 
 \begin{figure}[tbp]
 \centering
@@ -757,59 +754,43 @@ Utility
 \end{longtable}
 }
 
-The masses give a different pattern. Mass position holds under all five
-priors, and the mass conjunction holds under the flat, high-skew and
-concentrated priors. The read-outs therefore agree on position but
-disagree on shift under \(\mathrm{Beta}(1,1)\) and
-\(\mathrm{Beta}(3,1)\), where the all-region mass decreases while the
-mode moves upwards. Under the concentrated prior, tempering and utility
-both lower the all-region mass. The utility contribution amplifies the
-literal field's own projection on the basis. As \(|\theta_u|\) grows,
-the settled field approaches the tempered control with its component in
-the span of \(B\) doubled (nbtc 4, Eqs. 23--24). Under
-\(\mathrm{Beta}(64,1)\) the width coordinate of the literal field's
-projection is negative, and amplifying the width coordinate lowers both
-tails of the field, including the all-region (nbax C §8).
+The concentrated prior provides the main evidence that joint settlement
+can produce the implicature without explicit competition. Settlement
+moves the mode out of the cell of \emph{all}, although no alternative
+utterance is evaluated within the trial. The movement comes entirely
+from the utility level, which amplifies a component already present in
+the literal field and thereby lowers both of the field's tails (nbax C
+§8).
 
 \subsection{4.4 Lexical strength, half-width and
 atoms}\label{lexical-strength-half-width-and-atoms}
 
-Over an \(11\times11\) sweep of \(\mathrm{Beta}(\alpha,1)\) priors and
-lexical strengths, the strength required for an entry to withstand the
-prior grows linearly with concentration. With utility disconnected, the
-override threshold is derived as
-\(\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)\), which the simulations
-confirm to within about four per cent. Empirically,\footnote{``Empirical''
-  qualifies a finding not established by the reasoning available in this
-  paper. Both human observations and simulation results provide
-  empirical evidence in this sense; the text identifies which kind of
-  evidence supports a claim.} relearning \(\theta_u^\ast\) raises the
-slope by 36--45 per cent (nbtc 6).
+Varying lexical strength, the half-width and the number of atoms shows
+that the implicature is conditional on how the scale is represented.
+Lexical strength determines where H1 applies. The more concentrated the
+prior, the stronger an entry must be to withstand it, with
+\(\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)\) when utility is
+disconnected (nbtc 6).
 
-At \(Z=6\), the results support H1 across the evaluated configurations
-in which the entries hold, provided the grid resolves the relevant
-boundary. All 50 domain cells of the sweep satisfy mode position on
-grids of 201 and 401 nodes. Forty of these cells already have a literal
-mode outside \emph{all}, and inference moves the other ten out of the
-cell. The result does not generalize across half-widths. At \(Z=7\), 8
-and 10, only 16, eight and five domain cells satisfy mode position, out
-of 50, 50 and 46, and inference moves no literal mode out of \emph{all}.
-The remaining cells are counterexamples to H1, so H1 fails across the
-architecture's full domain once the half-width may vary. Holding the
-gain at its \(Z=6\) value gives the same counts, and further comparisons
-support attributing the change to the re-projection of the utility field
-on the wider grid rather than to growth of the gain (nbax A).
+H1 does not hold across the architecture's full domain. At \(Z=6\), it
+holds for every tested combination of prior and lexical strength in its
+domain, once the grid resolves the boundary of \emph{all}. At every
+larger half-width tested, H1 fails in most cases (nbax A). Since the
+half-width is stipulated (§3.1), this dependence is a limitation of the
+architecture. The evaluation shows that joint settlement can produce the
+implicature, but not that the architecture guarantees it.
 
-The number of atoms imposes a further condition. Empirically, at each
-tested combination of prior, strength and half-width, mode position
-begins to hold at a least \(n\) and remains satisfied at every larger
-\(n\) examined up to 40. At \(\Lambda=512\) and \(Z=6\), ten atoms are
-required before mode position holds under all five priors
-(Fig.~\ref{fig:atoms}). From three to six atoms, below the respective
-thresholds, each diffuse prior places the literal mode outside
-\emph{all} while the settled mode lies inside, reversing the literal
-classification. The least-atom result arises in an architecture with no
-implemented exhaustification mechanism.
+The architecture predicts that the implicature of \emph{some} requires a
+sufficiently fine scale. Empirically,\footnote{``Empirical'' qualifies a
+  finding not established by the reasoning available in this paper. Both
+  human observations and simulation results provide empirical evidence
+  in this sense; the text identifies which kind of evidence supports a
+  claim.} at each tested combination of prior, strength and half-width,
+mode position begins to hold at a least \(n\) and remains satisfied at
+every larger \(n\) examined up to 40. At \(\Lambda=512\) and \(Z=6\),
+ten atoms are required before mode position holds under all five priors
+(Fig.~\ref{fig:atoms}). The prediction arises without an implemented
+exhaustification mechanism.
 
 \begin{figure}[tbp]
 \centering
@@ -818,17 +799,10 @@ implemented exhaustification mechanism.
 \label{fig:atoms}
 \end{figure}
 
-The reported asymptote also carries a cost that the criteria do not
-require. Under \(\mathrm{Beta}(64,1)\) at \(\Lambda=512\), mode position
-and the mode conjunction first hold at \(|\theta_u|=2.024\), and the
-mass conjunction at \(|\theta_u|=2.126\), where Eq. (3.8) requires a
-separation of about 26 between the state and error timescales. The
-criteria remain satisfied at every checked point along the gain ray to
-\(\theta_u^\ast=1407.77\), at which inference is estimated to require
-\(3.98\times10^8\) integration steps and a separation of
-\(7.9\times10^6\) (nbtc 4b). Learning beyond the onset of the criteria
-therefore raises the cost of inference without changing the
-classifications.
+The implicature does not depend on learning the gain to its asymptote.
+Under \(\mathrm{Beta}(64,1)\), every criterion is satisfied long before
+the gain reaches its asymptote. Further learning raises the cost of
+inference without changing any classification (nbtc 4b).
 
 Strengthening is not consistent. At \(Z=6\), settlement moves the mode
 upwards from literal modes below approximately \(s=0.94\) and downwards
