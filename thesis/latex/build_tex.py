@@ -3,6 +3,7 @@
     python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex, else tectonic
     python build_tex.py --doc short   # the same for short_version.md (author: Sicong Flora Gu)
     python build_tex.py --no-pdf   # writes draft2.tex only
+    python build_tex.py --doc short --papersize letter   # US letter: short_version_lttrsize.tex and .pdf
 
 thesis/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
 $$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Figure placements are marked in it by HTML comments,
@@ -211,9 +212,11 @@ def main(argv=None):
     parser.add_argument("--author", default="Sicong Flora Gu", help="author line on the title page")
     parser.add_argument("--doc", choices=tuple(DOCS), default="draft2", help="document to build (default: draft2)")
     parser.add_argument("--word-count", default=None, help="word count on the short version's title page")
+    parser.add_argument("--papersize", choices=("a4", "letter"), default="a4",
+                        help="page size (default: a4); letter writes <out>_lttrsize.tex and .pdf")
     args = parser.parse_args(argv)
     doc = DOCS[args.doc]
-    out = doc["out"]
+    out = doc["out"] + ("_lttrsize" if args.papersize == "letter" else "")
     os.chdir(HERE)
     with open(doc["source"], encoding="utf-8") as handle:
         md = prepare(handle.read(), doc)
@@ -226,7 +229,7 @@ def main(argv=None):
         "-f", "markdown+tex_math_single_backslash+raw_attribute+raw_tex+autolink_bare_uris-implicit_figures",
         "-t", "latex", "--standalone", "-o", f"{out}.tex",
         "--pdf-engine=xelatex",
-        "-V", "documentclass=article", "-V", "papersize=a4", "-V", "fontsize=11pt",
+        "-V", "documentclass=article", "-V", f"papersize={args.papersize}", "-V", "fontsize=11pt",
         "-V", "geometry:margin=2.5cm", "-V", "linestretch=1.15",
         "-V", "mainfont=STIXGeneral", "-V", "mathfont=STIX Two Math",
         "-V", "colorlinks=true", "-V", "linkcolor=black", "-V", "urlcolor=blue",
