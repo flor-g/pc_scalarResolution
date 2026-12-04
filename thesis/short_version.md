@@ -236,7 +236,7 @@ The architecture predicts *some but not all* under all five priors, but inferenc
 | $\mathrm{Beta}(3,1)$ | 0.1368 | 0.0413 | −0.0955 | +0.0989 | −0.1943 |
 | $\mathrm{Beta}(64,1)$ | 0.9568 | 0.4351 | −0.5217 | −0.0586 | −0.4631 |
 
-The concentrated prior provides the main evidence that joint settlement can produce the implicature without explicit competition. Settlement moves the mode out of the cell of *all*, although no alternative utterance is evaluated within the trial. The movement comes entirely from the utility level, which amplifies a component already present in the literal field and thereby lowers both of the field's tails (nbax C §8).
+The masses in Table 1 show the same pattern. Under the four diffuse priors, the cell of *all* holds little mass even before the network settles, whereas under the concentrated prior it holds most of the mass. The concentrated prior therefore provides the main evidence that joint settlement can produce the implicature without explicit competition. Settlement reduces the mass on *all* from 0.96 to 0.44, although no alternative utterance is evaluated within the trial. Most of the reduction comes from the utility level, which amplifies a component already present in the literal field and thereby lowers both of the field's tails (nbax C §8).
 
 ## 4.4 Lexical strength, half-width and atoms
 
