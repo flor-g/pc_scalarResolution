@@ -2,7 +2,7 @@
 
 Sicong Flora Gu, 3 December 2026; revised 4 December 2026
 
-The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of 5,918 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
+The submitted short version, *A Predictive Coding Model of Scalar Resolution*, has a body of 5,929 words. It is condensed from Draft 2, *Scalar Resolution under Local Computation*, whose body runs to about 36,000 words. The short version is a new text, not a selection of Draft 2's sections: each section of the short version draws on one or more sections of Draft 2 and restates them in compressed form. Draft 2 remains the complete statement of the argument, and the notebook `main.ipynb` reproduces every number that either text reports.
 
 This report lists, section by section, what the short version keeps from Draft 2 and what it leaves out. Section numbers prefixed "D" refer to Draft 2, and section numbers prefixed "S" to the short version.
 
@@ -12,7 +12,7 @@ This report lists, section by section, what the short version keeps from Draft 2
 |---|---:|---|---:|
 | S1 Introduction (S1.1 RSA and prior-based strengthening; S1.2 Absolute adjectives) | 1,090 | D0, D1 | 5,412 |
 | S2 Predictive coding under the free-energy principle | 436 | D2 | 2,005 |
-| S3 Proposed architecture | 1,695 | D3 | 5,399 |
+| S3 Proposed architecture | 1,706 | D3 | 5,399 |
 | S4 Scalar implicature | 791 | D4.1 | 4,429 |
 | S5 Absolute adjectives from Xiang et al. (2022) | 695 | D4.2 | 4,213 |
 | S6 An additional level representing alternatives | 705 | D5 | 9,917 |

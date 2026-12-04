@@ -146,7 +146,7 @@ $$
 \tag{3.7}
 $$
 
-Results are reported at the asymptote $\theta_u^\ast$, which is finite under a non-zero coupling condition between $\mu_u$ and the inventory's utility projections (`main.ipynb` appendix B, hereafter nbax B).[^converge] Since $F$ is not jointly concave in the gain and the utility state, reaching $\theta_u^\ast$ depends on the zero start, the inventory, and equilibration of the fast subsystem between updates.
+Results are reported at the asymptote $\theta_u^\ast$, which is finite under a non-zero coupling condition between $\mu_u$ and the inventory's utility projections (`main.ipynb` appendix B, hereafter nbax B).[^converge] Since $F$ is not jointly concave in the gain and the utility state, reaching $\theta_u^\ast$ depends on the start, which must be zero or share the sign of $\theta_u^\ast$, on the inventory, and on equilibration of the fast subsystem between updates.
 
 The architecture commits to a quantitative ordering of the three timescales,
 
