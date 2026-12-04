@@ -175,6 +175,8 @@ def prepare(md, doc):
                 lambda m: {"⟦": r"\llbracket", "⟧": r"\rrbracket"}[m.group(0)] + (" " if m.group(1) else ""), md)
     captions = {}
     if doc["md_captions"]:
+        # a "**Table N.** ..." line is the caption of the table below it; LaTeX supplies the number
+        md = re.sub(r"^\*\*Table \d+\.\*\* ", "Table: ", md, flags=re.M)
         # a "**Fig. N.** ..." line after a FIGURE marker is that figure's caption
         def take(m):
             captions[m.group(1)] = md_caption(m.group(2).strip())

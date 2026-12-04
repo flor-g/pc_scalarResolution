@@ -701,12 +701,12 @@ and for convergence under grid refinement (nbtc 3 §8; nbtc 4; nbax A).
 
 The architecture predicts \emph{some but not all} under all five priors,
 but inference is responsible for the reading under only one of them
-(Fig.~\ref{fig:fivepriors}). Under the four diffuse priors, the literal
-mode already lies outside the cell of \emph{all}, so H1 is satisfied
-before the network settles. Under \(\mathrm{Beta}(64,1)\), world
-knowledge favours \emph{all} and the literal mode lies inside the cell.
-Settlement moves the mode out, and the mode stays out on finer grids.
-Only the concentrated prior satisfies the mode conjunction.
+(Fig.~\ref{fig:fivepriors}; Table 1). Under the four diffuse priors, the
+literal mode already lies outside the cell of \emph{all}, so H1 is
+satisfied before the network settles. Under \(\mathrm{Beta}(64,1)\),
+world knowledge favours \emph{all} and the literal mode lies inside the
+cell. Settlement moves the mode out, and the mode stays out on finer
+grids. Only the concentrated prior satisfies the mode conjunction.
 
 \begin{figure}[tbp]
 \centering
@@ -715,7 +715,6 @@ Only the concentrated prior satisfies the mode conjunction.
 \label{fig:fivepriors}
 \end{figure}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
@@ -723,6 +722,27 @@ Only the concentrated prior satisfies the mode conjunction.
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\caption{\textbf{Mass on the cell of \emph{all} under \emph{some} at
+\(\Lambda=512\).} The literal listener (\(q_{\mathrm{lit}}\)) and the
+full network (\(q_H\)) under each base world prior. The change between
+them, \(\Delta_{\textit{some}}\), is the sum of the contributions of
+tempering and utility (nbtc 4b).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Base world prior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(q_{\mathrm{lit}}(\text{all})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(q_H(\text{all})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\Delta_{\textit{some}}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Tempering
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Utility
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Base world prior
@@ -752,7 +772,6 @@ Utility
 \(\mathrm{Beta}(64,1)\) & 0.9568 & 0.4351 & −0.5217 & −0.0586 &
 −0.4631 \\
 \end{longtable}
-}
 
 The concentrated prior provides the main evidence that joint settlement
 can produce the implicature without explicit competition. Settlement
@@ -871,14 +890,28 @@ H2 holds in all four conditions at every \(n\). The direction follows
 from the entry, because a positive lexical penalty downweights the
 excluded lower region and so raises mean position whenever the prior
 assigns mass to both regions. The simulations supply the magnitudes at
-the located full-network parameters.
+the located full-network parameters (Table 2).
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\caption{\textbf{Movement in mean scale position relative to the
+elicited prior.} Positions are in the adjective's own ordering (nbax F
+§4).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Class and image type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Literal listener minus prior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Full network minus prior
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Data minus prior
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Class and image type
@@ -898,7 +931,6 @@ Maximum, artefacts & +1.45 & +1.43 & +1.32 \\
 Minimum, shapes & +2.24 & +3.03 & +2.39 \\
 Minimum, artefacts & +1.05 & +2.09 & +2.11 \\
 \end{longtable}
-}
 
 The data and the full network also move upwards in every condition, and
 the full network closely reproduces the minimum class's movement under

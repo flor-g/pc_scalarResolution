@@ -218,13 +218,15 @@ The baseline is the literal listener $q_{\mathrm{lit}}$, and the tempered contro
 
 ## 4.3 Five base world priors
 
-The architecture predicts *some but not all* under all five priors, but inference is responsible for the reading under only one of them (Fig. 3). Under the four diffuse priors, the literal mode already lies outside the cell of *all*, so H1 is satisfied before the network settles. Under $\mathrm{Beta}(64,1)$, world knowledge favours *all* and the literal mode lies inside the cell. Settlement moves the mode out, and the mode stays out on finer grids. Only the concentrated prior satisfies the mode conjunction.
+The architecture predicts *some but not all* under all five priors, but inference is responsible for the reading under only one of them (Fig. 3; Table 1). Under the four diffuse priors, the literal mode already lies outside the cell of *all*, so H1 is satisfied before the network settles. Under $\mathrm{Beta}(64,1)$, world knowledge favours *all* and the literal mode lies inside the cell. Settlement moves the mode out, and the mode stays out on finer grids. Only the concentrated prior satisfies the mode conjunction.
 
 <!-- FIGURE fivepriors -->
 
 ![[fig02_five_priors.png|Fig. 3. Some under the five base world priors at Λ = 512]]
 
 **Fig. 3.** ***Some* under the five base world priors at $\Lambda=512$.** Densities over $\zeta$, on a log scale, of the base world prior, the literal listener and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of *all*, and triangles mark the literal and settled modes (nbtc 4b).
+
+**Table 1.** **Mass on the cell of *all* under *some* at $\Lambda=512$.** The literal listener ($q_{\mathrm{lit}}$) and the full network ($q_H$) under each base world prior. The change between them, $\Delta_{\textit{some}}$, is the sum of the contributions of tempering and utility (nbtc 4b).
 
 | Base world prior | $q_{\mathrm{lit}}(\text{all})$ | $q_H(\text{all})$ | $\Delta_{\textit{some}}$ | Tempering | Utility |
 |---|---:|---:|---:|---:|---:|
@@ -277,7 +279,9 @@ The parameter $n$ represents the predicate's atomicity, which the account takes 
 
 At the located fits, the full network reaches $R^2=0.993$ for the maximum class, at $n=16$ and $\Lambda=7.19$, and 0.442 for the minimum class, at $n=4$ and $\Lambda=21.55$. The literal listener, fitted separately, reaches 0.993 and 0.124. In the maximum class, every ladder point with $\Lambda\ge16$ gives 0.992 for both read-outs at every $n$, so the data are consistent with a hard entry and bound lexical strength only from below. In the minimum class, evaluated at the full network's parameters, tempering raises $R^2$ from 0.112 to 0.255 and utility raises it to 0.442 (nbax F §4).
 
-H2 holds in all four conditions at every $n$. The direction follows from the entry, because a positive lexical penalty downweights the excluded lower region and so raises mean position whenever the prior assigns mass to both regions. The simulations supply the magnitudes at the located full-network parameters.
+H2 holds in all four conditions at every $n$. The direction follows from the entry, because a positive lexical penalty downweights the excluded lower region and so raises mean position whenever the prior assigns mass to both regions. The simulations supply the magnitudes at the located full-network parameters (Table 2).
+
+**Table 2.** **Movement in mean scale position relative to the elicited prior.** Positions are in the adjective's own ordering (nbax F §4).
 
 | Class and image type | Literal listener minus prior | Full network minus prior | Data minus prior |
 |---|---:|---:|---:|
