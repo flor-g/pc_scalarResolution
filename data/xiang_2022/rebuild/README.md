@@ -24,7 +24,7 @@ From the authors' OSF node, **https://osf.io/nr6a4/** (CC-BY), downloaded 2026-1
 Download the four files into one new, empty folder outside the repository, then, from the root:
 
 ```
-.venv/bin/python agent/audits/2026-12-01-xiang-rebuild/rebuild_xiang_items.py SOURCES_DIR --compare data/xiang_2022/xiang_items.csv
+.venv/bin/python data/xiang_2022/rebuild/rebuild_xiang_items.py SOURCES_DIR --compare data/xiang_2022/xiang_items.csv
 ```
 
 The output goes to `xiang_items.rebuilt.csv` beside the script unless `--out` names another path. The

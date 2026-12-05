@@ -53,7 +53,7 @@ responses together, and keeps their rows in the mean judgements, as the aggregat
 
 Both files come from the authors' public OSF repository, **https://osf.io/nr6a4/**, licensed **CC-BY**.
 `Expt2.adjTVJ.csv` is `Expt2.Truth_value_judgment/Expt2.adjTVJ.csv` there, downloaded 2026-10-04.
-`xiang_items.csv` is derived from it and three other files, by `agent/audits/2026-12-01-xiang-rebuild/rebuild_xiang_items.py`.
+`xiang_items.csv` is derived from it and three other files, by `data/xiang_2022/rebuild/rebuild_xiang_items.py`.
 Cite the article, not this file:
 
 > Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention:
@@ -83,7 +83,7 @@ Two transformations were applied, both following the authors' own treatment:
 
 **Three of the four source files are not vendored.** Settled by the user 2026-09-22: ship the
 aggregate with its provenance. The fourth, `Expt2.adjTVJ.csv`, has been vendored since 2026-10-04 for
-block F.15. The derivation is re-runnable since 2026-12-01: `agent/audits/2026-12-01-xiang-rebuild/`
+block F.15. The derivation is re-runnable since 2026-12-01: `data/xiang_2022/rebuild/`
 holds the script, the download address and sha256 of each source file, and the script's output. Run
 on names as spelled, it reproduces the file shipped before 2026-12-01 byte for byte; the sha256 above
 is that of its output with `-` read as `_`.

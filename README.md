@@ -36,7 +36,7 @@ reports. The paper cites it as *nbtc* (notebook text cell) and *nbax* (notebook 
 | Appendix F | The comparison with Xiang et al. (2022) |
 | Appendix G | The computational complexity of the simulation |
 
-Appendix E, a descending relay, was retired and is kept in [`archive/`](archive/README.md).
+Appendix E, a descending relay, was retired and is not part of the public repository.
 
 ## Reproducing the results
 
@@ -80,7 +80,7 @@ python3 build_tex.py --doc short  # short_version.tex and short_version.pdf
 al.'s (2022) Experiments 1–3, and their Experiment 2 responses unchanged. Both come from the authors'
 OSF repository, [osf.io/nr6a4](https://osf.io/nr6a4/), licensed CC-BY. `check_data.py` verifies the
 files against their recorded hashes, and
-[`agent/audits/2026-12-01-xiang-rebuild/`](agent/audits/2026-12-01-xiang-rebuild/README.md) rebuilds
+[`data/xiang_2022/rebuild/`](data/xiang_2022/rebuild/README.md) rebuilds
 the aggregate from the source files. Please cite the article:
 
 > Xiang, M., Kennedy, C., Xu, W., & Leffel, T. (2022). Pragmatic reasoning and semantic convention: A
@@ -94,9 +94,7 @@ the aggregate from the source files. Please cite the article:
 | `main.ipynb`, `runnb.py` | The model and its evaluation, and the script that executes it |
 | `thesis/` | The paper: the Markdown sources, the contribution statement, and `latex/` with the build script, the `.tex` files and the PDFs |
 | `figures/` | One plotting module per figure, the runner, and the rendered figures in `out/` |
-| `data/` | The Xiang et al. (2022) data, with a README and a hash check |
-| `agent/` | The project's working records: `decisions.md` (every modelling decision, who made it and why), `history.md` (the closed records of each change), the operating standard `agent.md`, the composition guide for the prose, and `audits/` (the scripts and outputs behind particular findings) |
-| `archive/` | Retired material: Appendix E and the earlier versions of the paper (the outlines and Draft 1) |
+| `data/` | The Xiang et al. (2022) data, with a README, a hash check, and `rebuild/` (the script that re-derives the aggregate from the authors' files) |
 | `backups/` | Snapshots from before and during the repository's life, kept unchanged |
 
 ## Licence

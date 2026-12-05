@@ -1,6 +1,6 @@
 """Rebuild the Xiang et al. (2022) item aggregate from the authors' four OSF files.
 
-    .venv/bin/python agent/audits/2026-12-01-xiang-rebuild/rebuild_xiang_items.py SOURCES_DIR
+    .venv/bin/python data/xiang_2022/rebuild/rebuild_xiang_items.py SOURCES_DIR
         [--out PATH] [--underscore-join] [--compare CSV]
 
 SOURCES_DIR holds the four files the README of this folder names, downloaded from
