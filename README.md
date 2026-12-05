@@ -95,7 +95,6 @@ the aggregate from the source files. Please cite the article:
 | `thesis/` | The paper: the Markdown sources, the contribution statement, and `latex/` with the build script, the `.tex` files and the PDFs |
 | `figures/` | One plotting module per figure, the runner, and the rendered figures in `out/` |
 | `data/` | The Xiang et al. (2022) data, with a README, a hash check, and `rebuild/` (the script that re-derives the aggregate from the authors' files) |
-| `backups/` | Snapshots from before and during the repository's life, kept unchanged |
 
 ## Licence
 
