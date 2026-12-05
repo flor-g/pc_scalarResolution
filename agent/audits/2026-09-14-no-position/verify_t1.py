@@ -3,7 +3,7 @@ new rows equal audits/2026-09-13-delta-criteria/output.txt (Lambda = 8 rows, del
 strong-Lambda probe's F7 table (Lambda = 512). Scratch."""
 import difflib, json, pathlib, re, subprocess
 
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 
 
 def cells(rev, path):
