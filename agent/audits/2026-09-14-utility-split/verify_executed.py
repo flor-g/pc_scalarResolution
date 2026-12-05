@@ -1,7 +1,7 @@
 """After T3's execution: output diffs against 2718404, checks, E2/E3, and Sec. 8's output against the test. Scratch."""
 import difflib, json, pathlib, re, subprocess
 
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 
 
 def cells(rev, path):

@@ -1,9 +1,10 @@
 r"""C7 / B10 wording pass: the four criteria's names, the stance sentence, and no "condition" or
 "verdict" (fixed technical compounds kept). Every replacement is asserted exactly once. Scratch."""
+import pathlib
 import re
 import nbformat
 
-ROOT = "/Users/flog/Desktop/predictive coding/"
+ROOT = str(pathlib.Path(__file__).resolve().parents[3]) + "/"  # repository root
 main = nbformat.read(ROOT + "main.ipynb", as_version=4)
 appx = nbformat.read(ROOT + "appendix_E.ipynb", as_version=4)
 

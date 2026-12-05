@@ -5,7 +5,7 @@ decimal in the new prose is looked up in the notebooks' stored outputs, and miss
 import json, pathlib, re
 import nbformat
 
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 main = nbformat.read(ROOT / "main.ipynb", as_version=4)
 appx = nbformat.read(ROOT / "appendix_E.ipynb", as_version=4)
 new_texts = []

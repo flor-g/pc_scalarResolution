@@ -6,7 +6,7 @@ asserted by content, so a stale line number fails loudly instead of cutting the 
 import pathlib, subprocess, json, textwrap
 
 S = pathlib.Path(__file__).parent
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 nb = json.loads(subprocess.run(["git", "show", "a202cdb:main.ipynb"], cwd=ROOT,
                                capture_output=True, text=True, check=True).stdout)
 src = "".join(nb["cells"][7]["source"])

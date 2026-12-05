@@ -6,7 +6,7 @@ import difflib, json, pathlib, re, subprocess
 import nbformat
 
 S = pathlib.Path(__file__).parent
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 
 
 def at_head(path):

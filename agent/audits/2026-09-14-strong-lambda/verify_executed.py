@@ -3,7 +3,7 @@ count figures per cell, check the ToC links resolve, and read appendix E's verdi
 import json, pathlib, re, subprocess
 
 S = pathlib.Path(__file__).parent
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 
 
 def stream(cell):

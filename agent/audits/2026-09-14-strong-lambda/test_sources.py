@@ -5,7 +5,7 @@ from collections import Counter
 
 os.environ["MPLBACKEND"] = "Agg"
 S = pathlib.Path(__file__).parent
-ROOT = pathlib.Path("/Users/flog/Desktop/predictive coding")
+ROOT = pathlib.Path(__file__).resolve().parents[3]  # repository root
 os.chdir(ROOT)
 nb = json.loads(subprocess.run(["git", "show", "a202cdb:main.ipynb"], capture_output=True,
                                text=True, check=True).stdout)
