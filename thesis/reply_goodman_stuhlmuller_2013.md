@@ -110,8 +110,7 @@ letters (t(43) = −3.5, p < .001).
   sentence declares existence, the second sentence declares a property, and no contradiction arises. A
   declaration of existence is treated separately from a declaration of property. "I have looked at 2 of
   the 3 letters" does not declare the property that "Some of the letters have checks inside" declares.
-- **What the implemented architecture predicts at three atoms.** In the audit of the number of atoms
-  (`agent/audits/2026-10-07-atoms-threshold/output.txt`), at three atoms, \(\Lambda=512\) and \(Z=6\),
+- **What the implemented architecture predicts at three atoms.** In the audit of the number of atoms, at three atoms, \(\Lambda=512\) and \(Z=6\),
   the settled belief under *some* has its mode inside the cell of *all* under each of the five base world
   priors; under N(0,1) the mode is at \(s=0.979\), the cell of *all* begins at \(s=0.833\), and the mass
   on the cell is 1.00. The same holds at \(\Lambda=128\). At \(\Lambda=32\) the mode is outside the cell
@@ -128,8 +127,6 @@ letters looked at, and the means are not claimed as support for the prediction o
 architecture.
 
 ## Sources
-
-All three works were read in the copies held in `agent/literature/`.
 
 - Chierchia, G. (2010). Mass nouns, vagueness and semantic variation. *Synthese*, 174, 99–149. Pages 113
   (n. 14) and 135 ((73b)).

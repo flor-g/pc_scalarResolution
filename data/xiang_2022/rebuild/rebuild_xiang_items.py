@@ -12,7 +12,7 @@ adjective's own orientation, zero cells smoothed by +1e-5 taken off the largest 
 renormalized; Experiment 3 and Experiment 2 averaged per adjective, image set and `scale_updated`,
 with `n_post` and `n_tvj` counting responses. Experiments 2 and 3 spell one image set
 `curved-greenline` where Experiment 1 spells it `curved_greenline`; the names are joined with `-`
-read as `_` (finding F1 of `agent/2026-12-01-draft2-and-figures.md`). `--underscore-join` joins
+read as `_`. `--underscore-join` joins
 on the names as spelled, which reproduces the file shipped before 2026-12-01.
 """
 import argparse

@@ -76,8 +76,7 @@ Two transformations were applied, both following the authors' own treatment:
 2. **Image-set names.** Experiments 2 and 3 spell one image set `curved-greenline` where Experiment 1
    spells it `curved_greenline`; the derivation reads `-` as `_`, so every one of the 480 cells has
    Experiment 3 and Experiment 2 responses. (The file shipped from 2026-09-17 to 2026-12-01 joined on
-   the names as spelled and left that set's ten cells empty; finding F1 of
-   `agent/2026-12-01-draft2-and-figures.md`.)
+   the names as spelled and left that set's ten cells empty.)
 
 ## What is *not* here, and why
 
@@ -95,8 +94,8 @@ these columns.
 
 ## Scope
 
-All 96 items are stored, including the 40 **relative** ones. The relative class is **not modelled**
-(`agent/decisions.md` O14, S-2): a relative adjective's cut is a context threshold that neither endpoint
+All 96 items are stored, including the 40 **relative** ones. The relative class is **not modelled**:
+a relative adjective's cut is a context threshold that neither endpoint
 supplies, and this phase has one θ_L for both endpoints. The items stay in the file because the file
 is the data; what is modelled is a property of Code Cell F, not of the aggregate.
 
@@ -106,8 +105,7 @@ is the data; what is modelled is a property of Code Cell F, not of the aggregate
 .venv/bin/python data/xiang_2022/check_data.py
 ```
 
-Reads `xiang_items.csv` and reprints the six empirical class profiles (F1 of
-`agent/history.md` §12). It is a data-integrity check and **not** a source
+Reads `xiang_items.csv` and reprints the six empirical class profiles. It is a data-integrity check and **not** a source
 for any number the paper quotes — under C6 that source is Code Cell F. It does not read
 `Expt2.adjTVJ.csv`; the sha256 above pins that file, and block F.15 checks that its mean judgements
 reproduce the aggregate's `tvj` column.

@@ -1,6 +1,6 @@
 # Rebuild of `data/xiang_2022/xiang_items.csv` (2026-12-01)
 
-Findings F1 and F2 of `agent/2026-12-01-draft2-and-figures.md`. Experiment 1 of Xiang et al. (2022)
+Experiment 1 of Xiang et al. (2022)
 spells one image set `curved_greenline`; Experiments 2 and 3 spell it `curved-greenline`. The 2026-09-17
 derivation joined on the names as spelled, so the set's Experiment 3 and Experiment 2 cells were left
 empty although the authors' files hold them. `rebuild_xiang_items.py` re-derives the file from the

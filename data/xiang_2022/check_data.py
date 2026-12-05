@@ -2,8 +2,7 @@
 
     .venv/bin/python data/xiang_2022/check_data.py
 
-It verifies the file's sha256 and shape, then reprints the six empirical class profiles that F1 of
-`procedure_records/scale_classes_hypothesis.md` records. **This script is not a source for any
+It verifies the file's sha256 and shape, then reprints the six empirical class profiles. **This script is not a source for any
 number the paper quotes** — under C6 that source is Code Cell F of `main.ipynb`. Its only job is to
 tell you whether the file beside it is the file the README describes.
 """
