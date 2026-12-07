@@ -1,6 +1,6 @@
 # A Predictive Coding Model of Scalar Resolution
 
-Sicong Flora Gu · Undergraduate thesis · Supervisor: Yasutada Sudo
+Sicong Flora Gu · Undergraduate thesis BA Linguistics UCL· Supervisor: Yasutada Sudo
 
 Although *some* is compatible with *all*, a listener who hears *some* often understands *some but not
 all*. This project asks how a listener might arrive at that reading under local computation. It
