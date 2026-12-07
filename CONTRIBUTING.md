@@ -7,12 +7,12 @@ and the supervisor's roles, is [`thesis/contribution_statement.md`](thesis/contr
 | Contributor | GitHub account | Commits | Period |
 |---|---|---|---|
 | Sicong Flora Gu | [`flor-g`](https://github.com/flor-g) (commits as Flo G) | 611 | 13 September – 4 December 2026 |
-| Chuhan Stella Wang | [`hyperstella`](https://github.com/hyperstella) | 9 (7 changes, 2 merges) | 4 December 2026 |
+| Stella Wang | [`hyperstella`](https://github.com/hyperstella) | 9 (7 changes, 2 merges) | 4 December 2026 |
 | Claude Opus 5.5 (Anthropic), through Claude Code; Claude Opus 5 until 23 September 2026 | — | 16 as author; co-author of 603 of Flo G's commits | 13 September – 5 December 2026 |
 
 ## Sicong Flora Gu
 
-Sicong Flora Gu is the author of the thesis and of the research in this repository. Sicong Flora Gu
+Flora is the author of the thesis and of the research in this repository. She
 posed the research question, designed the architecture and its evaluation, and directed and approved
 every change recorded in the history. The 611 commits made as Flo G cover the following work:
 
@@ -29,11 +29,11 @@ every change recorded in the history. The 611 commits made as Flo G cover the fo
 Of these 611 commits, 603 carry a `Co-Authored-By: Claude` trailer: they were made in Claude Code
 sessions that Sicong Flora Gu directed (see *Claude* below).
 
-## Chuhan Stella Wang
+## Stella Wang
 
-Chuhan Stella Wang is a fourth-year undergraduate student at Columbia University. On 4 December 2026
-Chuhan Stella Wang revised the results sections of the short version and extended a check in the
-notebook, in two pull requests, which Chuhan Stella Wang also merged:
+Stella is a fourth-year undergraduate student at Columbia University. On December 4th 2026, 
+she reviewed Flora's draft and tightened the results sections and fixed a missing part of 
+the evaluations in [`main.ipynb`](main.ipynb); every change has been reviewed and approved by Flora:
 
 - [flor-g/pc_scalarResolution#2](https://github.com/flor-g/pc_scalarResolution/pull/2), merged at
   [`c845254`](https://github.com/flor-g/pc_scalarResolution/commit/c845254):
