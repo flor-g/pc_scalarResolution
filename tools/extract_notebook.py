@@ -2,8 +2,10 @@
 
 Reads main.ipynb as stored at a git revision (default efbd587, the profiled notebook) and writes:
 
-- docs/<name>.md: each text cell's source, verbatim. Text cell 2 and the pseudocode cell are
-  joined by one blank line into one file. Each file ends with a single newline.
+- docs/<name>.md: each text cell's source, verbatim, except one rewrite: a link to an anchor
+  that now sits in another file, `](#id)`, becomes `](<file>.md#id)` (refactoring.md R6). Text
+  cell 2 and the pseudocode cell are joined by one blank line into one file. Each file ends with a
+  single newline.
 - results/baseline/<name>.txt: each code cell's stored stdout, verbatim, the streams concatenated
   in order.
 - results/baseline/<name>_plot<k>.png: each stored inline plot, decoded from the notebook.
@@ -11,7 +13,8 @@ Reads main.ipynb as stored at a git revision (default efbd587, the profiled note
   cell, sha256 and line count, and where each plot sat in the text.
 
 With --check, nothing is written: the extraction is redone in memory and compared with the files
-on disk, byte for byte and word for word. The exit status is 1 on any difference.
+on disk, byte for byte and word for word, and each docs file with its links undone is compared
+with its cells, byte for byte. The exit status is 1 on any difference.
 
 Run from anywhere: python tools/extract_notebook.py [--rev REV] [--check]
 """
@@ -20,6 +23,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -86,6 +90,43 @@ def source(cell):
     return "".join(s) if isinstance(s, list) else s
 
 
+ANCHOR = re.compile(r'id="([^"]+)"')
+LOCAL_LINK = re.compile(r"\]\(#([^)\s]+)\)")
+
+
+def raw_docs(cells):
+    """{docs file name: its cells' sources joined, before any link is rewritten}."""
+    out = {}
+    for name, parts in TEXT_CELLS:
+        texts = [source(cells[i]) for i, _ in parts]
+        for t in texts:
+            assert not t.endswith("\n"), "a cell ending in a newline would change the joining rule"
+        out[name] = "\n\n".join(texts) + "\n"
+    return out
+
+
+def rewrite_links(docs):
+    """Point each `](#id)` whose anchor sits in another file at that file (R6)."""
+    home = {}
+    for name, text in docs.items():
+        for a in ANCHOR.findall(text):
+            assert a not in home, f"anchor {a} in {home[a]} and {name}"
+            home[a] = name
+
+    def target(name):
+        def sub(m):
+            a = m.group(1)
+            assert a in home, f"{name}: link to #{a}, which no file defines"
+            return m.group(0) if home[a] == name else f"]({home[a]}#{a})"
+        return sub
+
+    return {name: LOCAL_LINK.sub(target(name), text) for name, text in docs.items()}
+
+
+def undo_links(text):
+    return re.sub(r"\]\([A-Za-z0-9_]+\.md#", "](#", text)
+
+
 def check_cell_map(cells):
     """Fail loudly if the cell map no longer holds: count, types, and opening strings."""
     assert len(cells) == CELL_COUNT, f"{len(cells)} cells, expected {CELL_COUNT}"
@@ -111,11 +152,8 @@ def extract(nb, commit, blob):
     check_cell_map(cells)
     files = {}
 
-    for name, parts in TEXT_CELLS:
-        texts = [source(cells[i]) for i, _ in parts]
-        for t in texts:
-            assert not t.endswith("\n"), "a cell ending in a newline would change the joining rule"
-        files[f"docs/{name}"] = ("\n\n".join(texts) + "\n").encode("utf-8")
+    for name, text in rewrite_links(raw_docs(cells)).items():
+        files[f"docs/{name}"] = text.encode("utf-8")
 
     manifest = {
         "source": {"notebook": "main.ipynb", "commit": commit, "blob": blob},
@@ -157,13 +195,17 @@ def check(files, cells):
             bad.append(f"missing: {rel}")
         elif p.read_bytes() != data:
             bad.append(f"differs: {rel}")
-    # The plan's criterion, checked separately from the bytes: the words of each docs file are
-    # the words of its cells, in order.
-    for name, parts in TEXT_CELLS:
+    # Checked separately from the bytes: with the links undone, each docs file is its cells, byte
+    # for byte; and its words are the words of its cells, in order, links rewritten.
+    raw = raw_docs(cells)
+    linked = rewrite_links(raw)
+    for name in raw:
         p = DOCS / name
         if p.exists():
-            want = " ".join(source(cells[i]) for i, _ in parts).split()
-            if p.read_text(encoding="utf-8").split() != want:
+            text = p.read_text(encoding="utf-8")
+            if undo_links(text) != raw[name]:
+                bad.append(f"differs once links are undone: docs/{name}")
+            if text.split() != linked[name].split():
                 bad.append(f"words differ: docs/{name}")
     return bad
 
