@@ -414,6 +414,7 @@ On top of agent.md §5.4:
 Instructions (the author, verbatim):
 
 - 10 December 2026: "start P0 in refactoring.md. Record your process in refactoring.md"
+- 10 December 2026: "I16: confirmed"
 
 Checkpoint: `bd5f0e8` (the plan's commit; the tree was clean except the untracked
 `pc_scalarResolution.zip`). The notebook's blob there is `b05ae3e`, the same as at `efbd587`, so the
@@ -449,7 +450,9 @@ Findings (from phase 0, 10 December 2026):
   one fails if any printed digit changes, and a change of summation order (phase 2, NumPy) is likely
   to change many of them. The test labels such a failure `[roundoff]` (both values below 1e-10) but still fails it. Before phase 2 the author
   decides whether roundoff residuals get their own rule, for example "both below 1e-10, or both
-  below the same stated bound": this belongs with §9 item 2. Count by file: tc4b 31,
+  below the same stated bound": this belongs with §9 item 2. *10 December 2026: the author confirmed
+  I16, whose choice (iii) keeps such a change a failure. Until the author sets a separate rule, each
+  `[roundoff]` failure in phase 2 is reported to the author under §10.4.* Count by file: tc4b 31,
   appg 21, tc5 17, appd 14, appc 10, appf 6, tc4 5, appa 2, appb 2, tc6 1.
 - R6. **The 96 links of the table of contents now cross files.** All 96 are in `docs/README.md`
   (the ToC cell). They have the form `](#tc3-7)`; each id exists, but in another file, so on GitHub
@@ -460,8 +463,8 @@ Findings (from phase 0, 10 December 2026):
 - R7. **Block F.16 ran with a connection in the baseline.** `appf_xiang.txt` holds its numbers
   (90 items, the give-a-number and four-step summaries). So §9 item 7 no longer affects the
   baseline: it affects only how the comparison runs offline. The test compares F.16 by default and
-  masks it only with `PCSR_MASK_F16=1`, listing the masked lines. The default stays strict until the
-  author answers item 7.
+  masks it only with `PCSR_MASK_F16=1`, listing the masked lines. The strict default was confirmed
+  with I16 (10 December 2026). Item 7's reading of decision B18 is still to be confirmed.
 - R8. **pytest is not installed in `.venv`.** The test file therefore also runs as a script
   (`python tests/test_against_baseline.py [-v]`), with the same tests and a skip for reports that
   do not exist yet. pytest is to be installed with the package's dependencies in phase 1, not before.
@@ -499,7 +502,7 @@ Findings (from phase 0, 10 December 2026):
    regenerated.
 5. **Comparison test, written before any result exists** (§10.3). `tests/test_against_baseline.py`
    states the rule in its docstring. Choices made in writing it, which §6 left open (recorded as
-   `agent/decisions.md` I16, `agent, pending user confirmation`):
+   `agent/decisions.md` I16; confirmed by the author on 10 December 2026):
    - *wall clock*: masked only in lines whose first text is `cost:`, and only the numbers followed by
      a unit of time (s, h, ms, min, us/step, microseconds). The step counts in those lines (for
      example "574120 Euler steps") are still compared, because §6 requires them identical. These
