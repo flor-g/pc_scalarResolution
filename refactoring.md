@@ -1,7 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: proposal, not started. Written 10 December 2026 from a profile of the notebook at
-`efbd587`.
+Status: phase 0 done (10 December 2026); phase 1 not started. The plan was written 10 December
+2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
 
@@ -365,7 +365,8 @@ This section is the working method. It applies `agent/agent.md` to this change. 
 1. **The working tree is not clean, and the changes are not mine.** `.gitignore` adds `agent/`;
    `pc_scalarResolution.zip` is untracked. I will not commit, move or delete either. The author
    decides whether the `.gitignore` change is committed first (changing `.gitignore` needs the
-   author's approval, agent.md §4.5).
+   author's approval, agent.md §4.5). *Resolved before phase 0: the author committed the
+   `.gitignore` change in `bd5f0e8`. The zip is still untracked and has not been touched.*
 2. **Answers needed before the phases that depend on them:** §9 item 2 before phase 2; item 5 before
    phase 3; item 4 before phase 4; items 1, 3 and 6 before phase 7; item 7 before phase 0's baseline is
    final. Phases 0 and 1 can start without any answer.
@@ -410,9 +411,18 @@ On top of agent.md §5.4:
 
 ### 10.5 Tasks and findings
 
-Checkpoint: `efbd587` (clean except the author's `.gitignore` change and the untracked zip).
+Instructions (the author, verbatim):
 
-- [ ] P0 extraction and baseline
+- 10 December 2026: "start P0 in refactoring.md. Record your process in refactoring.md"
+
+Checkpoint: `bd5f0e8` (the plan's commit; the tree was clean except the untracked
+`pc_scalarResolution.zip`). The notebook's blob there is `b05ae3e`, the same as at `efbd587`, so the
+profile and the baseline describe the same notebook.
+
+- [x] P0 (10 December 2026): tag, baseline, docs, comparison test. Acceptance: the extracted text is
+  byte-identical and word-identical to the cells, and the word counts equal §5's table; the
+  comparison rule's own tests pass. Commits `2720ee6` (baseline), `4365115` (docs), `d9b1db9`
+  (test); this record in the commit that follows them. Process below.
 - [ ] P1 move to `src/pcsr/` on PyTorch
 - [ ] P2 NumPy
 - [ ] P3 C `settle`
@@ -431,3 +441,83 @@ Findings (from the inspection of 10 December 2026):
   (§9 item 5) are to be listed by name before the default is changed.
 - R3. Both paper files name `main.ipynb` in two footnotes each (§9 item 6).
 - R4. The plan named itself `codebase_refactoring.md`; the file is `refactoring.md`. Fixed in §7.
+
+Findings (from phase 0, 10 December 2026):
+
+- R5. **The baseline prints 109 roundoff-level numbers** (exponent e-11 or below), for example
+  "Eq. (23) holds to 1.8e-15" and Appendix G's residuals against Eq. (G1). Under §6's rule each
+  one fails if any printed digit changes, and a change of summation order (phase 2, NumPy) is likely
+  to change many of them. The test labels such a failure `[roundoff]` (both values below 1e-10) but still fails it. Before phase 2 the author
+  decides whether roundoff residuals get their own rule, for example "both below 1e-10, or both
+  below the same stated bound": this belongs with §9 item 2. Count by file: tc4b 31,
+  appg 21, tc5 17, appd 14, appc 10, appf 6, tc4 5, appa 2, appb 2, tc6 1.
+- R6. **The 96 links of the table of contents now cross files.** All 96 are in `docs/README.md`
+  (the ToC cell). They have the form `](#tc3-7)`; each id exists, but in another file, so on GitHub
+  none of them leads anywhere. No other text cell links to an anchor. The fix is mechanical
+  (`](#id)` → `](file.md#id)`), but it changes bytes, so `tools/extract_notebook.py --check` would
+  have to apply the same rewrite before comparing. Proposed as a separate commit after the
+  author's word, together with §5 rule 3's header line.
+- R7. **Block F.16 ran with a connection in the baseline.** `appf_xiang.txt` holds its numbers
+  (90 items, the give-a-number and four-step summaries). So §9 item 7 no longer affects the
+  baseline: it affects only how the comparison runs offline. The test compares F.16 by default and
+  masks it only with `PCSR_MASK_F16=1`, listing the masked lines. The default stays strict until the
+  author answers item 7.
+- R8. **pytest is not installed in `.venv`.** The test file therefore also runs as a script
+  (`python tests/test_against_baseline.py [-v]`), with the same tests and a skip for reports that
+  do not exist yet. pytest is to be installed with the package's dependencies in phase 1, not before.
+- R9. **The code-cell anchors sit at the end of the text cells.** `<a id="code1">` … `<a id="codeg">`
+  close Text cell 3 … Appendix G, so in `docs/` they mark the end of each file rather than any code.
+  They are kept (§5 rule 2); what they should point to once the code is in `src/pcsr/` is for phase 7.
+
+#### P0 process (10 December 2026)
+
+1. **State checked.** `git status`: clean except the untracked zip, which was left alone. The
+   notebook was unchanged from `efbd587` to `bd5f0e8` (`git diff --stat` touched only `.gitignore`
+   and this file). The cell map was read from the stored notebook: 27 cells, 16 markdown and 11 code,
+   with no attachments in any markdown cell and no error or stderr output. Code cell 1 prints nothing,
+   and the other 10 code cells hold 8 PNG plots between them (2 in Code cell 2, 3 in 2b, 3 in Code cell 4).
+2. **Tag.** `notebook-final` is an annotated tag on `efbd587`, not on `bd5f0e8`, because every
+   reference in this plan (profile, baseline, §6) is to `efbd587`, and the two commits hold the same
+   notebook. The tag is local; pushing it waits for the author (§10.2 item 3).
+3. **Extraction tool.** `tools/extract_notebook.py` reads `main.ipynb` from git at a revision
+   (default `efbd587`), never from the working file. Before writing anything it checks that the cell
+   map still holds: the cell count, each cell's type, the string each cell starts with, and that
+   every cell is mapped exactly once. A shifted cell therefore stops the extraction instead of
+   landing in the wrong file. The rules:
+   - each `docs/` file is the cell's source plus one final newline. Text cell 2 and the
+     pseudocode cell are joined by one blank line (§5's table puts them in one file). No cell
+     source ends in a newline; the tool asserts it, so the joining rule is exact;
+   - each `results/baseline/<name>.txt` is the cell's stdout streams concatenated, byte for byte;
+   - each plot is decoded to `results/baseline/<name>_plot<k>.png`;
+   - `manifest.json` records the commit and blob, each file's sha256 and line count, and for each
+     plot the line of text it followed, so the interleaving is not lost.
+4. **Checks of the extraction.** `--check` redoes the extraction in memory and compares every file
+   byte for byte, and each `docs/` file word for word with its cells (the plan's own criterion).
+   Result: 34 files (15 docs, 19 baseline) identical. Word counts per file equal §5's table, row by
+   row (47,251 in all). Tested in the failing direction too: a one-word edit to `appb_gain.md` and a
+   one-byte append to `appg_complexity.txt` were each reported, with exit status 1, and then
+   regenerated.
+5. **Comparison test, written before any result exists** (§10.3). `tests/test_against_baseline.py`
+   states the rule in its docstring. Choices made in writing it, which §6 left open (recorded as
+   `agent/decisions.md` I16, `agent, pending user confirmation`):
+   - *wall clock*: masked only in lines whose first text is `cost:`, and only the numbers followed by
+     a unit of time (s, h, ms, min, us/step, microseconds). The step counts in those lines (for
+     example "574120 Euler steps") are still compared, because §6 requires them identical. These
+     are the 10 `cost:` lines of the baseline: 6 in tc4b (3 measured, 3 derived from the measured
+     cost per step, "about 5.8 h"), 4 in appg;
+   - *10th digit*: two numbers agree if |a − b| ≤ 0.5 × 10^(e − 9), with e the decimal exponent of
+     the larger. Such a pair is listed for review and passes, and so is the same value printed
+     differently (−0.0 against 0.0). Every other changed number fails, as does any change in the
+     text between numbers, or in the line count;
+   - *signs*: a sign belongs to a number unless it follows a letter, a digit or a closing bracket,
+     so "Eqs. (18)-(19)" is text and "shift -0.5217" a signed number;
+   - *roundoff* (R5) and *F.16* (R7) as above.
+   Results: 7 tests of the rule pass, on the baseline's own lines; the 10 report tests skip, since
+   `results/` has no reports yet. End to end, on a copy of `tc4b_strong_lambda.txt` put in
+   `results/` and then deleted: with changed wall-clock values it passes (6 lines masked), and
+   with θ_u\* changed in its 8th digit it fails at each of the 5 lines that print it.
+6. **Commits.** Three, staged by explicit path: baseline with its tool first, then docs, then the
+   test, so the baseline's commit contains nothing that could have been tuned to it.
+7. **Not done in P0, deliberately**: no link rewrite (R6); no header line in the docs files (§5
+   rule 3: a separate commit); no `.gitignore` entry for `results/cache/` (phase 5, needs the
+   author's approval); nothing pushed, the tag included.
