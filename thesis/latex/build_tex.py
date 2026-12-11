@@ -4,6 +4,7 @@
     python build_tex.py --doc short   # the same for short_version.md (author: Sicong Flora Gu)
     python build_tex.py --no-pdf   # writes draft2.tex only
     python build_tex.py --doc short --papersize letter   # US letter: short_version_lttrsize.tex and .pdf
+    python build_tex.py --doc supplement   # technical_supplement.tex and .pdf, from docs/
 
 thesis/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
 $$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Figure placements are marked in it by HTML comments,
@@ -12,6 +13,11 @@ $$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Fi
 written "Fig. N" become \\ref's, so LaTeX keeps the numbering. Figures are read from
 figures/out/ (from the repository root). A figure whose PDF does not exist yet (Figs. 8-10 need the Xiang et al.
 data) is set as a framed placeholder that says how to produce it.
+
+The technical supplement is built from the files of docs/, in the order of SUPPLEMENT, without changing
+their text: each file's headings are shifted so that its first is a section, the anchors written as
+<a id="x" name="x"></a> become pandoc identifiers, and links between the files become links within the
+PDF, so the section numbers and anchors that the paper cites are kept.
 
 Requires pandoc, and xelatex (TeX Live with unicode-math) or tectonic, and the STIX fonts.
 """
@@ -114,6 +120,59 @@ DOCS = {
                   appendices=("../contribution_statement.md",),
                   title="A Predictive Coding Model of Scalar Resolution"),
 }
+
+# The technical supplement: docs/, one file per text cell of the former notebook, in its order.
+SUPPLEMENT = ["tc1_scalar_inference", "tc2_bogacz_construction", "tc3_network", "tc4_evaluation",
+              "tc4b_strong_lambda", "tc5_after_evaluation", "tc6_lambda_alpha_sweep", "appa_threshold",
+              "appb_gain", "appc_utility_basis", "appd_exclusion", "appf_xiang", "appg_complexity",
+              "references"]
+DOCS["supplement"] = dict(sources=[f"../../docs/{name}.md" for name in SUPPLEMENT], out="technical_supplement",
+                          subtitle="Technical supplement", title="A Predictive Coding Model of Scalar Resolution",
+                          titlepage_lines=None)
+
+ANCHOR = re.compile(r'<a id="([^"]+)" name="\1"></a>')
+
+
+def prepare_supplement(paths):
+    """docs/ as one Markdown document: headings shifted per file, anchors as identifiers, links internal."""
+    parts = []
+    for path in paths:
+        with open(path, encoding="utf-8") as handle:
+            lines = handle.read().split("\n")
+        fence, levels = False, []
+        for line in lines:                       # the file's heading levels, outside code blocks
+            if line.startswith("```"):
+                fence = not fence
+            elif not fence and re.match(r"#{1,6} ", line):
+                levels.append(len(line) - len(line.lstrip("#")))
+        shift = (min(levels) - 1) if levels else 0
+        fence, out = False, []
+        for line in lines:
+            if line.startswith("```"):
+                fence = not fence
+            elif not fence and re.match(r"#{1,6} ", line):
+                level = len(line) - len(line.lstrip("#")) - shift
+                text = line.lstrip("#").strip()
+                ids = ANCHOR.findall(text)
+                text = ANCHOR.sub("", text).strip()
+                line = "#" * level + " " + text + (f" {{#{ids[0]}}}" if ids else "")
+                out.extend(f"[]{{#{extra}}}" for extra in ids[1:])
+            elif not fence:
+                line = ANCHOR.sub(lambda m: f"[]{{#{m.group(1)}}}", line)
+            out.append(line)
+        parts.append("\n".join(out).strip("\n"))
+    md = "\n\n```{=latex}\n\\clearpage\n```\n\n".join(parts)
+    # links between the files ("tc3_network.md#tc3-7") point into the one document; a bare file link to
+    # its first anchor (each file opens with its own)
+    first = {}
+    for name, part in zip(SUPPLEMENT, parts):
+        found = re.search(r"\{#([^}]+)\}", part)
+        first[name] = found.group(1) if found else name
+    md = re.sub(r"\]\(([a-z0-9_]+)\.md#([^)\s]+)\)", r"](#\2)", md)
+    md = re.sub(r"\]\(([a-z0-9_]+)\.md\)", lambda m: f"](#{first.get(m.group(1), m.group(1))})", md)
+    md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
+    return "```{=latex}\n\\tableofcontents\n\\newpage\n```\n\n" + md
+
 
 TITLE = ("Scalar Resolution under Local Computation: A Free-Energy Predictive-Coding Model "
          "of Implicature and Gradable Adjectives")
@@ -228,7 +287,8 @@ def main(argv=None):
                         help="TeX engine (default: xelatex if installed, else tectonic)")
     parser.add_argument("--date", default=None, help='date on the title page (default: today, e.g. "30 November 2026")')
     parser.add_argument("--author", default="Sicong Flora Gu", help="author line on the title page")
-    parser.add_argument("--doc", choices=tuple(DOCS), default="draft2", help="document to build (default: draft2)")
+    parser.add_argument("--doc", choices=tuple(DOCS), default="draft2",
+                        help="document to build: draft2, short or supplement (default: draft2)")
     parser.add_argument("--word-count", default=None, help="word count on the short version's title page")
     parser.add_argument("--papersize", choices=("a4", "letter"), default="a4",
                         help="page size (default: a4); letter writes <out>_lttrsize.tex and .pdf")
@@ -236,8 +296,11 @@ def main(argv=None):
     doc = DOCS[args.doc]
     out = doc["out"] + ("_lttrsize" if args.papersize == "letter" else "")
     os.chdir(HERE)
-    with open(doc["source"], encoding="utf-8") as handle:
-        md = prepare(handle.read(), doc)
+    if "sources" in doc:
+        md = prepare_supplement(doc["sources"])
+    else:
+        with open(doc["source"], encoding="utf-8") as handle:
+            md = prepare(handle.read(), doc)
     with open(f"_{out}.pandoc.md", "w", encoding="utf-8") as handle:
         handle.write(md)
     with open("_preamble.tex", "w", encoding="utf-8") as handle:
