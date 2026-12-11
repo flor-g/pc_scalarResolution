@@ -1,7 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
 Status: phases 0, 1, 2, 3 and 4 done, and phase 5 except its cache (10–11 December 2026; the
-cache is not built, decision I23, pending). The plan was written 10 December
+cache is not built, decision I23, confirmed by the author). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -448,6 +448,7 @@ Instructions (the author, verbatim):
 - 11 December 2026: "use Python random; now start phase 4"
 - 11 December 2026: "I22 confirmed"
 - 11 December 2026: "start phase 5"
+- 11 December 2026: "I23 approved. Now start phase 6"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -498,7 +499,8 @@ profile and the baseline describe the same notebook.
 - [x] P5 (11 December 2026), except the cache: `pcsr.numbers` and `results/numbers.json`, which
   holds the values of the five reports the paper quotes from; `tests/test_paper_numbers.py`, 247
   quotations (50 in `short_version.md`, every number there that a report computes; 197 in
-  `draft2.md`) and one slow test. No cache (R21, decision I23, pending). Acceptance: every
+  `draft2.md`) and one slow test. No cache (R21, decision I23, confirmed by the author
+  11 December 2026). Acceptance: every
   report's text is identical to phase 4's except the wall-clock lines; `make test` passes,
   292/292, the slow test included; `test_against_baseline` passes with the same counts as in
   phase 4; `numbers.json` is byte-identical under `PCSR_PURE=1`. The plan's "a second `run all`
