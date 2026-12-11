@@ -31,8 +31,8 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
    implementation in `main.ipynb`" and "The notebook `main.ipynb` … is available at".
    *Decided by the author, 11 December 2026: `[^repo]` reads "The codebase is available at
    https://github.com/flor-g/pc_scalarResolution." In `[^terms]`, "the Python implementation in
-   `main.ipynb`" becomes "the implementation in the codebase" (the agent's proposal, pending the
-   author's confirmation).*
+   `main.ipynb`" becomes "the implementation in the codebase" (the agent's proposal, approved by
+   the author the same day).*
 3. **Numbers the paper quotes that a phase changes**: none so far (checked after phases 1 and 2;
    the paper quotes no roundoff residual). Filled in from §4 below.
 

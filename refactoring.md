@@ -383,8 +383,8 @@ Each phase ends with every check so far passing. Commit each phase separately.
    *Decided by the author, 11 December 2026 ("the codebase is available at <github_link>"):
    `[^repo]` reads "The codebase is available at https://github.com/flor-g/pc_scalarResolution.",
    the address the footnote already gives (the `origin` remote). `[^terms]`'s "the Python
-   implementation in `main.ipynb`" needs its own wording; the agent proposes "the implementation
-   in the codebase", pending the author's confirmation. The address shows the package only once
+   implementation in `main.ipynb`" becomes "the implementation in the codebase" (the agent's
+   wording, approved by the author, 11 December 2026: "terms approved"). The address shows the package only once
    the branch is merged and pushed; until then it shows the notebook.*
 7. **Block F.16 and the Degen et al. data.** Decision B18 says nothing from the authors' repository
    is vendored, because it carries no licence. The tree's "cached locally" in `data/degen.py` must
@@ -508,6 +508,7 @@ Instructions (the author, verbatim):
   without PyTorch" (1: the footnotes, §9 item 6; 2: `draft2.md` line 549; 3: the code-cell
   anchors, R9; 4: the roundoff residuals, R5; 5: the pseudocode in `tc2_bogacz_construction.md`;
   each recorded in `thesis/draft3.md`)
+- 11 December 2026: "terms approved; how do you plan to reword the tc6 line"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
