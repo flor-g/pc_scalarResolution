@@ -1,5 +1,7 @@
 ## <a id="tc4" name="tc4"></a>TS4: evaluation
 
+*Code: `src/pcsr/reports/tc4_evaluation.py` · Output: `results/tc4_evaluation.txt` · Run: `python -m pcsr run tc4`*
+
 The evaluation has four parts.
 
 ### <a id="tc4-parta" name="tc4-parta"></a>Part A
@@ -29,10 +31,10 @@ set by something Sec. 1 does not mention: $\chi_y$ is a step, and trapezoidal qu
 discontinuous integrand converges at $O(h)$ with the step's position jittering against the nodes as
 $K$ changes, which is §9.2 caveat 1 arriving as a measurement. The tail is
 $1.7\times10^{-3}$ under the hard $\chi_y$ and $3.3\times10^{-6}$ under the smooth one, against a
-coarse $51$–$401$ spread of $1.1\times10^{-2}$; the cell reports all three, and the smooth mask is
+coarse $51$–$401$ spread of $1.1\times10^{-2}$; the report prints all three, and the smooth mask is
 the control that identifies which of them is the model and which is the quadrature.
 
-**Everything in this cell is reported at the learned $\theta_u^\ast$**, which under the default
+**Everything in this unit is reported at the learned $\theta_u^\ast$**, which under the default
 Gaussian base world prior is $-28.4375$: negative, and nowhere near the $1$ a constructor default would supply. Every
 network an evaluation respawns re-learns its own (commitment 6), so the value differs from row to row
 and each table says which it carries. Where a $\theta_u$ is held fixed instead, the table says so and
@@ -110,7 +112,7 @@ met when the hierarchy lowers the mass the entry and the base world prior alread
 criterion**, $q_H(\text{all}\mid\textit{some})<\tfrac12$, is met when the states other than *all*
 together hold the majority. The position criterion can be met on literal conditioning by itself,
 since the non-all states stand together against the single all state; the shift criterion can be
-met while *all* remains the most probable single outcome. The reader, in accordance with their own judgement, may take satisfaction of the disjunction, the conjunction, either one of the two alone, or even neither criteria as scalar implicature. This notebook takes no position on how the criteria should be interpreted. Writing
+met while *all* remains the most probable single outcome. The reader, in accordance with their own judgement, may take satisfaction of the disjunction, the conjunction, either one of the two alone, or even neither criteria as scalar implicature. This supplement takes no position on how the criteria should be interpreted. Writing
 $\Delta_{\textit{some}}=P(\text{all-region};q_{\textit{some}})-P(\text{all-region};q_{\mathrm{lit},\textit{some}})$
 for the **shift**, the shift criterion is $\Delta_{\textit{some}}<0$. Both criteria are stipulations
 about how such an effect could show up *in this model*, not a definition of scalar implicature, and
@@ -143,7 +145,7 @@ form (*Integration cost and conditioning* below). Under the delta-like base worl
 criterion and the mode conjunction of Part D turn on a little earlier, both at
 $\lvert\theta_u\rvert=2.024$, and also hold from there to $\theta_u^\ast$; under Part D's four base world priors
 at $\Lambda=8$ the mode position criterion already holds at $\theta_u=0$ and the mode conjunction
-at no $\theta_u$ (Code Cells 2 and 2b print both). TS7 sweeps the $\mathrm{Beta}(\alpha,1)$
+at no $\theta_u$ (the reports of TS4 and TS5 print both). TS7 sweeps the $\mathrm{Beta}(\alpha,1)$
 family, which contains the flat and delta-like base world priors, against $\Lambda$ and finds a band of $33$
 cells where both hold at once (at $K=101$; TS8 prints the plane at other node counts); the flat and delta-like rows of TS5 are two of them.
 
@@ -189,7 +191,7 @@ which is the $\theta_u=0$ field with its component in $\operatorname{span}B$ **d
 orthogonal complement left alone. The limit is not a loose bound: it predicts
 $\Delta_{\textit{some}}=-0.5217$ under the delta-like base world prior and that base world prior's own
 $\theta_u^\ast=+1407.77$ delivers $-0.5217$,
-and $\Delta_{\textit{some}}<0$ holds there at every $\theta_u\neq0$ of either sign that Code Cell 2b sweeps,
+and $\Delta_{\textit{some}}<0$ holds there at every $\theta_u\neq0$ of either sign that TS5's report sweeps,
 from $10^{-8}$ to $10^{7}$ in magnitude: it tends to the tempering, $-0.0586$, as $\theta_u\to0$, and to the
 limit as $\lvert\theta_u\rvert$ grows, overshooting it slightly on the negative side ($-0.5219$ at $\theta_u=-100$). So the whole of the effect is an amplification of the utterance's own projection onto a
 two-dimensional utility basis. Under the delta-like base world prior those projections, $c_y=B^{\mathsf T}W(\ell_0-\varphi_L)$ in the notation
@@ -350,12 +352,12 @@ network reaches $0.53$ and $0.93$ at the edge against $1.25$ and $2.44$ at its m
 what makes it visible; the all-region is $0.05$ wide in $s$, and a tall density across it integrates
 to little, which is why a rise this visible still leaves the mass position criterion met.
 
-**The delta read-out.** The figures plot $q$. After them, Code Cell 2 prints the posterior the
+**The delta read-out.** The figures plot $q$. After them, the report prints the posterior the
 construction itself returns, the delta at the settled state (TS3 §4, item 5): one row for
 each base world prior and utterance at that base world prior's $\theta_u^\ast$. The name is the delta *distribution* of
 TS3 §4 item 5, the point mass at $(\varphi_S^\ast,\varphi_u^\ast)$, and the same word in the
 *delta-like* base world prior names a $\mathrm{Beta}(\alpha,1)$ approaching a point mass at $s=1$. Neither use
-carries any relation to $\Delta_y$, the shift of Eq. (37). Code Cell 2b prints the same rows at
+carries any relation to $\Delta_y$, the shift of Eq. (37). TS5's report prints the same rows at
 $\Lambda=512$, and again, integrated, at the realizable $\theta_u$ of each base world prior that meets the
 conjunction there (*Integration cost and conditioning* below). $\varphi_u^\ast$ is the utility coordinate of the delta. The next three
 columns describe $\varphi_S^\ast\in\mathbb R^K$, which is not a density and carries no normalization:
@@ -372,13 +374,13 @@ and $-856.51$.
 
 **Where the mode sits against the cell of *all*.** The cell of *all* is Part C's all-region,
 $\zeta\ge\theta_L$, under the Voronoi reading TS8 gives it. Under *some* the mode of $\varphi_S^\ast$ lies outside the cell under all four base world priors, at $s=0.5890$, $0.6726$, $0.3274$ and
-$0.8429$ under the Gaussian, flat, $\mathrm{Beta}(1,3)$ and $\mathrm{Beta}(3,1)$ base world priors. Code Cell 2
+$0.8429$ under the Gaussian, flat, $\mathrm{Beta}(1,3)$ and $\mathrm{Beta}(3,1)$ base world priors. The report
 prints each beside the **mode of $\ell_0$**, the $s$ at which the base world prior itself is largest;
 under *some* it is also where $\ell_0-\varphi_L$ has its mode, since $\varphi_L$ vanishes there under every
 base world prior. The mode of $\ell_0$ is outside the cell already, at $0.5000$, $0.5000$, $0.2535$ and $0.7465$,
 and the mode of $\varphi_S^\ast$ lies above it on the scale, nearer the cell than the mode of $\ell_0$.
 
-**The delta read-out's two criteria.** Under *some*, Code Cell 2 also prints two criteria on the mode of $\varphi_S^\ast$, the node where it is largest. Writing $k^\ast$ for the grid node where
+**The delta read-out's two criteria.** Under *some*, the report also prints two criteria on the mode of $\varphi_S^\ast$, the node where it is largest. Writing $k^\ast$ for the grid node where
 $\varphi_S^\ast$ is largest and $k_0$ for the node where $\ell_0$ is, the **mode shift criterion** is
 
 $$k^\ast<k_0,$$
@@ -395,7 +397,7 @@ in, since a change of variable multiplies a density by its Jacobian (MacKay, 199
 is a log-density against the quadrature measure of Eq. (2), which is uniform in $\zeta$, so the node
 where it is largest is the mode of $q$ over $\zeta$. Read as a density over $s$, the same
 distribution is $q(\zeta)/s(1-s)$, and the factor $1/s(1-s)$ grows without bound at both ends of the
-scale. For the base world priors of this notebook that is decisive. A $\mathrm{Beta}(\alpha,\beta)$
+scale. For the base world priors of this supplement that is decisive. A $\mathrm{Beta}(\alpha,\beta)$
 density over $s$ has its mode inside the scale only when $\alpha>1$ and $\beta>1$: the flat base world prior has no mode over $s$, and $\mathrm{Beta}(1,3)$, $\mathrm{Beta}(3,1)$ and every $\mathrm{Beta}(\alpha,1)$ of TS5 and TS7 have their mode at an endpoint, which the logit coordinates exclude (Eq. 8.1). On the grid such a mode falls on the outermost node, whose place is set by the half-width of §1, so a mode of $\ell_0$ read over $s$ would locate the edge of the grid rather than anything about the base world prior, and the mode
 shift criterion would compare against it. Over $\zeta$ every $\mathrm{Beta}(\alpha,\beta)$ with $\alpha,\beta>0$ has its mode inside the scale, at $\zeta=\log(\alpha/\beta)$, where $s$ equals the mean
 $\alpha/(\alpha+\beta)$: this is the two-outcome case of MacKay's (1998, p. 80) result that in the softmax
@@ -403,13 +405,13 @@ basis the most probable point of a Dirichlet is its mean. TS8 reports, under
 *some*, whether the node the criteria read can be found by comparing neighbours alone. **The mode position criterion is where the
 grid's half-width enters most directly**: §1's truncation moves the mode of $\varphi_S^\ast$, which
 is $\zeta_{k^\ast}$, which is the criterion's own left-hand side. Being comparisons of grid nodes, they resolve
-a movement of the mode to one node; a tie would go to the first node, and the cell prints the gap
+a movement of the mode to one node; a tie would go to the first node, and the report prints the gap
 between the two largest values of $\varphi_S^\ast$, which is never zero in these rows. The cell
 prints the mode shift in $s$ and in grid steps, $k^\ast-k_0$. The grid is uniform in $\zeta$ while
 $s$ compresses toward the ends of the scale, so the steps, multiplied by the grid spacing of $0.12$,
 give the shift in $\zeta$. The mode criteria are the counterparts on the delta read-out of the mass
-shift and mass position criteria and are not assumed to agree with them, so the cell prints the four
-side by side, with how often each pair agrees. As with the mass criteria, this notebook takes no
+shift and mass position criteria and are not assumed to agree with them, so the report prints the four
+side by side, with how often each pair agrees. As with the mass criteria, this supplement takes no
 position on how they should be interpreted. At $\Lambda=8$ the mode lies $3$, $6$, $3$ and $5$ grid steps above the mode of $\ell_0$ under the Gaussian, flat, $\mathrm{Beta}(1,3)$ and
 $\mathrm{Beta}(3,1)$ base world priors, so the mode shift criterion is met under none and the mode position
 criterion under all four, and each agrees with its q counterpart in all four rows.
@@ -458,7 +460,7 @@ the **$q$-mass over $R$**. It is a number in $[0,1]$, since Eq. (12) integrates 
 grid. It is not the field $\varphi_S$, which is unnormalized log-weights and carries no such
 interpretation; the exponential and the normalizer of Eq. (12) separate the two.
 
-The qualifier $q$ is not decorative, because two other masses appear in this notebook, and neither of
+The qualifier $q$ is not decorative, because two other masses appear in this supplement, and neither of
 them is the $q$-mass. The *quadrature mass* of a region is the measure the grid itself carries there, the weights
 $w_k$ of Eq. (2), defined with no density in play, and it is what the endpoints $s=0,1$ lack. The *base world prior
 mass* of a region integrates the base world prior $p_0$ over it, and is what the grid renormalization of
@@ -522,10 +524,10 @@ $10^{-10}$, which sat inside the floor. It was replaced by $10^{-9}$, which sat 
 
 **The second mistake was to think the floor was a number.** It is not: it is proportional to
 $\lambda_{\max}(H)$, because a derivative is a rate times a state error, the state error sits at
-machine precision relative to the state, and the stiffest rate is $\lambda_{\max}(H)$. Code Cell 2b
+machine precision relative to the state, and the stiffest rate is $\lambda_{\max}(H)$. TS5's report
 measures it at each $\theta_u$ it integrates and divides out the rate: the floor per unit of
 $\lambda_{\max}(H)$ comes out the same at all three, to the figures printed. A *fixed* tolerance
-therefore keeps its margin only near the $\theta_u$ where it was chosen, and the cell prints the
+therefore keeps its margin only near the $\theta_u$ where it was chosen, and the report prints the
 counterfactual beside the measurement: what the superseded $10^{-9}$ would have bought at each of
 those $\theta_u$, and the $\lambda_{\max}(H)$ at which it would have equalled the floor exactly.
 At the largest of the three it is **below** the floor, where the test can never fire however long
@@ -533,7 +535,7 @@ the run and the integration ends at its step cap.
 
 The tolerance is therefore keyed to the quantity the floor tracks,
 $\texttt{DERIVATIVE\_TOLERANCE\_PER\_RATE}\times\lambda_{\max}(H)$, which holds the margin at
-$12.1$ floors at every $\theta_u$ (the cell prints that ratio three times and gets $12.1$ each time), and
+$12.1$ floors at every $\theta_u$ (the report prints that ratio three times and gets $12.1$ each time), and
 which makes the old $10^{-9}$ a consequence rather than a stipulation, being what the rule
 returns at the $\lambda_{\max}(H)$ it was calibrated at. Nothing is smuggled in from outside the
 system: $\lambda_{\max}(H)$ is what §8.3's own commitment
@@ -563,7 +565,7 @@ what is at stake. What is at stake is whether the dynamics are shown to reach th
 and at $\theta_u^\ast$ under the delta-like base world prior they are not: that inference would be
 $3.98\times10^{8}$ steps, about $5.0$ hours.
 
-**How much of $\theta_u^\ast$ the criteria need.** Much less, and Code Cell 2b measures it rather
+**How much of $\theta_u^\ast$ the criteria need.** Much less, and TS5's report measures it rather
 than assuming it. At $\Lambda=512$ the conjunction of Part C turns on at
 $\lvert\theta_u\rvert=3.078$, $1.021$ and $2.126$ under the flat, $\mathrm{Beta}(3,1)$ and
 delta-like base world priors, where $\lambda_{\max}(H)$ is $11.5$, $3.0$ and $6.5$, and under each it holds
@@ -578,7 +580,7 @@ That the conjunction arrives so early is a fact about **the shape of the update*
 the flow stops, and the two are reported separately because they are different claims. Where the
 flow stops is its halt: at $\Lambda=512$ and a tolerance of $1$, $\theta_u=54.429$, $52.065$ and
 $34.695$ after $3$, $3$ and $7$ updates, an order of magnitude beyond the thresholds just quoted and
-still two orders short of $\theta_u^\ast$. Code Cell 2b runs each of those three rows end to end
+still two orders short of $\theta_u^\ast$. TS5's report runs each of those three rows end to end
 with nothing in closed form: the updates of Eq. (20) integrated, then Eqs. (18)–(19) integrated at
 the $\theta_u$ they halt at, in $574{,}120$, $527{,}295$ and $242{,}163$ steps. Off those integrated
 fixed points $\Delta_{\textit{some}}$ is $-0.0145$, $-0.0953$ and $-0.5208$ and $q_H$ is $0.0359$,
@@ -587,7 +589,7 @@ dynamics, at the $\theta_u$ a realization would actually reach rather than at on
 evaluator's own criterion. What the closed form carries is the result *at $\theta_u^\ast$*, and the
 expensive object in this model is the maximizer of $\tilde{F}$, not the implicature.
 
-**What the cost means, and where the question belongs.** The seconds the cell reports are wall clock
+**What the cost means, and where the question belongs.** The seconds the report prints are wall clock
 and stand in for two quantities that are not: the number of Euler steps an inference takes, and the separation
 $4\lambda_{\max}(H)$ that §8.3 demands between the error and the state units, which is $12$ to $46$ at the
 three thresholds, $4.8\times10^{3}$ to $1.5\times10^{4}$ where the flow halts, and
@@ -595,7 +597,7 @@ $7.9\times10^{6}$ to $9.3\times10^{6}$ at those base world priors' $\theta_u^\as
 is a cost the process being modelled could plausibly pay. That is a question about how much
 machinery a scalar implicature should need, and it is the argument for a further representation
 level rather than a larger $\theta_u$; since no such level is implemented here, it is left where it
-is posed, in the accompanying paper (§6.2), and not pursued in this notebook.
+is posed, in the accompanying paper (§6.2), and not pursued in this supplement.
 
 The point generalizes past the numerics. §8.1 establishes that $\nabla^2F$ is negative
 definite for **every** $\theta_u$. Definiteness says nothing about *conditioning*: it secures
@@ -607,3 +609,9 @@ separate at unequal $\sigma$.) Slow-parameter learning and fast-subsystem condit
 and §8 does not say so.
 
 <a id="code2" name="code2"></a>
+
+**Code.** [`src/pcsr/reports/tc4_evaluation.py`](../src/pcsr/reports/tc4_evaluation.py) prints what this unit quotes, to [`results/tc4_evaluation.txt`](../results/tc4_evaluation.txt). With `--plots` (`make results`), it also draws the two figures below, to `figures/diagnostics/`.
+
+<img src="../figures/diagnostics/tc4_evaluation_plot1.png" alt="tc4_evaluation, figure 1" width="100%">
+
+<img src="../figures/diagnostics/tc4_evaluation_plot2.png" alt="tc4_evaluation, figure 2" width="100%">

@@ -1,5 +1,7 @@
 ## <a id="tc5" name="tc5"></a>TS6: notes after the evaluation
 
+*Code: `src/pcsr/reports/tc5_probes.py` · Output: `results/tc5_probes.txt` · Run: `python -m pcsr run tc5`*
+
 Two matters that belong after the evaluation rather than inside the specification: why the model's
 expressiveness depends on the utility basis dimension in a way its convergence proofs do not,
 and a report on the settings of $\mu_u$ probed.
@@ -78,7 +80,7 @@ weight per basis direction. Part B below reads what each component does.
 
 ### <a id="tc5-partb" name="tc5-partb"></a>Part B. probe report on the terminating prior $\mu_u$
 
-Six settings of $\mu_u$ run against Code Cell 1. The configuration is held fixed
+Six settings of $\mu_u$ run against the network of `network.py`. The configuration is held fixed
 throughout: Gaussian base world prior, $\Lambda=8$, $\theta_L=2.9444$ ($n=10$), $m=2$,
 every $\sigma=1$, $K=101$, and $\theta_u$ **held at $1$ as a control**. Holding it is the point of
 the report: $\theta_u^\ast$ is itself a function of $\mu_u$ (TS9), so a table at each
@@ -88,7 +90,7 @@ the learned parameter, and only a fixed $\theta_u$ isolates the first. The invar
 and it does not start there either, since the flow starts at $\theta_u(0)=0$. Every table below is
 therefore reported twice, once at the control and once with $\theta_u^\ast$ re-learned for each
 setting, and the two readings are different in kind. Every quantity below is evaluated in closed form (Eqs. 15-16, exact by
-§8.6), so no integration step enters. Reported statistics are as defined at Eqs. (25)-(27). The base world prior is grid-renormalized, as Code Cell 1 renormalizes it.
+§8.6), so no integration step enters. Reported statistics are as defined at Eqs. (25)-(27). The base world prior is grid-renormalized, as `network.py` renormalizes it.
 
 #### <a id="tc5-1" name="tc5-1"></a>1. The structural result
 
@@ -115,7 +117,7 @@ so raising $\mu_{u,j}$ by one unit adds exactly $\tfrac13 b_j$ to the settled lo
 $\theta_u^\ast=-28.4375$ the same expression gives $-0.0351$, so a unit of $\mu_{u,j}$ then adds
 $-0.0351\,b_j$: about a tenth of the size and of the opposite sign, because the $\theta_u^2$ in the
 denominator of Eq. (32) grows faster than the $\theta_u$ in its numerator. Whatever $\mu_u$ does
-directly, learning makes it an order of magnitude weaker and turns it around. Verified numerically to $2.6\times10^{-15}$ (Code Cell 3).
+directly, learning makes it an order of magnitude weaker and turns it around. Verified numerically to $2.6\times10^{-15}$ (the report).
 
 The consequence is exact and worth stating as a test rather than a remark: the differences
 $\varphi_S^\ast(u_1)-\varphi_S^\ast(u_2)$ are **bit-identical** across all six settings,
@@ -127,7 +129,7 @@ measurement, not a reading. The qualifier is necessary: $\theta_u^\ast$ depends 
 $\mu_u=v\,[1,1]$ from $v=0.2$ to $v=3.0$ carries $\theta_u^\ast$ from $-143.2577$ to $-8.8983$, and
 with it $\max\lvert\varphi_S^\ast(\textit{all})-\varphi_S^\ast(\textit{some})\rvert$ from $5.8608$
 to $5.8152$, a movement of $0.8\%$ that is nevertheless fifteen orders of magnitude above the
-$3.6\times10^{-15}$ measured at fixed $\theta_u$. Code Cell 3 measures the same thing across the six
+$3.6\times10^{-15}$ measured at fixed $\theta_u$. The report measures the same thing across the six
 settings rather than along a ray: re-learning $\theta_u^\ast$ for each of them moves the $\varphi_S$
 contrasts by $3.19\times10^{-2}$, against the $3.6\times10^{-15}$ they move at fixed $\theta_u$. The
 tables in this report are the control, and the learned tables beside them are the model.
@@ -170,7 +172,7 @@ and width still widens, but a positive $\mu_{u,1}$ now lowers the scale rather t
 sign of $\mu_u$ is invisible altogether under learning, for a reason §6 makes exact: the network
 re-learns $\theta_u^\ast(-\mu_u)=-\theta_u^\ast(\mu_u)$, and the product $\theta_uB\mu_u$ that
 reaches $\varphi_S$ is unchanged, so $\mathbb E[s]$ at $-v$ equals $\mathbb E[s]$ at $+v$ exactly
-(relative gap $0.0$ in every row Code Cell 3 reports).
+(relative gap $0.0$ in every row the report prints).
 
 **The two entries share one scale.** Each is a coefficient on an orthonormal column, so
 $\theta_u\mu_{u,j}b_j$ is a log-density field of quadrature norm $\theta_u\lvert\mu_{u,j}\rvert$:
@@ -201,7 +203,7 @@ straddles the zero value exactly:
 $$\varphi_S^\ast(+v\,e_j)+\varphi_S^\ast(-v\,e_j)=2\,\varphi_S^\ast(0),
 \tag{34}$$
 
-verified to $7.1\times10^{-15}$ for $j=1,2$ and $v\in\{0.25,0.5,1,2\}$ (Code Cell 3), again at the
+verified to $7.1\times10^{-15}$ for $j=1,2$ and $v\in\{0.25,0.5,1,2\}$ (the report), again at the
 $\theta_u=1$ control. Under learning the identity cannot even be posed: its right-hand side needs
 $\varphi_S^\ast(0)$, and at $\mu_u=0$ there is no $\theta_u^\ast$ to evaluate it at (TS9).
 What the learned sweep shows instead is the symmetry, $\theta_u^\ast(-v)=-\theta_u^\ast(+v)$ and
@@ -234,14 +236,14 @@ $\mu_u$ should therefore be symmetric about zero with zero excluded, and §6 doe
 | $[1,2]$ | 0.2580 | 0.5459 | 0.7699 | 0.2342 | $+0.2239$ | $+0.2879$ |
 | $[2,1]$ | 0.2830 | 0.5523 | 0.7729 | 0.2320 | $+0.2206$ | $+0.2693$ |
 
-Computed by Code Cell 3 at $n=10$ ($\theta_L=2.9444$) and $\theta_u=1$, the control; the row
+Computed by the report at $n=10$ ($\theta_L=2.9444$) and $\theta_u=1$, the control; the row
 $[0,0]$ is retained only as the degenerate reference $\mu_u$ may not take.
 
-Code Cell 3 prints the same six settings at their own $\theta_u^\ast$ beside this table, and the two
+The report prints the same six settings at their own $\theta_u^\ast$ beside this table, and the two
 read differently. The learned $\theta_u^\ast$ swings from $-35.993$ to $+127.940$ across the five
 admissible settings, and yet $\mathbb E[s]$ under *some* moves only between $0.5671$ and $0.5692$,
 against the $0.5373$ to $0.5523$ the control spreads over. The $[0,0]$ row has no learned
-counterpart at all: Code Cell 3 reports it as degenerate rather than as a number, since no
+counterpart at all: the report prints it as degenerate rather than as a number, since no
 $\theta_u^\ast$ exists there. So the axes read below are the control's; under learning $\mu_u$ is
 nearly inert, and the tilt and width it buys are spent on $\theta_u^\ast$ instead.
 
@@ -328,7 +330,7 @@ parameter on three counts. $\mu_u$ lives in $\mathbb R^2$, so a sweep of it is a
 The excluded set is not a point: TS3 §3 requires $\mu_u\neq0$, and TS9 sharpens that to
 $\langle\mu_u,\sum_y c_y\rangle\neq0$, which is a requirement on **direction** and removes two whole
 rays. And the pair $(\theta_u,\mu_u)$ carries an exact symmetry, so half the plane is redundant.
-Code Cell 3 sweeps it in polar coordinates, at five radii and twelve directions.
+The report sweeps it in polar coordinates, at five radii and twelve directions.
 
 **The symmetry, first, because it halves the work.** $\varphi_u^\ast$ solves
 $(I+\sigma_u\theta_u^2G/S)\,\varphi_u^\ast=\mu_u+\sigma_u\theta_u c/S$. The matrix sees only
@@ -359,3 +361,5 @@ $\theta_u$, that is the whole of $\mu_u$'s reach: it touches the utterances thro
 parameter and by no other route.
 
 <a id="code3" name="code3"></a>
+
+**Code.** [`src/pcsr/reports/tc5_probes.py`](../src/pcsr/reports/tc5_probes.py) prints what this unit quotes, to [`results/tc5_probes.txt`](../results/tc5_probes.txt).

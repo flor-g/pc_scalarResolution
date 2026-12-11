@@ -1,6 +1,6 @@
 ## <a id="tc2" name="tc2"></a>TS2: High-level predictive-coding pseudocode (reference implementation plan)
 
-This cell is **pseudocode**. It sketches the classical predictive-coding pattern:
+This unit is **pseudocode**. It sketches the classical predictive-coding pattern:
 
 1. Maintain **state units** (latent causes) and **error units** (prediction errors).
 
@@ -58,7 +58,7 @@ $$
 \mathcal F(q)=D_{KL}[q(v)\|p(v\mid u)]-\log p(u).
 $$
 
-Free energy therefore upper-bounds surprisal. The quantity above is minimized; Bogacz's $F$ is its negative and is maximized (his Eqs. 32–35), and this notebook follows his sign (TS3, preamble item 4).
+Free energy therefore upper-bounds surprisal. The quantity above is minimized; Bogacz's $F$ is its negative and is maximized (his Eqs. 32–35), and this supplement follows his sign (TS3, preamble item 4).
 
 **What the construction assumes to be Gaussian, and why it breaks without it.**
 
@@ -76,10 +76,10 @@ Free energy therefore upper-bounds surprisal. The quantity above is minimized; B
 #batch size is the number of independent scenarios/participants we are simlutating at time t
 #dimension is the number of features in a given layer
 
-phi2 = torch.zeros(B, D2)          # state units (layer 2)
-eps1 = torch.zeros(B, D1)          # error at sensory level
-eps2 = torch.zeros(B, D2)          # error at latent level (optional, if adding a prior)
-e1   = torch.zeros(B, D1)          # interneuron for local Sigma(variance) learning (optional, sets how much we care about errors form different sources)
+phi2 = zeros(B, D2)                # state units (layer 2)
+eps1 = zeros(B, D1)                # error at sensory level
+eps2 = zeros(B, D2)                # error at latent level (optional, if adding a prior)
+e1   = zeros(B, D1)                # interneuron for local Sigma(variance) learning (optional, sets how much we care about errors form different sources)
 
 for t in range(T): #time iteration
     pred1 = (h(phi2) @ Theta1.T)   # generate(phi2) = Theta1 h(phi2)

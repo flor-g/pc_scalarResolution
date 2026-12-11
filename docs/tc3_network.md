@@ -1,5 +1,7 @@
 ## <a id="tc3" name="tc3"></a>TS3: three-level predictive-coding network over a continuous world state
 
+*Code: `src/pcsr/network.py`, with `grid.py`, `priors.py` and the C core in `csrc/` · Output: none of its own; the reports of TS4 to TSD run it · Run: `make build`*
+
 The model makes several commitments that the reader should note while reading:
 
 1. The chain of prediction runs utterance ($y$) $\leftarrow$ lexical ($L$) $\leftarrow$ situation ($S$) $\leftarrow$ utility ($u$).
@@ -152,7 +154,7 @@ the mirror of $\varepsilon_u\in\mathbb R^m$ at the other end of the chain, and t
 Eq. (8.4) a scalar as $\theta_L$ requires. Eq. (8) pins $\varepsilon_y$ at $0$ because $\varphi_L$ is
 clamped, not because the space is trivial: at $\lvert\mathcal Y\rvert=3$ the three clamped fields
 $\Lambda\chi_y$ have Gram $X^{\mathsf T}WX$ of rank $3$ (condition number $21.0$), so the $A$ of Eq. (8.2) exists, with $\theta_L AWX=I_3$ to
-$3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dimensional error channel.
+$3.3\times10^{-15}$ (TS8's report), and unclamping reopens a genuinely three-dimensional error channel.
 
 §§4–7 are written with $m=1$, writing $b$ for the single column of $B$, purely for legibility;
 §8.4 gives the general form, and the implementation uses it.
@@ -200,7 +202,7 @@ $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dime
    The $u$ level carries $\varphi_u\in\mathbb R^m$ and the $S$ level carries a
    field, so the $u$ level can address the $S$ level only through a fixed profile matrix
    $B\in\mathbb R^{K\times m}$, as in Eq. (10). Every result in §8 is stated for arbitrary fixed $B$ and
-   arbitrary $m$, and no proof below in this cell constrains the choice. Mind that, even though this cell is
+   arbitrary $m$, and no proof below in this unit constrains the choice. Mind that, even though this unit is
    indifferent to the column size of $B$, the model's expressive power is not (see TS6, Part A).
    The implementation takes $m=2$. Note that $B$ is the spatial profile of a single projection, which is what makes Eq. (20) an instance of
    the local plasticity rule. For further notes see TS9.
@@ -460,7 +462,7 @@ $G$-pairing $\langle y,\nabla^2F\,y\rangle_G$ of the metric Hessian, and not its
 pairing $y^{\mathsf T}\nabla^2F\,y$, since $\nabla^2F=G^{-1}\partial^2\mathcal
 F/\partial x^2$ is self-adjoint in $G$ and not symmetric. So $H$ is positive definite **in $G$**:
 its eigenvalues are positive, while the ordinary symmetric part of $H$ need not be.
-$\lambda_{\max}(H)$ is likewise a quantity in $G$, and every value this notebook quotes is the one
+$\lambda_{\max}(H)$ is likewise a quantity in $G$, and every value this supplement quotes is the one
 in $G$.
 
 #### <a id="tc3-8-1" name="tc3-8-1"></a>8.1 $F$ is strictly concave in $x$
@@ -520,7 +522,7 @@ convergence. Commitment 7 (§8.3) makes every mode non-oscillatory, which is nec
 sufficient: an overdamped mode started at the maximizer with an error unit away from its residual
 first moves off the maximizer, and $F$ falls meanwhile. The implementation starts every
 error unit silent, the belief at the base world prior $\ell_0$ and the utility state at $\mu_u$ (`infer`,
-Code cell 1). Under that start, with
+`network.py`). Under that start, with
 commitment 7 and $\mathrm dt=\tau_\varepsilon/2$, $F$ does not decrease at any step of the
 three inferences Part A integrates (TS4). That is a measured property of this start, not a
 theorem for every initial state.
@@ -550,7 +552,7 @@ fast for any positive $\tau_\varepsilon$.) This is stronger than the loose
 $\tau_\varepsilon\ll\tau_\varphi$ it replaces, and it is not a fixed ratio: $\lambda_{\max}(H)$
 grows as $\theta_u^{2}$, so a separation that suffices at one $\theta_u$ fails at a larger one.
 Eq. (28) of TS4 is the $\varphi_u$ diagonal entry of the same $H$ and sits one below
-$\lambda_{\max}(H)$ at the Gaussian $\theta_u^\ast$, $809.69$ against $810.69$ (Code Cell 2).
+$\lambda_{\max}(H)$ at the Gaussian $\theta_u^\ast$, $809.69$ against $810.69$ (TS4's report).
 
 **What the commitment secures, and what it asserts.** The quadratic's three coefficients are
 positive, since $\lambda>0$ by §8.1, so both roots have negative real part at every positive
@@ -619,8 +621,8 @@ is set above the roundoff floor of the arithmetic that forms the derivative and 
 with $\lambda_{\max}(H)$.
 
 **The value is ad hoc, and what is reported does not use it.** Nothing here fixes what tolerance a
-system has, and this cell takes no position on whether a living one needs a tolerance for the
-reason a floating-point computation does. So what the notebook reports is $\theta_u^\ast$, the
+system has, and this unit takes no position on whether a living one needs a tolerance for the
+reason a floating-point computation does. So what the supplement reports is $\theta_u^\ast$, the
 stationary point of $\tilde{F}$, from the closed form of Eq. (9.2) and cross-checked
 against an independent bisection on the gradient: it is the **asymptote** of this flow and carries
 no tolerance at all. A $\theta_u$ taken *from* the flow is labelled **realizable**, and carries on
@@ -732,3 +734,5 @@ become a vector. Every equation and every proof above carries over unchanged.
    Nothing above rules this out; nothing above establishes it either.
 
 <a id="code1" name="code1"></a>
+
+**Code.** [`src/pcsr/network.py`](../src/pcsr/network.py) implements the network this unit specifies, with the grid in [`grid.py`](../src/pcsr/grid.py), the base world priors in [`priors.py`](../src/pcsr/priors.py) and the Euler integration in the C core, [`csrc/settle.c`](../csrc/settle.c) (`reference.py` when the core is not built).

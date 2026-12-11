@@ -1,5 +1,7 @@
 ## <a id="appb" name="appb"></a>TS9: the stationary point of $\theta_u$, its locality, and alternative spaces
 
+*Code: `src/pcsr/reports/appb_gain.py` · Output: `results/appb_gain.txt` · Run: `python -m pcsr run appb`*
+
 **The premise §8.5 rests on is $\mu_u\neq0$.** The terminating
 contribution to $g_S$ is $\theta_u B\mu_u$. At $\mu_u=0$, the contribution vanishes for every $\theta_u$. Thus, varying
 $\theta_u$ cannot move the terminating prediction at all, the chain stops rather than terminates, whereby
@@ -98,10 +100,10 @@ minimum, which ascent cannot cross. At $\mu_u=[1,1]$ this is a genuine interior 
 $\theta_u^\ast=-28.4375$, with $\partial\tilde{F}/\partial\theta_u=3.3\times10^{-16}$ there
 and a margin of $+0.2398$ over the asymptote.
 
-**How near that ray this notebook's own rows come.** The $-40.9119$ above is the *default* base world prior's margin, not a bound on the others. $c_y=B^{\mathsf T}W(\ell_0-\varphi_{L,y})$ depends on $\ell_0$
+**How near that ray this supplement's own rows come.** The $-40.9119$ above is the *default* base world prior's margin, not a bound on the others. $c_y=B^{\mathsf T}W(\ell_0-\varphi_{L,y})$ depends on $\ell_0$
 and, through $\varphi_{L,y}$, on $\theta_L$, so the coupling moves with the base world prior and with $n$
 while $\mu_u$ stays at its stipulated value. Under the **flat** base world prior at $\Lambda=8$ and $n=10$ (a row
-Code Cell 2 prints) it is $+0.0594$, three orders of magnitude smaller and of the opposite
+TS4's report prints) it is $+0.0594$, three orders of magnitude smaller and of the opposite
 sign, and varying $n$ alone carries it through zero between $n=10$ and $n=11$, taking
 $\theta_u^\ast$ from $+5950.63$ to $-3322.90$. **The ray is reachable without touching $\mu_u$**,
 which the requirement as stated above, being about $\mu_u$'s orientation, does not suggest. The
@@ -116,7 +118,7 @@ both signs** (the branches agree to $2.290\times10^{-6}$ at $\lvert\theta_u\rver
 falling like $1/\lvert\theta_u\rvert$), so the readings cross the ray continuously. Across the sign
 change both q readings for *some* move monotonically and neither criterion changes status.
 **The ray is a pole of $\theta_u^\ast$ and not of anything the evaluation reads off**, and that,
-rather than a margin measured at one configuration, is what makes it harmless here. Code Cell B
+rather than a margin measured at one configuration, is what makes it harmless here. The report
 prints all three parts.
 
 **Where the flow is started, and why at zero.** Eq. (20) is integrated from $\theta_u(0)=0$ in every
@@ -149,7 +151,7 @@ shrinking gradient.
 The value of $\theta_u^\ast$ is supplied by Eq. (9.2), which is exact, and cross-checked against an
 independent bisection on the reduced gradient (relative gap $4.6\times10^{-14}$). The division of
 labour is not one of convenience: $\theta_u^\ast$ is the **asymptote** of this flow and carries no
-tolerance, which is why it is what the notebook reports, whereas a $\theta_u$ taken *from* the flow
+tolerance, which is why it is what the supplement reports, whereas a $\theta_u$ taken *from* the flow
 is **realizable** and carries on its face the tolerance it halted at, a quantity this study does
 not fix. No result here depends on the flow arriving: TS4 shows that the mass criteria it
 reports are met at a $\lvert\theta_u\rvert$ of a few units, which the flow passes within its first
@@ -386,3 +388,5 @@ architecture can deliver: within-trial alternatives would require a mechanism th
 inside a single inference pass, and Eq. (20) is not one.
 
 <a id="codeb" name="codeb"></a>
+
+**Code.** [`src/pcsr/reports/appb_gain.py`](../src/pcsr/reports/appb_gain.py) prints what this unit quotes, to [`results/appb_gain.txt`](../results/appb_gain.txt).

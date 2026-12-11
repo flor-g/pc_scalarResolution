@@ -171,6 +171,10 @@ def prepare_supplement(paths):
     md = re.sub(r"\]\(([a-z0-9_]+)\.md#([^)\s]+)\)", r"](#\2)", md)
     md = re.sub(r"\]\(([a-z0-9_]+)\.md\)", lambda m: f"](#{first.get(m.group(1), m.group(1))})", md)
     md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
+    # the diagnostic plots, <img> in docs/ so that GitHub shows them, as figures (paths from docs/ to here)
+    md = re.sub(r'<img src="\.\./(figures/diagnostics/[^"]+)"[^>]*>',
+                lambda m: ("```{=latex}\n\\begin{center}\\includegraphics[width=\\linewidth]{../../"
+                           + m.group(1) + "}\\end{center}\n```"), md)
     return "```{=latex}\n\\tableofcontents\n\\newpage\n```\n\n" + md
 
 

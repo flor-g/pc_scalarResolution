@@ -1,5 +1,7 @@
 ## <a id="appa" name="appa"></a>TS8: the utterance level and the threshold $\theta_L$
 
+*Code: `src/pcsr/reports/appa_threshold.py` · Output: `results/appa_threshold.txt` · Run: `python -m pcsr run appa`*
+
 **Realizing $E_y$ on the grid: the threshold $\theta_L$.** The scale on which Eq. (5) defines the
 entries is the closed interval $[0,1]$. The network carries the state in logit coordinates (Eq. 1),
 and $\operatorname{logit}$ is asymptotic at $s=0$ and $s=1$, so it is a bijection only on the **open**
@@ -161,7 +163,7 @@ while $\varepsilon_y\equiv0$, so nothing here learns it. That reframes the quest
 answering it: not *which* resolution rule is right, but what exposure would have to teach
 $\theta_L$, which is where §9.2's dense-scale extension reconnects.
 
-**What $n$ does to what the evaluation reports.** Code Cell A runs all four criteria of TS4
+**What $n$ does to what the evaluation reports.** The report runs all four criteria of TS4
 at every combination of $n$ on the ladder, both lexical strengths and all four base world priors, and
 prints the status of each beside the quantity it tests. Three things do not move. The three
 $\chi_y$ keep rank $3$ at every $n$, so TSA's count of thresholds, and with it $m=2$, is
@@ -192,11 +194,11 @@ $\Lambda$. The mass shift criterion changes at $n=50$ under three of the base wo
 $n=15$ or $n=10$ under all four at $\Lambda=512$; the mass position criterion, met throughout the
 $\Lambda=8$ ladder under $N(0,1)$, instead fails at $n\le5$ when $\Lambda=512$. $\theta_u^\ast$ is
 not monotone in $n$ either, and under the flat base world prior at $\Lambda=8$ it is not even bounded: the
-coupling $\langle\mu_u,\sum_y c_y\rangle$ the cell prints beside it changes sign twice along the
+coupling $\langle\mu_u,\sum_y c_y\rangle$ the report prints beside it changes sign twice along the
 ladder, and since the two roots of Eq. (9.2) have the constant product $-S/\sigma_u$,
 $\theta_u^\ast$ diverges exactly where that coupling vanishes. That is TS9's degenerate ray,
 and it is reached here by varying $n$ alone. So the granularity a predicate resolves is not a unit
-convention that the rest of the evaluation is invariant to. The cell prints it; this appendix states
+convention that the rest of the evaluation is invariant to. The report prints it; this appendix states
 it and draws nothing from it.
 
 **The cell of *all* has two ends, and $n$ fixes only one of them.** The cell runs from $\theta_L$ to
@@ -204,7 +206,7 @@ the grid's cut at $+Z$, so its width in log-odds is $Z-\theta_L$. Everything abo
 end by varying $n$. The half-width moves the upper end, and it is stipulated in the same way:
 TS3 Sec. 1 separates it from the node count $K$, which is an accuracy parameter that the
 specification check reports converging, whereas Eq. (1) carries the state onto the whole of
-$\mathbb{R}$ and cutting it at $\pm Z$ bounds the state space instead. The cell runs a second
+$\mathbb{R}$ and cutting it at $\pm Z$ bounds the state space instead. The report runs a second
 ladder over $Z$ at fixed node spacing, so that truncation is varied and resolution is not, and
 reports the same four criteria and the same plane over it.
 
@@ -225,16 +227,15 @@ change rather than locating it, and a change of status may be the sign flip of a
 already decayed to nothing. The addition is that a count conditioned on the baseline failing is
 bounded above by the shift count, since a belief that falls below half of what the baseline held
 above half has fallen, so the conditioned counts cannot outlast the shift criterion along this
-ladder. As with $n$, the cell prints all of it and this appendix draws nothing from it.
+ladder. As with $n$, the report prints all of it and this appendix draws nothing from it.
 
-**The least $n$ at which the mode position criterion is met.** A ladder brackets a change of status, and the cell's last block locates one: the least $n$ at which, under *some*, the mode of $\varphi_S^\ast$ lies outside the cell of *all*. The block runs every $n$ from $2$ to $40$, at four lexical strengths with $Z=6$ and at three further half-widths with $\Lambda=512$, under Part D's four base world priors and TS5's delta-like base world prior, and it marks a least $n$ at which an entry of the lexicon does not hold. At $\Lambda=512$ and $Z=6$ the least $n$ reads $7$, $8$, $7$, $8$ and $10$, and every entry holds at each of them. Under Part D's four base world priors the least $n$ is no larger at a smaller $\Lambda$ ($5$, $7$, $5$, $7$ at $\Lambda=128$) and is larger at a larger $Z$ ($10$, $12$, $10$, $12$ at $Z=7$); under the delta-like base world prior the least $n$ at a smaller $\Lambda$ is larger, and an entry does not hold there. In no setting is the criterion, once met, unmet at a larger $n$ that was run. Below the least $n$ at $\Lambda=512$ and $Z=6$, from $n=3$ to $n=6$, the literal listener's mode meets the criterion under each of Part D's four base world priors and the mode of $\varphi_S^\ast$ does not; under the default base world prior $P(\text{all}\mid\textit{some})$ reads $0.9999$ at $n=4$, $0.4259$ at $n=7$ and $0.0088$ at $n=10$. The cell prints it, and this appendix draws nothing from it.
+**The least $n$ at which the mode position criterion is met.** A ladder brackets a change of status, and the report's last block locates one: the least $n$ at which, under *some*, the mode of $\varphi_S^\ast$ lies outside the cell of *all*. The block runs every $n$ from $2$ to $40$, at four lexical strengths with $Z=6$ and at three further half-widths with $\Lambda=512$, under Part D's four base world priors and TS5's delta-like base world prior, and it marks a least $n$ at which an entry of the lexicon does not hold. At $\Lambda=512$ and $Z=6$ the least $n$ reads $7$, $8$, $7$, $8$ and $10$, and every entry holds at each of them. Under Part D's four base world priors the least $n$ is no larger at a smaller $\Lambda$ ($5$, $7$, $5$, $7$ at $\Lambda=128$) and is larger at a larger $Z$ ($10$, $12$, $10$, $12$ at $Z=7$); under the delta-like base world prior the least $n$ at a smaller $\Lambda$ is larger, and an entry does not hold there. In no setting is the criterion, once met, unmet at a larger $n$ that was run. Below the least $n$ at $\Lambda=512$ and $Z=6$, from $n=3$ to $n=6$, the literal listener's mode meets the criterion under each of Part D's four base world priors and the mode of $\varphi_S^\ast$ does not; under the default base world prior $P(\text{all}\mid\textit{some})$ reads $0.9999$ at $n=4$, $0.4259$ at $n=7$ and $0.0088$ at $n=10$. The report prints it, and this appendix draws nothing from it.
 
 **Finding the mode by comparing neighbours.** The mode criteria of TS4 read the node where
 $\varphi_S^\ast$ is largest, and the block after the half-width ladder reports whether, under *some*, that node can be
 found without a comparison across the grid. A node larger than both its neighbours is a local
 maximum; a run of equal values counts once, at its first node, as the argmax breaks ties. The block
-runs Part D's nine rows (the four base world priors at $\Lambda=8$ and at $\Lambda=512$, and TS5's delta-like base world prior) along both ladders of this appendix and at three node counts, and Code
-Cell 4's plane at every half-width. In every one of those configurations $\varphi_S^\ast$ has a
+runs Part D's nine rows (the four base world priors at $\Lambda=8$ and at $\Lambda=512$, and TS5's delta-like base world prior) along both ladders of this appendix and at three node counts, and TS7's plane at every half-width. In every one of those configurations $\varphi_S^\ast$ has a
 single local maximum, so the mode is the one node that exceeds its neighbours; $\ell_0$ has a single
 local maximum too, so the mode shift criterion, $k^\ast<k_0$, is the sign of $\ell_0$'s slope at
 that node; and both neighbour rules return the argmax's answer throughout. The single local maximum is measured and not shown. A control makes the limit concrete: $\mathrm{Beta}(1,\beta)$ base world priors, which the evaluation does not use, put their mode inside the region *some* excludes, $s<1/2n$, once
@@ -242,14 +243,14 @@ $\beta$ is large, and at $\Lambda=8$ the $\mathrm{Beta}(1,64)$ and $\mathrm{Beta
 the network itself must perform is not taken up here.
 
 **A third axis: the node count.** TS3 §1 calls $K$ an accuracy parameter, and the
-specification check reports $\mathbb E[s]$ converging as $K$ is refined. The cell's last block asks
+specification check reports $\mathbb E[s]$ converging as $K$ is refined. The report's last block asks
 the same of the four criteria, with $Z$ held at $6$ so that only the spacing moves. On the grid the
-all-region is the nodes at $\zeta\ge\theta_L$; under the grid's trapezoidal weights (Code Cell 1's `build_grid`) the first
+all-region is the nodes at $\zeta\ge\theta_L$; under the grid's trapezoidal weights (`build_grid` in `grid.py`) the first
 of them carries the interval down to the midpoint with the node below it, and the block prints that
 midpoint, the region's lower edge on the grid, against $\theta_L$ at every $K$. Toward finer grids,
 Part D's nine rows keep all four statuses at every $K$ from $101$ to $1601$, while
 $P(\text{all}\mid\textit{some})$ moves (the delta-like row reads $0.4351$ at $K=101$ and between
-$0.3625$ and $0.4248$ on the finer grids). Code Cell 4's plane moves by a few cells: the mass
+$0.3625$ and $0.4248$ on the finer grids). TS7's plane moves by a few cells: the mass
 conjunction holds in $33$, $36$, $36$ and $34$ and the mode conjunction in $13$, $15$, $15$ and $15$
 at $K=101$, $201$, $401$ and $801$, seven cells change status in some column, and the mode
 conjunction stays inside the mass conjunction at every $K$. The fine grids' own agreement, $K=401$
@@ -261,7 +262,9 @@ and holds nowhere from $K=21$; where it lies $0.056$ above, the mass conjunction
 cells at every such rung, and agreement there still falls as the spacing grows. The smooth mask, run
 as a control, softens the pattern without removing it. This suggests a lower bound on $K$ without
 establishing one, since the ladder does not separate where the nodes fall against $\theta_L$ from
-how finely they resolve the field. The cell prints it, and this appendix draws nothing further from
+how finely they resolve the field. The report prints it, and this appendix draws nothing further from
 it.
 
 <a id="codea" name="codea"></a>
+
+**Code.** [`src/pcsr/reports/appa_threshold.py`](../src/pcsr/reports/appa_threshold.py) prints what this unit quotes, to [`results/appa_threshold.txt`](../results/appa_threshold.txt).

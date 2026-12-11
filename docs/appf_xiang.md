@@ -1,5 +1,7 @@
 ## <a id="appf" name="appf"></a>TSC: the scale-class comparison with Xiang et al. (2022)
 
+*Code: `src/pcsr/reports/appf_xiang.py` · Output: `results/appf_xiang.txt` · Run: `python -m pcsr run appf`*
+
 TS8 fixes $\theta_L$ by the predicate's own resolution, $\theta_L=\log(2n-1)$ (Eq. 8.5), and
 leaves open what fixes $n$ for a predicate with no atoms to count. This appendix runs the model over
 a ladder of such resolutions on the 96 items of Xiang, Kennedy, Xu & Leffel (2022), with those
@@ -39,11 +41,11 @@ In this architecture that orientation is not added to the model: it is its scale
 entries are anchored at the ends of the closed proportion scale as the Voronoi cells of the counts $0$
 and $n$. $\theta_L$ itself is not a convention; it is a function of the atomicity $n$ (Eq. 8.5).
 
-**$n$ and $\Lambda$ are fitted here, and here only.** Nothing else in this notebook is fitted.
+**$n$ and $\Lambda$ are fitted here, and here only.** Nothing else in this supplement is fitted.
 Conjecture I (the accompanying paper, §5.3.1) is a claim about atomicity and lexical strength
 together. In the model's quantities atomicity is $n$, the count Eq. (8.5) turns into a threshold, and
 lexical strength is $\Lambda$, the scalar of $g_y(\varphi_L)$ that TS3 §2 carries under that
-name, so a comparison that did not vary both could not bear on it. Code Cell F therefore sweeps both, locates the fit per class, and labels the result as
+name, so a comparison that did not vary both could not bear on it. The report therefore sweeps both, locates the fit per class, and labels the result as
 fitted wherever it prints it. The fit is one $(n,\Lambda)$ per class and not one per (class, image
 type): a constrained model should carry as few fitted quantities as it can, and the second fit is
 declined rather than argued against.
@@ -63,9 +65,9 @@ it, and for gradable adjectives it is unstable, in the sense of Chierchia (2010)
 paper follows (§5.3.1). Whether the options a task offers can affect an
 unstable atomicity is a fair question, but the translation does not assume that they fix it. $n$ and
 $\Lambda$ are swept together on powers of two: $n\in\{2^2,\dots,2^7\}$ and $\Lambda\in\{2^2,\dots,2^{10}\}$,
-at the grid half-width $Z=6$ of every other cell. $n=2^8$, $2^9$ and $2^{10}$ are outside the ladder,
+at the grid half-width $Z=6$ of every other unit. $n=2^8$, $2^9$ and $2^{10}$ are outside the ladder,
 because Eq. (8.5) then gives $\theta_L=6.2364$, $6.9305$ and $7.6241$, none below $Z$ (block F.1). The
-default $n=10$ of every other cell in this notebook is untouched.
+default $n=10$ of every other unit in this supplement is untouched.
 
 **The five positions: partition R1.** The authors elicit priors and posterior degrees over five
 unlabelled images per scale. On the absolute scales one extreme image is exactly degree zero (a
@@ -100,7 +102,7 @@ about what their inventory holds.
 **The elicited prior becomes $\ell_0$.** A five-cell probability vector is pushed onto the grid as a
 density in $s$ that is constant on each cell of R1, times the Jacobian $s(1-s)$ of Eq. (1).
 
-**No published statistic is printed by any cell, and none is compared.** Code Cell F prints this
+**No published statistic is printed by any report, and none is compared.** The report prints this
 model's predictions and our own statistics of them against the authors' measurements. The models of
 that paper set their thresholds by other means than this architecture, whose $\theta_L$ is fixed by an
 atomicity that is swept here, so their statistics and these are not statistics of the same model
@@ -110,7 +112,7 @@ quantity and are not set side by side.
 
 ### <a id="appf-3" name="appf-3"></a>3. What is measured
 
-For each item, a read-out's profile is its mass in the five cells of R1. Code Cell F reports two
+For each item, a read-out's profile is its mass in the five cells of R1. The report reports two
 read-outs side by side.
 
 **The literal listener beside the full network.** Experiment 3 asks for a posterior degree ("how ADJ
@@ -143,7 +145,7 @@ edge*. Only an interior coordinate is bounded on both sides by the data. Blocks 
 are read at each class's located fit for the full network, the literal listener included.
 
 All 56 modelled items are scored: 160 rows in the maximum class and 120 in the minimum class, and
-Code Cell F prints both counts.
+the report prints both counts.
 
 **The half-width.** Block F.11 recomputes the full network's $R^2$ at the located fit for $Z=5$, $6$,
 $7$, $8$, $9$ and $10$, holding the node spacing as TS8 does. The maximum class reads $0.992$ to
@@ -287,7 +289,7 @@ adjective and its minimum antonym sum to $1.000$ at every position and every $n$
 both maximum-standard, so for that pair the entries are contraries: the sum is $1.000$ at the two ends
 and $0.000$ between (block F.12 (b)).
 
-**Experiment 2.** Blocks F.12 and F.13 are the only places this notebook reads the truth-value judgements. Reading a
+**Experiment 2.** Blocks F.12 and F.13 are the only places this codebase reads the truth-value judgements. Reading a
 mean judgement as the truth value of the image's cell is this block's linking stipulation. Over the
 image sets with both adjectives judged, 12 under shapes and 12 under artifacts, and in the maximum adjective's orientation, the sums at
 positions 1 to 5 are $0.92$, $0.88$, $0.84$, $0.81$ and $1.00$ under shapes, and $0.96$, $0.76$, $0.63$, $0.56$ and $1.01$ under artifacts.
@@ -422,9 +424,9 @@ This is reported. This appendix offers no account of it.
 ### <a id="appf-12" name="appf-12"></a>12. Two elicitations of one prior: Degen et al. (2015)
 
 **What is read.** Block F.16 reads the two smoothed elicited priors of Degen, Tessler and Goodman (2015) from the
-authors' repository (Degen, 2019), at commit `827ba46`, when the cell runs: the elicited prior of the give-a-number task, which their paper reports and fits, and the elicited prior of the four-step task, which only
-the repository holds. The repository carries no licence, so the two files are not kept beside this
-notebook, and without a connection the block prints a notice and nothing else. Each elicited prior is a distribution over the sixteen counts, 0 to 15, for each of 90 items. No model enters the block. The
+authors' repository (Degen, 2019), at commit `827ba46`, when the report runs: the elicited prior of the give-a-number task, which their paper reports and fits, and the elicited prior of the four-step task, which only
+the repository holds. The repository carries no licence, so the two files are not kept in this
+codebase, and without a connection the block prints a notice and nothing else. Each elicited prior is a distribution over the sixteen counts, 0 to 15, for each of 90 items. No model enters the block. The
 ground for the comparison is given in the accompanying paper (§4.1.1).
 
 **The two elicited priors.** The expected count is $10.21$ on average under the give-a-number task and $10.07$ under the
@@ -436,3 +438,5 @@ exceeds one half in 35 items under the first task and in 16 under the second.
 This is reported. This appendix offers no account of it.
 
 <a id="codef" name="codef"></a>
+
+**Code.** [`src/pcsr/reports/appf_xiang.py`](../src/pcsr/reports/appf_xiang.py) prints what this unit quotes, to [`results/appf_xiang.txt`](../results/appf_xiang.txt).

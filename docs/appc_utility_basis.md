@@ -1,5 +1,7 @@
 ## <a id="appc" name="appc"></a>TSA: how many utility directions an inventory needs
 
+*Code: `src/pcsr/reports/appc_utility_basis.py` · Output: `results/appc_utility_basis.txt` · Run: `python -m pcsr run appc`*
+
 TS6 Part A shows that $m=1$ is
 degenerate and takes $m=2$ as the bare minimum. That leaves open what fixes the number in general:
 whether $2$ is a fact about this inventory of three, or about the architecture. This appendix
@@ -21,7 +23,7 @@ Eq. (29) says the $u$ level reaches the lexicon only through
 $\kappa_y=B^{\mathsf T}W\varphi_{L,y}=\Lambda\,B^{\mathsf T}W\chi_y$, since
 $\varphi_{L,y}=\Lambda\chi_y$ by Eq. (6). Every $\kappa$ tabulated in this appendix is written
 **per unit $\Lambda$**, that is as $B^{\mathsf T}W\chi_y$, so that the entries carry the geometry
-of the exclusion sets and not the strength of the lexicon; Code Cell 3 prints the same quantities at
+of the exclusion sets and not the strength of the lexicon; TS6's report prints the same quantities at
 the default $\Lambda=8$ and its numbers are eight times these ($\pm9.11909$ against the
 $\pm1.13989$ below). Nothing in the argument depends on the scale, since every requirement below is a
 statement about distinctness or collinearity, both invariant under a positive factor.
@@ -64,7 +66,7 @@ for $\mathbf 1$ in Eq. (A.1) then gives $\kappa_{y'}=B^{\mathsf T}W(\chi_D-\chi_
 nothing else in the derivation changes. Such a pair also costs no dimension, and a single column
 with $\langle\chi_y,b\rangle\neq0$ separates it. The result therefore holds at every level of a
 cascade whose levels are complementary pairs, each on the domain the level above it leaves. No such
-cascade is built in this notebook.
+cascade is built in this codebase.
 
 ### <a id="appc-3" name="appc-3"></a>3. The count is thresholds, not utterances
 
@@ -177,7 +179,7 @@ $$\varphi_S^\ast(\textit{all})-\varphi_S^\ast(\textit{some})\ \text{ is independ
 
 measured to $8.9\times10^{-16}$ over $\theta_u\in\{0,1,-1,5,\theta_u^\ast\}$, the learned value
 included, against a spread of $3.87$ in the same contrast at $m=2$ over $\{0,1,-1,5\}$ and $4.21$
-with its $\theta_u^\ast$ included (quadrature norm, the $9.6995\to13.9124$ Code Cell 2 prints). Under an odd one-dimensional basis $\theta_u$ becomes to $\{\textit{some},\textit{all}\}$
+with its $\theta_u^\ast$ included (quadrature norm, the $9.6995\to13.9124$ TS4's report prints). Under an odd one-dimensional basis $\theta_u$ becomes to $\{\textit{some},\textit{all}\}$
 precisely what $\mu_u$ is to all three utterances at $m=2$ (Part B §1): a pure common-mode shift that
 can move no contrast between them. The mechanism TS4 Part C measures, amplification of
 the $\operatorname{span}B$ component carried by $\theta_u$, is therefore unavailable for the one pair a
@@ -212,7 +214,7 @@ By Eq. (23) the field the utility level adds under *some*, $\varphi_S^\ast-\varp
 lies in $\operatorname{span}B$, so at $m=2$ it is $k_1b_1+k_2b_2$: a tilt part on the odd column and
 a width part on the even column, in §5's vocabulary. Unlike the projections of §§1–7, $k_1$ and
 $k_2$ are not per unit $\Lambda$: each is taken at its configuration's own $\Lambda$ and
-$\theta_u^\ast$, and $\theta_u^\ast$ moves with $\Lambda$. Code Cell C adds each part alone to the
+$\theta_u^\ast$, and $\theta_u^\ast$ moves with $\Lambda$. The report adds each part alone to the
 tempered control ($\theta_u=0$, field $\tfrac12(\ell_0-\varphi_L)$, whose mode node is that of
 $\ell_0$ in every configuration below) and reads off the mode and the all-region $q$-mass of
 Eq. (27). Adding one part alone is a **counterfactual manipulation** of the settled field and not a
@@ -229,14 +231,14 @@ steps, and the model moves it up $3$ and $6$. Under $\mathrm{Beta}(3,1)$ tilt al
 $41$ steps and width alone down $4$, and the model moves it up $5$. Under $\mathrm{Beta}(1,3)$ the
 directions are exchanged, tilt alone down $3$ and width alone up $4$, and the model moves it up $3$.
 
-**The plane.** Over the $121$ cells of Code Cell 4, the tilt coefficient is positive and the width
+**The plane.** Over the $121$ cells of TS7's report, the tilt coefficient is positive and the width
 coefficient negative in every cell. The model's mode moves up in $50$ cells, down in $67$, and not
 at all in $4$. In every up cell tilt alone moves it up and width alone does not; in every down cell
 width alone moves it down and tilt alone does not. In all $117$ cells where the mode moves, the
 direction is the sign of the two parts' summed slope at the tempered control's mode, which is the
 first-order displacement of a smooth maximum: adding $g$ to a field with a maximum of curvature $f''<0$ moves the maximum by about $g'/(-f'')$. The up cells are those whose tempered mode sits at
 $s\le0.9405$, the down cells those at $s\ge0.9405$. Width alone lowers the all-region mass in all
-$121$ cells and tilt alone in none. Code Cell C tabulates the $21$ cells where the $q$ shift
+$121$ cells and tilt alone in none. The report tabulates the $21$ cells where the $q$ shift
 criterion is met and the mode shift criterion is not.
 
 **Where the signs come from.** At $\sigma=1$ and $B^{\mathsf T}WB=I$, Eqs. (15)–(16) give
@@ -261,3 +263,5 @@ argument still favours $m=2$ in the two-utterance cases of §5 where one dimensi
 Eq. (A.2) say anything about a scale with more than one dimension, which §9.3 takes up separately.
 
 <a id="codec" name="codec"></a>
+
+**Code.** [`src/pcsr/reports/appc_utility_basis.py`](../src/pcsr/reports/appc_utility_basis.py) prints what this unit quotes, to [`results/appc_utility_basis.txt`](../results/appc_utility_basis.txt).

@@ -1,6 +1,8 @@
 ## <a id="tc4b" name="tc4b"></a>TS5: Part D at a strong $\Lambda$
 
-Code Cell 2b repeats the evaluations of Part D with $\Lambda=512$ for every base world prior and
+*Code: `src/pcsr/reports/tc4b_strong_lambda.py` · Output: `results/tc4b_strong_lambda.txt` · Run: `python -m pcsr run tc4b`*
+
+The report repeats the evaluations of Part D with $\Lambda=512$ for every base world prior and
 every utterance, each configuration at its own learned $\theta_u^\ast$: Part D's four base world priors and a
 delta-like $\mathrm{Beta}(64,1)$ concentrated on the all-region. The beliefs compared, the
 $\theta_u$ control, the all-region and the two criteria are as Part C defines them, and the delta
@@ -25,7 +27,7 @@ $1.1\times10^{-74}$.
 
 **Read the headroom first.** Under *no* and *all* the literal listener holds $0.0000$ and $1.0000$
 of the all-region under all five base world priors, so the shifts of those two utterances are zero by
-saturation, and only *some* has room to move either way. Code Cell 2b prints the headroom of every
+saturation, and only *some* has room to move either way. The report prints the headroom of every
 row before its shifts.
 
 **Where each of Part C's two criteria is met, at $\Lambda=512$.**
@@ -63,7 +65,7 @@ Part D's four. Every $\theta_u^\ast$ here lies deep in the saturation of Eq. (24
 not depend on $\theta_u$, so the $\ell_0$-invariance that holds at a shared $\theta_u$ very nearly
 carries across the rows.
 
-**The figures.** Code Cell 2b draws the three utterances under the Gaussian base world prior, *some* under all
+**The figures.** The report draws the three utterances under the Gaussian base world prior, *some* under all
 five base world priors, and the three utterances under the delta-like base world prior, all on a logarithmic vertical
 axis: at this $\Lambda$ the settled densities pile against the ends of the scale and span several
 orders of magnitude between panels. The comparison to read is the full network against the literal
@@ -81,7 +83,7 @@ finest it moves up to $s=0.9476$.
 Under the flat and $\mathrm{Beta}(3,1)$ base world priors, then, both mass criteria are met while the mode shift
 criterion is not, the mode of the delta read-out lying above the mode of $\ell_0$; under the delta-like base world prior that mode lies below it, and all four criteria are met. We note the difference and reserve our position on it.
 
-Over the eight rows Code Cell 2b prints, the five at $\theta_u^\ast$ and the three realizable, the
+Over the eight rows the report prints, the five at $\theta_u^\ast$ and the three realizable, the
 mode position criterion is met in all eight and the mode shift criterion in two, the delta-like
 base world prior's; the mode and mass shift criteria agree in four of the eight. In grid steps the mode lies $19$,
 $20$, $27$ and $11$ nodes above the mode of $\ell_0$ under the four diffuse base world priors and $11$ below it
@@ -94,3 +96,11 @@ entries, so neither of the two departures from an entry's own cell that Part D n
 $\Lambda$.
 
 <a id="code2b" name="code2b"></a>
+
+**Code.** [`src/pcsr/reports/tc4b_strong_lambda.py`](../src/pcsr/reports/tc4b_strong_lambda.py) prints what this unit quotes, to [`results/tc4b_strong_lambda.txt`](../results/tc4b_strong_lambda.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
+
+<img src="../figures/diagnostics/tc4b_strong_lambda_plot1.png" alt="tc4b_strong_lambda, figure 1" width="100%">
+
+<img src="../figures/diagnostics/tc4b_strong_lambda_plot2.png" alt="tc4b_strong_lambda, figure 2" width="100%">
+
+<img src="../figures/diagnostics/tc4b_strong_lambda_plot3.png" alt="tc4b_strong_lambda, figure 3" width="100%">

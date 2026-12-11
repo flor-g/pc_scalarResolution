@@ -1,7 +1,9 @@
 ## <a id="appg" name="appg"></a>TSD: the computational complexity of the simulation
 
-This appendix counts what it costs to run **this simulation**: the arithmetic `code cell 1`
-performs on a serial machine, as a function of the node count $K$, the number of utility directions
+*Code: `src/pcsr/reports/appg_complexity.py` · Output: `results/appg_complexity.txt` · Run: `python -m pcsr run appg`*
+
+This appendix counts what it costs to run **this simulation**: the arithmetic the implementation (`src/pcsr/network.py`
+and its C core, `csrc/settle.c`) performs on a serial machine, as a function of the node count $K$, the number of utility directions
 $m$, the number of utterances $\lvert Y\rvert$ an exposure ensemble holds, and $\theta_u$. The
 simulation is one instantiation of the architecture, and the architecture is one representation of
 the process it models, so these counts represent the process's cost, through this instantiation.
@@ -40,12 +42,11 @@ $$\operatorname{spec}H=\{\,1\ (m\text{ times}),\ \ 2\ (K-m\text{ times}),\ \
 \kappa(H)=\frac{\lambda_{\max}(H)}{\lambda_{\min}(H)}=\theta_u^2+2 .
 \tag{D.1}$$
 
-**The condition number $\kappa(H)$ depends on $\theta_u$ alone**, and on neither $K$ nor $m$. Code
-Cell G checks Eq. (D.1) at three node counts, three basis sizes and five values of $\theta_u$, and
+**The condition number $\kappa(H)$ depends on $\theta_u$ alone**, and on neither $K$ nor $m$. The report checks Eq. (D.1) at three node counts, three basis sizes and five values of $\theta_u$, and
 finds it exact to $2.1\times10^{-15}$ of $\lambda_{\max}$. $\kappa(H)$ is not the **stiffness
 ratio** of *Integration cost and conditioning* (TS4), which divides Eq. (28)'s $\varphi_u$
 rate by the $\varphi_S$ rate and is a ratio of two diagonal entries of $H$. At the evaluation
-network's $\theta_u^\ast$ the cell prints both: $\kappa(H)=810.69$ against a stiffness ratio of
+network's $\theta_u^\ast$ the report prints both: $\kappa(H)=810.69$ against a stiffness ratio of
 $404.85$. The step count below is set by $\kappa(H)$.
 
 **The same split holds at any $\sigma$ and any basis**, and it is how `stiffest_state_rate` finds
@@ -59,7 +60,7 @@ $$\begin{pmatrix}a&-\theta_u\sqrt{\gamma_j}/\sigma_S\\-\theta_u\sqrt{\gamma_j}/\
 
 each with a larger root of at least $a$. $\lambda_{\max}(H)$ is the largest of those $m$ roots,
 found from the $m\times m$ matrix $B^{\mathsf T}WB$ alone, and Eq. (D.1) is the case $\sigma=1$,
-$B^{\mathsf T}WB=I$. Code Cell G compares it with the largest eigenvalue of the dense $H$: they agree
+$B^{\mathsf T}WB=I$. The report compares it with the largest eigenvalue of the dense $H$: they agree
 to $9.8\times10^{-16}$ of $\lambda_{\max}$ over the $45$ configurations above, and to
 $9.6\times10^{-16}$ over $90$ more at three settings of $\sigma\ne1$ with an orthonormal, a random
 and a rank-deficient basis.
@@ -123,11 +124,11 @@ linear system are from orthogonal. So $N=O\big(\kappa(H)\log(a/\mathrm{tol})\big
 $N=\Theta\big(\kappa(H)\log(a/\mathrm{tol})\big)$ whenever $a_1$ is a fixed fraction of $a$. A start
 with no component in the slowest mode would settle sooner.
 
-Code Cell G integrates fourteen configurations with $\theta_u$ fixed, **a control**: the step
+The report integrates fourteen configurations with $\theta_u$ fixed, **a control**: the step
 count is read here as a function of $\theta_u$, which each configuration's own $\theta_u^\ast$
 does not vary. In each, the largest derivative's decay per step over the second half of the run,
 times $8\kappa(H)$, is $1.0334$ at $\kappa(H)=6$ and falls to $1.0005$ at $\kappa(H)=402$, and the
-cell prints $-8\kappa(H)\log\mu_1$ beside it: the two agree to within $0.0002$ in every row, which
+report prints $-8\kappa(H)\log\mu_1$ beside it: the two agree to within $0.0002$ in every row, which
 the leading-order factor alone does not explain. The runs therefore decay at the slowest mode's
 rate, which shows that $a_1>0$, so the lower bound applies to every run printed. $N/\kappa(H)$ runs from $176.2$ to $204.0$. At a fixed $\theta_u$ it agrees across
 the three node counts to within $0.1$, and it moves little with $m$: $182.3$, $187.0$ and
@@ -176,9 +177,11 @@ The memory is $\Theta(Km)$ for $B$, and $\Theta(mN)$ for the history of an infer
 recorded.
 
 **The counts describe arithmetic and not seconds.** At the sizes this notebook runs, the time per Euler
-step, printed on Code Cell G's `cost:` lines, grows far more slowly than $K$ from $K=101$ to
+step, printed on the report's `cost:` lines, grows far more slowly than $K$ from $K=101$ to
 $K=3201$ on the machine that ran it, because a fixed overhead per operation outweighs the
 arithmetic at these sizes. The notebook therefore quotes step
 counts wherever a comparison has to survive a change of machine (TS4).
 
 <a id="codeg" name="codeg"></a>
+
+**Code.** [`src/pcsr/reports/appg_complexity.py`](../src/pcsr/reports/appg_complexity.py) prints what this unit quotes, to [`results/appg_complexity.txt`](../results/appg_complexity.txt).

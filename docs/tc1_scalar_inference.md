@@ -8,7 +8,7 @@
 
 - a base world prior over $s$ whose sharpness is under the modeller's control, and is swept in TS7
 
-TS3 fixes each of these and states the notation the rest of the notebook keeps to: $s$ lies
+TS3 fixes each of these and states the notation the rest of the supplement keeps to: $s$ lies
 in the open interval $(0,1)$ and is carried in logit coordinates on a quadrature grid; $y$ clamps a
 lexical field through the exclusion set of its entry; the base world prior is sampled on the same grid. The
 letters here already follow that convention, so the observation is written $y$, since TS3's

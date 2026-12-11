@@ -1,5 +1,7 @@
 ## <a id="tc6" name="tc6"></a>TS7: the $\Lambda\times\alpha$ sweep
 
+*Code: `src/pcsr/reports/tc6_lambda_alpha_sweep.py` · Output: `results/tc6_lambda_alpha_sweep.txt` · Run: `python -m pcsr run tc6`*
+
 TS6 Part B showed that $\mu_u$ and $\ell_0$ move no $\varphi_S$ contrast **at fixed
 $\theta_u$**. Neither does so by sitting in $g_S$, which carries neither of them
 since $\ell_0$ is in $g_L$ (Eq. 9), but by entering the closed forms only through
@@ -11,7 +13,7 @@ each of the $121$ cells is its own configuration and carries its own $\theta_u^\
 from $-557.67$ to $+12228.42$ across the plane and is negative at three cells only, $(1,2)$, $(1,4)$
 and $(2,2)$.) That property is theirs alone:
 $\Lambda$, $\theta_L$, $B$, the variances, and the slow parameter $\theta_u$ all touch
-utterance-dependent quantities and can move contrasts. This cell takes $\Lambda$, the one that mediates directly between the lexicon and
+utterance-dependent quantities and can move contrasts. This unit takes $\Lambda$, the one that mediates directly between the lexicon and
 the world belief, and maps it against the concentration of $\ell_0$, the quantity it competes with in
 Eq. (15).
 
@@ -77,7 +79,7 @@ Recalled from TS4: the **leak** is the $q$-mass over the region the observed ent
 $\mathbb E[s]$ is Eq. (25); and $P(R)$, the $q$-mass over a region, is Eq. (27), written $P(R;q)$ below where the read-out it is taken under must be named. The *all-region* is $R=\{\zeta>\theta_L\}$.
 
 Four further statistics appear here. The first is Part C's shift, restated for the maps; the other
-three are used only in this cell. Write $q_y$ for the settled read-out under utterance $y$ and
+three are used only in this unit. Write $q_y$ for the settled read-out under utterance $y$ and
 $q_{\mathrm{lit},y}$ for the literal listener of Part C, untempered,
 $\varphi_S=\ell_0-\varphi_L$.
 
@@ -98,7 +100,7 @@ $\Delta_{\textit{some}}<0$. The baseline is the one Part D tabulates, so a cell 
 a row of that table are the same measurement; the delta-like row of TS5, $\alpha=64$ and
 $\Lambda=512$, is such a cell and reads $-0.5217$ in both places. Part C's mass position criterion,
 $P(\text{all-region};q_y)<\tfrac12$, is not a difference and so is not mapped; it is reported at
-the end of this cell.
+the end of this unit.
 
 We call
 
@@ -165,7 +167,7 @@ $1.6114$) and saturates at $+45.4\%$ as $\lvert\theta_u\rvert$ grows, which is w
 column already sits. Those are the signatures of the $\theta_u^{2}$ term.
 What is happening is the amplification Part C measures: raising
 $\lvert\theta_u\rvert$ doubles the $\operatorname{span}B$ component of $\ell_0-\varphi_L$, and under
-$\mathrm{Beta}(\alpha,1)$ that component is dominated by the tilt of $\ell_0$, so amplifying it pushes $\ell_0$ harder against the entry. Both claims are checked in the cell rather than asserted.
+$\mathrm{Beta}(\alpha,1)$ that component is dominated by the tilt of $\ell_0$, so amplifying it pushes $\ell_0$ harder against the entry. Both claims are checked in the report rather than asserted.
 
 ---
 
@@ -185,7 +187,7 @@ are re-run through the full `infer` dynamics, agreeing with the closed form to $
 rather than a limit of the closed form: a tolerance keyed to $\lambda_{\max}(H)$, so it is a
 property of the cells being integrated and not a constant (I3). The cells where both mass criteria are met are not among them at $\theta_u^\ast$;
 they are all integrable at the much smaller $\theta_u$ the conjunction itself needs, which the last
-section of this cell reports.
+section of this unit reports.
 
 **Reading the maps.** Rows are $\alpha$ (upward), columns are $\Lambda$ (rightward), both on
 powers of two. Leak and $\mathbb E[s]$ are magnitudes on a fixed $0$–$1$ scale and take single-hue
@@ -287,11 +289,11 @@ measured apart here: the least $\lvert\theta_u\rvert$ at which both mass criteri
 $0.100$ to $4.250$ over the $33$ cells, with $\lambda_{\max}(H)$ between $2.0$ and $20.1$ there, so
 **every cell of the band is integrable at the $\theta_u$ its conjunction needs**, and the conjunction,
 once met, holds from that $\theta_u$ all the way to $\theta_u^\ast$ in all $33$. Eq. (20) started
-from $\theta_u(0)=0$ passes the threshold within one or two updates. Code Cell 2b runs three rows of
+from $\theta_u(0)=0$ passes the threshold within one or two updates. TS5's report runs three rows of
 this kind end to end, two of them cells of the band, without the closed form at any step (
 TS4, *Integration cost and conditioning*).
 
-**The same plane under the delta read-out.** Code Cell 4 also reads the mode shift and mode position
+**The same plane under the delta read-out.** The report also reads the mode shift and mode position
 criteria of TS4 Part D off every cell. The mode position criterion holds in the same $59$
 cells as the mass position criterion. The mode shift criterion holds in $67$ cells against the mass shift
 criterion's $74$, and the two disagree in $35$: the mass shift criterion alone is met in $21$, all at
@@ -313,3 +315,11 @@ $\alpha=1$, $2$, $4$ and $8$ the mode of $\ell_0$, which is also the tempered co
 $s=0.5000$, $0.6726$, $0.8085$ and $0.8849$.
 
 <a id="code4" name="code4"></a>
+
+**Code.** [`src/pcsr/reports/tc6_lambda_alpha_sweep.py`](../src/pcsr/reports/tc6_lambda_alpha_sweep.py) prints what this unit quotes, to [`results/tc6_lambda_alpha_sweep.txt`](../results/tc6_lambda_alpha_sweep.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
+
+<img src="../figures/diagnostics/tc6_lambda_alpha_sweep_plot1.png" alt="tc6_lambda_alpha_sweep, figure 1" width="100%">
+
+<img src="../figures/diagnostics/tc6_lambda_alpha_sweep_plot2.png" alt="tc6_lambda_alpha_sweep, figure 2" width="100%">
+
+<img src="../figures/diagnostics/tc6_lambda_alpha_sweep_plot3.png" alt="tc6_lambda_alpha_sweep, figure 3" width="100%">
