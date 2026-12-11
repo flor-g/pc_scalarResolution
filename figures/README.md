@@ -1,38 +1,35 @@
 # Figures for the paper
 
-Plotting code for the ten figures in `figure_plan.md`. Every figure draws on **`main.ipynb`'s own definitions**: the network class, the criteria, the priors, and Appendix F's readers and fits. The figures therefore use the same quantities the paper reports, and they update when the notebook changes.
+Plotting code for the ten figures in `figure_plan.md`. Every figure draws on **the package `pcsr`** (`src/pcsr/`): the network class, the criteria, the priors, and Appendix F's readers and fits, with the located fits read from `results/numbers.json`. The figures therefore use the same quantities the paper reports, and they update when the package or its results change.
 
 ## Running
 
-```bash
-pip install torch numpy matplotlib
-```
+After `make build` (see the repository's README):
 
 ```bash
-python figures/make_figures.py
+make figures                     # or: python figures/make_figures.py
 ```
 
-Run from the repository root, next to `main.ipynb`; Appendix F's data are read from `data/xiang_2022/`. Options:
+It runs from any folder; Appendix F's data are read from `data/xiang_2022/` in the repository. Options:
 
 | Option | Effect |
 |---|---|
 | `--only 2 3 7` | draw selected figures |
 | `--data-root DIR` | read `data/xiang_2022/` from `DIR` instead of the repository root |
-| `--refit` | recompute each class's located full-network fit with the notebook's `locate_fit`; otherwise the paper's values are used (max n = 16, Λ = 7.19; min n = 4, Λ = 21.55, in `common.FIT`, since the 2026-12-01 rebuild of the item file) |
-| `--refresh` | recompute the cached Λ×α planes in `out/cache/` (generated; not committed) |
+| `--refit` | recompute each class's located full-network fit with Appendix F's `locate_fit`; otherwise the fits that `python -m pcsr run appf` recorded in `results/numbers.json` (block F.3) are used, at full precision (max n = 16, Λ = 7.19; min n = 4, Λ = 21.55, to two decimals) |
 | `--no-z` | skip the supplementary plane at five half-widths |
 | `--verbose` | print the values each figure shows |
 
-Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A full run takes about 30 s.
+Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A full run takes about 5 s.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `nbenv.py` | Loads `main.ipynb`'s definitions without running its reports or plots. It executes each code cell statement by statement and skips report calls (`*_report`, `*_probe`, `*_sweep`, …) and the notebook's `try:` plotting blocks. |
-| `common.py` | Shared style and visual encoding, read-out helpers, and the cached Λ×α plane with the notebook's definitions of the four criteria, the conjunctions, the domain and the floors. |
-| `fig01_architecture.py` … `fig11_network.py` | One module per figure, each with `make(ns, args)`. |
+| `common.py` | Shared style and visual encoding, read-out helpers, the located fits from `results/numbers.json`, and the Λ×α plane (computed on each call, about 0.02 s) with the definitions of the four criteria, the conjunctions, the domain and the floors. |
+| `fig01_architecture.py` … `fig11_network.py` | One module per figure, each with `make(args)`. |
 | `make_figures.py` | Command-line runner. |
+| `diagnostics/` | The notebook's eight diagnostic plots, drawn by `pcsr.plots` when `python -m pcsr run all --plots` (`make results`) runs; not figures of the paper. |
 
 ## Status
 
@@ -43,7 +40,7 @@ Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A ful
 | 3 Λ×α plane (+ fig03s by Z) | 4.1.5 | **Drawn** | 66 / 9 / 59 / 13 / 33 / 77 / 15 match §4.1.5; 50 domain cells; the Z = 5, 6, 7, 8, 10 counts match the §4.1.5 table row for row; the floors show the crossing between α = 8 and 16 and the V. |
 | 4 Degree profiles | 4.2.3–4.2.4 | **Drawn** | Scored rows 160 / 120; full-network R² 0.993 / 0.442, and 0.101 (shapes) / 0.870 (artefacts) for the minimum class; profile shares 0.962, 0.929, 0.017, 0.015 (nbax F after the 2026-12-01 rebuild; the paper's prose is under review). |
 | 5 Antonym relation | 4.2.6 | **Drawn** | 23 participants (9 + 14); 12 shape and 12 artefact sets; the sums at positions 1–4 with and without them; mean TVD 0.06 / 0.35 without and 0.14 / 0.48 with them (nbax F after the 2026-12-01 rebuild). |
-| 6 Scale and utility basis | 3.2–3.3, 3.5 | **Drawn** | Exclusion regions come from the notebook's `exclusion_indicator`; basis parity is checked numerically. |
+| 6 Scale and utility basis | 3.2–3.3, 3.5 | **Drawn** | Exclusion regions come from `pcsr.grid.exclusion_indicator`; basis parity is checked numerically. |
 | 7 Direction of mode displacement | 4.1.7 | **Drawn** | 117 plane cells where the mode moves, as in §4.1.7; the transition lies near s = 0.9405. |
 | 8 Least number of atoms | 4.1.7 | **Drawn** | Least n = 7, 8, 7, 8, 10 at Λ = 512, Z = 6; the Λ = 8–128 rows and asterisks match the table. |
 | 9 Learning and cost | 4.1.6, 6.2–6.3 | **Drawn** | Onsets at \|θ_u\| = 2.024 (λ_max 6.1) and 2.126 (6.5); halt at 34.695 after 7 updates; separations 4,823 and 7.9×10⁶. |
@@ -54,10 +51,10 @@ Output goes to `out/figNN_*.pdf` (for the paper) and `.png` (for preview). A ful
 
 ## Design choices you may want to revisit
 
-- **Coordinate:** densities are drawn over ζ, where the mode criteria are defined. The notebook's own figures divide by ds/dζ and show densities in s, where peaks can sit elsewhere (§3.6). Ticks in s appear on the top axis.
+- **Coordinate:** densities are drawn over ζ, where the mode criteria are defined. The notebook's own plots (now `diagnostics/`) divide by ds/dζ and show densities in s, where peaks can sit elsewhere (§3.6). Ticks in s appear on the top axis.
 - **Text on the charts:** a panel carries at most a letter or a condition name above it. Everything else (masses, R², parameter values, the meaning of markers and lines) is in the legends, and settings shared by a whole figure (Λ, n, Z, K, θ\*) are in the captions.
 - **Encoding**, shared across figures: base prior grey, literal listener dashed blue, tempered control dotted green, full network solid orange, data black; the cell of *all* is shaded light red.
-- **Fig. 3:** panel (b) offsets overlapping floor lines slightly so all four stay visible. The code asserts that the mode-position and mass-position floors coincide, as §4.1.5 states; it will stop with an error if a notebook change breaks this.
+- **Fig. 3:** panel (b) offsets overlapping floor lines slightly so all four stay visible. The code asserts that the mode-position and mass-position floors coincide, as §4.1.5 states; it will stop with an error if a change to the model breaks this.
 - **Fig. 5:** both rows compute means from the individual responses, so "all" and "without" are comparable. These can differ slightly from the aggregate `tvj` column that F.12 uses.
 - **Sizes:** one-column 3.5 in and two-column 7.2 in widths (`common.SINGLE`, `common.DOUBLE`), 7–8 pt type. Adjust these to the target journal.
 

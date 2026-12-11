@@ -18,50 +18,82 @@ and against the adjective judgements of Xiang, Kennedy, Xu and Leffel (2022).
 |---|---|
 | [`thesis/latex/short_version.pdf`](thesis/latex/short_version.pdf) | The submission: about 6,000 words, with figures, footnotes and a contribution statement |
 | [`thesis/latex/draft2.pdf`](thesis/latex/draft2.pdf) | The full draft (Draft 2), about 36,000 words, with eleven figures |
+| [`thesis/latex/technical_supplement.pdf`](thesis/latex/technical_supplement.pdf) | The technical supplement: the specification of the model, its evaluation and Appendices A–G, built from [`docs/`](docs/README.md) |
 | [`thesis/latex/short_version_abridgements.md`](thesis/latex/short_version_abridgements.md) | What the short version keeps from Draft 2, and what it leaves out, section by section |
 
-The PDFs are built from Markdown sources, [`thesis/short_version.md`](thesis/short_version.md) and
-[`thesis/draft2.md`](thesis/draft2.md); see *Building the PDFs* below.
+The PDFs are built from Markdown sources, [`thesis/short_version.md`](thesis/short_version.md),
+[`thesis/draft2.md`](thesis/draft2.md) and `docs/`; see *Building the PDFs* below.
 
-## The model: `main.ipynb`
+## The model: `src/pcsr/` and `docs/`
 
-The notebook specifies the architecture, implements it in PyTorch, and prints every number the paper
-reports. The paper cites it as *nbtc* (notebook text cell) and *nbax* (notebook appendix).
+The model is the Python package `pcsr`, with a C core, and its specification is the technical
+supplement in [`docs/`](docs/README.md). Each report prints the numbers that one part of the supplement
+quotes, into `results/`.
 
-| Part | Contents |
-|---|---|
-| Text cells 1–3, Code cell 1 | Scalar inference as predictive coding; Bogacz's construction; the three-level network over a continuous world scale, with its derivations, convergence and locality |
-| Text cells 4–6, Code cells 2–4 | The evaluation of scalar implicature: specification checks, the five base world priors, the strong-Λ comparison, and the Λ × α sweep |
-| Appendices A–D | The threshold and the number of atoms; the learned gain and its locality; the utility basis; exclusion coding and the relation to RSA |
-| Appendix F | The comparison with Xiang et al. (2022) |
-| Appendix G | The computational complexity of the simulation |
+| Supplement (`docs/`) | Report (`src/pcsr/reports/`) | Output (`results/`) | Contents |
+|---|---|---|---|
+| `tc1_scalar_inference.md`, `tc2_bogacz_construction.md`, `tc3_network.md` | — (the model: `grid.py`, `priors.py`, `network.py`, `csrc/`) | — | Scalar inference as predictive coding; Bogacz's construction; the three-level network over a continuous world scale, with its derivations, convergence and locality |
+| `tc4_evaluation.md`, `tc4b_strong_lambda.md`, `tc5_after_evaluation.md`, `tc6_lambda_alpha_sweep.md` | `tc4_evaluation.py`, `tc4b_strong_lambda.py`, `tc5_probes.py`, `tc6_lambda_alpha_sweep.py` | the same names, `.txt` | The evaluation of scalar implicature: specification checks, the five base world priors, the strong-Λ comparison, and the Λ × α sweep |
+| `appa_threshold.md` … `appd_exclusion.md` | `appa_threshold.py` … `appd_exclusion.py` | the same names, `.txt` | The threshold and the number of atoms; the learned gain and its locality; the utility basis; exclusion coding and the relation to RSA |
+| `appf_xiang.md` | `appf_xiang.py` | `appf_xiang.txt` | The comparison with Xiang et al. (2022) |
+| `appg_complexity.md` | `appg_complexity.py` | `appg_complexity.txt` | The computational complexity of the simulation |
 
-Appendix E, a descending relay, was retired and is not part of the public repository.
+`results/numbers.json` holds the same numbers in machine-readable form, for the figures and the
+tests.
+
+**The notebook.** The model was first written as a Jupyter notebook, `main.ipynb`, in PyTorch. The
+paper cites its text cells as *nbtc* (notebook text cell) and its appendices as *nbax* (notebook
+appendix). The supplement keeps the notebook's text, section numbers and anchors, so *nbtc 3 §7* is
+§7 of `docs/tc3_network.md` and *nbax F §11* is §11 of `docs/appf_xiang.md`. The notebook was
+retired on 11 December 2026; it is kept in the git history at the tag `notebook-final`, and
+`results/baseline/` holds the outputs it printed, against which the package is tested. Appendix E,
+a descending relay, was retired earlier and is not part of the public repository.
 
 ## Reproducing the results
 
-Python 3.11 with PyTorch, NumPy and Matplotlib; the results were produced with torch 2.13, numpy 2.4
-and matplotlib 3.11. From the repository root:
+Python 3.11 with NumPy, Matplotlib and cffi, and a C compiler (on macOS the Xcode Command Line
+Tools, on Linux `gcc`). The results were produced with numpy 2.4.6, matplotlib 3.11.1 and cffi 2.1.1,
+the versions `pyproject.toml` pins. From the repository root:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install torch numpy matplotlib nbclient nbformat ipykernel
-python runnb.py main.ipynb
+pip install numpy==2.4.6 matplotlib==3.11.1 cffi==2.1.1 setuptools pytest
+make build      # compile the C core and install the package in editable mode
+make results    # run every report: results/*.txt, results/numbers.json, figures/diagnostics/
+make test       # the tests, including the comparison with the notebook's outputs
 ```
 
-`runnb.py` executes the notebook in place and ends with a line such as
-`RUNNER OK  main.ipynb: error outputs 0, figures 8, runtime 965 s`. A run takes about 16 minutes on a
-laptop CPU. Run it from the repository root, because Appendix F reads `data/xiang_2022/` by a relative
-path. One block, F.16, reads the elicited priors of Degen, Tessler and Goodman (2015) from the authors'
-GitHub repository at a pinned commit; without a connection it prints a notice and is skipped.
+`make results` runs `python -m pcsr run all --plots` and takes about 30 seconds on a laptop CPU. One
+report can be run on its own, for example `python -m pcsr run appf`; `python -m pcsr run --help` lists
+them. The package finds `data/xiang_2022/` from its own location, so it runs from any folder;
+`PCSR_DATA_ROOT` names another folder that holds `data/xiang_2022/`. One block of Appendix F, F.16,
+reads the elicited priors of Degen, Tessler and Goodman (2015) from the authors' GitHub repository at
+a pinned commit; without a connection it prints a notice and is skipped.
 
-The paper's figures are drawn by [`figures/`](figures/README.md), which reads the notebook's own
-definitions:
+**Without a compiler.** If the C core is not built, or with `PCSR_PURE=1` in the environment, the
+package runs on `src/pcsr/reference.py`, a NumPy version of the same loops. The results are the
+same, and the run is slower. Without `make`, run `pip install --no-build-isolation --no-deps -e .`
+in place of `make build`.
+
+**When the build does not link on macOS.** If the linker cannot read the default SDK, which happens
+when an SDK newer than the Command Line Tools is installed, pass an SDK that matches the tools:
 
 ```bash
-python figures/make_figures.py
+make build SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk
 ```
+
+with one of the SDKs listed in `/Library/Developer/CommandLineTools/SDKs/`. Reinstalling the Command
+Line Tools also resolves it.
+
+The paper's figures are drawn by [`figures/`](figures/README.md), which reads the package and
+`results/numbers.json`:
+
+```bash
+make figures    # figures/out/, about 5 seconds
+```
+
+`make clean` removes what the build and the tests write, and keeps `results/` and `figures/`.
 
 ## Building the PDFs
 
@@ -70,9 +102,12 @@ The build needs [pandoc](https://pandoc.org) and either XeLaTeX (TeX Live) or
 
 ```bash
 cd thesis/latex
-python3 build_tex.py              # draft2.tex and draft2.pdf
-python3 build_tex.py --doc short  # short_version.tex and short_version.pdf
+python3 build_tex.py                   # draft2.tex and draft2.pdf
+python3 build_tex.py --doc short       # short_version.tex and short_version.pdf
+python3 build_tex.py --doc supplement  # technical_supplement.tex and .pdf, from docs/
 ```
+
+`make supplement` runs the last of these from the repository root.
 
 ## Data
 
@@ -91,10 +126,16 @@ the aggregate from the source files. Please cite the article:
 
 | Path | Contents |
 |---|---|
-| `main.ipynb`, `runnb.py` | The model and its evaluation, and the script that executes it |
+| `src/pcsr/` | The package: the grid, the priors and the network, the reports (`reports/`), the notebook's diagnostic plots (`plots.py`), and the command line (`python -m pcsr`) |
+| `csrc/` | The C core: the Euler integration of the network's dynamics and the nearest unimodal fit of Appendix F |
+| `docs/` | The technical supplement, one file per part, in Markdown |
+| `results/` | The reports' output, `numbers.json`, and `baseline/`, the notebook's stored outputs |
+| `tests/` | The tests: the C core against the NumPy reference, the results against the baseline, the paper's numbers and citations against the results and `docs/`, and the figures' values |
+| `figures/` | One plotting module per figure, the runner, the rendered figures in `out/`, and the notebook's diagnostic plots in `diagnostics/` |
 | `thesis/` | The paper: the Markdown sources, the contribution statement, and `latex/` with the build script, the `.tex` files and the PDFs |
-| `figures/` | One plotting module per figure, the runner, and the rendered figures in `out/` |
 | `data/` | The Xiang et al. (2022) data, with a README, a hash check, and `rebuild/` (the script that re-derives the aggregate from the authors' files) |
+| `tools/` | `extract_notebook.py` and `move_cells.py`, the one-off moves from the notebook to `docs/`, `results/baseline/` and `src/pcsr/`; `prose_numbers.py`, which lists the decimals in `docs/` that no result contains |
+| `Makefile`, `pyproject.toml`, `setup.py` | The build and the commands above |
 
 ## Licence
 

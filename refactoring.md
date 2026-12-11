@@ -1,7 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0, 1, 2, 3, 4 and 6 done, and phase 5 except its cache (10–11 December 2026;
-the cache is not built, decision I23, confirmed by the author; I24 confirmed). The plan was written 10 December
+Status: phases 0, 1, 2, 3, 4, 6 and 7 done, and phase 5 except its cache (10–11 December 2026;
+the cache is not built, decision I23, confirmed by the author; I24 confirmed; I25 pending). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -451,6 +451,10 @@ Instructions (the author, verbatim):
 - 11 December 2026: "I23 approved. Now start phase 6"
 - 11 December 2026: "I24 confirmed. redraw commited figures and move existing ones to
   archive/old_figures. Remove line from gitignore"
+- 11 December 2026: "start phase 7"; then, asked whether to delete `main.ipynb`, `runnb.py`,
+  `figures/nbenv.py` and `figures/requirements.txt` and remove the `.ipynb` lines of
+  `.gitattributes`: "move notebook to archive"; asked how `CONTRIBUTING.md`'s links to
+  `main.ipynb` should read: "Link to the tag (Recommended)"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -521,7 +525,18 @@ profile and the baseline describe the same notebook.
   is identical to phase 5's except the wall-clock lines; `make test` passes, 304/304; `test_against_baseline` has
   the same counts as in phase 5. `figures/out/` redrawn on the author's word, the old files in
   `archive/old_figures/` (R23, step 7). Process below.
-- [ ] P7 supplement, citations, deletion, README, `agent/agent.md`
+- [x] P7 (11 December 2026): the technical supplement built from `docs/` (`build_tex.py --doc
+  supplement`, `make supplement`, `technical_supplement.pdf`, 90 pages); `tests/test_citations.py`
+  and `tools/prose_numbers.py`; the notebook and its three helper files moved to `archive/` on the
+  author's word (R25); `README.md`, `figures/README.md`, `CONTRIBUTING.md`'s two links and
+  `data/xiang_2022/` rewritten for the package; `agent/agent.md` rewritten (git-ignored; its
+  checkpoint in `archive/backups/`). Decision I25, pending. Not done, by the standing rule: the
+  citation rewrite (§5.1) and the footnotes (§9 items 1, 6), listed in `draft3.md`. Acceptance:
+  every one of the paper's 184 citations resolves to an anchor in `docs/` (317 anchors, 23
+  equations); `make test` 308 passed; `test_against_baseline` with phase 6's counts;
+  `tools/extract_notebook.py --check` identical. Commits `605f08a` (supplement, and the removal of
+  the four moved files from the index, R29), `8ef9838` (checks), and the commit that records this.
+  Process below.
 - [ ] P8 runtime measured; timing passages
 
 Findings (from the inspection of 10 December 2026):
@@ -1029,6 +1044,35 @@ Findings (from phase 5, 11 December 2026):
 - R24. **`.gitignore` kept `figures/out/cache/`**, which nothing writes any more (I24 item 3).
   **Resolved:** removed on the author's word, 11 December.
 
+Findings (from phase 7, 11 December 2026):
+
+- R25. **The notebook was moved, not deleted.** The author's answer to the deletion question was
+  "move notebook to archive". `main.ipynb` is in `archive/`, which `.gitignore` excludes, so the
+  commit removes it from the tree and the file stays on this machine; the history and the local
+  tag `notebook-final` keep it. The agent moved `runnb.py`, `figures/nbenv.py` and
+  `figures/requirements.txt` with it, to `archive/runnb.py` and `archive/figures/`, since they
+  only serve the notebook and keep their relative paths there (I25 item 1). `.gitattributes` keeps
+  its two `.ipynb` lines: the answer did not approve that change, and they are harmless.
+- R26. **The tag `notebook-final` is local.** `CONTRIBUTING.md` now links `main.ipynb` at
+  `github.com/flor-g/pc_scalarResolution/blob/notebook-final/main.ipynb`, and `README.md` names
+  the tag. Both hold only once the tag is pushed, which waits for the author's word (§10.2 item 3).
+- R27. **What the supplement PDF does not show yet.** The eight diagnostic plots are not linked
+  from `docs/` (§5 rule 4; the link is a prose change, `draft3.md` §4 phase 6), so the PDF does not
+  show them. Two one-line displays run into the margin, `tc3_network.md` Eq. (11) (104 pt) and
+  `appd_exclusion.md`'s three listener equations (75 pt): the build sets each `$$…$$` as written.
+- R28. **Prose that still names the notebook, outside the paper.**
+  `thesis/contribution_statement.md` line 9 ("in the accompanying notebook, `main.ipynb`") is part
+  of the short version's build; `figures/figure_plan.md` is a plan of 1 December that describes the
+  notebook as it was. Neither is changed: the first is the paper's prose (listed in `draft3.md`),
+  the second a dated record.
+- R29. **`605f08a` holds more than its message says.** The four moved files were removed from the
+  index (`git rm --cached`) before the supplement was committed, and `git commit` takes the whole
+  index, so `605f08a` also removes `main.ipynb`, `runnb.py`, `figures/nbenv.py` and
+  `figures/requirements.txt` from the tree; its message names only the supplement. The content is
+  as intended and nothing is pushed. Rewriting the commit needs the author's approval (agent.md
+  §4.5); unless the author asks for it, this entry is the record. Lesson: check `git diff --cached
+  --stat` before every commit, not only the paths just added.
+
 #### P5 process (11 December 2026)
 
 1. **What a cache would save** (R21): each `learn_theta_u` call timed with its caller, and tc4,
@@ -1119,3 +1163,53 @@ Findings (from phase 5, 11 December 2026):
    differently (R23); Fig. 4 in 4,435 pixels by at most 7 of 255 (the fits at full precision,
    I24 item 4). Every PNG is pixel-identical to the new code's run of step 4. Every PDF changes
    (also its creation date). The `.gitignore` line `figures/out/cache/` removed (R24).
+
+#### P7 process (11 December 2026)
+
+1. **What still read the notebook.** `grep` over the tree: `runnb.py`, `figures/nbenv.py`, the
+   two one-off tools (`extract_notebook.py`, `move_cells.py`, which read it from git at a
+   revision), `data/xiang_2022/check_data.py`'s docstring, and the documents (`README.md`,
+   `figures/README.md`, `CONTRIBUTING.md`, `data/xiang_2022/README.md`,
+   `thesis/contribution_statement.md`, `figures/figure_plan.md`, the paper). The package, the
+   tests and the figures read nothing of it. The author was asked before anything moved (§10.4).
+2. **The supplement** (`605f08a`). `build_tex.py --doc supplement` concatenates the 14 files of
+   `docs/` in the notebook's order (the contents file is replaced by LaTeX's), without changing
+   their text: each file's headings are shifted so that its first is a section (outside code
+   blocks, where `#` is a comment), the anchors become pandoc identifiers on their headings or
+   empty spans elsewhere, links between the files become links within the PDF, and each file
+   starts a page. 90 pages, 6 s with tectonic. Every anchor of `docs/` is a `\label` in the
+   `.tex`; no glyph is missing; R27. `draft2.tex` and `short_version.tex` rebuilt by the edited
+   script differ from the committed ones in the date line only. `make supplement` added.
+3. **The checks** (`8ef9838`). `tests/test_citations.py` parses every *nbtc*/*nbax* citation (and
+   *TS*/*TS App.*, for after the rewrite) in `draft2.md` and `short_version.md`, with its sections,
+   ranges, parts, named subsections and equations, and requires each anchor in `docs/` and each
+   equation as a `\tag` in the unit's file. 184 citations, the same as `draft3.md` §1 item 1's
+   count (150 + 34); 317 anchors and 23 equations, all present. The parser counts every label it
+   meets, so a citation it cannot read fails the test. `tools/prose_numbers.py` (§5 rule 6): 980
+   decimals in `docs/` (section numbers, headings, links and DOIs excluded), 52 that no
+   `results/*.txt` prints as the same token. It fails nothing.
+4. **The move** (R25). `main.ipynb`, `runnb.py`, `figures/nbenv.py` and
+   `figures/requirements.txt`, each unchanged from `HEAD`, moved to `archive/` and removed from
+   the index (committed with `605f08a`, R29); `archive/README.md` describes them. Afterwards: `make test` 308 passed (the four new
+   citation tests included); `test_against_baseline` 25/25, with roundoff residuals 62, unstable 7,
+   masked 10, review 11, as in phase 6; `extract_notebook.py --check`: 34 files identical against
+   the notebook at `efbd587`, read from git.
+5. **The repository documents** (`draft3.md` §3). `README.md`: the supplement in the paper's
+   table; *The model* now the package and `docs/`, with the notebook's place (the tag, the
+   baseline, *nbtc*/*nbax* → `docs/`); install, `make build`/`results`/`test`/`figures`, the run
+   time (about 30 s, phase 6's measurement; phase 8 re-measures), `PCSR_DATA_ROOT`, `PCSR_PURE=1`,
+   the SDK remedy (R17); the PDF build with `--doc supplement`; the layout table.
+   `figures/README.md`: the items `draft3.md` lists for phases 6 and 7. `CONTRIBUTING.md`: the two
+   links to the tag (the author's choice; R26), wording unchanged. `data/xiang_2022/README.md` and
+   `check_data.py`'s docstring: Code Cell F is `src/pcsr/reports/appf_xiang.py`.
+6. **`agent/agent.md`** (§10.1; a high-risk change, checkpoint
+   `archive/backups/2026-12-11-agent-md-before-phase7/` with its sha256, since `agent/` is not
+   tracked). The intro (the package; the no-prose rule until the refactoring closes); §1's tree
+   (`docs/`, `src/pcsr/`, `csrc/`, `results/`, `tests/`, `figures/`, `tools/`, the `Makefile`,
+   this file; `runnb.py` gone) and the cell map, now a table of parts (former cell, `docs/` file,
+   code, what it holds); §2: couplings 6, 10, 11 for `docs/` and the package, 8 retired, and new
+   couplings 12 (the baseline), 13 (C core and `reference.py`), 14 (`numbers.json`), 15 (the
+   reports' arguments, which replace the notebook's loud dependencies); §3's authority and §3.3's
+   scope (with `tools/prose_numbers.py` as the C6 sweep); §4.1's high-risk list; §4.3's commit
+   rules; §4.6 (nbdime now for the archive); §5.1, execution with `make` and the baseline counts;
+   §5.5; §6's checklists. The notebook-era sections are kept, marked as history.

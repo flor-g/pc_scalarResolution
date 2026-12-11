@@ -157,3 +157,22 @@ value.
     `archive/old_figures/`). Against the PDFs built before then, Figs. 2, 3, 3s, 6, 7 and 8 are
     1–15 px wider, Figs. 1 and 9 set their text slightly differently, and Fig. 4's curves move
     by at most 0.4% of a value; check the figures' placement in the next PDF build.
+- Phase 7 (11 December 2026; the supplement, the checks, the notebook moved to `archive/`,
+  refactoring.md P7 process): nothing in the paper's numbers. For the final pass:
+  - §1 items 1 and 2 stand: the 184 citations and the four footnotes still name the notebook,
+    which is no longer in the tree (it is at the tag `notebook-final`, R26). `tests/test_citations.py`
+    reads *nbtc*/*nbax* and *TS*/*TS App.* alike, so it checks the citations before and after the
+    rewrite; run it after the pass.
+  - `thesis/contribution_statement.md` line 9 ("in the accompanying notebook, `main.ipynb`"),
+    which the short version's build appends (R28).
+  - `docs/README.md`: the note that the paper cites these sections as *nbtc*/*nbax* (§5.1), and its
+    11 "code cell" references (§2 item 2).
+  - The supplement PDF (`make supplement`) shows what `docs/` holds: link the eight diagnostic
+    plots (phase 6 above) and they appear in it; break `tc3_network.md` Eq. (11) and
+    `appd_exclusion.md`'s three listener equations (the display after "write the literal
+    listener, the speaker and the pragmatic listener") over lines, since both run into the margin
+    (R27).
+  - `python tools/prose_numbers.py` lists 52 decimals in `docs/` that no result prints as written;
+    most are rounded or derived quotations. Read the list in the pass.
+  - §3 items 1–3 were done in phase 7 (README, `figures/README.md`, the two links of
+    `CONTRIBUTING.md`); read them once more in the final pass.
