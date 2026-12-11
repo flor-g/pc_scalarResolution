@@ -343,6 +343,18 @@ Each phase ends with every check so far passing. Commit each phase separately.
 
 1. **The citation labels** (§5.1): rename *nbtc*/*nbax* to *TS* in the repository's copies of the paper,
    or keep them.
+   *Decided by the author, 11 December 2026: every unit of the supplement is cited as TS with one
+   number, in sequence, in hexadecimal, the appendices continuing after the text cells (the
+   author's answer: "use hex numbering continue the sequence: 8, 9, A, B, C, D"):*
+
+   | Old | Text cell 1 | 2 | 3 | 4 | 4b | 5 | 6 | App. A | B | C | D | F | G |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | New | TS1 | TS2 | TS3 | TS4 | TS5 | TS6 | TS7 | TS8 | TS9 | TSA | TSB | TSC | TSD |
+
+   *Done in the prose pass (held), with `tests/test_citations.py` taught the new form. Open for the
+   pass: the appendices' equation numbers, (A1)–(G3) at present. Hazard: TSA–TSD are not
+   Appendices A–D (TSA is the old Appendix C), so every old citation is rewritten in one mechanical
+   step from this table, and the test then refuses any old form.*
 2. **Replacing PyTorch with NumPy** can change digits beyond about the 10th significant one in some
    printed values. The proposal accepts that, with each change listed for review, and requires step
    counts to stay identical.

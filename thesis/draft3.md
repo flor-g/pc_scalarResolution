@@ -14,7 +14,15 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
 1. **Citations of the notebook** (refactoring.md §5.1, §9 item 1). *nbtc N §k* and *nbax X §k*:
    150 citations on 99 lines of `draft2.md`, and 34 on 29 lines of `short_version.md`. The plan
    proposes *TS N §k* and *TS App. X §k* (technical supplement), with the same numbers. The section
-   numbers do not change, since `docs/` keeps every anchor. Awaits the author's decision.
+   numbers do not change, since `docs/` keeps every anchor. *Decided by the author, 11 December
+   2026 (refactoring.md §9 item 1): one TS number per unit, in hexadecimal sequence. Text cells
+   1, 2, 3, 4, 4b, 5, 6 become TS1–TS7 (4b is TS5, 5 is TS6, 6 is TS7); Appendices A, B, C, D, F,
+   G become TS8, TS9, TSA, TSB, TSC, TSD. Citations at present, by unit: *nbtc* 2: 4, 3: 54, 4: 11,
+   4b: 9, 5: 1, 6: 8; *nbax* A: 19, B: 14, C: 12, D: 10, F: 38, G: 4. TSA–TSD are not the old
+   Appendices A–D, so the rewrite is one mechanical step from the table, and `test_citations.py`
+   then refuses the old forms. The units' own headings in `docs/` and the supplement's build
+   (`build_tex.py`) carry the new numbers too. Still to settle: the appendices' equation numbers
+   (A1)–(G3), cited in the paper eight times ("Eq. A2", "Eqs. B1" and the like).*
 2. **Footnotes that name the notebook** (§9 item 6, R3): `[^repo]` and `[^terms]` in both files
    (`draft2.md` lines 19 and 21; `short_version.md` lines 331 and 333). They say "the Python
    implementation in `main.ipynb`" and "The notebook `main.ipynb` … is available at".
