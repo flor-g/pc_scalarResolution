@@ -171,6 +171,10 @@ def prepare_supplement(paths):
     md = re.sub(r"\]\(([a-z0-9_]+)\.md#([^)\s]+)\)", r"](#\2)", md)
     md = re.sub(r"\]\(([a-z0-9_]+)\.md\)", lambda m: f"](#{first.get(m.group(1), m.group(1))})", md)
     md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
+    # links to the repository's files work on GitHub, not in a PDF: their text only; and a file path in
+    # code, which \texttt cannot break, as \path (xurl breaks it anywhere)
+    md = re.sub(r"\[`([^`]+)`\]\(\.\./[^)\s]+\)", r"`\1`", md)
+    md = re.sub(r"`((?:src|results|csrc|figures|tests|tools)/[^`\s]*)`", r"\\path{\1}", md)
     # the diagnostic plots, <img> in docs/ so that GitHub shows them, as figures (paths from docs/ to here)
     md = re.sub(r'<img src="\.\./(figures/diagnostics/[^"]+)"[^>]*>',
                 lambda m: ("```{=latex}\n\\begin{center}\\includegraphics[width=\\linewidth]{../../"
@@ -308,7 +312,8 @@ def main(argv=None):
     with open(f"_{out}.pandoc.md", "w", encoding="utf-8") as handle:
         handle.write(md)
     with open("_preamble.tex", "w", encoding="utf-8") as handle:
-        handle.write(PREAMBLE + (FLOAT_BARRIERS if doc.get("float_barriers") else ""))
+        handle.write(PREAMBLE + (FLOAT_BARRIERS if doc.get("float_barriers") else "")
+                     + ("\\usepackage{xurl}\n" if "sources" in doc else ""))
     subprocess.run([
         "pandoc", f"_{out}.pandoc.md",
         "-f", "markdown+tex_math_single_backslash+raw_attribute+raw_tex+autolink_bare_uris-implicit_figures",

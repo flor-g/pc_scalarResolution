@@ -242,9 +242,11 @@ The accompanying paper (§1.5) compares the context set of the grammatical accou
 
 **RSA keeps the kernel; exhaustification enlarges it.** The accompanying paper (§1.5) states both results, and this paragraph derives them. Let $W$ be finite, let $P$ be the world state prior, and for an utterance $u$ with truth set $[\![u]\!]\subseteq W$ write the literal listener, the speaker and the pragmatic listener of the RSA framework (Goodman & Frank, 2016, pp. 819–820; Box 1, p. 822; the accompanying paper, §1.2) as
 
-$$L_0(w\mid u)=\frac{\mathbf 1_{[\![u]\!]}(w)\,P(w)}{P([\![u]\!])},\qquad
-S_1(u\mid w)=\frac{\exp\{\alpha_{\mathrm{rsa}}[\log L_0(w\mid u)-C(u)]\}}{\sum_{u'}\exp\{\alpha_{\mathrm{rsa}}[\log L_0(w\mid u')-C(u')]\}},\qquad
-L_1(w\mid u)=\frac{S_1(u\mid w)\,P(w)}{\sum_{w'}S_1(u\mid w')\,P(w')}.$$
+$$\begin{aligned}
+L_0(w\mid u)&=\frac{\mathbf 1_{[\![u]\!]}(w)\,P(w)}{P([\![u]\!])},\\
+S_1(u\mid w)&=\frac{\exp\{\alpha_{\mathrm{rsa}}[\log L_0(w\mid u)-C(u)]\}}{\sum_{u'}\exp\{\alpha_{\mathrm{rsa}}[\log L_0(w\mid u')-C(u')]\}},\\
+L_1(w\mid u)&=\frac{S_1(u\mid w)\,P(w)}{\sum_{w'}S_1(u\mid w')\,P(w')}.
+\end{aligned}$$
 
 The candidate utterances $u'$ are finitely many, with finite costs $C(u')$; the speaker optimality satisfies $0<\alpha_{\mathrm{rsa}}<\infty$; and $P([\![u]\!])>0$. Assume that $L_0(\cdot\mid u')$ is defined for every candidate, and that at every world of $\operatorname{supp}P$ some candidate is true, so that the speaker's normalizer is finite and positive there. Read $\exp\{\alpha_{\mathrm{rsa}}\log 0\}$ as $0$, the limit of the exponential as its argument falls without bound.
 

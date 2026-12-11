@@ -294,9 +294,11 @@ $$\hat\varphi_y=g_y(\varphi_L),\qquad
    With every $\sigma=1$ the error units and the raw residuals coincide at equilibrium,
    so write
 
-   $$\varepsilon_L=\sigma_L^{-1}(\varphi_L-g_L(\varphi_S))=1(\varphi_L-\ell_0+\varphi_S)=r_L,\qquad
-   \varepsilon_S=\sigma_S^{-1}(\varphi_S-g_S(\varphi_u))=1(\varphi_S-\theta_u\varphi_u b)=r_S,\qquad
-   \varepsilon_u=\sigma_u^{-1}(\varphi_u-\mu_u)=r_u.
+   $$\begin{aligned}
+   \varepsilon_L&=\sigma_L^{-1}(\varphi_L-g_L(\varphi_S))=1(\varphi_L-\ell_0+\varphi_S)=r_L,\\
+   \varepsilon_S&=\sigma_S^{-1}(\varphi_S-g_S(\varphi_u))=1(\varphi_S-\theta_u\varphi_u b)=r_S,\\
+   \varepsilon_u&=\sigma_u^{-1}(\varphi_u-\mu_u)=r_u.
+   \end{aligned}
 \tag{11}$$
 
 5. **Read-out.** \
