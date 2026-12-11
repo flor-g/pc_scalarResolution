@@ -459,7 +459,24 @@ Findings (from phase 0, 10 December 2026):
   decides whether roundoff residuals get their own rule, for example "both below 1e-10, or both
   below the same stated bound": this belongs with §9 item 2. *10 December 2026: the author confirmed
   I16, whose choice (iii) keeps such a change a failure. Until the author sets a separate rule, each
-  `[roundoff]` failure in phase 2 is reported to the author under §10.4.* Count by file: tc4b 31,
+  `[roundoff]` failure in phase 2 is reported to the author under §10.4.*
+  *Analysis, 10 December 2026, at the author's request. The 109 numbers are of four kinds:*
+  - *80 roundoff residuals: numbers that measure a quantity which is exactly zero in exact
+    arithmetic (two computations of one quantity, the defect of an identity, a derivative at a
+    stationary point). Examples: "Eq. (23) holds to 1.8e-15", "B^T W B = I to 2.2e-16",
+    appg's 45 spectrum gaps, "|dF~/dtheta_u| = 5.5e-16";*
+  - *18 tiny model quantities, which are not residuals: the leak masses of tc4b (1.7e-177 …
+    2.65e-139, 16 numbers), tc4's leak at Λ = 64 (5.03e-20), and appa's last row (−3.855e-11).
+    They are computed to full relative precision, so a change in them would mean something;*
+  - *3 measurements of the roundoff floor (tc4b, "4.547e-13" per unit of λ_max(H)), together with
+    the floors themselves (1.348e-09, 1.234e-09, 5.483e-10), which are above 1e-10 and so outside
+    the 109. They depend on the arithmetic, and `DERIVATIVE_TOLERANCE_PER_RATE`'s margin
+    (12.1 floors) is read from them;*
+  - *8 constants and stated bounds that cannot change (5.500e-12 three times, "better than
+    1e-13" three times, "1e-74", "< 1e-12").*
+  *`docs/` quotes 37 numbers between 10^-12 and 10^-18 (as $3.6\times10^{-15}$ and the like), and
+  neither `draft2.md` nor `short_version.md` quotes any. The suggestion to the author is in the reply
+  of 10 December 2026, and nothing has been applied.* Count by file: tc4b 31,
   appg 21, tc5 17, appd 14, appc 10, appf 6, tc4 5, appa 2, appb 2, tc6 1.
 - R6. **The 96 links of the table of contents now cross files.** All 96 are in `docs/README.md`
   (the ToC cell). They have the form `](#tc3-7)`; each id exists, but in another file, so on GitHub
