@@ -40,6 +40,7 @@ import math
 import os
 import numpy as np
 from pcsr.core import nearest_unimodal
+from pcsr.numbers import record
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.reports.tc4_evaluation import HALF_WIDTHS
 from pcsr.reports.appa_threshold import NODE_SPACING
@@ -560,7 +561,9 @@ def prior_variation_report(fit):
                 line += f"   {'':<10}" if prior == "elicited" else f"   {'':<9}"
                 for level in ("q_lit", "tempered", "model"):
                     width = 10 if level == "tempered" else (7 if level == "q_lit" else 8)
-                    line += f"{class_r_squared(cls, n, lam, level, img, prior)[0]:>{width}.3f}"
+                    value = class_r_squared(cls, n, lam, level, img, prior)[0]
+                    record("F.14", "a", cls, img or "both", prior, level, value=value)
+                    line += f"{value:>{width}.3f}"
             print(line)
     print()
     print("  (b) The fit located again under the uniform base world prior, by F.2's plane and F.3's search.")
@@ -575,6 +578,8 @@ def prior_variation_report(fit):
                     if v > best[0]:
                         best = (v, n, lam)
             f = locate_fit(cls, level, best[1], best[2], prior="uniform")
+            record("F.14", "b", cls, level, value={k: f[k] for k in (
+                "r2", "n", "lam", "n_band", "lam_band", "n_reading", "lam_reading")})
             print(f"      {cls:<14}{level:<9}{f['n']:>5}{f['lam']:>10.2f}{f['r2']:>8.3f}   "
                   f"{f['n_band'][0]:>5} to {f['n_band'][1]:<4}{f['lam_band'][0]:>9.2f} to "
                   f"{f['lam_band'][1]:<8.2f}   {f['n_reading']};  {f['lam_reading']}")
@@ -591,6 +596,9 @@ def prior_variation_report(fit):
             d = sum(mean_position(xiang_items[k]["data"]) for k in keys) / len(keys)
             ql = sum(mean_position(profile_of(k, n, lam, "q_lit", "uniform")) for k in keys) / len(keys)
             m = sum(mean_position(profile_of(k, n, lam, "model", "uniform")) for k in keys) / len(keys)
+            record("F.14", "c", cls, img, value={"q_lit": ql, "model": m, "data": d,
+                                                 "q_lit - p_0": ql - p, "model - p_0": m - p,
+                                                 "data - p_0": d - p})
             print(f"      {cls:<14}{img:<10}{ql:>8.2f}{m:>8.2f}{d:>8.2f}"
                   f"{ql - p:>+13.2f}{m - p:>+13.2f}{d - p:>+12.2f}")
     print("      the same, for the literal listener at every n of the ladder, each class at its located Lambda:")
@@ -741,6 +749,9 @@ def individual_responses_report():
         theirs = sum(s in top for s, _ in min5)
         rel = {flag: [c == 5 for key, v in cuts.items() if key[3] == "relative" and key[2] == img
                       for s, c in v if c is not None and (s in top) == flag] for flag in (True, False)}
+        record("F.15", "c", img, value={"participants": len(mine), "of": len(everyone),
+                                        "always": always, "their cuts at 5": theirs,
+                                        "cuts at 5": len(min5)})
         print(f"      {img:<9}{len(mine):>3} of {len(everyone)} participants ({always} at k = 5 on every"
               f" minimum item); their share of the minimum class's cuts at 5: {theirs} / {len(min5)}"
               f" = {theirs / len(min5):.2f}")
@@ -947,6 +958,7 @@ def appendix_f_report():
                     line += f"{v:>8.3f}"
                 print(line)
             plane_best[(cls, level)] = best
+            record("F.2", cls, level, "best", value={"r2": best[0], "n": best[1], "lam": best[2]})
             print(f"    best cell: n = {best[1]}, Lambda = {int(best[2])}, R^2 = {best[0]:.3f}")
 
     print()
@@ -964,6 +976,9 @@ def appendix_f_report():
             _, nb_, lb_ = plane_best[(cls, level)]
             f = locate_fit(cls, level, nb_, lb_)
             fits[(cls, level)] = f
+            record("F.3", cls, level, value={k: f[k] for k in (
+                "r2", "n", "lam", "n_band", "lam_band", "n_bracket", "lam_bracket",
+                "n_reading", "lam_reading")})
             print(f"  {cls:<14}{level:<9}{f['n']:>5}{f['lam']:>10.2f}{f['r2']:>8.3f}   "
                   f"{f['n_band'][0]:>5} to {f['n_band'][1]:<4}{f['lam_band'][0]:>9.2f} to "
                   f"{f['lam_band'][1]:<8.2f}   {f['n_bracket'][0]}-{f['n_bracket'][1]}, "
@@ -998,8 +1013,10 @@ def appendix_f_report():
                     for i in range(5):
                         rows[level][i] += p[i] / len(keys)
             print(f"\n  {cls:<13}{img:<10}({len(keys)} items, n = {n}, Lambda = {lam:.2f})")
+            record("F.4", cls, img, "items", value=len(keys))
             for level in ("p_0", "q_lit", "tempered", "model", "data"):
                 v = rows[level]
+                record("F.4", cls, img, level, value={"profile": v, "mean": mean_position(v)})
                 print(f"    {level:<9}" + "".join(f"{x:>7.3f}" for x in v)
                       + f"   global maximum at {1 + max(range(5), key=lambda i: v[i])}"
                       + f"   mean position {mean_position(v):.2f}")
@@ -1022,11 +1039,13 @@ def appendix_f_report():
             pooled[level][0].extend(p)
             pooled[level][1].extend(o)
         n_rows = sum(sum(xiang_items[k]["observed"]) for k in by_class(cls))
+        record("F.5", cls, value={"items": len(by_class(cls)), "rows": n_rows, **scores})
         print(f"  {cls:<14}{len(by_class(cls)):>7}{n_rows:>7}{n:>5}{lam:>9.2f}"
               f"{scores['model']:>9.3f}{scores['tempered']:>10.3f}{scores['q_lit']:>9.3f}"
               f"{scores['tempered'] - scores['q_lit']:>+11.3f}"
               f"{scores['model'] - scores['tempered']:>+9.3f}")
     _pooled = {level: r_squared(*pooled[level]) for level in pooled}
+    record("F.5", "both classes", value=_pooled)
     print(f"  {'both classes':<14}{len(SCORED):>7}{len(pooled['model'][0]):>7}{'(each)':>14}"
           f"{_pooled['model']:>9.3f}{_pooled['tempered']:>10.3f}{_pooled['q_lit']:>9.3f}"
           f"{_pooled['tempered'] - _pooled['q_lit']:>+11.3f}"
@@ -1048,6 +1067,7 @@ def appendix_f_report():
                     xiang_items[k]["prior"] if source == "p_0" else
                     xiang_items[k]["data"] if source == "data" else
                     profile_of(k, n, lam, source)) for k in keys) / len(keys)
+            record("F.6", cls, source, value=means)
             print(f"  {cls:<14}{source:<8}{means['shape']:>12.2f}{means['artifact']:>12.2f}"
                   f"{means['shape'] - means['artifact']:>+12.2f}")
 
@@ -1069,6 +1089,8 @@ def appendix_f_report():
                     xiang_items[k]["prior"] if source == "p_0" else
                     xiang_items[k]["data"] if source == "data" else
                     profile_of(k, n, lam, source)) for k in keys) / len(keys)
+            record("F.7", source, img, value={**means,
+                                              "max - min": means["absolute_max"] - means["absolute_min"]})
             line += (f"{means['absolute_max']:>12.2f}{means['absolute_min']:>12.2f}"
                      f"{means['absolute_max'] - means['absolute_min']:>+12.2f}")
         print(line)
@@ -1088,6 +1110,9 @@ def appendix_f_report():
             d = sum(mean_position(xiang_items[k]["data"]) for k in keys) / len(keys)
             ql = sum(mean_position(profile_of(k, n, lam, "q_lit")) for k in keys) / len(keys)
             m = sum(mean_position(profile_of(k, n, lam, "model")) for k in keys) / len(keys)
+            record("F.8", cls, img, value={"p_0": p, "q_lit": ql, "model": m, "data": d,
+                                           "q_lit - p_0": ql - p, "model - p_0": m - p,
+                                           "data - p_0": d - p})
             print(f"    {cls:<14}{img:<10}{p:>8.2f}{ql:>8.2f}{m:>8.2f}{d:>8.2f}"
                   f"{ql - p:>+13.2f}{m - p:>+13.2f}{d - p:>+12.2f}")
     print("  the same, for the literal listener at every n of the ladder, each class at its located Lambda:")
@@ -1097,9 +1122,10 @@ def appendix_f_report():
         for img in ("shape", "artifact"):
             keys = by_class(cls, img)
             p = sum(mean_position(xiang_items[k]["prior"]) for k in keys) / len(keys)
-            print(f"    {cls:<14}{img:<10}" + "".join(
-                f"{sum(mean_position(profile_of(k, n, lam, 'q_lit')) for k in keys) / len(keys) - p:>+9.2f}"
-                for n in N_LADDER_F))
+            moves = [sum(mean_position(profile_of(k, n, lam, 'q_lit')) for k in keys) / len(keys) - p
+                     for n in N_LADDER_F]
+            record("F.8", "q_lit - p_0 by n", cls, img, value=dict(zip(map(str, N_LADDER_F), moves)))
+            print(f"    {cls:<14}{img:<10}" + "".join(f"{move:>+9.2f}" for move in moves))
 
     print()
     print("=" * 100)
@@ -1165,6 +1191,9 @@ def appendix_f_report():
             order = sorted(thetas)
             mid = (order[len(order) // 2] if len(order) % 2
                    else 0.5 * (order[len(order) // 2 - 1] + order[len(order) // 2]))
+            record("F.10", "b", cls, img, value={"neg": sum(1 for t in thetas if t < 0),
+                                                 "pos": sum(1 for t in thetas if t > 0),
+                                                 "median": mid})
             print(f"    {cls:<14}{img:<10}{sum(1 for t in thetas if t < 0):>5}"
                   f"{sum(1 for t in thetas if t > 0):>5}{mid:>12.1f}"
                   f"{max(abs(t) for t in thetas):>16.1f}{min(couplings_seen):>18.4f}")
@@ -1190,6 +1219,8 @@ def appendix_f_report():
                         ps.append(float(qs[masks[i]].sum()))
                         pl.append(float(ql[masks[i]].sum()))
                         obs.append(item["data"][i])
+            record("F.10", "c", cls, img, value={"r2 settled": r_squared(ps, obs),
+                                            "r2 at Eq24": r_squared(pl, obs)})
             print(f"    {cls:<14}{img:<10}{gap:>22.1e}{r_squared(ps, obs):>13.3f}"
                   f"{r_squared(pl, obs):>13.3f}")
     print()
@@ -1206,6 +1237,8 @@ def appendix_f_report():
             t = sum(mean_position(profile_of(k, n, lam, "tempered")) for k in keys) / len(keys)
             m = sum(mean_position(profile_of(k, n, lam, "model")) for k in keys) / len(keys)
             d = sum(mean_position(xiang_items[k]["data"]) for k in keys) / len(keys)
+            record("F.10", "d", cls, img, value={"tempered - q_lit": t - q, "model - tempered": m - t,
+                                            "data - tempered": d - t, "model - data": m - d})
             print(f"    {cls:<14}{img:<10}{t - q:>+18.2f}{m - t:>+18.2f}{d - t:>+17.2f}"
                   f"{m - d:>+14.2f}")
 
@@ -1243,7 +1276,9 @@ def appendix_f_report():
                     if item["observed"][i]:
                         predicted.append(profile[i])
                         observed.append(item["data"][i])
-            line += f"{r_squared(predicted, observed):>16.3f}"
+            value = r_squared(predicted, observed)
+            record("F.11", cls, f"{half_width:g}", value=value)
+            line += f"{value:>16.3f}"
         print(line)
     print("     The Z = 6.0 row is F.5's model column, recomputed here as this block's check.")
 

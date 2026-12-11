@@ -131,3 +131,10 @@ value.
   and the other reports change only in their wall-clock lines. `appf_xiang.md` line 379's
   description of the test (2,000 draws) stays true; the draws are still Python's `random`, with
   the seed the report prints (500).
+- Phase 5 (11 December 2026; `numbers.json` and `test_paper_numbers`, refactoring.md P5 process):
+  none. Every report's text is identical to phase 4's except the wall-clock lines. For the final
+  pass: `tests/test_paper_numbers.py` reads 247 quotations from `draft2.md` and
+  `short_version.md` as they stand and checks each against `results/numbers.json`. After the
+  prose is redone, run it: a changed number fails, and a rewritten sentence fails as "not
+  found", which means its entry is moved to the new wording. Quotations it does not cover yet
+  are listed in refactoring.md R22.

@@ -1,6 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0, 1, 2, 3 and 4 done (10–11 December 2026). The plan was written 10 December
+Status: phases 0, 1, 2, 3 and 4 done, and phase 5 except its cache (10–11 December 2026; the
+cache is not built, decision I23, pending). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -113,7 +114,9 @@ model's specification and are easier to read in Python.
   being hard-coded.
 - **Slow results are cached on disk.** The learned θ_u for each configuration and the Λ×α grids go in
   `results/cache/`, which is git-ignored and keyed by a hash of the configuration. Editing
-  Appendix F's text then never re-runs the strong-Λ learning.
+  Appendix F's text then never re-runs the strong-Λ learning. *Measured in phase 5, 11 December
+  2026: after phases 3 and 4 a cache could save about 1.3 s of a 31.5 s run, and the rest of the
+  strong-Λ time is runs the report times on purpose; no cache is built (R21, decision I23).*
 - **Data paths are resolved from the package**, so nothing has to be run from the repository root.
   `--data-root` still overrides them.
 - **One command runs everything**: `python -m pcsr run [all | tc4 | appf …] [--plots] [--refresh]`.
@@ -444,6 +447,7 @@ Instructions (the author, verbatim):
   already installed)
 - 11 December 2026: "use Python random; now start phase 4"
 - 11 December 2026: "I22 confirmed"
+- 11 December 2026: "start phase 5"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -491,7 +495,15 @@ profile and the baseline describe the same notebook.
   31.5 s. This record and
   the code are in one commit. I22 confirmed by the author, 11 December 2026. Process
   below.
-- [ ] P5 cache, `numbers.json`, `test_paper_numbers`
+- [x] P5 (11 December 2026), except the cache: `pcsr.numbers` and `results/numbers.json`, which
+  holds the values of the five reports the paper quotes from; `tests/test_paper_numbers.py`, 247
+  quotations (50 in `short_version.md`, every number there that a report computes; 197 in
+  `draft2.md`) and one slow test. No cache (R21, decision I23, pending). Acceptance: every
+  report's text is identical to phase 4's except the wall-clock lines; `make test` passes,
+  292/292, the slow test included; `test_against_baseline` passes with the same counts as in
+  phase 4; `numbers.json` is byte-identical under `PCSR_PURE=1`. The plan's "a second `run all`
+  uses the cache" does not apply under I23. Coverage still to do in `draft2.md`: R22. Process
+  below.
 - [ ] P6 figures
 - [ ] P7 supplement, citations, deletion, README, `agent/agent.md`
 - [ ] P8 runtime measured; timing passages
@@ -966,3 +978,59 @@ Findings (from phase 4, 11 December 2026):
      `test_hessian` 2, `test_unimodal` 5, `test_appf_fits` 6); `tools/extract_notebook.py
      --check` identical.
    - No report that draws a plot changed in this phase.
+
+Findings (from phase 5, 11 December 2026):
+
+- R21. **A cache has little left to save.** Timed at phase 4's head, each call by its caller:
+  `learn_theta_u` runs five times in `run all`. The two calls in tc4 (`check_specification`,
+  `theta_u_learning_probe`) take 0.15 s and 0.14 s. The three in tc4b (1.58 s, 1.46 s, 2.79 s)
+  are inside `realizability_report`'s end-to-end runs, which time the learning and the settling
+  and print both on `cost:` lines; served from a cache, those lines would report the time of a
+  file read. Code cell 4's Λ×α grids take about 1 s (tc6 in full: 1 s). The plan's cache was
+  for the 14 minutes the strong-Λ learning took in the notebook; phase 3 removed them. So
+  phase 5 builds no cache (decision I23).
+- R22. **What `test_paper_numbers` does not cover yet.** Found by listing every line of the two
+  files that holds a decimal number outside a section, equation or page reference, and reading
+  it. `short_version.md`: nothing; its configuration values ($n=10$, $Z=6$, $\Lambda=512$) are
+  inputs, not results. `draft2.md`, by line at `95f4d87`: 409 ("approximately 2.7 times" the
+  override estimate); 411 (Degen et al.'s counts: F.16, which needs a connection, §9 item 7);
+  459 (the node-count ladder, $K=81$, $K=61$); 508 (the Λ×α plane's counts, tc6, and their
+  half-width ladder, appa); 549 (the reversal from three to six atoms); 612 and 957 (the
+  plateau's 0.992 at every ladder point with $\Lambda\ge16$); 675 ("no condition's $R^2$ by more
+  than 0.001"); 683, 685 (all but the participant counts), 687, 693, 703, 705 and 961's
+  +0.28 / +0.78 (Appendix F's F.12, F.13 and F.15); 963 (0.005, the search's resolution, a
+  setting). Lines that quote only whole numbers were not listed this way, so counts quoted in
+  words or digits elsewhere in `draft2.md` may be missing as well.
+
+#### P5 process (11 December 2026)
+
+1. **What a cache would save** (R21): each `learn_theta_u` call timed with its caller, and tc4,
+   tc4b and tc6 profiled together. Settling is 16.3 s of their 19.9 s, almost all of it in
+   runs whose times the reports print. No cache (I23).
+2. **`numbers.json`.** `pcsr.numbers.record(path..., value=...)` beside each printed value that
+   the paper quotes or a table around it holds; `collect()` gathers one report's records, and
+   the runner writes each report's entry, keeping the entries of reports not run. Recorded:
+   tc4 and tc4b's base world prior sweep and realizability rows, the step count at θ_u\*;
+   Appendix A's least-n table; Appendix C's directions of mode movement over the plane;
+   Appendix F's F.2–F.8, F.10, F.11, F.14 and F.15 (c). Values at full precision; no wall
+   clock, so the file changes only when a result does. `numbers.json` holds 5 reports.
+3. **`test_paper_numbers`** (I23 item 3): each entry finds its line by an anchor, reads the
+   number at a template or a table column, and compares it with the recorded value as the paper
+   formats it (signs, per cent, words up to ten, $m\times10^e$, lower bounds). The first run
+   failed 5 entries, all the test's own: a template that matched an earlier number on its line,
+   and two table rows whose labels also stand in another table's header row. Both fixed; then the ladder
+   ranges of §4.2.3 and the least-n range of §6 were added.
+4. **The test fails when it should.** On copies, with the paper and the code left alone: a
+   result moved by 0.001 fails the three quotations of it; Λ moved from 21.55 to 21.56 fails
+   both; a table cell, an R² and a count changed in the paper fail one entry each; a sentence
+   rewritten around its number fails as "not found".
+5. **The slow test** recomputes the five reports' numbers in memory and requires
+   `numbers.json` exactly: passes, 23 s. The same five reports run with `PCSR_PURE=1` (5 min
+   36 s) write a byte-identical `numbers.json`.
+6. **Acceptance run** (`make results`, then `make test`): the same per-report times as in
+   phase 4 (tc4 3 s, tc4b 14 s, appf 4 s, appg 4 s, the rest 0–2 s); every report's text
+   identical to phase 4's except the wall-clock lines; `make test` 292 passed in 36 s
+   (`test_paper_numbers` 248, of them 1 slow); under the rules of `test_against_baseline`:
+   roundoff residuals changed 62, unstable values 7, wall-clock lines masked 10, values for
+   review 11, as in phase 4; `tools/extract_notebook.py --check` identical. `pyproject.toml`
+   registers the `slow` marker.

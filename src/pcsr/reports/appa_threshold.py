@@ -12,6 +12,7 @@ Run: python -m pcsr run appa
 import math
 import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
+from pcsr.numbers import record
 from pcsr.priors import BASE_WORLD_PRIORS, beta_world_prior
 from pcsr.reports.tc4_evaluation import HALF_WIDTHS
 from pcsr.reports.tc4b_strong_lambda import STRONG_LAMBDA, delta_like_row
@@ -716,12 +717,16 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
     unmet_again = 0
     for strength, Z in settings:
         cells = []
-        for prior in priors.values():
+        for name, prior in priors.items():
             atoms, held, again = least(strength, Z, prior)
             unmet_again += again
+            record("least n", f"Lambda {strength:g}, Z {Z:g}", name,
+                   value={"n": atoms, "entries hold": held})
             cells.append(f"{'none' if atoms is None else atoms}{'' if held else '*'}")
         print(f"    {strength:>6g}{Z:>6.1f}{int(round(2 * Z / spacing)) + 1:>5}"
               + "".join(f"{cell:>13}" for cell in cells))
+    record("least n", "top", value=top)
+    record("least n", "unmet again", value=unmet_again)
     print(f"  entries at which the criterion, once met, is unmet at a larger n up to {top}: "
           f"{unmet_again} of {len(settings) * len(priors)}")
     print()
@@ -748,6 +753,8 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
         settled = p.closed_form_fixed_point("some")[0]
         upper = (p.zeta > p.theta_L).astype(p.dtype)
         mass = float((p.weights * p.read_out(settled) * upper).sum())
+        record("least n", "gaussian by n", str(atoms), value={
+            "mode s": to_s(float(p.zeta[int(np.argmax(settled))])), "P(all | some)": mass})
         print(f"    {atoms:>4}{p.theta_L:>9.4f}{to_s(float(p.zeta[int(np.argmax(settled))])):>10.4f}"
               f"{to_s(p.theta_L):>15.4f}{mass:>15.4f}{float(p.theta_u):>11.1f}")
     print()

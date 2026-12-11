@@ -20,6 +20,7 @@ import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.priors import BASE_WORLD_PRIORS
 from pcsr.network import DERIVATIVE_TOLERANCE_PER_RATE, LexicalPredictiveCodingNetwork
+from pcsr.numbers import record
 
 # The half-widths Z that every ladder in Z runs: each whole number from 5 to 10. Part A's
 # check, Appendix A and Appendix F all read this list.
@@ -1014,6 +1015,17 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
             }
 
     if verbose:
+        for name, entry in rows.items():
+            for key in ("lexical_strength", "theta_u", "prior_expected_s", "prior_upper_mass"):
+                record("prior sweep", name, key, value=entry[key])
+            for y in UTTERANCES:
+                row = entry["utterances"][y]
+                tempering = row["tempered_upper"] - row["baseline_upper"]
+                for key in ("expected_s", "baseline_upper", "tempered_upper", "full_upper",
+                            "shift", "leak"):
+                    record("prior sweep", name, y, key, value=row[key])
+                record("prior sweep", name, y, "tempering", value=tempering)
+                record("prior sweep", name, y, "utility", value=row["shift"] - tempering)
         print("BASE WORLD PRIOR SWEEP")
         print()
         print(f"  {'p_0':<13}{'description':<43}{'Lambda':>8}{'theta_u*':>12}"
@@ -1339,6 +1351,20 @@ def realizability_report(net, priors=None, *, tau_theta=20.0, verbose=True):
     if not verbose:
         return rows
 
+    for name, row in rows.items():
+        for key in ("theta_star", "star_rate", "halt"):
+            record("realizability", name, key, value=row[key])
+        if row["threshold"] is not None:
+            record("realizability", name, "mass conjunction", value=row["threshold"])
+            if row["arrival"] is not None:
+                record("realizability", name, "mass conjunction", "updates",
+                       value=row["arrival"]["updates"])
+        for which, entry in row["mode"].items():
+            if entry["threshold"] is not None:
+                record("realizability", name, which, value=entry["threshold"])
+                if entry["arrival"] is not None:
+                    record("realizability", name, which, "updates",
+                           value=entry["arrival"]["updates"])
     tolerance = demonstration_tolerance(net)
     print("REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS")
     print()
@@ -1479,6 +1505,8 @@ def realizability_report(net, priors=None, *, tau_theta=20.0, verbose=True):
         steps_per_rate = settled["steps"] / halt["rate"]
         star_steps = steps_per_rate * row["star_rate"]
         star_seconds = star_steps * per_step
+        record("realizability", name, "run", "steps", value=settled["steps"])
+        record("realizability", name, "run", "steps at theta_star", value=star_steps)
         print(f"    cost: {settled['steps']} Euler steps, {settling_seconds:.2f} s "
               f"({1e6 * per_step:.0f} us/step) on the machine that ran this, the {len(trace)} "
               f"update(s) of Eq. (20) a further {learning_seconds:.2f} s")

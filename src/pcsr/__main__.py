@@ -1,8 +1,10 @@
 """python -m pcsr run [all | REPORT ...] [--plots]
 
 Runs the reports in the notebook's order, on one network built once (`default_network`). Each
-report's printed text goes to the terminal and to results/<name>.txt. With --plots, the figures a
-report draws are saved to figures/diagnostics/<name>_plot<k>.png; without it they are discarded.
+report's printed text goes to the terminal and to results/<name>.txt, and the numbers it records
+(`pcsr.numbers.record`) to its entry in results/numbers.json; the entries of reports not run are
+kept. With --plots, the figures a report draws are saved to figures/diagnostics/<name>_plot<k>.png;
+without it they are discarded.
 
 Two reports read an object another report computes: tc4b reads code cell 2's `prior_rows`, and
 appc reads code cell 4's `sweep_grids`. When the producing report is not part of the run, the
@@ -18,6 +20,8 @@ import io
 import sys
 import time
 from pathlib import Path
+
+from pcsr import numbers
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
@@ -107,6 +111,7 @@ def main(argv=None):
 
     network = default_network()
     passed = {}
+    recorded = {}
     RESULTS.mkdir(exist_ok=True)
     for short, name in selected:
         module = importlib.import_module(f"pcsr.reports.{name}")
@@ -119,8 +124,9 @@ def main(argv=None):
         state.update(report=name, count=0)
         buffer = io.StringIO()
         start = time.time()
-        with contextlib.redirect_stdout(Tee(sys.stdout, buffer)):
+        with contextlib.redirect_stdout(Tee(sys.stdout, buffer)), numbers.collect() as store:
             out = module.run(network, **kwargs)
+        recorded[name] = store
         if out:
             passed.update(out)
         text = buffer.getvalue()
@@ -129,6 +135,10 @@ def main(argv=None):
         shown = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
         print(f"pcsr: {short} -> {shown} ({text.count(chr(10))} lines, "
               f"{time.time() - start:.0f} s)", file=sys.stderr)
+    numbers.write(recorded, [name for _, name in REPORTS])
+    count = sum(1 for store in recorded.values() if store)
+    print(f"pcsr: numbers of {count} report(s) -> {numbers.NUMBERS.relative_to(ROOT)}",
+          file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ import itertools
 import math
 import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
+from pcsr.numbers import record
 from pcsr.priors import beta_world_prior
 from pcsr.reports.tc4_evaluation import part_d_priors
 
@@ -265,12 +266,17 @@ def utility_split_report(net, priors, alphas, lambdas):
         tilt = sum(1 for row in group if direction(row["node"]["tilt"], row["node"]["tempered"]) == d)
         width = sum(1 for row in group if direction(row["node"]["width"], row["node"]["tempered"]) == d)
         first = sum(1 for row in group if direction(row["slope"][0] + row["slope"][1], 0.0) == d)
+        record("plane", "mode moves", label, "summed slope agrees", value=first)
         print(f"      {label}: the tilt part alone moves it the same way in {tilt}, the width part alone in {width};"
               f" the sign of the two parts' summed slope agrees in {first} of {len(group)}")
     print("    all-region q-mass below the tempered control's: "
           + ", ".join(f"{label} {sum(1 for row in plane if row['mass'][key] < row['mass']['tempered'] - ROUNDOFF)}"
                       for label, key in (("+ tilt", "tilt"), ("+ width", "width"), ("model", "model"))))
+    for label, group in groups.items():
+        record("plane", "mode moves", label, "cells", value=len(group))
     for label in ("up", "down"):
+        record("plane", "mode moves", label, "tempered mode s", value=sorted(
+            {row["s"]["tempered"] for row in groups[label]}))
         print(f"    where the tempered control's mode sits in the {label} cells (s): "
               + ", ".join(f"{s:.4f}" for s in sorted({round(row['s']['tempered'], 4) for row in groups[label]})))
     split_cells = [row for row in plane if row["criteria"]["model"][2] and not row["criteria"]["model"][0]]
