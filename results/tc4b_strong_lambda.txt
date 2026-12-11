@@ -178,8 +178,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 54.4290: lambda_max(H) = 2964.5, tau_error <= 8.43e-05
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.0145 (< 0: True), P(all-region | "some") = 0.0359 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 2e-08
-    cost: 574120 Euler steps, 9.15 s (16 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 28.06 s
-    cost: the same inference at theta_u* = 1521.5 would be 4.48e+08 steps, about 2.0 h, at a separation of 9.3e+06
+    cost: 574120 Euler steps, 0.51 s (1 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 1.57 s
+    cost: the same inference at theta_u* = 1521.5 would be 4.48e+08 steps, about 400 s, at a separation of 9.3e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -197,8 +197,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 52.0653: lambda_max(H) = 2712.8, tau_error <= 9.22e-05
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.0953 (< 0: True), P(all-region | "some") = 0.0415 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 1e-08
-    cost: 527295 Euler steps, 8.77 s (17 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 26.19 s
-    cost: the same inference at theta_u* = 1499.4 would be 4.37e+08 steps, about 2.0 h, at a separation of 9.0e+06
+    cost: 527295 Euler steps, 0.47 s (1 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 1.46 s
+    cost: the same inference at theta_u* = 1499.4 would be 4.37e+08 steps, about 391 s, at a separation of 9.0e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -216,8 +216,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 34.6953: lambda_max(H) = 1205.8, tau_error <= 2.07e-04
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.5208 (< 0: True), P(all-region | "some") = 0.4361 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 7e-09
-    cost: 242163 Euler steps, 3.97 s (16 us/step) on the machine that ran this, the 7 update(s) of Eq. (20) a further 51.02 s
-    cost: the same inference at theta_u* = 1407.8 would be 3.98e+08 steps, about 1.8 h, at a separation of 7.9e+06
+    cost: 242163 Euler steps, 0.22 s (1 us/step) on the machine that ran this, the 7 update(s) of Eq. (20) a further 2.80 s
+    cost: the same inference at theta_u* = 1407.8 would be 3.98e+08 steps, about 356 s, at a separation of 7.9e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -225,7 +225,7 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
   the largest derivative stays between 5.5e-10 and 5.5e-10, and `infer` stopped at 6.63e-09,
   which is 12.1 times that floor. DERIVATIVE_TOLERANCE_PER_RATE holds that ratio
   fixed at every theta_u; a constant tolerance would not, and below the floor the test never fires.
-    the floor per unit of lambda_max(H) = 5.483e-10 / 1205.8 = 4.548e-13, against DERIVATIVE_TOLERANCE_PER_RATE = 5.500e-12
+    the floor per unit of lambda_max(H) = 5.483e-10 / 1205.8 = 4.547e-13, against DERIVATIVE_TOLERANCE_PER_RATE = 5.500e-12
     a FIXED tolerance of 1e-9 would be 1.82 floors here; it equals the floor at lambda_max(H) = 2199
 
 THE DELTA READ-OUT: phi_S* AT THE SETTLED STATE, BY BASE WORLD PRIOR (Bogacz Eq. 34)

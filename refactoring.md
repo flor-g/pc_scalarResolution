@@ -1,6 +1,6 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0, 1 and 2 done (10 December 2026); phase 3 not started. The plan was written 10 December
+Status: phases 0, 1, 2 and 3 done (10 December 2026). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -432,6 +432,10 @@ Instructions (the author, verbatim):
 - 10 December 2026: "update them in phase 7; now start phase 2"
 - 10 December 2026: "write the rule and finish phase 2"
 - 10 December 2026: "section 9 item 5 approved"
+- 10 December 2026: "start phase3"
+- 10 December 2026: "adding bothnumbers approved. R17: How do we update the Command Line Tools?
+  R18: add to .gitignore but also you should probably write a makefile with a make clean
+  functionality."
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -461,7 +465,14 @@ profile and the baseline describe the same notebook.
   two, which move by one step for a traced reason (process step 5); 6 of the 8 plots are
   pixel-identical, and the other two differ only where a zero's sign changed. The package imports
   and runs with PyTorch blocked. This record and the code are in one commit. Process below.
-- [ ] P3 C `settle`
+- [x] P3 (10 December 2026): the C `settle` (`csrc/`), its specification `reference.py`, and
+  `infer` calling it; history off by default (I20); a `Makefile`. Acceptance:
+  `test_core_equivalence` passes, 6/6, C and reference.py bit for bit on 76 configurations;
+  `test_against_baseline` passes, 25/25, with two sites added on the author's word (process
+  step 7); every step count is identical to phase 2's except appg line 42, which returns to the
+  baseline's; the 8 plots are pixel-identical to the notebook's; `run all --plots` takes 46 s.
+  I21 awaits the author's confirmation. This record and the code are in one commit. Process
+  below.
 - [ ] P4 C `nearest_unimodal`; Appendix F's fits
 - [ ] P5 cache, `numbers.json`, `test_paper_numbers`
 - [ ] P6 figures
@@ -770,3 +781,106 @@ Findings (from phase 1, 10 December 2026):
    nodes kept bit for bit; softplus's threshold; NumPy's generator; the Hessian from
    `state_hessian` with the gradient from differences of F) are recorded here and in the code's
    docstrings; none changes a model quantity.
+
+Findings (from phase 3, 10 December 2026):
+
+- R17. **On this machine, nothing links with the default SDK.** The Command Line Tools are
+  26.6, and their linker (ld-1267) cannot read the `.tbd` files of the default SDK,
+  `MacOSX27.0.sdk` ("unknown architecture arm64e.x1"); a two-line C program fails the same way. With
+  `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk` it links. This is the
+  machine's toolchain, not the package. The install command here is
+  `SDKROOT=…/MacOSX26.5.sdk pip install --no-build-isolation --no-deps -e .`; the README of phase 7
+  should say what to do when the build fails, and that `PCSR_PURE=1` runs without a compiler.
+  *Traced further, 10 December 2026: `xcrun` picks the newest SDK on disk, and
+  `MacOSX27.0.sdk` (installed 30 August, with no matching tools) is newer than the tools; the
+  `MacOSX.sdk` link itself points at 26.5. Software Update offers no newer Command Line Tools for
+  macOS 26.6.2. The remedy is the author's to run (it needs an administrator password): reinstall
+  the tools, `sudo rm -rf /Library/Developer/CommandLineTools` then `xcode-select --install`; or,
+  without reinstalling, keep passing the SDK (`make build SDKROOT=…/MacOSX26.5.sdk`).*
+- R18. **The build leaves `src/pcsr/_core.abi3.so` in the tree, and `.gitignore` does not cover
+  it.** An editable install puts the compiled module beside the sources. Built by hand
+  (`python src/pcsr/_build_core.py`), it also leaves `_core.c` and `_core.o` there. A change to
+  `.gitignore` needs the author's approval; proposed: `*.so`, `*.o`, `src/pcsr/_core.c`. Until then
+  the file stays untracked and is never staged.
+  *Decided by the author, 10 December 2026: the three lines are added, and a `Makefile` gets a
+  `clean` target. Done: the `Makefile` has §7's targets that exist so far, `build` (the editable
+  install), `test`, `results` and `clean` (`figures` and `supplement` come with phases 6 and 7);
+  `clean` removes the compiled module, cffi's generated files, `build/`, the egg-info,
+  `.pytest_cache` and the `__pycache__` folders under `src/`, `tests/` and `tools/`, and
+  nothing under `results/` or `figures/`. Testing it showed that the hand build above never
+  worked: cffi compiles from inside `src/`, where the relative source paths do not resolve (it
+  left an empty `src/csrc/` and a `_core.c`, both removed). The hand build is gone from
+  `_build_core.py`; `make build` is the one route.*
+
+#### P3 process (10 December 2026)
+
+1. **The orders of phase 2's sums, measured.** NumPy here calls Accelerate. On random inputs, at K
+   from 21 to 3201 and m = 1, 2, 3: `B @ phi_u` equals a left-to-right, unfused sum over the m
+   directions, every time; `np.sum` equals NumPy's pairwise summation (8 partial sums, blocks of
+   128), every time; `B.T @ x` equals a left-to-right fused multiply-add at m = 2, but not at m = 1,
+   nor at m = 3 with K = 3201. The last one cannot be written in NumPy, nor relied on elsewhere,
+   so both products got a stated order: left to right, unfused (decision I21 item 1). `np.sum`'s
+   order is copied into C for the history's F only.
+2. **The code.** `csrc/pcsr_core.h` and `csrc/settle.c` (C99, libm only, no allocation; state carried
+   across calls, so the history can be taken in chunks); `src/pcsr/reference.py`, the specification;
+   `src/pcsr/core.py`, which runs the C code, or reference.py under `PCSR_PURE=1` or when the
+   extension is not built; `src/pcsr/_build_core.py` and `setup.py` (cffi, `-ffp-contract=off`,
+   no fast-math); cffi in `pyproject.toml`. `infer` keeps every guard and choice of constant and
+   calls `core.settle`. Around it: the history is three arrays and the five readers take
+   `.tolist()`; `record_history=False` is the default and tc4 199, appg 133 and appg 165 pass `True`
+   (I20); `infer` refuses a subclass that overrides Eqs. (9)–(11); `free_energy_normalizer` is
+   split out of `free_energy`, same expression. The finiteness check every 1,000 steps is §3.1
+   item 4 (I21 item 2).
+3. **The build.** The extension compiles and links with the 26.5 SDK (R17); its module is left
+   untracked (R18).
+4. **Equivalence** (`tests/test_core_equivalence.py`, 6 tests, 12 s). 76 configurations: every
+   base world prior at Λ = 8 and at Λ = 512, at θ_u*, 0 and 3, under the three utterances, plus
+   (K, m) = (21, 1), (101, 1), (101, 3), (401, 2); runs capped at 20,000 steps, so 52 converge and
+   24 reach the cap. C and reference.py agree **bit for bit** on `converged`, the step count, every
+   state, every error unit and the history (F to 1e-12 relative, the rest exactly). Also: the fixed
+   point against Eqs. (15)–(16) (§6's second row), the history across chunk joins, the cap at 1, 2,
+   999, 1000 and 1001 steps, a blow-up (both raise the old message), and `PCSR_PURE=1`. In the
+   failing direction: with phase 2's BLAS projection put back into reference.py, 51 of the 76
+   configurations differ, the first by 1.8e-15.
+5. **Against phase 2, on the default network.** Step counts identical (138398, 138389, 138398);
+   states within 3.6e-15. One `infer` takes 0.13 s in C, 3.2 s in reference.py.
+6. **Acceptance run** (`run all --plots`, PyTorch blocked): **45.6 s**, against 354 s in phase 2.
+   - The plots: **8 of 8 pixel-identical to the notebook's**, the two that differed in phase 2
+     included.
+   - `tests/test_against_baseline.py`: 8 of 10 reports pass. Against phase 2's results, besides
+     wall clock, three lines changed: appg line 42 is back at the baseline's values (18592 steps,
+     decay 1.0019), and two lines fail, which stopped the phase under §10.4. Both were traced by
+     running phase 2's package (`git archive HEAD`) and this one side by side:
+     - **tc4 line 8**, `max |1 - q-mass| = 0.00e+00` → `2.22e-16`. Eq. (12) normalizes q by the
+       same sum this measures, so the quantity is exactly zero in exact arithmetic: a roundoff
+       residual that R5's list missed, as it missed appf line 20 in phase 2. Per utterance,
+       1 − Σ w q is 0, 0, 0 in phase 2 and −2.2e-16, +2.2e-16, 0 now: one ulp of 1, from states
+       that moved by 3.6e-15;
+     - **tc4b line 228**, the floor per unit of λ_max(H), 4.548e-13 → 4.547e-13. Over the last
+       2,000 steps past convergence, the largest derivative takes 3 values in phase 2 (largest
+       5.4834004e-10) and 1 value now (5.4831162e-10, phase 2's smallest): the floor is one
+       derivative quantum (2.8e-14) lower. Over λ_max(H) = 1205.76 that gives 4.54765e-13 against
+       4.54742e-13, on either side of 4.5475e-13. It is the roundoff floor, which by definition the
+       arithmetic decides (R5 kept the floor measurements under I16 so that such a change would
+       be seen). The other two floors print 4.547e-13 in both phases.
+   - The rest, under the rules: roundoff residuals changed 61, unstable values 6 (all of phase
+     2's except appg line 42), the wall-clock lines masked 10, values for review 11.
+   - Every step count printed is identical to phase 2's, except appg line 42, which returns to the
+     baseline's.
+   - `tests/test_hessian.py` 2/2; `tools/extract_notebook.py --check` identical.
+7. **Proposed to the author**: tc4 line 8's column joins `RESIDUALS`; tc4b line 228's
+   third number becomes an `UNSTABLE` site, bound 2e-16, cause "the roundoff floor: its largest
+   value over the band moves by a derivative quantum". Also I21 to confirm, and R18. *Both sites
+   approved by the author, 10 December 2026; R18 decided (above). I21 is not yet confirmed.*
+8. **Applied.** `tests/test_against_baseline.py`: the q-mass column joins `RESIDUALS` (an exact
+   zero in the baseline, so the classified count becomes 80 + 8 + 5 + 1 + 1); the floor ratio
+   joins `UNSTABLE`, and the module docstring names its kind of cause; a new test,
+   `test_rule_unstable_floor_ratio`, checks that the site passes 4.548e-13 → 4.547e-13 and fails
+   beyond its bound or at the floor itself. The first run caught a wrong column: the "1" of
+   `1 - q-mass` is a number too, so the residual is the third. `.gitignore` and the `Makefile`
+   (R18). Then `make clean`, which left the package running on reference.py, and `make build`,
+   which restored the C core; `make results`: 46 s, and the 10 reports' text identical to step 6's
+   except the wall-clock lines; `make test`: 33 passed (`test_against_baseline` 25,
+   `test_core_equivalence` 6, `test_hessian` 2). Under the rules: roundoff residuals changed 62,
+   unstable values 7, wall-clock lines masked 10, values for review 11.
+   `tools/extract_notebook.py --check`: identical.

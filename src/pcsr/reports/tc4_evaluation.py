@@ -196,7 +196,7 @@ def check_specification(net, *, seed=0, verbose=True):
     worst_q_mass = 0.0
     runs = {}
     for utterance in UTTERANCES:
-        result = net.infer(utterance)
+        result = net.infer(utterance, record_history=True)
         runs[utterance] = result
         if not result["converged"]:
             results["convergence"] = (False, f"{utterance} did not converge")
@@ -221,7 +221,7 @@ def check_specification(net, *, seed=0, verbose=True):
         worst_identity_2 = max(worst_identity_2, identity_2 / tolerance)
 
         # Sec. 8.2: F is non-decreasing along the flow
-        trace = [entry["free_energy"] for entry in result["history"]]
+        trace = result["history"]["free_energy"].tolist()
         worst_monotone = min(
             worst_monotone, min(trace[i + 1] - trace[i] for i in range(len(trace) - 1))
         )
@@ -289,7 +289,7 @@ def check_specification(net, *, seed=0, verbose=True):
     # stay above the roundoff floor, which 1/tau_error amplifies at large theta_u.
     relaxation = {}
     for utterance in UTTERANCES:
-        trace = [entry["max_derivative"] for entry in runs[utterance]["history"]]
+        trace = runs[utterance]["history"]["max_derivative"].tolist()
         dt_used = runs[utterance]["dt"]
         window = [(k * dt_used, math.log(value)) for k, value in enumerate(trace)
                   if 1e3 * 1e-10 <= value <= 1e6 * 1e-10]
@@ -1502,7 +1502,7 @@ def realizability_report(net, priors=None, *, tau_theta=20.0, verbose=True):
         extra = int(4.0 * 8.0 * halt["rate"])
         past = floor_network.infer("some", theta_u=halt["theta_u"], derivative_tolerance=0.0,
                                    max_steps=converged["steps"] + extra, record_history=True)
-        band = [entry["max_derivative"] for entry in past["history"][-2000:]]
+        band = past["history"]["max_derivative"][-2000:].tolist()
         stopped_at = converged["derivative_tolerance"]
         floor = max(band)
         per_rate = floor / halt["rate"]

@@ -22,8 +22,9 @@ The comparison rule was fixed in phase 0, before any new result existed:
      traced to its cause when it was listed (decision I19): a step count whose stopping test is
      crossed within one quantum of the largest derivative, and what is computed from it; the
      location of a maximum over a range where the function is flat to roundoff; a count that
-     includes a tie broken by roundoff; a value that depends on the random draws. Unstable changes
-     are listed and pass.
+     includes a tie broken by roundoff; a value that depends on the random draws; the largest
+     value of a roundoff floor over a band, which moves by a quantum of the derivative. Unstable
+     changes are listed and pass.
    - a failure otherwise. A failure in which both values are below 1e-10 in magnitude is labelled
      "roundoff", so that a tiny number outside the list can be told apart. The label does not
      change the verdict: it still fails.
@@ -110,6 +111,9 @@ RESIDUALS = [
     # Text cell 4
     ("tc4_evaluation", "  PASS  Sec. <n>  F non-decreasing                                       min step = <n> (roundoff at "
      "the fixed point), at tau_error = <n> = tau_state / (<n> lambda_max(H))", (1,), (7,)),
+    # the read-out's mass defect, zero because q is divided by its own sum (exactly 0 in the baseline; P3)
+    ("tc4_evaluation", "  PASS  Eq. (<n>) read-out normalized                                     max |<n> - q-mass| = <n>",
+     (2,), (8,)),
     ("tc4_evaluation", "  PASS  Sec. <n>  theta_u* of Eq. (B<n>) matches an independent bisection  closed form <n>, "
      "bisection <n>, relative gap <n>", (4,), (14,)),
     ("tc4_evaluation", "  PASS  Sec. <n>  F~ has an interior maximum in theta_u                  theta_u* = <n>, "
@@ -135,7 +139,7 @@ RESIDUALS = [
 
 # Unstable values (decision I19). Each site: the report, the masked line, the positions of the
 # unstable numbers, the lines, the largest change allowed (absolute), and the cause, as traced when
-# the site was listed (refactoring.md, P2 process). A site applies only at its lines and only where
+# the site was listed (refactoring.md, P2 process and P3 process). A site applies only at its lines and only where
 # the line still has its text.
 UNSTABLE = [
     # Step counts: near the fixed point the largest derivative moves in quanta of about 1e-3 of its
@@ -167,6 +171,12 @@ UNSTABLE = [
     # |utility| are equal (2.35e-12) and roundoff decides which is larger.
     ("tc6_lambda_alpha_sweep", "    tempering larger in magnitude in <n> of the <n> cells where either is above "
      "roundoff; shift and utility part of opposite sign in <n>", (0,), (36,), 1, "tie: one cell"),
+    # The roundoff floor: the largest derivative over the last 2000 steps past convergence. The
+    # derivative moves in quanta of about 2.8e-14 there, and the band's largest value moved by one
+    # quantum (phase 3: 5.4834004e-10 -> 5.4831162e-10), across the rounding boundary of the ratio.
+    ("tc4b_strong_lambda", "    the floor per unit of lambda_max(H) = <n> / <n> = <n>, against "
+     "DERIVATIVE_TOLERANCE_PER_RATE = <n>", (2,), (228,), 2e-16,
+     "floor: its largest value over the band moves by a derivative quantum"),
 ]
 
 
@@ -431,9 +441,10 @@ def test_residual_sites_match_their_lines():
 def test_residual_sites_cover_the_classified_count():
     # 80 printed residuals in e-notation (refactoring.md R5), plus the exact zeros printed in the
     # same columns: 6 in Appendix F's table (12 cells, 4 nonzero) and 5 of tc4b's "room to rise";
-    # plus Appendix F's partition defect, an exact zero added under I19.
+    # plus Appendix F's partition defect, an exact zero added under I19; plus tc4's
+    # read-out mass defect, an exact zero added in phase 3.
     cells = sum(len(columns) * len(lines) for _, _, columns, lines in RESIDUALS)
-    assert cells == 80 + 8 + 5 + 1, cells
+    assert cells == 80 + 8 + 5 + 1 + 1, cells
 
 
 def test_rule_residual_passes_below_the_bound_and_fails_above():
@@ -514,6 +525,20 @@ def test_rule_unstable_passes_within_its_bound_only():
     assert compare(base, changed("0.5684", "0.5685"), report="tc4_evaluation")[0]        # not listed
     assert compare(base, changed("138390", "138389"))[0]                                 # no report
     assert compare(line, line.replace("138390", "138389"), report="tc4_evaluation")[0]   # other line
+
+
+def test_rule_unstable_floor_ratio():
+    base = _text("tc4b_strong_lambda")
+    line = base.split("\n")[228 - 1]
+    assert "= 4.548e-13, against" in line
+
+    def changed(old, new):
+        return base.replace(line, line.replace(old, new))
+
+    failures, _, _, _, unstable = compare(base, changed("4.548e-13", "4.547e-13"), report="tc4b_strong_lambda")
+    assert not failures and len(unstable) == 1 and unstable[0].startswith("line 228: 4.548e-13 -> 4.547e-13")
+    assert compare(base, changed("4.548e-13", "4.545e-13"), report="tc4b_strong_lambda")[0]   # beyond 2e-16
+    assert compare(base, changed("5.483e-10", "5.482e-10"), report="tc4b_strong_lambda")[0]   # the floor itself
 
 
 def main():

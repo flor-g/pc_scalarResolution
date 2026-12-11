@@ -130,11 +130,11 @@ def complexity_report(net, patience=10):
     for K, m, t in configurations:
         probe = net.respawn(num_nodes=K, basis_degree=m, mu_u=1.0, theta_u=t)
         kappa = t ** 2 + 2.0
-        result = probe.infer("some", patience=patience)
+        result = probe.infer("some", patience=patience, record_history=True)
         if not result["converged"]:
             raise RuntimeError(f"K = {K}, m = {m}, theta_u = {t:g} did not converge")
         steps = result["steps"]
-        trace = [row["max_derivative"] for row in result["history"]]
+        trace = result["history"]["max_derivative"].tolist()
         first, last = steps // 2, steps - 1
         decay = (math.log(trace[first]) - math.log(trace[last])) / (last - first)
         slow = recurrence_factors(1.0, result["dt"], result["tau_error"])[0]
@@ -162,10 +162,10 @@ def complexity_report(net, patience=10):
     print(f"    {'n':>5}{'lambda_max(H)':>15}{'a':>12}{'a_1':>10}{'steps N':>10}{'from a_1':>10}")
     for n in N_LADDER:
         probe = net.respawn(num_atoms=n, theta_u=N_LADDER_THETA)
-        result = probe.infer("some", patience=patience)
+        result = probe.infer("some", patience=patience, record_history=True)
         if not result["converged"]:
             raise RuntimeError(f"n = {n} did not converge")
-        trace = [row["max_derivative"] for row in result["history"]]
+        trace = result["history"]["max_derivative"].tolist()
         slow = recurrence_factors(1.0, result["dt"], result["tau_error"])[0]
         last = result["steps"] - 1
         a_1 = trace[last] / slow ** last

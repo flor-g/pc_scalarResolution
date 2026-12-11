@@ -11,6 +11,7 @@
 
 import math
 import numpy as np
+from pcsr import core
 from pcsr.grid import DTYPE, UTTERANCES, build_grid, exclusion_indicator
 from pcsr.priors import gaussian_world_prior
 
@@ -337,12 +338,15 @@ class LexicalPredictiveCodingNetwork:
             - 0.5 * self.squared_norm(r_state) / self.sigma_state
             - 0.5 * self.dot(r_utility, r_utility) / self.sigma_utility
         )
-        normalizer = -0.5 * (
+        return quadratic + self.free_energy_normalizer()
+
+    def free_energy_normalizer(self):
+        """F's log-sigma terms (Eq. 13): zero at sigma = 1, constant in every state."""
+        return -0.5 * (
             self.num_nodes * math.log(self.sigma_lexical)
             + self.num_nodes * math.log(self.sigma_state)
             + self.num_basis * math.log(self.sigma_utility)
         )
-        return quadratic + normalizer
 
     # === read-out (Eq. 12) ===
 
@@ -556,7 +560,7 @@ class LexicalPredictiveCodingNetwork:
         max_time=1000.0,
         derivative_tolerance=None,
         patience=10,
-        record_history=True,
+        record_history=False,
         theta_u=None,
     ):
         """Integrate Eqs. (18)-(19) to the fixed point.
@@ -588,9 +592,25 @@ class LexicalPredictiveCodingNetwork:
         |phi - phi*| is the tolerance rather than the tolerance over lambda. That is
         1.6e-10 at theta_u = 5.3 and 2.1e-8 at theta_u = 61.3, four orders below
         anything reported in either case.
+
+        record_history: if True, `history` holds three arrays with one entry per step:
+        free_energy (F at the step's start), max_derivative, and phi_u (the step's
+        start, steps x m). Otherwise it is None, and the run is faster.
+
+        A non-finite state raises FloatingPointError; the states are tested every
+        `reference.CHECK_STRIDE` steps and at the end, so a blow-up is reported up to that
+        many steps after it happens.
         """
         if utterance not in UTTERANCES:
             raise ValueError(f"utterance must be one of {UTTERANCES}")
+        # The loop integrates THIS class's Eqs. (9)-(11), written out in csrc/settle.c and
+        # pcsr/reference.py, so a subclass that changes them cannot use it.
+        for name in ("predict_lexical", "predict_state", "residuals"):
+            if getattr(type(self), name) is not getattr(LexicalPredictiveCodingNetwork, name):
+                raise NotImplementedError(
+                    f"{type(self).__name__} overrides {name}, and `infer` integrates the "
+                    "unmodified Eqs. (9)-(11) (csrc/settle.c)"
+                )
         theta = self.theta_u if theta_u is None else float(theta_u)
         if derivative_tolerance is None:
             derivative_tolerance = (
@@ -622,74 +642,32 @@ class LexicalPredictiveCodingNetwork:
 
         phi_L = self.lexical_field(utterance)
 
-        # initialization: the belief starts at the base world prior, the utility state at the
-        # mean of its terminating prior, and every error unit silent.
-        phi_S = self.base_log_prior.copy()
-        phi_u = self.mu_u.copy()
-
-        eps_lexical = np.zeros_like(phi_S)
-        eps_state = np.zeros_like(phi_S)
-        eps_utility = np.zeros_like(phi_u)
-
-        history = []
-        settled = 0
-        converged = False
-
-        for step in range(max_steps):
-            r_lexical, r_state, r_utility = self.residuals(
-                phi_S, phi_u, phi_L, theta_u=theta
-            )
-
-            # Eq. (18): tau_e * eps_dot = r - eps
-            eps_lexical_dot = (r_lexical / self.sigma_lexical - eps_lexical) / tau_error
-            eps_state_dot = (r_state / self.sigma_state - eps_state) / tau_error
-            eps_utility_dot = (
-                r_utility / self.sigma_utility - eps_utility
-            ) / tau_error
-
-            eps_lexical = eps_lexical + dt * eps_lexical_dot
-            eps_state = eps_state + dt * eps_state_dot
-            eps_utility = eps_utility + dt * eps_utility_dot
-
-            # Eq. (19): state units ascend F. The lexical error arrives inhibitorily
-            # because g_L' = -I.
-            phi_s_dot = (-eps_state - eps_lexical) / tau_state
-            phi_u_dot = (
-                -eps_utility + theta * self.project(eps_state)
-            ) / tau_state
-
-            max_derivative = max(
-                float(np.abs(eps_lexical_dot).max()),
-                float(np.abs(eps_state_dot).max()),
-                float(np.abs(eps_utility_dot).max()),
-                float(np.abs(phi_s_dot).max()),
-                float(np.abs(phi_u_dot).max()),
-            )
-
-            if record_history:
-                history.append(
-                    {
-                        "step": step,
-                        "free_energy": float(
-                            self.free_energy(phi_S, phi_u, phi_L, theta_u=theta)
-                        ),
-                        "max_derivative": max_derivative,
-                        "phi_u": phi_u.tolist(),
-                    }
-                )
-
-            settled = settled + 1 if max_derivative < derivative_tolerance else 0
-            if settled >= patience:
-                converged = True
-                break
-
-            phi_S = phi_S + dt * phi_s_dot
-            phi_u = phi_u + dt * phi_u_dot
-
-            if not (np.isfinite(phi_S).all() and np.isfinite(phi_u).all()):
-                raise FloatingPointError(
-                    "non-finite activity: reduce dt or lower the lexical strength"
-                )
+        # The loop runs in C (csrc/settle.c), or in its NumPy specification
+        # (pcsr/reference.py) under PCSR_PURE=1. It starts the belief at the base world
+        # prior, the utility state at the mean of its terminating prior, and every error
+        # unit silent; it updates the error units first and the states from the updated
+        # errors (Eqs. 18-19), and the states are tested for finiteness every
+        # `reference.CHECK_STRIDE` steps and at the end.
+        run = core.settle(
+            basis=self.basis,
+            weights=self.weights,
+            base_log_prior=self.base_log_prior,
+            phi_lexical=phi_L,
+            mu_utility=self.mu_u,
+            theta_u=theta,
+            sigma_lexical=self.sigma_lexical,
+            sigma_state=self.sigma_state,
+            sigma_utility=self.sigma_utility,
+            dt=dt,
+            tau_error=tau_error,
+            tau_state=tau_state,
+            tolerance=derivative_tolerance,
+            patience=patience,
+            max_steps=max_steps,
+            normalizer=self.free_energy_normalizer(),
+            record_history=record_history,
+        )
+        phi_S, phi_u = run["phi_S"], run["phi_u"]
 
         r_lexical, r_state, r_utility = self.residuals(
             phi_S, phi_u, phi_L, theta_u=theta
@@ -697,17 +675,17 @@ class LexicalPredictiveCodingNetwork:
 
         return {
             "utterance": utterance,
-            "converged": converged,
-            "steps": step + 1,
+            "converged": run["converged"],
+            "steps": run["steps"],
             "phi_S": phi_S,
             "phi_u": phi_u,
             "phi_L": phi_L,
             "q": self.read_out(phi_S),
             "free_energy": self.free_energy(phi_S, phi_u, phi_L, theta_u=theta),
             "error_units": {
-                "lexical": eps_lexical,
-                "state": eps_state,
-                "utility": eps_utility,
+                "lexical": run["eps_lexical"],
+                "state": run["eps_state"],
+                "utility": run["eps_utility"],
             },
             "residuals": {
                 "lexical": r_lexical,
@@ -718,7 +696,7 @@ class LexicalPredictiveCodingNetwork:
             "dt": dt,
             "tau_error": tau_error,
             "derivative_tolerance": derivative_tolerance,
-            "history": history,
+            "history": run["history"],
         }
 
     # === the slow parameter (Sec. 7 Eq. 20, Sec. 8.5) ===

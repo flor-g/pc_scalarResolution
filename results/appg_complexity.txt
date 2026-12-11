@@ -39,7 +39,7 @@ APPENDIX G: THE COMPUTATIONAL COMPLEXITY OF THE SIMULATION
       201   2        5        27      5313      196.8           1.0072      1.0070           24.60
       201   2       10       102     19076      187.0           1.0019      1.0018           23.38
       201   2       20       402     70860      176.3           1.0005      1.0005           22.03
-      101   1       10       102     18591      182.3           1.0018      1.0018           22.78
+      101   1       10       102     18592      182.3           1.0019      1.0018           22.78
       101   3       10       102     19128      187.5           1.0019      1.0018           23.44
     every mode's two factors real: True; the largest in modulus over every eigenvalue of every row: 0.999689
 
@@ -58,8 +58,8 @@ APPENDIX G: THE COMPUTATIONAL COMPLEXITY OF THE SIMULATION
   evaluation of lambda_max(H), and one Euler step, timed as the difference between a full
   run of `infer` and a run capped at one step, which pays the same set-up; theta_u = 20
   gives enough steps for the difference to stand clear of the set-up's own variation.
-cost: K =   101: lambda_max(H) 0.00002 s, 70865 steps at 17.1 microseconds each
-cost: K =   401: lambda_max(H) 0.00003 s, 70863 steps at 19.7 microseconds each
-cost: K =  1601: lambda_max(H) 0.00004 s, 70865 steps at 28.0 microseconds each
-cost: K =  3201: lambda_max(H) 0.00007 s, 70865 steps at 38.0 microseconds each
+cost: K =   101: lambda_max(H) 0.00001 s, 70865 steps at 0.9 microseconds each
+cost: K =   401: lambda_max(H) 0.00002 s, 70863 steps at 3.9 microseconds each
+cost: K =  1601: lambda_max(H) 0.00005 s, 70865 steps at 16.3 microseconds each
+cost: K =  3201: lambda_max(H) 0.00008 s, 70865 steps at 33.4 microseconds each
 

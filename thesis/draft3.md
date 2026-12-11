@@ -66,7 +66,9 @@ between. *Decided by the author, 10 December 2026: they are updated in phase 7, 
 pass. They stay listed here so that the final pass reads them once more.*
 
 1. `README.md`: §"The model: `main.ipynb`" (line 26 on), the run instructions (`runnb.py`,
-   lines 50–54, "about 16 minutes"), the file table (line 94).
+   lines 50–54, "about 16 minutes"), the file table (line 94). Phase 3 adds: the `Makefile`
+   (`make build`, `test`, `results`, `clean`), what to do when the C core fails to link
+   (refactoring.md R17), and that `PCSR_PURE=1` or a missing build runs on `reference.py`.
 2. `figures/README.md`: lines 3, 15, 21, 32, 46, 57 describe the figures as reading `main.ipynb`
    through `nbenv.py` (phase 6 changes that).
 3. `CONTRIBUTING.md`: lines 19, 22, 36, 53, 75 name `main.ipynb` as where the work is. These
@@ -115,3 +117,12 @@ value.
     `tc5_after_evaluation.md` 118 (2.6e-15, "Code Cell 3"). The final pass finds their source
     or writes them as bounds.
   - The 37th, `tc6_lambda_alpha_sweep.md` 208 ("of order $10^{-16}$"), quotes no value.
+- Phase 3 (10 December 2026; the C loop, refactoring.md P3 process). Old (phase 2) → new.
+  - appg line 42 returns to the baseline's values (18591 → 18592 steps, decay 1.0018 → 1.0019), so
+    phase 2's entry for that line no longer applies.
+  - tc4 line 8, `max |1 - q-mass|` (0.00e+00 → 2.22e-16), and tc4b line 228, the floor per unit of
+    λ_max(H) (4.548e-13 → 4.547e-13): **neither is quoted.** `docs/` gives the floor per rate
+    as a value in none of its forms (4.547, 4.548, $\times10^{-13}$).
+  - No residual quotation's source changed beyond phase 2's entry above.
+  - The wall-clock values all move (tc4b lines 181–182, 200–201, 219–220: about 1 µs per step
+    in place of 16–17; appg lines 61–64): §2 item 4.

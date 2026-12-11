@@ -14,3 +14,7 @@ figures/out/cache/
 *.log
 *.toc
 *.synctex.gz
+# the C core's build products (make clean removes them)
+*.so
+*.o
+src/pcsr/_core.c

@@ -5,7 +5,7 @@ SPECIFICATION CHECKS
   PASS  Eq. (17) eps_S = -eps_L                                          max residual = 4.45e-09 = 1.00 x the stopping tolerance
   PASS  Eq. (17) eps_u = theta_u B^T W eps_S                             max residual = 1.72e-10 = 0.04 x the stopping tolerance
   PASS  Sec. 8.2  F non-decreasing                                       min step = -2.27e-13 (roundoff at the fixed point), at tau_error = 3.084e-04 = tau_state / (4 lambda_max(H))
-  PASS  Eq. (12) read-out normalized                                     max |1 - q-mass| = 0.00e+00
+  PASS  Eq. (12) read-out normalized                                     max |1 - q-mass| = 2.22e-16
   PASS  Eq. (22) Hessian negative definite                               max over unit directions = -2.324e-01
   PASS  Sec. 8.1(iii) relaxation rate independent of phi_L               rate per unit time no=1.0002312, some=1.0002304, all=1.0002312 (relative spread 7.8e-07)
   PASS  Sec. 7 messages are gradients of Eq. (13)                        max relative error = 5.41e-06
