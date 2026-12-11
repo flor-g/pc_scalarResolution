@@ -1,9 +1,10 @@
 """The Python face of the C core.
 
-`settle` runs csrc/settle.c through the extension module pcsr._core. With PCSR_PURE=1 in
-the environment, or when the extension is not built, it runs src/pcsr/reference.py
-instead, which is the C code's specification: the results are the same, bit for bit
-(tests/test_core_equivalence.py), and only the speed differs.
+`settle` runs csrc/settle.c and `nearest_unimodal` runs csrc/unimodal.c, through the
+extension module pcsr._core. With PCSR_PURE=1 in the environment, or when the extension is
+not built, they run src/pcsr/reference.py instead, which is the C code's specification: the
+results are the same, bit for bit (tests/test_core_equivalence.py, tests/test_unimodal.py),
+and only the speed differs.
 """
 
 import os
@@ -130,3 +131,35 @@ def settle_c(
         "eps_utility": eps_utility,
         "history": history,
     }
+
+
+def nearest_unimodal(p):
+    """`reference.nearest_unimodal`: the total-variation distance from p to the nearest
+    unimodal distribution, and that distribution, as (d, q) with q a list."""
+    if backend() == "reference":
+        return reference.nearest_unimodal(p)
+    return nearest_unimodal_c(p)
+
+
+_unimodal_work = {}
+
+
+def nearest_unimodal_c(p):
+    """`reference.nearest_unimodal`, run by csrc/unimodal.c."""
+    if lib is None:
+        raise ImportError(
+            "pcsr's C core is not built: reinstall the package (pip install -e .) "
+            "or set PCSR_PURE=1 to run src/pcsr/reference.py"
+        )
+    n = len(p)
+    if n == 0:
+        return None                     # what reference.nearest_unimodal returns
+    if n not in _unimodal_work:
+        _unimodal_work[n] = ffi.new("double[]", lib.pcsr_unimodal_work_size(n))
+    values = ffi.new("double[]", [float(x) for x in p])
+    q = ffi.new("double[]", n)
+    distance = ffi.new("double *")
+    if lib.pcsr_nearest_unimodal(values, n, _unimodal_work[n], q, distance) \
+            == lib.PCSR_UNIMODAL_ZERO_TOTAL:
+        raise ZeroDivisionError("float division by zero")
+    return distance[0], ffi.unpack(q, n)

@@ -1,11 +1,12 @@
 /* The C core of pcsr: C99, libm only, no allocation.
  *
  * pcsr_settle integrates Eqs. (18)-(19) of docs/tc3_network.md, the Euler loop of
- * LexicalPredictiveCodingNetwork.infer. Its specification is src/pcsr/reference.py,
- * which it reproduces bit for bit: every operation is the one reference.py performs, in
- * the same order, and the file is compiled with -ffp-contract=off so that no product
- * and sum are fused. Every choice of constant (dt, the time constants, the tolerance)
- * and every guard stays in Python (network.py).
+ * LexicalPredictiveCodingNetwork.infer. pcsr_nearest_unimodal is the fit of Appendix F's
+ * unimodality test (block F.15). Their specification is src/pcsr/reference.py, which they
+ * reproduce bit for bit: every operation is the one reference.py performs, in the same
+ * order, and the files are compiled with -ffp-contract=off so that no product and sum are
+ * fused. Every choice of constant (dt, the time constants, the tolerance) and every guard
+ * stays in Python (network.py); so do the bootstrap's draws (appf_xiang.py).
  */
 #ifndef PCSR_CORE_H
 #define PCSR_CORE_H
@@ -57,5 +58,19 @@ int64_t pcsr_settle_work_size(int64_t num_nodes, int64_t num_basis);
 int pcsr_settle(const pcsr_settle_problem *problem, pcsr_settle_state *state,
                 int64_t max_steps, double *work, double *history_free_energy,
                 double *history_max_derivative, double *history_phi_utility);
+
+enum {
+    PCSR_UNIMODAL_OK = 0,
+    PCSR_UNIMODAL_ZERO_TOTAL = 1  /* a fitted distribution summed to zero: p was all zeros */
+};
+
+/* The scratch space pcsr_nearest_unimodal needs, in doubles. */
+int64_t pcsr_unimodal_work_size(int64_t n);
+
+/* The least total-variation distance from p (n values) to a distribution that rises to a
+ * single mode and falls after it, written to *distance, and that distribution, written to
+ * q (n values). Returns one of the codes above. */
+int pcsr_nearest_unimodal(const double *p, int64_t n, double *work, double *q,
+                          double *distance);
 
 #endif

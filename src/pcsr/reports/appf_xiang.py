@@ -39,6 +39,7 @@ import csv
 import math
 import os
 import numpy as np
+from pcsr.core import nearest_unimodal
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.reports.tc4_evaluation import HALF_WIDTHS
 from pcsr.reports.appa_threshold import NODE_SPACING
@@ -223,11 +224,97 @@ def profile_of(key, n, lam, level="model", prior="elicited"):
     return [float(q[m].sum()) for m in masks]
 
 
+# ---------------------------------------------------------------- one class at (n, Lambda)
+_class_batches_F = {}
+
+
+def class_batch(cls, n, img_type=None, prior="elicited"):
+    """What `class_profiles` needs for the items `by_class(cls, img_type)` at n: their
+    networks, which differ only in ell_0, so one network stands for the rest; ell_0 stacked,
+    one row per item; the class's indicator and masks; and G = B^T W B."""
+    if (cls, n, img_type, prior) not in _class_batches_F:
+        keys = by_class(cls, img_type)
+        nets = [item_network(k, n, prior) for k in keys]
+        net, chi, masks = nets[0]
+        for other, other_chi, other_masks in nets[1:]:
+            if not (np.array_equal(other.basis, net.basis)
+                    and np.array_equal(other.weights, net.weights)
+                    and np.array_equal(other.mu_u, net.mu_u)
+                    and np.array_equal(other_chi, chi)
+                    and all(np.array_equal(a, b) for a, b in zip(other_masks, masks))
+                    and (other.sigma_lexical, other.sigma_state, other.sigma_utility)
+                    == (net.sigma_lexical, net.sigma_state, net.sigma_utility)):
+                raise AssertionError(f"{cls}: the items' networks differ beyond ell_0")
+        base_log_prior = np.stack([item_net.base_log_prior for item_net, _, _ in nets])
+        gram = net.basis.T @ (net.weights[:, None] * net.basis)
+        _class_batches_F[(cls, n, img_type, prior)] = (keys, net, chi, masks, base_log_prior,
+                                                       gram)
+    return _class_batches_F[(cls, n, img_type, prior)]
+
+
+def class_profiles(cls, n, lam, level="model", img_type=None, prior="elicited"):
+    """`profile_of` for every item of `by_class(cls, img_type)` at once, as {key: profile}.
+
+    Bit for bit the same as calling `profile_of` item by item (tests/test_appf_fits.py): each
+    array operation is `settled`'s, `field_stationary_maximizer`'s, `field_fixed_point`'s and
+    `read_out`'s on a stack of rows, and each scalar of Eq. (B2) is computed per item in
+    Python floats, as those functions compute it. Phase 4 added it for speed only: the
+    per-item path spends its time on NumPy's overhead for arrays of 101 nodes."""
+    keys, net, chi, masks, base_log_prior, gram = class_batch(cls, n, img_type, prior)
+    phi_L = lam * chi
+    if level == "q_lit":
+        phi_S = base_log_prior - phi_L
+    else:
+        total_sigma = net.sigma_lexical + net.sigma_state
+        coupling = (net.weights * (base_log_prior - phi_L)) @ net.basis      # c, per row
+        if level == "tempered":
+            thetas = [0.0] * len(keys)
+        else:
+            # field_stationary_maximizer over the ensemble {phi_L, Lambda (1 - chi)}
+            coupling_ker = (net.weights * (base_log_prior - lam * (1.0 - chi))) @ net.basis
+            total = np.ascontiguousarray(np.stack([coupling, coupling_ker]).sum(axis=0))
+            mu_total = np.sum(net.mu_u * total, axis=1).tolist()
+            cc = np.sum(coupling * coupling, axis=1).tolist()
+            cc_ker = np.sum(coupling_ker * coupling_ker, axis=1).tolist()
+            mu_mu = float(net.dot(net.mu_u, net.mu_u))
+            thetas = []
+            for t_mu, t_cc, t_cc_ker in zip(mu_total, cc, cc_ker):
+                a = net.sigma_utility * t_mu
+                b = 2 * total_sigma * mu_mu - net.sigma_utility * sum((t_cc, t_cc_ker))
+                c0 = -total_sigma * t_mu
+                if a == 0.0:
+                    raise ZeroDivisionError("<mu_u, sum c> = 0: Appendix B's degenerate ray")
+                q = -0.5 * (b + math.copysign(math.sqrt(b * b - 4.0 * a * c0), b))
+                roots = (q / a, c0 / q)
+                thetas.append(roots[0] if (roots[0] > 0) == (a > 0) else roots[1])
+        # field_fixed_point at each row's theta_u
+        scale = np.array([net.sigma_utility * t ** 2 for t in thetas])
+        matrix = np.eye(net.num_basis) + scale[:, None, None] * gram / total_sigma
+        rhs = net.mu_u + np.array([net.sigma_utility * t for t in thetas])[:, None] \
+            * coupling / total_sigma
+        phi_u = np.linalg.solve(matrix, rhs[:, :, None])[:, :, 0]
+        # B phi_u row by row, summed over the m directions left to right and unfused: the
+        # order `basis @ phi_u` takes on one vector (refactoring.md, P3 process step 1), which
+        # `phi_u @ basis.T` on the stack does not
+        b_phi_u = phi_u[:, 0:1] * net.basis[:, 0]
+        for j in range(1, net.num_basis):
+            b_phi_u = b_phi_u + phi_u[:, j:j + 1] * net.basis[:, j]
+        phi_S = (np.array([net.sigma_lexical * t for t in thetas])[:, None] * b_phi_u
+                 + net.sigma_state * (base_log_prior - phi_L)) / total_sigma
+    # read_out, then each cell's mass
+    shifted = phi_S - phi_S.max(axis=1, keepdims=True)
+    unnormalized = np.exp(shifted)
+    q = unnormalized / np.sum(net.weights * unnormalized, axis=1, keepdims=True) * net.weights
+    cells = np.stack([np.ascontiguousarray(q[:, m]).sum(axis=1) for m in masks], axis=1)
+    return dict(zip(keys, cells.tolist()))
+
+
 def class_r_squared(cls, n, lam, level="model", img_type=None, prior="elicited"):
     predicted, observed = [], []
+    profiles = class_profiles(cls, n, lam, level, img_type, prior)
     for k in by_class(cls, img_type):
         item = xiang_items[k]
-        p = profile_of(k, n, lam, level, prior)
+        p = profiles[k]
         for i in range(5):
             if item["observed"][i]:
                 predicted.append(p[i])
@@ -543,34 +630,6 @@ def cut_of(responses):
         return 6
     k = y.index(1) + 1
     return k if all(y[k - 1:]) else None
-
-
-def nearest_unimodal(p):
-    """The least total-variation distance from a distribution on the six cuts to one that
-    rises to a single mode and falls after it, and that unimodal distribution: monotone fits
-    by pooling adjacent violators on each side of every candidate mode."""
-    def monotone(xs, rising):
-        blocks = [[x, 1] for x in (xs if rising else xs[::-1])]
-        i = 0
-        while i < len(blocks) - 1:
-            if blocks[i][0] / blocks[i][1] > blocks[i + 1][0] / blocks[i + 1][1]:
-                blocks[i] = [blocks[i][0] + blocks[i + 1][0], blocks[i][1] + blocks[i + 1][1]]
-                del blocks[i + 1]
-                i = max(i - 1, 0)
-            else:
-                i += 1
-        out = [b[0] / b[1] for b in blocks for _ in range(b[1])]
-        return out if rising else out[::-1]
-    best = None
-    for m in range(len(p)):
-        q = monotone(p[:m + 1], True) + monotone(p[m:], False)[1:]
-        q[m] = max(q[m], p[m])
-        total = sum(q)
-        q = [x / total for x in q]
-        d = 0.5 * sum(abs(a - b) for a, b in zip(p, q))
-        if best is None or d < best[0]:
-            best = (d, q)
-    return best
 
 
 def unimodality_test(counts, rng, draws=2000):

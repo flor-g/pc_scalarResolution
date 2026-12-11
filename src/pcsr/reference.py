@@ -1,8 +1,12 @@
-"""The specification of the C core: `settle`, the Euler loop of Eqs. (18)-(19), in NumPy.
+"""The specification of the C core: `settle`, the Euler loop of Eqs. (18)-(19), in NumPy,
+and `nearest_unimodal`, the fit of Appendix F's unimodality test, in plain Python.
 
-`csrc/settle.c` reproduces this function bit for bit, and tests/test_core_equivalence.py
-checks that it does. `pcsr.core.settle` runs this version when PCSR_PURE=1 or when the C
-extension is not built: the results are the same and the run is slower.
+`csrc/settle.c` and `csrc/unimodal.c` reproduce these functions bit for bit, and
+tests/test_core_equivalence.py and tests/test_unimodal.py check that they do. `pcsr.core`
+runs these versions when PCSR_PURE=1 or when the C extension is not built: the results are
+the same and the run is slower.
+
+`nearest_unimodal` is the notebook's function, moved here unchanged in phase 4.
 
 The loop is the one `LexicalPredictiveCodingNetwork.infer` ran in phase 2 (docs/tc3_network.md
 Sec. 7), with three changes, none of which changes a model quantity:
@@ -148,3 +152,31 @@ def settle(
 def _check_finite(phi_S, phi_u):
     if not (np.isfinite(phi_S).all() and np.isfinite(phi_u).all()):
         raise FloatingPointError(NONFINITE_MESSAGE)
+
+
+def nearest_unimodal(p):
+    """The least total-variation distance from a distribution on the six cuts to one that
+    rises to a single mode and falls after it, and that unimodal distribution: monotone fits
+    by pooling adjacent violators on each side of every candidate mode."""
+    def monotone(xs, rising):
+        blocks = [[x, 1] for x in (xs if rising else xs[::-1])]
+        i = 0
+        while i < len(blocks) - 1:
+            if blocks[i][0] / blocks[i][1] > blocks[i + 1][0] / blocks[i + 1][1]:
+                blocks[i] = [blocks[i][0] + blocks[i + 1][0], blocks[i][1] + blocks[i + 1][1]]
+                del blocks[i + 1]
+                i = max(i - 1, 0)
+            else:
+                i += 1
+        out = [b[0] / b[1] for b in blocks for _ in range(b[1])]
+        return out if rising else out[::-1]
+    best = None
+    for m in range(len(p)):
+        q = monotone(p[:m + 1], True) + monotone(p[m:], False)[1:]
+        q[m] = max(q[m], p[m])
+        total = sum(q)
+        q = [x / total for x in q]
+        d = 0.5 * sum(abs(a - b) for a, b in zip(p, q))
+        if best is None or d < best[0]:
+            best = (d, q)
+    return best

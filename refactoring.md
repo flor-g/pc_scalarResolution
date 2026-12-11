@@ -1,6 +1,6 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0, 1, 2 and 3 done (10 December 2026). The plan was written 10 December
+Status: phases 0, 1, 2, 3 and 4 done (10–11 December 2026). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -92,7 +92,7 @@ model's specification and are easier to read in Python.
 
 | Code | Why not |
 |---|---|
-| Appendix F's fits (`profile_of`, `field_fixed_point`, `locate_fit`) | The cost is 186k separate small linear solves. Batching them with `numpy.linalg.solve` over a stack, and memoising by (item, n, Λ), should remove most of the 41 s without C. |
+| Appendix F's fits (`profile_of`, `field_fixed_point`, `locate_fit`) | The cost is 186k separate small linear solves. Batching them with `numpy.linalg.solve` over a stack, and memoising by (item, n, Λ), should remove most of the 41 s without C. *Measured in phase 4, 11 December 2026: memoising would save 0.5% of the calls, so the fits are batched only (R19, decision I22).* |
 | Closed forms, the Hessian spectrum, θ_u\* (Eq. B2) | Each takes milliseconds, and LAPACK already does the work |
 | Reports, criteria, priors, data readers, plots | No measurable time. In C they would be harder to read and to check. |
 | `learn_theta_u` | See 3.1 |
@@ -335,6 +335,8 @@ Each phase ends with every check so far passing. Commit each phase separately.
    implementation.
 4. **The random number generator in Appendix F §11.** The proposal keeps Python's `random` so that the
    p-values do not change. Moving to NumPy's generator would be tidier but would change them slightly.
+   *Decided by the author, 11 December 2026 ("use Python random"): Python's `random` stays, seed
+   500, so the p-values do not change.*
 5. **`infer(record_history=True)` is the default** and costs about 30% per call. The proposal makes
    `False` the default and passes `True` in the five places that read the history.
    *Approved by the author, 10 December 2026 ("section 9 item 5 approved"); made in phase 3. The
@@ -440,6 +442,7 @@ Instructions (the author, verbatim):
   The cli tools should be updated now."
 - 11 December 2026: "I21 item 1 approved." (with `xcode-select --install`'s reply: the tools are
   already installed)
+- 11 December 2026: "use Python random; now start phase 4"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -477,7 +480,15 @@ profile and the baseline describe the same notebook.
   baseline's; the 8 plots are pixel-identical to the notebook's; `run all --plots` takes 46 s.
   I21 confirmed by the author, 11 December 2026. This record and the code are in one commit.
   Process below.
-- [ ] P4 C `nearest_unimodal`; Appendix F's fits
+- [x] P4 (11 December 2026): the C `nearest_unimodal` (`csrc/unimodal.c`), its specification
+  moved unchanged into `reference.py`, and Appendix F's fits batched by class (I22); the draws
+  stay with Python's `random`, seed 500 (§9 item 4). Acceptance: Appendix F's text is
+  byte-identical to phase 3's, so every p-value is unchanged; `test_unimodal` passes, 5/5,
+  C and reference.py bit for bit; `test_appf_fits` passes, 6/6, the batch and `profile_of` bit
+  for bit; `test_against_baseline` passes, 25/25, with the same counts as in phase 3;
+  Appendix F takes 4 s (19 s at phase 3's head, run the same way), and `run all --plots` takes
+  31.5 s. This record and
+  the code are in one commit. Process below.
 - [ ] P5 cache, `numbers.json`, `test_paper_numbers`
 - [ ] P6 figures
 - [ ] P7 supplement, citations, deletion, README, `agent/agent.md`
@@ -901,3 +912,55 @@ Findings (from phase 3, 10 December 2026):
    `test_core_equivalence` 6, `test_hessian` 2). Under the rules: roundoff residuals changed 62,
    unstable values 7, wall-clock lines masked 10, values for review 11.
    `tools/extract_notebook.py --check`: identical.
+
+Findings (from phase 4, 11 December 2026):
+
+- R19. **Memoising Appendix F's fits saves almost nothing.** Counted over one run of the report:
+  `profile_of` is called 406,068 times with 404,122 distinct arguments, and `class_r_squared`
+  13,214 times with 13,187 distinct ones. `locate_fit` already keeps its own memo (`seen`), and
+  the other blocks evaluate the ladder's points once each. Batching alone takes `class_r_squared`
+  from 16.4 s to 3.9 s under cProfile (decision I22).
+- R20. **Two operations change their last bits when they are stacked.** On a class's items at one
+  (n, Λ): `phi_u @ basis.T` differs from `basis @ phi_u` row by row (512 of 3,232 values at
+  `absolute_max`, n = 4, Λ = 37.3, uniform prior, by up to 6.9e-18); and `q[:, mask]` comes out in
+  column-major order, so its row sums take another order than `q[mask].sum()` (331 of 500 rows
+  in a random check). The batch writes B φ_u as a left-to-right, unfused sum over the m
+  directions, and makes each masked block contiguous before summing it. The products
+  Bᵀ W f, the 2×2 solves, the dot products over m and the read-out's normalizing sum gave equal
+  bits stacked and alone.
+
+#### P4 process (11 December 2026)
+
+1. **The profile, at phase 3's head.** Appendix F took 19 s, and 40 s under cProfile: the unimodality
+   bootstrap 22.8 s (`nearest_unimodal` 18.8 s over 382,191 calls, `random.choices` 3.0 s), the
+   fits about 16 s (406,068 calls of `profile_of`). Python is 3.11, whose `sum()` over floats
+   adds left to right, so the C code can copy it.
+2. **The C fit.** `nearest_unimodal` moved from `appf_xiang.py` to `reference.py` unchanged, as
+   the specification. `csrc/unimodal.c` copies its merge sequence (the step back after each
+   merge included), its float / int divisions, its left-to-right sums and its strict `<` between
+   candidate modes. `core.nearest_unimodal` runs it, or reference.py under `PCSR_PURE=1`.
+   `unimodality_test` and the draws are unchanged: `random.Random(500).choices`.
+3. **The C fit against reference.py** (`tests/test_unimodal.py`, 5 tests, 1 s): every
+   distribution of counts out of 4 on six cuts (15,624), 17 edge cases, 20,000 random inputs
+   (half of them bootstrap-like count vectors) and the bootstrap itself on five count vectors
+   give equal bits: the same distance, the same distribution, the same p. In the failing
+   direction, three mutations of the C code each fail the test: summing q right to left,
+   letting a later mode win a tie, and dropping the step back after a merge.
+4. **The batched fits.** `class_profiles` (R19, R20, I22); `class_r_squared` calls it.
+   `tests/test_appf_fits.py` (6 tests): both classes, all items and each image type, the three
+   read-outs, both base world priors, five n and five Λ, against `profile_of`, equal bits. Its first
+   run failed at the model read-out (R20's B φ_u), which the written-out sum fixed. Then the
+   whole report was run with each of the 13,214 batched calls (404,936 item profiles) checked
+   against `profile_of`: all equal, and the text identical to phase 3's.
+5. **Acceptance run** (`make build`, then `run all --plots`): **31.5 s** (tc4 3 s, tc4b 14 s,
+   appf 4 s, appg 4 s, the rest 0–2 s), against 45.6 s in phase 3.
+   - `results/appf_xiang.txt` is byte-identical to phase 3's, so every p-value of F.15 is
+     unchanged; so is the run with `PCSR_PURE=1` (11 s). Phase 3's package (`git archive HEAD`),
+     run beside it, takes 19 s for the same text.
+   - Every other report's text is identical to phase 3's except the wall-clock lines.
+   - Under the rules: roundoff residuals changed 62, unstable values 7, wall-clock lines masked 10,
+     values for review 11, the same as in phase 3.
+   - `make test`: 44 passed (`test_against_baseline` 25, `test_core_equivalence` 6,
+     `test_hessian` 2, `test_unimodal` 5, `test_appf_fits` 6); `tools/extract_notebook.py
+     --check` identical.
+   - No report that draws a plot changed in this phase.

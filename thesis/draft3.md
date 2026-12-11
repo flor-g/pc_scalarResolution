@@ -126,3 +126,8 @@ value.
   - No residual quotation's source changed beyond phase 2's entry above.
   - The wall-clock values all move (tc4b lines 181–182, 200–201, 219–220: about 1 µs per step
     in place of 16–17; appg lines 61–64): §2 item 4.
+- Phase 4 (11 December 2026; the C unimodal fit and the batched fits, refactoring.md P4 process):
+  none. `results/appf_xiang.txt` is byte-identical to phase 3's, every p-value of F.15 included,
+  and the other reports change only in their wall-clock lines. `appf_xiang.md` line 379's
+  description of the test (2,000 draws) stays true; the draws are still Python's `random`, with
+  the seed the report prints (500).
