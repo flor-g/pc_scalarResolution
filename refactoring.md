@@ -808,6 +808,12 @@ Findings (from phase 3, 10 December 2026):
   workaround with it. `MacOSX15.4.sdk` links: built with `make build
   SDKROOT=…/MacOSX15.4.sdk`, `make results` prints the committed text except the wall-clock
   lines, and `make test` passes, 33/33.*
+  *Resolved 11 December 2026: the author removed the tools and reinstalled them
+  (`xcode-select --install`). The reinstalled tools are still 26.6.0.0.1781586589, now with SDKs
+  15.4 and 26.5 only (`MacOSX27.0.sdk` is gone), and `xcrun` picks `MacOSX.sdk` → 26.5. After
+  `make clean`, `make build` links with no `SDKROOT`; `make results` prints the committed text
+  except the wall-clock lines; `make test` passes, 33/33. The Makefile keeps its note on
+  `SDKROOT` for a machine where the default SDK does not link.*
 - R18. **The build leaves `src/pcsr/_core.abi3.so` in the tree, and `.gitignore` does not cover
   it.** An editable install puts the compiled module beside the sources. Built by hand
   (`python src/pcsr/_build_core.py`), it also leaves `_core.c` and `_core.o` there. A change to
