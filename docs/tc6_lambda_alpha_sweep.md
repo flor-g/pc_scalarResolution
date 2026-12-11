@@ -288,8 +288,8 @@ $0.100$ to $4.250$ over the $33$ cells, with $\lambda_{\max}(H)$ between $2.0$ a
 **every cell of the band is integrable at the $\theta_u$ its conjunction needs**, and the conjunction,
 once met, holds from that $\theta_u$ all the way to $\theta_u^\ast$ in all $33$. Eq. (20) started
 from $\theta_u(0)=0$ passes the threshold within one or two updates. Code Cell 2b runs three rows of
-this kind end to end, two of them cells of the band, without the closed form at any step (Text cell
-4, *Integration cost and conditioning*).
+this kind end to end, two of them cells of the band, without the closed form at any step (
+TS4, *Integration cost and conditioning*).
 
 **The same plane under the delta read-out.** Code Cell 4 also reads the mode shift and mode position
 criteria of TS4 Part D off every cell. The mode position criterion holds in the same $59$

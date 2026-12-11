@@ -201,8 +201,8 @@ it and draws nothing from it.
 
 **The cell of *all* has two ends, and $n$ fixes only one of them.** The cell runs from $\theta_L$ to
 the grid's cut at $+Z$, so its width in log-odds is $Z-\theta_L$. Everything above moves the lower
-end by varying $n$. The half-width moves the upper end, and it is stipulated in the same way: Text
-cell 3 Sec. 1 separates it from the node count $K$, which is an accuracy parameter that the
+end by varying $n$. The half-width moves the upper end, and it is stipulated in the same way:
+TS3 Sec. 1 separates it from the node count $K$, which is an accuracy parameter that the
 specification check reports converging, whereas Eq. (1) carries the state onto the whole of
 $\mathbb{R}$ and cutting it at $\pm Z$ bounds the state space instead. The cell runs a second
 ladder over $Z$ at fixed node spacing, so that truncation is varied and resolution is not, and

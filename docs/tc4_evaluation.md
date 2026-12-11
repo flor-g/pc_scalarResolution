@@ -117,8 +117,8 @@ about how such an effect could show up *in this model*, not a definition of scal
 everything reported below is relative to them. Both are stated on the read-out $q$ of Eq. (12),
 which is kept for comparison with the probabilistic accounts, and are called the **mass shift
 criterion** and the **mass position criterion** where the read-out needs naming; the posterior of the
-construction itself, the delta at the settled state, is reported beside them in Part D and Text
-cell 4b, with a mode shift and a mode position criterion of its own. The two pairs are not assumed to agree, and they do not always: over the
+construction itself, the delta at the settled state, is reported beside them in Part D and
+TS5, with a mode shift and a mode position criterion of its own. The two pairs are not assumed to agree, and they do not always: over the
 plane of TS7 the two position criteria agree in all $121$ cells and the two shift criteria
 disagree in $35$. Eq. (37) is this shift, written out where TS7 maps it.
 

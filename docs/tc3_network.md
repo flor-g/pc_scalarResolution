@@ -111,8 +111,8 @@ the most likely $\zeta$, with nothing left to read off. It is not taken, for thr
    point has no width.
 
 The price is stated with the choice. The network carries a value at every node, which is an
-unnormalized distribution over $s$, and a statement about $s$ has to be read off that field; Text
-cell 4 gives the two ways it is read.
+unnormalized distribution over $s$, and a statement about $s$ has to be read off that field;
+TS4 gives the two ways it is read.
 
 ---
 

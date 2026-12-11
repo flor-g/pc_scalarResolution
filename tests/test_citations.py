@@ -122,6 +122,12 @@ def test_no_former_form(path):
     old = [f"{path.name}:{i}: {m.group(0)!r}" for i, line in enumerate(text.split("\n"), 1)
            for m in OLD.finditer(line)]
     old += [f"{path.name}: \\tag{{{t}}}" for t in re.findall(r"\\tag\{([A-G]\d+)\}", text)]
+    # across line breaks too (docs/ is wrapped); in docs/ also the units' former names ("Appendix A" in
+    # the paper is Millidge et al.'s)
+    spread = OLD.pattern.replace(" ", r"\s+") + (r"|Text\s+[cC]ells?\s+\d|Appendix\s+[A-G]\b"
+                                                   if path.parent == DOCS else "")
+    old += [f"{path.name}: {m.group(0)!r}" for m in re.finditer(spread, text) if "\n" in m.group(0)
+            or path.parent == DOCS and re.match(r"Text|Appendix", m.group(0))]
     assert not old, "\n".join(old)
 
 
