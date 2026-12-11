@@ -337,6 +337,8 @@ Each phase ends with every check so far passing. Commit each phase separately.
    p-values do not change. Moving to NumPy's generator would be tidier but would change them slightly.
 5. **`infer(record_history=True)` is the default** and costs about 30% per call. The proposal makes
    `False` the default and passes `True` in the five places that read the history.
+   *Approved by the author, 10 December 2026 ("section 9 item 5 approved"); made in phase 3. The
+   places are listed under R2.*
 
 6. **The paper's footnotes name the notebook.** `[^repo]` and `[^terms]` in both `draft2.md` and
    `short_version.md` say "the Python implementation in `main.ipynb`" and "The notebook `main.ipynb`
@@ -429,6 +431,7 @@ Instructions (the author, verbatim):
   there. Then after all phases are finished, we redo the prose in one go."
 - 10 December 2026: "update them in phase 7; now start phase 2"
 - 10 December 2026: "write the rule and finish phase 2"
+- 10 December 2026: "section 9 item 5 approved"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -473,7 +476,14 @@ Findings (from the inspection of 10 December 2026):
   lines that cite; the citations number 150 and 34 (`grep -o`), the files unchanged since
   `3551fa9`.*
 - R2. `record_history` occurs 12 times in the code cells. The five call sites that read the history
-  (§9 item 5) are to be listed by name before the default is changed.
+  (§9 item 5) are to be listed by name before the default is changed. *Listed 10 December 2026,
+  in `src/pcsr` at `3219118`: the history is read five times, by four `infer` calls.
+  `check_specification` (tc4 line 199) is read at line 224 (the F trace) and line 292 (the
+  derivative trace); the floor measurement (tc4 lines 1503–1504) at line 1505, and it already
+  passes `record_history=True`; `complexity_report`'s step-count table (appg line 133) at line 137,
+  and its n ladder (appg line 165) at line 168. So three calls rely on the default and must pass
+  `True` when it changes: tc4 199, appg 133, appg 165. Every other `infer` call passes `False`
+  already, `learn_theta_u` included (network.py line 832).*
 - R3. Both paper files name `main.ipynb` in two footnotes each (§9 item 6).
 - R4. The plan named itself `codebase_refactoring.md`; the file is `refactoring.md`. Fixed in §7.
 
