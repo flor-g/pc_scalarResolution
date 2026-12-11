@@ -3,7 +3,9 @@
 Started 10 December 2026. During the refactoring (`refactoring.md`), no prose is edited: not
 `docs/`, not `draft2.md`, not `short_version.md`. Every change that the refactoring makes necessary
 is listed here instead, as each phase finds it. When the last phase is finished, the prose is
-redone in one pass from this list, and this file becomes the third draft.
+redone in one pass from this list, and this file becomes the third draft. *The pass was made on
+11 December 2026, in place in `draft2.md` and `short_version.md` (the author's choice); this file
+stays the list, and §5 gives what was done for each item and what was found.*
 
 Each item names the file and the line at the time it was listed (`docs/` at `150b0a9`, the paper
 files at `3551fa9`), what changes, and the phase or finding that requires it. Counts were made by
@@ -248,3 +250,53 @@ value.
   at n = 2 as well, and at n = 7 under the flat and skewed-high priors; "from two to six atoms",
   or "up to the respective thresholds", would match it. *Decided by the author, 11 December 2026:
   "from two to six atoms".*
+
+## 5. The prose pass (11 December 2026)
+
+Made in place, on the author's word ("Now the prose pass"); each item above, by commit.
+
+- §1 item 1, the citations: `c9a70c3`, with `7642836` for four references in `docs/` that a line
+  break had split. 184 citations as TS1–TSD; the paper's two introductions of the label say how
+  the units are numbered; the appendix equations as (8.1)–(D.3), in `docs/`' tags and every
+  citation; `docs/`' own 112 "Text cell N" and 80 "Appendix X" renumbered too. `test_citations`
+  reads the TS form only and refuses the former forms, across line breaks.
+- §1 item 2, the footnotes: `c9a70c3`, as decided; `contribution_statement.md` reads "in the
+  accompanying codebase"; the paper's six other "notebook"s name the codebase (checks) or the
+  technical supplement (reports, notation).
+- After phase 8, line 549: "From two to six atoms", `c9a70c3`.
+- §2 items 1–3 and 6: `d699596`. Header lines on the eleven units with code (TS1 and TS2 have
+  none); "Code Cell X" as "the report" or "TSn's report"; "this notebook" as "this supplement" or
+  "this codebase"; the code anchors kept, each followed by a line linking its module; the contents
+  table by unit; `zeros(...)` in TS2's pseudocode.
+- §4 phase 6, the diagnostic plots: shown after the anchors of TS4, TS5 and TS7 (`d699596`), and
+  in the supplement PDF (`64c5a33`).
+- §2 item 4 and §4 phase 8, the wall clock: `ed11748`, with the tc6 line and the three comments of
+  `tc4_evaluation.py`; `test_against_baseline` lists the tc6 line as reworded (rule 5).
+- §2 item 5, the residuals: `bfb40d3`, 36 quotations as bounds. Both quotations listed as having
+  no printed source have one (appd line 55, tc5_probes line 30).
+- §4 phase 7: the overfull displays and the supplement PDF, `64c5a33`; `prose_numbers`' list read,
+  `dd1c53a`; the paper PDFs and the short version's word count (5,937), `e3dd22a`; §3 items 1–3
+  read again, with the README's note on the citations rewritten (this commit).
+
+Found in the pass and corrected:
+
+- `docs/README.md` gave TSB's equations as (B.1)–(B.7); it has nine, §6 holding (B.8) and (B.9).
+- Three quotations of values that phase 2 changed, which §4 above had recorded as quoted nowhere:
+  `tc4_evaluation.md` 22 (7.7 → 7.8 × 10⁻⁷) and 511 (138,390 → 138,389 steps),
+  `tc6_lambda_alpha_sweep.md` 95 (59 → 60 cells).
+- `tc4_evaluation.md` 595: the separation where the flow halts, for the three rows the sentence
+  names, runs to 1.2 × 10⁴, not 1.5 × 10⁴ (the skewed-low row's).
+- TS6 §1: "fifteen orders of magnitude" above the roundoff is about twelve, and 3.6 × 10⁻¹⁵ is not
+  machine epsilon; both now read against the bound.
+
+Left for the author:
+
+- `tc4_evaluation.md` 134 quotes a learning probe ($\theta_u=-7.567$ after $60$ updates,
+  gradient $-0.627$) that neither `results/` nor `results/baseline/` prints.
+- The code and the reports' printed text still name the units the notebook's way: 35 printed
+  lines (in `results/`) and 172 lines of `src/pcsr/`, in comments and print statements.
+  Rewording a printed line changes a report's text, as the tc6 line did.
+- `short_version_abridgements.pdf` was printed from a browser and is not rebuilt; its source, the
+  `.md`, has the new counts.
+- Four overfull boxes in the supplement PDF (18.0 pt and less) and one in the short version's
+  (a 244 pt vbox at output) were there before the pass.

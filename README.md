@@ -42,10 +42,11 @@ quotes, into `results/`.
 tests.
 
 **The notebook.** The model was first written as a Jupyter notebook, `main.ipynb`, in PyTorch. The
-paper cites its text cells as *nbtc* (notebook text cell) and its appendices as *nbax* (notebook
-appendix). The supplement keeps the notebook's text, section numbers and anchors, so *nbtc 3 §7* is
-§7 of `docs/tc3_network.md` and *nbax F §11* is §11 of `docs/appf_xiang.md`. The notebook was
-retired on 11 December 2026; it is kept in the git history at the tag `notebook-final`, and
+supplement keeps the notebook's text, section numbers and anchors in thirteen units, which the paper
+cites as TS1 to TSD, numbered in hexadecimal: the notebook's text cells 1, 2, 3, 4, 4b, 5 and 6 are
+TS1 to TS7, and its Appendices A, B, C, D, F and G are TS8, TS9 and TSA to TSD. So *TS3 §7* is §7
+of `docs/tc3_network.md` and *TSC §11* is §11 of `docs/appf_xiang.md`; earlier drafts cited them as
+*nbtc 3 §7* and *nbax F §11*. The notebook was retired on 11 December 2026; it is kept in the git history at the tag `notebook-final`, and
 `results/baseline/` holds the outputs it printed, against which the package is tested. Appendix E,
 a descending relay, was retired earlier and is not part of the public repository.
 

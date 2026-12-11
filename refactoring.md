@@ -2,7 +2,8 @@
 
 Status: phases 0, 1, 2, 3, 4, 6, 7 and 8 done, and phase 5 except its cache (10–11 December 2026;
 the cache is not built, decision I23, confirmed by the author; I24 and I25 confirmed). The plan was written 10 December
-2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
+2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5. The prose pass was
+made on 11 December 2026 (`thesis/draft3.md` §5); the closing of this record waits for the author.
 
 ## 1. Summary
 
@@ -351,7 +352,7 @@ Each phase ends with every check so far passing. Commit each phase separately.
    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
    | New | TS1 | TS2 | TS3 | TS4 | TS5 | TS6 | TS7 | TS8 | TS9 | TSA | TSB | TSC | TSD |
 
-   *Done in the prose pass (held), with `tests/test_citations.py` taught the new form. The
+   *Done in the prose pass (11 December 2026, `c9a70c3`, `7642836`), with `tests/test_citations.py` taught the new form. The
    appendices' equations, (A1)–(G3) at present, become unit.number (approved by the author,
    11 December 2026): (A1) → (8.1), (B2) → (9.2), (C1) → (A.1), (D9) → (B.9), (F3) → (C.3),
    (G3) → (D.3). Hazard: TSA–TSD are not
@@ -514,6 +515,8 @@ Instructions (the author, verbatim):
   `tc4_evaluation.py` in the same terms); then, asked where the paper's changes go: "Edit in place
   (Recommended)": `draft2.md` and `short_version.md` are edited, and `thesis/draft3.md` stays the
   list of changes, each item marked done.
+- 11 December 2026: the prose pass made (`c9a70c3` to `e3dd22a` and the commit that records it;
+  `thesis/draft3.md` §5 gives each item, what was found, and what is left for the author)
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
