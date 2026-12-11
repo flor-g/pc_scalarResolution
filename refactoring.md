@@ -443,6 +443,7 @@ Instructions (the author, verbatim):
 - 11 December 2026: "I21 item 1 approved." (with `xcode-select --install`'s reply: the tools are
   already installed)
 - 11 December 2026: "use Python random; now start phase 4"
+- 11 December 2026: "I22 confirmed"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -488,7 +489,8 @@ profile and the baseline describe the same notebook.
   for bit; `test_against_baseline` passes, 25/25, with the same counts as in phase 3;
   Appendix F takes 4 s (19 s at phase 3's head, run the same way), and `run all --plots` takes
   31.5 s. This record and
-  the code are in one commit. Process below.
+  the code are in one commit. I22 confirmed by the author, 11 December 2026. Process
+  below.
 - [ ] P5 cache, `numbers.json`, `test_paper_numbers`
 - [ ] P6 figures
 - [ ] P7 supplement, citations, deletion, README, `agent/agent.md`
