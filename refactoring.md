@@ -438,6 +438,8 @@ Instructions (the author, verbatim):
   functionality."
 - 11 December 2026: "can you say more about the fixed order of summation? All other are approved.
   The cli tools should be updated now."
+- 11 December 2026: "I21 item 1 approved." (with `xcode-select --install`'s reply: the tools are
+  already installed)
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -473,8 +475,8 @@ profile and the baseline describe the same notebook.
   `test_against_baseline` passes, 25/25, with two sites added on the author's word (process
   step 7); every step count is identical to phase 2's except appg line 42, which returns to the
   baseline's; the 8 plots are pixel-identical to the notebook's; `run all --plots` takes 46 s.
-  I21 awaits the author's confirmation (items 2-6 confirmed 11 December 2026; item 1 under
-  discussion). This record and the code are in one commit. Process below.
+  I21 confirmed by the author, 11 December 2026. This record and the code are in one commit.
+  Process below.
 - [ ] P4 C `nearest_unimodal`; Appendix F's fits
 - [ ] P5 cache, `numbers.json`, `test_paper_numbers`
 - [ ] P6 figures
