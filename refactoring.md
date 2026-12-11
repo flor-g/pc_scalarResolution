@@ -1,6 +1,6 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phase 0 done (10 December 2026); phase 1 not started. The plan was written 10 December
+Status: phases 0 and 1 done (10 December 2026); phase 2 not started. The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -415,6 +415,7 @@ Instructions (the author, verbatim):
 
 - 10 December 2026: "start P0 in refactoring.md. Record your process in refactoring.md"
 - 10 December 2026: "I16: confirmed"
+- 10 December 2026: "R6: rewrite approved; now start phase 1"
 
 Checkpoint: `bd5f0e8` (the plan's commit; the tree was clean except the untracked
 `pc_scalarResolution.zip`). The notebook's blob there is `b05ae3e`, the same as at `efbd587`, so the
@@ -424,7 +425,11 @@ profile and the baseline describe the same notebook.
   byte-identical and word-identical to the cells, and the word counts equal §5's table; the
   comparison rule's own tests pass. Commits `2720ee6` (baseline), `4365115` (docs), `d9b1db9`
   (test); this record in the commit that follows them. Process below.
-- [ ] P1 move to `src/pcsr/` on PyTorch
+- [x] P1 (10 December 2026): the code moved to `src/pcsr/` on PyTorch; `python -m pcsr run`.
+  Acceptance: `test_against_baseline` passes, 17/17; 8 of the 10 reports are byte-identical to the
+  baseline, and the other two differ only in their 10 wall-clock lines; the 8 plots are
+  pixel-identical. Commits `e3d6fd4` (move), `63ea2fe` (runner), `e71bbda` (results); this record
+  in the commit that follows them. Process below.
 - [ ] P2 NumPy
 - [ ] P3 C `settle`
 - [ ] P4 C `nearest_unimodal`; Appendix F's fits
@@ -459,7 +464,10 @@ Findings (from phase 0, 10 December 2026):
   none of them leads anywhere. No other text cell links to an anchor. The fix is mechanical
   (`](#id)` → `](file.md#id)`), but it changes bytes, so `tools/extract_notebook.py --check` would
   have to apply the same rewrite before comparing. Proposed as a separate commit after the
-  author's word, together with §5 rule 3's header line.
+  author's word, together with §5 rule 3's header line. *Approved and done 10 December 2026
+  (`150b0a9`): the rewrite is part of the extraction, and `--check` also undoes it and compares
+  each file with its cells byte for byte. All 96 links were rewritten, none was left in the old
+  form, and every target exists. §5 rule 3's header line is still to come.*
 - R7. **Block F.16 ran with a connection in the baseline.** `appf_xiang.txt` holds its numbers
   (90 items, the give-a-number and four-step summaries). So §9 item 7 no longer affects the
   baseline: it affects only how the comparison runs offline. The test compares F.16 by default and
@@ -524,3 +532,85 @@ Findings (from phase 0, 10 December 2026):
 7. **Not done in P0, deliberately**: no link rewrite (R6); no header line in the docs files (§5
    rule 3: a separate commit); no `.gitignore` entry for `results/cache/` (phase 5, needs the
    author's approval); nothing pushed, the tag included.
+
+Findings (from phase 1, 10 December 2026):
+
+- R10. **From phase 1 on, the code exists twice.** `main.ipynb` is frozen at `notebook-final`
+  until phase 7 deletes it; every change to the code goes to `src/pcsr/` only. Two things still
+  read the notebook: `figures/nbenv.py` (until phase 6) and `agent/agent.md`'s procedures (until
+  phase 7, §10.1).
+- R11. **The package runs from `PYTHONPATH=src`, not from an installed copy.** `pip install -e .`
+  would write `src/pcsr.egg-info/`, which `.gitignore` does not cover, and a change to
+  `.gitignore` needs the author's approval. Until then the command is
+  `PYTHONPATH=src python -m pcsr run …`, and pytest finds the package through
+  `pythonpath = ["src"]` in `pyproject.toml`. Question for the author: add `*.egg-info/` to
+  `.gitignore`, or keep `PYTHONPATH`?
+- R12. **Data paths are still relative to the working directory.** Appendix F reads
+  `data/xiang_2022/…` as `os.path.join("data", …)`, so `python -m pcsr run appf` must be run from
+  the repository root. §4's resolution from the package is a code change, not a move: it is left
+  for the commit that creates `pcsr/data/xiang.py`.
+- R13. **Phase 1 split code cell 1 by topic, and kept every other cell whole.** §7's `criteria.py`,
+  `plots.py`, `data/xiang.py` and `data/degen.py` do not exist yet. The later reports import what
+  they used from earlier report modules, chiefly from `reports/tc4_evaluation.py`, which provides
+  10 names to seven later modules. Splitting these out moves code between modules, so it gets its own
+  commits, each checked against the baseline.
+- R14. **`run`'s `global` lines are long** (32 names in `tc4b_strong_lambda`). They are the move's
+  mechanical guarantee that each statement binds what it bound in the notebook. Most of the names
+  are loop variables of the plotting code, and only `evaluation_network` is read by a function
+  (Appendix F's). They are shortened when the plotting moves to `pcsr.plots` (phase 6).
+- R15. **Runtime, unprofiled, on this machine: about 870 s for `run all --plots`** (tc4 141 s,
+  tc4b 656 s, appf 30 s, appg 36 s, the rest under 5 s each), against the README's 965 s for the
+  notebook. The difference is not claimed as a gain; §8 phase 8 measures it.
+- R16. **pytest prints one deprecation warning**, from the anyio plugin installed in `.venv`, not
+  from these tests.
+
+#### P1 process (10 December 2026)
+
+1. **Couplings found by analysis, not by reading.** `symtable` over each cell gives the names it
+   reads but does not bind. Besides functions and constants, three objects crossed cells:
+   `evaluation_network` (built in code cell 2, read by every later cell, and, as a global, by
+   Appendix F's `appendix_f_network` and `appendix_f_report`), `prior_rows` (2 → 2b) and
+   `sweep_grids` (4 → C). No cell changes a network after building it (no attribute is assigned
+   outside code cell 1). All use of the global random state is inside `check_specification`, which
+   seeds it first, and no module prints when it is imported. A report can therefore run alone.
+2. **The move is a script**, `tools/move_cells.py`, run on `main.ipynb` at `efbd587`:
+   - code cell 1 is split at its own numbered sections: §§1–2 → `grid.py`, §3 → `priors.py`, and §4
+     with the header and the stopping tolerance → `network.py`. `network.default_network()` is
+     added; it returns `LexicalPredictiveCodingNetwork()`, the expression code cell 2 used;
+   - every other cell becomes `reports/<name>.py`, whole. Its driver statements (the calls that
+     ran the reports, listed by line in the script and asserted to be neither definitions nor
+     imports) move, in order and with the comment lines directly above them, into
+     `run(network, …)` at the end of the module;
+   - additions only: imports for the names that crossed cells; a `global` line in `run` for every
+     name a driver binds; `evaluation_network = network` in place of code cell 2's
+     `evaluation_network = LexicalPredictiveCodingNetwork()`; keyword arguments `base_prior_rows`
+     (tc4b) and `lambda_alpha_grids` (appc); and `return` of `prior_rows` (tc4) and
+     `sweep_grids` (tc6).
+   No driver contains a triple-quoted string, so indenting it into `run` changes no printed text.
+3. **The move is checked by AST.** `--check` regenerates and compares the files, then compares
+   each module's own statements and each `run`'s moved statements with the cell's, in order, by
+   `ast.dump`, once the additions are set aside; every comment line of a cell must appear in its
+   module. Result: 14 modules, "the move changes no statement". Tested in the failing direction:
+   one edited argument in `appb_gain.run` was reported, with exit status 1, and regenerated.
+4. **Runner.** `python -m pcsr run [all | tc4 … appg] [--plots]` builds one network, runs the
+   reports in the notebook's order, and tees each report's stdout into `results/<name>.txt`.
+   When tc4b or appc runs without its producer, the passed object is recomputed by the same call,
+   `base_prior_sweep(network)` or `lambda_alpha_sweep(network)`, with its printing discarded.
+   `pyplot.show` is replaced: with `--plots` it saves the open figures to
+   `figures/diagnostics/<name>_plot<k>.png`, and otherwise it closes them. This replacement lasts
+   until `pcsr.plots` (phase 6).
+5. **Acceptance.** `PYTHONPATH=src python -m pcsr run all --plots`, from the repository root, with
+   a network connection (block F.16 ran):
+   - `tests/test_against_baseline.py`: 17 passed, under pytest 9.2.0 and as a script;
+   - byte-identical to `results/baseline/`: tc4, tc5, tc6, appa, appb, appc, appd, appf. tc4b and
+     appg differ in their `cost:` lines only (6 and 4 lines, all wall clock), with every step count
+     identical;
+   - the 8 plots are pixel-identical to the notebook's (PIL, `ImageChops.difference`). The PNGs
+     stay untracked in `figures/diagnostics/` until phase 6;
+   - the six fast reports, run alone (`run tc5 tc6 appa appb appc appd`), are byte-identical,
+     including appc with `sweep_grids` recomputed. tc4b alone, with `prior_rows` recomputed: see
+     step 7.
+6. **Commits.** The move and its script (`e3d6fd4`); the runner and `pyproject.toml` (`63ea2fe`);
+   the results (`e71bbda`). After the full run, one line of the runner's log message changed
+   (a path outside the repository can be printed), which affects stderr only.
+7. **tc4b alone.**
