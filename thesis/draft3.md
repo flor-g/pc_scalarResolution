@@ -29,6 +29,10 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
 2. **Footnotes that name the notebook** (§9 item 6, R3): `[^repo]` and `[^terms]` in both files
    (`draft2.md` lines 19 and 21; `short_version.md` lines 331 and 333). They say "the Python
    implementation in `main.ipynb`" and "The notebook `main.ipynb` … is available at".
+   *Decided by the author, 11 December 2026: `[^repo]` reads "The codebase is available at
+   https://github.com/flor-g/pc_scalarResolution." In `[^terms]`, "the Python implementation in
+   `main.ipynb`" becomes "the implementation in the codebase" (the agent's proposal, pending the
+   author's confirmation).*
 3. **Numbers the paper quotes that a phase changes**: none so far (checked after phases 1 and 2;
    the paper quotes no roundoff residual). Filled in from §4 below.
 
@@ -48,7 +52,9 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
      appb_gain 2, appd_exclusion 2, tc6_lambda_alpha_sweep 2.
 3. **The code-cell anchors** (R9): `<a id="code1">` … `<a id="codeg">` close Text cell 3 …
    Appendix G and mark the place of a code cell that is no longer there. Keep them, so that old
-   links still resolve, or point them at the modules.
+   links still resolve, or point them at the modules. *Decided by the author, 11 December 2026:
+   point them at the report modules. Each anchor's place names and links the module that now
+   prints what the code cell printed (`src/pcsr/reports/…`).*
 4. **Wall-clock passages** (§9 item 3): `tc4_evaluation.md` lines 510–511 ("seconds rather than
    milliseconds on the machine that ran this notebook"), 554–555 (the wall-clock budget) and 590
    ("The seconds the cell reports are wall clock"); `appg_complexity.md` line 178 ("At the sizes
@@ -60,10 +66,14 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
    appd_exclusion 5, appc_utility_basis 4, appf_xiang 4, appg_complexity 3, tc4_evaluation 3,
    appb_gain 2, tc3_network 1, tc4b_strong_lambda 1, tc6_lambda_alpha_sweep 1. Phases 2 and 3
    change their digits. Either quote the new values or write each as a bound ("below
-   $10^{-14}$"). The values from each phase are listed in §4.
+   $10^{-14}$"). The values from each phase are listed in §4. *Decided by the author, 11 December
+   2026: each is written as a bound. The bound is the power of ten above the largest value its
+   candidate sources print (§4, phase 2), so that it holds under PyTorch, NumPy and the C core;
+   the two quotations no report prints get a source first.*
 6. **PyTorch in the pseudocode** (`tc2_bogacz_construction.md` lines 79–82, `torch.zeros`). The
    listing is pseudocode, not the implementation; it can stay as it is. Listed so that the choice is
-   made.
+   made. *Decided by the author, 11 December 2026: rewritten without PyTorch (`zeros(B, D2)` in
+   place of `torch.zeros(B, D2)`, and the same for the other three lines).*
 7. **Appendix D's autograd Hessian**: phase 2 replaces it with the analytic Hessian. Any sentence
    that says how the Hessian is computed is listed in §4 when phase 2 runs. *Phase 2: none. The
    prose says only that Appendix D solves Eq. (13) "by the same Newton step Sec. 1 uses"
@@ -236,4 +246,5 @@ value.
   places the literal mode outside *all* while the settled mode lies inside *all*"). Appendix A's
   table around the least n (`results/appa_threshold.txt`, "AROUND THE LEAST n") shows that reversal
   at n = 2 as well, and at n = 7 under the flat and skewed-high priors; "from two to six atoms",
-  or "up to the respective thresholds", would match it.
+  or "up to the respective thresholds", would match it. *Decided by the author, 11 December 2026:
+  "from two to six atoms".*

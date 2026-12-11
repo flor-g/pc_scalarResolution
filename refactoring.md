@@ -380,6 +380,12 @@ Each phase ends with every check so far passing. Commit each phase separately.
    `short_version.md` say "the Python implementation in `main.ipynb`" and "The notebook `main.ipynb`
    … is available at". The *nbtc*/*nbax* rewrite (item 1) does not touch them. They need new
    wording, or they stay true only of the `notebook-final` tag.
+   *Decided by the author, 11 December 2026 ("the codebase is available at <github_link>"):
+   `[^repo]` reads "The codebase is available at https://github.com/flor-g/pc_scalarResolution.",
+   the address the footnote already gives (the `origin` remote). `[^terms]`'s "the Python
+   implementation in `main.ipynb`" needs its own wording; the agent proposes "the implementation
+   in the codebase", pending the author's confirmation. The address shows the package only once
+   the branch is merged and pushed; until then it shows the notebook.*
 7. **Block F.16 and the Degen et al. data.** Decision B18 says nothing from the authors' repository
    is vendored, because it carries no licence. The tree's "cached locally" in `data/degen.py` must
    therefore mean `results/cache/`, which is git-ignored, and never a committed file. Without a
@@ -497,6 +503,11 @@ Instructions (the author, verbatim):
   become TS1...n, so renumber all the appendixes. Record the spli as dropped.Record planned test
   files as dropped. Check the uncovered numbers and udate stale estimate. Hold on with 3 and 4."
   (3 and 4: the prose pass and the closing of the record.)
+- 11 December 2026, on the decisions the prose pass waits for: "1. the codebase is available at
+  <github_link>; 2."from two to six"; 3. point at repot modules; 4. write each as bound; 5. rewrite
+  without PyTorch" (1: the footnotes, §9 item 6; 2: `draft2.md` line 549; 3: the code-cell
+  anchors, R9; 4: the roundoff residuals, R5; 5: the pseudocode in `tc2_bogacz_construction.md`;
+  each recorded in `thesis/draft3.md`)
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
