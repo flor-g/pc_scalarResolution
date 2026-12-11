@@ -38,6 +38,10 @@ tc4b, for example) are not residuals and are compared under the 10-digit rule.
 A site in RESIDUALS or UNSTABLE applies only at its listed lines, and only where the line still
 has its text; every other number on the line is compared as above.
 
+5. A line whose wording the author changed after the baseline was printed passes if, and only if,
+   it is listed in REWORDED with both texts exactly: the baseline's and the new. Such lines are
+   listed as reworded.
+
 Option, off by default: PCSR_MASK_F16=1 masks block F.16 of appf_xiang (Degen et al. 2015), which
 needs a network connection (refactoring.md §9 item 7). The masked lines are listed.
 
@@ -63,6 +67,16 @@ COST_LINE = re.compile(r"^\s*cost:")
 BLOCK_START = re.compile(r"^F\.\d+ ")
 ROUNDOFF = 1e-10
 RESIDUAL_BOUND = 1e-10
+
+# Lines reworded after the baseline, by the author's decision (rule 5): (report, line) -> the baseline's
+# text, the new text, and the decision. The baseline itself is never regenerated.
+REWORDED = {
+    ("tc6_lambda_alpha_sweep", 49): (
+        "      to theta_u* in 33 of them. What costs hours is theta_u*, not the mass conjunction.",
+        "      to theta_u* in 33 of them. What exceeds the integration bound is theta_u*, not the mass "
+        "conjunction.",
+        "the author, 11 December 2026: at the C core's speed 'hours' holds only at the top of the range"),
+}
 
 # The roundoff residuals (decision I18). Each site: the report; the line with every number replaced
 # by <n>, as an exact string or, for a table, a regular expression (prefix "re:"); the positions of
@@ -299,6 +313,11 @@ def compare(base_text, new_text, mask_degen=False, report=None):
             masked.append(f"line {k}: {b.strip()[:100]}")
         if b == n:
             continue
+        if (report, k) in REWORDED:
+            old, wording, _ = REWORDED[(report, k)]
+            if b == old and n == wording:
+                reviews.append(f"line {k}: reworded")
+                continue
         bt, bn = split_numbers(b)
         nt, nn = split_numbers(n)
         if bt != nt:
@@ -414,6 +433,21 @@ def test_rule_signs_and_hyphens():
 def test_rule_text_and_line_count():
     assert compare("PASS  Sec. 1", "FAIL  Sec. 1")[0]
     assert compare("a\nb", "a")[0]
+
+
+def test_rule_reworded_passes_only_as_listed():
+    (report, k), (old, wording, _) = next(iter(REWORDED.items()))
+    base = _text(report).splitlines()
+    assert base[k - 1] == old
+    new = base.copy()
+    new[k - 1] = wording
+    failures, reviews, *_ = compare("\n".join(base), "\n".join(new), report=report)
+    assert not failures and f"line {k}: reworded" in reviews
+    new[k - 1] = wording + "."                               # any other wording still fails
+    assert compare("\n".join(base), "\n".join(new), report=report)[0]
+    new[k - 1] = wording                                     # and the listing is for its own line only
+    moved = base[:k - 1] + [base[k - 1], wording] + base[k:]
+    assert compare("\n".join(base + [""]), "\n".join(moved), report=report)[0]
 
 
 def test_rule_f16_mask_is_opt_in():

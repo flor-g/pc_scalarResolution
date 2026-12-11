@@ -355,7 +355,7 @@ def plane_summary(grids, verbose=True):
             print(f"      Eq. (20) from theta_u(0) = 0 passes the threshold in at most "
                   f"{np.nanmax(updates):.0f} update(s), and the mass conjunction then holds")
             print(f"      to theta_u* in {int(grids['crit_holds'][met].sum())} of them. "
-                  f"What costs hours is theta_u*, not the mass conjunction.")
+                  f"What exceeds the integration bound is theta_u*, not the mass conjunction.")
         print("    floor in Lambda by alpha (mass shift / mass position criterion):")
         print("      " + "  ".join(
             f"{a:.0f}: {summary['first_floor'][a] or '-':>}/{summary['second_floor'][a] or '-'}"

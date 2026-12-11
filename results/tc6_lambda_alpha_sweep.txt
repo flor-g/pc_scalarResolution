@@ -46,7 +46,7 @@ THE PLANE IN NUMBERS (each cell at its own learned theta_u*)
       |theta_crit| from 0.100 to 4.250, with lambda_max(H) there from 2.0 to 20.1,
       33 of them within 3e+03 and so integrable, against 3.5e+04 to 3.6e+07 at theta_u*;
       Eq. (20) from theta_u(0) = 0 passes the threshold in at most 2 update(s), and the mass conjunction then holds
-      to theta_u* in 33 of them. What costs hours is theta_u*, not the mass conjunction.
+      to theta_u* in 33 of them. What exceeds the integration bound is theta_u*, not the mass conjunction.
     floor in Lambda by alpha (mass shift / mass position criterion):
       1: 512.0/2.0  2: 256.0/2.0  4: 128.0/2.0  8: 64.0/2.0  16: 32.0/64.0  32: 32.0/256.0  64: 16.0/512.0  128: 2.0/1024.0  256: 2.0/-  512: 2.0/-  1024: 2048.0/-
   the override diagonal, where shift(no) > 1/2:

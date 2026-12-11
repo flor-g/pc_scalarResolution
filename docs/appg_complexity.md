@@ -176,11 +176,11 @@ with $U_{\max}$ the cap, and the maximum taken over the $\theta_u$ the flow pass
 The memory is $\Theta(Km)$ for $B$, and $\Theta(mN)$ for the history of an inference when it is
 recorded.
 
-**The counts describe arithmetic and not seconds.** At the sizes this notebook runs, the time per Euler
-step, printed on the report's `cost:` lines, grows far more slowly than $K$ from $K=101$ to
-$K=3201$ on the machine that ran it, because a fixed overhead per operation outweighs the
-arithmetic at these sizes. The notebook therefore quotes step
-counts wherever a comparison has to survive a change of machine (TS4).
+**The counts describe arithmetic and not seconds.** The time per Euler step, printed on the report's `cost:`
+lines, grows in proportion to $K$ from $K=101$ to $K=3201$ on the machine that ran it,
+from $0.9$ to about $33$ µs, as the $\Theta(Km)$ cost of a step in §2's
+table predicts at fixed $m$. On the notebook's
+PyTorch implementation it grew far more slowly, from $45.5$ to $70.5$ µs, because a fixed overhead per operation outweighed the arithmetic at these sizes. Seconds therefore depend on the implementation as well as on the machine, and this supplement quotes step counts wherever a comparison has to survive a change of either (TS4).
 
 <a id="codeg" name="codeg"></a>
 

@@ -509,9 +509,9 @@ subsystem as it proceeds:
 
 At the stationary point $\theta_u^\ast=-28.4375$ the system is $\sim\!405\times$ stiff, and under
 the commitment an inference there takes some $170\lambda_{\max}(H)$ Euler steps: $138{,}390$ to
-$138{,}398$ of them at $\mathrm dt=1.54\times10^{-4}$, which is seconds rather than milliseconds on
-the machine that ran this notebook. Step counts are quoted below rather than seconds wherever the
-comparison has to survive a change of machine.
+$138{,}398$ of them at $\mathrm dt=1.54\times10^{-4}$, which took seconds on the notebook's PyTorch
+implementation and takes about a tenth of a second on the C core. Step counts are
+quoted below rather than seconds wherever the comparison has to survive a change of machine or, as here, of implementation.
 
 Where the integration is stopped is a choice, and it is worth two paragraphs because it was got
 wrong twice, in the same way. Integration stops when the largest derivative stays below a tolerance
@@ -553,8 +553,8 @@ of $2$.
 
 **What is integrated, and what is not.** The evaluation integrates wherever
 $\lambda_{\max}(H)\le3\times10^{3}$ and reads Eqs. (15)–(16) elsewhere, which are exact by §8.6, and
-every table says which it did. That bound is a **wall-clock budget on the machine that ran this**
-and carries no commitment: it marks which runs are worth their seconds, not which are possible.
+every table says which it did. That bound is a **wall-clock budget, set on the notebook's PyTorch implementation**,
+and carries no commitment: it marked which runs were worth their seconds there, not which are possible. The C core takes about a fiftieth of that time per Euler step (TSD §4), and the bound is kept as it was set.
 On Part D's four base world priors it admits the Gaussian and $\mathrm{Beta}(1,3)$ rows at $\theta_u^\ast$ and
 not the flat and $\mathrm{Beta}(3,1)$; on TS7's plane, $2$ of $121$ cells. At TS5's
 $\Lambda=512$ no row is integrated *at $\theta_u^\ast$*, where $\lambda_{\max}(H)$ runs from
@@ -563,7 +563,7 @@ halts at**, which is the $\theta_u$ a realization reaches, and three of the five
 end there. Wherever both are available they agree to the stopping tolerance, so correctness is not
 what is at stake. What is at stake is whether the dynamics are shown to reach those fixed points,
 and at $\theta_u^\ast$ under the delta-like base world prior they are not: that inference would be
-$3.98\times10^{8}$ steps, about $5.0$ hours.
+$3.98\times10^{8}$ steps, about six minutes on the C core and about five hours on the notebook's implementation.
 
 **How much of $\theta_u^\ast$ the criteria need.** Much less, and TS5's report measures it rather
 than assuming it. At $\Lambda=512$ the conjunction of Part C turns on at

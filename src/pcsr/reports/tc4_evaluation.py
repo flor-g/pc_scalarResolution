@@ -79,13 +79,14 @@ HALF_WIDTHS = [float(Z) for Z in range(5, 11)]
 # lambda: the same linear cost as everywhere else. The table is here as the evidence for
 # the scaled tolerance, not as a boundary the model has.
 #
-# So this constant is a WALL-CLOCK BUDGET on this machine, carrying NO THEORETICAL
-# COMMITMENT. Eqs. (15)-(16) give the fixed point exactly at every theta_u, Part A
-# checks `infer` against them wherever it runs, and the only question this gate settles
-# is which rows are worth the seconds. It is set to admit the theta_u that the halting
-# flow of Eq. (20) actually reaches at Lambda = 512 (lambda up to 2965 at the flat
-# base world prior), and to refuse theta_u*, whose lambda of about 2e6 would cost hundreds of
-# hours.
+# So this constant is a WALL-CLOCK BUDGET, set on the notebook's PyTorch implementation,
+# carrying NO THEORETICAL COMMITMENT. Eqs. (15)-(16) give the fixed point exactly at every
+# theta_u, Part A checks `infer` against them wherever it runs, and the only question this
+# gate settles is which rows are worth the seconds. It is set to admit the theta_u that the
+# halting flow of Eq. (20) actually reaches at Lambda = 512 (lambda up to 2965 at the flat
+# base world prior), and to refuse theta_u*, whose lambda of about 2e6 takes some 4e8 Euler
+# steps: about five hours on PyTorch, about six minutes on the C core. The bound is kept
+# as it was set (refactoring.md R30).
 FEASIBLE_STIFFNESS = 3.0e3
 
 # How far past its own stopping tolerance an integration may land and still be called
@@ -1143,9 +1144,9 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
 # ============================================================================
 #
 # The criterion is read at each base world prior's learned theta_u*. Under the delta-like base world prior of
-# Code Cell 2b that is theta_u* = 1408, where lambda_max(H) = 2.0e6 and one inference is hours:
-# the row is exact by Sec. 8.6 but not integrated. That invites the wrong inference,
-# that the implicature is the thing costing hours. It is not, and the two are separable:
+# Code Cell 2b that is theta_u* = 1408, where lambda_max(H) = 2.0e6 and one inference is about
+# 4e8 Euler steps: the row is exact by Sec. 8.6 but not integrated. That invites the wrong
+# inference, that the implicature is what costs those steps. It is not, and the two are separable:
 #
 #   the THRESHOLD, the least |theta_u| at which the conjunction of Text cell 4 Part C
 #   holds, by bisection on the ray from 0 to theta_u*, with a check that it then holds
@@ -1160,7 +1161,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
 # inside every one of them, then Eqs. (18)-(19) integrated at the theta_u they reach,
 # and the conjunction read off that integrated fixed point.
 #
-# Seconds here are wall clock on the machine that ran the notebook, and stand in for two
+# Seconds here are wall clock on the machine that runs the report, and stand in for two
 # machine-independent quantities the table gives beside them: the Euler steps an
 # inference takes, and the separation 4 lambda_max(H) that the timescale commitment
 # demands between the error and the state units. Neither is a cost the process being
