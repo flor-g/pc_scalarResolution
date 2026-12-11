@@ -1,0 +1,65 @@
+APPENDIX G: THE COMPUTATIONAL COMPLEXITY OF THE SIMULATION
+  Eq. (G1): spec H = {1 (m times), 2 (K - m times), theta_u^2 + 2 (m times)} at sigma = 1,
+  so the condition number kappa(H) = lambda_max / lambda_min = theta_u^2 + 2.
+
+  1. THE SPECTRUM OF H AGAINST EQ. (G1), at theta_u in {0, 1, 10, -28.4375 (theta*), 1000}
+        K   m   largest |lambda_k - (G1)_k| / lambda_max    largest |`stiffest_state_rate` - dense lambda_max| / lambda_max
+                over the five theta_u
+       51   1   1.9e-15                                    2.8e-16
+       51   2   1.2e-15                                    1.2e-16
+       51   3   1.6e-15                                    5.9e-16
+      101   1   1.6e-15                                    3.0e-16
+      101   2   1.5e-15                                    5.6e-16
+      101   3   1.4e-15                                    4.7e-16
+      201   1   2.1e-15                                    3.0e-16
+      201   2   1.5e-15                                    5.6e-16
+      201   3   1.8e-15                                    9.8e-16
+    largest over all 45 configurations: 2.1e-15 against Eq. (G1), 9.8e-16 for `stiffest_state_rate`
+    the same for sigma (L, S, u) in (2.0, 1.0, 1.0), (1.0, 3.0, 1.0), (2.5, 4.0, 1.5), m = 2, 3, and
+    an orthonormal, a random and a rank-deficient basis: largest over 90 configurations 9.6e-16
+    at the evaluation network's theta* = -28.4375:
+      lambda_max from `stiffest_state_rate` 810.6907, theta*^2 + 2 = 810.6907, lambda_min 1.0000
+      kappa(H) = 810.69; the stiffness ratio of Text cell 4, Eq. (28)'s phi_u rate over the phi_S rate 2, is 404.85
+
+  2. EULER STEPS AGAINST EQ. (G2), under "some", theta_u FIXED as a control (the step
+  count is read as a function of theta_u, which theta* does not vary), tau_epsilon and dt
+  at their defaults. 'decay x 8 kappa' is the largest derivative's decay per step over the
+  second half of the run, times 8 kappa(H); 'recurrence' is the same quantity predicted by
+  the slow factor of `infer`'s update order at lambda_min(H) = 1 (Sec. 3).
+        K   m  theta_u  kappa(H)   steps N  N / kappa  decay x 8 kappa  recurrence  N dt / tau_phi
+       51   2        2         6      1223      203.8           1.0334      1.0333           25.48
+       51   2        5        27      5312      196.7           1.0069      1.0070           24.59
+       51   2       10       102     19073      187.0           1.0019      1.0018           23.37
+       51   2       20       402     70849      176.2           1.0005      1.0005           22.03
+      101   2        2         6      1224      204.0           1.0333      1.0333           25.50
+      101   2        5        27      5314      196.8           1.0070      1.0070           24.60
+      101   2       10       102     19077      187.0           1.0018      1.0018           23.38
+      101   2       20       402     70865      176.3           1.0005      1.0005           22.04
+      201   2        2         6      1223      203.8           1.0333      1.0333           25.48
+      201   2        5        27      5313      196.8           1.0072      1.0070           24.60
+      201   2       10       102     19076      187.0           1.0019      1.0018           23.38
+      201   2       20       402     70860      176.3           1.0005      1.0005           22.03
+      101   1       10       102     18592      182.3           1.0019      1.0018           22.78
+      101   3       10       102     19128      187.5           1.0019      1.0018           23.44
+    every mode's two factors real: True; the largest in modulus over every eigenvalue of every row: 0.999689
+
+  2b. THE ATOM COUNT n AT FIXED theta_u = 5 (a control) AND K = 101, under "some".
+  The spectrum does not move, and neither does the largest derivative a at the start;
+  the slowest mode's share a_1 does, because the lexical field sets the start's
+  modal amplitudes. a_1 is read off the run: the last step's largest derivative over
+  the slow factor to the power of its step. 'from a_1' is log(a_1 / tol) / -log(slow
+  factor) + patience, Eq. (G2)'s count with the recurrence's own factor.
+        n  lambda_max(H)           a       a_1   steps N  from a_1
+        2        27.0000   2661.5779    7.4658      5296    5295.2
+       10        27.0000   2661.5779    8.1194      5314    5313.2
+      100        27.0000   2661.5779    3.0380      5103    5102.3
+
+  3. THE WALL CLOCK, which moves with the machine, at theta_u = 20 (a control): one
+  evaluation of lambda_max(H), and one Euler step, timed as the difference between a full
+  run of `infer` and a run capped at one step, which pays the same set-up; theta_u = 20
+  gives enough steps for the difference to stand clear of the set-up's own variation.
+cost: K =   101: lambda_max(H) 0.00003 s, 70865 steps at 42.0 microseconds each
+cost: K =   401: lambda_max(H) 0.00003 s, 70863 steps at 44.1 microseconds each
+cost: K =  1601: lambda_max(H) 0.00005 s, 70865 steps at 53.4 microseconds each
+cost: K =  3201: lambda_max(H) 0.00008 s, 70865 steps at 65.6 microseconds each
+
