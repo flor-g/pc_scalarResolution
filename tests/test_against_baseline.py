@@ -11,9 +11,18 @@ The comparison rule was fixed in phase 0, before any new result existed:
    - for review, if the two values agree to 10 significant digits, that is, if
      |a - b| <= 0.5 x 10^(e - 9) with e = floor(log10(max(|a|, |b|))). This includes the same
      value printed differently, such as -0.0 against 0.0. Review numbers are listed and pass.
+   - a roundoff residual, if the number sits at a site listed in RESIDUALS and both values are
+     below RESIDUAL_BOUND (1e-10) in magnitude. Residual changes are listed and pass
+     (decision I18).
    - a failure otherwise. A failure in which both values are below 1e-10 in magnitude is labelled
-     "roundoff", so that phase 2 can find the printed roundoff residuals (refactoring.md §9
-     item 2, finding R5). The label does not change the verdict: it still fails.
+     "roundoff", so that a tiny number outside the list can be told apart. The label does not
+     change the verdict: it still fails.
+
+A roundoff residual is a printed number that measures a quantity which is exactly zero in exact
+arithmetic: the gap between two computations of one quantity, the defect of an identity, or a
+derivative at a stationary point. Its digits are the floating-point arithmetic's, not the model's,
+and its one claim is that it is small. Tiny numbers that are the model's own (the leak masses of
+tc4b, for example) are not residuals and are compared under the 10-digit rule.
 
 Option, off by default: PCSR_MASK_F16=1 masks block F.16 of appf_xiang (Degen et al. 2015), which
 needs a network connection (refactoring.md §9 item 7). The masked lines are listed.
@@ -39,6 +48,75 @@ WALL_CLOCK = re.compile(
 COST_LINE = re.compile(r"^\s*cost:")
 BLOCK_START = re.compile(r"^F\.\d+ ")
 ROUNDOFF = 1e-10
+RESIDUAL_BOUND = 1e-10
+
+# The roundoff residuals (decision I18). Each site: the report; the line with every number replaced
+# by <n>, as an exact string or, for a table, a regular expression (prefix "re:"); the positions of
+# the residuals among the line's numbers, from 0; and the lines it applies to. A site applies only
+# at those lines and only where the line still has its text, so a line with the same words and a
+# real value (appc line 32 against line 31) is never covered.
+RESIDUALS = [
+    # Appendix A
+    ("appa_threshold", "  A = (X^T W X)^<n> X^T / theta_L gives theta_L A W X = I to <n>", (1,), (3,)),
+    # Appendix B
+    ("appb_gain", "  theta_u* = <n>; dF~/dtheta_u there = <n>", (1,), (6,)),
+    ("appb_gain", "    (reduced gradient checked against the fixed point to <n>; tau_theta = <n>)", (0,), (72,)),
+    # Appendix C
+    ("appc_utility_basis", "    no - all              <n>           <n>      <n>      <n>", (3,), (19,)),
+    ("appc_utility_basis", "    some - all            <n>           <n>      <n>      <n>", (2,), (20,)),
+    ("appc_utility_basis", "    (C<n>) m = <n>, theta_u in {<n>, <n>, <n>, <n>} and theta_u* = <n>: largest change of "
+     "phi_S*(all) - phi_S*(some) <n>; its quadrature norm ranges <n> without theta_u* and <n> with it", (7,), (31,)),
+    ("appc_utility_basis", r"re:    (gaussian|flat|skewed low|skewed high)\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>", (3,),
+     (45, 46, 47, 48)),
+    ("appc_utility_basis", "    largest span-B residual of the utility field: <n>", (0,), (65,)),
+    ("appc_utility_basis", "    B^T W B = I to <n>; k against the exact form to <n> (relative)", (0, 1), (102,)),
+    # Appendix D
+    ("appd_exclusion", "  (Newton's method reproduces the exclusion convention's closed form to <n>)", (0,), (2,)),
+    ("appd_exclusion", "  at theta_u*: phi_u* agrees to <n>; c_y, as B^T W (ell_<n> + phi_L) under T, to <n>", (0, 2), (4,)),
+    ("appd_exclusion", "  phi_S*(T) - phi_S*(E) = <n> everywhere to <n>, against Eq. (D<n>)'s sigma_S Lambda / "
+     "(sigma_L + sigma_S) = <n>", (1,), (5,)),
+    ("appd_exclusion", "  the read-out agrees to <n>", (0,), (6,)),
+    ("appd_exclusion", "            its closed form matches Newton on Eq. (<n>) to <n>;", (1,), (22,)),
+    ("appd_exclusion", "        c(g_L) - c(g_S) = <n> B^T W ell_<n> to <n>, the same for every entry", (2,), (30,)),
+    ("appd_exclusion", "        c(g_L) + c(g_S) = <n> B^T W phi_L to <n>, so the entry enters both alike", (1,), (31,)),
+    ("appd_exclusion", "        B^T W <n> = [<n>, <n>], so c_y cannot see the constant component of the", (1, 2), (35,)),
+    ("appd_exclusion", r"re:        (no|some|all)\s+<n>\s+unchanged to <n>", (1,), (38, 39, 40)),
+    ("appd_exclusion", "        sigma_L = sigma_S = <n>    at the same phi_u <n> (predicted (sigma_L - sigma_S)|ell_<n>|/S <n>);",
+     (1,), (55,)),
+    # Appendix F: the tilt difference and the width sum, zero by the reflection of the two entries
+    ("appf_xiang", r"re:\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>", (5, 6), (182, 183, 184, 185, 186, 187)),
+    ("appf_xiang", "  a cut at the midpoint of the log-odds scale carries no even component at all: width <n>", (0,), (189,)),
+    ("appf_xiang", "      max |sum_y c_y - <n> B^T W ell_<n>| over <n> n x <n> Lambda x <n> items: <n>", (5,), (200,)),
+    # Appendix G: H's spectrum against Eq. (G1) and against `stiffest_state_rate`
+    ("appg_complexity", r"re:\s+<n>\s+<n>\s+<n>\s+<n>", (2, 3), (8, 9, 10, 11, 12, 13, 14, 15, 16)),
+    ("appg_complexity", "    largest over all <n> configurations: <n> against Eq. (G<n>), <n> for `stiffest_state_rate`",
+     (1, 3), (17,)),
+    ("appg_complexity", "    an orthonormal, a random and a rank-deficient basis: largest over <n> configurations <n>", (1,), (19,)),
+    # Text cell 4
+    ("tc4_evaluation", "  PASS  Sec. <n>  F non-decreasing                                       min step = <n> (roundoff at "
+     "the fixed point), at tau_error = <n> = tau_state / (<n> lambda_max(H))", (1,), (7,)),
+    ("tc4_evaluation", "  PASS  Sec. <n>  theta_u* of Eq. (B<n>) matches an independent bisection  closed form <n>, "
+     "bisection <n>, relative gap <n>", (4,), (14,)),
+    ("tc4_evaluation", "  PASS  Sec. <n>  F~ has an interior maximum in theta_u                  theta_u* = <n>, "
+     "|dF~/dtheta_u| = <n>, margin over the asymptote = <n>", (2,), (15,)),
+    ("tc4_evaluation", "    at a shared theta_u = <n> (a control): <n>", (1,), (168,)),
+    # Text cell 4b; "room to rise" of "all" is 1 - P(all), exactly 0
+    ("tc4b_strong_lambda", "    at a shared theta_u = <n> (a control): <n>", (1,), (43,)),
+    ("tc4b_strong_lambda", r"re:\s+all\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>", (4,), (76, 79, 82, 85, 88, 100)),
+    ("tc4b_strong_lambda", "  is that \"all\" keeps its all-region mass (it moves by <n>)", (0,), (106,)),
+    ("tc4b_strong_lambda", "    Eq. (<n>) holds to <n> at the Gaussian theta_u* and to <n> at this row's", (1, 2), (114,)),
+    # Text cell 5
+    ("tc5_probes", "    B column <n>: parity odd   <<n>,b> = <n>  b(-Z) = <n>  b(<n>) = <n>  b(+Z) = <n>", (2,), (19,)),
+    ("tc5_probes", "    B column <n>: parity even  <<n>,b> = <n>  b(-Z) = <n>  b(<n>) = <n>  b(+Z) = <n>", (2,), (20,)),
+    ("tc5_probes", "    max discrepancy = <n>", (0,), (30,)),
+    ("tc5_probes", "  phi_S contrasts across all settings: max deviation = <n>", (0,), (40,)),
+    ("tc5_probes", "  (against <n> at fixed theta_u: re-learning theta_u* per", (0,), (64,)),
+    ("tc5_probes", r"re:  mu_u_<n>(\s+<n>){8}", (8,), (97, 98, 99, 100, 101, 102, 103, 104)),
+    ("tc5_probes", "  phi_S*(+v) + phi_S*(-v) = <n> phi_S*(<n>) to <n> in every case.", (2,), (106,)),
+    ("tc5_probes", "    max deviation over <n>x<n> settings, <n> |theta_u|, <n> utterances = <n>", (4,), (140,)),
+    ("tc5_probes", "    max deviation of the all-some phi_S contrast over the plane = <n>", (0,), (145,)),
+    ("tc5_probes", "    against <n> at fixed theta_u. mu_u reaches the", (0,), (165,)),
+]
 
 
 class SkipTest(Exception):
@@ -86,6 +164,29 @@ def split_numbers(line):
     return texts, numbers
 
 
+def masked(line):
+    texts, _ = split_numbers(line)
+    return "<n>".join(texts)
+
+
+def site_matches(pattern, masked_line):
+    if pattern.startswith("re:"):
+        return re.fullmatch(pattern[3:], masked_line) is not None
+    return pattern == masked_line
+
+
+def residual_columns(report, k, line):
+    """The positions of the roundoff residuals among the numbers of line k, by RESIDUALS."""
+    if report is None:
+        return set()
+    m = masked(line)
+    out = set()
+    for rep, pattern, columns, lines in RESIDUALS:
+        if rep == report and k in lines and site_matches(pattern, m):
+            out.update(columns)
+    return out
+
+
 def agree_to_10_digits(a, b):
     if a == b:
         return True
@@ -93,8 +194,8 @@ def agree_to_10_digits(a, b):
     return abs(a - b) <= 0.5 * 10.0 ** (math.floor(math.log10(big)) - 9)
 
 
-def compare(base_text, new_text, mask_degen=False):
-    """Return (failures, reviews, masked), each a list of strings naming the line."""
+def compare(base_text, new_text, mask_degen=False, report=None):
+    """Return (failures, reviews, masked, residuals), each a list of strings naming the line."""
     base, new = base_text.splitlines(), new_text.splitlines()
     masked = []
     if mask_degen:
@@ -102,7 +203,7 @@ def compare(base_text, new_text, mask_degen=False):
         new, nn = mask_f16(new)
         if nb or nn:
             masked.append(f"block F.16: {nb} baseline line(s), {nn} new line(s)")
-    failures, reviews = [], []
+    failures, reviews, residuals = [], [], []
     if len(base) != len(new):
         failures.append(f"line count: baseline {len(base)}, new {len(new)}")
     for k, (b, n) in enumerate(zip(base, new), start=1):
@@ -117,16 +218,19 @@ def compare(base_text, new_text, mask_degen=False):
         if bt != nt or len(bn) != len(nn):
             failures.append(f"line {k}: text differs\n    baseline: {b}\n    new:      {n}")
             continue
-        for x, y in zip(bn, nn):
+        columns = residual_columns(report, k, b)
+        for j, (x, y) in enumerate(zip(bn, nn)):
             if x == y:
                 continue
             fx, fy = float(x), float(y)
             if agree_to_10_digits(fx, fy):
                 reviews.append(f"line {k}: {x} -> {y}")
+            elif j in columns and max(abs(fx), abs(fy)) < RESIDUAL_BOUND:
+                residuals.append(f"line {k}: {x} -> {y}")
             else:
                 label = " [roundoff]" if max(abs(fx), abs(fy)) < ROUNDOFF else ""
                 failures.append(f"line {k}: {x} -> {y}{label}\n    baseline: {b}\n    new:      {n}")
-    return failures, reviews, masked
+    return failures, reviews, masked, residuals
 
 
 def baseline_names():
@@ -139,10 +243,12 @@ def check_report(name, verbose=False):
     if not new_path.exists():
         skip(f"{new_path.relative_to(ROOT)} does not exist yet")
     mask_degen = name == "appf_xiang" and os.environ.get("PCSR_MASK_F16") == "1"
-    failures, reviews, masked = compare((BASELINE / f"{name}.txt").read_text(encoding="utf-8"),
-                                        new_path.read_text(encoding="utf-8"), mask_degen)
+    failures, reviews, masked, residuals = compare(
+        (BASELINE / f"{name}.txt").read_text(encoding="utf-8"),
+        new_path.read_text(encoding="utf-8"), mask_degen, report=name)
     if verbose or failures:
-        for title, items in (("masked", masked), ("for review", reviews), ("FAILED", failures)):
+        for title, items in (("masked", masked), ("for review", reviews),
+                             ("roundoff residuals changed", residuals), ("FAILED", failures)):
             if items:
                 print(f"{name}: {len(items)} {title}")
                 for item in items:
@@ -171,17 +277,17 @@ def _text(name):
 
 def test_rule_every_baseline_file_matches_itself():
     for name in baseline_names():
-        failures, reviews, _ = compare(_text(name), _text(name))
-        assert not failures and not reviews, name
+        failures, reviews, _, residuals = compare(_text(name), _text(name), report=name)
+        assert not failures and not reviews and not residuals, name
 
 
 def test_rule_wall_clock_is_masked_and_step_counts_are_not():
     line = "    cost: 574120 Euler steps, 26.75 s (47 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 81.51 s"
     assert line in _text("tc4b_strong_lambda").splitlines()
     timed = line.replace("26.75 s", "1.02 s").replace("47 us/step", "2 us/step").replace("81.51 s", "3.1 s")
-    failures, _, masked = compare(line, timed)
+    failures, _, masked, _ = compare(line, timed)
     assert not failures and len(masked) == 1
-    failures, _, _ = compare(line, line.replace("574120", "574121"))
+    failures = compare(line, line.replace("574120", "574121"))[0]
     assert len(failures) == 1
     line = "cost: K =   101: lambda_max(H) 0.00003 s, 70865 steps at 45.5 microseconds each"
     assert line in _text("appg_complexity").splitlines()
@@ -198,7 +304,7 @@ def test_rule_wall_clock_mask_only_in_cost_lines():
 
 
 def test_rule_tenth_digit():
-    assert compare("x = 1.234567890123", "x = 1.234567890124") == ([], ["line 1: 1.234567890123 -> 1.234567890124"], [])
+    assert compare("x = 1.234567890123", "x = 1.234567890124") == ([], ["line 1: 1.234567890123 -> 1.234567890124"], [], [])
     assert compare("x = 1.234567890123", "x = 1.234567891123")[0]
     assert compare("x = 0.645", "x = 0.646")[0]
     assert compare("x = -0.0000", "x = 0.0000")[1] == ["line 1: -0.0000 -> 0.0000"]
@@ -224,8 +330,56 @@ def test_rule_f16_mask_is_opt_in():
         "F.16 TWO ELICITATIONS OF ONE PRIOR\n"
         "  NOT RUN: the files could not be read (URLError). The block needs a connection;\n")
     assert compare(base, offline)[0]
-    failures, _, masked = compare(base, offline, mask_degen=True)
+    failures, _, masked, _ = compare(base, offline, mask_degen=True)
     assert not failures and masked
+
+
+# ---- the roundoff residuals (decision I18) -------------------------------------------------
+
+def test_residual_sites_match_their_lines():
+    for report, pattern, columns, lines in RESIDUALS:
+        text = _text(report).split("\n")
+        for k in lines:
+            assert site_matches(pattern, masked(text[k - 1])), (report, k, pattern[:50])
+            numbers = split_numbers(text[k - 1])[1]
+            for j in columns:
+                assert abs(float(numbers[j])) < RESIDUAL_BOUND, (report, k, j, numbers[j])
+
+
+def test_residual_sites_cover_the_classified_count():
+    # 80 printed residuals in e-notation (refactoring.md R5), plus the exact zeros printed in the
+    # same columns: 6 in Appendix F's table (12 cells, 4 nonzero) and 5 of tc4b's "room to rise".
+    cells = sum(len(columns) * len(lines) for _, _, columns, lines in RESIDUALS)
+    assert cells == 80 + 8 + 5, cells
+
+
+def test_rule_residual_passes_below_the_bound_and_fails_above():
+    base = _text("tc4b_strong_lambda")
+    line = "    Eq. (23) holds to 1.8e-15 at the Gaussian theta_u* and to 5.7e-14 at this row's"
+    assert base.split("\n")[114 - 1] == line
+
+    def changed(new_line):
+        return base.replace(line, new_line)
+
+    failures, _, _, residuals = compare(base, changed(line.replace("1.8e-15", "2.7e-15")),
+                                        report="tc4b_strong_lambda")
+    assert not failures and residuals == ["line 114: 1.8e-15 -> 2.7e-15"]
+    assert len(compare(base, changed(line.replace("1.8e-15", "2.7e-09")), report="tc4b_strong_lambda")[0]) == 1
+    assert len(compare(base, changed(line.replace("(23)", "(24)")), report="tc4b_strong_lambda")[0]) == 1
+    # the same change, read without the list or at another line, still fails
+    assert compare(base, changed(line.replace("1.8e-15", "2.7e-15")))[0]
+    assert compare(line, line.replace("1.8e-15", "2.7e-15"), report="tc4b_strong_lambda")[0]
+
+
+def test_rule_tiny_model_quantities_are_not_residuals():
+    base = _text("tc4b_strong_lambda").split("\n")
+    leak = base[17 - 1]                       # the gaussian row's leak, 1.7e-177
+    assert "1.7e-177" in leak
+    failures = compare(leak, leak.replace("1.7e-177", "2.9e-177"), report="tc4b_strong_lambda")[0]
+    assert len(failures) == 1 and "[roundoff]" in failures[0]
+    room = base[74 - 1]                       # "no": room to fall is a leak, not a residual
+    assert "4.38e-223" in room
+    assert compare(room, room.replace("4.38e-223", "4.39e-223"), report="tc4b_strong_lambda")[0]
 
 
 def main():
