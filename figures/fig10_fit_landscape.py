@@ -19,32 +19,33 @@ import common as C
 READOUTS = [("model", "full network"), ("q_lit", "literal listener")]
 
 
-def grid(ns, cls, level):
-    ns_, ls_ = ns["N_LADDER_F"], ns["LAMBDA_LADDER_F"]
+def grid(F, cls, level):
+    ns_, ls_ = F.N_LADDER_F, F.LAMBDA_LADDER_F
     out = np.full((len(ns_), len(ls_)), np.nan)
     for i, n in enumerate(ns_):
         for j, lam in enumerate(ls_):
-            out[i, j] = ns["class_r_squared"](cls, n, lam, level)[0]
+            out[i, j] = F.class_r_squared(cls, n, lam, level)[0]
     return out
 
 
-def make(ns, args=None):
-    if not ns["DATA_AVAILABLE"]:
+def make(args=None):
+    F = C.appf()
+    if F is None:
         print("  fig10 skipped: Appendix F data not found")
         return []
     C.style()
-    fits = getattr(args, "fits", None) or C.FIT
-    n_ladder, l_ladder = ns["N_LADDER_F"], ns["LAMBDA_LADDER_F"]
+    fits = getattr(args, "fits", None) or C.located_fits()
+    n_ladder, l_ladder = F.N_LADDER_F, F.LAMBDA_LADDER_F
     fig, axes = plt.subplots(2, 2, figsize=(C.DOUBLE * 0.82, 4.4), sharex=True, sharey=True,
                              gridspec_kw={"hspace": 0.5})
-    for row, cls in enumerate(ns["CLASSES_F"]):
+    for row, cls in enumerate(F.CLASSES_F):
         for col, (level, name) in enumerate(READOUTS):
             ax = axes[row, col]
-            r2 = grid(ns, cls, level)
+            r2 = grid(F, cls, level)
             im = ax.imshow(r2, origin="lower", cmap="magma", vmin=0, vmax=1, aspect="auto",
                            interpolation="nearest")
             best = np.nanmax(r2)
-            for i, j in zip(*np.nonzero(r2 >= best - ns["RESOLUTION_F"])):
+            for i, j in zip(*np.nonzero(r2 >= best - F.RESOLUTION_F)):
                 ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="#4fc3f7", lw=1.2))
             if level == "model":
                 n_fit, l_fit = fits[cls]
@@ -70,5 +71,4 @@ def make(ns, args=None):
 
 
 if __name__ == "__main__":
-    import nbenv
-    print(make(nbenv.load()))
+    print(make())

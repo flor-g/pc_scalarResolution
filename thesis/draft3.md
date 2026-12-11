@@ -138,3 +138,19 @@ value.
   prose is redone, run it: a changed number fails, and a rewritten sentence fails as "not
   found", which means its entry is moved to the new wording. Quotations it does not cover yet
   are listed in refactoring.md R22.
+- Phase 6 (11 December 2026; the figures and the notebook's plots, refactoring.md P6
+  process): nothing in the paper. Every figure draws the same values as before (the PNGs are
+  pixel-identical to the old code's), so no caption or quoted value changes. For the other
+  passes:
+  - `docs/` (§5 rule 4): the notebook's eight plots are now
+    `figures/diagnostics/tc4_evaluation_plot1.png` and `_plot2.png`,
+    `tc4b_strong_lambda_plot1.png` to `_plot3.png` and `tc6_lambda_alpha_sweep_plot1.png` to
+    `_plot3.png`. Link them from `tc4_evaluation.md`, `tc4b_strong_lambda.md` and
+    `tc6_lambda_alpha_sweep.md`, where the notebook showed them (after Code Cells 2, 2b and 4).
+  - `figures/README.md` (§3 item 2, phase 7), besides the lines listed there: the install line
+    (`pip install torch …`; now `make build`); "Run from the repository root, next to
+    `main.ipynb`" (any folder now); the options table (`--refresh` is gone; `--refit`'s "otherwise
+    the paper's values are used … in `common.FIT`" now reads them from `results/numbers.json`);
+    "A full run takes about 30 s" (about 5 s); the files table's `nbenv.py` row; `make figures`.
+  - `figures/out/` predates phase 6 (refactoring.md R23). If the figures are redrawn before
+    the final PDF build, six of them shift by a few pixels; nothing in their content changes.

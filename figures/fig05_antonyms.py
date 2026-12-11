@@ -24,13 +24,13 @@ import numpy as np
 import common as C
 
 
-def individual(ns):
-    cells = ns["read_individual_responses"]()
+def individual(F):
+    cells = F.read_individual_responses()
     complete = {c: r for c, r in cells.items()
                 if sorted(r) == [1, 2, 3, 4, 5] and all(len(v) == 1 for v in r.values())}
     cuts = {}
     for (subj, key), r in complete.items():
-        cuts.setdefault(key, []).append((subj, ns["cut_of"](r)))
+        cuts.setdefault(key, []).append((subj, F.cut_of(r)))
     share = {}
     for key, v in cuts.items():
         if key[3] != "absolute_min":
@@ -54,15 +54,15 @@ def individual(ns):
     return cuts, top, mean_tvj
 
 
-def antonym_pairs(ns, img):
+def antonym_pairs(F, img):
     sets = {}
-    for key in ns["MODELLED"]:
+    for key in F.MODELLED:
         if key[2] == img:
             sets.setdefault(key[1], []).append(key)
     pairs = []
     for keys in sets.values():
         classes = sorted(k[3] for k in keys)
-        complete = all(None not in ns["xiang_items"][k]["tvj"] for k in keys)   # as F.12 / F.15
+        complete = all(None not in F.xiang_items[k]["tvj"] for k in keys)   # as F.12 / F.15
         if len(keys) == 2 and classes == ["absolute_max", "absolute_min"] and complete:
             a = next(k for k in keys if k[3] == "absolute_max")
             b = next(k for k in keys if k[3] == "absolute_min")
@@ -96,17 +96,18 @@ def mean_tvd(cuts, pairs, exclude):
     return np.mean(tvds) if tvds else np.nan
 
 
-def make(ns, args=None):
-    if not ns["DATA_AVAILABLE"]:
+def make(args=None):
+    F = C.appf()
+    if F is None:
         print("  fig05 skipped: Appendix F data not found")
         return []
     C.style()
-    cuts, top, mean_tvj = individual(ns)
+    cuts, top, mean_tvj = individual(F)
     everyone, without = mean_tvj(set()), mean_tvj(top)
     fig, axes = plt.subplots(2, 2, figsize=(C.DOUBLE * 0.82, 4.1))
     x = np.arange(1, 6)
     for col, img in enumerate(("shape", "artifact")):
-        pairs = antonym_pairs(ns, img)
+        pairs = antonym_pairs(F, img)
         ax = axes[0, col]
         ax.axhline(1.0, color="0.6", lw=0.8, ls="--", label="complementarity")
         ax.plot(x, sums(pairs, everyone), color="k", marker="o", ms=3, lw=1.0, label="all participants")
@@ -143,5 +144,4 @@ def make(ns, args=None):
 
 
 if __name__ == "__main__":
-    import nbenv
-    print(make(nbenv.load()))
+    print(make())

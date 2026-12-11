@@ -3,8 +3,9 @@
 Runs the reports in the notebook's order, on one network built once (`default_network`). Each
 report's printed text goes to the terminal and to results/<name>.txt, and the numbers it records
 (`pcsr.numbers.record`) to its entry in results/numbers.json; the entries of reports not run are
-kept. With --plots, the figures a report draws are saved to figures/diagnostics/<name>_plot<k>.png;
-without it they are discarded.
+kept. Three reports return the figures they draw (`pcsr.plots`, the notebook's eight inline
+plots): with --plots they are saved to figures/diagnostics/<name>_plot<k>.png, and without it they
+are closed unsaved.
 
 Two reports read an object another report computes: tc4b reads code cell 2's `prior_rows`, and
 appc reads code cell 4's `sweep_grids`. When the producing report is not part of the run, the
@@ -70,22 +71,26 @@ class Tee(io.TextIOBase):
             s.flush()
 
 
-def install_show(state):
-    """Replace pyplot.show: save the open figures if asked, then close them."""
-    import matplotlib
+def use_agg():
+    """Draw off screen; without matplotlib the reports print that they skip their figures."""
+    try:
+        import matplotlib
+    except ImportError:
+        return
     matplotlib.use("Agg")
+
+
+def save_figures(figures, name, save):
+    """Save a report's figures to figures/diagnostics/<name>_plot<k>.png if asked; close them."""
+    if not figures:
+        return
     import matplotlib.pyplot as plt
 
-    def show(*args, **kwargs):
-        if state["plots"]:
+    for k, figure in enumerate(figures, 1):
+        if save:
             DIAGNOSTICS.mkdir(parents=True, exist_ok=True)
-            for num in plt.get_fignums():
-                state["count"] += 1
-                path = DIAGNOSTICS / f"{state['report']}_plot{state['count']}.png"
-                plt.figure(num).savefig(path, bbox_inches="tight")
-        plt.close("all")
-
-    plt.show = show
+            figure.savefig(DIAGNOSTICS / f"{name}_plot{k}.png", bbox_inches="tight")
+        plt.close(figure)
 
 
 def main(argv=None):
@@ -105,8 +110,7 @@ def main(argv=None):
         ap.error(f"unknown report(s): {' '.join(unknown)}")
     selected = [(s, n) for s, n in REPORTS if s in wanted]
 
-    state = {"plots": args.plots, "report": None, "count": 0}
-    install_show(state)
+    use_agg()
     from pcsr.network import default_network
 
     network = default_network()
@@ -121,14 +125,14 @@ def main(argv=None):
                 print(f"pcsr: computing {obj} for {short}, its printing discarded", file=sys.stderr)
                 passed[obj] = produce(obj, network)
             kwargs[keyword] = passed[obj]
-        state.update(report=name, count=0)
         buffer = io.StringIO()
         start = time.time()
         with contextlib.redirect_stdout(Tee(sys.stdout, buffer)), numbers.collect() as store:
             out = module.run(network, **kwargs)
         recorded[name] = store
-        if out:
-            passed.update(out)
+        out = dict(out or {})
+        save_figures(out.pop("figures", []), name, args.plots)
+        passed.update(out)
         text = buffer.getvalue()
         path = RESULTS / f"{name}.txt"
         path.write_text(text, encoding="utf-8")

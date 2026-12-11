@@ -20,6 +20,7 @@ import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.priors import BASE_WORLD_PRIORS
 from pcsr.network import DERIVATIVE_TOLERANCE_PER_RATE, LexicalPredictiveCodingNetwork
+from pcsr import plots
 from pcsr.numbers import record
 
 # The half-widths Z that every ladder in Z runs: each whole number from 5 to 10. Part A's
@@ -1738,10 +1739,8 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
 
 def run(network):
     """Run the cell's reports on `network`, printing what the notebook printed."""
-    global all_region_start, axes, axis, comparable, demonstration, ds_dzeta, entry
-    global evaluation_network, figure, implicature, learned_network, name, plt, prior_axes
-    global prior_figure, prior_rows, proportion, realizability, row, signs, theta_star_value
-    global theta_table, theta_trace, to_s_density, utterance
+    global demonstration, evaluation_network, implicature, learned_network, prior_rows
+    global realizability, theta_star_value, theta_table, theta_trace
     # ============================================================================
     # RUN
     # ============================================================================
@@ -1762,79 +1761,13 @@ def run(network):
     # ---- figure ----
 
     try:
-        import matplotlib.pyplot as plt
-
-        proportion = logistic(evaluation_network.zeta)
-
-        # Curves are plotted as densities in the PROPORTION s, so the belief, which is
-        # normalized as a density in zeta, must be pushed through the change of variables
-        #     p_s(s) = p_zeta(zeta) * |dzeta/ds| = q(zeta) / (s (1 - s)),
-        # dividing by ds/dzeta rather than multiplying by it. The transform is checkable:
-        # sum_k w_k * to_s_density(q)_k * (ds/dzeta)_k = 1 exactly, whereas multiplying by
-        # the Jacobian gives ~0.035.
-        ds_dzeta = proportion * (1.0 - proportion)
-
-        def to_s_density(field):
-            return field / ds_dzeta
-
-        all_region_start = float(logistic(evaluation_network.theta_L))
-
-        figure, axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
-        for axis, utterance in zip(axes, UTTERANCES):
-            row = implicature[utterance]
-            axis.plot(proportion, to_s_density(np.exp(evaluation_network.base_log_prior)),
-                      color="0.6", linewidth=1.0, label="base world prior")
-            axis.plot(proportion, to_s_density(row["baseline_q"]),
-                      linestyle="--", label="literal listener $q_{\\mathrm{lit}}$")
-            axis.plot(proportion, to_s_density(row["full_q"]), label="full network")
-            axis.axvspan(all_region_start, 1.0, alpha=0.12, color="tab:red")
-            axis.set_title(f'"{utterance}"')
-            axis.set_xlabel("proportion $s$")
-        axes[0].set_ylabel("read-out density $q(s)$")
-        axes[0].legend(fontsize=8, loc="upper center")
-        figure.suptitle(
-            "Settled belief against the literal listener "
-            "(shaded: the region where \"all\" is true)", fontsize=10)
-        figure.tight_layout()
-        plt.show()
-
-        # second figure: "some" under each base world prior (Part D). Each panel carries its
-        # own base world prior, so the gray line differs from panel to panel. Panels on a shared y-axis
-        # have to be comparable, so only rows sharing this network's Lambda are drawn; Part
-        # D's all do. The same base world priors at a strong Lambda are Code Cell 2b's.
-        comparable = {
-            name: entry for name, entry in prior_rows.items()
-            if entry["lexical_strength"] == evaluation_network.lexical_strength
-        }
-        prior_figure, prior_axes = plt.subplots(
-            1, len(comparable), figsize=(3.4 * len(comparable), 3.4), sharey=True
-        )
-        for axis, (name, entry) in zip(prior_axes, comparable.items()):
-            row = entry["utterances"]["some"]
-            axis.plot(proportion, to_s_density(np.exp(entry["network"].base_log_prior)),
-                      color="0.6", linewidth=1.0, label="base world prior")
-            axis.plot(proportion, to_s_density(row["baseline_q"]),
-                      linestyle="--", label="literal listener $q_{\\mathrm{lit}}$")
-            axis.plot(proportion, to_s_density(row["full_q"]), label="full network")
-            axis.axvspan(all_region_start, 1.0, alpha=0.12, color="tab:red")
-            axis.set_title(f"{name}\n(shift {row['shift']:+.4f})", fontsize=9)
-            axis.set_xlabel("proportion $s$")
-        prior_axes[0].set_ylabel("read-out density $q(s)$")
-        prior_axes[0].legend(fontsize=8)
-        signs = {entry["utterances"]["some"]["shift"] > 0 for entry in comparable.values()}
-        prior_figure.suptitle(
-            '"some" under the four base world priors sharing Lambda = %g, each at its own '
-            'learned $\\theta_u^\\ast$: the shift against the literal listener is %s across them'
-            % (evaluation_network.lexical_strength,
-               "of one sign" if len(signs) == 1 else "not of one sign"), fontsize=10)
-        prior_figure.tight_layout()
-        plt.show()
-
+        figures = plots.evaluation_figures(evaluation_network, implicature, prior_rows)
     except ImportError:
         print("matplotlib unavailable; skipping the figure")
+        figures = []
 
 
     # ---- the delta read-out, after the q figures (Text cell 4 Part D) ----
 
     delta_readout_report(evaluation_network, realizability)
-    return {"prior_rows": prior_rows}
+    return {"prior_rows": prior_rows, "figures": figures}

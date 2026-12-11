@@ -30,6 +30,7 @@ Run: python -m pcsr run tc6
 import math
 import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
+from pcsr import plots
 from pcsr.priors import beta_world_prior
 from pcsr.reports.tc4_evaluation import (
     FEASIBLE_STIFFNESS,
@@ -447,98 +448,6 @@ def plane_summary(grids, verbose=True):
     return summary
 
 
-# === heat maps =============================================================
-
-def plot_lambda_alpha_sweep(grids):
-    """Three figures. Rows are alpha (upward), columns are Lambda (rightward).
-
-    Colour follows the job each statistic does. Leak and E[s] are magnitudes on a
-    fixed 0-1 scale, so each takes a single-hue sequential ramp, light to dark.
-    The shift is signed and its zero is meaningful, so it takes a diverging pair
-    with a neutral midpoint and limits placed symmetrically about zero, since otherwise
-    the midpoint colour would land somewhere other than "no effect".
-
-    The shift is Eq. (37), measured against q_lit exactly as in Code Cell 2.
-    """
-    import matplotlib.pyplot as plt
-    from matplotlib.colors import TwoSlopeNorm
-
-    alphas, lambdas = grids["alphas"], grids["lambdas"]
-
-    def draw(axis, values, *, cmap, norm=None, vmin=None, vmax=None, title=""):
-        image = axis.imshow(
-            values, origin="lower", aspect="equal", cmap=cmap,
-            norm=norm, vmin=vmin, vmax=vmax, interpolation="nearest",
-        )
-        axis.set_xticks(range(len(lambdas)))
-        axis.set_xticklabels([f"{l:.0f}" for l in lambdas], fontsize=6.5, rotation=90)
-        axis.set_yticks(range(len(alphas)))
-        axis.set_yticklabels([f"{a:.0f}" for a in alphas], fontsize=6.5)
-        axis.set_title(title, fontsize=9)
-        axis.set_xlabel("lexical strength $\\Lambda$", fontsize=8)
-        for spine in axis.spines.values():          # recessive frame
-            spine.set_color("0.8")
-        axis.tick_params(length=2, color="0.8")
-        return image
-
-    # 1. leak: how much belief survives where the entry excludes
-    figure, axes = plt.subplots(1, 3, figsize=(11.5, 4.9), sharey=True, layout="constrained")
-    for axis, utterance in zip(axes, UTTERANCES):
-        image = draw(axis, grids["leak"][utterance], cmap="Reds", vmin=0.0, vmax=1.0,
-                     title=f'leak  |  "{utterance}"')
-    axes[0].set_ylabel("concentration $\\alpha$ of the base world prior", fontsize=8)
-    figure.colorbar(image, ax=axes, location="bottom", fraction=0.055, pad=0.02,
-                    label="q-mass over the excluded region")
-    figure.suptitle(
-        "Where the lexical entry holds. Dark = the entry is overridden by ell_0.",
-        fontsize=10)
-    plt.show()
-
-    # 2. E[s] and discriminability
-    figure, axes = plt.subplots(1, 4, figsize=(14.5, 4.9), sharey=True, layout="constrained")
-    for axis, utterance in zip(axes[:3], UTTERANCES):
-        image = draw(axis, grids["expected_s"][utterance], cmap="Blues", vmin=0.0, vmax=1.0,
-                     title=f'$\\mathbb{{E}}[s]$  |  "{utterance}"')
-    figure.colorbar(image, ax=axes[:3], location="bottom", fraction=0.055, pad=0.02,
-                    label="$\\mathbb{E}[s]$")
-    separation = draw(axes[3], grids["discriminability"], cmap="Greens", vmin=0.0, vmax=1.0,
-                      title="$\\max_y\\mathbb{E}[s]-\\min_y\\mathbb{E}[s]$")
-    figure.colorbar(separation, ax=axes[3], location="bottom", fraction=0.055, pad=0.02,
-                    label="spread")
-    axes[0].set_ylabel("concentration $\\alpha$ of the base world prior", fontsize=8)
-    figure.suptitle(
-        "What the model believes. Rightmost: how far apart the three utterances are: "
-        "pale means the model has stopped distinguishing them.", fontsize=10)
-    plt.show()
-
-    # 3. implicature shift: signed, so diverging about zero
-    figure, axes = plt.subplots(1, 4, figsize=(14.5, 4.9), sharey=True, layout="constrained")
-    stack = np.concatenate([grids["shift"][y].ravel() for y in UTTERANCES])
-    limit = float(np.nanmax(np.abs(stack))) or 1.0
-    norm = TwoSlopeNorm(vmin=-limit, vcenter=0.0, vmax=limit)
-    for axis, utterance in zip(axes[:3], UTTERANCES):
-        image = draw(axis, grids["shift"][utterance], cmap="RdBu_r", norm=norm,
-                     title=f'shift  |  "{utterance}"')
-    figure.colorbar(image, ax=axes[:3], location="bottom", fraction=0.055, pad=0.02,
-                    label="shift in $P(\\mathrm{all})$")
-
-    differential = grids["shift"]["some"] - grids["shift"]["no"]
-    d_limit = float(np.nanmax(np.abs(differential))) or 1.0
-    diff_image = draw(axes[3], differential, cmap="PuOr_r",
-                      norm=TwoSlopeNorm(vmin=-d_limit, vcenter=0.0, vmax=d_limit),
-                      title="shift(some) $-$ shift(no)")
-    figure.colorbar(diff_image, ax=axes[3], location="bottom", fraction=0.055, pad=0.02,
-                    label="difference")
-    axes[0].set_ylabel("concentration $\\alpha$ of the base world prior", fontsize=8)
-    figure.suptitle(
-        "Implicature probe across the plane, each cell at its own learned $\\theta_u^\\ast$. "
-        "Blue = q-mass moved AWAY from the \"all\" region (the implicature direction).\n"
-        "Rightmost is the differential (39), a control on the \"some\" panel; Text cell 6 "
-        "reports where the two coincide.",
-        fontsize=10)
-    plt.show()
-
-
 # === how much mu_u moves a cell ============================================
 
 MU_SENSITIVITY = ([1.0, 1.0], [0.05, 0.05], [5.0, 5.0], [-1.0, -1.0], [1.0, 2.0])
@@ -776,5 +685,5 @@ def run(network):
     mu_sensitivity = mu_u_sensitivity(evaluation_network)
     override_threshold(evaluation_network)
     grid_caveat_report(evaluation_network)
-    plot_lambda_alpha_sweep(sweep_grids)
-    return {"sweep_grids": sweep_grids}
+    figures = plots.lambda_alpha_figures(sweep_grids)
+    return {"sweep_grids": sweep_grids, "figures": figures}

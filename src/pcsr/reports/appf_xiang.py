@@ -45,8 +45,12 @@ from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.reports.tc4_evaluation import HALF_WIDTHS
 from pcsr.reports.appa_threshold import NODE_SPACING
 
-XIANG_CSV = os.path.join("data", "xiang_2022", "xiang_items.csv")
-EXPT2_CSV = os.path.join("data", "xiang_2022", "Expt2.adjTVJ.csv")   # block F.15 only
+# The folder that holds data/xiang_2022/: the repository root, found from this file, unless
+# PCSR_DATA_ROOT names another (figures/make_figures.py --data-root sets it).
+DATA_ROOT = os.environ.get("PCSR_DATA_ROOT") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), os.pardir, os.pardir, os.pardir)
+XIANG_CSV = os.path.join(DATA_ROOT, "data", "xiang_2022", "xiang_items.csv")
+EXPT2_CSV = os.path.join(DATA_ROOT, "data", "xiang_2022", "Expt2.adjTVJ.csv")   # block F.15 only
 # Block F.16 only: Degen, Tessler & Goodman (2015), the authors' repository at a pinned commit.
 # The repository carries no licence, so the files are read when the cell runs and are not kept here.
 DEGEN_PRIORS_URL = ("https://raw.githubusercontent.com/thegricean/wonky_worlds/"

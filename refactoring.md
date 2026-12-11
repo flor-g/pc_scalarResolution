@@ -1,7 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0, 1, 2, 3 and 4 done, and phase 5 except its cache (10–11 December 2026; the
-cache is not built, decision I23, confirmed by the author). The plan was written 10 December
+Status: phases 0, 1, 2, 3, 4 and 6 done, and phase 5 except its cache (10–11 December 2026;
+the cache is not built, decision I23, confirmed by the author). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -506,7 +506,16 @@ profile and the baseline describe the same notebook.
   phase 4; `numbers.json` is byte-identical under `PCSR_PURE=1`. The plan's "a second `run all`
   uses the cache" does not apply under I23. Coverage still to do in `draft2.md`: R22. Process
   below.
-- [ ] P6 figures
+- [x] P6 (11 December 2026): the notebook's eight plots in `pcsr.plots`, returned by their
+  reports and saved by the runner; the paper's figures import `pcsr` (no `nbenv`, no torch, no
+  plane cache) and read the located fits from `numbers.json`; Appendix F's data found from the
+  package; `make figures`; `tests/test_figures.py`. Decision I24, pending. Acceptance:
+  `make_figures.py --verbose` prints the same values as the notebook-based figures; every value
+  the twelve figures draw agrees with theirs to within 1.6e-13 relative (apart from one value
+  at a zero crossing, 2e-17, off by 1.1e-16), and the twelve PNGs are pixel-identical to theirs
+  drawn today; the eight diagnostic PNGs are byte-identical to phase 5's; every report's text
+  is identical to phase 5's except the wall-clock lines; `make test` passes, 304/304; `test_against_baseline` has
+  the same counts as in phase 5. `figures/out/` is not redrawn (R23). Process below.
 - [ ] P7 supplement, citations, deletion, README, `agent/agent.md`
 - [ ] P8 runtime measured; timing passages
 
@@ -1003,6 +1012,15 @@ Findings (from phase 5, 11 December 2026):
   +0.28 / +0.78 (Appendix F's F.12, F.13 and F.15); 963 (0.005, the search's resolution, a
   setting). Lines that quote only whole numbers were not listed this way, so counts quoted in
   words or digits elsewhere in `draft2.md` may be missing as well.
+- R23. **Six committed figures were drawn in another environment.** The old, notebook-based
+  figure code, run today on `main.ipynb` with torch, draws Figs. 1, 4, 5, 9, 10 and 11
+  pixel-identical to `figures/out/`, and Figs. 2, 3, 3s, 6, 7 and 8 with the same content but
+  1–15 px wider than the committed PNGs (side by side: the legend text is set slightly wider
+  today). The committed files date from 1–4 December. The new code draws all twelve pixel-identical to the old code's today. So
+  `make figures` would change six PNGs and every PDF (which also carry a creation date), which
+  are the paper's figure files: not done without the author's word.
+- R24. **`.gitignore` keeps `figures/out/cache/`**, which nothing writes any more (I24 item 3).
+  Harmless; removing the line needs the author's approval (agent.md §4.5).
 
 #### P5 process (11 December 2026)
 
@@ -1036,3 +1054,50 @@ Findings (from phase 5, 11 December 2026):
    roundoff residuals changed 62, unstable values 7, wall-clock lines masked 10, values for
    review 11, as in phase 4; `tools/extract_notebook.py --check` identical. `pyproject.toml`
    registers the `slow` marker.
+
+#### P6 process (11 December 2026)
+
+1. **The reference is the old figure code, run today.** The committed `figures/*.py` at
+   `ac921b0` (with `nbenv.py`) were copied to the scratchpad and run on `main.ipynb` with torch,
+   `--refresh --refit --verbose` and again without `--refit`, under a recorder that, before each
+   figure is saved, draws its canvas and stores every value it shows: line and collection
+   vertices, image arrays, patch corners, texts, titles, labels, limits, ticks and legend texts.
+   12.6 s. Against `figures/out/`: R23.
+2. **The plots move to `pcsr.plots`** by a script that cuts the plotting statements out of
+   tc4's and tc4b's `run` and tc6's `plot_lambda_alpha_sweep`, pastes them into
+   `evaluation_figures`, `strong_lambda_figures` and `lambda_alpha_figures`, and turns each
+   `plt.show()` into `figures.append(...)`. Checked by AST: 19, 37 and 29 statements, the same
+   as before apart from the appends. The reports return the figures; the runner saves them with
+   `--plots` (`figures/diagnostics/<name>_plot<k>.png`, as before) or closes them; the
+   `pyplot.show` stand-in of phase 1 is gone, and the `global` lines of `run` lose the
+   plotting names (no function outside `run` read them, checked with `symtable`).
+   `run all --plots`: every report's text identical to phase 5's except the wall-clock lines;
+   `numbers.json` and the eight PNGs byte-identical.
+3. **The figures import `pcsr`.** A script rewrote `figures/fig01`–`fig11`: `make(args)`;
+   each `ns["name"]` replaced by the package's object (Appendix F's names through
+   `common.appf()`, which returns the module, or None without the data); `C.np_` by
+   `np.asarray`. `common.py` and `make_figures.py` by hand: torch out; `network()`;
+   `located_fits()` from `numbers.json`; the plane computed on each call (0.02 s; no
+   `out/cache/`, no `--refresh`, no `--notebook`); `--data-root` sets `PCSR_DATA_ROOT`, which
+   `appf_xiang` now reads, with the repository root as default, instead of paths relative to
+   the working directory. Four code comments that named the notebook now name `pcsr.plots` or
+   the code cell.
+4. **Acceptance.** The new figure code, run the same way (5.4 s): the `--verbose` lines are
+   identical to the old code's; against the old run with `--refit` (the same fits), Figs. 1,
+   3, 3s, 5, 7 and 11 are identical in every recorded value, and Figs. 2, 4, 6, 8, 9 and 10
+   differ by at most 1.6e-13 relative, apart from one value of Fig. 6's basis at its zero
+   crossing (2e-17, differing by 1.1e-16); with `--refit` the same. Against the old default
+   (the rounded fits), Figs. 4 and 10 also move by the fits' rounding (I24 item 4). All twelve
+   PNGs are pixel-identical to the old code's, with and without `--refit`. `--data-root` with
+   the data elsewhere draws Fig. 4; with no data, Figs. 4, 5 and 10 are skipped. The runner
+   and the figures also run from outside the repository.
+5. **`tests/test_figures.py`** (12 tests) holds the figures' own computations to the reports'
+   records, exactly: Fig. 2's θ_u\* (5 priors) to tc4b's sweep, Fig. 8 (b)'s least n and
+   asterisks (4 Λ × 5 priors) to Appendix A's table, Fig. 9's onsets, halt and θ_u\* to tc4b's
+   realizability row, Fig. 4's R² to F.14 (a); one slow test draws every figure into a
+   temporary folder. On copies of the records, a least n, θ_u\* moved by 1e-9, the halt's
+   update count and an R² moved in its last bit each fail.
+6. **Acceptance run.** `make test` 304 passed in 40 s (two slow tests); `test_against_baseline`:
+   roundoff residuals changed 62, unstable values 7, wall-clock lines masked 10, values for
+   review 11, as in phase 5; `tools/extract_notebook.py --check` identical. The `Makefile` gains
+   `figures`. `figures/out/` is left as committed (R23).

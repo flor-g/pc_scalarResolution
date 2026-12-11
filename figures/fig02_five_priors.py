@@ -2,8 +2,8 @@
 
 Adapted from Text cell 4b's second figure, with one substantive change: densities are drawn
 over the logit coordinate zeta, in which the mode criteria are defined (Secs. 3.6, 4.1.2),
-not as densities in s. The notebook's figures divide by ds/dzeta, which moves the visible
-peak away from the zeta-mode that the text reports. Ticks in s are given on the top axis.
+not as densities in s. The diagnostic plots (pcsr.plots) divide by ds/dzeta, which moves the
+visible peak away from the zeta-mode that the text reports. Ticks in s are given on the top axis.
 
 Each panel: base world prior, literal listener q_lit, full network q_H (each at its own
 theta_u*), the cell of "all" shaded, and markers at the literal and settled modes. The
@@ -15,26 +15,28 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 
+from pcsr.reports.tc4b_strong_lambda import strong_lambda_priors
+
 import common as C
 
 ORDER = ["gaussian", "flat", "skewed low", "skewed high", "delta (all)"]
 
 
-def make(ns, args=None):
+def make(args=None):
     C.style()
-    base = ns["evaluation_network"]
-    rows = ns["strong_lambda_priors"]()
+    base = C.network()
+    rows = strong_lambda_priors()
     fig, axes = plt.subplots(1, 5, figsize=(C.DOUBLE, 2.15), sharey=True)
     report = []
     for col, (ax, name) in enumerate(zip(axes, ORDER)):
         prior, overrides = rows[name]
         net = base.respawn(base_prior=prior, **overrides)
         r = C.readouts(net)
-        z = C.np_(net.zeta)
+        z = np.asarray(net.zeta)
         floor = 1e-4
-        ax.plot(z, np.maximum(C.np_(r["prior"]), floor), **C.PRIOR)
-        ax.plot(z, np.maximum(C.np_(r["literal"]), floor), **C.LITERAL)
-        ax.plot(z, np.maximum(C.np_(r["full"]), floor), **C.FULL)
+        ax.plot(z, np.maximum(np.asarray(r["prior"]), floor), **C.PRIOR)
+        ax.plot(z, np.maximum(np.asarray(r["literal"]), floor), **C.LITERAL)
+        ax.plot(z, np.maximum(np.asarray(r["full"]), floor), **C.FULL)
         C.shade_all_cell(ax, net)
         ax.set_yscale("log")
         ax.set_ylim(floor, 3e3)
@@ -79,5 +81,4 @@ def make(ns, args=None):
 
 if __name__ == "__main__":
     import types
-    import nbenv
-    print(make(nbenv.load(), types.SimpleNamespace(verbose=True)))
+    print(make(types.SimpleNamespace(verbose=True)))

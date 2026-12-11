@@ -78,7 +78,7 @@ def side_label(ax, a, b, text, side, dist=0.36, along=0.5):
     ax.text(px + side * nx * dist, py + side * ny * dist, text, ha="center", va="center", fontsize=9)
 
 
-def make(ns=None, args=None):
+def make(args=None):
     C.style()
     fig, ax = plt.subplots(figsize=(C.DOUBLE, 2.35))
     ax.set_xlim(-0.9, 12.4)

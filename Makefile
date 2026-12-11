@@ -1,9 +1,10 @@
 # The plan's targets (refactoring.md §7): build · test · results · figures · supplement.
-# `figures` and `supplement` come with phases 6 and 7.
+# `supplement` comes with phase 7.
 #
 #   make build     compile the C core (csrc/) and install the package in editable mode
 #   make test      run the tests
-#   make results   run every report and draw the plots (results/, figures/out/)
+#   make results   run every report and draw the notebook's plots (results/, figures/diagnostics/)
+#   make figures   draw the paper's figures (figures/out/); reads results/numbers.json
 #   make clean     remove what `make build` and the tests write; keeps results/ and figures/
 #
 # Without the compiled core the package still runs, on src/pcsr/reference.py (slower);
@@ -17,7 +18,7 @@ ifdef SDKROOT
 export SDKROOT
 endif
 
-.PHONY: build test results clean
+.PHONY: build test results figures clean
 
 build:
 	$(PYTHON) -m pip install --no-build-isolation --no-deps -e .
@@ -27,6 +28,9 @@ test:
 
 results:
 	$(PYTHON) -m pcsr run all --plots
+
+figures:
+	$(PYTHON) figures/make_figures.py
 
 clean:
 	rm -f src/pcsr/_core*.so src/pcsr/_core.c src/pcsr/_core.o

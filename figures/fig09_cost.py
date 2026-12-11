@@ -5,13 +5,16 @@ Under Beta(64, 1) at Lambda = 512, along the gain ray from 0 to theta_u*:
     >= 4 lambda_max(H), with lambda_max from the network's `stiffest_state_rate`;
   * the condition number kappa(H) = theta_u^2 + 2 of Eq. (6.2), for reference;
   * markers where mode position and the mode conjunction first hold, where the mass
-    conjunction first holds (the notebook's `criterion_threshold`), where Eq. (20)'s slow
+    conjunction first holds (Code Cell 2's `criterion_threshold`), where Eq. (20)'s slow
     flow halts under the implemented tolerance (`halt_by_tolerance`), and theta_u*.
 The shaded band is where the criteria hold (they hold from onset to theta_u*, Sec. 4.1.6).
 """
 
 import matplotlib.pyplot as plt
 import numpy as np
+
+from pcsr.reports.tc4_evaluation import criterion_threshold, demonstration_tolerance, halt_by_tolerance
+from pcsr.reports.tc4b_strong_lambda import strong_lambda_priors
 
 import common as C
 
@@ -26,10 +29,10 @@ def sci(x):
     return f"{x / 10 ** exp:.2g}\\times10^{{{exp}}}"
 
 
-def make(ns, args=None):
+def make(args=None):
     C.style()
-    prior, overrides = ns["strong_lambda_priors"]()["delta (all)"]
-    net = ns["evaluation_network"].respawn(base_prior=prior, **overrides)
+    prior, overrides = strong_lambda_priors()["delta (all)"]
+    net = C.network().respawn(base_prior=prior, **overrides)
     star = abs(net.theta_u)
     sign = np.sign(net.theta_u)
     thetas = np.geomspace(1e-2, star, 400)
@@ -37,9 +40,9 @@ def make(ns, args=None):
     separation = 4.0 * lam_max
     kappa = thetas ** 2 + 2.0
 
-    onset_mode = ns["criterion_threshold"](net, which="mode conjunction")
-    onset_mass = ns["criterion_threshold"](net, which="mass conjunction")
-    halt = ns["halt_by_tolerance"](net, tolerance=ns["demonstration_tolerance"](net))
+    onset_mode = criterion_threshold(net, which="mode conjunction")
+    onset_mass = criterion_threshold(net, which="mass conjunction")
+    halt = halt_by_tolerance(net, tolerance=demonstration_tolerance(net))
 
     fig, ax = plt.subplots(figsize=(C.SINGLE * 1.1, 2.5))
     ax.plot(thetas, separation, color="k", lw=1.4,
@@ -80,5 +83,4 @@ def make(ns, args=None):
 
 if __name__ == "__main__":
     import types
-    import nbenv
-    print(make(nbenv.load(), types.SimpleNamespace(verbose=True)))
+    print(make(types.SimpleNamespace(verbose=True)))

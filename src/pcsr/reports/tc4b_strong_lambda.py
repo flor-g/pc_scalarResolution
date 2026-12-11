@@ -13,6 +13,7 @@ Run: python -m pcsr run tc4b
 import math
 import numpy as np
 from pcsr.grid import UTTERANCES, logistic
+from pcsr import plots
 from pcsr.priors import beta_world_prior
 from pcsr.reports.tc4_evaluation import (
     base_prior_sweep,
@@ -246,11 +247,7 @@ def cell_margin_report(realizability):
 
 def run(network, *, base_prior_rows):
     """Run the cell's reports on `network`, printing what the notebook printed."""
-    global all_region_start, axes, axis, ceiling, curves, delta_axes, delta_entry
-    global delta_figure, delta_peak, delta_prior, delta_some, draw, ds_dzeta, entry
-    global evaluation_network, figure, gaussian, gaussian_prior, name, plt, prior, prior_axes
-    global prior_figure, prior_rows, proportion, row, strong, strong_network, strong_rows
-    global to_s_density, top, utterance
+    global evaluation_network, prior_rows, strong
     evaluation_network = network
     prior_rows = base_prior_rows
     # ============================================================================
@@ -263,110 +260,15 @@ def run(network, *, base_prior_rows):
     # ---- figures ----
 
     try:
-        import matplotlib.pyplot as plt
-
-        strong_network, strong_rows = strong["network"], strong["rows"]
-        proportion = logistic(strong_network.zeta)
-        ds_dzeta = proportion * (1.0 - proportion)          # densities in s, as in Code Cell 2
-
-        def to_s_density(field):
-            return field / ds_dzeta
-
-        all_region_start = float(logistic(strong_network.theta_L))
-
-        # All three figures use a LOGARITHMIC vertical axis. At this Lambda every entry holds,
-        # so the settled densities pile against the ends of the scale and span several orders
-        # of magnitude between panels; on a linear axis most panels would be a flat line under
-        # one spike. The comparison to read is the full network against the literal listener
-        # WITHIN each panel. The upper limit is set from the curves themselves.
-        def draw(axis, prior, row, title):
-            axis.plot(proportion, to_s_density(prior), color="0.6", linewidth=1.0,
-                      label="base world prior")
-            axis.plot(proportion, to_s_density(row["baseline_q"]), linestyle="--",
-                      label="literal listener $q_{\\mathrm{lit}}$")
-            axis.plot(proportion, to_s_density(row["full_q"]), label="full network")
-            axis.axvspan(all_region_start, 1.0, alpha=0.12, color="tab:red")
-            axis.set_yscale("log")
-            axis.set_title(title, fontsize=9)
-            axis.set_xlabel("proportion $s$")
-
-        def ceiling(curves):
-            return 3.0 * max(float(to_s_density(curve).max()) for curve in curves)
-
-        # first figure: the three utterances under the default Gaussian base world prior
-        gaussian = strong_rows["gaussian"]
-        gaussian_prior = np.exp(gaussian["network"].base_log_prior)
-        figure, axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
-        for axis, utterance in zip(axes, UTTERANCES):
-            row = gaussian["utterances"][utterance]
-            draw(axis, gaussian_prior, row, f'"{utterance}"  (shift {row["shift"]:+.4f})')
-        top = ceiling([gaussian_prior] + [gaussian["utterances"][y][key] for y in UTTERANCES
-                                          for key in ("baseline_q", "full_q")])
-        for axis in axes:
-            axis.set_ylim(1e-4, top)
-        axes[0].set_ylabel("read-out density $q(s)$, log scale")
-        axes[0].legend(fontsize=8, loc="upper center")
-        figure.suptitle(
-            "Settled belief against the literal listener under the Gaussian base world prior at "
-            "$\\Lambda=%g$, $\\theta_u^\\ast=%.2f$ (shaded: the region where \"all\" is true)"
-            % (STRONG_LAMBDA, gaussian["theta_u"]), fontsize=10)
-        figure.tight_layout()
-        plt.show()
-
-        # second figure: "some" under all five base world priors, which at this Lambda share their panels
-        prior_figure, prior_axes = plt.subplots(
-            1, len(strong_rows), figsize=(3.4 * len(strong_rows), 3.4), sharey=True
-        )
-        curves = []
-        for axis, (name, entry) in zip(prior_axes, strong_rows.items()):
-            row = entry["utterances"]["some"]
-            prior = np.exp(entry["network"].base_log_prior)
-            draw(axis, prior, row, f"{name}\n(shift {row['shift']:+.4f})")
-            curves += [prior, row["baseline_q"], row["full_q"]]
-        top = ceiling(curves)
-        for axis in prior_axes:
-            axis.set_ylim(1e-4, top)
-        prior_axes[0].set_ylabel("read-out density $q(s)$, log scale")
-        prior_axes[0].legend(fontsize=8, loc="upper left")
-        prior_figure.suptitle(
-            '"some" under the five base world priors at $\\Lambda=%g$, each at its own learned '
-            "$\\theta_u^\\ast$" % STRONG_LAMBDA, fontsize=10)
-        prior_figure.tight_layout()
-        plt.show()
-
-        # third figure: the three utterances under the delta-like base world prior, the sharp base world prior the
-        # criterion is under most pressure from, and the case Code Cell 4 is built around
-        delta_entry = strong_rows["delta (all)"]
-        delta_prior = np.exp(delta_entry["network"].base_log_prior)
-        delta_peak = max(
-            float(to_s_density(curve).max())
-            for y in UTTERANCES
-            for curve in (delta_entry["utterances"][y]["baseline_q"],
-                          delta_entry["utterances"][y]["full_q"], delta_prior)
-        )
-        delta_figure, delta_axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
-        for axis, utterance in zip(delta_axes, UTTERANCES):
-            row = delta_entry["utterances"][utterance]
-            draw(axis, delta_prior, row, f'"{utterance}"  (shift {row["shift"]:+.4f})')
-            axis.set_ylim(1e-4, 3.0 * delta_peak)
-        delta_axes[0].set_ylabel("read-out density $q(s)$, log scale")
-        delta_axes[0].legend(fontsize=8, loc="upper left")
-        delta_some = delta_entry["utterances"]["some"]
-        delta_figure.suptitle(
-            "The delta-like base world prior, $\\mathrm{Beta}(%g,1)$ at "
-            "$\\Lambda=%g$ (shaded: the region where \"all\" is true).\nUnder "
-            "\"some\" the literal listener holds %.1f%% of its mass inside that region "
-            "and the full network %.1f%%"
-            % (DELTA_ALL_ALPHA, DELTA_ALL_LAMBDA, 100 * delta_some["baseline_upper"],
-               100 * delta_some["full_upper"]), fontsize=10)
-        delta_figure.tight_layout()
-        plt.show()
-
+        figures = plots.strong_lambda_figures(strong, STRONG_LAMBDA, DELTA_ALL_ALPHA,
+                                              DELTA_ALL_LAMBDA)
     except ImportError:
         print("matplotlib unavailable; skipping the figures")
+        figures = []
 
 
     # ---- the delta read-out, after the q figures ----
 
     delta_readout_report(strong["network"], strong["realizability"])
     cell_margin_report(strong["realizability"])
+    return {"figures": figures}

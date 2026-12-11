@@ -468,32 +468,27 @@ def test_paper_quotes_the_result(data, file, anchor, where, value, fmt):
 @pytest.mark.slow
 def test_numbers_file_is_current():
     """Recompute the numbers of every report in results/numbers.json; nothing is written."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from pcsr.__main__ import CONSUMES, REPORTS, produce
+    from pcsr.__main__ import CONSUMES, REPORTS, produce, save_figures, use_agg
     from pcsr.network import default_network
 
     on_file = numbers.load()
     if not on_file:
         pytest.skip("results/numbers.json is missing")
-    show, plt.show = plt.show, lambda *a, **k: plt.close("all")
-    try:
-        network = default_network()
-        passed, fresh = {}, {}
-        for _, name in REPORTS:
-            if name not in on_file:
-                continue
-            module = importlib.import_module(f"pcsr.reports.{name}")
-            kwargs = {}
-            for obj, keyword in CONSUMES.get(name, {}).items():
-                if obj not in passed:
-                    passed[obj] = produce(obj, network)
-                kwargs[keyword] = passed[obj]
-            with contextlib.redirect_stdout(io.StringIO()), numbers.collect() as store:
-                out = module.run(network, **kwargs)
-            passed.update(out or {})
-            fresh[name] = store
-    finally:
-        plt.show = show
+    use_agg()
+    network = default_network()
+    passed, fresh = {}, {}
+    for _, name in REPORTS:
+        if name not in on_file:
+            continue
+        module = importlib.import_module(f"pcsr.reports.{name}")
+        kwargs = {}
+        for obj, keyword in CONSUMES.get(name, {}).items():
+            if obj not in passed:
+                passed[obj] = produce(obj, network)
+            kwargs[keyword] = passed[obj]
+        with contextlib.redirect_stdout(io.StringIO()), numbers.collect() as store:
+            out = dict(module.run(network, **kwargs) or {})
+        save_figures(out.pop("figures", []), name, False)
+        passed.update(out)
+        fresh[name] = store
     assert fresh == on_file
