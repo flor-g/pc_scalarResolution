@@ -461,6 +461,8 @@ Instructions (the author, verbatim):
   `main.ipynb` should read: "Link to the tag (Recommended)"
 - 11 December 2026: "I25 confirmed. No splitting needed."
 - 11 December 2026: "start phase 8"
+- 11 December 2026: "R30: keep as before for now, since changing might need a change to the prose.
+  R31: tell matplotlib not to remake the figure every time."
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -1095,11 +1097,24 @@ Findings (from phase 7, 11 December 2026):
   every result; raising it would integrate rows now in closed form and change the printed text,
   which is not part of the refactoring (§10.4). For the author, before the prose pass: keep it,
   and say in the prose that it was set on the notebook's implementation, or move it first.
+  **Resolved:** kept as it is for now, since a change might need a change to the prose (the
+  author, 11 December 2026). `draft3.md` §4, phase 8, carries the decision.
 - R31. **`make figures` rewrites every PDF in `figures/out/`** with a new `/CreationDate`, so each
   run leaves 12 modified files that differ from `HEAD` in that field alone (checked by comparing
   the files with the field removed). Phase 8's timing run left them so; they are not committed.
   matplotlib's `metadata={"CreationDate": None}` would make the PDFs reproducible; that is a code
-  change for a later commit, on the author's word.
+  change for a later commit, on the author's word. **Resolved** on the author's word (11 December
+  2026): `figures/common.py`'s `save` passes it for the PDFs (the PNGs carry no date). Two runs of
+  `make figures` now give byte-identical files. The 12 committed PDFs were redrawn once without
+  the date: each is 40 bytes shorter and its content streams are unchanged; `test_figures` 12
+  passed.
+- R32. **The working copy of this file was emptied, and rebuilt.** Recording R30 and R31, a
+  script opened `refactoring.md` for writing before reading it (`open(p, "w").write(f(open(p).read()))`
+  truncates first), so the file was left empty; its pattern check then failed and nothing else was
+  written. HEAD held every line of the agent's; the author's uncommitted §3.2 table reformat was
+  rebuilt from the copy of the working file that phase 6 kept in the scratchpad, and the rebuilt
+  file differed from HEAD in that table's five lines only, as the working copy had before.
+  Lesson: read, then open for writing; never both in one expression.
 
 #### P5 process (11 December 2026)
 

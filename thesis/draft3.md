@@ -197,6 +197,8 @@ value.
     are now in closed form and change the printed results, so it is a choice for the author, not
     part of the refactoring (refactoring.md §10.4). The prose either keeps the bound and says it
     was set on the notebook's implementation, or the bound moves first and the prose follows.
+    *The author, 11 December 2026: the bound is kept for now (R30), so the prose pass keeps it and
+    says on what implementation it was set.*
   - `tc4_evaluation.md` line 590 ("The seconds the cell reports are wall clock and stand in for
     two quantities that are not") stays true; only "the cell" changes (§2 item 2).
   - `appg_complexity.md` lines 178–182: the time per step "grows far more slowly than $K$ from
