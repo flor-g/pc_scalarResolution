@@ -97,7 +97,7 @@ The roots of Eq. (9.2) have product $-S/\sigma_u<0$, so whenever $\langle\mu_u,c
 there is **exactly one root of each sign**: the maximizer is the one with
 $\operatorname{sign}\theta_u^\ast=\operatorname{sign}\langle\mu_u,c\rangle$ and the other is a
 minimum, which ascent cannot cross. At $\mu_u=[1,1]$ this is a genuine interior maximum at
-$\theta_u^\ast=-28.4375$, with $\partial\tilde{F}/\partial\theta_u=3.3\times10^{-16}$ there
+$\theta_u^\ast=-28.4375$, with $\lvert\partial\tilde{F}/\partial\theta_u\rvert<10^{-14}$ there
 and a margin of $+0.2398$ over the asymptote.
 
 **How near that ray this supplement's own rows come.** The $-40.9119$ above is the *default* base world prior's margin, not a bound on the others. $c_y=B^{\mathsf T}W(\ell_0-\varphi_{L,y})$ depends on $\ell_0$
@@ -149,7 +149,7 @@ the integration establishes is therefore the direction of the flow, the monotone
 shrinking gradient.
 
 The value of $\theta_u^\ast$ is supplied by Eq. (9.2), which is exact, and cross-checked against an
-independent bisection on the reduced gradient (relative gap $4.6\times10^{-14}$). The division of
+independent bisection on the reduced gradient (relative gap below $10^{-12}$). The division of
 labour is not one of convenience: $\theta_u^\ast$ is the **asymptote** of this flow and carries no
 tolerance, which is why it is what the supplement reports, whereas a $\theta_u$ taken *from* the flow
 is **realizable** and carries on its face the tolerance it halted at, a quantity this study does

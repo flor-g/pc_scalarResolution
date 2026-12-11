@@ -59,7 +59,7 @@ at $\Lambda=8$ ($-0.0167$), and under $\mathrm{Beta}(1,3)$ it has turned positiv
 
 **$\ell_0$ matters less at this $\Lambda$.** Under *some* $\mathbb E[s]$ runs from $0.898$ to
 $0.946$ across the five base world priors, and $\theta_u^\ast$ from $+1407.77$ to $+1589.49$. The $\varphi_S$
-contrasts between utterances agree across the five base world priors to $1.1\times10^{-13}$ at a shared
+contrasts between utterances agree across the five base world priors to within $10^{-12}$ at a shared
 $\theta_u=1$, a control, and to $0.0001$ at each base world prior's own $\theta_u^\ast$, against $0.058$ across
 Part D's four. Every $\theta_u^\ast$ here lies deep in the saturation of Eq. (24), whose limit does
 not depend on $\theta_u$, so the $\ell_0$-invariance that holds at a shared $\theta_u$ very nearly

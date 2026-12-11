@@ -128,8 +128,8 @@ separating functional, but *which* direction is forced, and the answer differs:
 | inventory | thresholds | span mod $\mathbf 1$ | odd $b_1$ | even $b_2$ |
 |---|---|---|---|---|
 | *no*, *some* | 1 | 1 | $2.27977$ | $1.44196$ |
-| *no*, *all* | 2 | 2 | $2.27977$ | **collapses** ($6.9\times10^{-18}$) |
-| *some*, *all* | 2 | 2 | **collapses** ($6.9\times10^{-18}$) | $1.44196$ |
+| *no*, *all* | 2 | 2 | $2.27977$ | **collapses** (below $10^{-16}$) |
+| *some*, *all* | 2 | 2 | **collapses** (below $10^{-16}$) | $1.44196$ |
 
 Read in Part B §2's vocabulary, where $b_1$ is **tilt** and $b_2$ is **width**:
 
@@ -177,7 +177,7 @@ the *same field* for both, so the utility level acts on the pair purely common-m
 $$\varphi_S^\ast(\textit{all})-\varphi_S^\ast(\textit{some})\ \text{ is independent of }\theta_u ,
 \tag{A.3}$$
 
-measured to $8.9\times10^{-16}$ over $\theta_u\in\{0,1,-1,5,\theta_u^\ast\}$, the learned value
+measured to within $10^{-15}$ over $\theta_u\in\{0,1,-1,5,\theta_u^\ast\}$, the learned value
 included, against a spread of $3.87$ in the same contrast at $m=2$ over $\{0,1,-1,5\}$ and $4.21$
 with its $\theta_u^\ast$ included (quadrature norm, the $9.6995\to13.9124$ TS4's report prints). Under an odd one-dimensional basis $\theta_u$ becomes to $\{\textit{some},\textit{all}\}$
 precisely what $\mu_u$ is to all three utterances at $m=2$ (Part B §1): a pure common-mode shift that
@@ -244,7 +244,7 @@ criterion is met and the mode shift criterion is not.
 **Where the signs come from.** At $\sigma=1$ and $B^{\mathsf T}WB=I$, Eqs. (15)–(16) give
 $k=\tfrac{\theta_u}{2}\big(\mu_u+\tfrac{\theta_u}{2}c\big)\big/\big(1+\tfrac{\theta_u^2}{2}\big)$
 with $c=B^{\mathsf T}W(\ell_0-\varphi_L)$, so $k\to c/2$ as $\lvert\theta_u\rvert$ grows, which is
-Eq. (24). The fitted $k$ matches that form to $1.2\times10^{-15}$. The relative distance from $c/2$
+Eq. (24). The fitted $k$ matches that form to within $10^{-14}$. The relative distance from $c/2$
 has median $8.6\times10^{-7}$ in the tilt column and $4.8\times10^{-6}$ in the width column, both
 columns are within $10^{-3}$ of it in $111$ cells, and the largest distance is $17\%$, in the tilt
 column at $(\alpha,\Lambda)=(1,2)$, where $\theta_u^\ast=-6.51$. $k$ and $c$ agree in sign in both

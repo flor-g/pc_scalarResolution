@@ -12,7 +12,7 @@ of the relaxation rate from $\varphi_L$ (Sec. 8.1(iii)), agreement of the analyt
 with finite differences (Sec. 7), stability of the belief under grid refinement (Sec. 1), and
 compatibility with a smooth lexical field (Sec. 9.2). Three of the fourteen concern the learned
 parameter: that $\theta_u^\ast$ of Eq. (9.2) agrees with an independent bisection on the reduced
-gradient (relative gap $4.6\times10^{-14}$), that $\tilde{F}$ has an interior maximum there
+gradient (relative gap below $10^{-12}$), that $\tilde{F}$ has an interior maximum there
 rather than an asymptote (margin $+0.2398$), and that Eq. (20) ascends toward it from
 $\theta_u(0)=0$, which is the flow as Sec. 8.5 describes it and not a check that it arrives.
 
@@ -182,7 +182,7 @@ baseline, gives
 $$\varphi_S^\ast(\theta_u)-\varphi_S^\ast(0)=\tfrac{\theta_u}{2}\,B\varphi_u^\ast(\theta_u),
 \tag{23}$$
 
-The identity is exact to $1.8\times10^{-15}$ at the default base world prior's $\theta_u^\ast$, and growing $\lvert\theta_u\rvert$ drives
+The identity is exact to within $10^{-14}$ at the default base world prior's $\theta_u^\ast$, and growing $\lvert\theta_u\rvert$ drives
 
 $$\varphi_S^\ast\;\longrightarrow\;\tfrac12\big(I+BB^{\mathsf T}W\big)(\ell_0-\varphi_L),
 \tag{24}$$
@@ -262,7 +262,7 @@ reaches the situation and utility levels only through the utterance-independent 
 $\ell_0-\varphi_L$ of Eqs. (15)–(16). $\varphi_S^\ast$ is affine in it with a coefficient that does
 not depend on the utterance, so **at a shared $\theta_u$** the $\varphi_S$ contrasts are exactly
 $\ell_0$-invariant: across the four base world priors at a common $\Lambda$ they agree to
-$5.3\times10^{-15}$. Under learning that invariance no longer transfers across the rows of the
+within $10^{-14}$. Under learning that invariance no longer transfers across the rows of the
 sweep, because $\ell_0$ also moves $\theta_u^\ast$ through $c_y$, and the coefficient does depend on
 $\theta_u$; at each base world prior's own $\theta_u^\ast$ the same contrasts differ by up to $0.058$. What is
 invariant is the map at fixed $\theta_u$, not the row of the table. The sweep is accordingly a

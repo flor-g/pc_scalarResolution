@@ -117,21 +117,21 @@ so raising $\mu_{u,j}$ by one unit adds exactly $\tfrac13 b_j$ to the settled lo
 $\theta_u^\ast=-28.4375$ the same expression gives $-0.0351$, so a unit of $\mu_{u,j}$ then adds
 $-0.0351\,b_j$: about a tenth of the size and of the opposite sign, because the $\theta_u^2$ in the
 denominator of Eq. (32) grows faster than the $\theta_u$ in its numerator. Whatever $\mu_u$ does
-directly, learning makes it an order of magnitude weaker and turns it around. Verified numerically to $2.6\times10^{-15}$ (the report).
+directly, learning makes it an order of magnitude weaker and turns it around. Verified numerically to within $10^{-14}$ (the report).
 
 The consequence is exact and worth stating as a test rather than a remark: the differences
 $\varphi_S^\ast(u_1)-\varphi_S^\ast(u_2)$ are **bit-identical** across all six settings,
-agreeing to $3.6\times10^{-15}$, which is machine epsilon and not a tolerance.
+agreeing to within $10^{-14}$, which is roundoff and not a tolerance.
 
 **At fixed $\theta_u$, $\mu_u$ therefore moves no contrast between utterances**, and this is a
 measurement, not a reading. The qualifier is necessary: $\theta_u^\ast$ depends on $\mu_u$
 (TS9), so once $\theta_u$ is learned, $\mu_u$ reaches contrasts through it. Sweeping
 $\mu_u=v\,[1,1]$ from $v=0.2$ to $v=3.0$ carries $\theta_u^\ast$ from $-143.2577$ to $-8.8983$, and
 with it $\max\lvert\varphi_S^\ast(\textit{all})-\varphi_S^\ast(\textit{some})\rvert$ from $5.8608$
-to $5.8152$, a movement of $0.8\%$ that is nevertheless fifteen orders of magnitude above the
-$3.6\times10^{-15}$ measured at fixed $\theta_u$. The report measures the same thing across the six
+to $5.8152$, a movement of $0.8\%$ that is nevertheless more than twelve orders of magnitude
+above the roundoff, below $10^{-14}$, measured at fixed $\theta_u$. The report measures the same thing across the six
 settings rather than along a ray: re-learning $\theta_u^\ast$ for each of them moves the $\varphi_S$
-contrasts by $3.19\times10^{-2}$, against the $3.6\times10^{-15}$ they move at fixed $\theta_u$. The
+contrasts by $3.19\times10^{-2}$, against less than $10^{-14}$ at fixed $\theta_u$. The
 tables in this report are the control, and the learned tables beside them are the model.
 
 **What the structural result does not settle.** The mass shift criterion reported in TS4 Part C is not a contrast between
@@ -155,8 +155,8 @@ to separate all three utterances at all (Part A):
 
 | | parity | $\langle\mathbf 1,b_j\rangle$ | $b_j(-6)$ | $b_j(0)$ | $b_j(+6)$ | shape |
 |---|---|---|---|---|---|---|
-| $b_1$ | **odd** | $-1.4\times10^{-17}$ | $-0.500$ | $0.000$ | $+0.500$ | monotone ramp |
-| $b_2$ | **even** | $-3.6\times10^{-16}$ | $+0.645$ | $-0.323$ | $+0.645$ | symmetric "U" |
+| $b_1$ | **odd** | $\lvert\cdot\rvert<10^{-16}$ | $-0.500$ | $0.000$ | $+0.500$ | monotone ramp |
+| $b_2$ | **even** | $\lvert\cdot\rvert<10^{-15}$ | $+0.645$ | $-0.323$ | $+0.645$ | symmetric "U" |
 
 **Position 1: $\mu_{u,1}$ sets TILT.** Adding $\tfrac13b_1$ is adding a monotone ramp in
 $\zeta$, which slides log-density from one end of the scale to the other. It moves every
@@ -203,7 +203,7 @@ straddles the zero value exactly:
 $$\varphi_S^\ast(+v\,e_j)+\varphi_S^\ast(-v\,e_j)=2\,\varphi_S^\ast(0),
 \tag{34}$$
 
-verified to $7.1\times10^{-15}$ for $j=1,2$ and $v\in\{0.25,0.5,1,2\}$ (the report), again at the
+verified to within $10^{-14}$ for $j=1,2$ and $v\in\{0.25,0.5,1,2\}$ (the report), again at the
 $\theta_u=1$ control. Under learning the identity cannot even be posed: its right-hand side needs
 $\varphi_S^\ast(0)$, and at $\mu_u=0$ there is no $\theta_u^\ast$ to evaluate it at (TS9).
 What the learned sweep shows instead is the symmetry, $\theta_u^\ast(-v)=-\theta_u^\ast(+v)$ and
@@ -276,7 +276,7 @@ The premises are three, and the first two are measurements rather than judgement
    §6 takes the learned case up separately.
 
 2. The differences $\varphi_S^\ast(u_1)-\varphi_S^\ast(u_2)$ are invariant to $\mu_u$ to
-   $3.6\times10^{-15}$ (§1), which is machine epsilon. Whatever the model represents about the relation
+   within $10^{-14}$ (§1), which is roundoff. Whatever the model represents about the relation
    *between* utterances is therefore bit-for-bit unchanged across the table.
 
 3. $\mathbb E[s]$ (Eq. 25) is a nonlinear functional of $\varphi_S$: a softmax, then $\varsigma$.
@@ -340,7 +340,7 @@ $\varphi_u^\ast\mapsto-\varphi_u^\ast$, and leaves $g_S=\theta_u B\varphi_u^\ast
 $$\varphi_S^\ast(\theta_u,\mu_u)=\varphi_S^\ast(-\theta_u,-\mu_u),
 \tag{35}$$
 
-verified to $3.6\times10^{-15}$ over the whole sweep. So the plane need only be covered at one sign
+verified to within $10^{-14}$ over the whole sweep. So the plane need only be covered at one sign
 of $\theta_u$; the other sign is a reflection, not a second experiment. It shows up directly in the
 sweep as $\theta_u^\ast(\text{angle}+180^\circ)=-\theta_u^\ast(\text{angle})$, exact down the table.
 
@@ -353,11 +353,11 @@ default $\mu_u=[1,1]$ sits $34.67^\circ$ from the nearer ray. That margin is a p
 $\ell_0$ and this $\Lambda$, since $\sum_y c_y$ moves with both.
 
 **What the plane confirms and what it adds.** At the fixed $\theta_u=1$ of the control the $\varphi_S$ contrast is
-invariant over all sixty settings to $3.6\times10^{-15}$, so the
+invariant over all sixty settings to within $10^{-14}$, so the
 six-row result of §1 was a sample of a plane-wide fact. What varies is $\theta_u^\ast$, and it varies by a factor of $90$ across the
 plane, from $5.729$ at $r=4,\,90^\circ$ to $514.17$ at $r=0.25,\,0^\circ$; the *all*$-$*some*
-contrast it carries ranges $13.6510$ to $13.9242$. Set against $3.6\times10^{-15}$ at fixed
-$\theta_u$, that is the whole of $\mu_u$'s reach: it touches the utterances through the slow
+contrast it carries ranges $13.6510$ to $13.9242$. Set against less than $10^{-14}$
+at fixed $\theta_u$, that is the whole of $\mu_u$'s reach: it touches the utterances through the slow
 parameter and by no other route.
 
 <a id="code3" name="code3"></a>

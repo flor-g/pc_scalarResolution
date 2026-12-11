@@ -154,7 +154,7 @@ the mirror of $\varepsilon_u\in\mathbb R^m$ at the other end of the chain, and t
 Eq. (8.4) a scalar as $\theta_L$ requires. Eq. (8) pins $\varepsilon_y$ at $0$ because $\varphi_L$ is
 clamped, not because the space is trivial: at $\lvert\mathcal Y\rvert=3$ the three clamped fields
 $\Lambda\chi_y$ have Gram $X^{\mathsf T}WX$ of rank $3$ (condition number $21.0$), so the $A$ of Eq. (8.2) exists, with $\theta_L AWX=I_3$ to
-$3.3\times10^{-15}$ (TS8's report), and unclamping reopens a genuinely three-dimensional error channel.
+within $10^{-14}$ (TS8's report), and unclamping reopens a genuinely three-dimensional error channel.
 
 §§4–7 are written with $m=1$, writing $b$ for the single column of $B$, purely for legibility;
 §8.4 gives the general form, and the implementation uses it.

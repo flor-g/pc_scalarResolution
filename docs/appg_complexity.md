@@ -43,7 +43,7 @@ $$\operatorname{spec}H=\{\,1\ (m\text{ times}),\ \ 2\ (K-m\text{ times}),\ \
 \tag{D.1}$$
 
 **The condition number $\kappa(H)$ depends on $\theta_u$ alone**, and on neither $K$ nor $m$. The report checks Eq. (D.1) at three node counts, three basis sizes and five values of $\theta_u$, and
-finds it exact to $2.1\times10^{-15}$ of $\lambda_{\max}$. $\kappa(H)$ is not the **stiffness
+finds it exact to within $10^{-14}$ of $\lambda_{\max}$. $\kappa(H)$ is not the **stiffness
 ratio** of *Integration cost and conditioning* (TS4), which divides Eq. (28)'s $\varphi_u$
 rate by the $\varphi_S$ rate and is a ratio of two diagonal entries of $H$. At the evaluation
 network's $\theta_u^\ast$ the report prints both: $\kappa(H)=810.69$ against a stiffness ratio of
@@ -61,8 +61,8 @@ $$\begin{pmatrix}a&-\theta_u\sqrt{\gamma_j}/\sigma_S\\-\theta_u\sqrt{\gamma_j}/\
 each with a larger root of at least $a$. $\lambda_{\max}(H)$ is the largest of those $m$ roots,
 found from the $m\times m$ matrix $B^{\mathsf T}WB$ alone, and Eq. (D.1) is the case $\sigma=1$,
 $B^{\mathsf T}WB=I$. The report compares it with the largest eigenvalue of the dense $H$: they agree
-to $9.8\times10^{-16}$ of $\lambda_{\max}$ over the $45$ configurations above, and to
-$9.6\times10^{-16}$ over $90$ more at three settings of $\sigma\ne1$ with an orthonormal, a random
+to within $10^{-15}$ of $\lambda_{\max}$ over the $45$ configurations above, and
+to within $10^{-14}$ over $90$ more at three settings of $\sigma\ne1$ with an orthonormal, a random
 and a rank-deficient basis.
 
 ### <a id="appg-2" name="appg-2"></a>2. The cost, operation by operation

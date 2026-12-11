@@ -237,7 +237,7 @@ $$\sum_y c_y=B^{\mathsf T}W(2\ell_0-\Lambda\mathbf 1)=2B^{\mathsf T}W\ell_0 .
 
 Eq. (9.2) gives $\theta_u^\ast$ the sign of $\langle\mu_u,\sum_y c_y\rangle$, so **that sign is
 independent of $n$, of $\Lambda$ and of which entry was uttered**: it is fixed by $\ell_0$. Verified to
-$1.9\times10^{-12}$ over six $n$, four $\Lambda$ and all 56 scored items.
+within $10^{-11}$ over six $n$, four $\Lambda$ and all 56 scored items.
 
 **The sign follows $\ell_0$, and a mean over items does not report it.** At the located fit, every
 minimum item's $\theta_u^\ast$ is negative (medians $-129.6$ under shapes and $-147.3$ under artifacts),
@@ -267,13 +267,13 @@ These are reported here; what the accompanying paper makes of them is said there
 
 TSA §5 argues from parity that the extreme-favouring axis is the even coordinate. At every $n$
 of the ladder the two absolute entries' loadings $\kappa_y=B^{\mathsf T}W\chi_y$ make that concrete
-(block F.9): their tilt (odd) coordinates are identical, differing by at most $1.1\times10^{-16}$, and
-their width (even) coordinates sum to zero within $2.8\times10^{-17}$. **The maximum and minimum
+(block F.9): their tilt (odd) coordinates are identical, differing by less than $10^{-15}$, and
+their width (even) coordinates sum to zero within $10^{-15}$. **The maximum and minimum
 entries differ in the even coordinate alone.**
 
 A cut at the midpoint of the log-odds scale carries no even component at all: $\chi=\mathbb
 1[\zeta<0]$ is a constant plus a purely odd function, and the basis is orthogonal to the constant by
-construction, so its width loading is $1.2\times10^{-17}$ with the node on the cut half-weighted.
+construction, so its width loading is below $10^{-15}$ in magnitude, with the node on the cut half-weighted.
 Left unweighted the grid reads $0.0194$, which is the node's own mass and not a property of the cut.
 Moving the cut off-centre is what gives it a width loading, and both absolute entries have one.
 

@@ -54,7 +54,7 @@ about antonymy.
 
 **No quantity the model reports separates them.** Writing the
 entry as $\varphi_L=\Lambda\chi_{T_y}$ and making $g_L$ order-preserving, $g_L(\varphi_S)=\varphi_S-\ell_0$,
-reproduces the model: $\varphi_u^\ast$ agrees to $5.6\times10^{-16}$, $c_y$ to $1.4\times10^{-14}$, and
+reproduces the model: $\varphi_u^\ast$ agrees to within $10^{-14}$, $c_y$ to within $10^{-13}$, and
 $\theta_u^\ast$ is $-28.43749$ under both. Eq. (21) is untouched, since $g_L'=+I$ contributes
 $\lVert v\rVert^{2}/\sigma_L$ to the Hessian exactly as $-I$ does, so every proof of §8 stands. The
 settled field moves by a constant, writing $\vert_E$ and $\vert_T$ for a quantity under the two
@@ -65,7 +65,7 @@ $$\varphi_S^\ast\big\vert_{T}=\varphi_S^\ast\big\vert_{E}
 \tag{B.3}$$
 
 $+4.000000$ at the settings of TS3 §3, which Eq. (12) normalizes away: the read-out agrees to
-$8.9\times10^{-16}$, and with it every statistic of Eqs. (25)–(27). The settled *states* do move:
+within $10^{-13}$, and with it every statistic of Eqs. (25)–(27). The settled *states* do move:
 at the learned $\theta_u^\ast=-28.43749$, $\lVert r_S\rVert$ runs $22.47,\,15.76,\,22.47$ under
 $E$ against $8.88,\,3.18,\,8.88$ under $T$ (at a fixed $\theta_u=1$ they are
 $23.19,\,18.08,\,23.10$ and $10.56,\,9.43,\,10.36$, so the gap the convention opens is wider at the
@@ -191,7 +191,7 @@ $$\varphi_S^\ast=\frac{\sigma_L\big(\ell_0+\theta_u B\varphi_u\big)-\sigma_S\var
 
 with $S=\sigma_L+\sigma_S$ and $G=B^{\mathsf T}WB$ as in Eqs. (15)–(16). The report builds Eq. (B.5)
 as a network of its own and solves it from Eq. (13) by the same Newton step Sec. 1 uses, so nothing
-is carried over: Eq. (B.6) agrees with that solution to $3.6\times10^{-15}$, and its $\theta_u^\ast$
+is carried over: Eq. (B.6) agrees with that solution to within $10^{-12}$, and its $\theta_u^\ast$
 agrees with a bisection on Eq. (20)'s gradient to five decimals.
 
 **One quantity differs.** Set against Eqs. (15)–(16), Eq. (B.6) changes the coupling and nothing else:
@@ -200,9 +200,9 @@ $$c_y\big\vert_{(9)}-c_y\big\vert_{(B.5)}=2B^{\mathsf T}W\ell_0,\qquad
 c_y\big\vert_{(9)}+c_y\big\vert_{(B.5)}=-2B^{\mathsf T}W\varphi_L .
 \tag{B.7}$$
 
-Both hold over the three entries, to $2.8\times10^{-14}$ and $1.1\times10^{-14}$. The second says the
+Both hold over the three entries, to within $10^{-13}$ each. The second says the
 entry reaches the utility level alike under either placement; the first says the residue is $\ell_0$ alone, and is one vector whatever was uttered. At $\sigma_L=\sigma_S$ the two placements return the
-same $\varphi_S$ from the same $\varphi_u$, to $1.8\times10^{-15}$, and part company only through
+same $\varphi_S$ from the same $\varphi_u$, to within $10^{-14}$, and part company only through
 $\varphi_u^\ast$; away from $\sigma_L=\sigma_S$ they differ in the field directly, by
 $(\sigma_L-\sigma_S)\ell_0/S$.
 
