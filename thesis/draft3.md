@@ -18,7 +18,8 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
 2. **Footnotes that name the notebook** (§9 item 6, R3): `[^repo]` and `[^terms]` in both files
    (`draft2.md` lines 19 and 21; `short_version.md` lines 331 and 333). They say "the Python
    implementation in `main.ipynb`" and "The notebook `main.ipynb` … is available at".
-3. **Numbers the paper quotes that a phase changes**: none so far. Filled in from §4 below.
+3. **Numbers the paper quotes that a phase changes**: none so far (checked after phases 1 and 2;
+   the paper quotes no roundoff residual). Filled in from §4 below.
 
 ## 2. The technical supplement: `docs/`
 
@@ -53,7 +54,10 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
    listing is pseudocode, not the implementation; it can stay as it is. Listed so that the choice is
    made.
 7. **Appendix D's autograd Hessian**: phase 2 replaces it with the analytic Hessian. Any sentence
-   that says how the Hessian is computed is listed in §4 when phase 2 runs.
+   that says how the Hessian is computed is listed in §4 when phase 2 runs. *Phase 2: none. The
+   prose says only that Appendix D solves Eq. (13) "by the same Newton step Sec. 1 uses"
+   (`appd_exclusion.md` line 191), which stays true. No text in `docs/` or the paper mentions
+   autograd.*
 
 ## 3. Repository documents
 
@@ -77,3 +81,37 @@ value.
 - Phase 0 (10 December 2026): none. The text is extracted verbatim.
 - Phase 1 (10 December 2026): none. All 10 reports give the baseline's text; only wall-clock
   values moved, and the prose quotes none of them as exact.
+- Phase 2 (10 December 2026; NumPy, refactoring.md P2 process). Old → new, as printed in
+  `results/`.
+  - **Non-residual values that changed** (decision I19): tc4 line 9 (−2.262e-01 → −2.324e-01),
+    line 10 (7.7e-07 → 7.8e-07), line 11 (5.47e-08 → 5.41e-06), line 26 (138390 → 138389 steps);
+    tc6 line 36 (59 → 60 cells); appf line 80 (Λ 38.61 → 39.61); appg line 42 (18592 → 18591 steps,
+    decay 1.0019 → 1.0018). **None is quoted** in `docs/` or the paper. `appg_complexity.md` line
+    133 quotes line 42's N / κ, 182.3, which is unchanged.
+  - **Residual quotations** (§2 item 5) whose printed source changed. Sources are found by value in
+    the report the file documents; where a value is printed on more than one line, every candidate
+    is given, and the final pass decides which one the sentence quotes.
+    - `appb_gain.md` 98: 3.3e-16 (∂F̃/∂θ_u at θ_u*) ← appb 6 (1.5e-15).
+    - `appc_utility_basis.md` 129 and 130: 6.9e-18 ← appc 19, 20 (+3.5e-17, −6.9e-18); 245:
+      1.2e-15 ← appc 102 (1.5e-15).
+    - `appd_exclusion.md` 55: 5.6e-16 ← appd 4 (1.2e-15), and 1.4e-14 ← appd 4 (1.4e-14, unchanged
+      on that line; 39 and 40 print 1.2e-14); 66: 8.9e-16 ← appd 6 (2.5e-14); 192: 3.6e-15 ← appd
+      22 (8.3e-14); 201: 1.1e-14 ← appd 5 or 31 (1.2e-13, 1.4e-14).
+    - `appf_xiang.md` 238: 1.9e-12 ← appf 200 (2.4e-12); 268: 1.1e-16 ← appf 185–186 (that column
+      unchanged; the column beside it now prints −7.8e-16 where it printed 0.0e+00); 269: 2.8e-17
+      ← appf 187 (−8.0e-16); 274: 1.2e-17 ← appf 189 (−3.9e-16).
+    - `appg_complexity.md` 45: 2.1e-15 ← appg 14 or 17 (3.0e-15); 63: 9.8e-16 ← appg 16 or 17
+      (4.2e-16, 7.0e-16); 64: 9.6e-16 ← appg 19 (1.4e-15).
+    - `tc4_evaluation.md` 13 and `appb_gain.md` 150: 4.6e-14 ← tc4 14 (1.1e-13); `tc4_evaluation.md`
+      263: 5.3e-15 ← tc4 168 (2.7e-15).
+    - `tc5_after_evaluation.md` 122, 130, 132, 277, 341, 354, 357: 3.6e-15 ← tc5 40 or 64
+      (1.78e-15, 1.8e-15; lines 99–100 also print 3.6e-15, unchanged); 156: −1.4e-17 ← tc5 19
+      (−3.47e-17); 157: −3.6e-16 ← tc5 20 (−9.09e-16).
+  - **Residual quotations whose source is unchanged**: `appc_utility_basis.md` 178 (8.9e-16),
+    `appd_exclusion.md` 201 (2.8e-14), `tc3_network.md` 155 (3.3e-15, appa 3),
+    `tc4b_strong_lambda.md` 60 (1.1e-13), `tc5_after_evaluation.md` 204 (7.1e-15),
+    `tc4_evaluation.md` 183 (1.8e-15, tc4b 114).
+  - **Residual quotations no report prints**: `appd_exclusion.md` 203 (1.8e-15) and
+    `tc5_after_evaluation.md` 118 (2.6e-15, "Code Cell 3"). The final pass finds their source
+    or writes them as bounds.
+  - The 37th, `tc6_lambda_alpha_sweep.md` 208 ("of order $10^{-16}$"), quotes no value.

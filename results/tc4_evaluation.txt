@@ -4,15 +4,15 @@ SPECIFICATION CHECKS
   PASS  fixed point matches Eqs. (15)-(16)                               max |phi - phi*| = 4.45e-09 = 1.00 x the stopping tolerance 4.46e-09 (limit 2x)
   PASS  Eq. (17) eps_S = -eps_L                                          max residual = 4.45e-09 = 1.00 x the stopping tolerance
   PASS  Eq. (17) eps_u = theta_u B^T W eps_S                             max residual = 1.72e-10 = 0.04 x the stopping tolerance
-  PASS  Sec. 8.2  F non-decreasing                                       min step = -1.71e-13 (roundoff at the fixed point), at tau_error = 3.084e-04 = tau_state / (4 lambda_max(H))
+  PASS  Sec. 8.2  F non-decreasing                                       min step = -2.27e-13 (roundoff at the fixed point), at tau_error = 3.084e-04 = tau_state / (4 lambda_max(H))
   PASS  Eq. (12) read-out normalized                                     max |1 - q-mass| = 0.00e+00
-  PASS  Eq. (22) Hessian negative definite                               max over unit directions = -2.262e-01
-  PASS  Sec. 8.1(iii) relaxation rate independent of phi_L               rate per unit time no=1.0002312, some=1.0002304, all=1.0002312 (relative spread 7.7e-07)
-  PASS  Sec. 7 messages are gradients of Eq. (13)                        max relative error = 5.47e-08
+  PASS  Eq. (22) Hessian negative definite                               max over unit directions = -2.324e-01
+  PASS  Sec. 8.1(iii) relaxation rate independent of phi_L               rate per unit time no=1.0002312, some=1.0002304, all=1.0002312 (relative spread 7.8e-07)
+  PASS  Sec. 7 messages are gradients of Eq. (13)                        max relative error = 5.41e-06
   PASS  Sec. 1  K is an accuracy parameter                               E[s] converging: |401-801| = 1.7e-03 (hard chi_y), 3.3e-06 (smooth chi_y); coarse 51-401 spread 1.1e-02 is the O(h) step artefact
   PASS  Sec. 1  Z is not an accuracy parameter                           E[s] not settling: spread over Z in [5, 10] at fixed spacing = 1.5e-01, last step = 2.3e-02, against the K tail 1.7e-03 above
-  PASS  Sec. 8.5  theta_u* of Eq. (B2) matches an independent bisection  closed form -28.4374874017, bisection -28.4374874017, relative gap 4.6e-14
-  PASS  Sec. 8.5  F~ has an interior maximum in theta_u                  theta_u* = -28.4375, |dF~/dtheta_u| = 5.5e-16, margin over the asymptote = +0.2398
+  PASS  Sec. 8.5  theta_u* of Eq. (B2) matches an independent bisection  closed form -28.4374874017, bisection -28.4374874017, relative gap 1.1e-13
+  PASS  Sec. 8.5  F~ has an interior maximum in theta_u                  theta_u* = -28.4375, |dF~/dtheta_u| = 4.8e-16, margin over the asymptote = +0.2398
   PASS  Sec. 8.5  Eq. (20) ascends toward it from theta_u = 0            theta_u 0.000 -> -5.285 (target -28.437) in 15 updates, halted at tolerance 0.1, |grad| 6.82 -> 2, min dF~ step +2.2e-01
   PASS  Sec. 9.2 smooth lexical field is compatible                      max |phi_S - phi_S*| = 4.19e-09 = 1.00 x each probe's own stopping tolerance (limit 2x)
 =============================================================================================================
@@ -23,7 +23,7 @@ DEMONSTRATION
 
   utterance      E[s]    P(s~0)    P(s~1)      leak    steps   phi_u (tilt, width)
   no           0.2715    0.3780    0.0006    0.6220   138398   [+0.322, +0.453]
-  some         0.5684    0.0000    0.0025    0.0000   138390   [-0.317, +0.857]
+  some         0.5684    0.0000    0.0025    0.0000   138389   [-0.317, +0.857]
   all          0.7262    0.0006    0.3740    0.6260   138398   [-0.317, +0.453]
 
   'leak' is the q-mass over the region the entry excludes;
@@ -165,7 +165,7 @@ BASE WORLD PRIOR SWEEP
   both mass criteria (also P(all-region | "some") < 1/2) met under 0: none.
 
   ell_0-invariance of the phi_S contrasts across these four base world priors, all at Lambda = 8:
-    at a shared theta_u = 1 (a control): 5.3e-15
+    at a shared theta_u = 1 (a control): 2.7e-15
     at each base world prior's own learned theta_u*: 0.0575
   (exact at a shared theta_u; under learning ell_0 also moves theta_u*,
    so what is invariant is the map at fixed theta_u, not the row.)

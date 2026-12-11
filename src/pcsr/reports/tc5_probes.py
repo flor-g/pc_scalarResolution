@@ -20,7 +20,7 @@ Run: python -m pcsr run tc5
 # Everything is evaluated in closed form (Eqs. 15-16, exact by Sec. 8.6).
 
 import math
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.reports.tc4_evaluation import theta_u_stationary_point
 
@@ -42,9 +42,9 @@ def basis_parity_probe(net, verbose=True):
     zeta, weights = net.zeta, net.weights
     chi = {y: exclusion_indicator(y, zeta, net.theta_L) for y in UTTERANCES}
     candidates = [
-        ("zeta", zeta, "odd"), ("zeta^3", zeta ** 3, "odd"), ("sin(zeta)", torch.sin(zeta), "odd"),
-        ("zeta^2", zeta ** 2, "even"), ("|zeta|", zeta.abs(), "even"), ("cos(zeta)", torch.cos(zeta), "even"),
-        ("exp(0.3 zeta)", torch.exp(0.3 * zeta), "none"), ("sigmoid(zeta)", torch.sigmoid(zeta), "none"),
+        ("zeta", zeta, "odd"), ("zeta^3", zeta ** 3, "odd"), ("sin(zeta)", np.sin(zeta), "odd"),
+        ("zeta^2", zeta ** 2, "even"), ("|zeta|", np.abs(zeta), "even"), ("cos(zeta)", np.cos(zeta), "even"),
+        ("exp(0.3 zeta)", np.exp(0.3 * zeta), "none"), ("sigmoid(zeta)", logistic(zeta), "none"),
     ]
     rows = []
     for name, profile, parity in candidates:
@@ -74,9 +74,9 @@ def basis_parity_probe(net, verbose=True):
         print()
         for j in range(net.num_basis):
             column = net.basis[:, j]
-            reversed_column = torch.flip(column, [0])
-            parity = ("odd" if float((column + reversed_column).abs().max()) < 1e-9
-                      else "even" if float((column - reversed_column).abs().max()) < 1e-9
+            reversed_column = np.flip(column, 0)
+            parity = ("odd" if float(np.abs(column + reversed_column).max()) < 1e-9
+                      else "even" if float(np.abs(column - reversed_column).max()) < 1e-9
                       else "none")
             print(f"    B column {j + 1}: parity {parity:<5} "
                   f"<1,b> = {float((net.weights * column).sum()):+.2e}  "
@@ -111,18 +111,18 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
     """
     settings = settings or [(0., 0.), (0., 1.), (1., 0.), (1., 1.), (1., 2.), (2., 1.)]
     proportion = logistic(net.zeta)
-    upper = (net.zeta >= net.theta_L).to(net.dtype)
+    upper = (net.zeta >= net.theta_L).astype(net.dtype)
 
     def spawn(pair):
         # theta_u held fixed: mu_u = 0 has no theta_u* (Appendix B) but is a valid control
-        return net.respawn(mu_u=torch.tensor(pair, dtype=net.dtype), theta_u=theta_u)
+        return net.respawn(mu_u=np.array(pair, dtype=net.dtype), theta_u=theta_u)
 
     # === sensitivity: d phi_S* / d mu_u, against the analytic prediction ===
     gram = net.basis.T @ (net.weights[:, None] * net.basis)
     total_sigma = net.sigma_lexical + net.sigma_state
     predicted = (net.sigma_lexical * theta_u / total_sigma) * (
-        net.basis @ torch.linalg.inv(
-            torch.eye(net.num_basis, dtype=net.dtype)
+        net.basis @ np.linalg.inv(
+            np.eye(net.num_basis, dtype=net.dtype)
             + net.sigma_utility * theta_u ** 2 * gram / total_sigma
         )
     )
@@ -133,7 +133,7 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
         moved = spawn(tuple(bump)).closed_form_fixed_point("some", theta_u=theta_u)[0]
         base = zero.closed_form_fixed_point("some", theta_u=theta_u)[0]
         worst_sensitivity = max(
-            worst_sensitivity, float((moved - base - predicted[:, j]).abs().max())
+            worst_sensitivity, float(np.abs(moved - base - predicted[:, j]).max())
         )
 
     # === the six settings ===
@@ -156,14 +156,14 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
                 - probe.closed_form_fixed_point("some", theta_u=theta_u)[0])
     reference = contrast(settings[0])
     worst_invariance = max(
-        float((contrast(pair) - reference).abs().max()) for pair in settings[1:]
+        float(np.abs(contrast(pair) - reference).max()) for pair in settings[1:]
     )
 
     # === the same settings at each one's own learned theta_u* ===
     learned_rows = []
     for pair in settings:
         try:
-            probe = net.respawn(mu_u=torch.tensor(pair, dtype=net.dtype))
+            probe = net.respawn(mu_u=np.array(pair, dtype=net.dtype))
         except ValueError:
             learned_rows.append((pair, None, None, None, None))     # no theta_u* exists
             continue
@@ -178,7 +178,7 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
         learned_rows.append((pair, probe.theta_u, means, shifts, fields["all"] - fields["some"]))
     learned_contrasts = [row[4] for row in learned_rows if row[4] is not None]
     learned_deviation = max(
-        float((field - learned_contrasts[0]).abs().max()) for field in learned_contrasts[1:]
+        float(np.abs(field - learned_contrasts[0]).max()) for field in learned_contrasts[1:]
     )
     star = net.learned_theta_u()
     learned_coefficient = (net.sigma_lexical * star / total_sigma) / (
@@ -251,9 +251,9 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
         print("  setting is the path by which mu_u moves the contrasts.)")
         ray = []
         for scale in (0.2, 3.0):
-            probe = net.respawn(mu_u=torch.full((net.num_basis,), scale, dtype=net.dtype))
-            gap = float((probe.closed_form_fixed_point("all")[0]
-                         - probe.closed_form_fixed_point("some")[0]).abs().max())
+            probe = net.respawn(mu_u=np.full((net.num_basis,), scale, dtype=net.dtype))
+            gap = float(np.abs(probe.closed_form_fixed_point("all")[0]
+                         - probe.closed_form_fixed_point("some")[0]).max())
             ray.append((scale, probe.theta_u, gap))
         print("  along the ray mu_u = v [1, 1], each at its own theta_u*: "
               + "; ".join(f"v = {scale:g}, theta_u* = {theta:.4f}, "
@@ -292,7 +292,7 @@ def mu_u_scale_probe(net, theta_u=1.0, verbose=True):
         })
     references = {
         "||ell_0||": float(net.squared_norm(net.base_log_prior)) ** 0.5,
-        "||mu_u||": float(net.mu_u.norm()),
+        "||mu_u||": float(np.linalg.norm(net.mu_u)),
     }
     for y in UTTERANCES:
         references[f"||phi_L|| ({y})"] = float(net.squared_norm(net.lexical_field(y))) ** 0.5
@@ -343,7 +343,7 @@ def mu_u_sign_probe(net, magnitudes=(0.25, 0.5, 1.0, 2.0), theta_u=1.0, verbose=
     """
     proportion = logistic(net.zeta)
     zero_field = net.respawn(
-        mu_u=torch.zeros(net.num_basis, dtype=net.dtype), theta_u=theta_u
+        mu_u=np.zeros(net.num_basis, dtype=net.dtype), theta_u=theta_u
     ).closed_form_fixed_point("some", theta_u=theta_u)[0]
 
     rows, worst_midpoint = [], 0.0
@@ -353,7 +353,7 @@ def mu_u_sign_probe(net, magnitudes=(0.25, 0.5, 1.0, 2.0), theta_u=1.0, verbose=
             fields = {}
             entry["learned"] = {}
             for sign in (+1, -1):
-                vector = torch.zeros(net.num_basis, dtype=net.dtype)
+                vector = np.zeros(net.num_basis, dtype=net.dtype)
                 vector[j] = sign * magnitude
                 probe = net.respawn(mu_u=vector, theta_u=theta_u)
                 fields[sign] = probe.closed_form_fixed_point("some", theta_u=theta_u)[0]
@@ -372,7 +372,7 @@ def mu_u_sign_probe(net, magnitudes=(0.25, 0.5, 1.0, 2.0), theta_u=1.0, verbose=
                        for y in UTTERANCES},
                 }
             entry["midpoint_error"] = float(
-                (fields[+1] + fields[-1] - 2.0 * zero_field).abs().max()
+                np.abs(fields[+1] + fields[-1] - 2.0 * zero_field).max()
             )
             worst_midpoint = max(worst_midpoint, entry["midpoint_error"])
             rows.append(entry)
@@ -448,7 +448,7 @@ def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbo
     proportion = logistic(net.zeta)
     coupling = sum(
         (net.project(net.base_log_prior - net.lexical_field(y)) for y in UTTERANCES),
-        torch.zeros(net.num_basis, dtype=net.dtype),
+        np.zeros(net.num_basis, dtype=net.dtype),
     )
     degenerate = math.degrees(math.atan2(-float(coupling[0]), float(coupling[1]))) % 180.0
 
@@ -457,8 +457,7 @@ def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbo
         # fixed-theta_u controls, which also keeps a setting on a degenerate ray
         # constructible; theta_u* is read from each probe where it is wanted.
         angle = math.radians(degrees)
-        return net.respawn(mu_u=radius * torch.tensor(
-            [math.cos(angle), math.sin(angle)], dtype=net.dtype), theta_u=1.0)
+        return net.respawn(mu_u=radius * np.array([math.cos(angle), math.sin(angle)], dtype=net.dtype), theta_u=1.0)
 
     angles = [360.0 * k / sectors for k in range(sectors)]
 
@@ -469,10 +468,10 @@ def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbo
             plus, minus = spawn(radius, degrees), spawn(radius, degrees + 180.0)
             for theta in (0.7, 1.0, 4.0):
                 for y in UTTERANCES:
-                    worst_symmetry = max(worst_symmetry, float((
+                    worst_symmetry = max(worst_symmetry, float(np.abs(
                         plus.closed_form_fixed_point(y, theta_u=theta)[0]
                         - minus.closed_form_fixed_point(y, theta_u=-theta)[0]
-                    ).abs().max()))
+                    ).max()))
 
     # === (1) at fixed theta_u the whole plane is common-mode ===
     reference = None
@@ -485,7 +484,7 @@ def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbo
             if reference is None:
                 reference = contrast
             worst_invariance = max(
-                worst_invariance, float((contrast - reference).abs().max()))
+                worst_invariance, float(np.abs(contrast - reference).max()))
 
     # === (2) what does vary: theta_u*, and the contrast it carries ===
     rows = []

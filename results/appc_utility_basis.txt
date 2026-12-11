@@ -16,8 +16,8 @@ APPENDIX C, Secs. 1 and 4: LEXICAL PROJECTIONS PER UNIT LAMBDA, B^T W chi_y
   Sec. 5: INVENTORIES OF TWO, <chi_a - chi_b, b_j> per unit Lambda
     pair         thresholds  span mod 1       odd b_1      even b_2
     no - some             1           1      +2.27977      -1.44196
-    no - all              2           2      +2.27977      +6.9e-18
-    some - all            2           2      +6.9e-18      +1.44196
+    no - all              2           2      +2.27977      +3.5e-17
+    some - all            2           2      -6.9e-18      +1.44196
 
   Sec. 6: AN ODD m = 1 BASIS, b = zeta
     theta_u = 1, a control: theta_u = +1.0000; kappa per unit Lambda no +1.13989, some -1.13989, all -1.13989
@@ -44,8 +44,8 @@ APPENDIX C, Sec. 8: THE UTILITY FIELD UNDER "some", SPLIT INTO TILT (odd b_1) AN
     p_0            theta_u*     tilt    width  span-B residual  slope of tilt  slope of width   (slopes at the tempered control's mode)
     gaussian         -28.44    +4.51   -12.19          3.6e-15         +0.376          +0.000
     flat            5950.63    +4.56    -5.35          1.8e-15         +0.380          +0.000
-    skewed low       -14.51    -1.50    -7.82          2.7e-15         -0.125          +0.454
-    skewed high       55.01   +10.57    -7.80          3.6e-15         +0.881          -0.453
+    skewed low       -14.51    -1.50    -7.82          5.3e-15         -0.125          +0.454
+    skewed high       55.01   +10.57    -7.80          4.9e-15         +0.881          -0.453
     Modes in s, and in grid steps from the tempered control's mode; multiplying the steps by the
     grid spacing, 0.12, recovers the distance in zeta.
     p_0           tempered   + tilt  steps  + width  steps    model  steps
@@ -62,7 +62,7 @@ APPENDIX C, Sec. 8: THE UTILITY FIELD UNDER "some", SPLIT INTO TILT (odd b_1) AN
     the tempered control's mode node is ell_0's under every base world prior: True
 
   Block 2. THE PLANE, 121 cells (alpha, Lambda) of Code Cell 4
-    largest span-B residual of the utility field: 1.7e-12
+    largest span-B residual of the utility field: 2.3e-12
     signs of the coefficients (tilt, width): (+,+) 0, (+,-) 121, (-,+) 0, (-,-) 0
     the tempered control's mode node is ell_0's in 121 of 121 cells
     the model's mode against the tempered control's: up 50, down 67, unmoved 4
@@ -99,7 +99,7 @@ APPENDIX C, Sec. 8: THE UTILITY FIELD UNDER "some", SPLIT INTO TILT (odd b_1) AN
   with c = B^T W (ell_0 - phi_L). At sigma = 1 and B^T W B = I, Eqs. (15)-(16) give exactly
   k = (theta_u/2)(mu_u + (theta_u/2) c) / (1 + theta_u^2/2). The limit field is ell_0 - phi_L, halved,
   plus B c/2.
-    B^T W B = I to 2.2e-16; k against the exact form to 1.2e-15 (relative)
+    B^T W B = I to 2.2e-16; k against the exact form to 1.5e-15 (relative)
     |k - c/2| / |c/2|: tilt largest 1.74e-01, median 8.63e-07; width largest 8.09e-03, median 4.76e-06
       cells with both columns within 0.1 of c/2: 120
       cells with both columns within 0.01 of c/2: 119

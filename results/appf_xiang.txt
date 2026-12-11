@@ -17,7 +17,7 @@ F.1  CONFIGURATION, AND THE CHECKS THAT IT IS THE SAME MODEL
   this cell's field-valued closed form against `closed_form_fixed_point`: 0.0e+00
   this cell's field-valued maximizer against `theta_u_stationary_points`: 0.0e+00
   the default n = 10 inventory still learns theta_u* = -28.4375
-  the five cells partition the grid at every n, to 0.0e+00
+  the five cells partition the grid at every n, to 3.6e-15
   the endpoint cell is the entry's own region (all: kept; some: excluded) at every n: 0 nodes differ
 
   96 items in the file; 56 in the two modelled classes; 40 relative items carry no prediction
@@ -77,7 +77,7 @@ F.3  THE FIT, LOCATED APART FROM THE PLANE. For each class and read-out, every i
   class         read-out     n    Lambda     R^2         n band         Lambda band   searched: n, Lambda
   absolute_max  q_lit      126      7.75   0.993      64 to 128      5.66 to 16.00      64-128, 4-16
   absolute_max  model       16      7.19   0.993      16 to 64       6.46 to 16.00      16-64, 4-16
-  absolute_min  q_lit        9     38.61   0.124       9 to 11      32.00 to 128.00     8-32, 32-128
+  absolute_min  q_lit        9     39.61   0.124       9 to 11      32.00 to 128.00     8-32, 32-128
   absolute_min  model        4     21.55   0.442       4 to 4       19.03 to 23.57      4-16, 16-64
   What each located value is:
     absolute_max  q_lit     n: flat over the searched range;  Lambda: band reaches the searched range's edge
@@ -179,14 +179,14 @@ F.9  THE PARITY OF THE TWO ENTRIES' LOADINGS at every n (Appendix C's argument, 
      (even) coordinates of each entry's indicator.
 ====================================================================================================
       n    tilt all   width all   tilt some  width some   tilt diff   width sum
-      4   -1.336666   -0.569358   -1.336666    0.569358     0.0e+00     0.0e+00
-      8   -1.196280   -0.694873   -1.196280    0.694873     0.0e+00     0.0e+00
-     16   -1.012699   -0.745134   -1.012699    0.745134     0.0e+00     0.0e+00
-     32   -0.785921   -0.700075   -0.785921    0.700075     1.1e-16     0.0e+00
-     64   -0.515948   -0.539628   -0.515948    0.539628     1.1e-16     0.0e+00
-    128   -0.202780   -0.243725   -0.202780    0.243725     8.3e-17    -2.8e-17
+      4   -1.336666   -0.569358   -1.336666    0.569358     0.0e+00    -7.8e-16
+      8   -1.196280   -0.694873   -1.196280    0.694873     0.0e+00    -7.8e-16
+     16   -1.012699   -0.745134   -1.012699    0.745134     0.0e+00    -7.8e-16
+     32   -0.785921   -0.700075   -0.785921    0.700075     1.1e-16    -7.8e-16
+     64   -0.515948   -0.539628   -0.515948    0.539628     1.1e-16    -7.8e-16
+    128   -0.202780   -0.243725   -0.202780    0.243725     1.1e-16    -8.0e-16
   at every n the maximum and minimum entries differ in the even (width) coordinate alone.
-  a cut at the midpoint of the log-odds scale carries no even component at all: width 1.2e-17
+  a cut at the midpoint of the log-odds scale carries no even component at all: width -3.9e-16
   (the node on the cut is half-weighted; left unweighted the grid reads it as 0.0194.)
 
 ====================================================================================================
@@ -197,7 +197,7 @@ F.10 HOW FAR THE UTILITY LEVEL REACHES, AND WHAT FIXES theta_u*'s SIGN, at the l
           sum_y c_y = B^T W (2 ell_0 - Lambda * 1) = 2 B^T W ell_0.
       Eq. (B2) gives theta_u* the sign of <mu_u, sum_y c_y>, so THAT SIGN IS A PROPERTY
       OF THE PRIOR ALONE, independent of Lambda and of which entry was uttered.
-      max |sum_y c_y - 2 B^T W ell_0| over 6 n x 4 Lambda x 56 items: 1.9e-12
+      max |sum_y c_y - 2 B^T W ell_0| over 6 n x 4 Lambda x 56 items: 2.4e-12
 
   (b) theta_u* per condition. The SIGN VARIES ITEM BY ITEM and |theta_u*| diverges near
       Appendix B's degenerate ray, so a MEAN over items is not a usable statistic here;

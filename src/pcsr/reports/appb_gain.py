@@ -11,7 +11,7 @@ Run: python -m pcsr run appb
 # of theta_u* over the plane.
 
 import math
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES
 from pcsr.priors import BASE_WORLD_PRIORS
 
@@ -73,7 +73,7 @@ def appendix_b_report(net):
     cosines, residual_norms, energies = [], [], []
     for y in UTTERANCES:
         c = couplings[y]
-        cosines.append(float(net.dot(net.mu_u, c) / (net.mu_u.norm() * c.norm())))
+        cosines.append(float(net.dot(net.mu_u, c) / (np.linalg.norm(net.mu_u) * np.linalg.norm(c))))
         phi_S, phi_u = net.closed_form_fixed_point(y)
         residual_norms.append(float(net.squared_norm(phi_S - net.predict_state(phi_u))) ** 0.5)
         energies.append(float(net.free_energy(phi_S, phi_u, net.lexical_field(y))))
@@ -82,7 +82,7 @@ def appendix_b_report(net):
     print("    ||r_S|| = " + ", ".join(f"{v:.2f}" for v in residual_norms)
           + f";  F~(theta_u*) = {sum(energies) / len(energies):.3f} (mean over the three)")
     print("    largest ||c_a - c_b|| = "
-          f"{max(float((couplings[a] - couplings[b]).norm()) for a in UTTERANCES for b in UTTERANCES):.2f}")
+          f"{max(float(np.linalg.norm(couplings[a] - couplings[b])) for a in UTTERANCES for b in UTTERANCES):.2f}")
     print()
 
     print("  ALTERNATIVE SPACES")
@@ -91,11 +91,11 @@ def appendix_b_report(net):
     rebuilt = 0.0
     for y in UTTERANCES:
         _, phi_u = net.closed_form_fixed_point(y)
-        alone = torch.linalg.solve(
-            torch.eye(net.num_basis, dtype=net.dtype)
+        alone = np.linalg.solve(
+            np.eye(net.num_basis, dtype=net.dtype)
             + net.sigma_utility * net.theta_u ** 2 * gram / total_sigma,
             net.mu_u + net.sigma_utility * net.theta_u * couplings[y] / total_sigma)
-        rebuilt = max(rebuilt, float((phi_u - alone).abs().max()))
+        rebuilt = max(rebuilt, float(np.abs(phi_u - alone).max()))
     print(f"    phi_u* rebuilt from c_y alone agrees with the fixed point to {rebuilt:.1e}")
     print("    theta_u* by exposure:")
     for exposure in (["no"], ["some"], ["all"], ["no", "some"], ["no", "all"],
@@ -113,7 +113,7 @@ def batching_report(net, *, tau_theta=20.0, tau_state=1.00, cycles=400000):
     carries the same total step. Both read the gradient at the closed-form equilibrium,
     in the reduced form Eq. (20) takes there, phi_u* . (c_y - theta_u G phi_u*) / S."""
     gram = net.basis.T @ (net.weights[:, None] * net.basis)
-    if float((gram - torch.eye(net.num_basis, dtype=net.dtype)).abs().max()) > 1e-10:
+    if float(np.abs(gram - np.eye(net.num_basis, dtype=net.dtype)).max()) > 1e-10:
         raise NotImplementedError("the reduced gradient below assumes B^T W B = I")
     total_sigma = net.sigma_lexical + net.sigma_state
     mu = [float(v) for v in net.mu_u]
@@ -166,7 +166,7 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
     """
     if priors is None:
         priors = BASE_WORLD_PRIORS
-    upper = lambda p: (p.zeta > p.theta_L).to(p.dtype)
+    upper = lambda p: (p.zeta > p.theta_L).astype(p.dtype)
 
     def coupling(p):
         return float(p.dot(p.mu_u, sum(p.project(p.base_log_prior - p.lexical_field(y))
@@ -220,9 +220,9 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
     for size in magnitudes:
         plus = probe.closed_form_fixed_point("some", theta_u=+size)[0]
         minus = probe.closed_form_fixed_point("some", theta_u=-size)[0]
-        print(f"    {size:>11.0e}{float((plus - minus).abs().max()):>28.3e}"
-              f"{float(probe.zeta[int(torch.argmax(plus))]):>15.3f}"
-              f"{float(probe.zeta[int(torch.argmax(minus))]):>15.3f}")
+        print(f"    {size:>11.0e}{float(np.abs(plus - minus).max()):>28.3e}"
+              f"{float(probe.zeta[int(np.argmax(plus))]):>15.3f}"
+              f"{float(probe.zeta[int(np.argmax(minus))]):>15.3f}")
     print("    The gap falls like 1/|theta_u|, so the two branches meet in one limit field and")
     print("    the ray is a pole of theta_u* and not of anything the evaluation reads off.")
     print("    Eq. (B2) still REQUIRES the coupling to be nonzero: exactly on the ray there is")

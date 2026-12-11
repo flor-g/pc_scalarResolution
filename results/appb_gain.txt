@@ -3,7 +3,7 @@ APPENDIX B: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)
   some  c = [+9.11909, -24.36744]   <mu_u, c> = -15.2484
   all   c = [+9.11909, -12.83178]   <mu_u, c> = -3.7127
   sum   c = [+9.11909, -50.03100]   <mu_u, c> = -40.9119
-  theta_u* = -28.4375; dF~/dtheta_u there = 3.3e-16
+  theta_u* = -28.4375; dF~/dtheta_u there = 1.5e-15
 
   THE SIGN OF theta_u*, against the signs with which ell_0 and phi_L enter c_y
     ell_0 - phi_L  (Eq. 9, the model)        sum <mu_u, c> =  -40.912   maximizer -28.4375

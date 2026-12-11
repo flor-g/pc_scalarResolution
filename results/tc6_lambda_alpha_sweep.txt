@@ -33,7 +33,7 @@ THE PLANE IN NUMBERS (each cell at its own learned theta_u*)
     negative in 74 cells, minimum -0.9466; positive in 37 cells, up to alpha = 64
     max |shift(no)| = 1.0000
   the "some" shift split into tempering (theta_u = 0 against q_lit) and utility:
-    tempering larger in magnitude in 59 of the 121 cells where either is above roundoff; shift and utility part of opposite sign in 53
+    tempering larger in magnitude in 60 of the 121 cells where either is above roundoff; shift and utility part of opposite sign in 53
     some - no difference: tempering median 0.0007, max 0.0988; utility median 0.0405, max 1.1884
     sign agrees with the utility level's some - no difference: the differential in 104 cells, the raw shift in 84
   Part C's mass conjunction:
@@ -106,7 +106,7 @@ THE PLANE IN NUMBERS (each cell at its own learned theta_u*)
         1024      2    12228.42      1.0000  +0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
         1024      4    12226.13      1.0000  -0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
         1024      8    12221.57      1.0000  +0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
-        1024     16    12212.52      1.0000  +0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
+        1024     16    12212.52      1.0000  -0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
         1024     32    12194.69      1.0000  +0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
         1024     64    12160.08      1.0000  +0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no
         1024    128    12095.02      1.0000  +0.0000   -0.0000  +0.0000     0.9975      0.9790         no        yes            no            no

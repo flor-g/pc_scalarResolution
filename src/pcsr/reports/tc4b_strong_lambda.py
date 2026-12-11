@@ -11,7 +11,7 @@ Run: python -m pcsr run tc4b
 # the figures.
 
 import math
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES, logistic
 from pcsr.priors import beta_world_prior
 from pcsr.reports.tc4_evaluation import (
@@ -105,7 +105,7 @@ def delta_like_row_report(net, rows):
     """The delta-like row's headroom and mechanism (Text cell 4 Part C, Eqs. 23-24).
 
     `net` is the default network: Eq. (23) is also checked at its theta_u*."""
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
     entry = rows["delta (all)"]
     print("  THE DELTA-LIKE ROW. This is the case the criterion is under the most")
     print("  pressure in: the base world prior already puts %.1f%% of its mass in the all-region,"
@@ -148,12 +148,12 @@ def delta_like_row_report(net, rows):
         for y in UTTERANCES:
             phi_S, phi_u = model.closed_form_fixed_point(y)
             phi_S_zero = model.closed_form_fixed_point(y, theta_u=0.0)[0]
-            worst = max(worst, float((phi_S - phi_S_zero - share * model.theta_u
-                                      * torch.mv(model.basis, phi_u)).abs().max()))
+            worst = max(worst, float(np.abs(phi_S - phi_S_zero - share * model.theta_u
+                                      * (model.basis @ phi_u)).max()))
         return worst
 
     field = probe.base_log_prior - probe.lexical_field("some")
-    limit = 0.5 * field + 0.5 * torch.mv(probe.basis, probe.project(field))
+    limit = 0.5 * field + 0.5 * (probe.basis @ probe.project(field))
 
     def shift_at(belief):
         return (float((probe.weights * belief * upper_region).sum())
@@ -185,7 +185,7 @@ def delta_like_row_report(net, rows):
 def raised_lambda_control(net, rows, strong_rows):
     """The default Gaussian base world prior at the delta-like row's Lambda, against Part D's row, and the
     base world priors under which raising Lambda alone carries the shift for "some" below zero."""
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
     # === is it ell_0 or the raised Lambda? a control for Part C ===
     raised = net.respawn(lexical_strength=DELTA_ALL_LAMBDA)
     belief = raised.read_out(raised.closed_form_fixed_point("some")[0])
@@ -232,9 +232,9 @@ def cell_margin_report(realizability):
     for name, row in realizability.items():
         probe = row["network"]
         phi_S = probe.closed_form_fixed_point("some")[0]
-        k = int(torch.argmax(phi_S))
+        k = int(np.argmax(phi_S))
         inside = probe.zeta >= probe.theta_L
-        first_inside = int(torch.nonzero(inside)[0])
+        first_inside = int(np.flatnonzero(inside)[0])
         margin = float(phi_S[inside].max() - phi_S[~inside].max())
         print(f"    {name:<13}{float(logistic(probe.zeta[k])):>10.4f}"
               f"{max(0, first_inside - k):>13d}{margin:>+24.3f}")
@@ -266,13 +266,13 @@ def run(network, *, base_prior_rows):
         import matplotlib.pyplot as plt
 
         strong_network, strong_rows = strong["network"], strong["rows"]
-        proportion = logistic(strong_network.zeta).numpy()
+        proportion = logistic(strong_network.zeta)
         ds_dzeta = proportion * (1.0 - proportion)          # densities in s, as in Code Cell 2
 
         def to_s_density(field):
-            return field.numpy() / ds_dzeta
+            return field / ds_dzeta
 
-        all_region_start = float(logistic(torch.tensor(strong_network.theta_L)))
+        all_region_start = float(logistic(strong_network.theta_L))
 
         # All three figures use a LOGARITHMIC vertical axis. At this Lambda every entry holds,
         # so the settled densities pile against the ends of the scale and span several orders
@@ -295,7 +295,7 @@ def run(network, *, base_prior_rows):
 
         # first figure: the three utterances under the default Gaussian base world prior
         gaussian = strong_rows["gaussian"]
-        gaussian_prior = torch.exp(gaussian["network"].base_log_prior)
+        gaussian_prior = np.exp(gaussian["network"].base_log_prior)
         figure, axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
         for axis, utterance in zip(axes, UTTERANCES):
             row = gaussian["utterances"][utterance]
@@ -320,7 +320,7 @@ def run(network, *, base_prior_rows):
         curves = []
         for axis, (name, entry) in zip(prior_axes, strong_rows.items()):
             row = entry["utterances"]["some"]
-            prior = torch.exp(entry["network"].base_log_prior)
+            prior = np.exp(entry["network"].base_log_prior)
             draw(axis, prior, row, f"{name}\n(shift {row['shift']:+.4f})")
             curves += [prior, row["baseline_q"], row["full_q"]]
         top = ceiling(curves)
@@ -337,7 +337,7 @@ def run(network, *, base_prior_rows):
         # third figure: the three utterances under the delta-like base world prior, the sharp base world prior the
         # criterion is under most pressure from, and the case Code Cell 4 is built around
         delta_entry = strong_rows["delta (all)"]
-        delta_prior = torch.exp(delta_entry["network"].base_log_prior)
+        delta_prior = np.exp(delta_entry["network"].base_log_prior)
         delta_peak = max(
             float(to_s_density(curve).max())
             for y in UTTERANCES

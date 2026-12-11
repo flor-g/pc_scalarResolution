@@ -1,6 +1,6 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0 and 1 done (10 December 2026); phase 2 not started. The plan was written 10 December
+Status: phases 0, 1 and 2 done (10 December 2026); phase 3 not started. The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -200,6 +200,12 @@ The port is done when all of these hold:
 
 `results/baseline/` is extracted directly from the outputs stored in `main.ipynb`, so the reference
 needs no PyTorch run.
+
+*Amended 10 December 2026 (phase 2, decision I19, the author's word): the last row also allows a
+right-aligned column's padding to follow its number's width, and lets the values at the sites of
+`UNSTABLE` change within each site's bound, each change listed. Those sites include two step
+counts (each within 2 steps), so §8's "step counts identical" holds everywhere except at listed
+sites, each traced to its cause before it was listed.*
 
 ## 7. File tree after the refactoring
 
@@ -422,6 +428,7 @@ Instructions (the author, verbatim):
   I suggest that you create a draft3.md for now and put a list of everything to be changed in
   there. Then after all phases are finished, we redo the prose in one go."
 - 10 December 2026: "update them in phase 7; now start phase 2"
+- 10 December 2026: "write the rule and finish phase 2"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -445,7 +452,12 @@ profile and the baseline describe the same notebook.
   baseline, and the other two differ only in their 10 wall-clock lines; the 8 plots are
   pixel-identical; tc4b also passes when run alone. Commits `e3d6fd4` (move), `63ea2fe` (runner), `e71bbda` (results); this record
   in the commit that follows them. Process below.
-- [ ] P2 NumPy
+- [x] P2 (10 December 2026): PyTorch replaced by NumPy throughout; Appendix D's Newton step takes
+  the analytic Hessian. Acceptance: `test_against_baseline` passes, 24/24, under the rule as
+  amended by I19 (§6); `tests/test_hessian.py` passes, 2/2; every step count is identical except
+  two, which move by one step for a traced reason (process step 5); 6 of the 8 plots are
+  pixel-identical, and the other two differ only where a zero's sign changed. The package imports
+  and runs with PyTorch blocked. This record and the code are in one commit. Process below.
 - [ ] P3 C `settle`
 - [ ] P4 C `nearest_unimodal`; Appendix F's fits
 - [ ] P5 cache, `numbers.json`, `test_paper_numbers`
@@ -666,3 +678,85 @@ Findings (from phase 1, 10 December 2026):
 8. **Decisions.** The choices of steps 2 and 4 are `agent/decisions.md` I17, `agent, pending user
    confirmation`. Questions for the author: R11 (`.gitignore` or `PYTHONPATH`), and I17. *Both
    answered 10 December 2026: I17 confirmed; R11 as recorded there.*
+
+#### P2 process (10 December 2026)
+
+1. **The conversion is a script, then hand edits.** A one-off rewriter (not kept in the
+   repository) turned the 167 `torch.*` calls and the tensor methods into NumPy, by rule:
+   `torch.mv(A, x)` → `A @ (x)`, `x.abs()` → `np.abs(x)`, `.clone()` → `.copy()`, `.to(dtype)` →
+   `.astype(dtype)`, `dim=` → `axis=`, and so on. `device` and `@torch.no_grad()` were removed.
+   Sites with their own meaning were edited by hand:
+   - **the grid.** `np.linspace` differs from `torch.linspace` by up to 1.8e-15 at K = 101, Z = 6.
+     `grid._nodes` builds PyTorch's nodes, each rounded once from the nearer end (−Z + k h below the
+     middle, Z − (K − 1 − k) h from it on), and is bit-identical to `torch.linspace` on all 54 grids
+     tried (K from 3 to 3201, Z from 5 to 10);
+   - **`softplus`** (`priors.py`) keeps PyTorch's convention of returning x itself above x = 20;
+     `logistic` is 1 / (1 + e^{−x}). Both differ from PyTorch's by one ulp at a few nodes (exp's
+     own last bit), which is what §9 item 2 expected;
+   - **`topk`, `nonzero`, `sigmoid` of a scalar** became `np.sort(...)[::-1][:2]`,
+     `np.flatnonzero`, `logistic(x)`;
+   - **the random draws**: `np.random.default_rng(seed)` for `torch.manual_seed` (tc4's
+     specification checks) and for `torch.Generator().manual_seed(0)` (appg). Python's `random` in
+     Appendix F §11 is untouched (§9 item 4).
+   Three faults were found by running, and fixed: the rewrite of `torch.mv(B.T, w * f)` lost the
+   parentheses (`B.T @ w * f`), `eigvalsh(...).clamp(min=0)` was missed, and `float()` of a
+   one-element array, which NumPy 2 refuses (tc6). After the fixes a scan of every method name the
+   package calls against `np.ndarray`'s found nothing else missing.
+2. **Appendix D without autograd.** `settle_by_newton` takes its Hessian as −D H D, with H
+   Appendix G's `state_hessian` and D = diag(√w, 1). It takes its gradient from central differences
+   of F at unit step, exact for a quadratic up to roundoff, so the solver still does not use the
+   messages whose closed forms it is checked against. `tests/test_hessian.py` checks the Hessian
+   against F's second differences, and the Newton maximizer against the closed forms, for the
+   three classes the solver is used on, at unit and at general variances. It fails on a wrong
+   θ_u and on a missing √w. The residuals of Appendix D's Newton lines grow from about 1e-15 to
+   about 1e-13 (line 2: 7.1e-15 → 3.1e-13), because the gradient now carries the roundoff of F's
+   value; all stay far below I18's bound.
+3. **`pyproject.toml`** no longer lists torch. Every run below imported the package with
+   `sys.modules["torch"] = None`, so any import of PyTorch would have failed.
+4. **The first comparison stopped under §10.4** (one step count, digits beyond the 10th, a count),
+   and each case was traced before anything was proposed:
+   - **step counts**, tc4 line 26 (138390 → 138389) and appg line 42 (18592 → 18591). The two
+     implementations were run side by side (the P1 package from `git archive HEAD`). Their traces
+     of the largest derivative agree to 2.6e-3 and 1.3e-3. Near the fixed point that derivative
+     moves in quanta of about that size (1.15e-11 at tc4's tolerance 4.46e-9, where it holds at
+     exactly 4.469995753e-9 for 16 steps), and a one-ulp difference in the basis or in θ_u*
+     moves the step on which it first falls below the tolerance by one. tc4 line 10 (the rates'
+     relative spread, 7.7e-07 → 7.8e-07) and appg line 42's decay (1.0019 → 1.0018) are fitted
+     on the same traces;
+   - **the random draws**, tc4 line 9 (−2.262e-01 → −2.324e-01): fed PyTorch's draws, the NumPy
+     code prints the baseline's value exactly. Line 11 (5.47e-08 → 5.41e-06; 1.10e-06 with
+     PyTorch's draws) is a central difference of the quadratic F at step 1e-6, so it is roundoff as
+     well as draws;
+   - **a flat maximum**, appf line 80 (Λ = 38.61 → 39.61). R² differs by less than 1e-16 over
+     Λ in [36, 128] in both implementations, since e^{−Λ} is below 1e-13 there; the line below it
+     already reads "Lambda: flat over the searched range", and R² is unchanged;
+   - **a tie**, tc6 line 36 (59 → 60): in the cell (α, Λ) = (10, 3) the shift is zero, so
+     |tempering| and |utility| are equal (2.35e-12), and roundoff decides which is larger;
+   - **the comparison's own rule**: appf line 20 prints an exact zero (the partition defect, now
+     3.6e-15) that R5 had not listed, and tc4b line 76 and appf lines 182–186 differ only in the
+     padding of a right-aligned column whose number gained a minus sign.
+   The author approved a rule for all of these: decision I19, `realigned` and `UNSTABLE` in the
+   test, with tests of the rule in both directions. appf line 20 joined `RESIDUALS` (94 cells).
+5. **Acceptance**, from one `run all --plots` of the final code (354 s; tc4b 258 s, against 657 s
+   on PyTorch run alone in phase 1):
+   - `tests/test_against_baseline.py`: 24 passed, as a script and under pytest (26 with
+     `test_hessian.py`). appa is byte-identical. The rest: 61 residuals changed, every one below
+     1e-10; 8 unstable values (the cases of step 4); 6 realigned lines; 5 signed zeros for review;
+     the 10 wall-clock lines masked;
+   - every step count printed is identical except the two of step 4;
+   - plots: 6 of 8 pixel-identical. tc4b plot 1 differs in a panel title, "shift +0.0000" →
+     "shift -0.0000", the signed zero listed for review at line 76. tc6 plot 3 differs by one
+     colour level (246 against 247) in 19,335 pixels: 50 shift cells and 6 differential cells, each
+     at most 4.4e-16 in magnitude, changed sign, and the diverging map's neutral midpoint colours the two signs one
+     level apart;
+   - `tools/extract_notebook.py --check`: identical. `tools/move_cells.py --check` now fails on
+     the modules phase 2 edited, as it must: it checks phase 1's move, which `e3d6fd4` records.
+6. **Prose.** Nothing in `docs/` or the paper was edited. `thesis/draft3.md` §4 lists the quoted
+   values phase 2 changes: none of the non-residual numbers of step 4 is quoted, and up to 28 of the 37
+   residual quotations sit on lines whose value changed (some match more than one printed line;
+   `draft3.md` gives the candidates). Appendix D's prose says only "the same
+   Newton step", which stays true (`draft3.md` §2 item 7).
+7. **Decisions.** I19 (the rule, the author's). The agent's choices in steps 1–2 (PyTorch's grid
+   nodes kept bit for bit; softplus's threshold; NumPy's generator; the Hessian from
+   `state_hessian` with the gradient from differences of F) are recorded here and in the code's
+   docstrings; none changes a model quantity.

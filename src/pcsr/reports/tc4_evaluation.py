@@ -16,7 +16,7 @@ Run: python -m pcsr run tc4
 
 import math
 import time
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.priors import BASE_WORLD_PRIORS
 from pcsr.network import DERIVATIVE_TOLERANCE_PER_RATE, LexicalPredictiveCodingNetwork
@@ -181,7 +181,7 @@ def check_specification(net, *, seed=0, verbose=True):
 
     Run at the network's own theta_u (theta_u* for the evaluation network), with the
     time constants of the timescale commitment (`fast_time_constant`)."""
-    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
     results = {}
 
     # Sec. 6 / Sec. 8.6: `infer` must reproduce the closed forms exactly, since the
@@ -202,8 +202,8 @@ def check_specification(net, *, seed=0, verbose=True):
             results["convergence"] = (False, f"{utterance} did not converge")
         phi_S_star, phi_u_star = net.closed_form_fixed_point(utterance)
         tolerance = result["derivative_tolerance"]
-        state_gap = float((result["phi_S"] - phi_S_star).abs().max())
-        utility_gap = float((result["phi_u"] - phi_u_star).abs().max())
+        state_gap = float(np.abs(result["phi_S"] - phi_S_star).max())
+        utility_gap = float(np.abs(result["phi_u"] - phi_u_star).max())
         worst_state_abs = max(worst_state_abs, state_gap)
         worst_utility_abs = max(worst_utility_abs, utility_gap)
         worst_state = max(worst_state, state_gap / tolerance)
@@ -211,9 +211,9 @@ def check_specification(net, *, seed=0, verbose=True):
 
         # Eq. (17): eps_S = -eps_L and eps_u = theta_u B^T W eps_S
         units = result["error_units"]
-        identity_1 = float((units["state"] + units["lexical"]).abs().max())
+        identity_1 = float(np.abs(units["state"] + units["lexical"]).max())
         identity_2 = float(
-            (units["utility"] - net.theta_u * net.project(units["state"])).abs().max()
+            np.abs(units["utility"] - net.theta_u * net.project(units["state"])).max()
         )
         worst_identity_1_abs = max(worst_identity_1_abs, identity_1)
         worst_identity_2_abs = max(worst_identity_2_abs, identity_2)
@@ -265,9 +265,9 @@ def check_specification(net, *, seed=0, verbose=True):
     worst_form = -math.inf
     for theta in [-50.0, -1.0, 0.0, 1.0, 50.0, net.theta_u]:
         for _ in range(400):
-            v = torch.randn(net.num_nodes, dtype=net.dtype)
-            t = torch.randn(net.num_basis, dtype=net.dtype)
-            scale = math.sqrt(float(v.pow(2).sum() + t.pow(2).sum()))
+            v = rng.standard_normal(net.num_nodes)
+            t = rng.standard_normal(net.num_basis)
+            scale = math.sqrt(float(np.power(v, 2).sum() + np.power(t, 2).sum()))
             worst_form = max(
                 worst_form,
                 float(net.hessian_quadratic_form(v / scale, t / scale, theta_u=theta)),
@@ -315,15 +315,15 @@ def check_specification(net, *, seed=0, verbose=True):
     utterance = "some"
     phi_L = net.lexical_field(utterance)
     settled = runs[utterance]
-    phi_S = settled["phi_S"] + 0.3 * torch.randn_like(settled["phi_S"])
-    phi_u = settled["phi_u"] + 0.3 * torch.randn_like(settled["phi_u"])
+    phi_S = settled["phi_S"] + 0.3 * rng.standard_normal(settled["phi_S"].shape)
+    phi_u = settled["phi_u"] + 0.3 * rng.standard_normal(settled["phi_u"].shape)
     r_lexical, r_state, r_utility = net.residuals(phi_S, phi_u, phi_L)
     step = 1e-6
 
     analytic_s = -(r_state / net.sigma_state) - (r_lexical / net.sigma_lexical)
     worst_gradient = 0.0
     for k in range(0, net.num_nodes, 17):
-        up, down = phi_S.clone(), phi_S.clone()
+        up, down = phi_S.copy(), phi_S.copy()
         up[k] += step
         down[k] -= step
         numeric = (
@@ -339,7 +339,7 @@ def check_specification(net, *, seed=0, verbose=True):
         r_state / net.sigma_state
     )
     for k in range(net.num_basis):
-        up, down = phi_u.clone(), phi_u.clone()
+        up, down = phi_u.copy(), phi_u.copy()
         up[k] += step
         down[k] -= step
         numeric = (
@@ -548,7 +548,7 @@ def check_specification(net, *, seed=0, verbose=True):
         for y in UTTERANCES:
             result = probe.infer(y, record_history=False)
             phi_S_star, _ = probe.closed_form_fixed_point(y)
-            gap = float((result["phi_S"] - phi_S_star).abs().max())
+            gap = float(np.abs(result["phi_S"] - phi_S_star).max())
             worst_dense_abs = max(worst_dense_abs, gap)
             worst_dense = max(worst_dense, gap / result["derivative_tolerance"])
     results["Sec. 9.2 smooth lexical field is compatible"] = (
@@ -584,8 +584,8 @@ def demonstrate(net, *, verbose=True):
     # The all-region of Eq. (27). The threshold of Eq. (A5) makes it the same mask as
     # Appendix A's cell of "all", which `delta_readout_report` builds as `inside`; it is
     # kept as its own variable so that either definition can be varied on its own.
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
-    lower_region = (net.zeta <= -net.theta_L).to(net.dtype)
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
+    lower_region = (net.zeta <= -net.theta_L).astype(net.dtype)
 
     table = {}
     for utterance in UTTERANCES:
@@ -681,7 +681,7 @@ def scalar_implicature_probe(net, *, verbose=True):
     "some" is negative, and the mass position criterion, that the full network's
     P(all-region | "some") is below 1/2.
     """
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
     proportion = logistic(net.zeta)
 
     rows = {}
@@ -767,7 +767,7 @@ def theta_u_learning_probe(net, *, tau_theta=20.0, tolerance=None):
     monotone = all(
         energies[i + 1] >= energies[i] - 1e-9 for i in range(len(energies) - 1)
     )
-    upper = (net.zeta >= net.theta_L).to(net.dtype)
+    upper = (net.zeta >= net.theta_L).astype(net.dtype)
     literal_upper = float(
         (net.weights * net.read_out(net.literal_fixed_point("some")) * upper).sum())
 
@@ -842,7 +842,7 @@ def theta_u_dependence(net, *, verbose=True):
     settings = [("tempered (0)", 0.0), ("+1", 1.0),
                 ("-1", -1.0), ("learned", star)]
     proportion = logistic(net.zeta)
-    upper = (net.zeta >= net.theta_L).to(net.dtype)
+    upper = (net.zeta >= net.theta_L).astype(net.dtype)
 
     table = {}
     for label, theta in settings:
@@ -948,7 +948,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
     """
     priors = priors or part_d_priors()
     proportion = logistic(net.zeta)
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
 
     rows = {}
     for name, specification in priors.items():
@@ -956,7 +956,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
             specification if isinstance(specification, tuple) else (specification, {})
         )
         probe = net.respawn(base_prior=prior, **overrides)
-        prior_density = torch.exp(probe.base_log_prior)
+        prior_density = np.exp(probe.base_log_prior)
         entry = {
             "description": probe.base_prior_description,
             "lexical_strength": probe.lexical_strength,
@@ -982,8 +982,8 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
                 "leak": float((probe.weights * full * excluded).sum()),
                 "integrated": settled["integrated"],
                 "closed_form_error": (
-                    float((settled["phi_S"] - probe.closed_form_fixed_point(y)[0])
-                          .abs().max())
+                    float(np.abs((settled["phi_S"] - probe.closed_form_fixed_point(y)[0])
+                          ).max())
                     if settled["integrated"] else None
                 ),
                 "baseline_q": baseline,
@@ -1006,7 +1006,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
         entry = rows[name]["utterances"]["some"]
         spike[name] = {}
         for label, field in (("q_lit", entry["baseline_q"]), ("full", entry["full_q"])):
-            mode = int(torch.argmax(field))
+            mode = int(np.argmax(field))
             spike[name][label] = {
                 "s": float(proportion[mode]),
                 "density": float(field[mode]),
@@ -1095,8 +1095,8 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
                 fields.append((settled["all"] - settled["some"],
                                settled["no"] - settled["some"]))
             contrasts[key] = max(
-                max(float((a - fields[0][0]).abs().max()),
-                    float((b - fields[0][1]).abs().max()))
+                max(float(np.abs(a - fields[0][0]).max()),
+                    float(np.abs(b - fields[0][1]).max()))
                 for a, b in fields
             )
         print(f"  ell_0-invariance of the phi_S contrasts across these {count_in_words(len(fields))} base world priors, all at "
@@ -1164,7 +1164,7 @@ def criterion_for_some(net, theta_u=None, *, belief=None):
     upper = P(all-region | "some"); the conjunction is shift < 0 AND upper < 1/2.
     Passing `belief` scores an INTEGRATED read-out with the same code that scores the
     closed form, so the run below is compared against the table on equal terms."""
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
     literal_upper = float(
         (net.weights * net.read_out(net.literal_fixed_point("some")) * upper_region).sum()
     )
@@ -1180,8 +1180,8 @@ def mode_criteria_for_some(net, theta_u=None):
     k* is the node where phi_S* is largest and k0 the node where ell_0 is; the mode shift
     criterion is k* < k0 and the mode position criterion zeta_{k*} < theta_L."""
     phi_S = net.closed_form_fixed_point("some", theta_u=theta_u)[0]
-    k = int(torch.argmax(phi_S))
-    shift = k < int(torch.argmax(net.base_log_prior))
+    k = int(np.argmax(phi_S))
+    shift = k < int(np.argmax(net.base_log_prior))
     position = float(net.zeta[k]) < net.theta_L
     return {"shift": shift, "position": position, "both": shift and position}
 
@@ -1288,7 +1288,7 @@ def halt_by_tolerance(net, *, tolerance, tau_theta=20.0, tau_state=1.00, cap=HAL
 def integration_cost_report(net):
     """The table of Text cell 4's Integration cost and conditioning (Eq. 28), at this
     network's theta_u*."""
-    top = float(torch.linalg.eigvalsh(net.basis.T @ (net.weights[:, None] * net.basis)).max())
+    top = float(np.linalg.eigvalsh(net.basis.T @ (net.weights[:, None] * net.basis)).max())
     state_rate = 1.0 / net.sigma_lexical + 1.0 / net.sigma_state
     print("INTEGRATION COST: THE phi_u RATE OF Eq. (28) AGAINST |theta_u|")
     print(f"  {'|theta_u|':>10}{'phi_u rate':>12}{'stiffness ratio':>17}{'largest Euler dt':>18}")
@@ -1443,7 +1443,7 @@ def realizability_report(net, priors=None, *, tau_theta=20.0, verbose=True):
             raise RuntimeError("the halted theta_u was expected to be integrable")
         scored = criterion_for_some(probe, belief=settled["q"])
         closed_form_gap = float(
-            (settled["phi_S"] - probe.closed_form_fixed_point("some")[0]).abs().max()
+            np.abs(settled["phi_S"] - probe.closed_form_fixed_point("some")[0]).max()
         )
         per_step = settling_seconds / settled["steps"]
 
@@ -1543,11 +1543,11 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
     the grid node where phi_S* is largest; the cell of "all" is zeta >= theta_L
     (Appendix A). Rows are the given base world priors at theta_u*, and again at the realizable
     theta_u of the block above, integrated, for every row that block ran end to end."""
-    upper_region = (net.zeta >= net.theta_L).to(net.dtype)
-    cell_start = float(logistic(torch.tensor(net.theta_L)))
+    upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
+    cell_start = float(logistic(net.theta_L))
 
     def peak(probe, field):
-        k = int(torch.argmax(field))
+        k = int(np.argmax(field))
         return k, float(logistic(probe.zeta[k]))
 
     def where(probe, k):
@@ -1602,7 +1602,7 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
     for name, row in realizability.items():
         probe = row["network"]
         k0, s0 = peak(probe, probe.base_log_prior)
-        same_node = same_node and int(torch.argmax(probe.literal_fixed_point("some"))) == k0
+        same_node = same_node and int(np.argmax(probe.literal_fixed_point("some"))) == k0
         for (key, label, utterance), (holder, phi_S) in settled.items():
             if key != name or utterance != "some":
                 continue
@@ -1638,7 +1638,7 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
 
     # === the mode shift and mode position criteria under "some" (B8), beside the mass criteria ===
     # Each is reported as a measurement, and no position is taken on how to read them (B10).
-    # The mode is the grid node where the field is largest; torch.argmax takes the first such
+    # The mode is the grid node where the field is largest; np.argmax takes the first such
     # node, so the gap between the two largest nodes of phi_S* is printed, and a tie shows as 0.
     # The mode shift is also counted in grid steps, k - k0: the grid is uniform in zeta while s
     # compresses toward the ends of the scale, so a shift that looks small in s can be many nodes.
@@ -1664,10 +1664,10 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
     for (name, label, utterance), (holder, phi_S) in settled.items():
         if utterance != "some":
             continue
-        k0 = int(torch.argmax(holder.base_log_prior))
-        k_lit = int(torch.argmax(holder.literal_fixed_point("some")))
-        k = int(torch.argmax(phi_S))
-        largest = torch.topk(phi_S, 2).values
+        k0 = int(np.argmax(holder.base_log_prior))
+        k_lit = int(np.argmax(holder.literal_fixed_point("some")))
+        k = int(np.argmax(phi_S))
+        largest = np.sort(phi_S)[::-1][:2]           # the two largest, descending
         at_s = lambda index: float(logistic(holder.zeta[index]))
         a, b = k < k0, float(holder.zeta[k]) < holder.theta_L
         upper = float((holder.weights * holder.read_out(phi_S) * upper_region).sum())
@@ -1736,7 +1736,7 @@ def run(network):
     try:
         import matplotlib.pyplot as plt
 
-        proportion = logistic(evaluation_network.zeta).numpy()
+        proportion = logistic(evaluation_network.zeta)
 
         # Curves are plotted as densities in the PROPORTION s, so the belief, which is
         # normalized as a density in zeta, must be pushed through the change of variables
@@ -1747,14 +1747,14 @@ def run(network):
         ds_dzeta = proportion * (1.0 - proportion)
 
         def to_s_density(field):
-            return field.numpy() / ds_dzeta
+            return field / ds_dzeta
 
-        all_region_start = float(logistic(torch.tensor(evaluation_network.theta_L)))
+        all_region_start = float(logistic(evaluation_network.theta_L))
 
         figure, axes = plt.subplots(1, 3, figsize=(13, 3.6), sharey=True)
         for axis, utterance in zip(axes, UTTERANCES):
             row = implicature[utterance]
-            axis.plot(proportion, to_s_density(torch.exp(evaluation_network.base_log_prior)),
+            axis.plot(proportion, to_s_density(np.exp(evaluation_network.base_log_prior)),
                       color="0.6", linewidth=1.0, label="base world prior")
             axis.plot(proportion, to_s_density(row["baseline_q"]),
                       linestyle="--", label="literal listener $q_{\\mathrm{lit}}$")
@@ -1783,7 +1783,7 @@ def run(network):
         )
         for axis, (name, entry) in zip(prior_axes, comparable.items()):
             row = entry["utterances"]["some"]
-            axis.plot(proportion, to_s_density(torch.exp(entry["network"].base_log_prior)),
+            axis.plot(proportion, to_s_density(np.exp(entry["network"].base_log_prior)),
                       color="0.6", linewidth=1.0, label="base world prior")
             axis.plot(proportion, to_s_density(row["baseline_q"]),
                       linestyle="--", label="literal listener $q_{\\mathrm{lit}}$")

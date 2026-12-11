@@ -3,7 +3,7 @@
 # 3. BASE WORLD PRIORS (spec Sec. 3, the fixed quantity ell_0)
 
 import math
-import torch
+import numpy as np
 
 # ell_0 is a log-density in zeta. Because the state is carried in logit coordinates,
 # a base world prior specified over the proportion s must be PUSHED FORWARD through the change of
@@ -19,11 +19,18 @@ def gaussian_world_prior(mean=0.0, precision=1.0):
     def log_density(zeta):
         return (
             0.5 * math.log(precision / (2.0 * math.pi))
-            - 0.5 * precision * (zeta - mean).square()
+            - 0.5 * precision * np.square(zeta - mean)
         )
 
     log_density.description = f"Gaussian in zeta (mean {mean}, precision {precision})"
     return log_density
+
+
+def softplus(x):
+    """log(1 + e^x), returned as x itself above x = 20, where the two agree to roundoff (the
+    convention of PyTorch's softplus, kept so that ell_0 is unchanged)."""
+    with np.errstate(over="ignore"):
+        return np.where(x > 20.0, x, np.log1p(np.exp(x)))
 
 
 def beta_world_prior(alpha, beta):
@@ -47,8 +54,8 @@ def beta_world_prior(alpha, beta):
     )
 
     def log_density(zeta):
-        log_s = -torch.nn.functional.softplus(-zeta)          # log sigma(zeta)
-        log_one_minus_s = -torch.nn.functional.softplus(zeta)  # log (1 - sigma(zeta))
+        log_s = -softplus(-zeta)          # log sigma(zeta)
+        log_one_minus_s = -softplus(zeta)  # log (1 - sigma(zeta))
         return alpha * log_s + beta * log_one_minus_s - log_normalizer
 
     log_density.description = f"Beta({alpha}, {beta}) in s"

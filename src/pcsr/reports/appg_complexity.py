@@ -12,7 +12,7 @@ Run: python -m pcsr run appg
 
 import time
 import math
-import torch
+import numpy as np
 
 SPECTRUM_NODE_COUNTS = (51, 101, 201)
 SPECTRUM_BASIS_DEGREES = (1, 2, 3)
@@ -27,16 +27,16 @@ GENERAL_SIGMAS = ((2.0, 1.0, 1.0), (1.0, 3.0, 1.0), (2.5, 4.0, 1.5))
 def state_hessian(net, theta_u):
     """H in the quadrature metric, whole and dense, in symmetrized coordinates: the
     matrix `stiffest_state_rate` (Code Cell 1) avoids building, kept here to check it."""
-    root_w_basis = torch.sqrt(net.weights)[:, None] * net.basis
+    root_w_basis = np.sqrt(net.weights)[:, None] * net.basis
     gram = net.basis.T @ (net.weights[:, None] * net.basis)
-    eye_K = torch.eye(net.num_nodes, dtype=net.dtype)
-    eye_m = torch.eye(net.num_basis, dtype=net.dtype)
+    eye_K = np.eye(net.num_nodes, dtype=net.dtype)
+    eye_m = np.eye(net.num_basis, dtype=net.dtype)
     a = 1.0 / net.sigma_lexical + 1.0 / net.sigma_state
-    return torch.cat([
-        torch.cat([a * eye_K, -theta_u * root_w_basis / net.sigma_state], dim=1),
-        torch.cat([-theta_u * root_w_basis.T / net.sigma_state,
-                   eye_m / net.sigma_utility + theta_u ** 2 * gram / net.sigma_state], dim=1),
-    ], dim=0)
+    return np.concatenate([
+        np.concatenate([a * eye_K, -theta_u * root_w_basis / net.sigma_state], axis=1),
+        np.concatenate([-theta_u * root_w_basis.T / net.sigma_state,
+                        eye_m / net.sigma_utility + theta_u ** 2 * gram / net.sigma_state], axis=1),
+    ], axis=0)
 
 
 def recurrence_factors(lam, dt, tau_error, tau_state=1.0):
@@ -75,9 +75,9 @@ def complexity_report(net, patience=10):
             probe = net.respawn(num_nodes=K, basis_degree=m, mu_u=1.0)
             gap, rate_gap = 0.0, 0.0
             for t in thetas:
-                eigenvalues = torch.linalg.eigvalsh(state_hessian(probe, t))
-                predicted = torch.tensor(predicted_spectrum(K, m, t), dtype=probe.dtype)
-                gap = max(gap, float((eigenvalues - predicted).abs().max()) / float(predicted.max()))
+                eigenvalues = np.linalg.eigvalsh(state_hessian(probe, t))
+                predicted = np.array(predicted_spectrum(K, m, t), dtype=probe.dtype)
+                gap = max(gap, float(np.abs(eigenvalues - predicted).max()) / float(predicted.max()))
                 top = float(eigenvalues.max())
                 rate_gap = max(rate_gap, abs(probe.stiffest_state_rate(t) - top) / top)
             worst, worst_rate = max(worst, gap), max(worst_rate, rate_gap)
@@ -88,26 +88,26 @@ def complexity_report(net, patience=10):
 
     # the blockwise lambda_max away from Eq. (G1)'s premises: sigma != 1, and a basis that is
     # not orthonormal or not of full rank, set on probe networks for this check alone
-    generator = torch.Generator().manual_seed(0)
+    generator = np.random.default_rng(0)
     general_gap, general_count = 0.0, 0
     for sigmas in GENERAL_SIGMAS:
         for m in (2, 3):
             probe = net.respawn(num_nodes=51, basis_degree=m, mu_u=1.0, sigma_lexical=sigmas[0],
                                 sigma_state=sigmas[1], sigma_utility=sigmas[2])
-            random_basis = torch.randn(51, m, generator=generator, dtype=probe.dtype)
-            deficient_basis = random_basis.clone()
+            random_basis = generator.standard_normal((51, m))
+            deficient_basis = random_basis.copy()
             deficient_basis[:, -1] = 2.0 * deficient_basis[:, 0]
             for basis in (probe.basis, random_basis, deficient_basis):
                 probe.basis = basis
                 for t in thetas:
-                    top = float(torch.linalg.eigvalsh(state_hessian(probe, t)).max())
+                    top = float(np.linalg.eigvalsh(state_hessian(probe, t)).max())
                     general_gap = max(general_gap, abs(probe.stiffest_state_rate(t) - top) / top)
                     general_count += 1
     print(f"    the same for sigma (L, S, u) in {', '.join(str(s) for s in GENERAL_SIGMAS)}, m = 2, 3, and")
     print(f"    an orthonormal, a random and a rank-deficient basis: largest over {general_count} "
           f"configurations {general_gap:.1e}")
     lam_max = net.stiffest_state_rate()
-    lam_min = float(torch.linalg.eigvalsh(state_hessian(net, theta_star)).min())
+    lam_min = float(np.linalg.eigvalsh(state_hessian(net, theta_star)).min())
     phi_u_rate = 1.0 + theta_star ** 2              # Eq. (28) at sigma = 1, lambda_max(G) = 1
     print(f"    at the evaluation network's theta* = {theta_star:.4f}:")
     print(f"      lambda_max from `stiffest_state_rate` {lam_max:.4f}, theta*^2 + 2 = "

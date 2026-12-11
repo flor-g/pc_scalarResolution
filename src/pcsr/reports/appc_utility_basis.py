@@ -11,7 +11,7 @@ Run: python -m pcsr run appc
 
 import itertools
 import math
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.priors import beta_world_prior
 from pcsr.reports.tc4_evaluation import part_d_priors
@@ -20,18 +20,18 @@ from pcsr.reports.tc4_evaluation import part_d_priors
 def interval_indicators(net, cuts):
     """Indicators of the intervals the cut points divide the grid into, each open below."""
     edges = [-math.inf] + list(cuts) + [math.inf]
-    return [((net.zeta > low) & (net.zeta <= high)).to(net.dtype)
+    return [((net.zeta > low) & (net.zeta <= high)).astype(net.dtype)
             for low, high in zip(edges[:-1], edges[1:])]
 
 
 def appendix_c_report(net):
     zeta, theta_L = net.zeta, net.theta_L
     chi = {y: exclusion_indicator(y, zeta, theta_L) for y in UTTERANCES}
-    chi["not all"] = (zeta >= theta_L).to(net.dtype)
-    ones = torch.ones_like(zeta)
+    chi["not all"] = (zeta >= theta_L).astype(net.dtype)
+    ones = np.ones_like(zeta)
 
     def rank(columns):
-        return int(torch.linalg.matrix_rank(torch.stack(columns, dim=1)))
+        return int(np.linalg.matrix_rank(np.stack(columns, axis=1)))
 
     def shown(value):
         return f"{value:+.5f}" if abs(value) > 1e-9 else f"{value:+.1e}"
@@ -42,7 +42,7 @@ def appendix_c_report(net):
         print(f"  {y:<8}[{float(value[0]):+.5f}, {float(value[1]):+.5f}]")
     print(f"  (Code Cell 3 prints them at Lambda = {net.lexical_strength:g}.)")
     print(f"  max |chi_(not all) - (1 - chi_all)| = "
-          f"{float((chi['not all'] - (1.0 - chi['all'])).abs().max()):.1e}")
+          f"{float(np.abs(chi['not all'] - (1.0 - chi['all'])).max()):.1e}")
     three = [chi[y] for y in UTTERANCES]
     with_one = rank(three + [chi["not all"], ones])
     print(f"  rank of the three chi_y {rank(three)}; with chi_(not all) "
@@ -54,21 +54,21 @@ def appendix_c_report(net):
     for cuts, label in (([-theta_L, theta_L], "-theta_L, +theta_L"),
                         ([-theta_L, 0.0, theta_L], "-theta_L, 0, +theta_L")):
         pieces = interval_indicators(net, cuts)
-        seen = torch.stack([net.project(piece) for piece in pieces], dim=1)      # m x intervals
-        _, singular, right = torch.linalg.svd(seen)
+        seen = np.stack([net.project(piece) for piece in pieces], axis=1)      # m x intervals
+        _, singular, right = np.linalg.svd(seen)
         unseen = right[int((singular > 1e-10).sum()):]
-        constant = torch.ones(len(pieces), dtype=net.dtype) / math.sqrt(len(pieces))
+        constant = np.ones(len(pieces), dtype=net.dtype) / math.sqrt(len(pieces))
         if unseen.shape[0] == 1:
-            direction = unseen[0] / float(unseen[0][unseen[0].abs().argmax()])
+            direction = unseen[0] / float(unseen[0][np.abs(unseen[0]).argmax()])
             note = "(the constant)"
         else:
             beyond = [row - float(row @ constant) * constant for row in unseen]
-            direction = max(beyond, key=lambda row: float(row.norm()))
-            direction = direction / float(direction[direction.abs().argmax()])
+            direction = max(beyond, key=lambda row: float(np.linalg.norm(row)))
+            direction = direction / float(direction[np.abs(direction).argmax()])
             note = "(the unseen direction orthogonal to the constant)"
         hidden = [pattern for pattern in itertools.product((-1, 0, 1), repeat=len(pieces))
                   if len(set(pattern)) > 1
-                  and float((seen @ torch.tensor(pattern, dtype=net.dtype)).abs().max()) < 1e-10]
+                  and float(np.abs(seen @ np.array(pattern, dtype=net.dtype)).max()) < 1e-10]
         print(f"    cuts {label}: {len(pieces)} intervals, unseen subspace of dimension "
               f"{unseen.shape[0]}: [" + ", ".join(f"{float(v):+.3f}" for v in direction)
               + f"] {note}")
@@ -80,7 +80,7 @@ def appendix_c_report(net):
     print(f"    {'pair':<12}{'thresholds':>11}{'span mod 1':>12}{'odd b_1':>14}{'even b_2':>14}")
     for a, b in (("no", "some"), ("no", "all"), ("some", "all")):
         difference = chi[a] - chi[b]
-        changes = (torch.stack([chi[a], chi[b]]).diff(dim=1) != 0).any(dim=0)
+        changes = (np.diff(np.stack([chi[a], chi[b]]), axis=1) != 0).any(axis=0)
         print(f"    {a + ' - ' + b:<12}{int(changes.sum()):>11}{rank([chi[a], chi[b], ones]) - 1:>12}"
               f"{shown(float(net.inner(difference, net.basis[:, 0]))):>14}"
               f"{shown(float(net.inner(difference, net.basis[:, 1]))):>14}")
@@ -91,7 +91,7 @@ def appendix_c_report(net):
 
     def all_mass(model, field):
         return float((model.weights * model.read_out(field)
-                      * (model.zeta >= model.theta_L).to(model.dtype)).sum())
+                      * (model.zeta >= model.theta_L).astype(model.dtype)).sum())
 
     print("  Sec. 6: AN ODD m = 1 BASIS, b = zeta")
     for label, overrides in (("theta_u = 1, a control", {"theta_u": 1.0}), ("learned", {})):
@@ -102,8 +102,8 @@ def appendix_c_report(net):
         print(f"    {label}: theta_u = {model.theta_u:+.4f}; kappa per unit Lambda "
               + ", ".join(f"{y} {k:+.5f}" for y, k in zip(UTTERANCES, kappa)))
         for a, b in (("some", "all"), ("no", "all")):
-            print(f"      {a} vs {b}: |d phi_u*| {float((fixed[a][1] - fixed[b][1]).abs().max()):.4f}"
-                  f"  |d phi_S*| {float((fixed[a][0] - fixed[b][0]).abs().max()):.4f}"
+            print(f"      {a} vs {b}: |d phi_u*| {float(np.abs(fixed[a][1] - fixed[b][1]).max()):.4f}"
+                  f"  |d phi_S*| {float(np.abs(fixed[a][0] - fixed[b][0]).max()):.4f}"
                   f"  |d E[s]| {abs(expected(model, fixed[a][0]) - expected(model, fixed[b][0])):.4f}")
         literal = {y: all_mass(model, model.literal_fixed_point(y)) for y in ("some", "all")}
         tempered = {y: all_mass(model, model.closed_form_fixed_point(y, theta_u=0.0)[0])
@@ -117,7 +117,7 @@ def appendix_c_report(net):
         thetas = (0.0, 1.0, -1.0, 5.0, model.theta_u)
         contrasts = [model.closed_form_fixed_point("all", theta_u=t)[0]
                      - model.closed_form_fixed_point("some", theta_u=t)[0] for t in thetas]
-        change = max(float((c - contrasts[0]).abs().max()) for c in contrasts[1:])
+        change = max(float(np.abs(c - contrasts[0]).max()) for c in contrasts[1:])
         norms = [float(model.squared_norm(c)) ** 0.5 for c in contrasts]
         print(f"    (C3) m = {degree}, theta_u in {{0, 1, -1, 5}} and theta_u* = {model.theta_u:+.3f}: "
               f"largest change of phi_S*(all) - phi_S*(some) {change:.1e}; its quadrature norm "
@@ -132,7 +132,7 @@ def appendix_c_report(net):
         unions = [sum(pieces[i] for i in chosen) for size in range(1, len(pieces))
                   for chosen in itertools.combinations(range(len(pieces)), size)]
         points = [net.project(union) for union in unions]
-        distances = [float((points[i] - points[j]).norm())
+        distances = [float(np.linalg.norm(points[i] - points[j]))
                      for i in range(len(points)) for j in range(i + 1, len(points))]
         print(f"    cuts {label}: {len(unions)} unions, least distance between projections "
               f"{min(distances):.5f}, collisions {sum(d < 1e-9 for d in distances)}")
@@ -154,8 +154,8 @@ def utility_split_report(net, priors, alphas, lambdas):
     parity = []
     for j in range(net.num_basis):
         column = net.basis[:, j]
-        parity.append("odd" if float((column + column.flip(0)).abs().max()) < 1e-9
-                      else "even" if float((column - column.flip(0)).abs().max()) < 1e-9 else "mixed")
+        parity.append("odd" if float(np.abs(column + np.flip(column, 0)).max()) < 1e-9
+                      else "even" if float(np.abs(column - np.flip(column, 0)).max()) < 1e-9 else "mixed")
     if sorted(parity) != ["even", "odd"]:
         raise RuntimeError(f"Sec. 8 needs one odd and one even column of B, found {parity}")
     TILT, WIDTH = parity.index("odd"), parity.index("even")
@@ -171,21 +171,21 @@ def utility_split_report(net, priors, alphas, lambdas):
         phi_S = probe.closed_form_fixed_point("some")[0]
         tempered = probe.closed_form_fixed_point("some", theta_u=0.0)[0]
         utility = phi_S - tempered
-        k = torch.linalg.solve(gram, probe.project(utility))
+        k = np.linalg.solve(gram, probe.project(utility))
         c = probe.project(literal)
         exact = (theta / 2) * (probe.mu_u + (theta / 2) * c) / (1 + theta ** 2 / 2)
         fields = {"tempered": tempered, "tilt": tempered + B[:, TILT] * k[TILT],
                   "width": tempered + B[:, WIDTH] * k[WIDTH], "model": phi_S,
                   "limit": tempered + B @ (c / 2)}
-        upper = (probe.zeta >= probe.theta_L).to(probe.dtype)
+        upper = (probe.zeta >= probe.theta_L).astype(probe.dtype)
 
         def mass(field):
             return float((w * probe.read_out(field) * upper).sum())
 
-        node = {key: int(torch.argmax(field)) for key, field in fields.items()}
+        node = {key: int(np.argmax(field)) for key, field in fields.items()}
         masses = {key: mass(field) for key, field in fields.items()}
         literal_mass = mass(literal)
-        k0 = int(torch.argmax(probe.base_log_prior))
+        k0 = int(np.argmax(probe.base_log_prior))
         at = min(max(node["tempered"], 1), len(probe.zeta) - 2)
 
         def slope(field):
@@ -198,9 +198,9 @@ def utility_split_report(net, priors, alphas, lambdas):
         return {
             "theta": theta, "k": (float(k[TILT]), float(k[WIDTH])), "c": (float(c[TILT]), float(c[WIDTH])),
             "relative": tuple(abs(float(k[j] - c[j] / 2)) / abs(float(c[j] / 2)) for j in (TILT, WIDTH)),
-            "residual": float((utility - B @ k).abs().max()),
-            "gram_error": float((gram - torch.eye(gram.shape[0], dtype=gram.dtype)).abs().max()),
-            "exact_error": float((k - exact).abs().max()) / max(1.0, float(k.abs().max())),
+            "residual": float(np.abs(utility - B @ k).max()),
+            "gram_error": float(np.abs(gram - np.eye(gram.shape[0], dtype=gram.dtype)).max()),
+            "exact_error": float(np.abs(k - exact).max()) / max(1.0, float(np.abs(k).max())),
             "node": node, "k0": k0, "s": {key: float(logistic(probe.zeta[n])) for key, n in node.items()},
             "mass": masses, "literal_mass": literal_mass,
             "slope": (slope(B[:, TILT] * k[TILT]), slope(B[:, WIDTH] * k[WIDTH])),

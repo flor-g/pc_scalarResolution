@@ -6,7 +6,10 @@ The comparison rule was fixed in phase 0, before any new result existed:
 2. Wall-clock values are masked. In a line whose first non-blank text is `cost:`, every number
    followed by a unit of time (s, h, ms, min, us/step, microseconds) becomes <time>. Step counts
    and every other number in such a line are still compared. Lines with a mask are listed.
-3. On each line, the text between the numbers must be identical.
+3. On each line, the text between the numbers must be identical, with one exception: the spaces
+   directly before a number may lengthen or shorten by exactly the change in that number's width,
+   so that the number keeps its right edge (a right-aligned column, such as 0.00e+00 against
+   -2.22e-16). Such lines are listed as realigned and pass (decision I19).
 4. A number printed differently is
    - for review, if the two values agree to 10 significant digits, that is, if
      |a - b| <= 0.5 x 10^(e - 9) with e = floor(log10(max(|a|, |b|))). This includes the same
@@ -14,6 +17,13 @@ The comparison rule was fixed in phase 0, before any new result existed:
    - a roundoff residual, if the number sits at a site listed in RESIDUALS and both values are
      below RESIDUAL_BOUND (1e-10) in magnitude. Residual changes are listed and pass
      (decision I18).
+   - an unstable value, if the number sits at a site listed in UNSTABLE and changes by no more
+     than that site's bound. These are values the arithmetic decides rather than the model, each
+     traced to its cause when it was listed (decision I19): a step count whose stopping test is
+     crossed within one quantum of the largest derivative, and what is computed from it; the
+     location of a maximum over a range where the function is flat to roundoff; a count that
+     includes a tie broken by roundoff; a value that depends on the random draws. Unstable changes
+     are listed and pass.
    - a failure otherwise. A failure in which both values are below 1e-10 in magnitude is labelled
      "roundoff", so that a tiny number outside the list can be told apart. The label does not
      change the verdict: it still fails.
@@ -23,6 +33,9 @@ arithmetic: the gap between two computations of one quantity, the defect of an i
 derivative at a stationary point. Its digits are the floating-point arithmetic's, not the model's,
 and its one claim is that it is small. Tiny numbers that are the model's own (the leak masses of
 tc4b, for example) are not residuals and are compared under the 10-digit rule.
+
+A site in RESIDUALS or UNSTABLE applies only at its listed lines, and only where the line still
+has its text; every other number on the line is compared as above.
 
 Option, off by default: PCSR_MASK_F16=1 masks block F.16 of appf_xiang (Degen et al. 2015), which
 needs a network connection (refactoring.md §9 item 7). The masked lines are listed.
@@ -83,6 +96,8 @@ RESIDUALS = [
     ("appd_exclusion", r"re:        (no|some|all)\s+<n>\s+unchanged to <n>", (1,), (38, 39, 40)),
     ("appd_exclusion", "        sigma_L = sigma_S = <n>    at the same phi_u <n> (predicted (sigma_L - sigma_S)|ell_<n>|/S <n>);",
      (1,), (55,)),
+    # Appendix F: the partition defect of the five cells (exactly 0 in the baseline; I19)
+    ("appf_xiang", "  the five cells partition the grid at every n, to <n>", (0,), (20,)),
     # Appendix F: the tilt difference and the width sum, zero by the reflection of the two entries
     ("appf_xiang", r"re:\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>", (5, 6), (182, 183, 184, 185, 186, 187)),
     ("appf_xiang", "  a cut at the midpoint of the log-odds scale carries no even component at all: width <n>", (0,), (189,)),
@@ -116,6 +131,42 @@ RESIDUALS = [
     ("tc5_probes", "    max deviation over <n>x<n> settings, <n> |theta_u|, <n> utterances = <n>", (4,), (140,)),
     ("tc5_probes", "    max deviation of the all-some phi_S contrast over the plane = <n>", (0,), (145,)),
     ("tc5_probes", "    against <n> at fixed theta_u. mu_u reaches the", (0,), (165,)),
+]
+
+# Unstable values (decision I19). Each site: the report, the masked line, the positions of the
+# unstable numbers, the lines, the largest change allowed (absolute), and the cause, as traced when
+# the site was listed (refactoring.md, P2 process). A site applies only at its lines and only where
+# the line still has its text.
+UNSTABLE = [
+    # Step counts: near the fixed point the largest derivative moves in quanta of about 1e-3 of its
+    # value, and a one-ulp difference moves the step on which it first falls below the tolerance.
+    # The two traces agree to that quantum (tc4: 2.6e-3 relative; appg: 1.3e-3).
+    ("tc4_evaluation", "  some         <n>    <n>    <n>    <n>   <n>   [<n>, <n>]", (4,), (26,), 2,
+     "steps: the stopping test crossed one quantum earlier or later"),
+    ("appg_complexity", "      <n>   <n>       <n>       <n>     <n>      <n>           <n>      <n>           <n>",
+     (4,), (42,), 2, "steps: the stopping test crossed one quantum earlier or later"),
+    ("appg_complexity", "      <n>   <n>       <n>       <n>     <n>      <n>           <n>      <n>           <n>",
+     (5, 8), (42,), 0.05, "computed from that step count: N / kappa and N dt / tau_phi"),
+    ("appg_complexity", "      <n>   <n>       <n>       <n>     <n>      <n>           <n>      <n>           <n>",
+     (6,), (42,), 0.001, "computed from that trace: the decay over its second half"),
+    ("tc4_evaluation", "  PASS  Sec. <n>(iii) relaxation rate independent of phi_L               rate per unit time "
+     "no=<n>, some=<n>, all=<n> (relative spread <n>)", (4,), (10,), 5e-7,
+     "computed from the same traces: the rates' spread, fitted on their quantized tails"),
+    # The random draws: NumPy's generator in place of PyTorch's (phase 2). Fed PyTorch's draws, the
+    # NumPy code prints line 9's baseline value exactly. Line 11 is also a roundoff measurement: a
+    # central difference of the quadratic F, exact in exact arithmetic, at step 1e-6.
+    ("tc4_evaluation", "  PASS  Eq. (<n>) Hessian negative definite                               max over unit "
+     "directions = <n>", (1,), (9,), 0.1, "draws: the 2400 unit directions"),
+    ("tc4_evaluation", "  PASS  Sec. <n> messages are gradients of Eq. (<n>)                        max relative "
+     "error = <n>", (2,), (11,), 1e-4, "draws and roundoff: the off-equilibrium point"),
+    # A maximum located over a range where R^2 is flat to roundoff (the line below it says
+    # "Lambda: flat over the searched range"): e^-Lambda < 1e-13 on all of it. Bound: the band.
+    ("appf_xiang", "  absolute_min  q_lit        <n>     <n>   <n>       <n> to <n>      <n> to <n>     <n>-<n>, <n>-<n>",
+     (1,), (80,), 96.0, "flat: the golden-section search's tie-breaks over 32 to 128"),
+    # A count with one tie: in cell (alpha, Lambda) = (10, 3) the shift is zero, so |tempering| and
+    # |utility| are equal (2.35e-12) and roundoff decides which is larger.
+    ("tc6_lambda_alpha_sweep", "    tempering larger in magnitude in <n> of the <n> cells where either is above "
+     "roundoff; shift and utility part of opposite sign in <n>", (0,), (36,), 1, "tie: one cell"),
 ]
 
 
@@ -187,6 +238,30 @@ def residual_columns(report, k, line):
     return out
 
 
+def unstable_bounds(report, k, line):
+    """{position: (bound, cause)} for the unstable numbers of line k, by UNSTABLE."""
+    if report is None:
+        return {}
+    m = masked(line)
+    out = {}
+    for rep, pattern, columns, lines, bound, cause in UNSTABLE:
+        if rep == report and k in lines and site_matches(pattern, m):
+            out.update({j: (bound, cause) for j in columns})
+    return out
+
+
+def realigned(bt, bn, nt, nn):
+    """True if the texts differ only in the spaces before numbers, each by the change in that
+    number's width, so that every number keeps its right edge (rule 3)."""
+    if len(bt) != len(nt) or len(bn) != len(nn) or bt[-1] != nt[-1]:
+        return False
+    for i in range(len(bn)):
+        a, b = bt[i], nt[i]
+        if a.rstrip(" ") != b.rstrip(" ") or len(a) + len(bn[i]) != len(b) + len(nn[i]):
+            return False
+    return True
+
+
 def agree_to_10_digits(a, b):
     if a == b:
         return True
@@ -195,7 +270,8 @@ def agree_to_10_digits(a, b):
 
 
 def compare(base_text, new_text, mask_degen=False, report=None):
-    """Return (failures, reviews, masked, residuals), each a list of strings naming the line."""
+    """Return (failures, reviews, masked, residuals, unstable), each a list of strings naming the
+    line. Realigned lines (rule 3) are listed under reviews."""
     base, new = base_text.splitlines(), new_text.splitlines()
     masked = []
     if mask_degen:
@@ -203,7 +279,7 @@ def compare(base_text, new_text, mask_degen=False, report=None):
         new, nn = mask_f16(new)
         if nb or nn:
             masked.append(f"block F.16: {nb} baseline line(s), {nn} new line(s)")
-    failures, reviews, residuals = [], [], []
+    failures, reviews, residuals, unstable = [], [], [], []
     if len(base) != len(new):
         failures.append(f"line count: baseline {len(base)}, new {len(new)}")
     for k, (b, n) in enumerate(zip(base, new), start=1):
@@ -215,10 +291,13 @@ def compare(base_text, new_text, mask_degen=False, report=None):
             continue
         bt, bn = split_numbers(b)
         nt, nn = split_numbers(n)
-        if bt != nt or len(bn) != len(nn):
-            failures.append(f"line {k}: text differs\n    baseline: {b}\n    new:      {n}")
-            continue
+        if bt != nt:
+            if not realigned(bt, bn, nt, nn):
+                failures.append(f"line {k}: text differs\n    baseline: {b}\n    new:      {n}")
+                continue
+            reviews.append(f"line {k}: realigned")
         columns = residual_columns(report, k, b)
+        bounds = unstable_bounds(report, k, b)
         for j, (x, y) in enumerate(zip(bn, nn)):
             if x == y:
                 continue
@@ -227,10 +306,12 @@ def compare(base_text, new_text, mask_degen=False, report=None):
                 reviews.append(f"line {k}: {x} -> {y}")
             elif j in columns and max(abs(fx), abs(fy)) < RESIDUAL_BOUND:
                 residuals.append(f"line {k}: {x} -> {y}")
+            elif j in bounds and abs(fx - fy) <= bounds[j][0]:
+                unstable.append(f"line {k}: {x} -> {y} ({bounds[j][1]})")
             else:
                 label = " [roundoff]" if max(abs(fx), abs(fy)) < ROUNDOFF else ""
                 failures.append(f"line {k}: {x} -> {y}{label}\n    baseline: {b}\n    new:      {n}")
-    return failures, reviews, masked, residuals
+    return failures, reviews, masked, residuals, unstable
 
 
 def baseline_names():
@@ -243,12 +324,13 @@ def check_report(name, verbose=False):
     if not new_path.exists():
         skip(f"{new_path.relative_to(ROOT)} does not exist yet")
     mask_degen = name == "appf_xiang" and os.environ.get("PCSR_MASK_F16") == "1"
-    failures, reviews, masked, residuals = compare(
+    failures, reviews, masked, residuals, unstable = compare(
         (BASELINE / f"{name}.txt").read_text(encoding="utf-8"),
         new_path.read_text(encoding="utf-8"), mask_degen, report=name)
     if verbose or failures:
         for title, items in (("masked", masked), ("for review", reviews),
-                             ("roundoff residuals changed", residuals), ("FAILED", failures)):
+                             ("roundoff residuals changed", residuals),
+                             ("unstable values changed (I19)", unstable), ("FAILED", failures)):
             if items:
                 print(f"{name}: {len(items)} {title}")
                 for item in items:
@@ -277,15 +359,15 @@ def _text(name):
 
 def test_rule_every_baseline_file_matches_itself():
     for name in baseline_names():
-        failures, reviews, _, residuals = compare(_text(name), _text(name), report=name)
-        assert not failures and not reviews and not residuals, name
+        failures, reviews, _, residuals, unstable = compare(_text(name), _text(name), report=name)
+        assert not failures and not reviews and not residuals and not unstable, name
 
 
 def test_rule_wall_clock_is_masked_and_step_counts_are_not():
     line = "    cost: 574120 Euler steps, 26.75 s (47 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 81.51 s"
     assert line in _text("tc4b_strong_lambda").splitlines()
     timed = line.replace("26.75 s", "1.02 s").replace("47 us/step", "2 us/step").replace("81.51 s", "3.1 s")
-    failures, _, masked, _ = compare(line, timed)
+    failures, _, masked, _, _ = compare(line, timed)
     assert not failures and len(masked) == 1
     failures = compare(line, line.replace("574120", "574121"))[0]
     assert len(failures) == 1
@@ -304,7 +386,7 @@ def test_rule_wall_clock_mask_only_in_cost_lines():
 
 
 def test_rule_tenth_digit():
-    assert compare("x = 1.234567890123", "x = 1.234567890124") == ([], ["line 1: 1.234567890123 -> 1.234567890124"], [], [])
+    assert compare("x = 1.234567890123", "x = 1.234567890124") == ([], ["line 1: 1.234567890123 -> 1.234567890124"], [], [], [])
     assert compare("x = 1.234567890123", "x = 1.234567891123")[0]
     assert compare("x = 0.645", "x = 0.646")[0]
     assert compare("x = -0.0000", "x = 0.0000")[1] == ["line 1: -0.0000 -> 0.0000"]
@@ -330,7 +412,7 @@ def test_rule_f16_mask_is_opt_in():
         "F.16 TWO ELICITATIONS OF ONE PRIOR\n"
         "  NOT RUN: the files could not be read (URLError). The block needs a connection;\n")
     assert compare(base, offline)[0]
-    failures, _, masked, _ = compare(base, offline, mask_degen=True)
+    failures, _, masked, _, _ = compare(base, offline, mask_degen=True)
     assert not failures and masked
 
 
@@ -348,9 +430,10 @@ def test_residual_sites_match_their_lines():
 
 def test_residual_sites_cover_the_classified_count():
     # 80 printed residuals in e-notation (refactoring.md R5), plus the exact zeros printed in the
-    # same columns: 6 in Appendix F's table (12 cells, 4 nonzero) and 5 of tc4b's "room to rise".
+    # same columns: 6 in Appendix F's table (12 cells, 4 nonzero) and 5 of tc4b's "room to rise";
+    # plus Appendix F's partition defect, an exact zero added under I19.
     cells = sum(len(columns) * len(lines) for _, _, columns, lines in RESIDUALS)
-    assert cells == 80 + 8 + 5, cells
+    assert cells == 80 + 8 + 5 + 1, cells
 
 
 def test_rule_residual_passes_below_the_bound_and_fails_above():
@@ -361,7 +444,7 @@ def test_rule_residual_passes_below_the_bound_and_fails_above():
     def changed(new_line):
         return base.replace(line, new_line)
 
-    failures, _, _, residuals = compare(base, changed(line.replace("1.8e-15", "2.7e-15")),
+    failures, _, _, residuals, _ = compare(base, changed(line.replace("1.8e-15", "2.7e-15")),
                                         report="tc4b_strong_lambda")
     assert not failures and residuals == ["line 114: 1.8e-15 -> 2.7e-15"]
     assert len(compare(base, changed(line.replace("1.8e-15", "2.7e-09")), report="tc4b_strong_lambda")[0]) == 1
@@ -380,6 +463,57 @@ def test_rule_tiny_model_quantities_are_not_residuals():
     room = base[74 - 1]                       # "no": room to fall is a leak, not a residual
     assert "4.38e-223" in room
     assert compare(room, room.replace("4.38e-223", "4.39e-223"), report="tc4b_strong_lambda")[0]
+
+
+# ---- realigned columns and unstable values (decision I19) ---------------------------------------
+
+def test_rule_realigned_column_passes_and_other_spacing_fails():
+    base = _text("tc4b_strong_lambda")
+    line = base.split("\n")[76 - 1]
+    assert line.endswith("      1.00e+00      0.00e+00")
+    wider = line[:-len("      0.00e+00")] + "     -2.22e-16"     # right edge kept
+
+    def run(new_line, report="tc4b_strong_lambda"):
+        lines = base.split("\n")
+        lines[76 - 1] = new_line                     # line 88 has the same text; only 76 changes
+        return compare(base, "\n".join(lines), report=report)
+
+    failures, reviews, _, residuals, _ = run(wider)
+    assert not failures and "line 76: realigned" in reviews and residuals == ["line 76: 0.00e+00 -> -2.22e-16"]
+    # padding that moves a right edge, the numbers unchanged: a failure
+    failures = run(line.replace("      0.00e+00", "       0.00e+00"))[0]
+    assert len(failures) == 1 and "text differs" in failures[0]
+    # a changed word, the padding realigned: a failure
+    failures = run(wider.replace("all", "any"))[0]
+    assert len(failures) == 1 and "text differs" in failures[0]
+    # realignment passes the spacing only; the number itself is compared as before
+    failures = compare("x  1.5", "x 11.5")[0]
+    assert len(failures) == 1 and "1.5 -> 11.5" in failures[0]
+
+
+def test_unstable_sites_match_their_lines():
+    for report, pattern, columns, lines, bound, cause in UNSTABLE:
+        text = _text(report).split("\n")
+        for k in lines:
+            assert site_matches(pattern, masked(text[k - 1])), (report, k, pattern[:50])
+            assert max(columns) < len(split_numbers(text[k - 1])[1]), (report, k)
+        assert bound > 0 and cause
+
+
+def test_rule_unstable_passes_within_its_bound_only():
+    base = _text("tc4_evaluation")
+    line = base.split("\n")[26 - 1]
+    assert "138390" in line
+
+    def changed(old, new):
+        return base.replace(line, line.replace(old, new))
+
+    failures, _, _, _, unstable = compare(base, changed("138390", "138389"), report="tc4_evaluation")
+    assert not failures and len(unstable) == 1 and unstable[0].startswith("line 26: 138390 -> 138389")
+    assert compare(base, changed("138390", "138393"), report="tc4_evaluation")[0]        # beyond 2
+    assert compare(base, changed("0.5684", "0.5685"), report="tc4_evaluation")[0]        # not listed
+    assert compare(base, changed("138390", "138389"))[0]                                 # no report
+    assert compare(line, line.replace("138390", "138389"), report="tc4_evaluation")[0]   # other line
 
 
 def main():

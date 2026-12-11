@@ -16,8 +16,8 @@ PART A. BASIS PARITY AND UTTERANCE SEPARATION
   all three, whatever the profile. The implementation takes m = 2, one of
   each parity, verified below.
 
-    B column 1: parity odd   <1,b> = -1.39e-17  b(-Z) = -0.5000  b(0) = +0.0000  b(+Z) = +0.5000
-    B column 2: parity even  <1,b> = -3.61e-16  b(-Z) = +0.6451  b(0) = -0.3227  b(+Z) = +0.6451
+    B column 1: parity odd   <1,b> = -3.47e-17  b(-Z) = -0.5000  b(0) = +0.0000  b(+Z) = +0.5000
+    B column 2: parity even  <1,b> = -9.09e-16  b(-Z) = +0.6451  b(0) = -0.3227  b(+Z) = +0.6451
     projections distinct across all three utterances: True
       no     kappa = (9.119088137, -5.767831324)
       some   kappa = (-9.119088137, 5.767831324)
@@ -37,7 +37,7 @@ PART B. THE TERMINATING PRIOR mu_u   (theta_u fixed at 1)
   [1.0, 2.0]         0.2580       0.5459       0.7699    0.2342    +0.2239   +0.2879
   [2.0, 1.0]         0.2830       0.5523       0.7729    0.2320    +0.2206   +0.2693
 
-  phi_S contrasts across all settings: max deviation = 3.55e-15
+  phi_S contrasts across all settings: max deviation = 1.78e-15
   (machine epsilon: mu_u translates the common baseline and moves no
   contrast, AT FIXED theta_u.)
 
@@ -61,7 +61,7 @@ PART B. THE TERMINATING PRIOR mu_u   (theta_u fixed at 1)
   [2.0, 1.0]      -35.993       0.2706       0.5682       0.7257    +0.1575     +0.0008    -0.4565
 
   phi_S contrasts across the learned settings: max deviation = 3.19e-02
-  (against 3.6e-15 at fixed theta_u: re-learning theta_u* per
+  (against 1.8e-15 at fixed theta_u: re-learning theta_u* per
   setting is the path by which mu_u moves the contrasts.)
   along the ray mu_u = v [1, 1], each at its own theta_u*: v = 0.2, theta_u* = -143.2577, max |phi_S*(all) - phi_S*(some)| = 5.8608; v = 3, theta_u* = -8.8983, max |phi_S*(all) - phi_S*(some)| = 5.8152
   At the default's theta_u* = -28.4375, the coefficient of Eq. (33) is

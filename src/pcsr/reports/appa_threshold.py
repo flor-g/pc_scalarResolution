@@ -10,7 +10,7 @@ Run: python -m pcsr run appa
 # too.
 
 import math
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.priors import BASE_WORLD_PRIORS, beta_world_prior
 from pcsr.reports.tc4_evaluation import HALF_WIDTHS
@@ -19,16 +19,16 @@ from pcsr.reports.tc4b_strong_lambda import STRONG_LAMBDA, delta_like_row
 
 def utterance_level_report(net):
     """Text cell 3 Sec. 2 and Appendix A: the clamped fields, the A of Eq. (A2), and theta_L."""
-    fields = torch.stack([net.lexical_field(y) for y in UTTERANCES], dim=1)     # X, K x |Y|
+    fields = np.stack([net.lexical_field(y) for y in UTTERANCES], axis=1)     # X, K x |Y|
     gram = fields.T @ (net.weights[:, None] * fields)                            # X^T W X
-    eigenvalues = torch.linalg.eigvalsh(gram)
+    eigenvalues = np.linalg.eigvalsh(gram)
     # the A for which g_y returns each observed word form exactly: theta_L A W X = I
-    profile = torch.linalg.solve(gram, fields.T) / net.theta_L
-    identity_gap = float((net.theta_L * profile @ (net.weights[:, None] * fields)
-                          - torch.eye(len(UTTERANCES), dtype=net.dtype)).abs().max())
+    profile = np.linalg.solve(gram, fields.T) / net.theta_L
+    identity_gap = float(np.abs(net.theta_L * profile @ (net.weights[:, None] * fields)
+                          - np.eye(len(UTTERANCES), dtype=net.dtype)).max())
     print("TEXT CELL 3 SEC. 2: THE CLAMPED FIELDS, AND THE A OF Eq. (A2)")
     print(f"  Gram matrix X^T W X of the fields Lambda chi_y: rank "
-          f"{int(torch.linalg.matrix_rank(gram))}, condition number "
+          f"{int(np.linalg.matrix_rank(gram))}, condition number "
           f"{float(eigenvalues.max() / eigenvalues.min()):.1f}")
     print(f"  A = (X^T W X)^-1 X^T / theta_L gives theta_L A W X = I to {identity_gap:.1e}")
     print()
@@ -36,7 +36,7 @@ def utterance_level_report(net):
     half_width = float(net.zeta[-1])
     print("APPENDIX A: theta_L AND ITS DENOTATION n (Eq. A5)")
     print(f"  n = {net.num_atoms:g}: theta_L = log(2n - 1) = {net.theta_L:.4f}, "
-          f"sigma(-theta_L) = {float(torch.sigmoid(torch.tensor(-net.theta_L))):.4f}")
+          f"sigma(-theta_L) = {float(logistic(-net.theta_L)):.4f}")
     print(f"  grid half-width Z = {half_width:g}: theta_L < Z requires n < (e^Z + 1)/2 = "
           f"{(math.exp(half_width) + 1.0) / 2.0:.2f}")
     for atoms in (202, 203):
@@ -91,7 +91,7 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
     """
     if priors is None:
         priors = BASE_WORLD_PRIORS
-    upper = lambda p: (p.zeta > p.theta_L).to(p.dtype)
+    upper = lambda p: (p.zeta > p.theta_L).astype(p.dtype)
     met = lambda flag: "met" if flag else "no"
 
     def readings(p):
@@ -100,11 +100,10 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
         settled = p.closed_form_fixed_point("some")[0]
         mass = lambda q: float((w * q * up).sum())
         position = mass(p.read_out(settled))
-        peak = int(torch.argmax(settled))
-        coupling = float(p.dot(p.mu_u, torch.stack(
-            [p.project(p.base_log_prior - p.lexical_field(y)) for y in UTTERANCES]).sum(dim=0)))
+        peak = int(np.argmax(settled))
+        coupling = float(p.dot(p.mu_u, np.stack([p.project(p.base_log_prior - p.lexical_field(y)) for y in UTTERANCES]).sum(axis=0)))
         return (coupling, float(p.theta_u), position - mass(literal), position,
-                peak - int(torch.argmax(p.base_log_prior)), float(p.zeta[peak]))
+                peak - int(np.argmax(p.base_log_prior)), float(p.zeta[peak]))
 
     print("APPENDIX A: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. A5; decision O10)")
     print("  n is STIPULATED at 10 in every other cell (O1). theta_L = log(2n - 1) throughout,")
@@ -116,7 +115,7 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
     default = net.respawn(num_atoms=10, lexical_strength=8.0)
     named = net.respawn(num_atoms=10, lexical_strength=8.0, base_prior=priors["gaussian"])
     print(f"  \"gaussian\" below is the constructor's default ell_0, agreeing to "
-          f"{float((default.base_log_prior - named.base_log_prior).abs().max()):.1e} in log density.")
+          f"{float(np.abs(default.base_log_prior - named.base_log_prior).max()):.1e} in log density.")
     for strength in strengths:
         for name, prior in priors.items():
             print()
@@ -141,10 +140,10 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
         probe = net.respawn(num_atoms=atoms)
         fields = [probe.lexical_field(y) / probe.lexical_strength for y in UTTERANCES]
         kappa = [probe.project(f) for f in fields]
-        separation = min(float((kappa[i] - kappa[j]).norm())
+        separation = min(float(np.linalg.norm(kappa[i] - kappa[j]))
                          for i in range(len(kappa)) for j in range(i + 1, len(kappa)))
-        stacked = torch.stack(fields, dim=1)
-        rank = int(torch.linalg.matrix_rank(stacked))
+        stacked = np.stack(fields, axis=1)
+        rank = int(np.linalg.matrix_rank(stacked))
         if separation > best[0]:
             best = (separation, atoms)
         print(f"    {atoms:>5}{probe.theta_L:>9.4f}{separation:>22.5f}{rank:>25}")
@@ -188,13 +187,13 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
     roundoff = 1e-12
 
     def verdicts(probe):
-        upper = (probe.zeta >= probe.theta_L).to(probe.dtype)
+        upper = (probe.zeta >= probe.theta_L).astype(probe.dtype)
         mass = lambda field: float((probe.weights * probe.read_out(field) * upper).sum())
         literal = mass(probe.literal_fixed_point("some"))
         phi_S = probe.closed_form_fixed_point("some")[0]
         settled = mass(phi_S)
-        node = int(torch.argmax(phi_S))
-        prior_node = int(torch.argmax(probe.base_log_prior))
+        node = int(np.argmax(phi_S))
+        prior_node = int(np.argmax(probe.base_log_prior))
         shift = settled - literal
         return dict(
             literal=literal, settled=settled, shift=shift,
@@ -211,7 +210,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
     print(f"  Nodes are scaled with Z to hold the spacing at {spacing}, which separates truncation")
     print("  from resolution. 'mode s' is the mode of phi_S* in s, which is the mode position")
     print("  criterion's own left-hand side; the cell of \"all\" starts at "
-          f"s = {float(logistic(torch.tensor(net.theta_L))):.4f}.")
+          f"s = {float(logistic(net.theta_L)):.4f}.")
     say = lambda flag: "met" if flag else "no"
     for strength in (8.0, 512.0):
         for prior_name in ("gaussian", "flat"):
@@ -253,7 +252,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
                                     num_nodes=nodes_for(half_width),
                                     lexical_strength=strength, base_prior=prior)
                 row = verdicts(probe)
-                prior_node = int(torch.argmax(probe.base_log_prior))
+                prior_node = int(np.argmax(probe.base_log_prior))
                 counts["qs"] += row["q_shift"]; counts["qp"] += row["q_position"]
                 counts["qb"] += row["q_shift"] and row["q_position"]
                 counts["ms"] += row["mode_shift"]; counts["mp"] += row["mode_position"]
@@ -315,7 +314,7 @@ def peak_locality_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING,
         phi_S = probe.closed_form_fixed_point("some")[0]
         ell_0 = probe.base_log_prior
         peaks, prior_peaks = local_maxima(phi_S), local_maxima(ell_0)
-        node, prior_node = int(torch.argmax(phi_S)), int(torch.argmax(ell_0))
+        node, prior_node = int(np.argmax(phi_S)), int(np.argmax(ell_0))
         row = dict(peaks=peaks, one=len(peaks) == 1, prior_one=len(prior_peaks) == 1,
                    node=node, position_rule=None, shift_rule=None)
         if row["one"]:
@@ -372,7 +371,7 @@ def peak_locality_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING,
           f"{sum(bool(r['shift_rule']) for r in total):>9}")
     print()
 
-    cut = float(logistic(torch.tensor(-net.theta_L)))
+    cut = float(logistic(-net.theta_L))
     print(f"  A CONTROL: PRIORS THE EVALUATION DOES NOT USE, with their mode inside the region \"some\"")
     print(f"  excludes, s < 1/2n = {cut:.4f}: Beta(1, beta), whose mode in zeta is at s = 1/(1 + beta).")
     print(f"    {'p_0':<14}{'Lambda':>8}{'ell_0 mode s':>14}{'local maxima of phi_S* in s':>40}{'argmax s':>10}")
@@ -415,16 +414,16 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
               **delta_like_row()}
 
     def verdicts(probe):
-        upper = (probe.zeta >= probe.theta_L).to(probe.dtype)
+        upper = (probe.zeta >= probe.theta_L).astype(probe.dtype)
         mass = lambda field: float((probe.weights * probe.read_out(field) * upper).sum())
         literal = mass(probe.literal_fixed_point("some"))
         phi_S = probe.closed_form_fixed_point("some")[0]
         settled = mass(phi_S)
-        node = int(torch.argmax(phi_S))
+        node = int(np.argmax(phi_S))
         shift = settled - literal
         row = dict(settled=settled,
                    mas=abs(shift) >= roundoff and shift < 0.0, map=settled < 0.5,
-                   mos=node < int(torch.argmax(probe.base_log_prior)),
+                   mos=node < int(np.argmax(probe.base_log_prior)),
                    mop=float(probe.zeta[node]) < probe.theta_L)
         row["mab"], row["mob"] = row["mas"] and row["map"], row["mos"] and row["mop"]
         return row
@@ -554,23 +553,23 @@ def h1_domain_report(net, alphas=tuple(2.0 ** k for k in range(11)),
     def poly_basis(zeta, weights):
         # Gram-Schmidt of 1, zeta, zeta^2 under W, as code cell 1 builds B, kept as
         # coefficients on (1, zeta, zeta^2) so that it can be evaluated on another grid
-        raw = [torch.ones_like(zeta), zeta, zeta ** 2]
-        unit = torch.eye(3, dtype=zeta.dtype)
+        raw = [np.ones_like(zeta), zeta, zeta ** 2]
+        unit = np.eye(3, dtype=zeta.dtype)
         vectors, coefs = [], []
         for v, c in zip(raw, unit):
             for p, pc in zip(vectors, coefs):
-                a = torch.sum(weights * v * p)
+                a = np.sum(weights * v * p)
                 v, c = v - a * p, c - a * pc
-            norm = torch.sqrt(torch.sum(weights * v * v))
+            norm = np.sqrt(np.sum(weights * v * v))
             vectors.append(v / norm)
             coefs.append(c / norm)
         return coefs[1:]
 
     def evaluate(coefs, zeta):
-        return torch.stack([c[0] + c[1] * zeta + c[2] * zeta ** 2 for c in coefs], dim=1)
+        return np.stack([c[0] + c[1] * zeta + c[2] * zeta ** 2 for c in coefs], axis=1)
 
     def outside(probe, field):
-        return float(probe.zeta[int(torch.argmax(field))]) < probe.theta_L
+        return float(probe.zeta[int(np.argmax(field))]) < probe.theta_L
 
     def holds(probe):
         belief = probe.read_out(probe.closed_form_fixed_point("no")[0])
@@ -635,7 +634,7 @@ def h1_domain_report(net, alphas=tuple(2.0 ** k for k in range(11)),
                     held.closed_form_fixed_point("some")[0],
                     tempered + 0.5 * B @ (B.T @ (probe.weights * literal)),
                     tempered + 0.5 * frozen @ k6,
-                    tempered + 0.5 * frozen @ torch.linalg.solve(
+                    tempered + 0.5 * frozen @ np.linalg.solve(
                         gram, frozen.T @ (probe.weights * literal)),
                 )
                 c = counts[Z]
@@ -685,7 +684,7 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
                            grid_half_width=Z, num_nodes=int(round(2 * Z / spacing)) + 1)
 
     def outside(p, field):
-        return float(p.zeta[int(torch.argmax(field))]) < p.theta_L
+        return float(p.zeta[int(np.argmax(field))]) < p.theta_L
 
     def holds(p):
         leaks = []
@@ -747,9 +746,9 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
     for atoms in range(2, detail_top + 1):
         p = probe_at(atoms, strength, Z, priors["gaussian"])
         settled = p.closed_form_fixed_point("some")[0]
-        upper = (p.zeta > p.theta_L).to(p.dtype)
+        upper = (p.zeta > p.theta_L).astype(p.dtype)
         mass = float((p.weights * p.read_out(settled) * upper).sum())
-        print(f"    {atoms:>4}{p.theta_L:>9.4f}{to_s(float(p.zeta[int(torch.argmax(settled))])):>10.4f}"
+        print(f"    {atoms:>4}{p.theta_L:>9.4f}{to_s(float(p.zeta[int(np.argmax(settled))])):>10.4f}"
               f"{to_s(p.theta_L):>15.4f}{mass:>15.4f}{float(p.theta_u):>11.1f}")
     print()
 

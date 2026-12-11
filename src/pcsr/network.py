@@ -10,7 +10,7 @@
 # equation is gradient ASCENT (spec preamble item 4, Eq. 13).
 
 import math
-import torch
+import numpy as np
 from pcsr.grid import DTYPE, UTTERANCES, build_grid, exclusion_indicator
 from pcsr.priors import gaussian_world_prior
 
@@ -83,7 +83,6 @@ class LexicalPredictiveCodingNetwork:
         sigma_state=1.0,
         sigma_utility=1.0,
         exclusion_sharpness=None,
-        device=None,
     ):
         if prior_precision <= 0:
             raise ValueError("prior_precision must be positive")
@@ -103,13 +102,11 @@ class LexicalPredictiveCodingNetwork:
             )
 
         self.dtype = DTYPE
-        self.device = device
 
         self.zeta, self.weights = build_grid(
             num_nodes=num_nodes,
             half_width=grid_half_width,
             dtype=self.dtype,
-            device=device,
         )
         self.num_nodes = num_nodes
 
@@ -171,19 +168,19 @@ class LexicalPredictiveCodingNetwork:
             raise ValueError("basis_degree must be at least 1")
         self.basis_degree = int(basis_degree)
 
-        raw = [torch.ones_like(self.zeta)] + [
+        raw = [np.ones_like(self.zeta)] + [
             self.zeta ** d for d in range(1, self.basis_degree + 1)
         ]
         orthonormal = []
         for vector in raw:
             for previous in orthonormal:
                 vector = vector - self.inner(vector, previous) * previous
-            norm = torch.sqrt(self.inner(vector, vector))
+            norm = np.sqrt(self.inner(vector, vector))
             if float(norm) <= 1e-12:
                 raise ValueError("basis degenerated during orthonormalization")
             orthonormal.append(vector / norm)
         # discard the constant, keep the m read-out-relevant directions
-        self.basis = torch.stack(orthonormal[1:], dim=1)          # (K, m)
+        self.basis = np.stack(orthonormal[1:], axis=1)          # (K, m)
         self.num_basis = self.basis.shape[1]
 
         # mu_u: the weight on the terminating tonic node, one per basis direction.
@@ -199,12 +196,12 @@ class LexicalPredictiveCodingNetwork:
         # v_p != 0 is an unstated premise of his construction, whose worked example
         # takes v_p = 3. The value 1.0 is a stipulation; a terminating prior is a fixed
         # boundary condition and has no target to be derived from.
-        mu_u_tensor = torch.as_tensor(mu_u, dtype=self.dtype, device=device)
-        if mu_u_tensor.ndim == 0:
-            mu_u_tensor = mu_u_tensor.expand(self.num_basis).clone()
-        if mu_u_tensor.shape != (self.num_basis,):
+        mu_u_vector = np.array(mu_u, dtype=self.dtype)
+        if mu_u_vector.ndim == 0:
+            mu_u_vector = np.full(self.num_basis, mu_u_vector, dtype=self.dtype)
+        if mu_u_vector.shape != (self.num_basis,):
             raise ValueError(f"mu_u must be a scalar or have shape ({self.num_basis},)")
-        self.mu_u = mu_u_tensor
+        self.mu_u = mu_u_vector
 
         # Log of the base world prior, ell_0 (Sec. 3). `base_prior` is any callable
         # zeta -> log-density; when omitted, `gaussian_world_prior` at the given
@@ -231,8 +228,8 @@ class LexicalPredictiveCodingNetwork:
         if raw_log_prior.shape != self.zeta.shape:
             raise ValueError("base_prior must return one log-density per grid node")
         shift = raw_log_prior.max()
-        prior_grid_mass = torch.sum(self.weights * torch.exp(raw_log_prior - shift))
-        self.base_log_prior = raw_log_prior - shift - torch.log(prior_grid_mass)
+        prior_grid_mass = np.sum(self.weights * np.exp(raw_log_prior - shift))
+        self.base_log_prior = raw_log_prior - shift - np.log(prior_grid_mass)
 
         # retained so that probe networks can be respawned with the same configuration
         self._configuration = dict(
@@ -244,7 +241,7 @@ class LexicalPredictiveCodingNetwork:
             theta_L=theta_L,
             num_atoms=num_atoms,
             lexical_strength=lexical_strength,
-            mu_u=self.mu_u.clone(),
+            mu_u=self.mu_u.copy(),
             theta_u=theta_u,
             theta_u_initial=theta_u_initial,
             basis_degree=basis_degree,
@@ -252,7 +249,6 @@ class LexicalPredictiveCodingNetwork:
             sigma_state=sigma_state,
             sigma_utility=sigma_utility,
             exclusion_sharpness=exclusion_sharpness,
-            device=device,
         )
 
         # theta_u: learned (theta_u*, Eq. B2) unless a fixed control value is given.
@@ -275,11 +271,11 @@ class LexicalPredictiveCodingNetwork:
 
     def inner(self, f, h):
         """<f, h> under the fixed quadrature measure (Eq. 2)."""
-        return torch.sum(self.weights * f * h)
+        return np.sum(self.weights * f * h)
 
     def project(self, f):
         """B^T W f: contract a field onto the m basis directions (Eq. 3)."""
-        return torch.mv(self.basis.T, self.weights * f)
+        return self.basis.T @ (self.weights * f)
 
     def squared_norm(self, f):
         return self.inner(f, f)
@@ -287,7 +283,7 @@ class LexicalPredictiveCodingNetwork:
     @staticmethod
     def dot(a, b):
         """Ordinary inner product, for the utility vector (no quadrature measure)."""
-        return torch.sum(a * b)
+        return np.sum(a * b)
 
     # === clamped lexical field (Eqs. 5-6) ===
 
@@ -319,7 +315,7 @@ class LexicalPredictiveCodingNetwork:
         now purely its own contribution, with no tonic offset. `theta_u=None` uses the
         network's own theta_u, which is theta_u* unless it was fixed as a control."""
         theta = self.theta_u if theta_u is None else float(theta_u)
-        return theta * torch.mv(self.basis, phi_u)
+        return theta * (self.basis @ phi_u)
 
     def residuals(self, phi_S, phi_u, phi_L, theta_u=None):
         """r_L, r_S, r_u of Eq. (11). r_y == 0 by Eq. (8) and is omitted; Appendix A
@@ -353,8 +349,8 @@ class LexicalPredictiveCodingNetwork:
     def read_out(self, phi_S):
         """Normalized belief q(zeta_k), computed in log-space (Sec. 9.2 caveat 2)."""
         shifted = phi_S - phi_S.max()
-        unnormalized = torch.exp(shifted)
-        return unnormalized / torch.sum(self.weights * unnormalized)
+        unnormalized = np.exp(shifted)
+        return unnormalized / np.sum(self.weights * unnormalized)
 
     # === closed-form targets (Sec. 6) ===
 
@@ -386,11 +382,11 @@ class LexicalPredictiveCodingNetwork:
         coupling = self.project(self.base_log_prior - phi_L)
 
         matrix = (
-            torch.eye(self.num_basis, dtype=self.dtype, device=self.device)
+            np.eye(self.num_basis, dtype=self.dtype)
             + self.sigma_utility * theta ** 2 * gram / total_sigma
         )
         rhs = self.mu_u + self.sigma_utility * theta * coupling / total_sigma
-        phi_u_star = torch.linalg.solve(matrix, rhs)
+        phi_u_star = np.linalg.solve(matrix, rhs)
 
         phi_S_star = (
             self.sigma_lexical * self.predict_state(phi_u_star, theta_u=theta)
@@ -450,14 +446,14 @@ class LexicalPredictiveCodingNetwork:
         """
         utterances = UTTERANCES if utterances is None else list(utterances)
         gram = self.basis.T @ (self.weights[:, None] * self.basis)
-        identity = torch.eye(self.num_basis, dtype=self.dtype, device=self.device)
-        if float((gram - identity).abs().max()) > 1e-10:
+        identity = np.eye(self.num_basis, dtype=self.dtype)
+        if float(np.abs(gram - identity).max()) > 1e-10:
             raise NotImplementedError(
                 "the closed form of Eq. (B2) assumes B^T W B = I (the basis built here)"
             )
         couplings = [self.project(self.base_log_prior - self.lexical_field(y))
                      for y in utterances]
-        total = torch.stack(couplings).sum(dim=0)
+        total = np.stack(couplings).sum(axis=0)
         S = self.sigma_lexical + self.sigma_state
         a = self.sigma_utility * float(self.dot(self.mu_u, total))
         if a == 0.0:
@@ -494,7 +490,7 @@ class LexicalPredictiveCodingNetwork:
         theta = self.theta_u if theta_u is None else float(theta_u)
         return (
             -self.squared_norm(v) / self.sigma_lexical
-            - self.squared_norm(v - theta * torch.mv(self.basis, t)) / self.sigma_state
+            - self.squared_norm(v - theta * (self.basis @ t)) / self.sigma_state
             - self.dot(t, t) / self.sigma_utility
         )
 
@@ -526,10 +522,10 @@ class LexicalPredictiveCodingNetwork:
         theta = self.theta_u if theta_u is None else float(theta_u)
         a = 1.0 / self.sigma_lexical + 1.0 / self.sigma_state
         gram = self.basis.T @ (self.weights[:, None] * self.basis)
-        gammas = torch.linalg.eigvalsh(gram).clamp(min=0.0)       # roundoff below zero
+        gammas = np.clip(np.linalg.eigvalsh(gram), 0.0, None)       # roundoff below zero
         d = 1.0 / self.sigma_utility + theta ** 2 * gammas / self.sigma_state
         coupling = theta ** 2 * gammas / self.sigma_state ** 2
-        roots = 0.5 * ((a + d) + torch.sqrt((a - d) ** 2 + 4.0 * coupling))
+        roots = 0.5 * ((a + d) + np.sqrt((a - d) ** 2 + 4.0 * coupling))
         return float(roots.max())
     def fast_time_constant(self, theta_u=None, tau_state=1.00):
         """The D4 commitment: the largest tau_error that keeps every mode non-oscillatory.
@@ -549,7 +545,6 @@ class LexicalPredictiveCodingNetwork:
         """
         return tau_state / (4.0 * self.stiffest_state_rate(theta_u))
 
-    @torch.no_grad()
     def infer(
         self,
         utterance,
@@ -629,12 +624,12 @@ class LexicalPredictiveCodingNetwork:
 
         # initialization: the belief starts at the base world prior, the utility state at the
         # mean of its terminating prior, and every error unit silent.
-        phi_S = self.base_log_prior.clone()
-        phi_u = self.mu_u.clone()
+        phi_S = self.base_log_prior.copy()
+        phi_u = self.mu_u.copy()
 
-        eps_lexical = torch.zeros_like(phi_S)
-        eps_state = torch.zeros_like(phi_S)
-        eps_utility = torch.zeros_like(phi_u)
+        eps_lexical = np.zeros_like(phi_S)
+        eps_state = np.zeros_like(phi_S)
+        eps_utility = np.zeros_like(phi_u)
 
         history = []
         settled = 0
@@ -664,11 +659,11 @@ class LexicalPredictiveCodingNetwork:
             ) / tau_state
 
             max_derivative = max(
-                float(eps_lexical_dot.abs().max()),
-                float(eps_state_dot.abs().max()),
-                float(eps_utility_dot.abs().max()),
-                float(phi_s_dot.abs().max()),
-                float(phi_u_dot.abs().max()),
+                float(np.abs(eps_lexical_dot).max()),
+                float(np.abs(eps_state_dot).max()),
+                float(np.abs(eps_utility_dot).max()),
+                float(np.abs(phi_s_dot).max()),
+                float(np.abs(phi_u_dot).max()),
             )
 
             if record_history:
@@ -691,7 +686,7 @@ class LexicalPredictiveCodingNetwork:
             phi_S = phi_S + dt * phi_s_dot
             phi_u = phi_u + dt * phi_u_dot
 
-            if not (torch.isfinite(phi_S).all() and torch.isfinite(phi_u).all()):
+            if not (np.isfinite(phi_S).all() and np.isfinite(phi_u).all()):
                 raise FloatingPointError(
                     "non-finite activity: reduce dt or lower the lexical strength"
                 )
@@ -811,7 +806,7 @@ class LexicalPredictiveCodingNetwork:
                 "between theta_u updates for Eq. (20) to be ascent on F~"
             )
         # necessary part only; the full requirement is Appendix B's
-        if float(self.mu_u.abs().max()) == 0.0:
+        if float(np.abs(self.mu_u).max()) == 0.0:
             raise ValueError(
                 "mu_u = 0 leaves theta_u unidentifiable (Sec. 3). This test is the "
                 "necessary part only: Appendix B requires <mu_u, sum_y c_y> != 0, "

@@ -14,10 +14,10 @@ BASE WORLD PRIOR SWEEP
   (the mass shift criterion for "some" is a NEGATIVE shift)
 
   p_0                    no        some         all    max leak  P(all|some)    max |phi_S - phi_S*|
-  gaussian          -0.0000     +0.0071     +0.0000    1.7e-177       0.0088     closed form (stiff)
+  gaussian          -0.0000     +0.0071     -0.0000    1.7e-177       0.0088     closed form (stiff)
   flat              -0.0000     -0.0146     -0.0000    6.2e-177       0.0357     closed form (stiff)
   skewed low        -0.0000     +0.0089     -0.0000    7.1e-175       0.0091     closed form (stiff)
-  skewed high       -0.0000     -0.0955     -0.0000    1.8e-179       0.0413     closed form (stiff)
+  skewed high       -0.0000     -0.0955     +0.0000    1.8e-179       0.0413     closed form (stiff)
   delta (all)       +0.0000     -0.5217     +0.0000     1.1e-74       0.4351     closed form (stiff)
   (the last column compares the integrated fixed point with Eqs. (15)-(16);
    rows marked closed form have lambda_max(H) above 3e+03,
@@ -73,19 +73,19 @@ BASE WORLD PRIOR SWEEP
     p_0          utterance   P(all) base  P(all) full     shift  room to fall  room to rise
     gaussian     no             0.000000     0.000000   -0.0000     4.38e-223      1.00e+00
                  some           0.001634     0.008765   +0.0071      1.63e-03      9.98e-01
-                 all            1.000000     1.000000   +0.0000      1.00e+00      0.00e+00
+                 all            1.000000     1.000000   -0.0000      1.00e+00     -2.22e-16
     flat         no             0.000000     0.000000   -0.0000     4.38e-223      1.00e+00
                  some           0.050362     0.035715   -0.0146      5.04e-02      9.50e-01
-                 all            1.000000     1.000000   -0.0000      1.00e+00     -2.22e-16
+                 all            1.000000     1.000000   -0.0000      1.00e+00     -4.44e-16
     skewed low   no             0.000000     0.000000   -0.0000     4.06e-226      1.00e+00
                  some           0.000147     0.009092   +0.0089      1.47e-04      1.00e+00
                  all            1.000000     1.000000   -0.0000      1.00e+00      0.00e+00
     skewed high  no             0.000000     0.000000   -0.0000     4.72e-220      1.00e+00
                  some           0.136757     0.041301   -0.0955      1.37e-01      8.63e-01
-                 all            1.000000     1.000000   -0.0000      1.00e+00      0.00e+00
+                 all            1.000000     1.000000   +0.0000      1.00e+00      4.44e-16
     delta (all)  no             0.000000     0.000000   +0.0000     2.65e-139      1.00e+00
                  some           0.956837     0.435141   -0.5217      9.57e-01      4.32e-02
-                 all            1.000000     1.000000   +0.0000      1.00e+00      0.00e+00
+                 all            1.000000     1.000000   +0.0000      1.00e+00      2.22e-16
 
   THE DELTA-LIKE ROW. This is the case the criterion is under the most
   pressure in: the base world prior already puts 95.7% of its mass in the all-region,
@@ -97,13 +97,13 @@ BASE WORLD PRIOR SWEEP
     utterance   P(all) base  P(all) full     shift  room to fall  room to rise
     no             0.000000     0.000000   +0.0000     2.65e-139      1.00e+00
     some           0.956837     0.435141   -0.5217      9.57e-01      4.32e-02
-    all            1.000000     1.000000   +0.0000      1.00e+00      0.00e+00
+    all            1.000000     1.000000   +0.0000      1.00e+00      2.22e-16
 
   READ THE HEADROOM BEFORE THE SHIFTS. "no" has essentially no
   all-region mass to lose and "all" essentially none to gain, so their
   zeros are saturation, not restraint; only "some" is free to move in
   both directions, and it is the one that moves. What is NOT saturation
-  is that "all" keeps its all-region mass (it moves by +2.2e-16)
+  is that "all" keeps its all-region mass (it moves by +1.1e-16)
   while "some" sheds 54.5% of its own: both had room to fall, and only
   one fell. That difference is the even-parity (width) coordinate of their
   lexical projections, which is the one place the two entries differ.
@@ -178,8 +178,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 54.4290: lambda_max(H) = 2964.5, tau_error <= 8.43e-05
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.0145 (< 0: True), P(all-region | "some") = 0.0359 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 2e-08
-    cost: 574120 Euler steps, 24.23 s (42 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 75.34 s
-    cost: the same inference at theta_u* = 1521.5 would be 4.48e+08 steps, about 5.3 h, at a separation of 9.3e+06
+    cost: 574120 Euler steps, 9.15 s (16 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 28.06 s
+    cost: the same inference at theta_u* = 1521.5 would be 4.48e+08 steps, about 2.0 h, at a separation of 9.3e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -197,8 +197,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 52.0653: lambda_max(H) = 2712.8, tau_error <= 9.22e-05
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.0953 (< 0: True), P(all-region | "some") = 0.0415 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 1e-08
-    cost: 527295 Euler steps, 22.09 s (42 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 68.14 s
-    cost: the same inference at theta_u* = 1499.4 would be 4.37e+08 steps, about 5.1 h, at a separation of 9.0e+06
+    cost: 527295 Euler steps, 8.77 s (17 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 26.19 s
+    cost: the same inference at theta_u* = 1499.4 would be 4.37e+08 steps, about 2.0 h, at a separation of 9.0e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -216,8 +216,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 34.6953: lambda_max(H) = 1205.8, tau_error <= 2.07e-04
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.5208 (< 0: True), P(all-region | "some") = 0.4361 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 7e-09
-    cost: 242163 Euler steps, 10.22 s (42 us/step) on the machine that ran this, the 7 update(s) of Eq. (20) a further 131.48 s
-    cost: the same inference at theta_u* = 1407.8 would be 3.98e+08 steps, about 4.7 h, at a separation of 7.9e+06
+    cost: 242163 Euler steps, 3.97 s (16 us/step) on the machine that ran this, the 7 update(s) of Eq. (20) a further 51.02 s
+    cost: the same inference at theta_u* = 1407.8 would be 3.98e+08 steps, about 1.8 h, at a separation of 7.9e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 

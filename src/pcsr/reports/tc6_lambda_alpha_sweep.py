@@ -29,7 +29,6 @@ Run: python -m pcsr run tc6
 
 import math
 import numpy as np
-import torch
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.priors import beta_world_prior
 from pcsr.reports.tc4_evaluation import (
@@ -97,7 +96,7 @@ def lambda_alpha_sweep(
             probe = net.respawn(base_prior=prior, lexical_strength=strength)  # own theta_u*
             grids["theta_u"][i, j] = probe.theta_u
             grids["stiffness"][i, j] = probe.stiffest_state_rate()
-            upper = (probe.zeta >= probe.theta_L).to(probe.dtype)
+            upper = (probe.zeta >= probe.theta_L).astype(probe.dtype)
             means = []
             for utterance in UTTERANCES:
                 excluded = exclusion_indicator(
@@ -110,7 +109,7 @@ def lambda_alpha_sweep(
                 base = probe.read_out(literal)
                 if utterance == "some":
                     settled_fields = (phi_S, probe.base_log_prior, literal)
-                    nodes = [int(torch.argmax(field)) for field in settled_fields]
+                    nodes = [int(np.argmax(field)) for field in settled_fields]
                     grids["mode_model"][i, j], grids["mode_prior"][i, j], grids["mode_literal"][i, j] = nodes
                     grids["mode_s_model"][i, j] = float(logistic(probe.zeta[nodes[0]]))
                     grids["mode_s_prior"][i, j] = float(logistic(probe.zeta[nodes[1]]))
@@ -119,7 +118,7 @@ def lambda_alpha_sweep(
                     # a criterion its own baseline meets is reported separately below
                     grids["prior_mode_outside"][i, j] = float(
                         float(probe.zeta[nodes[1]]) < probe.theta_L)
-                    grids["mode_gap"][i, j] = min(float(torch.topk(field, 2).values.diff().abs())
+                    grids["mode_gap"][i, j] = min(float(np.abs(np.diff(np.sort(field)[::-1][:2]))[0])
                                                   for field in settled_fields)
                 tempered = probe.read_out(
                     probe.closed_form_fixed_point(utterance, theta_u=0.0)[0])
@@ -170,7 +169,7 @@ def lambda_alpha_sweep(
         utterance = UTTERANCES[int(rng.integers(len(UTTERANCES)))]
         settled = probe.infer(utterance, record_history=False)
         target = probe.closed_form_fixed_point(utterance)[0]
-        worst = max(worst, float((settled["phi_S"] - target).abs().max()))
+        worst = max(worst, float(np.abs(settled["phi_S"] - target).max()))
         checked.append((alphas[i], lambdas[j], utterance, settled["converged"]))
     grids["verification"] = {"worst_error": worst, "checked": checked,
                              "feasible": len(feasible)}
@@ -560,12 +559,12 @@ def mu_u_sensitivity(net, cells=((1.0, 8.0), (16.0, 128.0)), *, verbose=True):
         for mu in MU_SENSITIVITY:
             overrides = dict(base_prior=beta_world_prior(alpha, 1.0),
                              lexical_strength=strength,
-                             mu_u=torch.tensor(mu, dtype=net.dtype))
+                             mu_u=np.array(mu, dtype=net.dtype))
             for key, theta in (("fixed", 1.0), ("learned", None)):
                 probe = net.respawn(**overrides, **({"theta_u": theta} if theta else {}))
                 belief = probe.read_out(probe.closed_form_fixed_point("some")[0])
                 literal = probe.read_out(probe.literal_fixed_point("some"))
-                upper = (probe.zeta >= probe.theta_L).to(probe.dtype)
+                upper = (probe.zeta >= probe.theta_L).astype(probe.dtype)
                 proportion = logistic(probe.zeta)
                 entry[key].append({
                     "mu_u": mu,
@@ -642,7 +641,7 @@ def override_threshold(net, *, alpha=1024.0, boundaries=(1.0, 2.0, 3.0), verbose
                 theta_L=boundary,
             )
             if mu is not None:
-                overrides["mu_u"] = torch.tensor(mu, dtype=net.dtype)
+                overrides["mu_u"] = np.array(mu, dtype=net.dtype)
             if theta is not None:
                 overrides["theta_u"] = theta        # a fixed-theta_u control
             probe = net.respawn(**overrides)
@@ -661,7 +660,7 @@ def override_threshold(net, *, alpha=1024.0, boundaries=(1.0, 2.0, 3.0), verbose
 
     rows = []
     for boundary in boundaries:
-        predicted = -math.log(float(torch.sigmoid(torch.tensor(-boundary))))
+        predicted = -math.log(float(logistic(-boundary)))
         slope_learned = critical(boundary, None) / alpha
         at_threshold = net.respawn(base_prior=beta_world_prior(alpha, 1.0),
                                    lexical_strength=slope_learned * alpha,
@@ -756,12 +755,12 @@ def grid_caveat_report(net, alphas=(64.0, 300.0, 1024.0, 4096.0)):
     print(f"    {'alpha':>8}{'top-node mass':>16}{'top-two mass':>15}{'E[s] under ell_0':>19}")
     for alpha in alphas:
         probe = net.respawn(base_prior=beta_world_prior(alpha, 1.0))
-        density = torch.exp(probe.base_log_prior)
+        density = np.exp(probe.base_log_prior)
         mass = probe.weights * density
         total = float(mass.sum())
         top = float(mass[-1]) / total
         top_two = float(mass[-2:].sum()) / total
-        mean_s = float((mass * torch.sigmoid(probe.zeta)).sum()) / total
+        mean_s = float((mass * logistic(probe.zeta)).sum()) / total
         print(f"    {alpha:>8.0f}{top:>16.4f}{top_two:>15.4f}{mean_s:>19.4f}")
     print("  The mass is a fraction of the base world prior's own total on this grid, so it is what the")
     print("  implementation actually holds, not what Beta(alpha, 1) holds on [0, 1].")

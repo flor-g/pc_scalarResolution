@@ -38,8 +38,8 @@ Run: python -m pcsr run appf
 import csv
 import math
 import os
-import torch
-from pcsr.grid import UTTERANCES, exclusion_indicator
+import numpy as np
+from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.reports.tc4_evaluation import HALF_WIDTHS
 from pcsr.reports.appa_threshold import NODE_SPACING
 
@@ -94,11 +94,11 @@ def elicited_prior(cells, masks, widths, description="elicited (Xiang et al. 202
     """A five-cell probability vector as a log-density in zeta: constant in s on each
     cell, times the Jacobian ds/dzeta = s(1 - s) of Eq. (1)."""
     def log_density(zeta):
-        s = torch.sigmoid(zeta)
-        density = torch.zeros_like(zeta)
+        s = logistic(zeta)
+        density = np.zeros_like(zeta)
         for i, mask in enumerate(masks):
             density[mask] = cells[i] / widths[i]
-        return torch.log(density) + torch.log(s) + torch.log1p(-s)
+        return np.log(density) + np.log(s) + np.log1p(-s)
     log_density.description = description
     return log_density
 
@@ -109,11 +109,11 @@ def field_fixed_point(net, phi_L, theta_u):
     total_sigma = net.sigma_lexical + net.sigma_state
     gram = net.basis.T @ (net.weights[:, None] * net.basis)
     coupling = net.project(net.base_log_prior - phi_L)
-    matrix = (torch.eye(net.num_basis, dtype=net.dtype)
+    matrix = (np.eye(net.num_basis, dtype=net.dtype)
               + net.sigma_utility * theta_u ** 2 * gram / total_sigma)
-    phi_u = torch.linalg.solve(matrix, net.mu_u + net.sigma_utility * theta_u * coupling
+    phi_u = np.linalg.solve(matrix, net.mu_u + net.sigma_utility * theta_u * coupling
                                / total_sigma)
-    phi_S = (net.sigma_lexical * theta_u * torch.mv(net.basis, phi_u)
+    phi_S = (net.sigma_lexical * theta_u * (net.basis @ phi_u)
              + net.sigma_state * (net.base_log_prior - phi_L)) / total_sigma
     return phi_S
 
@@ -122,7 +122,7 @@ def field_stationary_maximizer(net, fields):
     """Eq. (B2)'s maximizing root for an arbitrary ensemble of clamped fields.
     Checked against `theta_u_stationary_points` in block 1."""
     couplings = [net.project(net.base_log_prior - f) for f in fields]
-    total = torch.stack(couplings).sum(dim=0)
+    total = np.stack(couplings).sum(axis=0)
     total_sigma = net.sigma_lexical + net.sigma_state
     a = net.sigma_utility * float(net.dot(net.mu_u, total))
     b = (len(fields) * total_sigma * float(net.dot(net.mu_u, net.mu_u))
@@ -299,7 +299,7 @@ def amplification_limit(net, phi_L):
     The limit is the SAME from either sign of theta_u (Appendix B), so where the settled field
     has reached it, theta_u*'s sign cannot reach the read-out."""
     f = net.base_log_prior - phi_L
-    return 0.5 * (f + torch.mv(net.basis, net.project(f)))
+    return 0.5 * (f + (net.basis @ net.project(f)))
 
 
 def kept_share(cls, n, masks):
@@ -324,7 +324,7 @@ def antonym_report():
         net = appendix_f_network(n)
         chi_all = exclusion_indicator("all", net.zeta, net.theta_L)
         chi_some = exclusion_indicator("some", net.zeta, net.theta_L)
-        worst = max(worst, float((chi_some - (1.0 - chi_all.flip(0))).abs().max()))
+        worst = max(worst, float(np.abs(chi_some - (1.0 - np.flip(chi_all, 0))).max()))
     print("  (a) The architecture. chi_some is the reflection s -> 1 - s of ker chi_all, node for")
     print(f"      node, at every n of the ladder: largest difference {worst:.1e}. In one physical")
     print("      orientation the minimum entry's truth region is the maximum entry's excluded region:")
@@ -827,11 +827,11 @@ def appendix_f_report():
         y = ENTRY_OF_CLASS[cls]
         print(f"  {cls:<13} -> the model's \"{y}\" (Eq. A1); its complement ker chi completes the ensemble")
     _probe = appendix_f_network(4).respawn(lexical_strength=8.0)
-    _gap_fp = max(float((field_fixed_point(_probe, _probe.lexical_field(y),
+    _gap_fp = max(float(np.abs(field_fixed_point(_probe, _probe.lexical_field(y),
                                            _probe.learned_theta_u())
                          - _probe.closed_form_fixed_point(
                              y, theta_u=_probe.learned_theta_u())[0]
-                         ).abs().max()) for y in UTTERANCES)
+                         ).max()) for y in UTTERANCES)
     _gap_th = abs(field_stationary_maximizer(_probe, [_probe.lexical_field(y)
                                                       for y in UTTERANCES])
                   - _probe.learned_theta_u())
@@ -1060,12 +1060,12 @@ def appendix_f_report():
     print("  at every n the maximum and minimum entries differ in the even (width) coordinate alone.")
     _net4 = appendix_f_network(4)
     _zeta4 = _net4.zeta
-    _mid = (_zeta4 < 0.0).to(_zeta4.dtype)
-    _mid[_zeta4.abs() < 1e-12] = 0.5
+    _mid = (_zeta4 < 0.0).astype(_zeta4.dtype)
+    _mid[np.abs(_zeta4) < 1e-12] = 0.5
     print(f"  a cut at the midpoint of the log-odds scale carries no even component at all: "
           f"width {float(_net4.project(_mid)[1]):.1e}")
     print("  (the node on the cut is half-weighted; left unweighted the grid reads it as "
-          f"{float(_net4.project((_zeta4 < 0.0).to(_zeta4.dtype))[1]):.4f}.)")
+          f"{float(_net4.project((_zeta4 < 0.0).astype(_zeta4.dtype))[1]):.4f}.)")
 
     print()
     print("=" * 100)
@@ -1084,8 +1084,8 @@ def appendix_f_report():
                     net, chi, _ = item_network(k, n)
                     total = (net.project(net.base_log_prior - lam * chi)
                              + net.project(net.base_log_prior - lam * (1.0 - chi)))
-                    worst = max(worst, float((total - 2.0 * net.project(net.base_log_prior))
-                                             .abs().max()))
+                    worst = max(worst, float(np.abs((total - 2.0 * net.project(net.base_log_prior))
+                                             ).max()))
     print(f"      max |sum_y c_y - 2 B^T W ell_0| over {len(N_LADDER_F)} n x 4 Lambda x "
           f"{len(SCORED)} items: {worst:.1e}")
     print()
@@ -1123,7 +1123,7 @@ def appendix_f_report():
                 net, phi_S, _, phi_L = settled(k, n, lam)
                 _, _, masks = item_network(k, n)
                 lim = amplification_limit(net, phi_L)
-                gap = max(gap, float((phi_S - lim).abs().max()))
+                gap = max(gap, float(np.abs(phi_S - lim).max()))
                 qs = net.read_out(phi_S) * net.weights
                 ql = net.read_out(lim) * net.weights
                 for i in range(5):

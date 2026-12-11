@@ -18,12 +18,13 @@ Run: python -m pcsr run appd
 # equilibrium.
 
 import math
-import torch
+import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator
 from pcsr.priors import beta_world_prior
 from pcsr.network import LexicalPredictiveCodingNetwork
 from pcsr.reports.tc4_evaluation import criterion_for_some, part_d_priors
 from pcsr.reports.tc4b_strong_lambda import DELTA_ALL_ALPHA, STRONG_LAMBDA
+from pcsr.reports.appg_complexity import state_hessian
 
 
 class TruthSetNetwork(LexicalPredictiveCodingNetwork):
@@ -41,16 +42,31 @@ class TruthSetNetwork(LexicalPredictiveCodingNetwork):
 
 
 def settle_by_newton(net, phi_L, theta_u):
-    """The maximizer of Eq. (13) over (phi_S, phi_u): a Newton step and one refinement."""
+    """The maximizer of Eq. (13) over (phi_S, phi_u): a Newton step and one refinement.
+
+    F is quadratic in x = (phi_S, phi_u). Its Hessian is therefore constant: -D H D, with H the
+    symmetrized Hessian of Appendix G (`state_hessian`) and D = diag(sqrt(w), 1). Its gradient is
+    read off F itself, by central differences at unit step, which are exact for a quadratic up to
+    roundoff; so the solver does not use the messages whose closed forms it is checked against."""
     size = net.num_nodes
 
     def energy(x):
-        return net.free_energy(x[:size], x[size:], phi_L, theta_u=theta_u)
+        return float(net.free_energy(x[:size], x[size:], phi_L, theta_u=theta_u))
 
-    x = torch.zeros(size + net.num_basis, dtype=net.dtype)
-    hessian = torch.autograd.functional.hessian(energy, x, vectorize=True)
+    def gradient(x):
+        g = np.empty_like(x)
+        for i in range(len(x)):
+            up, down = x.copy(), x.copy()
+            up[i] += 1.0
+            down[i] -= 1.0
+            g[i] = 0.5 * (energy(up) - energy(down))
+        return g
+
+    root = np.concatenate([np.sqrt(net.weights), np.ones(net.num_basis)])
+    hessian = -root[:, None] * state_hessian(net, theta_u) * root[None, :]
+    x = np.zeros(size + net.num_basis, dtype=net.dtype)
     for _ in range(2):
-        x = x - torch.linalg.solve(hessian, torch.autograd.functional.jacobian(energy, x))
+        x = x - np.linalg.solve(hessian, gradient(x))
     return x[:size], x[size:]
 
 
@@ -79,8 +95,8 @@ def learned_by_bisection(net, bisections=40):
 def appendix_d_report(net):
     star = net.theta_u
     truth = TruthSetNetwork(theta_u=star)
-    solver_gap = max(float((settle_by_newton(net, net.lexical_field(y), star)[0]
-                            - net.closed_form_fixed_point(y)[0]).abs().max()) for y in UTTERANCES)
+    solver_gap = max(float(np.abs(settle_by_newton(net, net.lexical_field(y), star)[0]
+                            - net.closed_form_fixed_point(y)[0]).max()) for y in UTTERANCES)
     print("APPENDIX D, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION")
     print(f"  (Newton's method reproduces the exclusion convention's closed form to {solver_gap:.1e})")
     print(f"  theta_u*: {learned_by_bisection(truth):.5f} under T, {star:.5f} under E")
@@ -90,14 +106,14 @@ def appendix_d_report(net):
     for y in UTTERANCES:
         phi_S_E, phi_u_E = net.closed_form_fixed_point(y)
         phi_S_T, phi_u_T = settle_by_newton(truth, truth.lexical_field(y), star)
-        utility_gap = max(utility_gap, float((phi_u_T - phi_u_E).abs().max()))
-        coupling_gap = max(coupling_gap, float((
+        utility_gap = max(utility_gap, float(np.abs(phi_u_T - phi_u_E).max()))
+        coupling_gap = max(coupling_gap, float(np.abs(
             truth.project(truth.base_log_prior + truth.lexical_field(y))
-            - net.project(net.base_log_prior - net.lexical_field(y))).abs().max()))
-        readout_gap = max(readout_gap, float((truth.read_out(phi_S_T)
-                                              - net.read_out(phi_S_E)).abs().max()))
+            - net.project(net.base_log_prior - net.lexical_field(y))).max()))
+        readout_gap = max(readout_gap, float(np.abs(truth.read_out(phi_S_T)
+                                              - net.read_out(phi_S_E)).max()))
         shifts.append(phi_S_T - phi_S_E)
-    shifts = torch.cat(shifts)
+    shifts = np.concatenate(shifts)
     predicted = net.sigma_state * net.lexical_strength / (net.sigma_lexical + net.sigma_state)
     print(f"  at theta_u*: phi_u* agrees to {utility_gap:.1e}; c_y, as B^T W (ell_0 + phi_L) under T,"
           f" to {coupling_gap:.1e}")
@@ -119,17 +135,17 @@ def appendix_d_report(net):
     print()
 
     print("  Sec. 3: FIELD NORMS UNDER THE TWO CONVENTIONS")
-    everything = net.lexical_strength * torch.ones_like(net.zeta)
+    everything = net.lexical_strength * np.ones_like(net.zeta)
     print(f"    tautology      E {0.0:.4f}   T {float(net.squared_norm(everything)) ** 0.5:.4f}")
     print(f"    contradiction  E {float(net.squared_norm(everything)) ** 0.5:.4f}   T {0.0:.4f}")
     for y in UTTERANCES:
         print(f"    {y:<14} E {float(net.squared_norm(net.lexical_field(y))) ** 0.5:.4f}   "
               f"T {float(truth.squared_norm(truth.lexical_field(y))) ** 0.5:.4f}")
-    nothing = torch.zeros_like(net.zeta)
-    gap_E = float((settle_by_newton(net, nothing, star)[0]
-                   - settle_by_newton(net, nothing, star)[0]).abs().max())
-    gap_T = float((settle_by_newton(truth, everything, star)[0]
-                   - settle_by_newton(truth, nothing, star)[0]).abs().max())
+    nothing = np.zeros_like(net.zeta)
+    gap_E = float(np.abs(settle_by_newton(net, nothing, star)[0]
+                   - settle_by_newton(net, nothing, star)[0]).max())
+    gap_T = float(np.abs(settle_by_newton(truth, everything, star)[0]
+                   - settle_by_newton(truth, nothing, star)[0]).max())
     print(f"    Eq. (D4), max |phi_S*(tautology) - phi_S*(no lexical field)|: "
           f"E {gap_E:.4f} (the tautology's field is zero), T {gap_T:.4f}")
     print()
@@ -157,7 +173,7 @@ class UtilityPlacementNetwork(LexicalPredictiveCodingNetwork):
 
     def predict_state(self, phi_u, theta_u=None):
         theta = self.theta_u if theta_u is None else float(theta_u)
-        return self.base_log_prior + theta * torch.mv(self.basis, phi_u)
+        return self.base_log_prior + theta * (self.basis @ phi_u)
 
 
 def utility_placement_coupling(net, utterance):
@@ -175,12 +191,12 @@ def utility_placement_fixed_point(net, utterance, theta_u):
     phi_L = net.lexical_field(utterance)
     total_sigma = net.sigma_lexical + net.sigma_state
     gram = net.basis.T @ (net.weights[:, None] * net.basis)
-    matrix = (torch.eye(net.num_basis, dtype=net.dtype, device=net.device)
+    matrix = (np.eye(net.num_basis, dtype=net.dtype)
               + net.sigma_utility * theta_u ** 2 * gram / total_sigma)
     coupling = utility_placement_coupling(net, utterance)
     rhs = net.mu_u + net.sigma_utility * theta_u * coupling / total_sigma
-    phi_u = torch.linalg.solve(matrix, rhs)
-    phi_S = (net.sigma_lexical * (net.base_log_prior + theta_u * torch.mv(net.basis, phi_u))
+    phi_u = np.linalg.solve(matrix, rhs)
+    phi_S = (net.sigma_lexical * (net.base_log_prior + theta_u * (net.basis @ phi_u))
              - net.sigma_state * phi_L) / total_sigma
     return phi_S, phi_u
 
@@ -193,7 +209,7 @@ def theta_star_over_couplings(net, couplings):
     as an argument; fed the model's own it must return learned_theta_u() exactly, and the
     report below prints that check before using it on the alternative."""
     total_sigma = net.sigma_lexical + net.sigma_state
-    total = torch.stack(couplings).sum(dim=0)
+    total = np.stack(couplings).sum(axis=0)
     a = net.sigma_utility * float(net.dot(net.mu_u, total))
     b = (len(couplings) * total_sigma * float(net.dot(net.mu_u, net.mu_u))
          - net.sigma_utility * sum(float(net.dot(c, c)) for c in couplings))
@@ -206,7 +222,7 @@ def theta_star_over_couplings(net, couplings):
 def ell0_placement_report(net):
     couplings = {y: net.project(net.base_log_prior - net.lexical_field(y)) for y in UTTERANCES}
     alternative = {y: utility_placement_coupling(net, y) for y in UTTERANCES}
-    constant = torch.ones_like(net.zeta)
+    constant = np.ones_like(net.zeta)
 
     print("  Sec. 5: WHERE ell_0 ENTERS, Eq. (9)'s g_L AGAINST g_S")
     print("    A counterfactual manipulation, not a control: no setting of this model")
@@ -220,8 +236,8 @@ def ell0_placement_report(net):
     for y in UTTERANCES:
         phi_S, phi_u = utility_placement_fixed_point(placement, y, 1.0)
         by_newton = settle_by_newton(placement, placement.lexical_field(y), 1.0)
-        newton_gap = max(newton_gap, float((phi_S - by_newton[0]).abs().max()),
-                         float((phi_u - by_newton[1]).abs().max()))
+        newton_gap = max(newton_gap, float(np.abs(phi_S - by_newton[0]).max()),
+                         float(np.abs(phi_u - by_newton[1]).max()))
     by_bisection = learned_by_bisection(UtilityPlacementNetwork(theta_u=star_there))
     print(f"    checks: Eq. (B2) over given couplings returns {star_here:.5f} for the model "
           f"({net.learned_theta_u():.5f} from the parent);")
@@ -237,10 +253,10 @@ def ell0_placement_report(net):
         show = lambda c: "[" + ", ".join(f"{float(v):+9.4f}" for v in c) + "]"
         print(f"        {y:<12}{show(couplings[y]):>26}{show(alternative[y]):>26}")
     prior_part = 2.0 * net.project(net.base_log_prior)
-    difference = max(float((couplings[y] - alternative[y] - prior_part).abs().max())
+    difference = max(float(np.abs(couplings[y] - alternative[y] - prior_part).max())
                      for y in UTTERANCES)
-    summed = max(float((couplings[y] + alternative[y]
-                        + 2.0 * net.project(net.lexical_field(y))).abs().max())
+    summed = max(float(np.abs(couplings[y] + alternative[y]
+                        + 2.0 * net.project(net.lexical_field(y))).max())
                  for y in UTTERANCES)
     print(f"        c(g_L) - c(g_S) = 2 B^T W ell_0 to {difference:.1e}, the same for every entry")
     print(f"        c(g_L) + c(g_S) = -2 B^T W phi_L to {summed:.1e}, so the entry enters both alike")
@@ -259,7 +275,7 @@ def ell0_placement_report(net):
     print(f"        {'utterance':<12}{'<1, ell_0 - phi_L>_W':>22}{heading:>36}")
     for y in UTTERANCES:
         field = net.base_log_prior - net.lexical_field(y)
-        blind = float((net.project(field + offset * constant) - couplings[y]).abs().max())
+        blind = float(np.abs(net.project(field + offset * constant) - couplings[y]).max())
         print(f"        {y:<12}{float(net.inner(constant, field)):>22.4f}"
               f"{f'unchanged to {blind:.1e}':>36}")
     print(f"        Eq. (15) carries that component into phi_S* with weight sigma_S / S = "
@@ -275,8 +291,8 @@ def ell0_placement_report(net):
     for label, lexical, state in (("sigma_S = 1e6", 1.0, 1e6), ("sigma_L = 1e6", 1e6, 1.0)):
         limit = net.respawn(sigma_lexical=lexical, sigma_state=state)
         literal = limit.literal_fixed_point("some")
-        here = float((limit.closed_form_fixed_point("some", theta_u=1.0)[0] - literal).abs().max())
-        there = float((utility_placement_fixed_point(limit, "some", 1.0)[0] - literal).abs().max())
+        here = float(np.abs(limit.closed_form_fixed_point("some", theta_u=1.0)[0] - literal).max())
+        there = float(np.abs(utility_placement_fixed_point(limit, "some", 1.0)[0] - literal).max())
         print(f"        {label:<22}{here:>14.1e}{there:>14.1e}")
     print("        (Under g_S, sigma_S -> infinity leaves -phi_L and sigma_L -> infinity leaves")
     print("         ell_0 + theta_u B phi_u: the baseline of Text cell 4 Part C is reachable at")
@@ -291,14 +307,14 @@ def ell0_placement_report(net):
         held = utility_gap = field_gap = 0.0
         for y in UTTERANCES:
             phi_S, phi_u = pair.closed_form_fixed_point(y, theta_u=1.0)
-            same_phi_u = (pair.sigma_lexical * (pair.base_log_prior + torch.mv(pair.basis, phi_u))
+            same_phi_u = (pair.sigma_lexical * (pair.base_log_prior + (pair.basis @ phi_u))
                           - pair.sigma_state * pair.lexical_field(y)) / total_sigma
             other_S, other_u = utility_placement_fixed_point(pair, y, 1.0)
-            held = max(held, float((phi_S - same_phi_u).abs().max()))
-            utility_gap = max(utility_gap, float((phi_u - other_u).abs().max()))
-            field_gap = max(field_gap, float((phi_S - other_S).abs().max()))
-        predicted = float(((pair.sigma_lexical - pair.sigma_state)
-                           * pair.base_log_prior / total_sigma).abs().max())
+            held = max(held, float(np.abs(phi_S - same_phi_u).max()))
+            utility_gap = max(utility_gap, float(np.abs(phi_u - other_u).max()))
+            field_gap = max(field_gap, float(np.abs(phi_S - other_S).max()))
+        predicted = float(np.abs((pair.sigma_lexical - pair.sigma_state)
+                           * pair.base_log_prior / total_sigma).max())
         print(f"        {label:<24} at the same phi_u {held:.4g} (predicted "
               f"(sigma_L - sigma_S)|ell_0|/S {predicted:.4g});")
         print(f"        {'':<24} phi_u* differs by {utility_gap:.4f} and phi_S* by {field_gap:.4f}")
