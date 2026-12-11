@@ -416,6 +416,8 @@ Instructions (the author, verbatim):
 - 10 December 2026: "start P0 in refactoring.md. Record your process in refactoring.md"
 - 10 December 2026: "I16: confirmed"
 - 10 December 2026: "R6: rewrite approved; now start phase 1"
+- 10 December 2026: "I17: confirmed; R11: add it to .gitignore; R5: what do you suggest? shall we
+  give the error a name?"
 
 Checkpoint: `bd5f0e8` (the plan's commit; the tree was clean except the untracked
 `pc_scalarResolution.zip`). The notebook's blob there is `b05ae3e`, the same as at `efbd587`, so the
@@ -544,7 +546,12 @@ Findings (from phase 1, 10 December 2026):
   `.gitignore` needs the author's approval. Until then the command is
   `PYTHONPATH=src python -m pcsr run …`, and pytest finds the package through
   `pythonpath = ["src"]` in `pyproject.toml`. Question for the author: add `*.egg-info/` to
-  `.gitignore`, or keep `PYTHONPATH`?
+  `.gitignore`, or keep `PYTHONPATH`? *Decided 10 December 2026: `.gitignore` gains `*.egg-info/`,
+  and the package is installed editable in `.venv` (`pip install --no-build-isolation --no-deps
+  -e .`, offline). The command is now `python -m pcsr run …`, from any folder except for appf
+  (R12). This setuptools (82.0.0) wrote no `egg-info` folder into the tree, so the line is a
+  safeguard for other setups. Checked: `pcsr` imports from outside the repository, and
+  `run appb appd` without `PYTHONPATH` is byte-identical to the baseline.*
 - R12. **Data paths are still relative to the working directory.** Appendix F reads
   `data/xiang_2022/…` as `os.path.join("data", …)`, so `python -m pcsr run appf` must be run from
   the repository root. §4's resolution from the package is a code change, not a move: it is left
@@ -618,4 +625,5 @@ Findings (from phase 1, 10 December 2026):
    baseline gives 0 failures, 0 numbers for review, and 6 masked wall-clock lines (657 s). So
    every report that reads another's object gives the baseline's text both in `run all` and alone.
 8. **Decisions.** The choices of steps 2 and 4 are `agent/decisions.md` I17, `agent, pending user
-   confirmation`. Questions for the author: R11 (`.gitignore` or `PYTHONPATH`), and I17.
+   confirmation`. Questions for the author: R11 (`.gitignore` or `PYTHONPATH`), and I17. *Both
+   answered 10 December 2026: I17 confirmed; R11 as recorded there.*
