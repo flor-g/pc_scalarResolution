@@ -418,6 +418,18 @@ Instructions (the author, verbatim):
 - 10 December 2026: "R6: rewrite approved; now start phase 1"
 - 10 December 2026: "I17: confirmed; R11: add it to .gitignore; R5: what do you suggest? shall we
   give the error a name?"
+- 10 December 2026: "approved. For the docs, don't change them. Any update will go in a new draft3.
+  I suggest that you create a draft3.md for now and put a list of everything to be changed in
+  there. Then after all phases are finished, we redo the prose in one go."
+
+**Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
+`thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
+makes necessary goes into `thesis/draft3.md` (§4 there, per phase), and the prose is redone in
+one pass after phase 8. This replaces §5 rule 3 (the header lines), §5.1's citation rewrite and
+§9 items 1, 3 and 6 as phase-7 work: they are listed in `draft3.md` instead. Phase 7 keeps the PDF
+build, the deletion of the notebook (after the author's word) and the rewrite of
+`agent/agent.md`. Whether the README belongs to phase 7 or to the final pass is asked in
+`draft3.md` §3.
 
 Checkpoint: `bd5f0e8` (the plan's commit; the tree was clean except the untracked
 `pc_scalarResolution.zip`). The notebook's blob there is `b05ae3e`, the same as at `efbd587`, so the
@@ -444,7 +456,9 @@ Findings (from the inspection of 10 December 2026):
 
 - R1. The plan's figures check against `efbd587`: 27 cells (16 text, 11 code), 168 `torch.` calls,
   one autograd Hessian, 8 inline plots, one `random.Random(500)`, 128 *nbtc*/*nbax* citations
-  (99 in `draft2.md`, 29 in `short_version.md`).
+  (99 in `draft2.md`, 29 in `short_version.md`). *Corrected 10 December 2026: 99 and 29 are the
+  lines that cite; the citations number 150 and 34 (`grep -o`), the files unchanged since
+  `3551fa9`.*
 - R2. `record_history` occurs 12 times in the code cells. The five call sites that read the history
   (§9 item 5) are to be listed by name before the default is changed.
 - R3. Both paper files name `main.ipynb` in two footnotes each (§9 item 6).
@@ -476,7 +490,14 @@ Findings (from phase 0, 10 December 2026):
     1e-13" three times, "1e-74", "< 1e-12").*
   *`docs/` quotes 37 numbers between 10^-12 and 10^-18 (as $3.6\times10^{-15}$ and the like), and
   neither `draft2.md` nor `short_version.md` quotes any. The suggestion to the author is in the reply
-  of 10 December 2026, and nothing has been applied.* Count by file: tc4b 31,
+  of 10 December 2026, and nothing has been applied.*
+  *Resolved 10 December 2026, decision I18 (the author approved the proposal): the name is
+  **roundoff residual**. `tests/test_against_baseline.py` lists 43 sites and 93 cells, which are the 80
+  residuals and 13 exact zeros printed in the same columns. A listed residual may change if both
+  values are below 1e-10, and each change is listed. Everything else stays under I16. Each site
+  applies only at its listed lines: appc line 32 has line 31's words but a real value (3.7e+00),
+  which a site keyed to the words alone would have covered. The quoted values in `docs/` are not
+  edited (the standing rule above); they are item 2.5 of `thesis/draft3.md`.* Count by file: tc4b 31,
   appg 21, tc5 17, appd 14, appc 10, appf 6, tc4 5, appa 2, appb 2, tc6 1.
 - R6. **The 96 links of the table of contents now cross files.** All 96 are in `docs/README.md`
   (the ToC cell). They have the form `](#tc3-7)`; each id exists, but in another file, so on GitHub

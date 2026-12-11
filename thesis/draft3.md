@@ -1,0 +1,78 @@
+# Draft 3: the prose changes the refactoring requires
+
+Started 10 December 2026. During the refactoring (`refactoring.md`), no prose is edited: not
+`docs/`, not `draft2.md`, not `short_version.md`. Every change that the refactoring makes necessary
+is listed here instead, as each phase finds it. When the last phase is finished, the prose is
+redone in one pass from this list, and this file becomes the third draft.
+
+Each item names the file and the line at the time it was listed (`docs/` at `150b0a9`, the paper
+files at `3551fa9`), what changes, and the phase or finding that requires it. Counts were made by
+`grep` and are stated with the pattern used where it matters.
+
+## 1. The paper: `draft2.md` and `short_version.md`
+
+1. **Citations of the notebook** (refactoring.md §5.1, §9 item 1). *nbtc N §k* and *nbax X §k*:
+   150 citations on 99 lines of `draft2.md`, and 34 on 29 lines of `short_version.md`. The plan
+   proposes *TS N §k* and *TS App. X §k* (technical supplement), with the same numbers. The section
+   numbers do not change, since `docs/` keeps every anchor. Awaits the author's decision.
+2. **Footnotes that name the notebook** (§9 item 6, R3): `[^repo]` and `[^terms]` in both files
+   (`draft2.md` lines 19 and 21; `short_version.md` lines 331 and 333). They say "the Python
+   implementation in `main.ipynb`" and "The notebook `main.ipynb` … is available at".
+3. **Numbers the paper quotes that a phase changes**: none so far. Filled in from §4 below.
+
+## 2. The technical supplement: `docs/`
+
+1. **A first line in each file naming its code, output and command** (§5 rule 3), for example
+   *Code: `src/pcsr/reports/appb_gain.py` · Output: `results/appb_gain.txt` · Run:
+   `python -m pcsr run appb`*. 14 files; `README.md` (the contents) gets the note on *nbtc*/*nbax*
+   instead (§5.1).
+2. **References to the notebook and its cells.** "notebook" occurs 19 times in 8 files, and
+   "code cell" (any case) 59 times in 12 files, 11 of them in `README.md`, the contents. After phase 7
+   there is no notebook: each reference becomes the report module or the command. Counts by file:
+   - "notebook": tc4_evaluation 6, appf_xiang 4, appb_gain 2, appg_complexity 2, tc3_network 2,
+     appc_utility_basis 1, tc1_scalar_inference 1, tc2_bogacz_construction 1;
+   - "code cell": README 11, tc5_after_evaluation 10, tc4_evaluation 9, appc_utility_basis 5,
+     appf_xiang 4, appg_complexity 4, tc4b_strong_lambda 4, appa_threshold 3, tc3_network 3,
+     appb_gain 2, appd_exclusion 2, tc6_lambda_alpha_sweep 2.
+3. **The code-cell anchors** (R9): `<a id="code1">` … `<a id="codeg">` close Text cell 3 …
+   Appendix G and mark the place of a code cell that is no longer there. Keep them, so that old
+   links still resolve, or point them at the modules.
+4. **Wall-clock passages** (§9 item 3): `tc4_evaluation.md` lines 510–511 ("seconds rather than
+   milliseconds on the machine that ran this notebook"), 554–555 (the wall-clock budget) and 590
+   ("The seconds the cell reports are wall clock"); `appg_complexity.md` line 178 ("At the sizes
+   this notebook runs, the time per Euler step"). After phase 3 the seconds and the cost per step
+   are not those of PyTorch. Re-measure and revise, or state that they describe the PyTorch
+   implementation. Step and operation counts stay valid.
+5. **Roundoff residuals quoted in the text** (R5, decision I18): 37 quotations on 35 lines, as
+   $3.6\times10^{-15}$ and the like (pattern `10^{-1[2-8]}`). By file: tc5_after_evaluation 11,
+   appd_exclusion 5, appc_utility_basis 4, appf_xiang 4, appg_complexity 3, tc4_evaluation 3,
+   appb_gain 2, tc3_network 1, tc4b_strong_lambda 1, tc6_lambda_alpha_sweep 1. Phases 2 and 3
+   change their digits. Either quote the new values or write each as a bound ("below
+   $10^{-14}$"). The values from each phase are listed in §4.
+6. **PyTorch in the pseudocode** (`tc2_bogacz_construction.md` lines 79–82, `torch.zeros`). The
+   listing is pseudocode, not the implementation; it can stay as it is. Listed so that the choice is
+   made.
+7. **Appendix D's autograd Hessian**: phase 2 replaces it with the analytic Hessian. Any sentence
+   that says how the Hessian is computed is listed in §4 when phase 2 runs.
+
+## 3. Repository documents
+
+These describe how to run the code, so they cannot wait for the last phase without being wrong in
+between. Whether they belong to this pass or to phase 7 is the author's decision.
+
+1. `README.md`: §"The model: `main.ipynb`" (line 26 on), the run instructions (`runnb.py`,
+   lines 50–54, "about 16 minutes"), the file table (line 94).
+2. `figures/README.md`: lines 3, 15, 21, 32, 46, 57 describe the figures as reading `main.ipynb`
+   through `nbenv.py` (phase 6 changes that).
+3. `CONTRIBUTING.md`: lines 19, 22, 36, 53, 75 name `main.ipynb` as where the work is. These
+   describe the history of the work and may stay true as written.
+
+## 4. Changes found by each phase
+
+Each phase adds what its run changes in the printed output that the prose quotes: the line in
+`results/`, the old and the new value, and every place in `docs/` or the paper that quotes the old
+value.
+
+- Phase 0 (10 December 2026): none. The text is extracted verbatim.
+- Phase 1 (10 December 2026): none. All 10 reports give the baseline's text; only wall-clock
+  values moved, and the prose quotes none of them as exact.
