@@ -1,7 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
 Status: phases 0, 1, 2, 3, 4, 6 and 7 done, and phase 5 except its cache (10–11 December 2026;
-the cache is not built, decision I23, confirmed by the author; I24 confirmed; I25 pending). The plan was written 10 December
+the cache is not built, decision I23, confirmed by the author; I24 and I25 confirmed). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -455,6 +455,7 @@ Instructions (the author, verbatim):
   `figures/nbenv.py` and `figures/requirements.txt` and remove the `.ipynb` lines of
   `.gitattributes`: "move notebook to archive"; asked how `CONTRIBUTING.md`'s links to
   `main.ipynb` should read: "Link to the tag (Recommended)"
+- 11 December 2026: "I25 confirmed. No splitting needed."
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -530,7 +531,7 @@ profile and the baseline describe the same notebook.
   and `tools/prose_numbers.py`; the notebook and its three helper files moved to `archive/` on the
   author's word (R25); `README.md`, `figures/README.md`, `CONTRIBUTING.md`'s two links and
   `data/xiang_2022/` rewritten for the package; `agent/agent.md` rewritten (git-ignored; its
-  checkpoint in `archive/backups/`). Decision I25, pending. Not done, by the standing rule: the
+  checkpoint in `archive/backups/`). Decision I25, confirmed by the author 11 December 2026. Not done, by the standing rule: the
   citation rewrite (§5.1) and the footnotes (§9 items 1, 6), listed in `draft3.md`. Acceptance:
   every one of the paper's 184 citations resolves to an anchor in `docs/` (317 anchors, 23
   equations); `make test` 308 passed; `test_against_baseline` with phase 6's counts;
@@ -1070,7 +1071,8 @@ Findings (from phase 7, 11 December 2026):
   index, so `605f08a` also removes `main.ipynb`, `runnb.py`, `figures/nbenv.py` and
   `figures/requirements.txt` from the tree; its message names only the supplement. The content is
   as intended and nothing is pushed. Rewriting the commit needs the author's approval (agent.md
-  §4.5); unless the author asks for it, this entry is the record. Lesson: check `git diff --cached
+  §4.5). **Resolved:** the author answered "No splitting needed" (11 December); this entry is the
+  record. Lesson: check `git diff --cached
   --stat` before every commit, not only the paths just added.
 
 #### P5 process (11 December 2026)
