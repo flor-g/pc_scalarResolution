@@ -58,7 +58,8 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
 ## 3. Repository documents
 
 These describe how to run the code, so they cannot wait for the last phase without being wrong in
-between. Whether they belong to this pass or to phase 7 is the author's decision.
+between. *Decided by the author, 10 December 2026: they are updated in phase 7, not in the final
+pass. They stay listed here so that the final pass reads them once more.*
 
 1. `README.md`: §"The model: `main.ipynb`" (line 26 on), the run instructions (`runnb.py`,
    lines 50–54, "about 16 minutes"), the file table (line 94).

@@ -421,6 +421,7 @@ Instructions (the author, verbatim):
 - 10 December 2026: "approved. For the docs, don't change them. Any update will go in a new draft3.
   I suggest that you create a draft3.md for now and put a list of everything to be changed in
   there. Then after all phases are finished, we redo the prose in one go."
+- 10 December 2026: "update them in phase 7; now start phase 2"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -428,8 +429,8 @@ makes necessary goes into `thesis/draft3.md` (§4 there, per phase), and the pro
 one pass after phase 8. This replaces §5 rule 3 (the header lines), §5.1's citation rewrite and
 §9 items 1, 3 and 6 as phase-7 work: they are listed in `draft3.md` instead. Phase 7 keeps the PDF
 build, the deletion of the notebook (after the author's word) and the rewrite of
-`agent/agent.md`. Whether the README belongs to phase 7 or to the final pass is asked in
-`draft3.md` §3.
+`agent/agent.md`. The repository documents (`README.md`, `figures/README.md`, `CONTRIBUTING.md`)
+are updated in phase 7, as the author decided on 10 December 2026 (`draft3.md` §3).
 
 Checkpoint: `bd5f0e8` (the plan's commit; the tree was clean except the untracked
 `pc_scalarResolution.zip`). The notebook's blob there is `b05ae3e`, the same as at `efbd587`, so the
