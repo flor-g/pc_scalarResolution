@@ -1,6 +1,6 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
-Status: phases 0, 1, 2, 3, 4, 6 and 7 done, and phase 5 except its cache (10–11 December 2026;
+Status: phases 0, 1, 2, 3, 4, 6, 7 and 8 done, and phase 5 except its cache (10–11 December 2026;
 the cache is not built, decision I23, confirmed by the author; I24 and I25 confirmed). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
@@ -18,7 +18,8 @@ the cache is not built, decision I23, confirmed by the author; I24 and I25 confi
 - Nothing in the repository runs a notebook any more. `main.ipynb`, `runnb.py` and
   `figures/nbenv.py` are deleted. A git tag keeps the last notebook version for the submitted paper.
 - The expected full run drops from about 16 minutes to about 1–2 minutes. That estimate is to be
-  measured once the port is done, not taken as given.
+  measured once the port is done, not taken as given. *Measured in phase 8: 31 s for `make
+  results`, against about 870 s for the same reports on PyTorch on the same machine (R15).*
 
 ## 2. Evidence: where the time goes
 
@@ -336,6 +337,9 @@ Each phase ends with every check so far passing. Commit each phase separately.
    per step measured on the PyTorch loop. Operation counts and step counts stay valid; the seconds will
    not. Either re-measure and revise those sentences, or state that they describe the PyTorch
    implementation.
+   *Re-measured in phase 8 (P8 process); each passage, its old and new value, and which sentences
+   no longer hold are listed in `draft3.md` §4, phase 8. The choice is made in the prose pass.
+   One question it raises comes first (R30).*
 4. **The random number generator in Appendix F §11.** The proposal keeps Python's `random` so that the
    p-values do not change. Moving to NumPy's generator would be tidier but would change them slightly.
    *Decided by the author, 11 December 2026 ("use Python random"): Python's `random` stays, seed
@@ -456,6 +460,7 @@ Instructions (the author, verbatim):
   `.gitattributes`: "move notebook to archive"; asked how `CONTRIBUTING.md`'s links to
   `main.ipynb` should read: "Link to the tag (Recommended)"
 - 11 December 2026: "I25 confirmed. No splitting needed."
+- 11 December 2026: "start phase 8"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -538,7 +543,14 @@ profile and the baseline describe the same notebook.
   `tools/extract_notebook.py --check` identical. Commits `605f08a` (supplement, and the removal of
   the four moved files from the index, R29), `8ef9838` (checks), and the commit that records this.
   Process below.
-- [ ] P8 runtime measured; timing passages
+- [x] P8 (11 December 2026): the runtime measured on the C core and the timing passages read
+  against it. `make results` 31.3–32.0 s over three runs on an Apple M2 Max, of which Code Cell
+  2b's report about 15 s; `PCSR_PURE=1` 359.6 s, about 6 minutes (the fallback, identical results); `make figures` 4.7 s. The README states the
+  measured time. Two passages of `docs/` no longer hold and a third quotes 5.0 hours for what is now
+  about 360 s; all listed in `draft3.md` §4, none edited (the standing rule). Acceptance: the
+  README states the measured time; the timed runs change only wall-clock lines (`results/`) and
+  PDF creation dates (`figures/out/`); `make test` and `test_against_baseline` as in phase 7.
+  Process below.
 
 Findings (from the inspection of 10 December 2026):
 
@@ -1074,6 +1086,20 @@ Findings (from phase 7, 11 December 2026):
   §4.5). **Resolved:** the author answered "No splitting needed" (11 December); this entry is the
   record. Lesson: check `git diff --cached
   --stat` before every commit, not only the paths just added.
+- R30. **The integration bound is a PyTorch budget.** `FEASIBLE_STIFFNESS = 3.0e3`
+  (`src/pcsr/reports/tc4_evaluation.py` line 89) decides which rows are integrated and which are
+  read from Eqs. (15)–(16); `tc4_evaluation.md` calls it "a wall-clock budget on the machine that
+  ran this". It was set when a step cost about 46 µs. Code Cell 2b's flat row, just under the
+  bound, now takes 0.5 s in place of 26.75 s, and its delta-like row at θ_u* (λ_max(H) about
+  2×10⁶, 3.98×10⁸ steps), which the bound refuses, would take about 6 minutes in place of 5 hours. Keeping the bound keeps
+  every result; raising it would integrate rows now in closed form and change the printed text,
+  which is not part of the refactoring (§10.4). For the author, before the prose pass: keep it,
+  and say in the prose that it was set on the notebook's implementation, or move it first.
+- R31. **`make figures` rewrites every PDF in `figures/out/`** with a new `/CreationDate`, so each
+  run leaves 12 modified files that differ from `HEAD` in that field alone (checked by comparing
+  the files with the field removed). Phase 8's timing run left them so; they are not committed.
+  matplotlib's `metadata={"CreationDate": None}` would make the PDFs reproducible; that is a code
+  change for a later commit, on the author's word.
 
 #### P5 process (11 December 2026)
 
@@ -1215,3 +1241,39 @@ Findings (from phase 7, 11 December 2026):
    scope (with `tools/prose_numbers.py` as the C6 sweep); §4.1's high-risk list; §4.3's commit
    rules; §4.6 (nbdime now for the archive); §5.1, execution with `make` and the baseline counts;
    §5.5; §6's checklists. The notebook-era sections are kept, marked as history.
+
+#### P8 process (11 December 2026)
+
+1. **The machine.** Apple M2 Max, 12 cores, macOS 26.6.2; Python 3.11.15, NumPy 2.4.6; the C core
+   loaded (`pcsr._core`). Load average about 1.3 before the runs. Every run is single-threaded
+   (user time within 1.5 s of real time).
+2. **The full run.** `make results` (`python -m pcsr run all --plots`) three times in a row: 32.03,
+   31.28 and 31.45 s real. By report, from the run's own `pcsr:` lines: tc4 4 s, tc4b 14 s, appf
+   5 s, appg 4 s, appb 2 s, the other five 1 s or less. Timed one at a time in separate processes
+   they sum to 34.0 s (tc4b 15.1 s). Against R15, the same reports on PyTorch on this machine, about
+   870 s: a factor of about 28. `make figures`: 4.7 s.
+3. **The fallback.** `PCSR_PURE=1` on a copy of `src/`, `data/` and `results/` in the scratchpad,
+   with the compiled module removed, so that the repository's `results/` was not written: 359.6 s
+   (tc4b 266 s, tc4 58 s, appg 18 s, appf 11 s). Its `results/*.txt` are identical to the C core's
+   except the wall-clock `cost:` lines of tc4b and appg, and its `numbers.json` is byte-identical.
+4. **The per-step cost** (appg lines 61–64, three runs): 0.9 µs at K = 101; 3.7–3.9, 15.7–16.3 and
+   32.4–33.5 µs at K = 401, 1601 and 3201. Proportional to K, where the baseline's PyTorch was
+   nearly flat (45.5 to 70.5 µs). Code Cell 2b's integrated rows: 0.51–0.52, 0.47–0.48 and 0.22 s,
+   against 26.75, 24.98 and 11.12 s in the baseline.
+5. **The timing passages** (§9 item 3; `draft3.md` §2 item 4). Each read against `results/` as it
+   now prints; the verdicts, with old and new values, are `draft3.md` §4, phase 8. Two sentences no
+   longer hold (`tc4_evaluation.md` lines 508–512, "seconds rather than milliseconds";
+   `appg_complexity.md` lines 178–182, the time per step growing far more slowly than K); one value
+   is PyTorch's (`tc4_evaluation.md` line 564, "about 5.0 hours", now about 360 s, a passage
+   §2 item 4 had missed); two stand (lines 554–555 in form, with R30; line 590). The paper quotes
+   step counts and separations only, and Fig. 9 draws the separation: nothing there. Not prose but
+   read with it: tc6's printed "What costs hours is theta_u*" and three comments in
+   `tc4_evaluation.py`, listed in the same entry. Nothing edited, by the standing rule.
+6. **The README** states the measured time: 31 to 32 s on an Apple M2 Max, half of it in tc4b,
+   against about 15 minutes on the notebook's PyTorch code; `PCSR_PURE=1` about 6 minutes.
+   `figures/README.md`'s "about 5 s" stands (4.7 s).
+7. **What the runs left.** `results/appg_complexity.txt` and `results/tc4b_strong_lambda.txt` differ
+   from `HEAD` in their `cost:` lines only, and the 12 PDFs of `figures/out/` in `/CreationDate`
+   only (R31); none is committed.
+8. **Checks.** `make test`: 308 passed in 40.6 s. `test_against_baseline`: 25/25, with roundoff
+   residuals 62, unstable 7, masked 10, review 11, as in phases 6 and 7.

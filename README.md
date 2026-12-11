@@ -64,8 +64,9 @@ make results    # run every report: results/*.txt, results/numbers.json, figures
 make test       # the tests, including the comparison with the notebook's outputs
 ```
 
-`make results` runs `python -m pcsr run all --plots` and takes about 30 seconds on a laptop CPU. One
-report can be run on its own, for example `python -m pcsr run appf`; `python -m pcsr run --help` lists
+`make results` runs `python -m pcsr run all --plots` and takes 31 to 32 seconds on an Apple M2 Max
+(measured 11 December 2026), half of it in the strong-Λ report, `tc4b`; the same reports took about
+15 minutes on the notebook's PyTorch code. One report can be run on its own, for example `python -m pcsr run appf`; `python -m pcsr run --help` lists
 them. The package finds `data/xiang_2022/` from its own location, so it runs from any folder;
 `PCSR_DATA_ROOT` names another folder that holds `data/xiang_2022/`. One block of Appendix F, F.16,
 reads the elicited priors of Degen, Tessler and Goodman (2015) from the authors' GitHub repository at
@@ -73,7 +74,7 @@ a pinned commit; without a connection it prints a notice and is skipped.
 
 **Without a compiler.** If the C core is not built, or with `PCSR_PURE=1` in the environment, the
 package runs on `src/pcsr/reference.py`, a NumPy version of the same loops. The results are the
-same, and the run is slower. Without `make`, run `pip install --no-build-isolation --no-deps -e .`
+same, and the run takes about 6 minutes. Without `make`, run `pip install --no-build-isolation --no-deps -e .`
 in place of `make build`.
 
 **When the build does not link on macOS.** If the linker cannot read the default SDK, which happens

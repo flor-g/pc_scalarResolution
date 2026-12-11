@@ -176,3 +176,42 @@ value.
     most are rounded or derived quotations. Read the list in the pass.
   - §3 items 1–3 were done in phase 7 (README, `figures/README.md`, the two links of
     `CONTRIBUTING.md`); read them once more in the final pass.
+- Phase 8 (11 December 2026; the runtime measured, refactoring.md P8 process): nothing in the
+  paper. The paper quotes step counts and separations, never seconds (`draft2.md` line 534 and the
+  short version's counterpart), and Fig. 9 draws the separation. Measured on an Apple M2 Max: one
+  Euler step at $K=101$ takes $0.9$ µs (the baseline's PyTorch, $45.5$ µs), and the three
+  integrated rows of Code Cell 2b take about $0.5$, $0.5$ and $0.2$ s (baseline $26.75$, $24.98$
+  and $11.12$ s). Each wall-clock passage of §2 item 4, read against `results/` as it now prints:
+  - `tc4_evaluation.md` lines 508–512: $138{,}390$ to $138{,}398$ steps "is seconds rather than
+    milliseconds on the machine that ran this notebook". **No longer true**: at $0.9$ µs a step
+    that is about $0.12$ s. The last sentence (step counts quoted so that comparisons survive a
+    change of machine) stands, and this change of implementation is an instance of it.
+  - `tc4_evaluation.md` line 564: $3.98\times10^{8}$ steps, "about $5.0$ hours". **Now about
+    360 s** (`results/tc4b_strong_lambda.txt` line 220, "about 360 s"; the baseline printed
+    "about 5.1 h"). The step count stands. Not in §2 item 4's list; added here.
+  - `tc4_evaluation.md` lines 554–555: the bound $\lambda_{\max}(H)\le3\times10^{3}$
+    (`FEASIBLE_STIFFNESS` in `src/pcsr/reports/tc4_evaluation.py`) is "a wall-clock budget on the
+    machine that ran this". The sentence stays true of the bound, but the budget was set on
+    PyTorch: Code Cell 2b's flat row, at $\lambda_{\max}(H)=2964.5$ just under the bound, takes
+    $574{,}120$ steps, which took $26.75$ s in the baseline and takes about $0.5$ s now. Raising the bound would integrate rows that
+    are now in closed form and change the printed results, so it is a choice for the author, not
+    part of the refactoring (refactoring.md §10.4). The prose either keeps the bound and says it
+    was set on the notebook's implementation, or the bound moves first and the prose follows.
+  - `tc4_evaluation.md` line 590 ("The seconds the cell reports are wall clock and stand in for
+    two quantities that are not") stays true; only "the cell" changes (§2 item 2).
+  - `appg_complexity.md` lines 178–182: the time per step "grows far more slowly than $K$ from
+    $K=101$ to $K=3201$ … because a fixed overhead per operation outweighs the arithmetic at these
+    sizes". **No longer true.** `results/appg_complexity.txt` lines 61–64 now give $0.9$, $3.7$,
+    $15.7$ and $32.4$ µs (varying between runs by up to $1.1$ µs, at $K=3201$): a
+    factor of about $36$ over a factor of $31.7$ in $K$, so the time grows in proportion to $K$, as
+    the $\Theta(K)$ cost per step in the table above predicts. The baseline's $45.5$ to $70.5$ µs
+    (a factor of $1.55$) is what the sentence described. The conclusion, that step counts are
+    quoted wherever a comparison has to survive a change of machine, stands.
+  - Printed text and comments that give PyTorch's durations, not prose but read with it:
+    `results/tc6_lambda_alpha_sweep.txt` line 49 prints "What costs hours is theta_u*, not the mass
+    conjunction" (`src/pcsr/reports/tc6_lambda_alpha_sweep.py` line 358). At $\lambda_{\max}(H)$
+    from $3.5\times10^{4}$ to $3.6\times10^{7}$ that is from seconds to about two hours now, so "hours" holds
+    only at the top of the range. Changing the line changes a report's text, so it waits for the
+    author with the prose. The comments in `src/pcsr/reports/tc4_evaluation.py` lines 84–88
+    ("hundreds of hours"), 1146–1148 ("one inference is hours") and 1163 ("the machine that ran the
+    notebook") are revised with it.
