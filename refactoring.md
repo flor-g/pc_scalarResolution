@@ -436,6 +436,8 @@ Instructions (the author, verbatim):
 - 10 December 2026: "adding bothnumbers approved. R17: How do we update the Command Line Tools?
   R18: add to .gitignore but also you should probably write a makefile with a make clean
   functionality."
+- 11 December 2026: "can you say more about the fixed order of summation? All other are approved.
+  The cli tools should be updated now."
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -471,8 +473,8 @@ profile and the baseline describe the same notebook.
   `test_against_baseline` passes, 25/25, with two sites added on the author's word (process
   step 7); every step count is identical to phase 2's except appg line 42, which returns to the
   baseline's; the 8 plots are pixel-identical to the notebook's; `run all --plots` takes 46 s.
-  I21 awaits the author's confirmation. This record and the code are in one commit. Process
-  below.
+  I21 awaits the author's confirmation (items 2-6 confirmed 11 December 2026; item 1 under
+  discussion). This record and the code are in one commit. Process below.
 - [ ] P4 C `nearest_unimodal`; Appendix F's fits
 - [ ] P5 cache, `numbers.json`, `test_paper_numbers`
 - [ ] P6 figures
@@ -797,6 +799,13 @@ Findings (from phase 3, 10 December 2026):
   macOS 26.6.2. The remedy is the author's to run (it needs an administrator password): reinstall
   the tools, `sudo rm -rf /Library/Developer/CommandLineTools` then `xcode-select --install`; or,
   without reinstalling, keep passing the SDK (`make build SDKROOT=…/MacOSX26.5.sdk`).*
+  *Checked 11 December 2026, after the author's report that the tools were updated: the tools
+  are unchanged (`CLTools_Executables` 26.6.0.0.1781586589), `MacOSX26.5.sdk` is gone (the SDKs
+  folder changed on 10 December at 23:56, so `MacOSX.sdk` and `MacOSX26.sdk` now point at
+  nothing), and `MacOSX27.0.sdk` is still there. The default build still fails, and the 26.5
+  workaround with it. `MacOSX15.4.sdk` links: built with `make build
+  SDKROOT=…/MacOSX15.4.sdk`, `make results` prints the committed text except the wall-clock
+  lines, and `make test` passes, 33/33.*
 - R18. **The build leaves `src/pcsr/_core.abi3.so` in the tree, and `.gitignore` does not cover
   it.** An editable install puts the compiled module beside the sources. Built by hand
   (`python src/pcsr/_build_core.py`), it also leaves `_core.c` and `_core.o` there. A change to

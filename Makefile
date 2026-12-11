@@ -8,7 +8,8 @@
 #
 # Without the compiled core the package still runs, on src/pcsr/reference.py (slower);
 # PCSR_PURE=1 forces that. If the build fails to link on macOS, pass an SDK the linker can read,
-# for example: make build SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
+# one of those in /Library/Developer/CommandLineTools/SDKs/, for example:
+#   make build SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk
 
 PYTHON ?= .venv/bin/python
 
