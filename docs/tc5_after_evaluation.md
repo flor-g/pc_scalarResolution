@@ -1,4 +1,4 @@
-## <a id="tc5" name="tc5"></a>Text cell 5: notes after the evaluation
+## <a id="tc5" name="tc5"></a>TS6: notes after the evaluation
 
 Two matters that belong after the evaluation rather than inside the specification: why the model's
 expressiveness depends on the utility basis dimension in a way its convergence proofs do not,
@@ -8,7 +8,7 @@ and a report on the settings of $\mu_u$ probed.
 
 ### <a id="tc5-parta" name="tc5-parta"></a>Part A. the utility basis dimension $m$
 
-Text cell 3 refers to this part. Every result in Sec. 8 is stated for arbitrary fixed $B$ and arbitrary
+TS3 refers to this part. Every result in Sec. 8 is stated for arbitrary fixed $B$ and arbitrary
 $m$, and no proof there constrains the choice; what follows is about what the model can *express*.
 
 *The model's expressive power is sensitive to the column size of $B$.* The $u$ level's only access
@@ -20,9 +20,9 @@ $$\kappa_y=B^{\mathsf T}W\varphi_{L,y}\in\mathbb R^m,
 so two utterances whose projections coincide are indistinguishable to that level, however different
 their exclusion sets. $m$ is therefore a substantive commitment.
 
-**The letter is $\kappa$ and not $c$.** Appendix B writes
+**The letter is $\kappa$ and not $c$.** TS9 writes
 $c_y=B^{\mathsf T}W(\ell_0-\varphi_{L,y})$ for the vector that enters the closed forms of
-Eqs. (15)–(16) and the stationarity equation Eq. (B2). Both are vectors in $\mathbb R^m$ and both
+Eqs. (15)–(16) and the stationarity equation Eq. (9.2). Both are vectors in $\mathbb R^m$ and both
 would naturally be called "the projections", so they are given different letters here. They differ by
 an utterance-independent offset,
 
@@ -31,14 +31,14 @@ $$c_y=B^{\mathsf T}W\ell_0-\kappa_y,\qquad B^{\mathsf T}W\ell_0=[\,0,\;-18.5996\
 
 at the settings used throughout. The parity argument below turns on $\kappa_y$, because $\ell_0$
 contributes the same amount to every entry and therefore cannot separate them; everything in
-Appendix B turns on $c_y$.
+TS9 turns on $c_y$.
 
 #### <a id="tc5-m1-degenerate" name="tc5-m1-degenerate"></a>$m=1$ is degenerate
 
 The three exclusion sets of Eq. (5) are built from a single pair of thresholds
 $\pm\theta_L$. (The endpoints $s=0,1$ lie outside the open interval and carry no quadrature mass, so they
 are represented as the neighbourhoods $|\zeta|\ge\theta_L$; $\theta_L$ is semantic, and
-Appendix A gives its denotation.) Their pairwise differences are consequently very symmetric:
+TS8 gives its denotation.) Their pairwise differences are consequently very symmetric:
 
 $$\chi_{\textit{all}}-\chi_{\textit{some}}=\mathbb 1_{(-\theta_L,\,\theta_L)},
 \qquad
@@ -60,7 +60,7 @@ With $m=1$ and a basis of definite parity, two of the three utterances receive *
 states, at every $\theta_u$, $\Lambda$ and $\mu_u$. Their beliefs still differ, since Eq. (15) carries
 $\ell_0-\varphi_L$ into $\varphi_S^\ast$ without passing through the $u$ level; what is lost is the
 utility level's purchase on the pair, so the contrast between them no longer depends on $\theta_u$.
-Appendix C §6 measures that independence and records it as Eq. (C3).
+TSA §6 measures that independence and records it as Eq. (A.3).
 
 A profile of no definite parity escapes the argument and does separate all three, but it confounds
 into one coordinate the two things a basis can do to a log-density, which Part B §2 separates as
@@ -81,7 +81,7 @@ weight per basis direction. Part B below reads what each component does.
 Six settings of $\mu_u$ run against Code Cell 1. The configuration is held fixed
 throughout: Gaussian base world prior, $\Lambda=8$, $\theta_L=2.9444$ ($n=10$), $m=2$,
 every $\sigma=1$, $K=101$, and $\theta_u$ **held at $1$ as a control**. Holding it is the point of
-the report: $\theta_u^\ast$ is itself a function of $\mu_u$ (Appendix B), so a table at each
+the report: $\theta_u^\ast$ is itself a function of $\mu_u$ (TS9), so a table at each
 setting's own $\theta_u^\ast$ mixes $\mu_u$'s direct path into $\varphi_S$ with its path through
 the learned parameter, and only a fixed $\theta_u$ isolates the first. The invariance of §1 holds at
 *any* fixed value, and $1$ is chosen for legibility, not because the model sits there; it does not,
@@ -123,7 +123,7 @@ agreeing to $3.6\times10^{-15}$, which is machine epsilon and not a tolerance.
 
 **At fixed $\theta_u$, $\mu_u$ therefore moves no contrast between utterances**, and this is a
 measurement, not a reading. The qualifier is necessary: $\theta_u^\ast$ depends on $\mu_u$
-(Appendix B), so once $\theta_u$ is learned, $\mu_u$ reaches contrasts through it. Sweeping
+(TS9), so once $\theta_u$ is learned, $\mu_u$ reaches contrasts through it. Sweeping
 $\mu_u=v\,[1,1]$ from $v=0.2$ to $v=3.0$ carries $\theta_u^\ast$ from $-143.2577$ to $-8.8983$, and
 with it $\max\lvert\varphi_S^\ast(\textit{all})-\varphi_S^\ast(\textit{some})\rvert$ from $5.8608$
 to $5.8152$, a movement of $0.8\%$ that is nevertheless fifteen orders of magnitude above the
@@ -132,7 +132,7 @@ settings rather than along a ray: re-learning $\theta_u^\ast$ for each of them m
 contrasts by $3.19\times10^{-2}$, against the $3.6\times10^{-15}$ they move at fixed $\theta_u$. The
 tables in this report are the control, and the learned tables beside them are the model.
 
-**What the structural result does not settle.** The mass shift criterion reported in Text cell 4 Part C is not a contrast between
+**What the structural result does not settle.** The mass shift criterion reported in TS4 Part C is not a contrast between
 utterances: $\Delta_y$ compares one utterance's belief against its own literal listener
 $q_{\mathrm{lit},y}$ (Eq. 37), and it is a $q$-mass (Eq. 27), nonlinear in $\varphi_S$. The
 invariance above therefore does not transfer to it, and measurement confirms that it does not:
@@ -190,11 +190,11 @@ and $\varphi_u$ is accordingly set by $\varepsilon_S$ from below rather than by 
 That reading belongs to the control and does not survive learning: the field that terminates the
 chain is $\theta_uB\mu_u$, not $\mu_u$, and at $\theta_u^\ast=-28.4375$ its norm is $40.2167$,
 $1.33\times$ the norm of $\ell_0$ rather than a twenty-first of it. What stays true at either value
-is why the degeneracy at $\mu_u=0$ (§5, Appendix B) needed a closed-form analysis to detect: at
+is why the degeneracy at $\mu_u=0$ (§5, TS9) needed a closed-form analysis to detect: at
 $\theta_u=1$ the quantity whose vanishing destroys identifiability is an order of magnitude below
 everything around it, and no reading of the tables would have shown it.
 
-**The midpoint of both scales is $0$, which Text cell 3 §3 forbids.** Each effect inverts under
+**The midpoint of both scales is $0$, which TS3 §3 forbids.** Each effect inverts under
 $\mu_{u,j}\to-\mu_{u,j}$, and since $\varphi_S^\ast$ is affine in $\mu_u$ (§1) a signed pair
 straddles the zero value exactly:
 
@@ -203,7 +203,7 @@ $$\varphi_S^\ast(+v\,e_j)+\varphi_S^\ast(-v\,e_j)=2\,\varphi_S^\ast(0),
 
 verified to $7.1\times10^{-15}$ for $j=1,2$ and $v\in\{0.25,0.5,1,2\}$ (Code Cell 3), again at the
 $\theta_u=1$ control. Under learning the identity cannot even be posed: its right-hand side needs
-$\varphi_S^\ast(0)$, and at $\mu_u=0$ there is no $\theta_u^\ast$ to evaluate it at (Appendix B).
+$\varphi_S^\ast(0)$, and at $\mu_u=0$ there is no $\theta_u^\ast$ to evaluate it at (TS9).
 What the learned sweep shows instead is the symmetry, $\theta_u^\ast(-v)=-\theta_u^\ast(+v)$ and
 identical beliefs at $\pm v$. Reading $\mathbb E[s]$ across the sweep at the control separates the
 two shapes cleanly:
@@ -300,7 +300,7 @@ with $\mu_u$ acting on the utterances differently.
 #### <a id="tc5-5" name="tc5-5"></a>5. Disposition
 
 $\mu_u$ is fixed at $[1,1]$. It **cannot** be $0$: the terminating contribution $\theta_u B\mu_u$
-would vanish for every $\theta_u$, leaving $\theta_u$ unidentifiable (Text cell 3 §3, Appendix B).
+would vanish for every $\theta_u$, leaving $\theta_u$ unidentifiable (TS3 §3, TS9).
 At $\mu_u=0$ the terminating level stops regularizing $\theta_u$ altogether.
 
 Nothing is stipulated about $\varepsilon_u$ by this choice: Eq. (11) gives $r_u=\varphi_u-\mu_u$, so
@@ -325,7 +325,7 @@ status.
 
 The six settings above are lattice points in one quadrant, which is the wrong shape for this
 parameter on three counts. $\mu_u$ lives in $\mathbb R^2$, so a sweep of it is a sweep of a *plane*.
-The excluded set is not a point: Text cell 3 §3 requires $\mu_u\neq0$, and Appendix B sharpens that to
+The excluded set is not a point: TS3 §3 requires $\mu_u\neq0$, and TS9 sharpens that to
 $\langle\mu_u,\sum_y c_y\rangle\neq0$, which is a requirement on **direction** and removes two whole
 rays. And the pair $(\theta_u,\mu_u)$ carries an exact symmetry, so half the plane is redundant.
 Code Cell 3 sweeps it in polar coordinates, at five radii and twelve directions.
@@ -345,7 +345,7 @@ sweep as $\theta_u^\ast(\text{angle}+180^\circ)=-\theta_u^\ast(\text{angle})$, e
 **The excluded rays.** At the settings here $\sum_y c_y=[+9.1191,\,-50.0310]$, so
 $\langle\mu_u,\sum_y c_y\rangle=0$ on the two rays at $10.33^\circ$ and $190.33^\circ$. Approaching
 them, $\theta_u^\ast$ diverges: at $r=1$ the sweep reads $127.94$ at $0^\circ$ against $23.40$ at
-$90^\circ$, and at $r=0.25$ it reads $514.17$ at $0^\circ$. That is Appendix B's requirement made visible: what
+$90^\circ$, and at $r=0.25$ it reads $514.17$ at $0^\circ$. That is TS9's requirement made visible: what
 $\mu_u\neq0$ excludes is a point, what identifiability actually excludes is a direction, and the
 default $\mu_u=[1,1]$ sits $34.67^\circ$ from the nearer ray. That margin is a property of this
 $\ell_0$ and this $\Lambda$, since $\sum_y c_y$ moves with both.

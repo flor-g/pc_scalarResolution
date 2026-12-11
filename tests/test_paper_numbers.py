@@ -216,7 +216,7 @@ ENTRIES = [
           at(f"{F14}/a/absolute_max/both/elicited/model"), ".3f"),
     entry(DRAFT, "Using R1 to translate elicited priors", "The minimum class gives {} compared",
           at(f"{F14}/a/absolute_min/both/uniform/model"), ".3f"),
-    entry(DRAFT, "Using R1 to translate elicited priors", "compared with {}. The notebook",
+    entry(DRAFT, "Using R1 to translate elicited priors", "compared with {}. The technical",
           at(f"{F14}/a/absolute_min/both/elicited/model"), ".3f"),
     *[entry(DRAFT, "The bars denote means over the scored rows.", template, at(f"{F3}/{path}"), fmt)
       for template, path, fmt in (
@@ -346,7 +346,7 @@ ENTRIES = [
           ("tempering contributing {} and", "absolute_max", "shape", "tempered - q_lit"),
           ("and {} and utility", "absolute_max", "artifact", "tempered - q_lit"),
           ("utility {} and +0.20", "absolute_max", "shape", "model - tempered"),
-          ("+0.06 and {} (nbax", "absolute_max", "artifact", "model - tempered"))],
+          ("+0.06 and {} (TSC", "absolute_max", "artifact", "model - tempered"))],
     entry(DRAFT, "Much of the top-cut concentration comes from", "comes from {} participants",
           sum_of("appf_xiang/F.15/c/shape/participants", "appf_xiang/F.15/c/artifact/participants"), "word"),
     entry(DRAFT, "Much of the top-cut concentration comes from", "participants, {} of 56",
@@ -389,7 +389,7 @@ ENTRIES = [
           at("appf_xiang/F.8/absolute_min/shape/model"), ".2f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "from 4.22 to {}, further",
           at(f"{F14}/c/absolute_min/shape/model"), ".2f"),
-    entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "the observed {} (nbax",
+    entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "the observed {} (TSC",
           at("appf_xiang/F.8/absolute_min/shape/data"), ".2f"),
     entry(DRAFT, "The architecture predicts the extreme-favouring posterior", "reach $R^2={}$",
           at(f"{F3}/absolute_max/model/r2"), ".3f"),

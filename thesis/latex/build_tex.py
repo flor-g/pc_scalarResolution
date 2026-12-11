@@ -40,7 +40,7 @@ FIGURES = {
               r"proportion $s$ on the top axis: the Voronoi boundaries between the counts $k/n$ at $n=10$, the "
               r"threshold $\pm\theta_L=\pm\log(2n-1)$, and the region each entry excludes ($\chi_y=1$; §3.2). "
               r"(b) The two columns of the utility basis $B$: the odd column (tilt) and the even column (width), "
-              r"orthonormal under the quadrature and orthogonal to the constant field (§3.5; nbax C)."),
+              r"orthonormal under the quadrature and orthogonal to the constant field (§3.5; TSA)."),
     "network": ("fig11_network", r"\linewidth",
                 r"\textbf{The network in the convention of Bogacz (2017).} Each circle is a group of units, $K$ "
                 r"at the lexical and situation levels and their errors, one per grid node, and $m$ at utility and "
@@ -48,7 +48,7 @@ FIGURES = {
                 r"connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through "
                 r"$\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ "
                 r"is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights "
-                r"(§3.4; nbtc 3 §7)."),
+                r"(§3.4; TS3 §7)."),
     "fivepriors": ("fig02_five_priors", r"\linewidth",
                    r"\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over "
                    r"$\zeta=\operatorname{logit}s$ (log scale) of the base world prior, the literal listener "
@@ -56,48 +56,48 @@ FIGURES = {
                    r"$\theta_u^\ast=1580.81$, $1521.48$, $1589.49$, $1499.37$ and $1407.77$ from left to right; "
                    r"$n=10$, $Z=6$, $K=101$. Shading: the cell of \textit{all}, $[\theta_L,Z]$. Triangles: literal "
                    r"and settled modes. Panel legends: each read-out's mass on the cell of \textit{all} "
-                   r"(§4.1.4; nbtc 4b)."),
+                   r"(§4.1.4; TS5)."),
     "plane": ("fig03_plane", r"\linewidth",
               r"\textbf{The concentration--lexical-strength plane.} (a) The criteria satisfied under \textit{some} "
               r"in each cell of the $\mathrm{Beta}(\alpha,1)\times\Lambda$ plane at $Z=6$, $K=101$, each cell at "
               r"its own $\theta_u^\ast$. Hatching: the entry for \textit{no} is overridden (outside H1's domain). "
               r"Dots: the base-prior mode lies inside the cell of \textit{all}. (b) The least sampled $\Lambda$ "
-              r"from which each criterion holds at every larger sampled $\Lambda$ (§4.1.5; nbtc 6)."),
+              r"from which each criterion holds at every larger sampled $\Lambda$ (§4.1.5; TS7)."),
     "planeZ": ("fig03s_plane_by_half_width", r"\linewidth",
                r"\textbf{The plane at five half-widths.} Panel (a) of Fig.~\ref{fig:plane} at $Z=5$, 6, 7, 8 and "
                r"10, with the node spacing held at $0.12$; encoding as in Fig.~\ref{fig:plane}a "
-               r"(§§4.1.5 and 4.1.7; nbax A)."),
+               r"(§§4.1.5 and 4.1.7; TS8)."),
     "cost": ("fig09_cost", r"\linewidth",
              r"\textbf{Where the criteria first hold, and what learning costs.} Under $\mathrm{Beta}(64,1)$ at "
              r"$\Lambda=512$, the state-to-error timescale separation that Eq.~(3.9) requires along the gain ray "
              r"from $0$ to $\theta_u^\ast$, with the condition number of Eq.~(6.2). Markers: onset of the mode "
              r"and mass conjunctions, the halt of the slow flow under the implemented tolerance, and "
-             r"$\theta_u^\ast$ (§4.1.6; nbtc 4, 4b; nbax G)."),
+             r"$\theta_u^\ast$ (§4.1.6; TS4, TS5; TSD)."),
     "atoms": ("fig08_atoms", r"\linewidth",
               r"\textbf{The least number of atoms.} (a) The full network's mass on the cell of \textit{all} under "
               r"\textit{some} against $n$ at $\Lambda=512$, $Z=6$; filled markers: mode position holds; ticks: "
               r"each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$; open markers: a lexical "
-              r"entry fails to hold at that $n$ (§4.1.7; nbax A)."),
+              r"entry fails to hold at that $n$ (§4.1.7; TS8)."),
     "direction": ("fig07_mode_direction", r"0.62\linewidth",
                   r"\textbf{Direction of mode displacement under \textit{some}.} Displacement of the settled mode "
                   r"from the literal mode, in grid nodes, against the literal mode's location, for every cell of "
                   r"the $Z=6$ plane in which the mode moves (filled: in H1's domain; open: entry overridden), "
-                  r"coloured by $\Lambda$, and for the four diffuse priors at $\Lambda=512$ (§4.1.7; nbax C §8)."),
+                  r"coloured by $\Lambda$, and for the four diffuse priors at $\Lambda=512$ (§4.1.7; TSA §8)."),
     "landscape": ("fig10_fit_landscape", r"0.9\linewidth",
-                  r"\textbf{The $R^2$ landscape.} $R^2$ against Experiment~3 over Appendix F's ladder of $n$ and "
+                  r"\textbf{The $R^2$ landscape.} $R^2$ against Experiment~3 over TSC's ladder of $n$ and "
                   r"$\Lambda$, for each class and read-out. Outlined: cells within $0.005$ of the panel's maximum. "
-                  r"Star: the located full-network fit (§4.2.2; nbax F §3)."),
+                  r"Star: the located full-network fit (§4.2.2; TSC §3)."),
     "profiles": ("fig04_profiles", r"0.9\linewidth",
                  r"\textbf{Degree profiles by class and image type.} Mean mass at each image position, in the "
                  r"adjective's own ordering: Experiment~1's elicited prior, the literal listener, the tempered "
                  r"control, the full network and Experiment~3's response proportions, at each class's located "
-                 r"full-network fit (§§4.2.2--4.2.4; nbax F §§4--5)."),
+                 r"full-network fit (§§4.2.2--4.2.4; TSC §§4--5)."),
     "antonyms": ("fig05_antonyms", r"0.9\linewidth",
                  r"\textbf{The antonym relation in Experiment~2.} Top: the summed mean truth judgements of a "
                  r"maximum adjective at position $k$ and its minimum antonym at $6-k$, against complementarity, "
                  r"with and without the participants who mark only the top image for minimum adjectives. Bottom: "
                  r"after that exclusion, minimum-adjective cuts against maximum-adjective cuts mapped by "
-                 r"$k\mapsto7-k$ (§4.2.6; nbax F §§8, 11)."),
+                 r"$k\mapsto7-k$ (§4.2.6; TSC §§8, 11)."),
 }
 NUMBER = {}      # figure number -> key, set per document from the order of its FIGURE markers
 
@@ -206,7 +206,7 @@ def figure_block(key, caption=None, placement="tbp"):
     caption = caption or default_caption
     path = f"{FIGDIR}/{name}.pdf"
     missing = (r"\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs "
-               r"Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} "
+               r"TSC's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} "
                r"from the repository root.\vspace{1.5em}}}")
     return ("\n```{=latex}\n\\begin{figure}[" + placement + "]\n\\centering\n"
             f"\\IfFileExists{{{path}}}{{\\includegraphics[width={width}]{{{path}}}}}{{{missing}}}\n"

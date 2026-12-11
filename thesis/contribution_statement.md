@@ -6,7 +6,7 @@ Each category is rated on the three levels of the contribution statement guideli
 
 **Experimental methodology: 1, student-led.** The student chose the methodology, a predictive-coding architecture evaluated by simulation, and designed the evaluation procedure. The supervisor(s) provided suggestions and feedback.
 
-**Implementation of experiment: 1, student-led.** The student implemented the architecture, its simulations and the evaluation criteria in the accompanying notebook, `main.ipynb`. No stimuli were designed for this paper, since the adjective items are those of Xiang et al. (2022). The supervisor(s) provided suggestions and feedback.
+**Implementation of experiment: 1, student-led.** The student implemented the architecture, its simulations and the evaluation criteria in the accompanying codebase. No stimuli were designed for this paper, since the adjective items are those of Xiang et al. (2022). The supervisor(s) provided suggestions and feedback.
 
 **Data collection: not applicable.** No participants were recruited or tested for this paper. The human data analysed are the published data of Xiang et al. (2022).
 

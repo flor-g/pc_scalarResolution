@@ -1,4 +1,4 @@
-## <a id="tc4b" name="tc4b"></a>Text cell 4b: Part D at a strong $\Lambda$
+## <a id="tc4b" name="tc4b"></a>TS5: Part D at a strong $\Lambda$
 
 Code Cell 2b repeats the evaluations of Part D with $\Lambda=512$ for every base world prior and
 every utterance, each configuration at its own learned $\theta_u^\ast$: Part D's four base world priors and a
@@ -13,8 +13,8 @@ entry excludes, and those columns of Part D measure $\ell_0$ overriding the entr
 criteria. The delta-like base world prior needs a stronger lexicon still. A literal $P_0(s{=}1)=1$ is not
 representable, since $s$ lies in the *open* interval, $\zeta=\operatorname{logit}(1)$ is off the
 grid, and $\ell_0$ would be $-\infty$ almost everywhere, making $r_S$ infinite. We therefore use the
-limit family $\mathrm{Beta}(\alpha,1)$ that Text cell 6 sweeps. $\alpha=64$ puts the mode in $\zeta$
-at $\log\alpha=4.16$, inside the all-region and clear of the grid ceiling Text cell 6 describes; it
+limit family $\mathrm{Beta}(\alpha,1)$ that TS7 sweeps. $\alpha=64$ puts the mode in $\zeta$
+at $\log\alpha=4.16$, inside the all-region and clear of the grid ceiling TS7 describes; it
 carries $95.7\%$ of its mass in the all-region and only $0.95\%$ on the top node, and the three
 utterances are still $0.0057$ apart in $\mathbb E[s]$ there, whereas by $\alpha=1024$ they are
 $0.0003$ apart and the probe would be measuring the truncation. $\Lambda$ must rise with $\alpha$, or $\ell_0$ simply overrides the entry: Eq. (41) puts the threshold at
@@ -73,7 +73,7 @@ listener within each panel.
 $\mathrm{Beta}(3,1)$ base world priors it sits at $s=0.9072$, $0.9168$, $0.8966$ and $0.9168$, between five and
 seven grid nodes below the cell and far above the modes of $\ell_0$, at $0.5000$, $0.5000$, $0.2535$ and
 $0.7465$. Only under the delta-like base world prior is the mode of $\ell_0$ inside the cell, at $0.9852$, while the mode of $\varphi_S^\ast$ is outside it, at $s=0.9468$, both at $\theta_u^\ast$ and at the
-realizable $\theta_u$ of Text cell 4's *Integration cost and conditioning*. That mode is one grid node below $\theta_L$: the largest $\varphi_S^\ast$ inside the cell falls short of the largest
+realizable $\theta_u$ of TS4's *Integration cost and conditioning*. That mode is one grid node below $\theta_L$: the largest $\varphi_S^\ast$ inside the cell falls short of the largest
 outside it by $0.081$ at $\theta_u^\ast$ and by $0.076$ at the realizable $\theta_u$. On grids of
 $201$, $401$ and $801$ nodes the mode stays outside, by $0.114$, $0.053$ and $0.031$, and on the
 finest it moves up to $s=0.9476$.
@@ -86,7 +86,7 @@ mode position criterion is met in all eight and the mode shift criterion in two,
 base world prior's; the mode and mass shift criteria agree in four of the eight. In grid steps the mode lies $19$,
 $20$, $27$ and $11$ nodes above the mode of $\ell_0$ under the four diffuse base world priors and $11$ below it
 under the delta-like base world prior. The flat row is the plane's cell $(1,512)$, one of the $21$ cells
-Appendix C §8 tabulates where the mass shift criterion is met and the mode shift criterion is not.
+TSA §8 tabulates where the mass shift criterion is met and the mode shift criterion is not.
 
 Under *no*
 and *all* the mode sits at $s=0.0025$ and $0.9975$ under every base world prior, inside the cells of those two

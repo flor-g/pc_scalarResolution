@@ -1,4 +1,4 @@
-## <a id="appb" name="appb"></a>Appendix B: the stationary point of $\theta_u$, its locality, and alternative spaces
+## <a id="appb" name="appb"></a>TS9: the stationary point of $\theta_u$, its locality, and alternative spaces
 
 **The premise §8.5 rests on is $\mu_u\neq0$.** The terminating
 contribution to $g_S$ is $\theta_u B\mu_u$. At $\mu_u=0$, the contribution vanishes for every $\theta_u$. Thus, varying
@@ -17,14 +17,14 @@ $\tilde{F}$ to a ratio of quadratics in the single scalar $\theta_u$:
 $$\tilde{F}(\theta_u)=\mathrm{const}-\frac{\lVert\theta_u\mu_u-c\rVert^{2}}
 {2\big(\sigma_u\theta_u^{2}+S\big)},\qquad S=\sigma_L+\sigma_S,\qquad
 c=B^{\mathsf T}W\big(\ell_0-\varphi_L\big),
-\tag{B1}$$
+\tag{9.1}$$
 
 $\mathrm{const}$ collecting what $\theta_u$ cannot reach. Stationarity is therefore the quadratic
 
 $$\sigma_u\langle\mu_u,c\rangle\,\theta_u^{2}
 +\big(S\lVert\mu_u\rVert^{2}-\sigma_u\lVert c\rVert^{2}\big)\,\theta_u
 -S\langle\mu_u,c\rangle=0,
-\tag{B2}$$
+\tag{9.2}$$
 
 That is the stationarity equation for a single utterance. Here $c_y=B^{\mathsf T}W(\ell_0-\varphi_{L,y})$ is that utterance's target
 projected onto the utility basis, one vector in $\mathbb R^m$ per entry, and
@@ -47,11 +47,11 @@ $$\sum_y\lVert\theta_u\mu_u-c_y\rVert^{2}
 =3\theta_u^{2}\lVert\mu_u\rVert^{2}
 -2\theta_u\Big\langle\mu_u,\sum_y c_y\Big\rangle
 +\sum_y\lVert c_y\rVert^{2}.
-\tag{B3}$$
+\tag{9.3}$$
 
 The individual $c_y$ reach $\theta_u$ only through the term linear in it, that is, only through their sum.
 
-**What $\theta_u^\ast$ is a function of.** Everything in Eq. (B2) is fixed by the configuration, so
+**What $\theta_u^\ast$ is a function of.** Everything in Eq. (9.2) is fixed by the configuration, so
 $\theta_u^\ast$ is too: $\ell_0$ and $\Lambda$ through each $c_y$, $\mu_u$ through both the linear
 term and $\lVert\mu_u\rVert^2$, $\theta_L$ (hence $n$) through $\chi_y$, the grid $K$ and its
 half-width through the quadrature, the mask sharpness through $\chi_y$ again, $B$ and $m$ through
@@ -60,14 +60,14 @@ $c_y$ enter the sum and with what weights. A configuration is therefore not a ne
 parameter set for it but a network with a parameter *implied* by it, and two configurations that
 differ in any of these carry two different $\theta_u^\ast$. This is why every evaluation re-learns
 it wherever it respawns, and why the value ranges from $-557.67$ to $+12228.42$ across the plane of
-Text cell 6 and reaches $+5950.63$ under a flat base world prior at $\Lambda=8$. Those extremes are not
+TS7 and reaches $+5950.63$ under a flat base world prior at $\Lambda=8$. Those extremes are not
 samples from a continuum: they are neighbourhoods of the ray named below, where $\theta_u^\ast$
 diverges and changes sign.
 
-**The standing requirement, stated exactly.** §3 requires $\mu_u\neq0$. What Eq. (B2) actually needs is
+**The standing requirement, stated exactly.** §3 requires $\mu_u\neq0$. What Eq. (9.2) actually needs is
 $\langle\mu_u,\sum_y c_y\rangle\neq0$, which is strictly stronger: $\mu_u=0$ violates it
 automatically, but so would any nonzero $\mu_u$ orthogonal to $\sum_y c_y$. There the leading and
-constant coefficients of Eq. (B2) vanish together, so one root reaches $\theta_u=0$ and the other
+constant coefficients of Eq. (9.2) vanish together, so one root reaches $\theta_u=0$ and the other
 diverges, which is the ray taken up below. What $\theta_u=0$ then is depends on the linear
 coefficient: a maximizer of $\tilde{F}$ when $3S\lVert\mu_u\rVert^2>\sigma_u\sum_y\lVert c_y\rVert^2$,
 a minimizer when the inequality is reversed, and one point of a constant $\tilde{F}$ at
@@ -76,22 +76,22 @@ the three gradients equally, so the operative quantity is $3\,\mathbb E_{p(y)}[c
 $p(y)$, and a non-uniform exposure moves $\theta_u^\ast$ accordingly.
 
 **That uniformity is a stipulation of this phase, and is labelled as one.** It is the same move as
-fixing every $\sigma$ at $1$ (Text cell 3, preamble item 3), and for the same reason: a quantity
+fixing every $\sigma$ at $1$ (TS3, preamble item 3), and for the same reason: a quantity
 this phase does not model is set to the value that treats every channel alike (there every connection,
 here every utterance), and that value is the one which makes the quantity vanish from
-the formula, leaving the bare $\sum_y c_y$ that Eq. (B3) already writes. Nothing here measures how
+the formula, leaving the bare $\sum_y c_y$ that Eq. (9.3) already writes. Nothing here measures how
 far a non-uniform $p(y)$ would move $\theta_u^\ast$; the claim is only that it would.
 
 **What the ensemble contains is stipulated too**, and the two stipulations belong together. This
-phase takes the inventory to hold at least one entry $\chi$ together with $\ker\chi$ (Appendix D §1).
+phase takes the inventory to hold at least one entry $\chi$ together with $\ker\chi$ (TSB §1).
 The evaluation's ensemble meets it with *some* and *no*, each the other's kernel; *all* is a further
-member, whose kernel, the O corner of Appendix C §4, is not in the ensemble (Appendix D §1). Membership does not follow from what a participant was shown: presence in the inventory
+member, whose kernel, the O corner of TSA §4, is not in the ensemble (TSB §1). Membership does not follow from what a participant was shown: presence in the inventory
 follows from exposure somewhere, not from exposure in a particular experiment, and the converse
 does not hold. Under the alternatives level the accompanying paper proposes (§5.2.2), each level holds a pair and only a pair of
 entries, each the kernel of the other, so the pair would be a **consequence** rather than a stipulation; at this phase it is a stipulation and is written as
 one.
 
-The roots of Eq. (B2) have product $-S/\sigma_u<0$, so whenever $\langle\mu_u,c\rangle\neq0$
+The roots of Eq. (9.2) have product $-S/\sigma_u<0$, so whenever $\langle\mu_u,c\rangle\neq0$
 there is **exactly one root of each sign**: the maximizer is the one with
 $\operatorname{sign}\theta_u^\ast=\operatorname{sign}\langle\mu_u,c\rangle$ and the other is a
 minimum, which ascent cannot cross. At $\mu_u=[1,1]$ this is a genuine interior maximum at
@@ -133,7 +133,7 @@ constructor default would supply, has no such guarantee: it sits on the far side
 wherever $\theta_u^\ast<0$, which is the default configuration among many others, and ascent from
 it then runs away to $-\infty$ rather than to the maximizer.
 
-At $\theta_u=0$ the network is the **tempered control** of Text cell 4 Part C,
+At $\theta_u=0$ the network is the **tempered control** of TS4 Part C,
 $\varphi_S^\ast=(\ell_0-\varphi_L)/2$, and not the literal listener $q_{\mathrm{lit}}$, which
 requires $\sigma_S\to\infty$ as well. The flow therefore begins at a tempered version of the
 control and moves away from it; it does not begin at the baseline the mass shift criterion is measured against.
@@ -146,12 +146,12 @@ with the gradient still at $-1.997$ and $\tilde{F}$ rising monotonically through
 the integration establishes is therefore the direction of the flow, the monotone rise, and a
 shrinking gradient.
 
-The value of $\theta_u^\ast$ is supplied by Eq. (B2), which is exact, and cross-checked against an
+The value of $\theta_u^\ast$ is supplied by Eq. (9.2), which is exact, and cross-checked against an
 independent bisection on the reduced gradient (relative gap $4.6\times10^{-14}$). The division of
 labour is not one of convenience: $\theta_u^\ast$ is the **asymptote** of this flow and carries no
 tolerance, which is why it is what the notebook reports, whereas a $\theta_u$ taken *from* the flow
 is **realizable** and carries on its face the tolerance it halted at, a quantity this study does
-not fix. No result here depends on the flow arriving: Text cell 4 shows that the mass criteria it
+not fix. No result here depends on the flow arriving: TS4 shows that the mass criteria it
 reports are met at a $\lvert\theta_u\rvert$ of a few units, which the flow passes within its first
 updates and well below where it halts.
 
@@ -181,7 +181,7 @@ $\tilde{F}=-420.209$ rather than $0$). Promoting $\theta_u$ to the matrix of §8
 repair this: one $\theta_u$ is shared across utterances, so zeroing all three at once would require
 $c_{\textit{no}}=c_{\textit{some}}=c_{\textit{all}}$, and those differ by up to $21.58$.
 
-$\theta_u$ is identified regardless, because Eq. (B1) is a ratio of quadratics and not a residual to
+$\theta_u$ is identified regardless, because Eq. (9.1) is a ratio of quadratics and not a residual to
 be zeroed: it trades fit against the cost of the terminating prior, $\lVert\varphi_u-\mu_u\rVert^{2}$, and that trade has
 an interior optimum whenever $\langle\mu_u,c\rangle\neq0$. The argument therefore has a **weaker premise and a wider reach** than Bogacz's, since it never asks the generative model to be able to fit the
 situation level at all. What $\mu_u\neq0$ buys is not exact solvability but a nonzero
@@ -281,18 +281,18 @@ $MC^{-1}$ off that ray grow as $1/c$. $\tilde{F}$ therefore has no maximizer in 
 every settled $\varphi_u$ lies on $\mu_u$'s ray, and learning drives $M$ off to infinity. The scalar
 $\theta_u$ admits only $C=cI$, which fixes $\mu_u$ only at $c=1$, so the degeneracy does not arise:
 $\mu_u$ anchors the one direction the scalar has. This is the second reason for the scalar, beside the
-single projection: it gives $\theta_u^\ast$ a value the configuration fixes (Eq. B2).
+single projection: it gives $\theta_u^\ast$ a value the configuration fixes (Eq. 9.2).
 
 **What fails at $m>1$.** At $m=1$, Eq. (20) reads $\varphi_u\langle\varepsilon_S,b\rangle$: one
 presynaptic activity, one pooled error signal, one synapse. At $m>1$ the same gradient is
 
 $$\frac{\partial F}{\partial\theta_u}
 =\sum_{j=1}^{m}\varphi_{u,j}\big\langle\varepsilon_S,b_j\big\rangle.
-\tag{B4}$$
+\tag{9.4}$$
 
 Every summand is itself a legitimate Hebbian product, formed where column $j$ meets the error field.
 **The violation is the sum.** $\theta_u$ is one scalar gaining all $m$ columns, so moving it requires
-the whole of Eq. (B4), and the $j$-th synapse holds $\varphi_{u,j}$ and
+the whole of Eq. (9.4), and the $j$-th synapse holds $\varphi_{u,j}$ and
 $\langle\varepsilon_S,b_j\rangle$ and nothing else: the remaining $m-1$ terms are formed at synapses
 on other neurons. A synapse cannot read them, which is what the constraint of local plasticity
 forbids.
@@ -308,7 +308,7 @@ rule needs into one neuron's activity. Here that means a descending relay of $K$
 $r=B\varphi_u$, each forming $\sum_jB_{kj}\varphi_{u,j}$ in its own dendrite, with $\theta_u$ moved
 onto the relay's projection to $\varepsilon_S$. The update then reads $\langle\varepsilon_S,r\rangle$.
 But $\langle\varepsilon_S,r\rangle=\sum_j\varphi_{u,j}\langle\varepsilon_S,b_j\rangle$, which is
-Eq. (B4) again, and no unit receives it: the ascending path delivers $\langle\varepsilon_S,b_j\rangle$
+Eq. (9.4) again, and no unit receives it: the ascending path delivers $\langle\varepsilon_S,b_j\rangle$
 to each $\varphi_{u,j}$ separately. The relay's projection runs from $K$ units to $K$ units, so a gain
 shared across it is shared across synapses on different neurons, which is the weight sharing defined
 above. And the sum the relay relocates, the forward prediction, was already local computation, since
@@ -318,7 +318,7 @@ already. The relay was implemented and is retired; it moves no number.
 **The departure, stated.** At the $m=2$ this implementation runs, the update of $\theta_u$ is not
 local, and this phase does not repair it. What would remove it is one opposition per level, with one
 utility dimension, $m=1$, which the accompanying paper proposes as its alternatives level (§5.2.2);
-Appendix C shows why $m=1$
+TSA shows why $m=1$
 cannot serve the present three-member inventory at one level.
 
 ---

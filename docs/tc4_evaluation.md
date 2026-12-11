@@ -1,4 +1,4 @@
-## <a id="tc4" name="tc4"></a>Text cell 4: evaluation
+## <a id="tc4" name="tc4"></a>TS4: evaluation
 
 The evaluation has four parts.
 
@@ -9,7 +9,7 @@ forms of Eqs. (15)-(16), the fixed-point identities of Eq. (17), monotonicity of
 of the relaxation rate from $\varphi_L$ (Sec. 8.1(iii)), agreement of the analytic messages
 with finite differences (Sec. 7), stability of the belief under grid refinement (Sec. 1), and
 compatibility with a smooth lexical field (Sec. 9.2). Three of the fourteen concern the learned
-parameter: that $\theta_u^\ast$ of Eq. (B2) agrees with an independent bisection on the reduced
+parameter: that $\theta_u^\ast$ of Eq. (9.2) agrees with an independent bisection on the reduced
 gradient (relative gap $4.6\times10^{-14}$), that $\tilde{F}$ has an interior maximum there
 rather than an asymptote (margin $+0.2398$), and that Eq. (20) ascends toward it from
 $\theta_u(0)=0$, which is the flow as Sec. 8.5 describes it and not a check that it arrives.
@@ -64,7 +64,7 @@ named first, because the criteria are relations between them.
 
 **The pragmatic listener and the literal baseline.** Write $q_y$ for the settled read-out under
 utterance $y$, the pragmatic listener, written $q_H$ where the contrast needs a name. The baseline
-it is measured against, and the dashed line in every panel of Part D and Text cell 4b, is
+it is measured against, and the dashed line in every panel of Part D and TS5, is
 $q_{\mathrm{lit}}$, the
 **untempered literal listener**: the belief $\varphi_S=\ell_0-\varphi_L$ that the base world prior
 and the lexical entry fix between them, whose read-out is $p_0e^{-\Lambda\chi_y}$ normalized, the
@@ -84,7 +84,7 @@ $q_{\mathrm{lit}}$ therefore carries both the tempering and the utility level, a
 the two masses side by side, and the shift split into the two parts, so that they can be read off.
 
 The control is also **where learning starts**: Eq. (20) is integrated from $\theta_u(0)=0$, so the
-model begins at the tempered control and moves away from it as $\theta_u$ rises (Text cell 3, under
+model begins at the tempered control and moves away from it as $\theta_u$ rises (TS3, under
 Eq. 20). That makes the tempering the shift's starting value rather than a fixed offset carried
 throughout: under the default Gaussian base world prior the shift for *some* is $+0.0175$ at $\theta_u=0$ and $+0.0008$
 at $\theta_u^\ast$. It does not make the control the baseline, and it does not make it
@@ -92,15 +92,15 @@ $q_{\mathrm{lit}}$: the literal listener needs $\sigma_S\to\infty$ as well, and 
 is ever at it.
 
 **The all-region is the continuous form of the top state.** $\theta_L$ is fixed by
-$\varsigma(-\theta_L)=1/2n$ at $n=10$ (Eq. A5), so the region $\zeta\ge\theta_L$ is $s\ge0.95$, which on
+$\varsigma(-\theta_L)=1/2n$ at $n=10$ (Eq. 8.5), so the region $\zeta\ge\theta_L$ is $s\ge0.95$, which on
 a ten-atom scale contains the atom $s=1$ and no other. $P(\text{all-region})$ of Eq. (27) is
 accordingly what $q(s{=}10)$ names on a discrete scale. The region has two ends and only the near
 one is semantic: $\theta_L$ fixes it, while the far one is the grid's truncation, so the cell's
 extent is $Z-\theta_L$ and $n$ and the half-width bear on it between them. The truncation reaches
 further than the cell's extent, because $B$ is orthonormalized on the grid, so $\varphi_S^\ast$
-itself is shaped by it (Text cell 3 §1). The threshold of Eq.
-(A5) also makes the
-all-region Appendix A's Voronoi **cell of *all***, the proportions closer to $s=1$ than to any
+itself is shaped by it (TS3 §1). The threshold of Eq.
+(8.5) also makes the
+all-region TS8's Voronoi **cell of *all***, the proportions closer to $s=1$ than to any
 other count, so the two names carry one region: *all-region* is written where a $q$-mass is taken
 over it, *cell of all* where a mode is placed against it.
 
@@ -119,8 +119,8 @@ which is kept for comparison with the probabilistic accounts, and are called the
 criterion** and the **mass position criterion** where the read-out needs naming; the posterior of the
 construction itself, the delta at the settled state, is reported beside them in Part D and Text
 cell 4b, with a mode shift and a mode position criterion of its own. The two pairs are not assumed to agree, and they do not always: over the
-plane of Text cell 6 the two position criteria agree in all $121$ cells and the two shift criteria
-disagree in $35$. Eq. (37) is this shift, written out where Text cell 6 maps it.
+plane of TS7 the two position criteria agree in all $121$ cells and the two shift criteria
+disagree in $35$. Eq. (37) is this shift, written out where TS7 maps it.
 
 **Under the default Gaussian base world prior the mass shift criterion is not met.** There
 $\Delta_{\textit{some}}=+0.0008$ at the learned $\theta_u^\ast=-28.4375$: the settled belief holds
@@ -132,7 +132,7 @@ mass shift criterion without meeting it: $+0.0175$ at the start, $+0.0009$ at th
 probe ($\theta_u=-7.567$ after $60$ updates, gradient $-0.627$ and still ascending), $+0.0008$ at
 $\theta_u^\ast$, which the closed form supplies rather than the flow. **Across Part D's four base world priors,
 all at $\Lambda=8$, the conjunction holds under none**: the mass position criterion holds under each and
-the mass shift criterion under none. **With every base world prior at $\Lambda=512$ (Text cell 4b), it holds under three**:
+the mass shift criterion under none. **With every base world prior at $\Lambda=512$ (TS5), it holds under three**:
 the flat base world prior ($\Delta_{\textit{some}}=-0.0146$, $q_H=0.0357$), $\mathrm{Beta}(3,1)$ ($-0.0955$,
 $0.0413$), and the delta-like base world prior concentrated on the all-region, a $\mathrm{Beta}(64,1)$
 approaching a point mass at $s=1$, which needs that $\Lambda$
@@ -143,9 +143,9 @@ form (*Integration cost and conditioning* below). Under the delta-like base worl
 criterion and the mode conjunction of Part D turn on a little earlier, both at
 $\lvert\theta_u\rvert=2.024$, and also hold from there to $\theta_u^\ast$; under Part D's four base world priors
 at $\Lambda=8$ the mode position criterion already holds at $\theta_u=0$ and the mode conjunction
-at no $\theta_u$ (Code Cells 2 and 2b print both). Text cell 6 sweeps the $\mathrm{Beta}(\alpha,1)$
+at no $\theta_u$ (Code Cells 2 and 2b print both). TS7 sweeps the $\mathrm{Beta}(\alpha,1)$
 family, which contains the flat and delta-like base world priors, against $\Lambda$ and finds a band of $33$
-cells where both hold at once (at $K=101$; Appendix A prints the plane at other node counts); the flat and delta-like rows of Text cell 4b are two of them.
+cells where both hold at once (at $K=101$; TS8 prints the plane at other node counts); the flat and delta-like rows of TS5 are two of them.
 
 *Nor is the mass shift criterion, where it is met, specific to* some. Under the Gaussian base world prior at
 $\Lambda=8$ it is met by *all* ($-0.4557$) and by neither *no* ($+0.0003$) nor *some*. The entry
@@ -193,8 +193,8 @@ and $\Delta_{\textit{some}}<0$ holds there at every $\theta_u\neq0$ of either si
 from $10^{-8}$ to $10^{7}$ in magnitude: it tends to the tempering, $-0.0586$, as $\theta_u\to0$, and to the
 limit as $\lvert\theta_u\rvert$ grows, overshooting it slightly on the negative side ($-0.5219$ at $\theta_u=-100$). So the whole of the effect is an amplification of the utterance's own projection onto a
 two-dimensional utility basis. Under the delta-like base world prior those projections, $c_y=B^{\mathsf T}W(\ell_0-\varphi_L)$ in the notation
-Appendix B carries, are $c_{\textit{some}}=[+961.66,-529.77]$ and $c_{\textit{all}}=[+961.66,+208.51]$.
-The two columns of $B$ at $m=2$ (Text cell 3 §3, item 3) are an odd and an even profile in $\zeta$, so the two entries
+TS9 carries, are $c_{\textit{some}}=[+961.66,-529.77]$ and $c_{\textit{all}}=[+961.66,+208.51]$.
+The two columns of $B$ at $m=2$ (TS3 §3, item 3) are an odd and an even profile in $\zeta$, so the two entries
 are identical in the odd (tilt) coordinate and differ only in the even (width) one, which is the only
 coordinate in which they differ at all and the entire source of the *some*/*all* asymmetry above. Doubling a negative width
 coordinate lowers both tails, the all-region among them.
@@ -221,20 +221,20 @@ base world prior, which gives the *all* reading the most support and is where st
 overcome, and under the flat and $\mathrm{Beta}(3,1)$ base world priors; at Part D's $\Lambda=8$ it produces it
 under none of the four. The mass position criterion is met alongside it in all three, $q_H$ holding
 $0.0357$, $0.0413$ and $0.4351$ of the all-region against the half the criterion allows, and in all
-three both criteria are also met off an integrated fixed point. Over the $121$ cells Text cell 6
+three both criteria are also met off an integrated fixed point. Over the $121$ cells TS7
 sweeps, the conjunction holds at $33$, a band that contains the flat and delta-like rows. So the
 conjunction is reached in this architecture without explicit competition among alternatives, under three of five
 base world priors at a lexical strength where every entry holds and over a band of the plane, and not under
 Part D's four base world priors at $\Lambda=8$. Regarding whether direct alternative competition also contributes, and in what proportion, the implementation at this phase makes no prediction about either way.
 
-Appendix B's *Alternative Spaces* section takes up the further question of what would be the nature of an implicature reaching
+TS9's *Alternative Spaces* section takes up the further question of what would be the nature of an implicature reaching
 the belief through the learned $\theta_u^\ast$, namely conventionalized by exposure rather than
 computed. This nature is a separate commitment from the one this part discussed.
 
 ### <a id="tc4-partd" name="tc4-partd"></a>Part D
 **D** repeats the demonstration and the implicature probe under four base world priors, all at
 $\Lambda=8$: a Gaussian in $\zeta$ (equivalently, $s$ logit-normal), a literal
-$\mathrm{Uniform}(0,1)$ over the proportion, and two skewed $\mathrm{Beta}$ base world priors. Text cell 4b
+$\mathrm{Uniform}(0,1)$ over the proportion, and two skewed $\mathrm{Beta}$ base world priors. TS5
 runs the same four, and a delta-like $\mathrm{Beta}(64,1)$ concentrated on the all-region, at
 $\Lambda=512$. The two beliefs being compared, the $\theta_u$ control kept beside them, the
 all-region and the two criteria are all as Part C defines them.
@@ -286,16 +286,16 @@ which is where the all-region sits.
 
 What the sweep establishes is that $\Delta_{\textit{some}}$ depends on $\ell_0$ even where its sign does not: $+0.0008$ (Gaussian), $+0.0295$ (flat), $+0.0004$ ($\mathrm{Beta}(1,3)$) and $+0.0421$
 ($\mathrm{Beta}(3,1)$), each at that base world prior's own $\theta_u^\ast$, a hundredfold range of one sign.
-Text cell 4b has the case in which the sign follows $\ell_0$ as well, and Part C records both as
+TS5 has the case in which the sign follows $\ell_0$ as well, and Part C records both as
 the first of its two commitments. One might expect the shift to be the same under every base world prior, on
 the ground that a quantity acting identically on every utterance can move no contrast between them. The premise is right and the inference does not
 follow twice over: $\ell_0$-invariance is a property of the $\varphi_S$ contrasts at a fixed
 $\theta_u$, which $\ell_0$ itself moves under learning, and $\Delta_y$ is not one of those contrasts
 in the first place. It is a difference of $q$-masses (Eq. 27) taken after the softmax of
 Eq. (12), and the *Reporting statistics* note below is the general form of the point: a statistic nonlinear in $\varphi_S$ need not inherit an invariance the $\varphi_S$ contrasts have. This is the
-same failure mode Text cell 5 Part B §4 argues about under $\mu_u$, running in the opposite
+same failure mode TS6 Part B §4 argues about under $\mu_u$, running in the opposite
 direction: there an invariant contrast produces a drifting statistic, here a hundredfold spread,
-and in Text cell 4b a change of sign.
+and in TS5 a change of sign.
 
 **Where each of Part C's two criteria is met.**
 
@@ -308,7 +308,7 @@ and in Text cell 4b a change of sign.
 
 **The conjunction holds under none of the four.** The mass position criterion holds under each, $q_H$ at
 most $0.1788$, and the mass shift criterion under none, the settled belief holding more all-region mass than the
-literal listener in every row. Text cell 4b gives the same table at $\Lambda=512$, where three
+literal listener in every row. TS5 gives the same table at $\Lambda=512$, where three
 base world priors meet both criteria and two meet the mass position criterion alone.
 
 The four rows share a reading. $q_{\mathrm{lit}}$ under *some* is
@@ -321,7 +321,7 @@ $+0.0065$ and $+0.0988$ down the four rows, against which the utility level's ow
 smaller and, at $\theta_u^\ast$, **negative in every one of them**, $-0.0167$, $-0.0559$, $-0.0061$
 and $-0.0568$. The positive shifts are therefore tempering that the utility level fails to undo,
 and not a utility level pushing mass toward the all-region. How much the utility level undoes
-depends on $\ell_0$ and on $\Lambda$ together, which Text cell 4b measures.
+depends on $\ell_0$ and on $\Lambda$ together, which TS5 measures.
 
 **The spike near $s=1$ under the flat and $\mathrm{Beta}(3,1)$ base world priors.** Both $q_{\mathrm{lit}}$
 and the full network rise steeply at the right edge of those panels, and the rise is neither a
@@ -335,7 +335,7 @@ $0.2767$ and $0.3285$ at those modes against $0.0013$ and $0.0023$ at the top no
 $q_{\mathrm{lit}}$ has its mode lower on the scale, at $s=0.50$ and $s=0.75$, with $0.2639$ and
 $0.3188$ at its modes against $0.0026$ and $0.0074$ at the top node. The movement of the mode up the scale between $q_{\mathrm{lit}}$ and the full network is the
 utility level's, since the $\theta_u$ control, $\tfrac12(\ell_0-\varphi_L)$, keeps its maximum where
-$q_{\mathrm{lit}}$ has it; Appendix C §8 splits the utility field into the part that moves the mode
+$q_{\mathrm{lit}}$ has it; TSA §8 splits the utility field into the part that moves the mode
 and the part that lowers the all-region mass. What $\Delta_{\textit{some}}$ records is not that
 movement: the shift under these two base world priors, $+0.0295$ and $+0.0421$, is all-region mass that the
 tempering adds to $q_{\mathrm{lit}}$ and that the utility level then fails to take away, as the
@@ -351,9 +351,9 @@ what makes it visible; the all-region is $0.05$ wide in $s$, and a tall density 
 to little, which is why a rise this visible still leaves the mass position criterion met.
 
 **The delta read-out.** The figures plot $q$. After them, Code Cell 2 prints the posterior the
-construction itself returns, the delta at the settled state (Text cell 3 §4, item 5): one row for
+construction itself returns, the delta at the settled state (TS3 §4, item 5): one row for
 each base world prior and utterance at that base world prior's $\theta_u^\ast$. The name is the delta *distribution* of
-Text cell 3 §4 item 5, the point mass at $(\varphi_S^\ast,\varphi_u^\ast)$, and the same word in the
+TS3 §4 item 5, the point mass at $(\varphi_S^\ast,\varphi_u^\ast)$, and the same word in the
 *delta-like* base world prior names a $\mathrm{Beta}(\alpha,1)$ approaching a point mass at $s=1$. Neither use
 carries any relation to $\Delta_y$, the shift of Eq. (37). Code Cell 2b prints the same rows at
 $\Lambda=512$, and again, integrated, at the realizable $\theta_u$ of each base world prior that meets the
@@ -365,13 +365,13 @@ rows can be set against the table of Part C; the delta read-out does not use it.
 
 Two columns need care. The mode is the one column the two read-outs share: the exponential and
 the normalizer of Eq. (12) do not move a maximum, so the node where $\varphi_S^\ast$ is largest is also the mode of $q$ over $\zeta$, the coordinate the criteria below are read in. It is reported below in $s$, while $\theta_L$ is a threshold in $\zeta$; and since the mode belongs to $\varphi_S^\ast$ rather than to either read-out, whatever moves it moves both of them. And $\varphi_u^\ast$ can be compared only at a shared $\theta_u$. $\varphi_S^\ast$ depends on
-$\theta_u$ and $\varphi_u$ only through their product (Eq. 10), so under *some* on Text cell 4b's
+$\theta_u$ and $\varphi_u$ only through their product (Eq. 10), so under *some* on TS5's
 delta-like row $\varphi_u^\ast$ moves from $[+0.6831,-0.3763]$ at $\theta_u^\ast$ to
 $[+27.6730,-15.2423]$ at the realizable $\theta_u$, while $\varphi_S^\ast$ keeps its mode at $s=0.9468$ and its largest and smallest values move only from $140.74$ and $-857.19$ to $140.50$
 and $-856.51$.
 
 **Where the mode sits against the cell of *all*.** The cell of *all* is Part C's all-region,
-$\zeta\ge\theta_L$, under the Voronoi reading Appendix A gives it. Under *some* the mode of $\varphi_S^\ast$ lies outside the cell under all four base world priors, at $s=0.5890$, $0.6726$, $0.3274$ and
+$\zeta\ge\theta_L$, under the Voronoi reading TS8 gives it. Under *some* the mode of $\varphi_S^\ast$ lies outside the cell under all four base world priors, at $s=0.5890$, $0.6726$, $0.3274$ and
 $0.8429$ under the Gaussian, flat, $\mathrm{Beta}(1,3)$ and $\mathrm{Beta}(3,1)$ base world priors. Code Cell 2
 prints each beside the **mode of $\ell_0$**, the $s$ at which the base world prior itself is largest;
 under *some* it is also where $\ell_0-\varphi_L$ has its mode, since $\varphi_L$ vanishes there under every
@@ -396,10 +396,10 @@ is a log-density against the quadrature measure of Eq. (2), which is uniform in 
 where it is largest is the mode of $q$ over $\zeta$. Read as a density over $s$, the same
 distribution is $q(\zeta)/s(1-s)$, and the factor $1/s(1-s)$ grows without bound at both ends of the
 scale. For the base world priors of this notebook that is decisive. A $\mathrm{Beta}(\alpha,\beta)$
-density over $s$ has its mode inside the scale only when $\alpha>1$ and $\beta>1$: the flat base world prior has no mode over $s$, and $\mathrm{Beta}(1,3)$, $\mathrm{Beta}(3,1)$ and every $\mathrm{Beta}(\alpha,1)$ of Text cells 4b and 6 have their mode at an endpoint, which the logit coordinates exclude (Eq. A1). On the grid such a mode falls on the outermost node, whose place is set by the half-width of §1, so a mode of $\ell_0$ read over $s$ would locate the edge of the grid rather than anything about the base world prior, and the mode
+density over $s$ has its mode inside the scale only when $\alpha>1$ and $\beta>1$: the flat base world prior has no mode over $s$, and $\mathrm{Beta}(1,3)$, $\mathrm{Beta}(3,1)$ and every $\mathrm{Beta}(\alpha,1)$ of TS5 and TS7 have their mode at an endpoint, which the logit coordinates exclude (Eq. 8.1). On the grid such a mode falls on the outermost node, whose place is set by the half-width of §1, so a mode of $\ell_0$ read over $s$ would locate the edge of the grid rather than anything about the base world prior, and the mode
 shift criterion would compare against it. Over $\zeta$ every $\mathrm{Beta}(\alpha,\beta)$ with $\alpha,\beta>0$ has its mode inside the scale, at $\zeta=\log(\alpha/\beta)$, where $s$ equals the mean
 $\alpha/(\alpha+\beta)$: this is the two-outcome case of MacKay's (1998, p. 80) result that in the softmax
-basis the most probable point of a Dirichlet is its mean. Appendix A reports, under
+basis the most probable point of a Dirichlet is its mean. TS8 reports, under
 *some*, whether the node the criteria read can be found by comparing neighbours alone. **The mode position criterion is where the
 grid's half-width enters most directly**: §1's truncation moves the mode of $\varphi_S^\ast$, which
 is $\zeta_{k^\ast}$, which is the criterion's own left-hand side. Being comparisons of grid nodes, they resolve
@@ -416,7 +416,7 @@ criterion under all four, and each agrees with its q counterpart in all four row
 
 The mode also leaves the cell of the uttered entry itself in two rows: under *all* with the
 $\mathrm{Beta}(1,3)$ base world prior it sits at $s=0.2535$, and under *no* with the $\mathrm{Beta}(3,1)$ base world prior
-at $s=0.7465$. They are the two rows whose largest leak is $0.91$, and Text cell 4b reports the same modes at a $\Lambda$ where every entry holds. We note both and reserve our position on them.
+at $s=0.7465$. They are the two rows whose largest leak is $0.91$, and TS5 reports the same modes at a $\Lambda$ where every entry holds. We note both and reserve our position on them.
 
 ---
 
@@ -424,7 +424,7 @@ at $s=0.7465$. They are the two rows whose largest leak is $0.91$, and Text cell
 
 Every number quoted above, apart from the delta read-out of Part D, is a functional of Eq. (12).
 None is a model quantity. The posterior of the construction is the delta at the settled state
-(Text cell 3 §4, item 5), and $q$ is the read-out kept for comparison; each statistic below is a
+(TS3 §4, item 5), and $q$ is the read-out kept for comparison; each statistic below is a
 summary of $q$, defined here so that what is being reported is unambiguous.
 
 We call
@@ -475,7 +475,7 @@ in $\varphi_S$.** Eq. (25) composes a softmax with $\varsigma$; adding one and t
 two different beliefs therefore does not move their $\mathbb E[s]$ equally. Any claim about a
 *contrast* between utterances must be checked against $\varphi_S$ directly. Where a reported
 contrast in $\mathbb E[s]$ drifts while the underlying $\varphi_S$ contrast is provably invariant,
-the nonlinearity is sufficient to account for the drift on its own. That is the situation under $\mu_u$, and the reason Text cell 5 Part B §4 argues against reading its contrast columns as an
+the nonlinearity is sufficient to account for the drift on its own. That is the situation under $\mu_u$, and the reason TS6 Part B §4 argues against reading its contrast columns as an
 effect of that parameter.
 
 ---
@@ -554,7 +554,7 @@ $\lambda_{\max}(H)\le3\times10^{3}$ and reads Eqs. (15)–(16) elsewhere, which 
 every table says which it did. That bound is a **wall-clock budget on the machine that ran this**
 and carries no commitment: it marks which runs are worth their seconds, not which are possible.
 On Part D's four base world priors it admits the Gaussian and $\mathrm{Beta}(1,3)$ rows at $\theta_u^\ast$ and
-not the flat and $\mathrm{Beta}(3,1)$; on Text cell 6's plane, $2$ of $121$ cells. At Text cell 4b's
+not the flat and $\mathrm{Beta}(3,1)$; on TS7's plane, $2$ of $121$ cells. At TS5's
 $\Lambda=512$ no row is integrated *at $\theta_u^\ast$*, where $\lambda_{\max}(H)$ runs from
 $1.98\times10^{6}$ to $2.53\times10^{6}$, but every row is integrated **at the $\theta_u$ its flow
 halts at**, which is the $\theta_u$ a realization reaches, and three of the five are carried end to
@@ -568,7 +568,7 @@ than assuming it. At $\Lambda=512$ the conjunction of Part C turns on at
 $\lvert\theta_u\rvert=3.078$, $1.021$ and $2.126$ under the flat, $\mathrm{Beta}(3,1)$ and
 delta-like base world priors, where $\lambda_{\max}(H)$ is $11.5$, $3.0$ and $6.5$, and under each it holds
 from there all the way to $\theta_u^\ast$;
-across the $33$ cells of Text cell 6 where both mass criteria are met the threshold runs from $0.100$ to $4.250$, with
+across the $33$ cells of TS7 where both mass criteria are met the threshold runs from $0.100$ to $4.250$, with
 $\lambda_{\max}(H)$ between $2.0$ and $20.1$, so **every one of those cells is integrable at the
 $\theta_u$ the conjunction needs**, against $3.5\times10^{4}$ to $3.6\times10^{7}$ at their
 $\theta_u^\ast$. Eq. (20) started from $\theta_u(0)=0$ passes the threshold within one or two

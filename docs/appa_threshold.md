@@ -1,4 +1,4 @@
-## <a id="appa" name="appa"></a>Appendix A: the utterance level and the threshold $\theta_L$
+## <a id="appa" name="appa"></a>TS8: the utterance level and the threshold $\theta_L$
 
 **Realizing $E_y$ on the grid: the threshold $\theta_L$.** The scale on which Eq. (5) defines the
 entries is the closed interval $[0,1]$. The network carries the state in logit coordinates (Eq. 1),
@@ -9,21 +9,21 @@ Realizing $E_y$ on the grid consequently requires a threshold $\theta_L>0$, unde
 $$E_{\textit{no}}\mapsto\{\zeta>-\theta_L\},\qquad
 E_{\textit{some}}\mapsto\{\zeta\le-\theta_L\},\qquad
 E_{\textit{all}}\mapsto\{\zeta<\theta_L\}.
-\tag{A1}$$
+\tag{8.1}$$
 
 **$g_y$, and $\theta_L$ as its generative weight.** $g_y$ maps lexical content to word form. Write
 $A\in\mathbb R^{|\mathcal Y|\times K}$ for a fixed profile matrix, one projection per word-form unit,
 as $b$ is one projection at the $S$ level (§3), and let $W$ be the quadrature measure of Eq. (3). Then
 
 $$\hat\varphi_y=g_y(\varphi_L)=\theta_L\,A W\varphi_L.
-\tag{A2}$$
+\tag{8.2}$$
 
 This is $\Theta h(\varphi)$ with $\Theta=\theta_L A$ and $h=\mathrm{id}$: the form of $g_S$ (Eq. 10)
 with the direction reversed, $g_S$ expanding $\mathbb R^m$ into a field where $g_y$ contracts a field
 onto the $|\mathcal Y|$ word-form units. $A$ is fixed and $\theta_L$ is the whole of the parameter,
 exactly as $B$ is fixed and $\theta_u$ is the whole of the parameter in $g_S$.
 
-The three fields $\Lambda\chi_y(\theta_L)$ of Eq. (A1) are linearly independent under $W$ (their Gram
+The three fields $\Lambda\chi_y(\theta_L)$ of Eq. (8.1) are linearly independent under $W$ (their Gram
 matrix has rank $3$), so an $A$ exists for which $g_y$ returns the observed word form exactly at each
 clamp. Under it Eq. (8) is a *consequence*, as §4 states, rather than a stipulation.
 
@@ -39,14 +39,14 @@ $$F=-\frac{\lVert r_y\rVert^{2}}{2\sigma_y}
 -\frac{\lVert r_u\rVert^{2}}{2\sigma_u}
 -\tfrac12\big(\lvert\mathcal Y\rvert\log\sigma_y+K\log\sigma_L+K\log\sigma_S+m\log\sigma_u\big)+C,
 \qquad r_y=\varphi_y-\theta_L\,AW\varphi_L .
-\tag{A3}$$
+\tag{8.3}$$
 
 Here $\lVert r_y\rVert^{2}$ is the ordinary squared norm on $\mathbb R^{\lvert\mathcal Y\rvert}$
 (Eq. 4), as $\lVert r_u\rVert^{2}$ is on $\mathbb R^m$; the two field norms remain those of Eq. (2).
 The $y$ level contributes one $\log\sigma$ per component on the same rule as the other three, hence
 $\lvert\mathcal Y\rvert$ and not $K$.
 
-**Eq. (A3) is not a different model, which is why Text cell 3 may state Eq. (13) as it does.** $r_y$
+**Eq. (8.3) is not a different model, which is why TS3 may state Eq. (13) as it does.** $r_y$
 depends on $\varphi_y$, $\theta_L$ and $\varphi_L$, and on nothing below $\varphi_L$. So the restored
 term is constant in $x=(\varphi_S,\varphi_u)$, leaving §8's concavity,
 uniqueness and convergence results untouched together with every closed form of §6, and at the
@@ -54,38 +54,38 @@ clamp its value is $0$, so
 $F$ takes the same numbers everywhere the implementation evaluates it. The truncation loses
 exactly one thing, and it is the thing this appendix needs: the direction $\theta_L$ would move in.
 
-**Its gradient, and its flow.** Differentiating Eq. (A3) in the gain of Eq. (A2), with
+**Its gradient, and its flow.** Differentiating Eq. (8.3) in the gain of Eq. (8.2), with
 $\partial r_y/\partial\theta_L=-AW\varphi_L$ and $\varepsilon_y=r_y/\sigma_y$ on the rule of
 Eq. (14),
 
 $$\tau_{\theta_L}\dot\theta_L=\frac{\partial F}{\partial\theta_L}
 =\frac{1}{\sigma_y}\,r_y\cdot AW\varphi_L
 =\varepsilon_y\cdot AW\varphi_L\,,
-\tag{A4}$$
+\tag{8.4}$$
 
 The right-hand side is the error below times the activity above, and each of its terms is a product of pre- and
 post-synaptic activity of the form of Bogacz's Eq. (25). $\theta_L$ takes a time
 constant of its own at the slow end of the model's one ordering,
-$\tau_\varepsilon\le\tau_\varphi/(4\lambda_{\max}(H))\ll\tau_\varphi\ll\tau_\theta$ (Text cell 3
-commitment 7), beside $\theta_u$. Eq. (A4) involves no normalization across the word-form units, which would be a further
-non-locality, but it does sum over them, which the paragraph closing *$\theta_L$ enters twice* below takes up. Note that Eq. (A4) is the partial through the gain alone; $\theta_L$'s second appearance, in
+$\tau_\varepsilon\le\tau_\varphi/(4\lambda_{\max}(H))\ll\tau_\varphi\ll\tau_\theta$ (TS3
+commitment 7), beside $\theta_u$. Eq. (8.4) involves no normalization across the word-form units, which would be a further
+non-locality, but it does sum over them, which the paragraph closing *$\theta_L$ enters twice* below takes up. Note that Eq. (8.4) is the partial through the gain alone; $\theta_L$'s second appearance, in
 the threshold that builds $\chi_y$, is taken up under *$\theta_L$ enters twice* below.
 
-Eq. (A4) vanishes identically while $\varepsilon_y\equiv0$ (Eq. 8). **$\theta_L$ is therefore fixed because $\varphi_L$ is clamped and $A$ is calibrated to the clamps, not by stipulation**, and unclamping $\varphi_L$ sets it running (§4). Until then it is carried as a fixed
+Eq. (8.4) vanishes identically while $\varepsilon_y\equiv0$ (Eq. 8). **$\theta_L$ is therefore fixed because $\varphi_L$ is clamped and $A$ is calibrated to the clamps, not by stipulation**, and unclamping $\varphi_L$ sets it running (§4). Until then it is carried as a fixed
 quantity with a variational quantity's status.
 
-**$\theta_L$ enters twice.** It is the gain of Eq. (A2) and, through Eq. (A1), the threshold building
+**$\theta_L$ enters twice.** It is the gain of Eq. (8.2) and, through Eq. (8.1), the threshold building
 $\chi_y$ and so the clamp itself, which makes it the only parameter of the model appearing in both the
 generative map and the observation model. That is what identifies it: $\theta_L\,AWX(\theta_L)=I$, with $X$ the matrix of clamped fields $\Lambda\chi_y$ of Eq. (4), is a
-fixed-point equation in $\theta_L$, and any departure from it leaves an $\varepsilon_y$ for Eq. (A4)
+fixed-point equation in $\theta_L$, and any departure from it leaves an $\varepsilon_y$ for Eq. (8.4)
 to act on.
 
-Each term of Eq. (A4) is local, as shown under Eq. (A4). **Eq. (A4) as a whole nevertheless does not satisfy the
+Each term of Eq. (8.4) is local, as shown under Eq. (8.4). **Eq. (8.4) as a whole nevertheless does not satisfy the
 locality constraint for the three-member inventory stated here**: $\theta_L$ gains all $\lvert\mathcal Y\rvert$ rows
 of $A$, so the sum runs over products formed at $\lvert\mathcal Y\rvert$ different word-form units; this is the same
-violation Eq. (B4) states for $\theta_u$ at $m>1$, and a relay would not resolve it, for the reason Appendix B gives for $\theta_u$. On the other hand, under the alternatives level which the accompanying paper proposes
+violation Eq. (9.4) states for $\theta_u$ at $m>1$, and a relay would not resolve it, for the reason TS9 gives for $\theta_u$. On the other hand, under the alternatives level which the accompanying paper proposes
 (§5.2.2), each level would carry two lexical entries, and if each pair is carried by a single
-log-odds unit, as that proposal has it, Eq. (A4) has a single term and the question does not arise.
+log-odds unit, as that proposal has it, Eq. (8.4) has a single term and the question does not arise.
 
 **$n$: the denotation of $\theta_L$.** A threshold at $\varsigma(-\theta_L)$ commits the predicate to
 a finest distinguishable quantity. Let the predicate resolve $n$ atoms, so that the scale carries
@@ -100,11 +100,11 @@ $$\varsigma(-\theta_L)=\frac{1}{2n}
 \qquad\Longleftrightarrow\qquad
 \theta_L=\log(2n-1),
 \qquad n=\frac{e^{\theta_L}+1}{2},
-\tag{A5}$$
+\tag{8.5}$$
 
-and Eq. (A1) then excludes precisely the states lying outside the cell of the count each entry
-anchors. Eq. (A5) gives $\theta_L$ its denotation: **$n$ is the number of atoms the predicate
-resolves**. It also settles how a threshold can serve as the gain of Eq. (A2): $e^{\theta_L}=2n-1$, so
+and Eq. (8.1) then excludes precisely the states lying outside the cell of the count each entry
+anchors. Eq. (8.5) gives $\theta_L$ its denotation: **$n$ is the number of atoms the predicate
+resolves**. It also settles how a threshold can serve as the gain of Eq. (8.2): $e^{\theta_L}=2n-1$, so
 $\theta_L$ is a *log*-gain, and since $\zeta=\operatorname{logit}s$ is a log-odds coordinate,
 translating by $\theta_L$ in $\zeta$ is multiplying by $e^{\theta_L}$ in odds. $\theta_L$ is
 multiplicative on the odds scale and appears as a location in $\zeta$ only because $\zeta$ is
@@ -116,7 +116,7 @@ First, this design predicts that **exact zero is not distinguished** from propor
 language user's resolution is the architecture's, natural language shares that limit. There is no resolution limit
 without a finite set to resolve, and a predicate over $n$ atoms cannot distinguish "none" from "fewer
 than half an atom". *No* means *below the resolution limit*, which is what a finite perceptual system
-can mean by it. Eq. (5) states the semantics; Eq. (A1) states what a system of finite granularity does
+can mean by it. Eq. (5) states the semantics; Eq. (8.1) states what a system of finite granularity does
 with it. I invite the reader to have their own judgment on whether this prediction is a desideratum, as one might
 intuitively think zero is representable. However, it is useful to distinguish representation from imagination per induction.
 
@@ -131,14 +131,14 @@ widening the grid pushes the far one out. §1 states what follows for a statisti
 
 *The gradable case: the same formula, a different source for $n$.* A gradable predicate supplies
 no count, so $\theta_L$ needs a different source. It does not need a different *formula*, and it
-does not need a different name. Read Eq. (A5) back to what it asserts: the threshold sits at half
+does not need a different name. Read Eq. (8.5) back to what it asserts: the threshold sits at half
 the scale's resolution, and for a counted predicate the resolution happens to be $1/n$ because $n$
 equally spaced atoms is what generates it. Where nothing counts, $n$ is **the number of
 distinguishable steps the scale affords** (the reciprocal of a just-noticeable difference, expressed
-as a fraction of the scale), and Eq. (A5) is read with a real $n$ rather than an integer
+as a fraction of the scale), and Eq. (8.5) is read with a real $n$ rather than an integer
 one. The two cases differ in where $n$ comes from, not in the formula: a count where one exists, a
 resolution reciprocal where it does not. Nothing in §§4–8 changes, since $\theta_L$ enters only
-through $\chi_y$ and Eq. (A2), and neither asks where it came from. The grid cap above covers both
+through $\chi_y$ and Eq. (8.2), and neither asks where it came from. The grid cap above covers both
 readings unchanged: $n<202.21$ bounds distinguishable steps whether or not they are countable
 things, so a resolution finer than about half a percent of the scale is unrepresentable on the
 default grid.
@@ -151,20 +151,20 @@ counting case supplies, since atoms are equally spaced in the proportion. A reso
 $\zeta$ is the Weber-type alternative, a fixed ratio in odds, and it is the one the coordinate of
 Eq. (1) is natural for: $\zeta$ is a log-odds scale and $\theta_L$ is already a log-gain, so a
 constant-in-$\zeta$ resolution would make $\theta_L$ a step count rather than a function of one.
-The two disagree most near the endpoints, which is exactly where Eq. (A1) places the boundaries.
+The two disagree most near the endpoints, which is exactly where Eq. (8.1) places the boundaries.
 This appendix states both and reserves its position between them.
 
 **A later phase does not fix $n$ either; it reads it off.** Where $\varphi_L$ is unclamped, $n$ is
-not a parameter to be stipulated but a **read-out of a learned $\theta_L$**, through Eq. (A5) run
-backwards. Eq. (A4) says why this phase cannot do that: $\theta_L$'s gradient vanishes identically
+not a parameter to be stipulated but a **read-out of a learned $\theta_L$**, through Eq. (8.5) run
+backwards. Eq. (8.4) says why this phase cannot do that: $\theta_L$'s gradient vanishes identically
 while $\varepsilon_y\equiv0$, so nothing here learns it. That reframes the question rather than
 answering it: not *which* resolution rule is right, but what exposure would have to teach
 $\theta_L$, which is where §9.2's dense-scale extension reconnects.
 
-**What $n$ does to what the evaluation reports.** Code Cell A runs all four criteria of Text cell 4
+**What $n$ does to what the evaluation reports.** Code Cell A runs all four criteria of TS4
 at every combination of $n$ on the ladder, both lexical strengths and all four base world priors, and
 prints the status of each beside the quantity it tests. Three things do not move. The three
-$\chi_y$ keep rank $3$ at every $n$, so Appendix C's count of thresholds, and with it $m=2$, is
+$\chi_y$ keep rank $3$ at every $n$, so TSA's count of thresholds, and with it $m=2$, is
 unaffected. The mode shift criterion is met in a single row of the whole table, under *skewed low*
 at $\Lambda=8$ and $n=201$: on this sweep the mode of $\varphi_S^\ast$ almost always sits *above* the mode of $\ell_0$, whatever the mass criteria report. And $n=1$ remains the only degenerate case (there
 $\theta_L=0$ and the entries for *some* and *all* coincide, which the constructor refuses), while
@@ -193,8 +193,8 @@ $n=15$ or $n=10$ under all four at $\Lambda=512$; the mass position criterion, m
 $\Lambda=8$ ladder under $N(0,1)$, instead fails at $n\le5$ when $\Lambda=512$. $\theta_u^\ast$ is
 not monotone in $n$ either, and under the flat base world prior at $\Lambda=8$ it is not even bounded: the
 coupling $\langle\mu_u,\sum_y c_y\rangle$ the cell prints beside it changes sign twice along the
-ladder, and since the two roots of Eq. (B2) have the constant product $-S/\sigma_u$,
-$\theta_u^\ast$ diverges exactly where that coupling vanishes. That is Appendix B's degenerate ray,
+ladder, and since the two roots of Eq. (9.2) have the constant product $-S/\sigma_u$,
+$\theta_u^\ast$ diverges exactly where that coupling vanishes. That is TS9's degenerate ray,
 and it is reached here by varying $n$ alone. So the granularity a predicate resolves is not a unit
 convention that the rest of the evaluation is invariant to. The cell prints it; this appendix states
 it and draws nothing from it.
@@ -218,7 +218,7 @@ criteria rather than in them. Eq. (24)'s limit doubles the field's component in 
 projection taken under the grid's own measure on $[-Z,Z]$, so no restatement of a criterion over
 $\varphi_S^\ast$ removes it. A projection under a measure fixed independently of $Z$ would remove
 it, and would give up the orthonormality $B^{\mathsf T}WB=I$ on which the scalar form of
-Eqs. (B1)–(B2) rests.
+Eqs. (9.1)–(9.2) rests.
 
 **The two cautions of the $n$ ladder carry over unchanged**, and one is added. A ladder brackets a
 change rather than locating it, and a change of status may be the sign flip of a quantity that has
@@ -227,13 +227,13 @@ bounded above by the shift count, since a belief that falls below half of what t
 above half has fallen, so the conditioned counts cannot outlast the shift criterion along this
 ladder. As with $n$, the cell prints all of it and this appendix draws nothing from it.
 
-**The least $n$ at which the mode position criterion is met.** A ladder brackets a change of status, and the cell's last block locates one: the least $n$ at which, under *some*, the mode of $\varphi_S^\ast$ lies outside the cell of *all*. The block runs every $n$ from $2$ to $40$, at four lexical strengths with $Z=6$ and at three further half-widths with $\Lambda=512$, under Part D's four base world priors and Text cell 4b's delta-like base world prior, and it marks a least $n$ at which an entry of the lexicon does not hold. At $\Lambda=512$ and $Z=6$ the least $n$ reads $7$, $8$, $7$, $8$ and $10$, and every entry holds at each of them. Under Part D's four base world priors the least $n$ is no larger at a smaller $\Lambda$ ($5$, $7$, $5$, $7$ at $\Lambda=128$) and is larger at a larger $Z$ ($10$, $12$, $10$, $12$ at $Z=7$); under the delta-like base world prior the least $n$ at a smaller $\Lambda$ is larger, and an entry does not hold there. In no setting is the criterion, once met, unmet at a larger $n$ that was run. Below the least $n$ at $\Lambda=512$ and $Z=6$, from $n=3$ to $n=6$, the literal listener's mode meets the criterion under each of Part D's four base world priors and the mode of $\varphi_S^\ast$ does not; under the default base world prior $P(\text{all}\mid\textit{some})$ reads $0.9999$ at $n=4$, $0.4259$ at $n=7$ and $0.0088$ at $n=10$. The cell prints it, and this appendix draws nothing from it.
+**The least $n$ at which the mode position criterion is met.** A ladder brackets a change of status, and the cell's last block locates one: the least $n$ at which, under *some*, the mode of $\varphi_S^\ast$ lies outside the cell of *all*. The block runs every $n$ from $2$ to $40$, at four lexical strengths with $Z=6$ and at three further half-widths with $\Lambda=512$, under Part D's four base world priors and TS5's delta-like base world prior, and it marks a least $n$ at which an entry of the lexicon does not hold. At $\Lambda=512$ and $Z=6$ the least $n$ reads $7$, $8$, $7$, $8$ and $10$, and every entry holds at each of them. Under Part D's four base world priors the least $n$ is no larger at a smaller $\Lambda$ ($5$, $7$, $5$, $7$ at $\Lambda=128$) and is larger at a larger $Z$ ($10$, $12$, $10$, $12$ at $Z=7$); under the delta-like base world prior the least $n$ at a smaller $\Lambda$ is larger, and an entry does not hold there. In no setting is the criterion, once met, unmet at a larger $n$ that was run. Below the least $n$ at $\Lambda=512$ and $Z=6$, from $n=3$ to $n=6$, the literal listener's mode meets the criterion under each of Part D's four base world priors and the mode of $\varphi_S^\ast$ does not; under the default base world prior $P(\text{all}\mid\textit{some})$ reads $0.9999$ at $n=4$, $0.4259$ at $n=7$ and $0.0088$ at $n=10$. The cell prints it, and this appendix draws nothing from it.
 
-**Finding the mode by comparing neighbours.** The mode criteria of Text cell 4 read the node where
+**Finding the mode by comparing neighbours.** The mode criteria of TS4 read the node where
 $\varphi_S^\ast$ is largest, and the block after the half-width ladder reports whether, under *some*, that node can be
 found without a comparison across the grid. A node larger than both its neighbours is a local
 maximum; a run of equal values counts once, at its first node, as the argmax breaks ties. The block
-runs Part D's nine rows (the four base world priors at $\Lambda=8$ and at $\Lambda=512$, and Text cell 4b's delta-like base world prior) along both ladders of this appendix and at three node counts, and Code
+runs Part D's nine rows (the four base world priors at $\Lambda=8$ and at $\Lambda=512$, and TS5's delta-like base world prior) along both ladders of this appendix and at three node counts, and Code
 Cell 4's plane at every half-width. In every one of those configurations $\varphi_S^\ast$ has a
 single local maximum, so the mode is the one node that exceeds its neighbours; $\ell_0$ has a single
 local maximum too, so the mode shift criterion, $k^\ast<k_0$, is the sign of $\ell_0$'s slope at
@@ -241,7 +241,7 @@ that node; and both neighbour rules return the argmax's answer throughout. The s
 $\beta$ is large, and at $\Lambda=8$ the $\mathrm{Beta}(1,64)$ and $\mathrm{Beta}(1,256)$ base world priors give two local maxima, while at $\Lambda=512$ each gives one. Whether reading the mode is an operation
 the network itself must perform is not taken up here.
 
-**A third axis: the node count.** Text cell 3 §1 calls $K$ an accuracy parameter, and the
+**A third axis: the node count.** TS3 §1 calls $K$ an accuracy parameter, and the
 specification check reports $\mathbb E[s]$ converging as $K$ is refined. The cell's last block asks
 the same of the four criteria, with $Z$ held at $6$ so that only the spacing moves. On the grid the
 all-region is the nodes at $\zeta\ge\theta_L$; under the grid's trapezoidal weights (Code Cell 1's `build_grid`) the first

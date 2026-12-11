@@ -1,4 +1,4 @@
-## <a id="tc3" name="tc3"></a>Text Cell 3: three-level predictive-coding network over a continuous world state
+## <a id="tc3" name="tc3"></a>TS3: three-level predictive-coding network over a continuous world state
 
 The model makes several commitments that the reader should note while reading:
 
@@ -6,14 +6,14 @@ The model makes several commitments that the reader should note while reading:
 
 2. The world scale is the closed interval $[0,1]$ (§3, item 2), continuous by stipulation (§1). The state is tracked in logit coordinates, which cover the open interval $(0,1)$, on a fixed quadrature grid. The grid's node count is a numerical substrate and not a state space; its **half-width** is a different matter, and §1 says why.
 
-3. At this phase, the model does not implement any precision inference. Hence, every variance ($\sigma$) is fixed at $1$. The value is the multiplicative identity because $\sigma$ weights a synaptic connection, so fixing every $\sigma$ at $1$ assigns equal weight to every connection. The **exposure ensemble** is stipulated in the same way and for the same reason: this phase does not model how often an utterance is heard, so $p(y)$ is uniform over the three, which weights every utterance alike and makes the ensemble vanish from Eq. (B2) (Appendix B).
+3. At this phase, the model does not implement any precision inference. Hence, every variance ($\sigma$) is fixed at $1$. The value is the multiplicative identity because $\sigma$ weights a synaptic connection, so fixing every $\sigma$ at $1$ assigns equal weight to every connection. The **exposure ensemble** is stipulated in the same way and for the same reason: this phase does not model how often an utterance is heard, so $p(y)$ is uniform over the three, which weights every utterance alike and makes the ensemble vanish from Eq. (9.2) (TS9).
 
 4. **Sign and language convention.** $F$ below is the $F$ defined by Bogacz (2017), henceforth "Bogacz". $F$ is *negative* free energy, with dynamics given by gradient *ascent*. Every gradient sign in this document follows Bogacz. The word "construction" refers to the general constraints that the free-energy principle imposes on a
 predictive-coding network, as explicated in Bogacz.
 
-5. **Subscript convention.** Four letters index four levels, capitalized exactly when the level is field-valued: $L$ and $S$ carry $\mathbb R^K$ fields, $y$ and $u$ do not. Each letter names one thing only. $y$ denotes the observed utterance ($E_y$, $\chi_y$, and the read-out $q_y$ of Text cell 4). $L$ denotes the lexical level ($\varphi_L$, $\varepsilon_L$, $\sigma_L$, $g_L$). $S$ denotes the situation level ($\varphi_S$, $\varepsilon_S$, $\sigma_S$, $g_S$); $S$ is capitalized because the level is field-valued, and the lowercase $s$ is reserved for the world state itself, the proportion of Eq. (1). $u$ denotes the utility level ($\theta_u$, $\varphi_u$, $\varepsilon_u$, $\sigma_u$, $\mu_u$) and does not denote utterance at any point.
+5. **Subscript convention.** Four letters index four levels, capitalized exactly when the level is field-valued: $L$ and $S$ carry $\mathbb R^K$ fields, $y$ and $u$ do not. Each letter names one thing only. $y$ denotes the observed utterance ($E_y$, $\chi_y$, and the read-out $q_y$ of TS4). $L$ denotes the lexical level ($\varphi_L$, $\varepsilon_L$, $\sigma_L$, $g_L$). $S$ denotes the situation level ($\varphi_S$, $\varepsilon_S$, $\sigma_S$, $g_S$); $S$ is capitalized because the level is field-valued, and the lowercase $s$ is reserved for the world state itself, the proportion of Eq. (1). $u$ denotes the utility level ($\theta_u$, $\varphi_u$, $\varepsilon_u$, $\sigma_u$, $\mu_u$) and does not denote utterance at any point.
 
-6. **$\theta_u$ is learned, and belongs to the configuration.** The network's one modifiable parameter carries $\theta_u^\ast$, the maximizer of $\tilde{F}$ given in closed form by Eq. (B2). It is a function of everything a configuration fixes: $\ell_0$, $\Lambda$, $\mu_u$, $\theta_L$ (through $n$), $K$ and the grid half-width, the mask sharpness, $B$ (through $m$), every $\sigma$, and the exposure ensemble of Appendix B, uniform at this phase. Two configurations therefore carry two different $\theta_u^\ast$, and every evaluation below re-learns it wherever it respawns the network. A pinned $\theta_u$ appears only as a control, and is labelled as one where it appears. The flow of Eq. (20) starts at $\theta_u(0)=0$, one start shared by every configuration.
+6. **$\theta_u$ is learned, and belongs to the configuration.** The network's one modifiable parameter carries $\theta_u^\ast$, the maximizer of $\tilde{F}$ given in closed form by Eq. (9.2). It is a function of everything a configuration fixes: $\ell_0$, $\Lambda$, $\mu_u$, $\theta_L$ (through $n$), $K$ and the grid half-width, the mask sharpness, $B$ (through $m$), every $\sigma$, and the exposure ensemble of TS9, uniform at this phase. Two configurations therefore carry two different $\theta_u^\ast$, and every evaluation below re-learns it wherever it respawns the network. A pinned $\theta_u$ appears only as a control, and is labelled as one where it appears. The flow of Eq. (20) starts at $\theta_u(0)=0$, one start shared by every configuration.
 
 7. **A timescale commitment, not merely a timescale ordering.** The error units are held to $\tau_\varepsilon\le\tau_\varphi/\!\left(4\lambda_{\max}(H)\right)$, where $H$ is the Hessian of §8.1, taken in the metric §8 states, at the current $\theta_u$. §8.3 derives it. Since $\lambda_{\max}(H)$ grows as $\theta_u^2$, the separation the model demands tightens as the square of the learned parameter. What the commitment secures is a precondition of the *monotone* rise of $F$ (§8.2(iii)), which also uses the silent start of the error units, and not convergence, which holds at every separation (§8.2(ii)). The accompanying paper calls this bound the critical-damping bound (§3.4).
 
@@ -38,9 +38,9 @@ therefore a stipulation of this implementation, motivated by quantifiers and gra
 both organizing meaning over scales, so that one continuous representation serves both. That its
 coordinate is logit is a further stipulation: the construction does not require an unbounded
 coordinate, and the grid truncates this one in any case (below). Results depend on the choice: the grid is uniform in
-$\zeta$, the mode is read over $\zeta$ (Text cell 4, Part D), and $\theta_L$ is a log-gain in it
-(Appendix A). It is chosen because translating by $\theta_L$ in $\zeta$ multiplies the odds, so the
-threshold is a log-gain, and because over $\zeta$ every $\mathrm{Beta}(\alpha,\beta)$ base world prior has its mode inside the scale, which the mode criteria need (Text cell 4, Part D). The quadrature, the grid
+$\zeta$, the mode is read over $\zeta$ (TS4, Part D), and $\theta_L$ is a log-gain in it
+(TS8). It is chosen because translating by $\theta_L$ in $\zeta$ multiplies the odds, so the
+threshold is a log-gain, and because over $\zeta$ every $\mathrm{Beta}(\alpha,\beta)$ base world prior has its mode inside the scale, which the mode criteria need (TS4, Part D). The quadrature, the grid
 and the default base world prior live in $\zeta$.
 
 Integrals over $\zeta$ are evaluated on a **fixed** grid ($\zeta_1,\dots,\zeta_K$) with fixed
@@ -75,21 +75,21 @@ half-width $Z$.
 
 **The grid carries two parameters and they are not of the same kind.** $K$ is an accuracy
 parameter: refining it converges the settled fields and the expectations read from them, and no
-quantity below is defined in terms of a state indexed by $k$. A criterion of Text cell 4 is a
+quantity below is defined in terms of a state indexed by $k$. A criterion of TS4 is a
 threshold on those fields, so its status can still change at a boundary cell as $K$ moves;
-Appendix A prints the four criteria along a ladder in $K$. The half-width $Z$ is not. Eq. (1) carries the state onto the whole of $\mathbb R$, so cutting
+TS8 prints the four criteria along a ladder in $K$. The half-width $Z$ is not. Eq. (1) carries the state onto the whole of $\mathbb R$, so cutting
 it at $\pm Z$ **bounds the state space**, and there is no $Z\to\infty$ limit for a quantity to
 converge to: a different $Z$ is a different truncation, not a better approximation to the same one.
 Eq. (1) is a stipulated choice of coordinates; **the truncation that follows it
 is a further stipulation**, one of this implementation rather than a consequence of the semantics, and
-Appendix A fixes only a lower bound on it, $\theta_L<Z$, so that $E_{\textit{no}}$ keeps an
+TS8 fixes only a lower bound on it, $\theta_L<Z$, so that $E_{\textit{no}}$ keeps an
 unexcluded node. Nothing fixes $Z$ beyond that.
 
 One consequence is carried here rather than left implicit, and it is **not** that the truncation
 clips a tail. The basis $B$ of §3 is built on the grid: its columns are orthonormalized under
 $\langle\cdot,\cdot\rangle$, which $Z$ fixes. So **$B$ is rebuilt by $Z$**, and the settled fields
 of §6 depend on the half-width through it, in shape and not merely in scale. What that costs the
-statistics Text cell 4 defines is said there, where those statistics are.
+statistics TS4 defines is said there, where those statistics are.
 
 **Why the situation level carries a field over $\zeta$.** In Bogacz's examples a state node
 estimates a world quantity, and its settled activity is that quantity's most likely value. The
@@ -105,9 +105,9 @@ the most likely $\zeta$, with nothing left to read off. It is not taken, for thr
    non-concave in that node, with two maxima wherever the excluded region holds the mode of the base world prior (one at that mode, one at the edge of the region left open), so the uniqueness of §8.1, the closed forms of §6, and with them the exact
    test of the implementation would be lost. Carried as a field, the entry is a vector that the
    level above predicts affinely (Eq. 9), and $F$ stays a sum of squares in it.
-2. *A single value carries no mass.* The mass criteria of Text cell 4 are statements about mass, as
+2. *A single value carries no mass.* The mass criteria of TS4 are statements about mass, as
    are the accounts they are compared with.
-3. *The utility level acts on the belief's shape.* It tilts and widens it (Text cell 5 Part B); a
+3. *The utility level acts on the belief's shape.* It tilts and widens it (TS6 Part B); a
    point has no width.
 
 The price is stated with the choice. The network carries a value at every node, which is an
@@ -124,7 +124,7 @@ cell 4 gives the two ways it is read.
 | $\varphi_S$ | situation log-density field | $\mathbb R^K$ | **variational** (fast) |
 | $\varphi_u$ | utility state | $\mathbb R^m$ | **variational** (fast) |
 | $\varepsilon_L;\varepsilon_S;\varepsilon_u$ | error units | $\mathbb R^K,\mathbb R^K,\mathbb R^m$ | **variational** (fast) |
-| $\theta_u$ | the scalar of the generative function $g_S(\varphi_u)$ | $\mathbb R$ | **variational** (slow); learned, $\theta_u^\ast$ of Eq. (B2), per configuration |
+| $\theta_u$ | the scalar of the generative function $g_S(\varphi_u)$ | $\mathbb R$ | **variational** (slow); learned, $\theta_u^\ast$ of Eq. (9.2), per configuration |
 | $\varepsilon_y; \theta_L$ | utterance error; a scalar of $g_y(\varphi_L)$ | $\mathbb R^{\lvert\mathcal Y\rvert}$, $\mathbb R_{>0}$ | fixed ($\varepsilon_y\equiv0$ by Eq. 8) |
 | $\mathcal Y$ | utterance inventory, one word-form unit per member | $\{\textit{no},\textit{some},\textit{all}\}$, $\lvert\mathcal Y\rvert=3$ | fixed |
 | $E_y$ | emission of observed utterance | $\subseteq[0,1]$ | fixed |
@@ -142,16 +142,16 @@ cell 4 gives the two ways it is read.
 **Where $\varepsilon_y$ lives.** The $y$ level is lowercase under commitment 5 for the same reason $u$
 is: it carries one unit per word form, not a field over the grid. $g_y$ *contracts* the $K$-node
 lexical field onto those $\lvert\mathcal Y\rvert$ units, by $\hat\varphi_y=\theta_L AW\varphi_L$ with
-$A\in\mathbb R^{\lvert\mathcal Y\rvert\times K}$ (Appendix A, Eq. A2), whereas $g_S$ expands $\mathbb R^m$ into a
+$A\in\mathbb R^{\lvert\mathcal Y\rvert\times K}$ (TS8, Eq. 8.2), whereas $g_S$ expands $\mathbb R^m$ into a
 field. Hence
 
 $$\varepsilon_y=\sigma_y^{-1}\big(\varphi_y-\theta_L AW\varphi_L\big)\in\mathbb R^{\lvert\mathcal Y\rvert},
 \tag{4}$$
 
 the mirror of $\varepsilon_u\in\mathbb R^m$ at the other end of the chain, and the space that makes
-Eq. (A4) a scalar as $\theta_L$ requires. Eq. (8) pins $\varepsilon_y$ at $0$ because $\varphi_L$ is
+Eq. (8.4) a scalar as $\theta_L$ requires. Eq. (8) pins $\varepsilon_y$ at $0$ because $\varphi_L$ is
 clamped, not because the space is trivial: at $\lvert\mathcal Y\rvert=3$ the three clamped fields
-$\Lambda\chi_y$ have Gram $X^{\mathsf T}WX$ of rank $3$ (condition number $21.0$), so the $A$ of Eq. (A2) exists, with $\theta_L AWX=I_3$ to
+$\Lambda\chi_y$ have Gram $X^{\mathsf T}WX$ of rank $3$ (condition number $21.0$), so the $A$ of Eq. (8.2) exists, with $\theta_L AWX=I_3$ to
 $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dimensional error channel.
 
 §§4–7 are written with $m=1$, writing $b$ for the single column of $B$, purely for legibility;
@@ -171,7 +171,7 @@ $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dime
    Note that fixing $\sigma$ removes precision-learning (Bogacz Eqs. 20–21, 48–49, 55), but the absence of
    precision learning does not remove Hebbian learning from this implementation. In particular, the outer Hebbian
    loop performs $\Theta$-learning (see §8, $\theta_u$ remains plastic on the slow timescale (Eq. 20)). Precision learning is what
-   requires the interneuron construction (Bogacz §5), which this model therefore does not carry. For further notes see Appendix B.
+   requires the interneuron construction (Bogacz §5), which this model therefore does not carry. For further notes see TS9.
 
 2. **Emission $E_y$** \
    Each utterance $y$ carries an exclusion set $E_y\subseteq[0,1]$, the set of states
@@ -185,7 +185,7 @@ $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dime
    alone and makes no reference to which other utterances might exist in some alternatives space.
 
    $E_y$'s indicator on the grid is $\chi_y\in\{0,1\}^K$, with $\chi_{y,k}=1$ exactly where $\zeta_k$
-   lies in the region that Eq. (A1) of Appendix A assigns to $E_y$ through the threshold $\theta_L$,
+   lies in the region that Eq. (8.1) of TS8 assigns to $E_y$ through the threshold $\theta_L$,
    since the endpoints at which Eq. (5) anchors *no* and *all* have no $\zeta$ coordinate. The
    lexical field is $\chi_{y}$ scaled by $\Lambda\in\mathbb R_{>0}$, which denotes lexical strength
    (see entry "Lexical strength"):
@@ -193,7 +193,7 @@ $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dime
    $$\varphi_L=\Lambda\,\chi_y.
 \tag{6}$$
 
-   For further notes, see Appendix A on boundary resolution, and Appendix D on why the entry is fixed by exclusion
+   For further notes, see TS8 on boundary resolution, and TSB on why the entry is fixed by exclusion
    rather than by the truth set.
 
 3. **Utility basis $B$** \
@@ -201,15 +201,15 @@ $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dime
    field, so the $u$ level can address the $S$ level only through a fixed profile matrix
    $B\in\mathbb R^{K\times m}$, as in Eq. (10). Every result in §8 is stated for arbitrary fixed $B$ and
    arbitrary $m$, and no proof below in this cell constrains the choice. Mind that, even though this cell is
-   indifferent to the column size of $B$, the model's expressive power is not (see Text cell 5, Part A).
+   indifferent to the column size of $B$, the model's expressive power is not (see TS6, Part A).
    The implementation takes $m=2$. Note that $B$ is the spatial profile of a single projection, which is what makes Eq. (20) an instance of
-   the local plasticity rule. For further notes see Appendix B.
+   the local plasticity rule. For further notes see TS9.
 
 4. **Base world prior $\ell_0$**\
    $\ell_{0,k}=\log p_0(\zeta_k)$ samples a base world prior $p_0$ over the world state at the grid nodes.
    $p_0$ may be supplied by a distribution elicited for the predicate, and need not be. Where none is
    supplied, the default is the normal distribution in $\zeta$ with mean $0$ and variance $1$,
-   $p_0=\mathcal N(0,1)$, one of the base world priors Text cell 4 Part D and Text cell 4b run. The default is a stipulation, motivated by three properties: it is
+   $p_0=\mathcal N(0,1)$, one of the base world priors TS4 Part D and TS5 run. The default is a stipulation, motivated by three properties: it is
    symmetric about the scale's midpoint, $s=1/2$, so it favours neither end; it is unimodal; and it is
    positive at every node, so $\ell_0$ is finite on the grid, which every $p_0$ must be. $\ell_0$ is not a
    state unit, and the construction's Gaussian assumption, which concerns the latent fields, neither
@@ -224,11 +224,11 @@ $3.3\times10^{-15}$ (Code Cell A), and unclamping reopens a genuinely three-dime
    The terminating contribution to $g_S$ is $\theta_u B\mu_u$ (see §4 and §8.5), which at $\mu_u=0$ vanishes for every $\theta_u$; the
    chain then stops rather than terminates, and the learning objective has no maximizer, cf. Bogacz's linear example, whose optimum
    $\theta^\ast=u/v_p$ does not exist at $v_p=0$ while his rule, Eq. 25, remains defined. However, different from Bogacz Eq. 25, $\mu_u\neq0$ is necessary but not by itself sufficient; the exact requirement
-   is stated in Appendix B. The implementation takes $\mu_u=\mathbf 1\in\mathbb R^m$.
+   is stated in TS9. The implementation takes $\mu_u=\mathbf 1\in\mathbb R^m$.
 
 6. **Lexical strength $\Lambda$**\
    $\Lambda>0$ mediates between the lexicon and the world belief. $\Lambda\to\infty$ recovers a hard truth-conditional constraint;
-   finite $\Lambda$ makes it soft and differentiable. The implementation takes $\Lambda=8$ if not said otherwise. See also Text cell 6 for a
+   finite $\Lambda$ makes it soft and differentiable. The implementation takes $\Lambda=8$ if not said otherwise. See also TS7 for a
    sweep on $\Lambda$.
 
 ---
@@ -256,7 +256,7 @@ $$\hat\varphi_y=g_y(\varphi_L),\qquad
    identically. Eq. (8) is therefore a *consequence* of the clamp on $\varphi_L$. Because $\varphi_L$ is clamped, the $y$ level takes no part in the variational dynamics at this
    phase. It is retained rather than deleted so that unclamping $\varphi_L$ later reopens the channel
    with no change to anything below $\varphi_L$; the definition of $g_y$, and what follows from it,
-   are left to Appendix A.
+   are left to TS8.
 
 2. **$g_L$: situation belief to lexical exclusion.** \
    $\varphi_S$ is an unnormalized log-density; a state is
@@ -271,7 +271,7 @@ $$\hat\varphi_y=g_y(\varphi_L),\qquad
    we take $\ell_0$ as the reference instead of zero; that is, the complement of lexical exclusion remains when the base world prior is subtracted. As both are involutions and are affine, Eq. (9) therefore preserves the complement structure.
 
    Note $g_L'=-I$, that is, the lexical error ($\varepsilon_L$) reaches the situation belief ($\varphi_S$) *inhibitorily*.
-   Appendix D derives this sign, and $\ell_0$'s place here, from the exclusion convention of §3.
+   TSB derives this sign, and $\ell_0$'s place here, from the exclusion convention of §3.
 
 3. **$g_S$: utility to situation belief.**
 
@@ -286,7 +286,7 @@ $$\hat\varphi_y=g_y(\varphi_L),\qquad
    Note that $g_S$ is **homogeneous**, that is, it depends on $\theta_u$ and $\varphi_u$ only through their product.
    Since $\varphi_u$ is anchored only by $\mu_u$ (Eq. 11), the map $(\theta_u,\mu_u)\mapsto(-\theta_u,-\mu_u)$ leaves
    every belief unchanged: the sign of $\theta_u$ carries no content on its own, and is fixed only relative to $\mu_u$.
-   What $\mu_u$ does and does not move between utterances is covered in Text cell 5 Part B.
+   What $\mu_u$ does and does not move between utterances is covered in TS6 Part B.
 
 4. **Residuals.** \
    With every $\sigma=1$ the error units and the raw residuals coincide at equilibrium,
@@ -311,7 +311,7 @@ $$\hat\varphi_y=g_y(\varphi_L),\qquad
 
    The statistics reported from Eq. (12) in the evaluation, namely $\mathbb E[s]$, $\mathrm{sd}(s)$, the region
    $q$-masses and the leak, are summaries of the read-out $q$. They are not model quantities, and are defined in
-   Text cell 4 at Eqs. (25)–(27). Nothing in the architecture dictates Eq. (12): it is kept for the
+   TS4 at Eqs. (25)–(27). Nothing in the architecture dictates Eq. (12): it is kept for the
    comparison, and it takes no part in the dynamics or in Eq. (20).
 
 ---
@@ -430,14 +430,14 @@ third, $\tau_\theta$, and the model carries one ordering of timescales. Its slow
 fast end, the bound of commitment 7, is what §8.3 needs. $\tau_\theta$ sets the **rate only**:
 the fixed point of Eq. (20) is the stationary point of $\tilde{F}$ and does not depend on it.
 
-**Where the flow starts, and what the network is there.** Eq. (20) is integrated from $\theta_u(0)=0$, the one start every configuration shares. At $\theta_u=0$ the utility level is disconnected from the situation level, and the network sits at the *tempered* version of the control that Text cell 4 reports against: $\varphi_S=\frac{\sigma_S}{\sigma_L+\sigma_S}(\ell_0-\varphi_L)$, which is $\tfrac12(\ell_0-\varphi_L)$ at the variances of commitment 3. It is not the literal listener $q_{\mathrm{lit}}$, which requires $\theta_u=0$ **and** $\sigma_S\to\infty$; the two are distinct objects and are never equated below. What *literal* denotes here is distinct from what it denotes in the Rational Speech Act literature (Goodman & Frank, 2016, p. 820) and in the Gricean literature (Grice, 1975, p. 44). The flow leaves zero immediately, because the gradient there is $\langle\mu_u,\sum_y c_y\rangle/\lvert\mathcal Y\rvert\neq0$, which is where §3's requirement $\mu_u\neq0$ is felt, and it rises monotonically toward $\theta_u^\ast$: the two roots of Eq. (B2) have opposite signs, so zero lies between the minimum and the maximizer, on the maximizer's rising side. Appendix B gives the argument, and says why a start at $\theta_u(0)=1$ would not do.
+**Where the flow starts, and what the network is there.** Eq. (20) is integrated from $\theta_u(0)=0$, the one start every configuration shares. At $\theta_u=0$ the utility level is disconnected from the situation level, and the network sits at the *tempered* version of the control that TS4 reports against: $\varphi_S=\frac{\sigma_S}{\sigma_L+\sigma_S}(\ell_0-\varphi_L)$, which is $\tfrac12(\ell_0-\varphi_L)$ at the variances of commitment 3. It is not the literal listener $q_{\mathrm{lit}}$, which requires $\theta_u=0$ **and** $\sigma_S\to\infty$; the two are distinct objects and are never equated below. What *literal* denotes here is distinct from what it denotes in the Rational Speech Act literature (Goodman & Frank, 2016, p. 820) and in the Gricean literature (Grice, 1975, p. 44). The flow leaves zero immediately, because the gradient there is $\langle\mu_u,\sum_y c_y\rangle/\lvert\mathcal Y\rvert\neq0$, which is where §3's requirement $\mu_u\neq0$ is felt, and it rises monotonically toward $\theta_u^\ast$: the two roots of Eq. (9.2) have opposite signs, so zero lies between the minimum and the maximizer, on the maximizer's rising side. TS9 gives the argument, and says why a start at $\theta_u(0)=1$ would not do.
 
 Note: Eqs. (19) and (20) are written at $m=1$, and §8.4 lifts the convergence proof to $m>1$. **However, at $m>1$, the
 locality of Eq. (20) no longer holds.** At $m>1$ this update requires a quantity that no single
 synapse holds, so the rule is Hebbian as written here and not in the case the implementation runs.
 The implementation runs at $m=2$, so the rule as implemented departs from the
 locality of plasticity that the construction imposes. This departure is stated, not repaired:
-Appendix B states it in exact terms, says why a relay does not repair it, and names what would.
+TS9 states it in exact terms, says why a relay does not repair it, and names what would.
 
 ---
 
@@ -522,7 +522,7 @@ first moves off the maximizer, and $F$ falls meanwhile. The implementation start
 error unit silent, the belief at the base world prior $\ell_0$ and the utility state at $\mu_u$ (`infer`,
 Code cell 1). Under that start, with
 commitment 7 and $\mathrm dt=\tau_\varepsilon/2$, $F$ does not decrease at any step of the
-three inferences Part A integrates (Text cell 4). That is a measured property of this start, not a
+three inferences Part A integrates (TS4). That is a measured property of this start, not a
 theorem for every initial state.
 
 #### <a id="tc3-8-3" name="tc3-8-3"></a>8.3 The error units do not disturb this
@@ -549,7 +549,7 @@ $$\tau_\varepsilon\le\frac{\tau_\varphi}{4\,\lambda_{\max}(H)} ,
 fast for any positive $\tau_\varepsilon$.) This is stronger than the loose
 $\tau_\varepsilon\ll\tau_\varphi$ it replaces, and it is not a fixed ratio: $\lambda_{\max}(H)$
 grows as $\theta_u^{2}$, so a separation that suffices at one $\theta_u$ fails at a larger one.
-Eq. (28) of Text cell 4 is the $\varphi_u$ diagonal entry of the same $H$ and sits one below
+Eq. (28) of TS4 is the $\varphi_u$ diagonal entry of the same $H$ and sits one below
 $\lambda_{\max}(H)$ at the Gaussian $\theta_u^\ast$, $809.69$ against $810.69$ (Code Cell 2).
 
 **What the commitment secures, and what it asserts.** The quadratic's three coefficients are
@@ -561,7 +561,7 @@ $4\lambda_{\max}(H)$ between the error and the state units, which at a learned $
 of order $10^{3}$ under the Gaussian base world prior and $10^{8}$ under the flat one. No circuit has
 separations of that order, so the honest statement is a conditional: either the model asserts them
 at large $\theta_u^\ast$, or §8.2(iii) weakens there to convergence with a non-monotone
-transient. Text cell 4 reports what the commitment costs in integration, and how little of
+transient. TS4 reports what the commitment costs in integration, and how little of
 $\theta_u^\ast$ the evaluation's criteria turn out to need.
 
 #### <a id="tc3-8-4" name="tc3-8-4"></a>8.4 The proof does not depend on dimension or basis
@@ -591,7 +591,7 @@ that is a different property, named in §8.1.)
 concavity would also survive promoting $\theta_u$ to a matrix. Mind that is a statement about the reach of the
 proof, not a licence to adopt it: with $\theta_u$ a matrix the $u\to S$ weights become $K\times m$
 independently modifiable synapses, which is a different circuit from the one specified. For further notes
-see Appendix B. This implementation still takes $\theta_u\in\mathbb R$.
+see TS9. This implementation still takes $\theta_u\in\mathbb R$.
 
 #### <a id="tc3-8-5" name="tc3-8-5"></a>8.5 The slow parameter
 
@@ -605,7 +605,7 @@ set for $x$, which the coercivity of §8.2 supplies, its bound being free of $\t
 is bounded above by $0$, being a maximum of negative sums of squares, so the ascent converges.
 
 Nevertheless, that $\tilde{F}$ converges does not by itself supply a maximizer to converge to.
-Appendix B treats the premise this rests on, the sign and location of $\theta_u^\ast$, the locality of
+TS9 treats the premise this rests on, the sign and location of $\theta_u^\ast$, the locality of
 Eq. (20), and what a learned $\theta_u$ implies about the alternative space of an observed utterance.
 
 **How the flow stops.** It starts at $\theta_u(0)=0$, the tempered control described under
@@ -621,7 +621,7 @@ with $\lambda_{\max}(H)$.
 **The value is ad hoc, and what is reported does not use it.** Nothing here fixes what tolerance a
 system has, and this cell takes no position on whether a living one needs a tolerance for the
 reason a floating-point computation does. So what the notebook reports is $\theta_u^\ast$, the
-stationary point of $\tilde{F}$, from the closed form of Eq. (B2) and cross-checked
+stationary point of $\tilde{F}$, from the closed form of Eq. (9.2) and cross-checked
 against an independent bisection on the gradient: it is the **asymptote** of this flow and carries
 no tolerance at all. A $\theta_u$ taken *from* the flow is labelled **realizable**, and carries on
 its face the tolerance at which it halted.
@@ -631,7 +631,7 @@ near its maximum, so any tolerance coarse enough to be plausible halts well shor
 $\theta_u^\ast$ while the gradient is still positive: the integration shows the direction of the
 flow, the monotone rise of $\tilde{F}$ and a shrinking gradient, not arrival. And where
 the flow *starts* slowly, the same rule halts it at once and the belief stays at the tempered
-control. No claim below rests on the flow arriving; Text cell 4 shows that the mass criteria it
+control. No claim below rests on the flow arriving; TS4 shows that the mass criteria it
 reports are met long before $\theta_u^\ast$ would be, which is a fact about the shape of the
 update rather than about where the flow stops.
 
@@ -645,9 +645,9 @@ implementation*, the same status they have in Bogacz's own linear examples, and 
 That exactness is what lets the evaluation read a configuration it cannot afford to integrate. Under
 commitment 7 an inference costs about $180\lambda_{\max}(H)$ Euler steps, and $\lambda_{\max}(H)$
 grows as $\theta_u^2$, so at a large learned $\theta_u^\ast$ the closed form is the only route and
-Text cell 4 says at every table which route it took. What the closed form does not show is that the
+TS4 says at every table which route it took. What the closed form does not show is that the
 dynamics *reach* those fixed points at such $\theta_u$, and that is a real gap rather than a formal
-one; it is narrowed by the fact that the mass criteria Text cell 4 reports are met at a
+one; it is narrowed by the fact that the mass criteria TS4 reports are met at a
 $\lvert\theta_u\rvert$ small enough to integrate, where the two agree to about $10^{-9}$, the
 accuracy the stopping rule of §8.3 settles for.
 Nonlinearity would be present if $h$ is made nonlinear in $\varphi_u$ (Eq. 10, currently the identity).
@@ -705,7 +705,7 @@ quadrature parameter throughout.
 
 4. *Unclamping $\varphi_L$ is a separate step.* A predicate whose lexical content is itself inferred
    requires $\varphi_L$ to become variational, which reopens $\varepsilon_y$ and therefore requires
-   $g_y$ (Appendix A). The architecture accommodates this without modification; the
+   $g_y$ (TS8). The architecture accommodates this without modification; the
    *content* of $g_y$ is not supplied here.
 
 #### <a id="tc3-9-3" name="tc3-9-3"></a>9.3 Multidimensional predicates

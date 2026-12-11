@@ -1,6 +1,6 @@
-## <a id="tc6" name="tc6"></a>Text cell 6: the $\Lambda\times\alpha$ sweep
+## <a id="tc6" name="tc6"></a>TS7: the $\Lambda\times\alpha$ sweep
 
-Text cell 5 Part B showed that $\mu_u$ and $\ell_0$ move no $\varphi_S$ contrast **at fixed
+TS6 Part B showed that $\mu_u$ and $\ell_0$ move no $\varphi_S$ contrast **at fixed
 $\theta_u$**. Neither does so by sitting in $g_S$, which carries neither of them
 since $\ell_0$ is in $g_L$ (Eq. 9), but by entering the closed forms only through
 utterance-independent terms: $\mu_u$ as the terminating prior in Eq. (16), $\ell_0$ only inside the
@@ -27,7 +27,7 @@ $s=1$ as $\alpha$ grows and is swept in its place.
 
 **Concentration $\alpha$ of the base world prior.** This is the sweep's row coordinate. For $\alpha>0$ the base world prior is
 $p_0=\mathrm{Beta}(\alpha,1)$ over the proportion, pushed forward to $\zeta$ by the change of
-variables of Text cell 4 Part D. Writing $\beta$ for the second shape parameter of the Beta and
+variables of TS4 Part D. Writing $\beta$ for the second shape parameter of the Beta and
 $B(\cdot,\cdot)$ for its normalizing constant, the push-forward of $\mathrm{Beta}(\alpha,\beta)$ to
 $\zeta$ is $\alpha\log s+\beta\log(1-s)-\log B(\alpha,\beta)$, which at $\beta=1$, where
 $B(\alpha,1)=1/\alpha$, collapses to
@@ -53,8 +53,8 @@ the grid moves the ceiling without changing the picture.
 
 **Lexical strength $\Lambda$.** This is the sweep's column coordinate, entering
 $\varphi_L=\Lambda\chi_y$ exactly as in Eq. (6). No other quantity is varied: $\mu_u=[1,1]$,
-$n=10$ so $\theta_L=\log19=2.9444$ (Eq. A5), $m=2$, every $\sigma=1$, and $\theta_u$ learned per
-cell. $\mu_u\neq0$ is required by Text cell 3 §3, and at fixed $\theta_u$ it is common-mode across
+$n=10$ so $\theta_L=\log19=2.9444$ (Eq. 8.5), $m=2$, every $\sigma=1$, and $\theta_u$ learned per
+cell. $\mu_u\neq0$ is required by TS3 §3, and at fixed $\theta_u$ it is common-mode across
 utterances.
 
 **Under learning $\mu_u$ is nearly inert, and at a fixed $\theta_u$ it is not.** The contrast is
@@ -62,7 +62,7 @@ worth stating, because the two readings point in opposite directions. Hold $\the
 hundredfold range of $\lvert\mu_u\rvert$, both signs included, moves $\mathbb E[s]$ at
 $(\alpha,\Lambda)=(1,8)$ from $0.5774$ to $0.7191$ and $\Delta_{\textit{some}}$ from $+0.0422$ to
 $+0.2457$, and at $(16,128)$ it carries $\Delta_{\textit{some}}$ across zero, from $-0.1473$ to
-$+0.0029$: that is the failure mode of Text cell 5 Part B §4, a common-mode field moving no
+$+0.0029$: that is the failure mode of TS6 Part B §4, a common-mode field moving no
 $\varphi_S$ contrast but moving a statistic taken after the softmax. Re-learn $\theta_u^\ast$ for
 each setting and the same range leaves $\mathbb E[s]$ within $0.0026$ at $(1,8)$ and $0.0002$ at
 $(16,128)$, with $\Delta_{\textit{some}}$ running $+0.0278$ to $+0.0305$ and $-0.2033$ to
@@ -73,7 +73,7 @@ not depend on that choice.
 
 ### <a id="tc6-statistics" name="tc6-statistics"></a>Statistics
 
-Recalled from Text cell 4: the **leak** is the $q$-mass over the region the observed entry excludes;
+Recalled from TS4: the **leak** is the $q$-mass over the region the observed entry excludes;
 $\mathbb E[s]$ is Eq. (25); and $P(R)$, the $q$-mass over a region, is Eq. (27), written $P(R;q)$ below where the read-out it is taken under must be named. The *all-region* is $R=\{\zeta>\theta_L\}$.
 
 Four further statistics appear here. The first is Part C's shift, restated for the maps; the other
@@ -95,7 +95,7 @@ $\Delta_{\textit{some}}$ and the utility level's own contribution disagree in si
 $121$ cells. So $\Delta_y$ is the pragmatic-literal gap and not a measure of the utility level;
 Eq. (39) below is the statistic that isolates the latter. Part C's mass shift criterion is
 $\Delta_{\textit{some}}<0$. The baseline is the one Part D tabulates, so a cell of this plane and
-a row of that table are the same measurement; the delta-like row of Text cell 4b, $\alpha=64$ and
+a row of that table are the same measurement; the delta-like row of TS5, $\alpha=64$ and
 $\Lambda=512$, is such a cell and reads $-0.5217$ in both places. Part C's mass position criterion,
 $P(\text{all-region};q_y)<\tfrac12$, is not a difference and so is not mapped; it is reported at
 the end of this cell.
@@ -140,7 +140,7 @@ $$\Lambda_{\mathrm{crit}}\;\approx\;\lvert\log\varsigma(-\theta_L)\rvert\,\alpha
 \tag{41}$$
 
 This is linear in $\alpha$, with a slope fixed by the endpoint threshold alone. Since $\theta_L=\log(2n-1)$ is
-itself derived from the predicate's granularity (Eq. A5), $\lvert\log\varsigma(-\theta_L)\rvert=\log 2n$
+itself derived from the predicate's granularity (Eq. 8.5), $\lvert\log\varsigma(-\theta_L)\rvert=\log 2n$
 and the law reads $\Lambda_{\mathrm{crit}}\approx\alpha\log 2n$: the lexicon must be stronger, by a
 logarithm of the set size, to hold against a confident base world prior over a finer predicate.
 
@@ -156,7 +156,7 @@ three boundaries, which is why the learned column sits at the saturation value t
 approaches. The utility level reinforces $\ell_0$ against the entry, and learning it reinforces it
 further.
 
-Which mechanism does that matters, because the same one runs through Text cell 4 Part C. It is not
+Which mechanism does that matters, because the same one runs through TS4 Part C. It is not
 $\varphi_u$ regressing toward $\mu_u$: holding $\theta_u=1$ and moving
 $\mu_u$ over a hundredfold range in magnitude and both signs changes the slope by under $0.1\%$,
 and with $\theta_u^\ast$ re-learned for each of those $\mu_u$ the slope is $1.9890$ in every case,
@@ -219,15 +219,15 @@ The geography is orderly, and it is what makes the numbers readable.
 - **The $32$ cells with $\lvert\text{differential}\rvert<10^{-3}$ are mostly override cells**: $30$
   of them have $\Lambda\le\alpha$, where Eq. (41) says $\ell_0$ has already beaten the entry and
   every utterance settles on the same belief. Flatness there is saturation, not the absence of an
-  effect, which is the same point Text cell 4b makes for its rows: the headroom has to be read
+  effect, which is the same point TS5 makes for its rows: the headroom has to be read
   before the number.
 
 - **The effect is largest in the band $16\le\alpha\le128$ with $\Lambda$ several times $\alpha$**:
   the base world prior sharp enough to concentrate on the *all* region, the lexicon strong enough to hold
-  against it. Text cell 4b's delta-like configuration, $\alpha=64$ and $\Lambda=512$, is a cell of this
+  against it. TS5's delta-like configuration, $\alpha=64$ and $\Lambda=512$, is a cell of this
   plane and sits in that band, reading $\Delta_{\textit{some}}=-0.5217$ with
   $\Delta_{\textit{no}}=0.0000$, so there the differential and the raw shift coincide to four
-  decimals and the two statistics agree. That $-0.5217$ is also the number Text cell 4b's table carries,
+  decimals and the two statistics agree. That $-0.5217$ is also the number TS5's table carries,
   which is the check that the two cells measure one quantity.
 
 So Part C's mass shift criterion is met over most of this plane on either statistic, and the choice
@@ -251,7 +251,7 @@ $\Lambda$ on this grid holds it.
 
 The mass position criterion, $q_H(\text{all}\mid\textit{some})<\tfrac12$, is a statement about the
 settled belief rather than about a difference, so it does not appear in the maps. Measured across
-the same plane it holds in $59$ of the $121$ cells, and **both mass criteria hold together in $33$** (at $K=101$; Appendix A prints the plane at other
+the same plane it holds in $59$ of the $121$ cells, and **both mass criteria hold together in $33$** (at $K=101$; TS8 prints the plane at other
 node counts).
 
 The two run against each other in $\alpha$, which is what makes the region a band. Each criterion
@@ -267,7 +267,7 @@ $\alpha=256$ it is not reachable on this grid at all: the sharper the base world
 entry needs before what is left below the *all* boundary is a majority. Both hold where the higher
 floor is still on the plane, a band running from $(\alpha,\Lambda)=(1,512)$ to $(128,2048)$.
 
-**Part D's four rows sit outside that band, and at $\Lambda=512$ Text cell 4b's flat and
+**Part D's four rows sit outside that band, and at $\Lambda=512$ TS5's flat and
 delta-like rows sit inside it.** Part D holds $\Lambda=8$, which clears the mass position criterion's
 floor of $2$ at $\alpha\le8$ but the mass shift criterion's floor only at $\alpha\ge128$; the flat base world prior,
 $\mathrm{Beta}(1,1)$, is the cell $(1,8)$ and meets the mass position criterion alone. At $\Lambda=512$
@@ -292,7 +292,7 @@ this kind end to end, two of them cells of the band, without the closed form at 
 4, *Integration cost and conditioning*).
 
 **The same plane under the delta read-out.** Code Cell 4 also reads the mode shift and mode position
-criteria of Text cell 4 Part D off every cell. The mode position criterion holds in the same $59$
+criteria of TS4 Part D off every cell. The mode position criterion holds in the same $59$
 cells as the mass position criterion. The mode shift criterion holds in $67$ cells against the mass shift
 criterion's $74$, and the two disagree in $35$: the mass shift criterion alone is met in $21$, all at
 $\alpha\le16$, and the mode shift criterion alone in $14$, which are ten cells of the saturated
@@ -307,7 +307,7 @@ $\alpha=64$ on. The floor of both mode criteria is therefore absent at $\alpha\l
 $256$, $512$ and $1024$ at $\alpha=16$, $32$, $64$ and $128$, against the mass conjunction's $64$,
 $256$, $512$ and $1024$. The right arm, set by the position criteria, is shared from $\alpha=32$; the
 left arm, where the mass shift criterion's floor falls as the base world prior sharpens, exists only under q.
-Appendix C §8 measures what the mode does there. Every cell where the mode moves up has the tempered
+TSA §8 measures what the mode does there. Every cell where the mode moves up has the tempered
 control's mode at $s\le0.9405$, and every cell where it moves down has it at $s\ge0.9405$; at
 $\alpha=1$, $2$, $4$ and $8$ the mode of $\ell_0$, which is also the tempered control's, sits at
 $s=0.5000$, $0.6726$, $0.8085$ and $0.8849$.

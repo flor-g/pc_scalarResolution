@@ -1,6 +1,6 @@
-## <a id="appf" name="appf"></a>Appendix F: the scale-class comparison with Xiang et al. (2022)
+## <a id="appf" name="appf"></a>TSC: the scale-class comparison with Xiang et al. (2022)
 
-Appendix A fixes $\theta_L$ by the predicate's own resolution, $\theta_L=\log(2n-1)$ (Eq. A5), and
+TS8 fixes $\theta_L$ by the predicate's own resolution, $\theta_L=\log(2n-1)$ (Eq. 8.5), and
 leaves open what fixes $n$ for a predicate with no atoms to count. This appendix runs the model over
 a ladder of such resolutions on the 96 items of Xiang, Kennedy, Xu & Leffel (2022), with those
 authors' own elicited priors, and reports where its predictions match their measurements and where
@@ -11,7 +11,7 @@ them.
 
 **Why, and not merely that.** $n$ is swept below and not set, because the architecture clamps
 $\varphi_L$ and cannot yet vary $n$ within the model: each run fixes one $n$, and the sweep varies it
-only across runs. Each class carries one entry of Eq. (A1), and one $\theta_L$ fixes both of that
+only across runs. Each class carries one entry of Eq. (8.1), and one $\theta_L$ fixes both of that
 entry's endpoints. How stably a predicate fixes its resolution, which is what Conjecture I concerns
 (the accompanying paper, §5.3.1), is therefore not a quantity of any single run. A result obtained under commitments this project expects
 to revisit is evidence about **this** phase of the model, and the tables below are reported in that
@@ -21,13 +21,13 @@ spirit.
 
 ### <a id="appf-1" name="appf-1"></a>1. The class-to-entry map
 
-**The map is stipulated.** Each scale class is given an entry of Eq. (A1), read in that adjective's
+**The map is stipulated.** Each scale class is given an entry of Eq. (8.1), read in that adjective's
 own orientation:
 
 $$\textit{maximum-standard}\mapsto\chi_{\textit{all}},\qquad
 \textit{minimum-standard}\mapsto\chi_{\textit{some}},\qquad
 \textit{relative}\mapsto\mathbb 1[\zeta<t] .
-\tag{F1}$$
+\tag{C.1}$$
 
 The ground of the stipulation is given in the accompanying paper (§4.2.1). The relative class's
 entry is written for completeness and is not modelled (§2).
@@ -37,12 +37,12 @@ endpoint-oriented thresholds of the absolute classes to a semantic convention fo
 adjectives (pp. 42, 47).
 In this architecture that orientation is not added to the model: it is its scale structure, whose
 entries are anchored at the ends of the closed proportion scale as the Voronoi cells of the counts $0$
-and $n$. $\theta_L$ itself is not a convention; it is a function of the atomicity $n$ (Eq. A5).
+and $n$. $\theta_L$ itself is not a convention; it is a function of the atomicity $n$ (Eq. 8.5).
 
 **$n$ and $\Lambda$ are fitted here, and here only.** Nothing else in this notebook is fitted.
 Conjecture I (the accompanying paper, §5.3.1) is a claim about atomicity and lexical strength
-together. In the model's quantities atomicity is $n$, the count Eq. (A5) turns into a threshold, and
-lexical strength is $\Lambda$, the scalar of $g_y(\varphi_L)$ that Text cell 3 §2 carries under that
+together. In the model's quantities atomicity is $n$, the count Eq. (8.5) turns into a threshold, and
+lexical strength is $\Lambda$, the scalar of $g_y(\varphi_L)$ that TS3 §2 carries under that
 name, so a comparison that did not vary both could not bear on it. Code Cell F therefore sweeps both, locates the fit per class, and labels the result as
 fitted wherever it prints it. The fit is one $(n,\Lambda)$ per class and not one per (class, image
 type): a constrained model should carry as few fitted quantities as it can, and the second fit is
@@ -52,9 +52,9 @@ declined rather than argued against.
 
 ### <a id="appf-2" name="appf-2"></a>2. What is instantiated, and what is not
 
-**The relative class is not modelled.** Its entry in Eq. (F1) needs a cut $t$ that is neither
+**The relative class is not modelled.** Its entry in Eq. (C.1) needs a cut $t$ that is neither
 endpoint, and this phase fixes both endpoints with the one $\theta_L$; a context threshold is a
-quantity of the entry that Text cell 3 §2's inventory does not have. Its 40 items stay in the data
+quantity of the entry that TS3 §2's inventory does not have. Its 40 items stay in the data
 file, carry no prediction, and appear in no table below. What follows covers the two absolute
 classes, 56 items.
 
@@ -64,7 +64,7 @@ paper follows (§5.3.1). Whether the options a task offers can affect an
 unstable atomicity is a fair question, but the translation does not assume that they fix it. $n$ and
 $\Lambda$ are swept together on powers of two: $n\in\{2^2,\dots,2^7\}$ and $\Lambda\in\{2^2,\dots,2^{10}\}$,
 at the grid half-width $Z=6$ of every other cell. $n=2^8$, $2^9$ and $2^{10}$ are outside the ladder,
-because Eq. (A5) then gives $\theta_L=6.2364$, $6.9305$ and $7.6241$, none below $Z$ (block F.1). The
+because Eq. (8.5) then gives $\theta_L=6.2364$, $6.9305$ and $7.6241$, none below $Z$ (block F.1). The
 default $n=10$ of every other cell in this notebook is untouched.
 
 **The five positions: partition R1.** The authors elicit priors and posterior degrees over five
@@ -82,8 +82,8 @@ and it gives the read-out's five bins. $n$ moves the cells with $\theta_L$, and 
 $n$ that the five cells partition the grid and that the endpoint cell is the entry's own region, node
 for node.
 
-**The ensemble is $\{\chi,\ker\chi\}$.** Eq. (B3) averages over an exposure ensemble, and for each
-entry this appendix takes it to hold the entry and its kernel, which is what Appendix D stipulates
+**The ensemble is $\{\chi,\ker\chi\}$.** Eq. (9.3) averages over an exposure ensemble, and for each
+entry this appendix takes it to hold the entry and its kernel, which is what TSB stipulates
 for any entry. For $\chi_{\textit{some}}$ the kernel *is* $\chi_{\textit{no}}$, exactly
 ($\chi_{\textit{no}}+\chi_{\textit{some}}=1$ at every node); for $\chi_{\textit{all}}$ it is a field
 no utterance of `UTTERANCES` names. The ensemble is therefore architectural and not lexical: it is
@@ -119,7 +119,7 @@ a pragmatic one is not settled here: a question about degree does not by itself 
 level. Every block therefore reports the literal listener $q_{\mathrm{lit}}$, whose field is
 $\ell_0-\varphi_L$, beside the full network at $\varphi_S^\ast(\theta_u^\ast)$. A third reference, the
 tempered control, is printed where the decomposition needs it (blocks F.4, F.5 and F.10): $\theta_u=0$
-at the model's $\sigma$, whose field is $\tfrac12(\ell_0-\varphi_L)$ (Text cell 3 §7). It differs from
+at the model's $\sigma$, whose field is $\tfrac12(\ell_0-\varphi_L)$ (TS3 §7). It differs from
 $q_{\mathrm{lit}}$ by the finite $\sigma_S$ alone, so the step from $q_{\mathrm{lit}}$ to the tempered
 control is the tempering's, and the step from the tempered control to the full network is the utility
 level's.
@@ -128,7 +128,7 @@ $R^2$ is the squared Pearson correlation over item $\times$ position rows,
 
 $$R^2=\frac{\big(\sum_i (\hat p_i-\bar{\hat p})(p_i-\bar p)\big)^2}
 {\sum_i (\hat p_i-\bar{\hat p})^2\ \sum_i (p_i-\bar p)^2},
-\tag{F2}$$
+\tag{C.2}$$
 
 computed as the authors compute theirs.
 
@@ -146,7 +146,7 @@ All 56 modelled items are scored: 160 rows in the maximum class and 120 in the m
 Code Cell F prints both counts.
 
 **The half-width.** Block F.11 recomputes the full network's $R^2$ at the located fit for $Z=5$, $6$,
-$7$, $8$, $9$ and $10$, holding the node spacing as Appendix A does. The maximum class reads $0.992$ to
+$7$, $8$, $9$ and $10$, holding the node spacing as TS8 does. The maximum class reads $0.992$ to
 $0.993$ throughout; the minimum class reads $0.403$ at $Z=5$, $0.442$ and $0.443$ at $Z=6$ and $7$, and
 $0.447$, $0.452$ and $0.449$ at $Z=8$, $9$ and $10$.
 
@@ -154,7 +154,7 @@ $0.447$, $0.452$ and $0.449$ at $Z=8$, $9$ and $10$.
 
 ### <a id="appf-4" name="appf-4"></a>4. What matches
 
-**The class-to-entry map of Eq. (F1) is what the data also suggest.** Each absolute class's measured
+**The class-to-entry map of Eq. (C.1) is what the data also suggest.** Each absolute class's measured
 profile is the profile of the entry the map assigns it: the maximum class's mass sits in the
 top cell ($0.962$ under shapes, $0.929$ under artifacts), and the minimum class's is spread over every
 cell but the bottom one ($0.017$ and $0.015$ there), which is what $\{\zeta\le-\theta_L\}$ excludes.
@@ -231,16 +231,16 @@ $\chi+\ker\chi=\mathbf 1$, so $\sum_y\varphi_{L,y}=\Lambda\mathbf 1$ and the $\L
 cancels against $B^{\mathsf T}W\mathbf 1=0$ (App. C §2):
 
 $$\sum_y c_y=B^{\mathsf T}W(2\ell_0-\Lambda\mathbf 1)=2B^{\mathsf T}W\ell_0 .
-\tag{F3}$$
+\tag{C.3}$$
 
-Eq. (B2) gives $\theta_u^\ast$ the sign of $\langle\mu_u,\sum_y c_y\rangle$, so **that sign is
+Eq. (9.2) gives $\theta_u^\ast$ the sign of $\langle\mu_u,\sum_y c_y\rangle$, so **that sign is
 independent of $n$, of $\Lambda$ and of which entry was uttered**: it is fixed by $\ell_0$. Verified to
 $1.9\times10^{-12}$ over six $n$, four $\Lambda$ and all 56 scored items.
 
 **The sign follows $\ell_0$, and a mean over items does not report it.** At the located fit, every
 minimum item's $\theta_u^\ast$ is negative (medians $-129.6$ under shapes and $-147.3$ under artifacts),
 every maximum item's under shapes is positive (median $+20.8$), and the maximum items under artifacts
-split, 7 negative and 9 positive (median $+23.7$). $|\theta_u^\ast|$ diverges near Appendix B's
+split, 7 negative and 9 positive (median $+23.7$). $|\theta_u^\ast|$ diverges near TS9's
 degenerate ray and reaches $845.9$ here, so one near-ray item can dominate an average; block F.10
 reports medians and sign counts instead.
 
@@ -263,7 +263,7 @@ These are reported here; what the accompanying paper makes of them is said there
 
 ### <a id="appf-7" name="appf-7"></a>7. The parity of the two entries, at every resolution
 
-Appendix C §5 argues from parity that the extreme-favouring axis is the even coordinate. At every $n$
+TSA §5 argues from parity that the extreme-favouring axis is the even coordinate. At every $n$
 of the ladder the two absolute entries' loadings $\kappa_y=B^{\mathsf T}W\chi_y$ make that concrete
 (block F.9): their tilt (odd) coordinates are identical, differing by at most $1.1\times10^{-16}$, and
 their width (even) coordinates sum to zero within $2.8\times10^{-17}$. **The maximum and minimum

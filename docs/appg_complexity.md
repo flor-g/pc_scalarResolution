@@ -1,4 +1,4 @@
-## <a id="appg" name="appg"></a>Appendix G: the computational complexity of the simulation
+## <a id="appg" name="appg"></a>TSD: the computational complexity of the simulation
 
 This appendix counts what it costs to run **this simulation**: the arithmetic `code cell 1`
 performs on a serial machine, as a function of the node count $K$, the number of utility directions
@@ -15,16 +15,16 @@ most a constant multiple of $g$ once the sizes are large, and $f=\Theta(g)$ that
 one, so that $g$ is its rate of growth exactly. $\Theta$ is written wherever both bounds are shown,
 and $O$ only where the upper one alone is. Throughout $m<K$, since the basis orthonormalizes $m+1$
 functions on $K$ nodes, so a term such as $m^3$ is absorbed into $Km^2$. The atom count $n$ appears in no count below, and enters two quantities they depend on: through
-$\theta_L$ it sets $\theta_u^\ast$ and, with it, the condition number of Eq. (G1); and through the
+$\theta_L$ it sets $\theta_u^\ast$ and, with it, the condition number of Eq. (D.1); and through the
 lexical field it sets how much of the start lies in the slowest mode, which moves the step count of
-Eq. (G2) at a fixed $\theta_u$ (§3).
+Eq. (D.2) at a fixed $\theta_u$ (§3).
 
 ---
 
 ### <a id="appg-1" name="appg-1"></a>1. The spectrum of $H$ in closed form
 
 At the model's $\sigma=1$, and with $B^{\mathsf T}WB=I$, which the basis satisfies by construction,
-$H$ in the quadrature metric of Text cell 3 §8 reads, in the symmetrized coordinates
+$H$ in the quadrature metric of TS3 §8 reads, in the symmetrized coordinates
 $\operatorname{diag}(W^{1/2},I)\,H\,\operatorname{diag}(W^{-1/2},I)$, which have $H$'s eigenvalues,
 
 $$H=\begin{pmatrix}2I_K&-\theta_u\hat B\\-\theta_u\hat B^{\mathsf T}&(1+\theta_u^2)I_m\end{pmatrix},
@@ -38,12 +38,12 @@ determinant $2+\theta_u^2$, whose eigenvalues are therefore $1$ and $\theta_u^2+
 $$\operatorname{spec}H=\{\,1\ (m\text{ times}),\ \ 2\ (K-m\text{ times}),\ \
 \theta_u^2+2\ (m\text{ times})\,\},\qquad
 \kappa(H)=\frac{\lambda_{\max}(H)}{\lambda_{\min}(H)}=\theta_u^2+2 .
-\tag{G1}$$
+\tag{D.1}$$
 
 **The condition number $\kappa(H)$ depends on $\theta_u$ alone**, and on neither $K$ nor $m$. Code
-Cell G checks Eq. (G1) at three node counts, three basis sizes and five values of $\theta_u$, and
+Cell G checks Eq. (D.1) at three node counts, three basis sizes and five values of $\theta_u$, and
 finds it exact to $2.1\times10^{-15}$ of $\lambda_{\max}$. $\kappa(H)$ is not the **stiffness
-ratio** of *Integration cost and conditioning* (Text cell 4), which divides Eq. (28)'s $\varphi_u$
+ratio** of *Integration cost and conditioning* (TS4), which divides Eq. (28)'s $\varphi_u$
 rate by the $\varphi_S$ rate and is a ratio of two diagonal entries of $H$. At the evaluation
 network's $\theta_u^\ast$ the cell prints both: $\kappa(H)=810.69$ against a stiffness ratio of
 $404.85$. The step count below is set by $\kappa(H)$.
@@ -58,7 +58,7 @@ $$\begin{pmatrix}a&-\theta_u\sqrt{\gamma_j}/\sigma_S\\-\theta_u\sqrt{\gamma_j}/\
 1/\sigma_u+\theta_u^2\gamma_j/\sigma_S\end{pmatrix},$$
 
 each with a larger root of at least $a$. $\lambda_{\max}(H)$ is the largest of those $m$ roots,
-found from the $m\times m$ matrix $B^{\mathsf T}WB$ alone, and Eq. (G1) is the case $\sigma=1$,
+found from the $m\times m$ matrix $B^{\mathsf T}WB$ alone, and Eq. (D.1) is the case $\sigma=1$,
 $B^{\mathsf T}WB=I$. Code Cell G compares it with the largest eigenvalue of the dense $H$: they agree
 to $9.8\times10^{-16}$ of $\lambda_{\max}$ over the $45$ configurations above, and to
 $9.6\times10^{-16}$ over $90$ more at three settings of $\sigma\ne1$ with an orthonormal, a random
@@ -70,13 +70,13 @@ and a rank-deficient basis.
 |---|---|---|
 | Grid, base world prior and its normalization | `build_grid`, the constructor | $\Theta(K)$ |
 | Basis: Gram–Schmidt on $m+1$ functions | the constructor | $\Theta(Km^2)$ |
-| $\theta_u^\ast$ by Eq. (B2): the Gram check, $\lvert Y\rvert$ lexical fields and projections, one quadratic | `theta_u_stationary_points` | $\Theta(Km^2+\lvert Y\rvert Km)$ |
+| $\theta_u^\ast$ by Eq. (9.2): the Gram check, $\lvert Y\rvert$ lexical fields and projections, one quadratic | `theta_u_stationary_points` | $\Theta(Km^2+\lvert Y\rvert Km)$ |
 | **Construction, on every `respawn`** | | $\boldsymbol{\Theta(Km(m+\lvert Y\rvert))}$ |
 | Settled state in closed form, Eqs. (15)–(16): the Gram matrix, one projection, an $m\times m$ solve | `closed_form_fixed_point` | $\Theta(Km^2)$ |
 | Literal listener; read-out, Eq. (12) | `literal_fixed_point`, `read_out` | $\Theta(K)$ |
 | $\lambda_{\max}(H)$ blockwise from $B^{\mathsf T}WB$ (§1), twice per inference (the tolerance and $\tau_\varepsilon$) | `stiffest_state_rate` | $\Theta(Km^2)$ |
 | One Euler step of Eqs. (18)–(19): the prediction $\theta_uB\varphi_u$ and the projection $B^{\mathsf T}W\varepsilon_S$, and with the history recorded, $F$ as well | `infer` | $\Theta(Km)$ |
-| The number of Euler steps, $N$ | `infer` | Eq. (G2) |
+| The number of Euler steps, $N$ | `infer` | Eq. (D.2) |
 | One update of Eq. (20): $\lvert Y\rvert$ inferences, each from the same start | `learn_theta_u` | $\lvert Y\rvert$ inferences |
 
 Every $\Theta$ in the table holds because the operation performs a fixed amount of arithmetic for
@@ -104,7 +104,7 @@ $\alpha\le1$ and $\alpha\beta\lambda\le\alpha^2/4$ for every $\lambda\le\lambda_
 discriminant $\operatorname{tr}^2-4\det$ is then at least $\alpha^3/2>0$, and
 $1\mp\operatorname{tr}+\det>0$, so **both factors are real and lie in $[0,1)$**: the integration
 is stable and does not oscillate, with no separate check. At the defaults $\alpha=\tfrac12$, and
-the slow factor of the slowest mode, $\lambda_{\min}(H)=1$ of Eq. (G1), is
+the slow factor of the slowest mode, $\lambda_{\min}(H)=1$ of Eq. (D.1), is
 
 $$\mu_1=1-\frac1{8\kappa(H)}-\frac1{64\,\kappa(H)^2}+O\big(\kappa(H)^{-3}\big),
 \qquad -8\kappa(H)\log\mu_1=1+\frac3{16\,\kappa(H)}+O\big(\kappa(H)^{-2}\big),$$
@@ -116,7 +116,7 @@ share of it:
 
 $$8\,\kappa(H)\,\log\frac{a_1}{\mathrm{tol}}\;\lesssim\;N\;\lesssim\;
 8\,\kappa(H)\,\log\frac{C\,a}{\mathrm{tol}}+10,
-\tag{G2}$$
+\tag{D.2}$$
 
 to leading order in $1/\kappa(H)$, where $C$ depends only on how far the eigenvectors of the
 linear system are from orthogonal. So $N=O\big(\kappa(H)\log(a/\mathrm{tol})\big)$ always, and
@@ -146,7 +146,7 @@ $\kappa(H)=6$ and $22.0$ at $\kappa(H)=402$. It falls slightly because the toler
 $\lambda_{\max}(H)$, so $\log(a/\mathrm{tol})$ shrinks as $\theta_u$ grows. $N$ counts the same
 time in steps, $N=(N\,\mathrm dt/\tau_\varphi)\cdot\tau_\varphi/\mathrm dt$ with
 $\tau_\varphi/\mathrm dt=8\lambda_{\max}(H)$. Of that factor, the equations every instantiation
-shares supply the separation: commitment 7 of Text cell 3 requires
+shares supply the separation: commitment 7 of TS3 requires
 $\tau_\varphi/\tau_\varepsilon\ge4\lambda_{\max}(H)$, which *Integration cost and conditioning*
 reports. This instantiation supplies the rest: it sets $\tau_\varepsilon$ at that bound, integrates
 by Euler at $\mathrm dt=\tau_\varepsilon/2$, and stops at a tolerance keyed to
@@ -159,7 +159,7 @@ One inference by integration, the two evaluations of $\lambda_{\max}(H)$ followe
 
 $$T_{\text{infer}}=\Theta(Km^2)+\Theta(Km)\,N
 =O\!\left(Km\left(m+(\theta_u^2+2)\log\frac{a}{\mathrm{tol}}\right)\right).
-\tag{G3}$$
+\tag{D.3}$$
 
 The total is an $O$ and not a $\Theta$ because $N$ is. One inference in closed form costs
 $\Theta(Km^2)$, and building a network costs $\Theta(Km(m+\lvert Y\rvert))$.
@@ -179,6 +179,6 @@ recorded.
 step, printed on Code Cell G's `cost:` lines, grows far more slowly than $K$ from $K=101$ to
 $K=3201$ on the machine that ran it, because a fixed overhead per operation outweighs the
 arithmetic at these sizes. The notebook therefore quotes step
-counts wherever a comparison has to survive a change of machine (Text cell 4).
+counts wherever a comparison has to survive a change of machine (TS4).
 
 <a id="codeg" name="codeg"></a>

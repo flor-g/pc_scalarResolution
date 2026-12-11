@@ -1,4 +1,4 @@
-## <a id="tc2" name="tc2"></a>Text cell 2: High-level predictive-coding pseudocode (reference implementation plan)
+## <a id="tc2" name="tc2"></a>TS2: High-level predictive-coding pseudocode (reference implementation plan)
 
 This cell is **pseudocode**. It sketches the classical predictive-coding pattern:
 
@@ -58,7 +58,7 @@ $$
 \mathcal F(q)=D_{KL}[q(v)\|p(v\mid u)]-\log p(u).
 $$
 
-Free energy therefore upper-bounds surprisal. The quantity above is minimized; Bogacz's $F$ is its negative and is maximized (his Eqs. 32–35), and this notebook follows his sign (Text cell 3, preamble item 4).
+Free energy therefore upper-bounds surprisal. The quantity above is minimized; Bogacz's $F$ is its negative and is maximized (his Eqs. 32–35), and this notebook follows his sign (TS3, preamble item 4).
 
 **What the construction assumes to be Gaussian, and why it breaks without it.**
 

@@ -18,7 +18,7 @@ and against the adjective judgements of Xiang, Kennedy, Xu and Leffel (2022).
 |---|---|
 | [`thesis/latex/short_version.pdf`](thesis/latex/short_version.pdf) | The submission: about 6,000 words, with figures, footnotes and a contribution statement |
 | [`thesis/latex/draft2.pdf`](thesis/latex/draft2.pdf) | The full draft (Draft 2), about 36,000 words, with eleven figures |
-| [`thesis/latex/technical_supplement.pdf`](thesis/latex/technical_supplement.pdf) | The technical supplement: the specification of the model, its evaluation and Appendices A–G, built from [`docs/`](docs/README.md) |
+| [`thesis/latex/technical_supplement.pdf`](thesis/latex/technical_supplement.pdf) | The technical supplement: the specification of the model, its evaluation and its appendices, in thirteen units cited as TS1 to TSD (numbered in hexadecimal), built from [`docs/`](docs/README.md) |
 | [`thesis/latex/short_version_abridgements.md`](thesis/latex/short_version_abridgements.md) | What the short version keeps from Draft 2, and what it leaves out, section by section |
 
 The PDFs are built from Markdown sources, [`thesis/short_version.md`](thesis/short_version.md),
@@ -68,7 +68,7 @@ make test       # the tests, including the comparison with the notebook's output
 (measured 11 December 2026), half of it in the strong-Λ report, `tc4b`; the same reports took about
 15 minutes on the notebook's PyTorch code. One report can be run on its own, for example `python -m pcsr run appf`; `python -m pcsr run --help` lists
 them. The package finds `data/xiang_2022/` from its own location, so it runs from any folder;
-`PCSR_DATA_ROOT` names another folder that holds `data/xiang_2022/`. One block of Appendix F, F.16,
+`PCSR_DATA_ROOT` names another folder that holds `data/xiang_2022/`. One block of TSC, F.16,
 reads the elicited priors of Degen, Tessler and Goodman (2015) from the authors' GitHub repository at
 a pinned commit; without a connection it prints a notice and is skipped.
 
@@ -128,7 +128,7 @@ the aggregate from the source files. Please cite the article:
 | Path | Contents |
 |---|---|
 | `src/pcsr/` | The package: the grid, the priors and the network, the reports (`reports/`), the notebook's diagnostic plots (`plots.py`), and the command line (`python -m pcsr`) |
-| `csrc/` | The C core: the Euler integration of the network's dynamics and the nearest unimodal fit of Appendix F |
+| `csrc/` | The C core: the Euler integration of the network's dynamics and the nearest unimodal fit of TSC |
 | `docs/` | The technical supplement, one file per part, in Markdown |
 | `results/` | The reports' output, `numbers.json`, and `baseline/`, the notebook's stored outputs |
 | `tests/` | The tests: the C core against the NumPy reference, the results against the baseline, the paper's numbers and citations against the results and `docs/`, and the figures' values |

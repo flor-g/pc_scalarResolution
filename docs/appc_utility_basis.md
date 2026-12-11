@@ -1,6 +1,6 @@
-## <a id="appc" name="appc"></a>Appendix C: how many utility directions an inventory needs
+## <a id="appc" name="appc"></a>TSA: how many utility directions an inventory needs
 
-Text cell 5 Part A shows that $m=1$ is
+TS6 Part A shows that $m=1$ is
 degenerate and takes $m=2$ as the bare minimum. That leaves open what fixes the number in general:
 whether $2$ is a fact about this inventory of three, or about the architecture. This appendix
 answers that, and the answer is neither: it is a fact about the **thresholds**, and $m=2$ is the
@@ -49,18 +49,18 @@ column, and
 
 $$E_{y'}=[0,1]\setminus E_y\quad\Longrightarrow\quad
 \kappa_{y'}=B^{\mathsf T}W(\mathbf 1-\chi_y)=-\kappa_y .
-\tag{C1}$$
+\tag{A.1}$$
 
 Complementation is **negation** in projection space, not a new direction. Two consequences run
 through everything below: a complementary pair costs no dimension at all, and it is the *easiest*
 kind of pair to separate, since $\kappa$ and $-\kappa$ are antipodal and every functional that sees
 one sees the difference doubled.
 
-**The same holds on any domain of the scale.** Eq. (C1) uses one fact about the basis,
+**The same holds on any domain of the scale.** Eq. (A.1) uses one fact about the basis,
 $\langle\mathbf 1,b_j\rangle=0$. Suppose a pair of entries partitions a domain $D$ of the scale rather
 than the whole of it, so that $\chi_{y'}=\chi_D-\chi_y$, and the columns of a basis are taken
 orthogonal to $\chi_D$ in place of $\mathbf 1$, $\langle\chi_D,b_j\rangle=0$. Substituting $\chi_D$
-for $\mathbf 1$ in Eq. (C1) then gives $\kappa_{y'}=B^{\mathsf T}W(\chi_D-\chi_y)=-\kappa_y$, and
+for $\mathbf 1$ in Eq. (A.1) then gives $\kappa_{y'}=B^{\mathsf T}W(\chi_D-\chi_y)=-\kappa_y$, and
 nothing else in the derivation changes. Such a pair also costs no dimension, and a single column
 with $\langle\chi_y,b\rangle\neq0$ separates it. The result therefore holds at every level of a
 cascade whose levels are complementary pairs, each on the domain the level above it leaves. No such
@@ -72,9 +72,9 @@ With $t$ distinct cut points the scale is divided into $t+1$ intervals; every $\
 them, so the $\chi_y$ span at most $t+1$ dimensions including the constant, hence
 
 $$\dim\operatorname{span}\{\chi_y\}\big/\langle\mathbf 1\rangle\;\le\;t .
-\tag{C2}$$
+\tag{A.2}$$
 
-Here $t=2$, at $-\theta_L$ and $+\theta_L$, and the reason is Eq. (A1): the scale's two
+Here $t=2$, at $-\theta_L$ and $+\theta_L$, and the reason is Eq. (8.1): the scale's two
 endpoints have no $\zeta$ coordinate, and *no* is anchored at $s=0$ while *all* is anchored at $s=1$.
 There is one threshold per end, and **two ends give two thresholds and $m=2$**, which is the whole
 of the coincidence.
@@ -95,8 +95,8 @@ definite parity spans exactly half of it.
 ### <a id="appc-4" name="appc-4"></a>4. A fourth utterance: the complement of *all*
 
 Consider adding a word with $E=\{1\}$, true everywhere except $s=1$, that is *not all*. By the
-pattern of Eq. (A1) it maps to $\chi=\mathbb 1[\zeta\ge\theta_L]=\mathbf 1-\chi_{\textit{all}}$, verified exactly. By
-Eq. (C1) its projection is $-\kappa_{\textit{all}}$, and the four utterances land on the corners of a
+pattern of Eq. (8.1) it maps to $\chi=\mathbb 1[\zeta\ge\theta_L]=\mathbf 1-\chi_{\textit{all}}$, verified exactly. By
+Eq. (A.1) its projection is $-\kappa_{\textit{all}}$, and the four utterances land on the corners of a
 rectangle about the origin:
 
 | | $\kappa_{y,1}$ (tilt) | $\kappa_{y,2}$ (width) |
@@ -110,7 +110,7 @@ All four are distinct, so **$m=2$ still suffices at $\lvert\mathcal Y\rvert=4$**
 corners. The rank confirms that nothing was added:
 $\operatorname{span}\{\chi_{\textit{no}},\chi_{\textit{some}},\chi_{\textit{all}}\}$ has rank $3$,
 adjoining $\chi_{\textit{not all}}$ leaves it at $3$, and adjoining $\mathbf 1$ leaves it at $3$ again, since $\mathbf 1=\chi_{\textit{no}}+\chi_{\textit{some}}$ was already inside.
-Modulo the constant the rank is $2$. The fourth word introduces no threshold, so by Eq. (C2) it cannot introduce a
+Modulo the constant the rank is $2$. The fourth word introduces no threshold, so by Eq. (A.2) it cannot introduce a
 dimension.
 
 *An aside worth recording.* $E=\{1\}$ is the **O corner of the Aristotelian square**, the vertex
@@ -135,7 +135,7 @@ Read in Part B §2's vocabulary, where $b_1$ is **tilt** and $b_2$ is **width**:
 
 - *some* and *all* differ by *middle versus both ends*, an even difference, and want width.
 
-- *no* and *some* are complementary, so by Eq. (C1) either direction serves; this is the only
+- *no* and *some* are complementary, so by Eq. (A.1) either direction serves; this is the only
   inventory with no parity constraint, and also the only one whose span drops to $1$, since dropping
   *all* removes the $+\theta_L$ threshold outright.
 
@@ -161,7 +161,7 @@ are one point at the $u$ level. Running the network at $m=1$:
 | *no* vs *all* | $0.6793$ | $8.5464$ | $0.7818$ |
 
 at the $\theta_u^\ast=+26.774$ this configuration learns, which is positive where the $m=2$ default's
-is negative: $m$ is one of the inputs $\theta_u^\ast$ is a function of (Appendix B), so changing it
+is negative: $m$ is one of the inputs $\theta_u^\ast$ is a function of (TS9), so changing it
 changes the parameter as well as the basis.
 
 $\varphi_S^\ast$ still separates *some* from *all* by $4.0000$, because Eq. (15) carries
@@ -173,19 +173,19 @@ $\varphi_u^\ast(\textit{some})=\varphi_u^\ast(\textit{all})$, the term $\theta_u
 the *same field* for both, so the utility level acts on the pair purely common-mode and
 
 $$\varphi_S^\ast(\textit{all})-\varphi_S^\ast(\textit{some})\ \text{ is independent of }\theta_u ,
-\tag{C3}$$
+\tag{A.3}$$
 
 measured to $8.9\times10^{-16}$ over $\theta_u\in\{0,1,-1,5,\theta_u^\ast\}$, the learned value
 included, against a spread of $3.87$ in the same contrast at $m=2$ over $\{0,1,-1,5\}$ and $4.21$
 with its $\theta_u^\ast$ included (quadrature norm, the $9.6995\to13.9124$ Code Cell 2 prints). Under an odd one-dimensional basis $\theta_u$ becomes to $\{\textit{some},\textit{all}\}$
 precisely what $\mu_u$ is to all three utterances at $m=2$ (Part B §1): a pure common-mode shift that
-can move no contrast between them. The mechanism Text cell 4 Part C measures, amplification of
+can move no contrast between them. The mechanism TS4 Part C measures, amplification of
 the $\operatorname{span}B$ component carried by $\theta_u$, is therefore unavailable for the one pair a
 scalar implicature is about, at every $\theta_u$, $\Lambda$ and $\mu_u$.
 
 $\Delta_y$ nevertheless differs between them, $+0.0604$ against $-0.0473$, and differs against the
 $\theta_u=0$ control as well, $+0.0429$ against $+0.2715$. That is not a residual
-effect surviving Eq. (C3) but the failure mode of Part B §4 again: $\Delta_y$ is a $q$-mass (Eq. 27)
+effect surviving Eq. (A.3) but the failure mode of Part B §4 again: $\Delta_y$ is a $q$-mass (Eq. 27)
 taken after the softmax, so a field added identically to two differently-placed beliefs moves their
 masses by different amounts. Nothing the model represents *about the relation between* the two
 utterances has moved.
@@ -258,6 +258,6 @@ Sections 1–7 concern separation and spanning. They do not address whether $m=2
 in the wider sense Part A leaves open. Part A's own preference for $m=2$ over a single $b$ of no
 definite parity is a different argument, that one coordinate confounds tilt and width, and that
 argument still favours $m=2$ in the two-utterance cases of §5 where one dimension separates. Nor does
-Eq. (C2) say anything about a scale with more than one dimension, which §9.3 takes up separately.
+Eq. (A.2) say anything about a scale with more than one dimension, which §9.3 takes up separately.
 
 <a id="codec" name="codec"></a>

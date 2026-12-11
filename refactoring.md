@@ -509,6 +509,11 @@ Instructions (the author, verbatim):
   anchors, R9; 4: the roundoff residuals, R5; 5: the pseudocode in `tc2_bogacz_construction.md`;
   each recorded in `thesis/draft3.md`)
 - 11 December 2026: "terms approved; how do you plan to reword the tc6 line"
+- 11 December 2026: "all rewordings approved. Now the prose pass" (the tc6 line, "What exceeds the
+  integration bound is theta_u*, not the mass conjunction.", and the three comments of
+  `tc4_evaluation.py` in the same terms); then, asked where the paper's changes go: "Edit in place
+  (Recommended)": `draft2.md` and `short_version.md` are edited, and `thesis/draft3.md` stays the
+  list of changes, each item marked done.
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
