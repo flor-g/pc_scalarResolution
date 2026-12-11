@@ -139,8 +139,9 @@ value.
   found", which means its entry is moved to the new wording. Quotations it does not cover yet
   are listed in refactoring.md R22.
 - Phase 6 (11 December 2026; the figures and the notebook's plots, refactoring.md P6
-  process): nothing in the paper. Every figure draws the same values as before (the PNGs are
-  pixel-identical to the old code's), so no caption or quoted value changes. For the other
+  process): nothing in the paper. Every figure draws the same values as before (to within
+  1.6e-13 relative; the located fits of Figs. 4 and 10 now at full precision), so no caption or
+  quoted value changes. For the other
   passes:
   - `docs/` (§5 rule 4): the notebook's eight plots are now
     `figures/diagnostics/tc4_evaluation_plot1.png` and `_plot2.png`,
@@ -152,5 +153,7 @@ value.
     `main.ipynb`" (any folder now); the options table (`--refresh` is gone; `--refit`'s "otherwise
     the paper's values are used … in `common.FIT`" now reads them from `results/numbers.json`);
     "A full run takes about 30 s" (about 5 s); the files table's `nbenv.py` row; `make figures`.
-  - `figures/out/` predates phase 6 (refactoring.md R23). If the figures are redrawn before
-    the final PDF build, six of them shift by a few pixels; nothing in their content changes.
+  - `figures/out/` was redrawn on 11 December (refactoring.md R23; the old files are in
+    `archive/old_figures/`). Against the PDFs built before then, Figs. 2, 3, 3s, 6, 7 and 8 are
+    1–15 px wider, Figs. 1 and 9 set their text slightly differently, and Fig. 4's curves move
+    by at most 0.4% of a value; check the figures' placement in the next PDF build.

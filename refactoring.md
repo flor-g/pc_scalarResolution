@@ -1,7 +1,7 @@
 # Refactoring plan: from `main.ipynb` to a Python package with a C core
 
 Status: phases 0, 1, 2, 3, 4 and 6 done, and phase 5 except its cache (10–11 December 2026;
-the cache is not built, decision I23, confirmed by the author). The plan was written 10 December
+the cache is not built, decision I23, confirmed by the author; I24 confirmed). The plan was written 10 December
 2026 from a profile of the notebook at `efbd587`; progress is recorded in §10.5.
 
 ## 1. Summary
@@ -449,6 +449,8 @@ Instructions (the author, verbatim):
 - 11 December 2026: "I22 confirmed"
 - 11 December 2026: "start phase 5"
 - 11 December 2026: "I23 approved. Now start phase 6"
+- 11 December 2026: "I24 confirmed. redraw commited figures and move existing ones to
+  archive/old_figures. Remove line from gitignore"
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -509,13 +511,16 @@ profile and the baseline describe the same notebook.
 - [x] P6 (11 December 2026): the notebook's eight plots in `pcsr.plots`, returned by their
   reports and saved by the runner; the paper's figures import `pcsr` (no `nbenv`, no torch, no
   plane cache) and read the located fits from `numbers.json`; Appendix F's data found from the
-  package; `make figures`; `tests/test_figures.py`. Decision I24, pending. Acceptance:
+  package; `make figures`; `tests/test_figures.py`. Decision I24, confirmed by the author 11 December
+  2026. Acceptance:
   `make_figures.py --verbose` prints the same values as the notebook-based figures; every value
   the twelve figures draw agrees with theirs to within 1.6e-13 relative (apart from one value
-  at a zero crossing, 2e-17, off by 1.1e-16), and the twelve PNGs are pixel-identical to theirs
-  drawn today; the eight diagnostic PNGs are byte-identical to phase 5's; every report's text
+  at a zero crossing, 2e-17, off by 1.1e-16), and eleven of the twelve PNGs are pixel-identical
+  to theirs drawn today, Fig. 6 differing in 68 pixels by at most 2 of 255 (corrected 11
+  December; step 4); the eight diagnostic PNGs are byte-identical to phase 5's; every report's text
   is identical to phase 5's except the wall-clock lines; `make test` passes, 304/304; `test_against_baseline` has
-  the same counts as in phase 5. `figures/out/` is not redrawn (R23). Process below.
+  the same counts as in phase 5. `figures/out/` redrawn on the author's word, the old files in
+  `archive/old_figures/` (R23, step 7). Process below.
 - [ ] P7 supplement, citations, deletion, README, `agent/agent.md`
 - [ ] P8 runtime measured; timing passages
 
@@ -1012,15 +1017,17 @@ Findings (from phase 5, 11 December 2026):
   +0.28 / +0.78 (Appendix F's F.12, F.13 and F.15); 963 (0.005, the search's resolution, a
   setting). Lines that quote only whole numbers were not listed this way, so counts quoted in
   words or digits elsewhere in `draft2.md` may be missing as well.
-- R23. **Six committed figures were drawn in another environment.** The old, notebook-based
-  figure code, run today on `main.ipynb` with torch, draws Figs. 1, 4, 5, 9, 10 and 11
-  pixel-identical to `figures/out/`, and Figs. 2, 3, 3s, 6, 7 and 8 with the same content but
-  1–15 px wider than the committed PNGs (side by side: the legend text is set slightly wider
-  today). The committed files date from 1–4 December. The new code draws all twelve pixel-identical to the old code's today. So
-  `make figures` would change six PNGs and every PDF (which also carry a creation date), which
-  are the paper's figure files: not done without the author's word.
-- R24. **`.gitignore` keeps `figures/out/cache/`**, which nothing writes any more (I24 item 3).
-  Harmless; removing the line needs the author's approval (agent.md §4.5).
+- R23. **The committed figures were drawn in another environment.** The old, notebook-based
+  figure code, run today on `main.ipynb` with torch and without `--refit`, draws Figs. 4, 5,
+  10 and 11 pixel-identical to `figures/out/`; Figs. 2, 3, 3s, 6, 7 and 8 with the same
+  content but 1–15 px wider than the committed PNGs (the legend text is set slightly wider
+  today); and Figs. 1 and 9 at the same size but with their text set differently (24,855 and
+  29,890 pixels; side by side, the same text in the same places). The first version of this
+  entry called Figs. 1 and 9 pixel-identical; the check had not compared them (corrected 11
+  December). The committed files date from 1–4 December. **Resolved:** the author asked for a
+  redraw, 11 December; step 7 of the P6 process.
+- R24. **`.gitignore` kept `figures/out/cache/`**, which nothing writes any more (I24 item 3).
+  **Resolved:** removed on the author's word, 11 December.
 
 #### P5 process (11 December 2026)
 
@@ -1087,8 +1094,12 @@ Findings (from phase 5, 11 December 2026):
    3, 3s, 5, 7 and 11 are identical in every recorded value, and Figs. 2, 4, 6, 8, 9 and 10
    differ by at most 1.6e-13 relative, apart from one value of Fig. 6's basis at its zero
    crossing (2e-17, differing by 1.1e-16); with `--refit` the same. Against the old default
-   (the rounded fits), Figs. 4 and 10 also move by the fits' rounding (I24 item 4). All twelve
-   PNGs are pixel-identical to the old code's, with and without `--refit`. `--data-root` with
+   (the rounded fits), Figs. 4 and 10 also move by the fits' rounding (I24 item 4). Eleven of
+   the twelve PNGs are pixel-identical to the old code's with `--refit`; Fig. 6 differs in 68
+   pixels by at most 2 of 255, the antialiasing of its basis curve near the zero crossing above.
+   Against the old default, Fig. 4 also differs in 4,435 pixels by at most 7 of 255 (the fits'
+   rounding). The first version of this step said all twelve were pixel-identical, with and
+   without `--refit` (corrected 11 December, when the redraw of step 7 was checked). `--data-root` with
    the data elsewhere draws Fig. 4; with no data, Figs. 4, 5 and 10 are skipped. The runner
    and the figures also run from outside the repository.
 5. **`tests/test_figures.py`** (12 tests) holds the figures' own computations to the reports'
@@ -1101,3 +1112,10 @@ Findings (from phase 5, 11 December 2026):
    roundoff residuals changed 62, unstable values 7, wall-clock lines masked 10, values for
    review 11, as in phase 5; `tools/extract_notebook.py --check` identical. The `Makefile` gains
    `figures`. `figures/out/` is left as committed (R23).
+7. **The redraw (11 December, on the author's word).** I24 confirmed. The 24 committed files of
+   `figures/out/` moved to `archive/old_figures/` (git-ignored; they stay in the history at
+   `f28342d`), and `make figures` drew them again (5.2 s). Against the archive: Figs. 5, 10 and
+   11 pixel-identical; Figs. 2, 3, 3s, 6, 7, 8 wider and Figs. 1 and 9 with their text set
+   differently (R23); Fig. 4 in 4,435 pixels by at most 7 of 255 (the fits at full precision,
+   I24 item 4). Every PNG is pixel-identical to the new code's run of step 4. Every PDF changes
+   (also its creation date). The `.gitignore` line `figures/out/cache/` removed (R24).
