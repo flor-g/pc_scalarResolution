@@ -303,12 +303,25 @@ pc_scalarResolution/
 Removed: `main.ipynb`, `runnb.py`, `figures/nbenv.py`, `figures/requirements.txt` (merged into
 `pyproject.toml`), and the notebook entries in `.gitattributes`.
 
+*Not built, as the tree stands at the end (11 December 2026):* `criteria.py`, `data/xiang.py` and
+`data/degen.py` (the split, dropped on the author's word, R13); `cache.py`, `results/cache/` and
+`--refresh` (no cache, decision I23); `csrc/test_core.c` and `tests/test_closed_form.py` (dropped
+on the author's word, 11 December 2026: the C core is tested through Python in
+`tests/test_core_equivalence.py`, which checks the C loop against `reference.py` bit for bit, the
+fixed point against the closed form, the history across chunks, the step cap and the reporting of a
+blow-up; and the closed forms in `tests/test_hessian.py` and `test_core_equivalence.py`). The
+notebook was moved to `archive/` rather than deleted, and `.gitattributes` kept its notebook
+entries (R25). Added beyond the tree: `numbers.py`, `tests/test_appf_fits.py`,
+`tests/test_citations.py`, `tests/test_figures.py`, `tests/test_hessian.py` and
+`tools/move_cells.py`.
+
 Dependencies afterwards: `numpy` and `matplotlib` to run; `cffi` and a C compiler to build; `pytest`
 for the tests. PyTorch, `nbclient`, `nbformat` and `ipykernel` are dropped.
 
 Building the C extension needs a compiler: Xcode Command Line Tools on macOS, `gcc` on Linux, MSVC
-on Windows. Where none is available, `PCSR_PURE=1` runs the NumPy reference: same results,
-about 3× faster than now.
+on Windows. Where none is available, `PCSR_PURE=1` runs the NumPy reference: same results, in
+about 6 minutes (360 s; phase 8), about 2.4× faster than the same reports on PyTorch (about 870 s,
+R15). The plan's estimate here was "about 3× faster".
 
 ## 8. Order of work
 
@@ -358,6 +371,9 @@ Each phase ends with every check so far passing. Commit each phase separately.
    therefore mean `results/cache/`, which is git-ignored, and never a committed file. Without a
    connection the block prints `NOT RUN`, so the baseline comparison must run with a connection or
    mask that block. Confirm that this reading of B18 holds.
+   *Confirmed by the author, 11 December 2026: nothing from Degen et al. is committed. No cache
+   was built (I23), so F.16 reads the repository on every run and prints a notice without a
+   connection; `results/appf_xiang.txt` holds its output, which is this repository's own.*
 
 ## 10. How I will work through it
 
@@ -463,6 +479,10 @@ Instructions (the author, verbatim):
 - 11 December 2026: "start phase 8"
 - 11 December 2026: "R30: keep as before for now, since changing might need a change to the prose.
   R31: tell matplotlib not to remake the figure every time."
+- 11 December 2026: "nothing from Degen et al. shoudl be commited. All botebook text cell citations
+  become TS1...n, so renumber all the appendixes. Record the spli as dropped.Record planned test
+  files as dropped. Check the uncovered numbers and udate stale estimate. Hold on with 3 and 4."
+  (3 and 4: the prose pass and the closing of the record.)
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase
@@ -622,6 +642,7 @@ Findings (from phase 0, 10 December 2026):
   baseline: it affects only how the comparison runs offline. The test compares F.16 by default and
   masks it only with `PCSR_MASK_F16=1`, listing the masked lines. The strict default was confirmed
   with I16 (10 December 2026). Item 7's reading of decision B18 is still to be confirmed.
+  **Resolved:** confirmed by the author, 11 December 2026 (§9 item 7).
 - R8. **pytest is not installed in `.venv`.** The test file therefore also runs as a script
   (`python tests/test_against_baseline.py [-v]`), with the same tests and a skip for reports that
   do not exist yet. pytest is to be installed with the package's dependencies in phase 1, not before.
@@ -707,7 +728,11 @@ Findings (from phase 1, 10 December 2026):
   `plots.py`, `data/xiang.py` and `data/degen.py` do not exist yet. The later reports import what
   they used from earlier report modules, chiefly from `reports/tc4_evaluation.py`, which provides
   10 names to seven later modules. Splitting these out moves code between modules, so it gets its own
-  commits, each checked against the baseline.
+  commits, each checked against the baseline. **Resolved: the split is dropped** (the author, 11
+  December 2026). `plots.py` was made in phase 6; `criteria.py`, `data/xiang.py` and
+  `data/degen.py` are not made. The reports keep importing the shared names from
+  `reports/tc4_evaluation.py`, and Appendix F finds its data through `DATA_ROOT` in
+  `reports/appf_xiang.py` (R12's problem, solved there in phase 6).
 - R14. **`run`'s `global` lines are long** (32 names in `tc4b_strong_lambda`). They are the move's
   mechanical guarantee that each statement binds what it bound in the notebook. Most of the names
   are loop variables of the plotting code, and only `evaluation_network` is read by a function
@@ -1047,6 +1072,19 @@ Findings (from phase 5, 11 December 2026):
   +0.28 / +0.78 (Appendix F's F.12, F.13 and F.15); 963 (0.005, the search's resolution, a
   setting). Lines that quote only whole numbers were not listed this way, so counts quoted in
   words or digits elsewhere in `draft2.md` may be missing as well.
+  *Checked 11 December 2026, on the author's word, against `results/` as phase 8 left it
+  (`draft2.md` unchanged since `95f4d87`): every number on the listed lines is printed by a
+  report as quoted, or rounds to it, with three kinds of exception, none an error.* Derived from
+  printed or configured values: line 409's "approximately 2.7 times" (512 / (64 log 20) = 2.67,
+  derived the same way in `docs/tc4b_strong_lambda.md` line 21). Taken from the source data, not
+  computed by any report: line 411's "12 to 29 judgements" per item (F.16 reads only the smoothed
+  priors). Bounded only at the printed precision, then computed: line 675's "no condition's R² by
+  more than 0.001" (F.10 (c) prints three decimals; `numbers.json` gives the largest change as
+  3.1e-4, absolute_min artifact). Line 508's "subset" is printed (tc6 line 44, "True"). One wording
+  goes beyond the table it cites, listed in `draft3.md` §4 for the prose pass: line 549 puts the
+  reversal "from three to six atoms", and appa's table shows it at n = 2 as well, and at n = 7
+  under the flat and skewed-high priors. Not done: the counts quoted in whole numbers or in words
+  outside these lines, and adding these lines to `test_paper_numbers`.
 - R23. **The committed figures were drawn in another environment.** The old, notebook-based
   figure code, run today on `main.ipynb` with torch and without `--refit`, draws Figs. 4, 5,
   10 and 11 pixel-identical to `figures/out/`; Figs. 2, 3, 3s, 6, 7 and 8 with the same

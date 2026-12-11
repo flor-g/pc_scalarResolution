@@ -217,3 +217,12 @@ value.
     author with the prose. The comments in `src/pcsr/reports/tc4_evaluation.py` lines 84–88
     ("hundreds of hours"), 1146–1148 ("one inference is hours") and 1163 ("the machine that ran the
     notebook") are revised with it.
+- After phase 8 (11 December 2026; the numbers R22 listed as uncovered, checked by hand against
+  `results/`; refactoring.md R22): every number quoted on those lines of `draft2.md` is printed as
+  quoted or rounds to it, apart from a derived ratio, a count from the source data and one bound
+  checked at full precision (R22 gives each). One wording for the pass: `draft2.md` line 549
+  ("From three to six atoms, below the respective thresholds, each of the four diffuse priors
+  places the literal mode outside *all* while the settled mode lies inside *all*"). Appendix A's
+  table around the least n (`results/appa_threshold.txt`, "AROUND THE LEAST n") shows that reversal
+  at n = 2 as well, and at n = 7 under the flat and skewed-high priors; "from two to six atoms",
+  or "up to the respective thresholds", would match it.
