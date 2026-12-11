@@ -21,8 +21,11 @@ files at `3551fa9`), what changes, and the phase or finding that requires it. Co
    4b: 9, 5: 1, 6: 8; *nbax* A: 19, B: 14, C: 12, D: 10, F: 38, G: 4. TSA–TSD are not the old
    Appendices A–D, so the rewrite is one mechanical step from the table, and `test_citations.py`
    then refuses the old forms. The units' own headings in `docs/` and the supplement's build
-   (`build_tex.py`) carry the new numbers too. Still to settle: the appendices' equation numbers
-   (A1)–(G3), cited in the paper eight times ("Eq. A2", "Eqs. B1" and the like).*
+   (`build_tex.py`) carry the new numbers too. The appendices' equation numbers (A1)–(G3), cited in the
+   paper eight times ("Eq. A2", "Eqs. B1" and the like), become unit.number (approved by the author,
+   11 December 2026): (A1) → (8.1), (B2) → (9.2), (C1) → (A.1), (D9) → (B.9), (F3) → (C.3),
+   (G3) → (D.3), in the `\tag`s of `docs/` and in every citation. Text-cell equations (1)–(41)
+   keep their numbers.*
 2. **Footnotes that name the notebook** (§9 item 6, R3): `[^repo]` and `[^terms]` in both files
    (`draft2.md` lines 19 and 21; `short_version.md` lines 331 and 333). They say "the Python
    implementation in `main.ipynb`" and "The notebook `main.ipynb` … is available at".

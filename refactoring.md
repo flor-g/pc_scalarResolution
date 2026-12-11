@@ -351,8 +351,10 @@ Each phase ends with every check so far passing. Commit each phase separately.
    |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
    | New | TS1 | TS2 | TS3 | TS4 | TS5 | TS6 | TS7 | TS8 | TS9 | TSA | TSB | TSC | TSD |
 
-   *Done in the prose pass (held), with `tests/test_citations.py` taught the new form. Open for the
-   pass: the appendices' equation numbers, (A1)–(G3) at present. Hazard: TSA–TSD are not
+   *Done in the prose pass (held), with `tests/test_citations.py` taught the new form. The
+   appendices' equations, (A1)–(G3) at present, become unit.number (approved by the author,
+   11 December 2026): (A1) → (8.1), (B2) → (9.2), (C1) → (A.1), (D9) → (B.9), (F3) → (C.3),
+   (G3) → (D.3). Hazard: TSA–TSD are not
    Appendices A–D (TSA is the old Appendix C), so every old citation is rewritten in one mechanical
    step from this table, and the test then refuses any old form.*
 2. **Replacing PyTorch with NumPy** can change digits beyond about the 10th significant one in some
