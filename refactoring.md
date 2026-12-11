@@ -428,7 +428,7 @@ profile and the baseline describe the same notebook.
 - [x] P1 (10 December 2026): the code moved to `src/pcsr/` on PyTorch; `python -m pcsr run`.
   Acceptance: `test_against_baseline` passes, 17/17; 8 of the 10 reports are byte-identical to the
   baseline, and the other two differ only in their 10 wall-clock lines; the 8 plots are
-  pixel-identical. Commits `e3d6fd4` (move), `63ea2fe` (runner), `e71bbda` (results); this record
+  pixel-identical; tc4b also passes when run alone. Commits `e3d6fd4` (move), `63ea2fe` (runner), `e71bbda` (results); this record
   in the commit that follows them. Process below.
 - [ ] P2 NumPy
 - [ ] P3 C `settle`
@@ -613,4 +613,9 @@ Findings (from phase 1, 10 December 2026):
 6. **Commits.** The move and its script (`e3d6fd4`); the runner and `pyproject.toml` (`63ea2fe`);
    the results (`e71bbda`). After the full run, one line of the runner's log message changed
    (a path outside the repository can be printed), which affects stderr only.
-7. **tc4b alone.**
+7. **tc4b alone.** `run tc4b`, written to a scratch folder so the committed results stay as they
+   are: `prior_rows` was recomputed with its printing discarded, and the comparison with the
+   baseline gives 0 failures, 0 numbers for review, and 6 masked wall-clock lines (657 s). So
+   every report that reads another's object gives the baseline's text both in `run all` and alone.
+8. **Decisions.** The choices of steps 2 and 4 are `agent/decisions.md` I17, `agent, pending user
+   confirmation`. Questions for the author: R11 (`.gitignore` or `PYTHONPATH`), and I17.
