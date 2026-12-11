@@ -91,7 +91,7 @@
 
 \title{A Predictive Coding Model of Scalar Resolution}
 \author{Sicong Flora Gu}
-\date{\begin{tabular}{@{}l@{}}Date: December 4th 2026\\Supervisor: Yasutada Sudo\\Word count: 5979\\Module code: PLIN0025\end{tabular}}
+\date{\begin{tabular}{@{}l@{}}Date: December 11th 2026\\Supervisor: Yasutada Sudo\\Word count: 5937\\Module code: PLIN0025\end{tabular}}
 
 \begin{document}
 \maketitle
@@ -166,8 +166,8 @@ computation (§2) and the free-energy objective, and that such an
 architecture can account for scalar implicature through joint settlement
 (§3.3) while also predicting the extreme-favouring posterior of absolute
 adjectives from its own scale structure.\footnote{The terms used for the
-  proposal differ in generality. \emph{The simulation} is the Python
-  implementation in \texttt{main.ipynb}. \emph{The architecture} is the
+  proposal differ in generality. \emph{The simulation} is the
+  implementation in the codebase. \emph{The architecture} is the
   mathematical model as presently specified, comprising the simulation
   and the convergence and identifiability claims that do not depend on
   it. \emph{The model} comprises all proposed mechanisms, whether
@@ -294,11 +294,11 @@ activities of its input neurons and the weights of the synapses carrying
 these inputs. \emph{Local plasticity} restricts the activity dependence
 of a synaptic update to the two neurons that the synapse connects
 (Bogacz, 2017, p.~199). Bogacz's formulation is the basis of the
-architecture in §3, and the accompanying notebook gives the formulation
-step by step with his equation numbers (notebook text cell 2 of
-\texttt{main.ipynb}, hereafter nbtc 2).\footnote{The notebook
-  \texttt{main.ipynb}, the data it reads, and the code for every figure
-  are available at \url{https://github.com/flor-g/pc_scalarResolution}.}
+architecture in §3, and the accompanying technical supplement gives the
+formulation step by step with his equation numbers (TS2; the
+supplement's thirteen units are cited as TS1 to TSD, in
+hexadecimal).\footnote{The codebase is available at
+  \url{https://github.com/flor-g/pc_scalarResolution}.}
 
 Bogacz's (2017, Equations 1--3) scalar example infers a hidden variable
 from one observation, under a Gaussian prior and a Gaussian likelihood
@@ -348,8 +348,8 @@ linear stationarity equations. The situation level carries a field over
 world states, which preserves the affine mappings. Predictions are
 reported at the asymptotic gain \(\theta_u^\ast\), a value fixed by the
 configuration and not by the tolerance used to halt a numerical
-trajectory (nbtc 3 §8.5). Every variance \(\sigma\) is fixed at one, so
-the architecture performs no precision inference.\footnote{Bogacz (2017,
+trajectory (TS3 §8.5). Every variance \(\sigma\) is fixed at one, so the
+architecture performs no precision inference.\footnote{Bogacz (2017,
   Section 2.4, Equations 20--21) learns the variances, and his Section 5
   introduces an interneuron construction for local covariance learning.
   Fixing the variances here removes this learning component.}
@@ -388,7 +388,7 @@ threshold}\label{lexical-field-and-threshold}
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{../../figures/out/fig06_scale.pdf}{\includegraphics[width=0.92\linewidth]{../../figures/out/fig06_scale.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\IfFileExists{../../figures/out/fig06_scale.pdf}{\includegraphics[width=0.92\linewidth]{../../figures/out/fig06_scale.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs TSC's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
 \caption{\textbf{The represented scale.} (a) The logit coordinate $\zeta$ on $[-Z,Z]$, $Z=6$, with the proportion $s$ on the top axis, showing the boundaries between the counts $k/n$ at $n=10$, the threshold $\pm\theta_L$, and the region each entry excludes (§3.2). (b) The odd (tilt) and even (width) columns of the utility basis $B$ (§3.3).}
 \label{fig:scale}
 \end{figure}
@@ -439,10 +439,9 @@ steps. Equally spaced counts \(k/n\) divide the scale into cells. The
 stipulated relation makes the region left open by \emph{all} the cell of
 count \(n\) and the region left open by \emph{no} the cell of count
 zero, so each boundary lies half a step from its endpoint and
-\(\theta_L=\log(2n-1)\) (Fig.~\ref{fig:scale}a; \texttt{main.ipynb}
-appendix A, hereafter nbax A). The default is \(n=10\). The entry of
-\emph{some} consequently excludes \(\zeta\le-\theta_L\), and the cell of
-\emph{all} is \([\theta_L,Z]\).
+\(\theta_L=\log(2n-1)\) (Fig.~\ref{fig:scale}a; TS8). The default is
+\(n=10\). The entry of \emph{some} consequently excludes
+\(\zeta\le-\theta_L\), and the cell of \emph{all} is \([\theta_L,Z]\).
 
 \subsection{3.3 Utility, objective, and joint
 settlement}\label{utility-objective-and-joint-settlement}
@@ -465,13 +464,13 @@ definite parity. On a grid symmetric about \(\zeta=0\), an odd column
 cannot detect an even difference between entries, and an even column
 cannot detect an odd one. \emph{Some} and \emph{all} differ evenly,
 whereas \emph{no} and \emph{all} differ oddly, so separating the three
-entries requires a column of each parity (\texttt{main.ipynb} appendix
-C, hereafter nbax C, §5). A single column of mixed parity would separate
-the entries but would combine tilt and width in one coordinate. The
-utility state is anchored by a Gaussian prior with the fixed mean
-\(\mu_u=\mathbf 1_m\).\footnote{Bogacz (2017, Section 2.4, Equation 19)
-  learns his prior mean; the terminating mean \(\mu_u\) is fixed in the
-  present architecture.} With unit variances, the maximized objective is
+entries requires a column of each parity (TSA §5). A single column of
+mixed parity would separate the entries but would combine tilt and width
+in one coordinate. The utility state is anchored by a Gaussian prior
+with the fixed mean \(\mu_u=\mathbf 1_m\).\footnote{Bogacz (2017,
+  Section 2.4, Equation 19) learns his prior mean; the terminating mean
+  \(\mu_u\) is fixed in the present architecture.} With unit variances,
+the maximized objective is
 
 \[F=-\frac12\lVert\varphi_S-(\ell_0-\varphi_L)\rVert_W^2
 -\frac12\lVert\varphi_S-\theta_uB\varphi_u\rVert_W^2
@@ -481,7 +480,7 @@ utility state is anchored by a Gaussian prior with the fixed mean
 where \(C\) collects terms constant in the state and the gain. At fixed
 \(\theta_u\), every residual is affine in the state, so \(F\) is
 strictly concave and has a unique maximizer for every lexical strength
-(nbtc 3 §8.1). Stationarity in \(\varphi_S\) gives
+(TS3 §8.1). Stationarity in \(\varphi_S\) gives
 
 \[\varphi_S^\ast
 =\frac12(\ell_0-\varphi_L)
@@ -490,8 +489,8 @@ strictly concave and has a unique maximizer for every lexical strength
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{../../figures/out/fig11_network.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig11_network.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{The network in the convention of Bogacz (2017).} Each node is a group of units, of number $K$ at the lexical and situation states and errors, one per grid node, and $m$ at the utility state and error. Parallel lines are reciprocal connections, and a single line is a one-way connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through $\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights (nbtc 3 §7).}
+\IfFileExists{../../figures/out/fig11_network.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig11_network.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs TSC's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{The network in the convention of Bogacz (2017).} Each node is a group of units, of number $K$ at the lexical and situation states and errors, one per grid node, and $m$ at the utility state and error. Parallel lines are reciprocal connections, and a single line is a one-way connection. Each line is one-to-one except the $g_S$ pair, which connects every unit through $\theta_u B$. $g'$ is the derivative of $g$ in its argument, and the constant $\ell_0$ of $g_L$ is not drawn. Symbols on the $g_S$ pair give the signs of terms, not of individual weights (TS3 §7).}
 \label{fig:network}
 \end{figure}
 
@@ -504,13 +503,13 @@ changes by \(-\varepsilon_{S,k}-\varepsilon_{L,k}\), which uses only the
 two error units at that node. Utility unit \(j\) changes by
 \(-\varepsilon_{u,j}+\theta_u\,b_j^{\mathsf T}W\varepsilon_S\), where
 \(b_j\) is column \(j\) of \(B\), so the unit reads the situation errors
-through the fixed weights of its own incoming connections (nbtc 3 §7).
+through the fixed weights of its own incoming connections (TS3 §7).
 Every quantity that an update uses is therefore the activity of an input
 unit or the weight of a connection carrying it, as local computation
 requires (Fig.~\ref{fig:network}). The coupled dynamics converge to the
-maximizer (nbtc 3 §§8.1--8.4). Descending predictions and ascending
-errors thus infer \(\varphi_S\) and \(\varphi_u\) together, given the
-clamped lexical field.
+maximizer (TS3 §§8.1--8.4). Descending predictions and ascending errors
+thus infer \(\varphi_S\) and \(\varphi_u\) together, given the clamped
+lexical field.
 
 \subsection{3.4 Learning and locality}\label{learning-and-locality}
 
@@ -535,15 +534,14 @@ equilibrium. For one presented utterance, the gain follows
 
 The asymptote \(\theta_u^\ast\) (§3.1) is finite under a non-zero
 coupling condition between \(\mu_u\) and the inventory's utility
-projections (\texttt{main.ipynb} appendix B, hereafter nbax
-B).\footnote{Bogacz's (2017, Section 2.4) parameters are updated after
-  successive observations, with expected-zero-update values used to
-  characterize learning. Reporting the asymptotic gain of the stipulated
-  exposure flow is this paper's choice.} Since \(F\) is not jointly
-concave in the gain and the utility state, reaching \(\theta_u^\ast\)
-depends on the start, which must be zero or share the sign of
-\(\theta_u^\ast\), on the inventory, and on equilibration of the fast
-subsystem between updates.
+projections (TS9).\footnote{Bogacz's (2017, Section 2.4) parameters are
+  updated after successive observations, with expected-zero-update
+  values used to characterize learning. Reporting the asymptotic gain of
+  the stipulated exposure flow is this paper's choice.} Since \(F\) is
+not jointly concave in the gain and the utility state, reaching
+\(\theta_u^\ast\) depends on the start, which must be zero or share the
+sign of \(\theta_u^\ast\), on the inventory, and on equilibration of the
+fast subsystem between updates.
 
 The architecture commits to a quantitative ordering of the three
 timescales,
@@ -555,7 +553,7 @@ timescales,
 where \(\tau_\varepsilon\), \(\tau_\varphi\), and \(\tau_\theta\) are
 the time constants of errors, states, and learning, and
 \(\lambda_{\max}(H)\) is the largest eigenvalue of the negative Hessian
-of \(F\) in the state, taken in the quadrature metric (nbtc 3 §8.3). The
+of \(F\) in the state, taken in the quadrature metric (TS3 §8.3). The
 first inequality is a critical-damping bound, which prevents oscillatory
 relaxation at a fixed gain; convergence alone holds without the
 bound.\footnote{Bogacz (2017, Sections 5.1 and 6) assumes that error
@@ -581,7 +579,7 @@ violates local plasticity through weight sharing.\footnote{Separate
   (Pogodin et al., 2021), but has not been tested here for units with
   different profiles.} A free matrix of interlevel weights would permit
 local Hebbian updates but would in general remove the finite maximizer
-on which the reporting strategy depends (nbax B). This paper states the
+on which the reporting strategy depends (TS9). This paper states the
 departure without repairing it, and §6 proposes a route to one utility
 dimension per level.
 
@@ -621,7 +619,7 @@ The architecture's literal listener \(q_{\mathrm{lit}}\) is the
 normalized exponential of \(\ell_0-\varphi_L\), obtained as a limit in
 which utility is disconnected and the situation level's error
 contribution is removed. As \(\Lambda\to\infty\), \(q_{\mathrm{lit}}\)
-agrees with RSA's \(L_0\), with \(p_0\) in the role of \(P(s)\) (nbtc 3
+agrees with RSA's \(L_0\), with \(p_0\) in the role of \(P(s)\) (TS3
 §7).
 
 Away from this limit, the treatment of \emph{some} shows how the
@@ -637,10 +635,9 @@ and the direction of the displacement at the all-state depends on the
 base world prior. The utility projection also discards the field's
 constant component, which contains the literal listener's log
 normalizer, whereas RSA's comparison of informativity depends on the
-normalizer (\texttt{main.ipynb} appendix D, hereafter nbax D, §5). The
-dependence of \(L_1\) on \(L_0\) through \(S_1\) does not require
-successive processing stages here, since the architecture reaches its
-interpretation by recurrent settling.
+normalizer (TSB §5). The dependence of \(L_1\) on \(L_0\) through
+\(S_1\) does not require successive processing stages here, since the
+architecture reaches its interpretation by recurrent settling.
 
 \section{4. Scalar implicature}\label{scalar-implicature}
 
@@ -692,7 +689,7 @@ The baseline is the literal listener \(q_{\mathrm{lit}}\), and the
 tempered control separates the situation level's tempering from the
 contribution of utility. The comparison fixes \(n=10\), \(Z=6\), and
 \(\Lambda=512\), a strength at which every entry holds under each of
-five base world priors (nbtc 4b). The priors are the default
+five base world priors (TS5). The priors are the default
 \(\mathcal N(0,1)\) in \(\zeta\), the flat \(\mathrm{Beta}(1,1)\), the
 mirrored pair \(\mathrm{Beta}(1,3)\) and \(\mathrm{Beta}(3,1)\), and the
 concentrated \(\mathrm{Beta}(64,1)\), which places 95.7 per cent of its
@@ -705,14 +702,14 @@ sensitivity reported by Degen et al.~(2015; see §1.1). Analytic families
 suffice because H1 concerns the production of a defined implicature and
 does not require an elicited prior. The implementation was checked
 against its closed-form fixed points and finite-difference derivatives,
-and for convergence under grid refinement (nbtc 3 §8; nbtc 4; nbax A).
+and for convergence under grid refinement (TS3 §8; TS4; TS8).
 
 \subsection{4.3 Five base world priors}\label{five-base-world-priors}
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{../../figures/out/fig02_five_priors.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig02_five_priors.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over $\zeta$, on a log scale, of the base world prior, the literal listener, and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of \textit{all}, and triangles mark the literal and settled modes (nbtc 4b).}
+\IfFileExists{../../figures/out/fig02_five_priors.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig02_five_priors.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs TSC's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{\textit{Some} under the five base world priors at $\Lambda=512$.} Densities over $\zeta$, on a log scale, of the base world prior, the literal listener, and the full network, each configuration at its own learned gain, with $n=10$ and $Z=6$. Shading marks the cell of \textit{all}, and triangles mark the literal and settled modes (TS5).}
 \label{fig:fivepriors}
 \end{figure}
 
@@ -734,7 +731,7 @@ competition. Settlement reduces the mass on the cell of \emph{all} from
 0.96 to 0.44, although no alternative utterance is evaluated within the
 trial. Most of the reduction comes from the utility level, which
 amplifies a component already present in the literal field and thereby
-lowers both of the field's tails (nbax C §8).
+lowers both of the field's tails (TSA §8).
 
 \Needspace{14\baselineskip}
 
@@ -749,7 +746,7 @@ lowers both of the field's tails (nbax C §8).
 \(\Lambda=512\).} The literal listener (\(q_{\mathrm{lit}}\)) and the
 full network (\(q_H\)) under each base world prior. The change between
 them, \(\Delta_{\textit{some}}\), is the sum of the contributions of
-tempering and utility (nbtc 4b).}\tabularnewline
+tempering and utility (TS5).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Base world prior
@@ -804,7 +801,7 @@ that the implicature is conditional on how the scale is represented.
 Lexical strength determines where H1 applies. The more concentrated the
 prior, the stronger an entry must be to withstand the prior, with
 \(\Lambda_{\mathrm{crit}}\approx\alpha\log(2n)\) when utility is
-disconnected (nbtc 6).
+disconnected (TS7).
 
 The architecture predicts that the implicature of \emph{some} requires a
 sufficiently fine scale (Fig.~\ref{fig:atoms}). Empirically,\footnote{``Empirical''
@@ -821,15 +818,15 @@ arises without an implemented exhaustification mechanism.
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{../../figures/out/fig08_atoms.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig08_atoms.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{The least number of atoms.} (a) The full network's mass on the cell of \textit{all} under \textit{some} against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (nbax A).}
+\IfFileExists{../../figures/out/fig08_atoms.pdf}{\includegraphics[width=\linewidth]{../../figures/out/fig08_atoms.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs TSC's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{The least number of atoms.} (a) The full network's mass on the cell of \textit{all} under \textit{some} against $n$ at $\Lambda=512$ and $Z=6$. Filled markers show where mode position holds, and ticks mark each prior's least $n$. (b) The least $n$ against $\Lambda$ at $Z=6$. Open markers show that a lexical entry fails to hold at that $n$ (TS8).}
 \label{fig:atoms}
 \end{figure}
 
 H1 does not hold across the architecture's full domain. At \(Z=6\), it
 holds for every tested combination of prior and lexical strength in its
 domain, once the grid resolves the boundary of \emph{all}. At every
-larger half-width tested, H1 fails in most cases (nbax A). Since the
+larger half-width tested, H1 fails in most cases (TS8). Since the
 half-width is stipulated (§3.1), this dependence is a limitation of the
 architecture. The evaluation shows that joint settlement can produce the
 implicature, but not that the architecture guarantees it.
@@ -837,13 +834,13 @@ implicature, but not that the architecture guarantees it.
 Under \(\mathrm{Beta}(64,1)\), every criterion is satisfied long before
 the gain reaches its asymptote, so the implicature does not depend on
 learning the gain to completion. Further learning raises the cost of
-inference without changing any classification (nbtc 4b).
+inference without changing any classification (TS5).
 
 Strengthening is not consistent. At \(Z=6\), settlement moves the mode
 upwards from literal modes below approximately \(s=0.94\) and downwards
-from modes above this location (nbax C §8). The broad pattern is
-movement towards the vicinity of the lower boundary of \emph{all}, and
-the mode shift criterion identifies the downward part of the pattern.
+from modes above this location (TSA §8). The broad pattern is movement
+towards the vicinity of the lower boundary of \emph{all}, and the mode
+shift criterion identifies the downward part of the pattern.
 
 \section{5. Absolute adjectives from Xiang et
 al.~(2022)}\label{absolute-adjectives-from-xiang-et-al.-2022}
@@ -884,13 +881,13 @@ assigning the degree-zero image the endpoint cell and the other four
 images equal cells, and the read-out masses in these cells are compared
 with Experiment 3's pooled choices. The identification of the elicited
 prior with the prior operative in interpretation, the partition, and the
-link from choices to masses are stipulations (\texttt{main.ipynb}
-appendix F, hereafter nbax F, §2). Fit is the squared Pearson
-correlation, \(R^2\), between predicted masses and response proportions
-over item-by-position rows. A control that assigns every item equal
-prior mass at the five positions changes the full-network fits little at
-the same parameters, \(R^2=0.992\) against 0.993 in the maximum class
-and 0.417 against 0.442 in the minimum class (nbax F §10).
+link from choices to masses are stipulations (TSC §2). Fit is the
+squared Pearson correlation, \(R^2\), between predicted masses and
+response proportions over item-by-position rows. A control that assigns
+every item equal prior mass at the five positions changes the
+full-network fits little at the same parameters, \(R^2=0.992\) against
+0.993 in the maximum class and 0.417 against 0.442 in the minimum class
+(TSC §10).
 
 \subsection{5.2 Results}\label{results}
 
@@ -910,7 +907,7 @@ structure and the class-to-entry map.
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
 \caption{\textbf{Movement in mean scale position relative to the
 elicited prior.} Positions are in the adjective's own ordering, at each
-class's located full-network fit (nbax F §4).}\tabularnewline
+class's located full-network fit (TSC §4).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Class and image type
@@ -952,14 +949,14 @@ lowest.
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{../../figures/out/fig04_profiles.pdf}{\includegraphics[width=0.9\linewidth]{../../figures/out/fig04_profiles.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs Appendix~F's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
-\caption{\textbf{Degree profiles by class and image type.} Mean mass at each image position, in the adjective's own ordering, for Experiment 1's elicited prior, the literal listener, the tempered control, the full network, and Experiment 3's responses, at each class's located full-network fit (nbax F §§4–5).}
+\IfFileExists{../../figures/out/fig04_profiles.pdf}{\includegraphics[width=0.9\linewidth]{../../figures/out/fig04_profiles.pdf}}{\fbox{\parbox{0.85\linewidth}{\centering\vspace{1.5em}\small Figure not yet drawn: it needs TSC's data. Run \texttt{python figures/make\_figures.py --only 4 5 10} from the repository root.\vspace{1.5em}}}}
+\caption{\textbf{Degree profiles by class and image type.} Mean mass at each image position, in the adjective's own ordering, for Experiment 1's elicited prior, the literal listener, the tempered control, the full network, and Experiment 3's responses, at each class's located full-network fit (TSC §§4–5).}
 \label{fig:profiles}
 \end{figure}
 
 For maximum adjectives, the entry is sufficient. The literal listener
 and the full network match the human responses equally well, and almost
-perfectly (\(R^2\) above 0.99, where 1 is a perfect match; nbax F §4).
+perfectly (\(R^2\) above 0.99, where 1 is a perfect match; TSC §4).
 Given the stipulated partition, no inferred threshold is needed.
 
 For minimum adjectives, the entry is insufficient. Settlement improves
@@ -973,7 +970,7 @@ upwards only under artefacts.
 This asymmetry does not result from the stipulated entries alone. A
 literal listener built from each item's elicited prior and mean truth
 judgements also fits Experiment 3 closely for maximum adjectives but not
-for minimum adjectives (nbax F §9).
+for minimum adjectives (TSC §9).
 
 The truth judgements also call into question the assumption that
 antonyms divide a scale between them. The entries make a maximum
@@ -984,7 +981,7 @@ endpoint that the two adjectives share (Xiang et al., 2022, Section
 2.2.1). For shapes, most of the gap comes from nine participants who
 often accepted a minimum adjective only for the top image. For
 artefacts, a clear gap remains even without the 14 participants who did
-so (nbax F §11). This gap motivates the additional level of §6.
+so (TSC §11). This gap motivates the additional level of §6.
 
 \section{6. An additional level representing
 alternatives}\label{an-additional-level-representing-alternatives}
@@ -1059,7 +1056,7 @@ participants' cuts for this item should concentrate at one location.
 Unimodality of these cuts is rejected for 4 of 12 minimum items under
 shapes and 6 of 12 under artefacts, but for no item once the
 participants of §5.2 who often accepted a minimum adjective only for the
-top image are set aside (nbax F §11). The objective, local updates, and
+top image are set aside (TSC §11). The objective, local updates, and
 read-out of the alternatives level remain to be derived.
 
 \section{7. Discussion and conclusion}\label{discussion-and-conclusion}
@@ -1098,11 +1095,11 @@ the data move upwards only under artefacts. The elicited prior, the one
 input that differs between the image conditions at fixed class
 parameters, is a candidate source of the discrepancy. Replacing it with
 a uniform prior does not repair the shape fit, however, and the cause
-remains open (nbax F §10). Xiang et al.~(2022) combine Bayesian
-inference with a convention about thresholds. In the present
-architecture, endpoint orientation is instead supplied by the scale
-representation and the class-to-entry map, and once these commitments
-are made the boundary is not a further fitted threshold.
+remains open (TSC §10). Xiang et al.~(2022) combine Bayesian inference
+with a convention about thresholds. In the present architecture,
+endpoint orientation is instead supplied by the scale representation and
+the class-to-entry map, and once these commitments are made the boundary
+is not a further fitted threshold.
 
 The patterns arise from the representations and dynamics of the present
 architecture, but reproducing such patterns does not by itself identify
@@ -1224,10 +1221,9 @@ suggestions and feedback.
 
 \textbf{Implementation of experiment: 1, student-led.} The student
 implemented the architecture, its simulations and the evaluation
-criteria in the accompanying notebook, \texttt{main.ipynb}. No stimuli
-were designed for this paper, since the adjective items are those of
-Xiang et al.~(2022). The supervisor(s) provided suggestions and
-feedback.
+criteria in the accompanying codebase. No stimuli were designed for this
+paper, since the adjective items are those of Xiang et al.~(2022). The
+supervisor(s) provided suggestions and feedback.
 
 \textbf{Data collection: not applicable.} No participants were recruited
 or tested for this paper. The human data analysed are the published data
