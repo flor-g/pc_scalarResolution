@@ -92,7 +92,7 @@ the **shift** for $y$: how much $q$-mass separates the settled belief from the l
 over the region where *all* is true. Two things in the hierarchy produce it, and they come apart
 at $\theta_u=0$, where the field is $(\ell_0-\varphi_L)/2$ and $\Delta_y$ is already non-zero by
 the tempering alone; the remainder is the utility level. The tempering is the larger of the two in
-$59$ of the $121$ cells of this plane, and they carry opposite signs often enough that
+$60$ of the $121$ cells of this plane, and they carry opposite signs often enough that
 $\Delta_{\textit{some}}$ and the utility level's own contribution disagree in sign in $53$ of the
 $121$ cells. So $\Delta_y$ is the pragmatic-literal gap and not a measure of the utility level;
 Eq. (39) below is the statistic that isolates the latter. Part C's mass shift criterion is

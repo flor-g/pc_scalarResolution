@@ -9,8 +9,8 @@ A decimal is a number with a decimal point, such as 0.0167, −0.0559 or 3.6 in 
 The second form is compared as 3.6e-15, the form the reports print. A decimal counts as found when a
 results file holds the same token: the same digits, not only a longer number that contains them
 ("0.05" is not found in "0.0504"). The sign is ignored, since the prose writes it as U+2212 and
-often states a change in words. Section numbers ("§8.3", a heading's "8.3") and the numbers in links and DOIs are
-not counted.
+often states a change in words. Section numbers ("§8.3", a heading's "8.3"), the equation numbers of TS8
+and TS9 ("(8.4)", "Eq. 9.2", refactoring.md §9 item 1) and the numbers in links and DOIs are not counted.
 
     python tools/prose_numbers.py            # the decimals not found, by file, then the counts
     python tools/prose_numbers.py --counts   # the counts only
@@ -25,6 +25,8 @@ SCI = re.compile(r"(\d+(?:\.\d+)?)\s*\\times\s*10\^\{?([−-]?\d+)\}?")
 DECIMAL = re.compile(r"(?<![\w.])\d+\.\d+(?![\w.])")
 URL = re.compile(r"https?://\S+|\(\S+\.md(?:#\S*)?\)")
 SECTION = re.compile(r"(?:§§?\s*|\[|&emsp;\[|^#+\s*(?:<a [^>]*></a>)?)\d+(?:\.\d+)+(?:\s*[–-]\s*\d+(?:\.\d+)*)?")
+EQUATION = re.compile(r"\\tag\{[89]\.\d+\}|\([89]\.\d+\)"
+                      r"|Eqs?\.\s*\(?[89]\.\d+\)?(?:\s*(?:[–-]|and)\s*\(?[89]\.\d+\)?)?")
 TOKEN = re.compile(r"\d+\.\d+(?:e[+-]?\d+)?")
 
 
@@ -50,6 +52,7 @@ def prose_decimals(text):
             continue
         line = URL.sub(" ", line)                   # a DOI or a link holds no result
         line = SECTION.sub(" ", line)               # nor does a section number, "§8.3" or "[8.3 Title]"
+        line = EQUATION.sub(" ", line)              # nor an equation number of TS8 or TS9, "(8.4)"
         sci_spans = []
         for m in SCI.finditer(line):
             if "." in m.group(1):

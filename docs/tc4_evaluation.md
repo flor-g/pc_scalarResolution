@@ -19,7 +19,7 @@ $\theta_u(0)=0$, which is the flow as Sec. 8.5 describes it and not a check that
 The relaxation rate is compared **per unit time**, as a least-squares slope of
 $\log\lVert\varphi_S-\varphi_S^\ast\rVert$ over a window selected by value rather than by step
 index ($1.0002312$, $1.0002304$, $1.0002312$ for the three utterances, relative spread
-$7.7\times10^{-7}$). A per-step contraction factor would not test Sec. 8.1(iii) at all under the
+$7.8\times10^{-7}$). A per-step contraction factor would not test Sec. 8.1(iii) at all under the
 timescale commitment: $\mathrm dt$ is re-derived from $\theta_u$ at every configuration, so per-step
 factors differ between runs that relax at identical rates, and at the $\mathrm dt$ the commitment
 forces they sit within roundoff of $1$.
@@ -508,7 +508,7 @@ subsystem as it proceeds:
 | max $\mathrm{d}t$ at $\tau_\varphi=1$ | 1.0 | 0.0198 | **0.0025** | 0.0008 |
 
 At the stationary point $\theta_u^\ast=-28.4375$ the system is $\sim\!405\times$ stiff, and under
-the commitment an inference there takes some $170\lambda_{\max}(H)$ Euler steps: $138{,}390$ to
+the commitment an inference there takes some $170\lambda_{\max}(H)$ Euler steps: $138{,}389$ to
 $138{,}398$ of them at $\mathrm dt=1.54\times10^{-4}$, which took seconds on the notebook's PyTorch
 implementation and takes about a tenth of a second on the C core. Step counts are
 quoted below rather than seconds wherever the comparison has to survive a change of machine or, as here, of implementation.
@@ -592,7 +592,7 @@ expensive object in this model is the maximizer of $\tilde{F}$, not the implicat
 **What the cost means, and where the question belongs.** The seconds the report prints are wall clock
 and stand in for two quantities that are not: the number of Euler steps an inference takes, and the separation
 $4\lambda_{\max}(H)$ that §8.3 demands between the error and the state units, which is $12$ to $46$ at the
-three thresholds, $4.8\times10^{3}$ to $1.5\times10^{4}$ where the flow halts, and
+three thresholds, $4.8\times10^{3}$ to $1.2\times10^{4}$ where the flow halts, and
 $7.9\times10^{6}$ to $9.3\times10^{6}$ at those base world priors' $\theta_u^\ast$. No end of that range
 is a cost the process being modelled could plausibly pay. That is a question about how much
 machinery a scalar implicature should need, and it is the argument for a further representation
