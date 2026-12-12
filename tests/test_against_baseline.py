@@ -1,6 +1,8 @@
-"""Each results/<name>.txt against results/baseline/<name>.txt (refactoring.md §6 and §10.3).
+"""Each results/<name>.txt against results/baseline/<name>.txt, the notebook's stored outputs.
 
-The comparison rule was fixed in phase 0, before any new result existed:
+The strict comparison (rules 1 and 2, and the 10 digits of rule 4) was fixed before any new result
+existed. The listed exceptions were added later, each after its cause was traced or on the author's
+word:
 
 1. Lines are compared one to one. The two files must have the same number of lines.
 2. Wall-clock values are masked. In a line whose first non-blank text is `cost:`, every number
@@ -50,7 +52,7 @@ has its text; every other number on the line is compared as above.
    the new file and its exact text. It is set aside, and the rest is compared line by line.
 
 Option, off by default: PCSR_MASK_F16=1 masks block F.16 of tsc_xiang (Degen et al. 2015), which
-needs a network connection (refactoring.md §9 item 7). The masked lines are listed.
+needs a network connection. The masked lines are listed.
 
 Runs under pytest, or as a script: python tests/test_against_baseline.py [-v]
 """
@@ -228,9 +230,9 @@ RESIDUALS = [
 ]
 
 # Unstable values (decision I19). Each site: the report, the masked line, the positions of the
-# unstable numbers, the lines, the largest change allowed (absolute), and the cause, as traced when
-# the site was listed (refactoring.md, P2 process and P3 process). A site applies only at its lines and only where
-# the line still has its text.
+# unstable numbers, the lines, the largest change allowed (absolute), and the cause, as traced
+# before the site was listed. A site applies only at its lines and only where the line still has
+# its text.
 UNSTABLE = [
     # Step counts: near the fixed point the largest derivative moves in quanta of about 1e-3 of its
     # value, and a one-ulp difference moves the step on which it first falls below the tolerance.
@@ -620,7 +622,7 @@ def test_residual_sites_match_their_lines():
 
 
 def test_residual_sites_cover_the_classified_count():
-    # 80 printed residuals in e-notation (refactoring.md R5), plus the exact zeros printed in the
+    # 80 printed residuals in e-notation, plus the exact zeros printed in the
     # same columns: 6 in TSC's table (12 cells, 4 nonzero) and 5 of ts5's "room to rise";
     # plus TSC's partition defect, an exact zero added under I19; plus ts4's
     # read-out mass defect, an exact zero added in phase 3.

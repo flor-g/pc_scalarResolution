@@ -1,9 +1,14 @@
-"""One-off move of main.ipynb out of the notebook format (refactoring.md, phase 0).
+"""One-off move of main.ipynb out of the notebook format (10 December 2026).
+
+Kept as the record of how docs/ and results/baseline/ were made. Run it only with --check: docs/ has
+been edited and its files renamed since, so without --check it would overwrite docs/README.md and
+docs/references.md with the notebook's text. --check therefore reports docs/ as different, and it
+still verifies results/baseline/ against the notebook.
 
 Reads main.ipynb as stored at a git revision (default efbd587, the profiled notebook) and writes:
 
 - docs/<name>.md: each text cell's source, verbatim, except one rewrite: a link to an anchor
-  that now sits in another file, `](#id)`, becomes `](<file>.md#id)` (refactoring.md R6). Text
+  that now sits in another file, `](#id)`, becomes `](<file>.md#id)`. Text
   cell 2 and the pseudocode cell are joined by one blank line into one file. Each file ends with a
   single newline.
 - results/baseline/<name>.txt: each code cell's stored stdout, verbatim, the streams concatenated
@@ -107,7 +112,7 @@ def raw_docs(cells):
 
 
 def rewrite_links(docs):
-    """Point each `](#id)` whose anchor sits in another file at that file (R6)."""
+    """Point each `](#id)` whose anchor sits in another file at that file."""
     home = {}
     for name, text in docs.items():
         for a in ANCHOR.findall(text):

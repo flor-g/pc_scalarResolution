@@ -1,4 +1,4 @@
-"""The paper's figures show what the reports print (refactoring.md, phase 6).
+"""The paper's figures show what the reports print.
 
 The figures compute their values through their own code (figures/common.py and each
 figures/figNN_*.py), from the package's definitions; the reports record theirs in

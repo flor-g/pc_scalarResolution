@@ -136,7 +136,7 @@ the aggregate from the source files. Please cite the article:
 | `figures/` | One plotting module per figure, the runner, the rendered figures in `out/`, and the notebook's diagnostic plots in `diagnostics/` |
 | `thesis/` | The paper: the Markdown sources, the contribution statement, and `latex/` with the build script, the `.tex` files and the PDFs |
 | `data/` | The Xiang et al. (2022) data, with a README, a hash check, and `rebuild/` (the script that re-derives the aggregate from the authors' files) |
-| `tools/` | `extract_notebook.py` and `move_cells.py`, the one-off moves from the notebook to `docs/`, `results/baseline/` and `src/pcsr/`; `prose_numbers.py`, which lists the decimals in `docs/` that no result contains |
+| `tools/` | `extract_notebook.py` and `move_cells.py`, the one-off moves from the notebook to `docs/`, `results/baseline/` and `src/pcsr/`, kept as a record and not to be run again; `prose_numbers.py`, which lists the decimals in `docs/` that no result contains |
 | `Makefile`, `pyproject.toml`, `setup.py` | The build and the commands above |
 
 ## Licence

@@ -1,4 +1,4 @@
-"""The numbers the paper quotes, against the numbers the reports record (refactoring.md §4, §8 phase 5).
+"""The numbers the paper quotes, against the numbers the reports record.
 
 Each entry names a line of the paper by an anchor (text that occurs on that line and no other; an
 anchor opening with '|' is the label a table row starts with), and where on the line the number sits: a template whose {} is the number, or a column of a table row.
@@ -17,7 +17,9 @@ every report the file holds, without writing anything, and requires the same fil
 `python -m pytest -m "not slow"` to skip it.
 
 Coverage, 11 December 2026: every number in short_version.md that a report computes, and the
-quotations in draft2.md of the same blocks. Not yet covered in draft2.md: refactoring.md R22.
+quotations in draft2.md of the same blocks. Not covered in draft2.md: the override estimate's ratio,
+the node-count ladder, the plane's counts and their half-width ladder, the atoms ladder, and the
+quotations of blocks F.10 (c), F.12, F.13, F.15 and F.16, which were checked by hand against results/.
 """
 
 import contextlib

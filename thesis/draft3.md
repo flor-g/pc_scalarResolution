@@ -7,6 +7,10 @@ redone in one pass from this list, and this file becomes the third draft. *The p
 11 December 2026, in place in `draft2.md` and `short_version.md` (the author's choice); this file
 stays the list, and §5 gives what was done for each item and what was found.*
 
+*`refactoring.md` was closed on 11 December 2026 and removed from the tree. Its text, which the
+items below cite by section and by finding (R1–R32), is printed by
+`git show 2a46dd3:refactoring.md`.*
+
 Each item names the file and the line at the time it was listed (`docs/` at `150b0a9`, the paper
 files at `3551fa9`), what changes, and the phase or finding that requires it. Counts were made by
 `grep` and are stated with the pattern used where it matters.

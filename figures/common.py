@@ -103,7 +103,7 @@ def save(fig, name):
     for ext in ("pdf", "png"):
         path = os.path.join(OUT, f"{name}.{ext}")
         # No creation date in the PDF, so that an unchanged figure is saved byte for byte the
-        # same and does not show as modified in git (refactoring.md R31). The PNG has none.
+        # same and does not show as modified in git. The PNG has none.
         fig.savefig(path, metadata={"CreationDate": None} if ext == "pdf" else None)
         paths.append(path)
     plt.close(fig)

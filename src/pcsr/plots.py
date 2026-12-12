@@ -2,8 +2,8 @@
 
 Each function draws the figures of one report and returns them, open; the
 runner saves them to figures/diagnostics/<report>_plot<k>.png with --plots and closes them
-(`python -m pcsr run --plots`). The statements are the notebook's, moved unchanged in phase 6
-(refactoring.md, P6 process), except that each `plt.show()` became `figures.append(...)`.
+(`python -m pcsr run --plots`). The statements are the notebook's, moved unchanged,
+except that each `plt.show()` became `figures.append(...)`.
 matplotlib is imported inside each function, so the package imports without it.
 """
 

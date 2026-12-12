@@ -1,4 +1,4 @@
-# The plan's targets (refactoring.md §7): build · test · results · figures · supplement.
+# The targets: build · test · results · figures · supplement.
 #
 #   make build     compile the C core (csrc/) and install the package in editable mode
 #   make test      run the tests

@@ -299,7 +299,7 @@ def class_profiles(cls, n, lam, level="model", img_type=None, prior="elicited"):
             * coupling / total_sigma
         phi_u = np.linalg.solve(matrix, rhs[:, :, None])[:, :, 0]
         # B phi_u row by row, summed over the m directions left to right and unfused: the
-        # order `basis @ phi_u` takes on one vector (refactoring.md, P3 process step 1), which
+        # order `basis @ phi_u` takes on one vector, which
         # `phi_u @ basis.T` on the stack does not
         b_phi_u = phi_u[:, 0:1] * net.basis[:, 0]
         for j in range(1, net.num_basis):

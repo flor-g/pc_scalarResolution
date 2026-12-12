@@ -1,13 +1,13 @@
-"""The C core against its specification (refactoring.md §6, phase 3).
+"""The C core against its specification.
 
 csrc/settle.c is required to reproduce src/pcsr/reference.py bit for bit: the same
 `converged`, the same step count, the same states and error units, and the same history.
-§6 asks for |Δ| <= 1e-12 on every state; this file asks for equality, which the two meet
+The port was to agree within 1e-12 on every state; this file asks for equality, which the two meet
 because they perform the same IEEE operations in the same order. The history's F is held to
 1e-12 relative only, because reference.py takes it from np.sum, whose pairwise order the C
 code copies from NumPy's source rather than from a stated rule.
 
-Also checked: the fixed point `infer` reaches against the closed form (§6's second row), the
+Also checked: the fixed point `infer` reaches against the closed form, the
 history across the C code's chunks, the cap, a blow-up, and PCSR_PURE=1.
 
 Run: python -m pytest tests/test_core_equivalence.py, or python tests/test_core_equivalence.py.
@@ -89,7 +89,7 @@ def test_c_equals_reference():
 
 
 def test_fixed_point_matches_closed_form():
-    """§6's second row: the fixed point is within the stopping tolerance of Eqs. (15)-(16),
+    """The fixed point is within the stopping tolerance of Eqs. (15)-(16),
     to the margin TS4's check allows (TOLERANCE_MARGIN = 2)."""
     net = LexicalPredictiveCodingNetwork()
     for utterance in ("no", "some", "all"):

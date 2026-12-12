@@ -86,7 +86,8 @@ HALF_WIDTHS = [float(Z) for Z in range(5, 11)]
 # halting flow of Eq. (20) actually reaches at Lambda = 512 (lambda up to 2965 at the flat
 # base world prior), and to refuse theta_u*, whose lambda of about 2e6 takes some 4e8 Euler
 # steps: about five hours on PyTorch, about six minutes on the C core. The bound is kept
-# as it was set (refactoring.md R30).
+# as it was set, since raising it would integrate rows now read from the closed form and change
+# what the reports print.
 FEASIBLE_STIFFNESS = 3.0e3
 
 # How far past its own stopping tolerance an integration may land and still be called

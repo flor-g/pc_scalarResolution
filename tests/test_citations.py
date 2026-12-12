@@ -1,7 +1,7 @@
-"""Every citation of the technical supplement in the paper resolves to docs/ (refactoring.md §8 phase 7).
+"""Every citation of the technical supplement in the paper resolves to docs/.
 
-The paper cites the supplement's thirteen units as *TS1* to *TSD*, numbered in hexadecimal
-(refactoring.md §9 item 1): the former text cells 1, 2, 3, 4, 4b, 5, 6 are TS1–TS7 and the former
+The paper cites the supplement's thirteen units as *TS1* to *TSD*, numbered in hexadecimal:
+the former text cells 1, 2, 3, 4, 4b, 5, 6 are TS1–TS7 and the former
 Appendices A, B, C, D, F, G are TS8, TS9, TSA, TSB, TSC, TSD. Each citation names a unit, and may go on
 with further units ("TS4, TS5"), sections ("§7", "§8.5", "§§4–5", "§§8.1–8.4, 8.6"), a part ("Part C"),
 a named subsection ("*Locality*"), an equation ("Eq. 13", "Eqs. 40–41", "Eq. (8.4)": the units TS8–TSD
@@ -116,8 +116,8 @@ def test_every_citation_is_read():
 
 @pytest.mark.parametrize("path", PAPER + sorted(DOCS.glob("*.md")), ids=lambda p: p.name)
 def test_no_former_form(path):
-    """No citation in the former form, and no appendix equation numbered by letter (refactoring.md §9
-    item 1): the paper's and docs/' own references use the TS units."""
+    """No citation in the former form, and no appendix equation numbered by letter:
+    the paper's and docs/' own references use the TS units."""
     text = path.read_text(encoding="utf-8")
     old = [f"{path.name}:{i}: {m.group(0)!r}" for i, line in enumerate(text.split("\n"), 1)
            for m in OLD.finditer(line)]

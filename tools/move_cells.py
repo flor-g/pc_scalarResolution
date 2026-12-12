@@ -1,4 +1,8 @@
-"""One-off move of main.ipynb's code cells into the package src/pcsr/ (refactoring.md, phase 1).
+"""One-off move of main.ipynb's code cells into the package src/pcsr/ (10 December 2026).
+
+Kept as the record of how the modules were made. It is not to be run: it would overwrite grid.py,
+priors.py and network.py with the notebook's PyTorch code, and its --check fails, since the code
+has been ported to NumPy and C since.
 
 The move changes no statement. It reads main.ipynb at a git revision (default efbd587) and writes:
 

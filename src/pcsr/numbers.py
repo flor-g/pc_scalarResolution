@@ -1,4 +1,4 @@
-"""The numbers a report prints, kept as values: results/numbers.json (refactoring.md §4).
+"""The numbers a report prints, kept as values: results/numbers.json.
 
 A report records a number beside the line that prints it:
 

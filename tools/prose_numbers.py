@@ -1,4 +1,4 @@
-"""Numbers in docs/ that no file in results/ contains (refactoring.md §5, rule 6).
+"""Numbers in docs/ that no file in results/ contains.
 
 Most decimals in the technical supplement are copied from the reports' output. This lists each one
 that no results/*.txt prints, so that a number left stale by a changed result shows up. It helps a
@@ -10,7 +10,7 @@ The second form is compared as 3.6e-15, the form the reports print. A decimal co
 results file holds the same token: the same digits, not only a longer number that contains them
 ("0.05" is not found in "0.0504"). The sign is ignored, since the prose writes it as U+2212 and
 often states a change in words. Section numbers ("§8.3", a heading's "8.3"), the equation numbers of TS8
-and TS9 ("(8.4)", "Eq. 9.2", refactoring.md §9 item 1) and the numbers in links and DOIs are not counted.
+and TS9 ("(8.4)", "Eq. 9.2") and the numbers in links and DOIs are not counted.
 
     python tools/prose_numbers.py            # the decimals not found, by file, then the counts
     python tools/prose_numbers.py --counts   # the counts only

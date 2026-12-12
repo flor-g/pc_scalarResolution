@@ -1,4 +1,4 @@
-"""TSC's batched fits against the per-item ones (refactoring.md §8, phase 4).
+"""TSC's batched fits against the per-item ones.
 
 `class_profiles` computes `profile_of` for every item of a class at once. It is required to
 give the same profiles bit for bit, so that every R^2, every located fit and every band of
