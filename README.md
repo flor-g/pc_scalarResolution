@@ -126,18 +126,101 @@ the aggregate from the source files. Please cite the article:
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `src/pcsr/` | The package: the grid, the priors and the network, the reports (`reports/`), the notebook's diagnostic plots (`plots.py`), and the command line (`python -m pcsr`) |
-| `csrc/` | The C core: the Euler integration of the network's dynamics and the nearest unimodal fit of TSC |
-| `docs/` | The technical supplement, one file per part, in Markdown |
-| `results/` | The reports' output, `numbers.json`, and `baseline/`, the notebook's stored outputs |
-| `tests/` | The tests: the C core against the NumPy reference, the results against the baseline, the paper's numbers and citations against the results and `docs/`, and the figures' values |
-| `figures/` | One plotting module per figure, the runner, the rendered figures in `out/`, and the notebook's diagnostic plots in `diagnostics/` |
-| `thesis/` | The paper: the Markdown sources, the contribution statement, and `latex/` with the build script, the `.tex` files and the PDFs |
-| `data/` | The Xiang et al. (2022) data, with a README, a hash check, and `rebuild/` (the script that re-derives the aggregate from the authors' files) |
-| `tools/` | `extract_notebook.py` and `move_cells.py`, the one-off moves from the notebook to `docs/`, `results/baseline/` and `src/pcsr/`, kept as a record and not to be run again; `prose_numbers.py`, which lists the decimals in `docs/` that no result contains |
-| `Makefile`, `pyproject.toml`, `setup.py` | The build and the commands above |
+```text
+.
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile                           make build, test, results, figures, supplement, clean
+├── pyproject.toml, setup.py           the package's metadata and the build of the C core
+│
+├── src/pcsr/                          THE MODEL AND ITS EVALUATION (the Python package)
+│   ├── grid.py                        the grid over the world scale, and the lexicon
+│   ├── priors.py                      the base world priors
+│   ├── network.py                     the three-level network: closed forms, settling, learning
+│   ├── core.py                        calls the C core, or reference.py without it
+│   ├── reference.py                   the same loops in Python, which specify the C core
+│   ├── reports/                       one report per evaluated unit of the supplement
+│   │   ├── ts4_evaluation.py
+│   │   ├── ts5_strong_lambda.py
+│   │   ├── ts6_probes.py
+│   │   ├── ts7_lambda_alpha_sweep.py
+│   │   ├── ts8_threshold.py
+│   │   ├── ts9_gain.py
+│   │   ├── tsa_utility_basis.py
+│   │   ├── tsb_exclusion.py
+│   │   ├── tsc_xiang.py
+│   │   └── tsd_complexity.py
+│   ├── plots.py                       the reports' eight diagnostic plots
+│   ├── numbers.py                     records the printed numbers in results/numbers.json
+│   ├── __init__.py, __main__.py       the command line, python -m pcsr run
+│   └── _build_core.py                 compiles csrc/
+├── csrc/                              THE C CORE
+│   ├── settle.c                       the Euler integration of the network's dynamics
+│   ├── unimodal.c                     the nearest unimodal fit of TSC
+│   └── pcsr_core.h
+│
+├── docs/                              THE TECHNICAL SUPPLEMENT, one file per unit
+│   ├── README.md                      its table of contents
+│   ├── ts1_scalar_inference.md
+│   ├── ts2_bogacz_construction.md
+│   ├── ts3_network.md                 the specification of the network
+│   ├── ts4_evaluation.md
+│   ├── ts5_strong_lambda.md
+│   ├── ts6_after_evaluation.md
+│   ├── ts7_lambda_alpha_sweep.md
+│   ├── ts8_threshold.md
+│   ├── ts9_gain.md
+│   ├── tsa_utility_basis.md
+│   ├── tsb_exclusion.md
+│   ├── tsc_xiang.md
+│   ├── tsd_complexity.md
+│   └── references.md
+├── results/                           THE REPORTS' OUTPUT
+│   ├── ts4_evaluation.txt … tsd_complexity.txt    one file per report
+│   ├── numbers.json                   the same numbers, read by the figures and the tests
+│   └── baseline/                      the outputs and plots of the retired notebook
+│
+├── thesis/                            THE PAPER
+│   ├── short_version.md               the submission, about 6,000 words
+│   ├── draft2.md                      the full draft
+│   ├── contribution_statement.md
+│   ├── draft3.md                      the list of prose changes the refactoring required
+│   ├── refactoring_report.md          speed and numerical agreement after the refactoring
+│   ├── reply_goodman_stuhlmuller_2013.md    an argument that is not part of the paper
+│   ├── figures                        a link to figures/out/
+│   └── latex/                         build_tex.py, and the .tex and .pdf files it builds
+├── figures/                           THE PAPER'S FIGURES
+│   ├── fig01_architecture.py … fig11_network.py    one module per figure
+│   ├── common.py                      the shared style and helpers
+│   ├── make_figures.py                draws them all
+│   ├── README.md, figure_plan.md
+│   ├── out/                           the rendered figures, .pdf and .png
+│   └── diagnostics/                   the reports' diagnostic plots
+│
+├── data/xiang_2022/                   THE ADJECTIVE DATA of Xiang et al. (2022)
+│   ├── xiang_items.csv                the item-level aggregate of Experiments 1–3
+│   ├── Expt2.adjTVJ.csv               the Experiment 2 responses
+│   ├── check_data.py                  verifies the files against their hashes
+│   ├── README.md
+│   └── rebuild/                       re-derives the aggregate from the authors' files
+├── tests/                             THE TESTS
+│   ├── test_against_baseline.py       the results against the notebook's outputs
+│   ├── test_core_equivalence.py       the C core against reference.py
+│   ├── test_unimodal.py               the C unimodal fit against reference.py
+│   ├── test_hessian.py                TSB's solver and the Hessian it uses
+│   ├── test_appf_fits.py              TSC's batched fits against the item-by-item ones
+│   ├── test_paper_numbers.py          the numbers the paper quotes, against the results
+│   ├── test_citations.py              the paper's citations of the supplement, against docs/
+│   └── test_figures.py                the figures' values against the results
+└── tools/
+    ├── prose_numbers.py               lists the decimals in docs/ that no result contains
+    └── extract_notebook.py, move_cells.py    the one-off moves out of the notebook
+```
+
+The units TS1 to TSD are described under *The model* above. `extract_notebook.py` and `move_cells.py`
+moved the notebook's contents into `docs/`, `results/baseline/` and `src/pcsr/`; they are kept as a
+record and are not to be run again.
 
 ## Licence
 
