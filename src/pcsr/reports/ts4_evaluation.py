@@ -1,6 +1,6 @@
-"""TS4's report: the evaluation (docs/tc4_evaluation.md).
+"""TS4's report: the evaluation (docs/ts4_evaluation.md).
 
-Run: python -m pcsr run tc4
+Run: python -m pcsr run ts4
 """
 
 # === TS4: EVALUATION, covering specification checks, demonstration,

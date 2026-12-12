@@ -1,6 +1,6 @@
 ## <a id="tc6" name="tc6"></a>TS7: the $\Lambda\times\alpha$ sweep
 
-*Code: `src/pcsr/reports/tc6_lambda_alpha_sweep.py` · Output: `results/tc6_lambda_alpha_sweep.txt` · Run: `python -m pcsr run tc6`*
+*Code: `src/pcsr/reports/ts7_lambda_alpha_sweep.py` · Output: `results/ts7_lambda_alpha_sweep.txt` · Run: `python -m pcsr run ts7`*
 
 TS6 Part B showed that $\mu_u$ and $\ell_0$ move no $\varphi_S$ contrast **at fixed
 $\theta_u$**. Neither does so by sitting in $g_S$, which carries neither of them
@@ -316,10 +316,10 @@ $s=0.5000$, $0.6726$, $0.8085$ and $0.8849$.
 
 <a id="code4" name="code4"></a>
 
-**Code.** [`src/pcsr/reports/tc6_lambda_alpha_sweep.py`](../src/pcsr/reports/tc6_lambda_alpha_sweep.py) prints what this unit quotes, to [`results/tc6_lambda_alpha_sweep.txt`](../results/tc6_lambda_alpha_sweep.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
+**Code.** [`src/pcsr/reports/ts7_lambda_alpha_sweep.py`](../src/pcsr/reports/ts7_lambda_alpha_sweep.py) prints what this unit quotes, to [`results/ts7_lambda_alpha_sweep.txt`](../results/ts7_lambda_alpha_sweep.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
 
-<img src="../figures/diagnostics/tc6_lambda_alpha_sweep_plot1.png" alt="tc6_lambda_alpha_sweep, figure 1" width="100%">
+<img src="../figures/diagnostics/ts7_lambda_alpha_sweep_plot1.png" alt="ts7_lambda_alpha_sweep, figure 1" width="100%">
 
-<img src="../figures/diagnostics/tc6_lambda_alpha_sweep_plot2.png" alt="tc6_lambda_alpha_sweep, figure 2" width="100%">
+<img src="../figures/diagnostics/ts7_lambda_alpha_sweep_plot2.png" alt="ts7_lambda_alpha_sweep, figure 2" width="100%">
 
-<img src="../figures/diagnostics/tc6_lambda_alpha_sweep_plot3.png" alt="tc6_lambda_alpha_sweep, figure 3" width="100%">
+<img src="../figures/diagnostics/ts7_lambda_alpha_sweep_plot3.png" alt="ts7_lambda_alpha_sweep, figure 3" width="100%">

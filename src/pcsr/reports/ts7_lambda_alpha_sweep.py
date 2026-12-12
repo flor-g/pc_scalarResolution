@@ -1,6 +1,6 @@
-"""TS7's report: the Lambda x alpha sweep (docs/tc6_lambda_alpha_sweep.md).
+"""TS7's report: the Lambda x alpha sweep (docs/ts7_lambda_alpha_sweep.md).
 
-Run: python -m pcsr run tc6
+Run: python -m pcsr run ts7
 """
 
 # === TS7: the Lambda x alpha sweep. EVALUATION ===
@@ -32,7 +32,7 @@ import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr import plots
 from pcsr.priors import beta_world_prior
-from pcsr.reports.tc4_evaluation import (
+from pcsr.reports.ts4_evaluation import (
     FEASIBLE_STIFFNESS,
     criterion_threshold,
     updates_to_criterion,

@@ -13,8 +13,8 @@ The shaded band is where the criteria hold (they hold from onset to theta_u*, Se
 import matplotlib.pyplot as plt
 import numpy as np
 
-from pcsr.reports.tc4_evaluation import criterion_threshold, demonstration_tolerance, halt_by_tolerance
-from pcsr.reports.tc4b_strong_lambda import strong_lambda_priors
+from pcsr.reports.ts4_evaluation import criterion_threshold, demonstration_tolerance, halt_by_tolerance
+from pcsr.reports.ts5_strong_lambda import strong_lambda_priors
 
 import common as C
 

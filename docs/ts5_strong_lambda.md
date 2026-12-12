@@ -1,6 +1,6 @@
 ## <a id="tc4b" name="tc4b"></a>TS5: Part D at a strong $\Lambda$
 
-*Code: `src/pcsr/reports/tc4b_strong_lambda.py` · Output: `results/tc4b_strong_lambda.txt` · Run: `python -m pcsr run tc4b`*
+*Code: `src/pcsr/reports/ts5_strong_lambda.py` · Output: `results/ts5_strong_lambda.txt` · Run: `python -m pcsr run ts5`*
 
 The report repeats the evaluations of Part D with $\Lambda=512$ for every base world prior and
 every utterance, each configuration at its own learned $\theta_u^\ast$: Part D's four base world priors and a
@@ -97,10 +97,10 @@ $\Lambda$.
 
 <a id="code2b" name="code2b"></a>
 
-**Code.** [`src/pcsr/reports/tc4b_strong_lambda.py`](../src/pcsr/reports/tc4b_strong_lambda.py) prints what this unit quotes, to [`results/tc4b_strong_lambda.txt`](../results/tc4b_strong_lambda.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
+**Code.** [`src/pcsr/reports/ts5_strong_lambda.py`](../src/pcsr/reports/ts5_strong_lambda.py) prints what this unit quotes, to [`results/ts5_strong_lambda.txt`](../results/ts5_strong_lambda.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
 
-<img src="../figures/diagnostics/tc4b_strong_lambda_plot1.png" alt="tc4b_strong_lambda, figure 1" width="100%">
+<img src="../figures/diagnostics/ts5_strong_lambda_plot1.png" alt="ts5_strong_lambda, figure 1" width="100%">
 
-<img src="../figures/diagnostics/tc4b_strong_lambda_plot2.png" alt="tc4b_strong_lambda, figure 2" width="100%">
+<img src="../figures/diagnostics/ts5_strong_lambda_plot2.png" alt="ts5_strong_lambda, figure 2" width="100%">
 
-<img src="../figures/diagnostics/tc4b_strong_lambda_plot3.png" alt="tc4b_strong_lambda, figure 3" width="100%">
+<img src="../figures/diagnostics/ts5_strong_lambda_plot3.png" alt="ts5_strong_lambda, figure 3" width="100%">

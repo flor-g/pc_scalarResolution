@@ -531,8 +531,16 @@ Instructions (the author, verbatim):
   mean the former notebook itself are kept. `test_citations` now refuses the former names in the code.
 - 11 December 2026: "rename the function names too." `appendix_b_report`, `appendix_c_report`,
   `appendix_d_report`, `appendix_f_report` and `appendix_f_network` are `ts9_report`, `tsa_report`,
-  `tsb_report`, `tsc_report` and `tsc_network`. The modules and the report keys (`appb`, `tc4`) keep
-  their names.
+  `tsb_report`, `tsc_report` and `tsc_network`.
+- 11 December 2026: "rename the module names, run commandds, and the constants". `tc4`, `tc4b`, `tc5`,
+  `tc6`, `appa`, `appb`, `appc`, `appd`, `appf`, `appg` are `ts4` to `ts9` and `tsa` to `tsd`, in the
+  modules (`tc4b_strong_lambda.py` is `ts5_strong_lambda.py`), in `python -m pcsr run`, and in what is
+  named after a module: `results/*.txt`, the keys of `numbers.json`, `figures/diagnostics/` and the
+  files of `docs/` (`tc1` to `tc3` there are `ts1` to `ts3`). The constants in `_F` end in `_TSC`.
+  Kept: `results/baseline/`, never regenerated, whose files `test_against_baseline` finds through
+  `BASELINE_FILE`; the anchors of `docs/` (`#tc3-7`, `#codeb`), by §5 rule 2; the block labels (F.3);
+  and the one-off tools, which write the notebook's names. This plan and its log keep the names of
+  their time.
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase

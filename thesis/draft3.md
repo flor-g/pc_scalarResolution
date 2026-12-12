@@ -302,7 +302,10 @@ Left for the author:
   ("change printed lines to match"): 81, with the headings and the equation numbers. The comments and
   docstrings are done too ("change the comments and docstrings to match too"), in `src/pcsr/`,
   `csrc/`, `figures/` and `tests/`; and so are the five
-  function names (`appendix_b_report` is `ts9_report`).*
+  function names (`appendix_b_report` is `ts9_report`). Then the modules, the run
+  commands and the files named after them, `docs/` included: `tc4b_strong_lambda` is
+  `ts5_strong_lambda`, `appf_xiang` is `tsc_xiang`. The file names above are those of their time;
+  `docs/README.md` has the present ones.*
 - `short_version_abridgements.pdf` was printed from a browser and is not rebuilt; its source, the
   `.md`, has the new counts.
 - Four overfull boxes in the supplement PDF (18.0 pt and less) and one in the short version's

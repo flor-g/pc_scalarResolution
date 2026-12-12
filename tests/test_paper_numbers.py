@@ -76,7 +76,7 @@ def row(file, label, columns):
 PRIORS = {"gaussian": r"| $\mathcal N(0,1)$ in $\zeta$ |", "flat": r"| $\mathrm{Beta}(1,1)$ |",
           "skewed low": r"| $\mathrm{Beta}(1,3)$ |", "skewed high": r"| $\mathrm{Beta}(3,1)$ |",
           "delta (all)": r"| $\mathrm{Beta}(64,1)$ |"}
-SWEEP = "tc4b_strong_lambda/prior sweep"
+SWEEP = "ts5_strong_lambda/prior sweep"
 
 
 def table_1(file, first):
@@ -103,16 +103,16 @@ def table_2(file):
     """Table 2: movement in mean scale position relative to the elicited prior (F.8)."""
     out = []
     for (cls, img), label in CONDITIONS.items():
-        out += row(file, label, {i + 1: (at(f"appf_xiang/F.8/{cls}/{img}/{key}"), "+.2f")
+        out += row(file, label, {i + 1: (at(f"tsc_xiang/F.8/{cls}/{img}/{key}"), "+.2f")
                                  for i, key in enumerate(("q_lit - p_0", "model - p_0", "data - p_0"))})
     return out
 
 
-F3 = "appf_xiang/F.3"
-F14 = "appf_xiang/F.14"
-REAL = "tc4b_strong_lambda/realizability/delta (all)"
-LEAST = "appa_threshold/least n"
-MOVES = "appc_utility_basis/plane/mode moves"
+F3 = "tsc_xiang/F.3"
+F14 = "tsc_xiang/F.14"
+REAL = "ts5_strong_lambda/realizability/delta (all)"
+LEAST = "ts8_threshold/least n"
+MOVES = "tsa_utility_basis/plane/mode moves"
 max_least_n = lambda data: max(v["n"] for k, v in numbers.lookup(
     data, f"{LEAST}/Lambda 512, Z 6").items())
 
@@ -143,9 +143,9 @@ ENTRIES = [
     entry(SHORT, "For minimum adjectives, the entry is insufficient.", "poor for shapes ({})",
           at(f"{F14}/a/absolute_min/shape/elicited/model"), ".3f"),
     entry(SHORT, "The truth judgements also call into question", "comes from {} participants",
-          at("appf_xiang/F.15/c/shape/participants"), "word"),
+          at("tsc_xiang/F.15/c/shape/participants"), "word"),
     entry(SHORT, "The truth judgements also call into question", "without the {} participants",
-          at("appf_xiang/F.15/c/artifact/participants"), "word"),
+          at("tsc_xiang/F.15/c/artifact/participants"), "word"),
 
     # ------------------------------------------------------------------ draft2.md
     entry(DRAFT, "tests a more concentrated expectation of the upper endpoint", "with {} per cent",
@@ -245,34 +245,34 @@ ENTRIES = [
           ("band from {} to", lambda d: numbers.lookup(d, f"{F3}/absolute_min/model/lam_band")[0], ".2f"),
           ("to {}. The separately", lambda d: numbers.lookup(d, f"{F3}/absolute_min/model/lam_band")[1], ".2f"),
           ("its maximum at $n={}$", at(f"{F3}/absolute_min/q_lit/n"), "d"))],
-    *row(DRAFT, "| Maximum | ", {i + 1: (at(f"appf_xiang/F.5/absolute_max/{level}"), ".3f")
+    *row(DRAFT, "| Maximum | ", {i + 1: (at(f"tsc_xiang/F.5/absolute_max/{level}"), ".3f")
                                  for i, level in enumerate(("q_lit", "tempered", "model"))}),
-    *row(DRAFT, "| Minimum | ", {i + 1: (at(f"appf_xiang/F.5/absolute_min/{level}"), ".3f")
+    *row(DRAFT, "| Minimum | ", {i + 1: (at(f"tsc_xiang/F.5/absolute_min/{level}"), ".3f")
                                  for i, level in enumerate(("q_lit", "tempered", "model"))}),
-    *row(DRAFT, "| Both classes pooled |", {i + 1: (at(f"appf_xiang/F.5/both classes/{level}"), ".3f")
+    *row(DRAFT, "| Both classes pooled |", {i + 1: (at(f"tsc_xiang/F.5/both classes/{level}"), ".3f")
                                             for i, level in enumerate(("q_lit", "tempered", "model"))}),
     entry(DRAFT, "In the minimum class, tempering increases $R^2$ by", "increases $R^2$ by {}",
-          lambda d: (numbers.lookup(d, "appf_xiang/F.5/absolute_min/tempered")
-                     - numbers.lookup(d, "appf_xiang/F.5/absolute_min/q_lit")), ".3f"),
+          lambda d: (numbers.lookup(d, "tsc_xiang/F.5/absolute_min/tempered")
+                     - numbers.lookup(d, "tsc_xiang/F.5/absolute_min/q_lit")), ".3f"),
     entry(DRAFT, "In the minimum class, tempering increases $R^2$ by", "utility adds {}",
-          lambda d: (numbers.lookup(d, "appf_xiang/F.5/absolute_min/model")
-                     - numbers.lookup(d, "appf_xiang/F.5/absolute_min/tempered")), ".3f"),
+          lambda d: (numbers.lookup(d, "tsc_xiang/F.5/absolute_min/model")
+                     - numbers.lookup(d, "tsc_xiang/F.5/absolute_min/tempered")), ".3f"),
     entry(DRAFT, "In the minimum class, tempering increases $R^2$ by", "yields {} for the full",
-          at("appf_xiang/F.5/both classes/model"), ".3f"),
+          at("tsc_xiang/F.5/both classes/model"), ".3f"),
     *[entry(DRAFT, "In the minimum class, tempering increases $R^2$ by", template,
-            at(f"appf_xiang/F.11/absolute_min/{z}"), ".3f")
+            at(f"tsc_xiang/F.11/absolute_min/{z}"), ".3f")
       for z, template in (("5", "scores are {}, 0.442"), ("6", "0.403, {}, 0.443"),
                           ("7", "0.442, {}, 0.447"), ("8", "0.443, {} and"), ("10", "and {}, respectively"))],
     entry(DRAFT, "The observed degree profiles are broadly consistent", "receives {} of responses",
-          lambda d: numbers.lookup(d, "appf_xiang/F.4/absolute_max/shape/data/profile")[4], ".3f"),
+          lambda d: numbers.lookup(d, "tsc_xiang/F.4/absolute_max/shape/data/profile")[4], ".3f"),
     entry(DRAFT, "The observed degree profiles are broadly consistent", "shapes and {} for artefacts",
-          lambda d: numbers.lookup(d, "appf_xiang/F.4/absolute_max/artifact/data/profile")[4], ".3f"),
+          lambda d: numbers.lookup(d, "tsc_xiang/F.4/absolute_max/artifact/data/profile")[4], ".3f"),
     entry(DRAFT, "The observed degree profiles are broadly consistent", "with only {} and",
-          lambda d: numbers.lookup(d, "appf_xiang/F.4/absolute_min/shape/data/profile")[0], ".3f"),
+          lambda d: numbers.lookup(d, "tsc_xiang/F.4/absolute_min/shape/data/profile")[0], ".3f"),
     entry(DRAFT, "The observed degree profiles are broadly consistent", "0.017 and {} at the bottom",
-          lambda d: numbers.lookup(d, "appf_xiang/F.4/absolute_min/artifact/data/profile")[0], ".3f"),
+          lambda d: numbers.lookup(d, "tsc_xiang/F.4/absolute_min/artifact/data/profile")[0], ".3f"),
     *[entry(DRAFT, "H2 holds in all four conditions at every $n$ on the ladder.", template,
-            lambda d, c=cls, i=img, f=pick: f(numbers.lookup(d, f"appf_xiang/F.8/q_lit - p_0 by n/{c}/{i}").values()),
+            lambda d, c=cls, i=img, f=pick: f(numbers.lookup(d, f"tsc_xiang/F.8/q_lit - p_0 by n/{c}/{i}").values()),
             "+.2f")
       for template, cls, img, pick in (
           ("displacement is {} for maximum-standard shapes", "absolute_max", "shape", min),
@@ -285,12 +285,12 @@ ENTRIES = [
           ("+1.04 to {}. The direction", "absolute_min", "artifact", max))],
     *table_2(DRAFT),
     entry(DRAFT, "Both the data and the full network also move upwards", "+2.09 against {}",
-          at("appf_xiang/F.8/absolute_min/artifact/data - p_0"), "+.2f"),
+          at("tsc_xiang/F.8/absolute_min/artifact/data - p_0"), "+.2f"),
     entry(DRAFT, "Both the data and the full network also move upwards", "closely reproduced by the full network, {} against",
-          at("appf_xiang/F.8/absolute_min/artifact/model - p_0"), "+.2f"),
+          at("tsc_xiang/F.8/absolute_min/artifact/model - p_0"), "+.2f"),
     *[entry(DRAFT, anchor, template,
-            lambda d, c=cls, s=source: (numbers.lookup(d, f"appf_xiang/F.6/{c}/{s}/shape")
-                                        - numbers.lookup(d, f"appf_xiang/F.6/{c}/{s}/artifact")), "+.2f")
+            lambda d, c=cls, s=source: (numbers.lookup(d, f"tsc_xiang/F.6/{c}/{s}/shape")
+                                        - numbers.lookup(d, f"tsc_xiang/F.6/{c}/{s}/artifact")), "+.2f")
       for anchor, template, cls, source in (
           ("Both the data and the full network also move upwards", "the predicted difference, {}, is", "absolute_min", "model"),
           ("Both the data and the full network also move upwards", "than the observed {}.", "absolute_min", "data"),
@@ -312,30 +312,30 @@ ENTRIES = [
     entry(DRAFT, "Although the direction of movement agrees with H2", "and {} for artefacts",
           at(f"{F14}/a/absolute_min/artifact/elicited/model"), ".3f"),
     *[entry(DRAFT, "Although the direction of movement agrees with H2", template,
-            peak(f"appf_xiang/F.4/absolute_min/{img}/{level}/profile"), "d")
+            peak(f"tsc_xiang/F.4/absolute_min/{img}/{level}/profile"), "d")
       for template, img, level in (("peaks at position {} for shapes", "shape", "data"),
                                    ("and position {} for artefacts, whereas", "artifact", "data"),
                                    ("listener peaks at position {} in both", "shape", "q_lit"),
                                    ("listener peaks at position {} in both", "artifact", "q_lit"),
                                    ("full network at position {} in both", "shape", "model"),
                                    ("full network at position {} in both", "artifact", "model"))],
-    *[entry(DRAFT, label, col, at(f"appf_xiang/F.7/{source}/{img}/max - min"), "+.2f")
+    *[entry(DRAFT, label, col, at(f"tsc_xiang/F.7/{source}/{img}/max - min"), "+.2f")
       for label, source in (("| Elicited prior |", "p_0"), ("| Data |", "data"),
                             ("| Literal listener |", "q_lit"), ("| Full network |", "model"))
       for col, img in ((1, "shape"), (2, "artifact"))],
     *[entry(DRAFT, "Every comparison places the maximum class above the minimum class", template,
-            at(f"appf_xiang/F.8/absolute_min/{img}/{key}"), "+.2f")
+            at(f"tsc_xiang/F.8/absolute_min/{img}/{key}"), "+.2f")
       for template, img, key in (("at {} against +2.39", "shape", "q_lit - p_0"),
                                  ("+2.24 against {} for shapes", "shape", "data - p_0"),
                                  ("{} against +2.11 for artefacts", "artifact", "q_lit - p_0"),
                                  ("+1.05 against {} for artefacts", "artifact", "data - p_0"),
                                  ("beyond the observed value, to {}.", "shape", "model - p_0"))],
     entry(DRAFT, "At the located fits, every minimum item's gain is negative", "divide into {} negative",
-          at("appf_xiang/F.10/b/absolute_max/artifact/neg"), "word"),
+          at("tsc_xiang/F.10/b/absolute_max/artifact/neg"), "word"),
     entry(DRAFT, "At the located fits, every minimum item's gain is negative", "and {} positive gains",
-          at("appf_xiang/F.10/b/absolute_max/artifact/pos"), "word"),
+          at("tsc_xiang/F.10/b/absolute_max/artifact/pos"), "word"),
     *[entry(DRAFT, "The contribution of utility is more directly assessed", template,
-            at(f"appf_xiang/F.10/d/{cls}/{img}/{key}"), "+.2f")
+            at(f"tsc_xiang/F.10/d/{cls}/{img}/{key}"), "+.2f")
       for template, cls, img, key in (
           ("upwards by {} for shapes", "absolute_min", "shape", "model - tempered"),
           ("and {} for artefacts, whereas", "absolute_min", "artifact", "model - tempered"),
@@ -348,15 +348,15 @@ ENTRIES = [
           ("utility {} and +0.20", "absolute_max", "shape", "model - tempered"),
           ("+0.06 and {} (TSC", "absolute_max", "artifact", "model - tempered"))],
     entry(DRAFT, "Much of the top-cut concentration comes from", "comes from {} participants",
-          sum_of("appf_xiang/F.15/c/shape/participants", "appf_xiang/F.15/c/artifact/participants"), "word"),
+          sum_of("tsc_xiang/F.15/c/shape/participants", "tsc_xiang/F.15/c/artifact/participants"), "word"),
     entry(DRAFT, "Much of the top-cut concentration comes from", "participants, {} of 56",
-          at("appf_xiang/F.15/c/shape/participants"), "word"),
+          at("tsc_xiang/F.15/c/shape/participants"), "word"),
     entry(DRAFT, "Much of the top-cut concentration comes from", "nine of {} in the shape",
-          at("appf_xiang/F.15/c/shape/of"), "word"),
+          at("tsc_xiang/F.15/c/shape/of"), "word"),
     entry(DRAFT, "Much of the top-cut concentration comes from", "and {} of 57",
-          at("appf_xiang/F.15/c/artifact/participants"), "word"),
+          at("tsc_xiang/F.15/c/artifact/participants"), "word"),
     entry(DRAFT, "Much of the top-cut concentration comes from", "14 of {} in the artefact",
-          at("appf_xiang/F.15/c/artifact/of"), "word"),
+          at("tsc_xiang/F.15/c/artifact/of"), "word"),
     entry(DRAFT, "The fitted parameters nevertheless show where the two classes differ",
           "with $\\Lambda={}$", at(f"{F3}/absolute_min/model/lam"), ".2f"),
     entry(DRAFT, "The fitted parameters nevertheless show where the two classes differ",
@@ -372,25 +372,25 @@ ENTRIES = [
     entry(DRAFT, "The minimum-class comparison shows a discrepancy", "the score is {} and",
           at(f"{F14}/a/absolute_min/shape/elicited/model"), ".3f"),
     entry(DRAFT, "The minimum-class comparison shows a discrepancy", "the mean is {} too high",
-          lambda d: (numbers.lookup(d, "appf_xiang/F.4/absolute_min/shape/model/mean")
-                     - numbers.lookup(d, "appf_xiang/F.4/absolute_min/shape/data/mean")), ".2f"),
+          lambda d: (numbers.lookup(d, "tsc_xiang/F.4/absolute_min/shape/model/mean")
+                     - numbers.lookup(d, "tsc_xiang/F.4/absolute_min/shape/data/mean")), ".2f"),
     entry(DRAFT, "The minimum-class comparison shows a discrepancy", "within {} of the data",
-          lambda d: abs(numbers.lookup(d, "appf_xiang/F.4/absolute_min/artifact/model/mean")
-                        - numbers.lookup(d, "appf_xiang/F.4/absolute_min/artifact/data/mean")), ".2f"),
+          lambda d: abs(numbers.lookup(d, "tsc_xiang/F.4/absolute_min/artifact/model/mean")
+                        - numbers.lookup(d, "tsc_xiang/F.4/absolute_min/artifact/data/mean")), ".2f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "places {} of its mass",
-          lambda d: numbers.lookup(d, "appf_xiang/F.4/absolute_min/shape/p_0/profile")[0], ".3f"),
+          lambda d: numbers.lookup(d, "tsc_xiang/F.4/absolute_min/shape/p_0/profile")[0], ".3f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "compared with {} under",
-          lambda d: numbers.lookup(d, "appf_xiang/F.4/absolute_min/artifact/p_0/profile")[0], ".3f"),
+          lambda d: numbers.lookup(d, "tsc_xiang/F.4/absolute_min/artifact/p_0/profile")[0], ".3f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "falls from {} to",
           at(f"{F14}/a/absolute_min/shape/elicited/model"), ".3f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "from 0.101 to {}, and",
           at(f"{F14}/a/absolute_min/shape/uniform/model"), ".3f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "rises from {} to",
-          at("appf_xiang/F.8/absolute_min/shape/model"), ".2f"),
+          at("tsc_xiang/F.8/absolute_min/shape/model"), ".2f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "from 4.22 to {}, further",
           at(f"{F14}/c/absolute_min/shape/model"), ".2f"),
     entry(DRAFT, "The elicited prior is a candidate source of the discrepancy", "the observed {} (TSC",
-          at("appf_xiang/F.8/absolute_min/shape/data"), ".2f"),
+          at("tsc_xiang/F.8/absolute_min/shape/data"), ".2f"),
     entry(DRAFT, "The architecture predicts the extreme-favouring posterior", "reach $R^2={}$",
           at(f"{F3}/absolute_max/model/r2"), ".3f"),
     entry(DRAFT, "The architecture predicts the extreme-favouring posterior", "fit reaches {}, at",

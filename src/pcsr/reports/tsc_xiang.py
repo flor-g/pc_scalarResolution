@@ -1,6 +1,6 @@
-"""TSC's report: the scale classes against Xiang et al. (2022) (docs/appf_xiang.md).
+"""TSC's report: the scale classes against Xiang et al. (2022) (docs/tsc_xiang.md).
 
-Run: python -m pcsr run appf
+Run: python -m pcsr run tsc
 """
 
 # === TSC: the scale classes against Xiang, Kennedy, Xu & Leffel (2022) ===
@@ -42,8 +42,8 @@ import numpy as np
 from pcsr.core import nearest_unimodal
 from pcsr.numbers import record
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
-from pcsr.reports.tc4_evaluation import HALF_WIDTHS
-from pcsr.reports.appa_threshold import NODE_SPACING
+from pcsr.reports.ts4_evaluation import HALF_WIDTHS
+from pcsr.reports.ts8_threshold import NODE_SPACING
 
 # The folder that holds data/xiang_2022/: the repository root, found from this file, unless
 # PCSR_DATA_ROOT names another (figures/make_figures.py --data-root sets it).
@@ -57,23 +57,23 @@ DEGEN_PRIORS_URL = ("https://raw.githubusercontent.com/thegricean/wonky_worlds/"
                     "827ba46f58f18a62d67bbf8c05835bfe590a7b8c/data/")
 DEGEN_PRIOR_FILES = (("give-a-number", "priors_gan_smoothed.csv"), ("four-step", "priors_fourstep_smoothed.csv"))
 
-N_LADDER_F = tuple(2 ** k for k in range(2, 8))          # 4 ... 128
-LAMBDA_LADDER_F = tuple(2.0 ** k for k in range(2, 11))  # 4 ... 1024
-CLASSES_F = ("absolute_max", "absolute_min")
+N_LADDER_TSC = tuple(2 ** k for k in range(2, 8))          # 4 ... 128
+LAMBDA_LADDER_TSC = tuple(2.0 ** k for k in range(2, 11))  # 4 ... 1024
+CLASSES_TSC = ("absolute_max", "absolute_min")
 ENTRY_OF_CLASS = {"absolute_max": "all", "absolute_min": "some"}
-LEVELS_F = ("q_lit", "model")          # reported side by side (TSC Sec. 3)
-RESOLUTION_F = 0.005                   # R^2 differences below this are not read
-PRIORS_F = ("elicited", "uniform")    # "uniform" is block F.14's control
-UNIFORM_PRIOR_F = [0.2] * 5            # the same mass at each of the five positions
+LEVELS_TSC = ("q_lit", "model")          # reported side by side (TSC Sec. 3)
+RESOLUTION_TSC = 0.005                   # R^2 differences below this are not read
+PRIORS_TSC = ("elicited", "uniform")    # "uniform" is block F.14's control
+UNIFORM_PRIOR_TSC = [0.2] * 5            # the same mass at each of the five positions
 
-_networks_F = {}
+_networks_TSC = {}
 
 
 def tsc_network(n):
     """The evaluation network at n atoms, so theta_L = log(2n - 1) (Eq. 8.5)."""
-    if n not in _networks_F:
-        _networks_F[n] = evaluation_network.respawn(num_atoms=n)
-    return _networks_F[n]
+    if n not in _networks_TSC:
+        _networks_TSC[n] = evaluation_network.respawn(num_atoms=n)
+    return _networks_TSC[n]
 
 
 def partition_edges(cls, n):
@@ -173,7 +173,7 @@ with open(XIANG_CSV, newline="") as handle:
         else:
             item["observed"][i] = False
 
-MODELLED = {k: v for k, v in xiang_items.items() if k[3] in CLASSES_F}
+MODELLED = {k: v for k, v in xiang_items.items() if k[3] in CLASSES_TSC}
 SCORED = {k: v for k, v in MODELLED.items() if any(v["observed"])}
 
 
@@ -182,18 +182,18 @@ def by_class(cls, img_type=None):
 
 
 # ---------------------------------------------------------------- one item at (n, Lambda)
-_item_nets_F = {}
+_item_nets_TSC = {}
 
 
 def item_prior(key, prior="elicited"):
     """The five-position base world prior an item is run on: Experiment 1's, or block F.14's control."""
-    return xiang_items[key]["prior"] if prior == "elicited" else UNIFORM_PRIOR_F
+    return xiang_items[key]["prior"] if prior == "elicited" else UNIFORM_PRIOR_TSC
 
 
 def item_network(key, n, prior="elicited"):
     """The network for one item at n: its base world prior on partition R1, its entry's indicator,
     and the partition's node masks. Lambda enters only as a scale on chi."""
-    if (key, n, prior) not in _item_nets_F:
+    if (key, n, prior) not in _item_nets_TSC:
         cls = key[3]
         base = tsc_network(n)
         masks, widths = partition_masks(cls, n, base.zeta)
@@ -204,8 +204,8 @@ def item_network(key, n, prior="elicited"):
                                        description="uniform over the five positions (control)")
         net = base.respawn(base_prior=log_prior)
         chi = exclusion_indicator(ENTRY_OF_CLASS[cls], net.zeta, net.theta_L)
-        _item_nets_F[(key, n, prior)] = (net, chi, masks)
-    return _item_nets_F[(key, n, prior)]
+        _item_nets_TSC[(key, n, prior)] = (net, chi, masks)
+    return _item_nets_TSC[(key, n, prior)]
 
 
 def settled(key, n, lam, level="model", prior="elicited"):
@@ -230,14 +230,14 @@ def profile_of(key, n, lam, level="model", prior="elicited"):
 
 
 # ---------------------------------------------------------------- one class at (n, Lambda)
-_class_batches_F = {}
+_class_batches_TSC = {}
 
 
 def class_batch(cls, n, img_type=None, prior="elicited"):
     """What `class_profiles` needs for the items `by_class(cls, img_type)` at n: their
     networks, which differ only in ell_0, so one network stands for the rest; ell_0 stacked,
     one row per item; the class's indicator and masks; and G = B^T W B."""
-    if (cls, n, img_type, prior) not in _class_batches_F:
+    if (cls, n, img_type, prior) not in _class_batches_TSC:
         keys = by_class(cls, img_type)
         nets = [item_network(k, n, prior) for k in keys]
         net, chi, masks = nets[0]
@@ -252,9 +252,9 @@ def class_batch(cls, n, img_type=None, prior="elicited"):
                 raise AssertionError(f"{cls}: the items' networks differ beyond ell_0")
         base_log_prior = np.stack([item_net.base_log_prior for item_net, _, _ in nets])
         gram = net.basis.T @ (net.weights[:, None] * net.basis)
-        _class_batches_F[(cls, n, img_type, prior)] = (keys, net, chi, masks, base_log_prior,
+        _class_batches_TSC[(cls, n, img_type, prior)] = (keys, net, chi, masks, base_log_prior,
                                                        gram)
-    return _class_batches_F[(cls, n, img_type, prior)]
+    return _class_batches_TSC[(cls, n, img_type, prior)]
 
 
 def class_profiles(cls, n, lam, level="model", img_type=None, prior="elicited"):
@@ -331,9 +331,9 @@ def locate_fit(cls, level, n_best, lam_best, prior="elicited"):
     """Search between the plane's neighbouring points of its best cell (TSC Sec. 3):
     every integer n from half to twice n_best, within the ladder, and for each a golden-
     section search in log Lambda over half to twice lam_best, within the ladder."""
-    n_lo, n_hi = max(N_LADDER_F[0], n_best // 2), min(N_LADDER_F[-1], 2 * n_best)
-    l_lo = math.log(max(LAMBDA_LADDER_F[0], lam_best / 2.0))
-    l_hi = math.log(min(LAMBDA_LADDER_F[-1], lam_best * 2.0))
+    n_lo, n_hi = max(N_LADDER_TSC[0], n_best // 2), min(N_LADDER_TSC[-1], 2 * n_best)
+    l_lo = math.log(max(LAMBDA_LADDER_TSC[0], lam_best / 2.0))
+    l_hi = math.log(min(LAMBDA_LADDER_TSC[-1], lam_best * 2.0))
     seen = {}
 
     def value(n, loglam):
@@ -360,7 +360,7 @@ def locate_fit(cls, level, n_best, lam_best, prior="elicited"):
         for x in (a, b, c, d, grid[j]):
             if value(n, x) > best[0]:
                 best = (value(n, x), n, math.exp(x))
-    near = [(n, math.exp(x)) for (n, x), v in seen.items() if best[0] - v <= RESOLUTION_F]
+    near = [(n, math.exp(x)) for (n, x), v in seen.items() if best[0] - v <= RESOLUTION_TSC]
     n_band = (min(p[0] for p in near), max(p[0] for p in near))
     lam_band = (min(p[1] for p in near), max(p[1] for p in near))
 
@@ -373,8 +373,8 @@ def locate_fit(cls, level, n_best, lam_best, prior="elicited"):
             return "band reaches the searched range's edge"
         return "interior"
 
-    n_reading = reading(n_band, (n_lo, n_hi), (N_LADDER_F[0], N_LADDER_F[-1]), best[1])
-    lam_ends = (LAMBDA_LADDER_F[0], LAMBDA_LADDER_F[-1])
+    n_reading = reading(n_band, (n_lo, n_hi), (N_LADDER_TSC[0], N_LADDER_TSC[-1]), best[1])
+    lam_ends = (LAMBDA_LADDER_TSC[0], LAMBDA_LADDER_TSC[-1])
     lam_reading = reading(lam_band, (math.exp(l_lo), math.exp(l_hi)), lam_ends,
                           min(lam_ends, key=lambda e: abs(e - best[2]))
                           if min(abs(e - best[2]) for e in lam_ends) < 1e-6 else None)
@@ -412,7 +412,7 @@ def antonym_report():
     print("     orientation, the first adjective's: position k of the first is 6 - k of the second.")
     print("=" * 100)
     worst = 0.0
-    for n in N_LADDER_F:
+    for n in N_LADDER_TSC:
         net = tsc_network(n)
         chi_all = exclusion_indicator("all", net.zeta, net.theta_L)
         chi_some = exclusion_indicator("some", net.zeta, net.theta_L)
@@ -425,7 +425,7 @@ def antonym_report():
     print("  (b) What that predicts at the five positions: each entry's truth value per cell of R1")
     print("      (the share of the cell the entry keeps), summed across the pair.")
     print(f"      {'n':>5}  {'maximum + minimum':<32}{'full + empty (both maximum)'}")
-    for n in N_LADDER_F:
+    for n in N_LADDER_TSC:
         zeta = tsc_network(n).zeta
         k_max = kept_share("absolute_max", n, partition_masks("absolute_max", n, zeta)[0])
         k_min = kept_share("absolute_min", n, partition_masks("absolute_min", n, zeta)[0])
@@ -512,11 +512,11 @@ def flip_report():
         print(f"      {label:<13}{img:<10}{len(keys):>6}{r2:>8.3f}{l0:>9.2f}{data:>8.2f}"
               f"{data - l0:>+16.2f}")
 
-    for cls in CLASSES_F:
+    for cls in CLASSES_TSC:
         for img in ("shape", "artifact"):
             row(cls, img, by_class(cls, img))
     print("      by adjective, both image types:")
-    for cls in CLASSES_F:
+    for cls in CLASSES_TSC:
         for adj in sorted({k[0] for k in by_class(cls)}):
             row(adj, "", [k for k in by_class(cls) if k[0] == adj])
     print()
@@ -556,12 +556,12 @@ def prior_variation_report(fit):
     print("      elicited prior), under each base world prior, over item x position rows.")
     print(f"      {'class':<14}{'image':<10}{'rows':>6}   {'elicited:':<10}{'q_lit':>7}{'tempered':>10}{'model':>8}"
           f"   {'uniform:':<9}{'q_lit':>7}{'tempered':>10}{'model':>8}")
-    for cls in CLASSES_F:
+    for cls in CLASSES_TSC:
         n, lam = fit[cls]
         for img in ("shape", "artifact", None):
             rows = sum(sum(xiang_items[k]["observed"]) for k in by_class(cls, img))
             line = f"      {cls:<14}{img or 'both':<10}{rows:>6}"
-            for prior in PRIORS_F:
+            for prior in PRIORS_TSC:
                 line += f"   {'':<10}" if prior == "elicited" else f"   {'':<9}"
                 for level in ("q_lit", "tempered", "model"):
                     width = 10 if level == "tempered" else (7 if level == "q_lit" else 8)
@@ -573,11 +573,11 @@ def prior_variation_report(fit):
     print("  (b) The fit located again under the uniform base world prior, by F.2's plane and F.3's search.")
     print(f"      {'class':<14}{'read-out':<9}{'n':>5}{'Lambda':>10}{'R^2':>8}   {'n band':>12}"
           f"{'Lambda band':>20}   n: reading;  Lambda: reading")
-    for cls in CLASSES_F:
-        for level in LEVELS_F:
+    for cls in CLASSES_TSC:
+        for level in LEVELS_TSC:
             best = (-1.0, None, None)
-            for n in N_LADDER_F:
-                for lam in LAMBDA_LADDER_F:
+            for n in N_LADDER_TSC:
+                for lam in LAMBDA_LADDER_TSC:
                     v = class_r_squared(cls, n, lam, level, prior="uniform")[0]
                     if v > best[0]:
                         best = (v, n, lam)
@@ -589,11 +589,11 @@ def prior_variation_report(fit):
                   f"{f['lam_band'][1]:<8.2f}   {f['n_reading']};  {f['lam_reading']}")
     print()
     print("  (c) Movement from the uniform base world prior, whose mean scale position is "
-          f"{mean_position(UNIFORM_PRIOR_F):.2f}, at the located fit of F.3.")
+          f"{mean_position(UNIFORM_PRIOR_TSC):.2f}, at the located fit of F.3.")
     print(f"      {'class':<14}{'condition':<10}{'q_lit':>8}{'model':>8}{'data':>8}"
           f"{'q_lit-p_0':>13}{'model-p_0':>13}{'data-p_0':>12}")
-    p = mean_position(UNIFORM_PRIOR_F)
-    for cls in CLASSES_F:
+    p = mean_position(UNIFORM_PRIOR_TSC)
+    for cls in CLASSES_TSC:
         n, lam = fit[cls]
         for img in ("shape", "artifact"):
             keys = by_class(cls, img)
@@ -606,13 +606,13 @@ def prior_variation_report(fit):
             print(f"      {cls:<14}{img:<10}{ql:>8.2f}{m:>8.2f}{d:>8.2f}"
                   f"{ql - p:>+13.2f}{m - p:>+13.2f}{d - p:>+12.2f}")
     print("      the same, for the literal listener at every n of the ladder, each class at its located Lambda:")
-    print(f"      {'class':<14}" + "".join(f"{'n=' + str(n):>9}" for n in N_LADDER_F))
-    for cls in CLASSES_F:
+    print(f"      {'class':<14}" + "".join(f"{'n=' + str(n):>9}" for n in N_LADDER_TSC))
+    for cls in CLASSES_TSC:
         lam = fit[cls][1]
         key = by_class(cls)[0]
         print(f"      {cls:<14}" + "".join(
             f"{mean_position(profile_of(key, n, lam, 'q_lit', 'uniform')) - p:>+9.2f}"
-            for n in N_LADDER_F))
+            for n in N_LADDER_TSC))
 
 
 # ---------------------------------------------------------------- F.15: individual responses
@@ -777,14 +777,14 @@ def individual_responses_report():
     print("      orientation, with and without the participants of (c).")
     pairs = {}
     for key in xiang_items:
-        if key[3] in CLASSES_F:
+        if key[3] in CLASSES_TSC:
             pairs.setdefault((key[1], key[2]), []).append(key)
     print(f"      {'':<18}{'image':<10}{'sets':>5}  " + "".join(f"{k:>7}" for k in range(1, 6)))
     for label, exclude in (("all participants", set()), ("without them", top)):
         tvj = mean_tvj(exclude)
         for img in ("shape", "artifact"):
             sel = [(next(k for k in v if k[3] == "absolute_max"), next(k for k in v if k[3] == "absolute_min"))
-                   for (s, i), v in pairs.items() if i == img and sorted(k[3] for k in v) == list(CLASSES_F)
+                   for (s, i), v in pairs.items() if i == img and sorted(k[3] for k in v) == list(CLASSES_TSC)
                    and all(None not in xiang_items[k]["tvj"] for k in v)]
             sums = [sum(tvj[(a, k)] + tvj[(b, 6 - k)] for a, b in sel) / len(sel) for k in range(1, 6)]
             print(f"      {label:<18}{img:<10}{len(sel):>5}  " + "".join(f"{x:>7.2f}" for x in sums))
@@ -796,7 +796,7 @@ def individual_responses_report():
     print(f"      {'':<18}{'class':<14}{'image':<10}{'R2':>8}{'L0_emp':>9}{'data':>8}{'data - L0_emp':>16}")
     for label, exclude in (("all participants", set()), ("without them", top)):
         tvj = mean_tvj(exclude)
-        for cls in CLASSES_F:
+        for cls in CLASSES_TSC:
             for img in ("shape", "artifact"):
                 keys = by_class(cls, img)
                 own = [empirical_literal_listener(xiang_items[k]["prior"],
@@ -821,7 +821,7 @@ def individual_responses_report():
     for label, exclude in (("all participants", set()), ("without them", top)):
         for img in ("shape", "artifact"):
             sel = [(next(k for k in v if k[3] == "absolute_max"), next(k for k in v if k[3] == "absolute_min"))
-                   for (s, i), v in pairs.items() if i == img and sorted(k[3] for k in v) == list(CLASSES_F)
+                   for (s, i), v in pairs.items() if i == img and sorted(k[3] for k in v) == list(CLASSES_TSC)
                    and all(None not in xiang_items[k]["tvj"] for k in v)]
             rows = []
             for a, b in sel:
@@ -888,16 +888,16 @@ def tsc_report():
     print("=" * 100)
     print("F.1  CONFIGURATION, AND THE CHECKS THAT IT IS THE SAME MODEL")
     print("=" * 100)
-    print(f"  n swept over {list(N_LADDER_F)}; Lambda over {[int(x) for x in LAMBDA_LADDER_F]};"
+    print(f"  n swept over {list(N_LADDER_TSC)}; Lambda over {[int(x) for x in LAMBDA_LADDER_TSC]};"
           f" Z = {evaluation_network.zeta[-1].item():.1f}, K = {len(evaluation_network.zeta)}")
     for n in (256, 512, 1024):
         print(f"    n = {n}: theta_L = log(2n - 1) = {math.log(2 * n - 1):.4f} >= Z, outside the ladder")
     print("  partition R1 in s, each class in its own orientation (endpoint image's cell first named):")
-    for n in N_LADDER_F:
-        cells = {c: ", ".join(f"{x:.4f}" for x in partition_edges(c, n)[1:-1]) for c in CLASSES_F}
+    for n in N_LADDER_TSC:
+        cells = {c: ", ".join(f"{x:.4f}" for x in partition_edges(c, n)[1:-1]) for c in CLASSES_TSC}
         print(f"    n = {n:>3}  theta_L = {tsc_network(n).theta_L:.4f}   "
               f"max edges [{cells['absolute_max']}]   min edges [{cells['absolute_min']}]")
-    for cls in CLASSES_F:
+    for cls in CLASSES_TSC:
         y = ENTRY_OF_CLASS[cls]
         print(f"  {cls:<13} -> the model's \"{y}\" (Eq. 8.1); its complement ker chi completes the ensemble")
     _probe = tsc_network(4).respawn(lexical_strength=8.0)
@@ -917,10 +917,10 @@ def tsc_report():
           f"{evaluation_network.learned_theta_u():.4f}")
     _worst_part = 0.0
     _worst_chi = 0.0
-    for n in N_LADDER_F:
+    for n in N_LADDER_TSC:
         z = tsc_network(n).zeta
         w = tsc_network(n).weights
-        for cls in CLASSES_F:
+        for cls in CLASSES_TSC:
             masks, _ = partition_masks(cls, n, z)
             _worst_part = max(_worst_part, abs(sum(float(w[m].sum()) for m in masks)
                                                - float(w.sum())))
@@ -940,7 +940,7 @@ def tsc_report():
               f"at all and are scored nowhere below: image set(s) {', '.join(_absent)}")
     print(f"  scored rows: " + ", ".join(
         f"{cls.split('_')[-1]} {sum(sum(xiang_items[k]['observed']) for k in by_class(cls))}"
-        for cls in CLASSES_F))
+        for cls in CLASSES_TSC))
 
     print()
     print("=" * 100)
@@ -948,14 +948,14 @@ def tsc_report():
     print("     'q_lit' is the literal listener ell_0 - phi_L; 'model' this network at its own theta_u*.")
     print("=" * 100)
     plane_best = {}
-    for cls in CLASSES_F:
-        for level in LEVELS_F:
+    for cls in CLASSES_TSC:
+        for level in LEVELS_TSC:
             print(f"\n  {cls}, {level}")
-            print("    " + "n | Lambda".rjust(10) + "".join(f"{int(l):>8}" for l in LAMBDA_LADDER_F))
+            print("    " + "n | Lambda".rjust(10) + "".join(f"{int(l):>8}" for l in LAMBDA_LADDER_TSC))
             best = (-1.0, None, None)
-            for n in N_LADDER_F:
+            for n in N_LADDER_TSC:
                 line = f"    {n:>10}"
-                for lam in LAMBDA_LADDER_F:
+                for lam in LAMBDA_LADDER_TSC:
                     v = class_r_squared(cls, n, lam, level)[0]
                     if v > best[0]:
                         best = (v, n, lam)
@@ -970,13 +970,13 @@ def tsc_report():
     print("F.3  THE FIT, LOCATED APART FROM THE PLANE. For each class and read-out, every integer n")
     print("     from half to twice the best cell's, and for each a golden-section search in log Lambda")
     print(f"     from half to twice its Lambda, both kept within the ladders. The bands are the points")
-    print(f"     evaluated within {RESOLUTION_F} of the located maximum, the width the search resolves.")
+    print(f"     evaluated within {RESOLUTION_TSC} of the located maximum, the width the search resolves.")
     print("=" * 100)
     fits = {}
     print(f"  {'class':<14}{'read-out':<9}{'n':>5}{'Lambda':>10}{'R^2':>8}   {'n band':>12}"
           f"{'Lambda band':>20}   searched: n, Lambda")
-    for cls in CLASSES_F:
-        for level in LEVELS_F:
+    for cls in CLASSES_TSC:
+        for level in LEVELS_TSC:
             _, nb_, lb_ = plane_best[(cls, level)]
             f = locate_fit(cls, level, nb_, lb_)
             fits[(cls, level)] = f
@@ -988,14 +988,14 @@ def tsc_report():
                   f"{f['lam_band'][1]:<8.2f}   {f['n_bracket'][0]}-{f['n_bracket'][1]}, "
                   f"{f['lam_bracket'][0]:g}-{f['lam_bracket'][1]:g}")
     print("  What each located value is:")
-    for cls in CLASSES_F:
-        for level in LEVELS_F:
+    for cls in CLASSES_TSC:
+        for level in LEVELS_TSC:
             f = fits[(cls, level)]
             print(f"    {cls:<14}{level:<9} n: {f['n_reading']};  Lambda: {f['lam_reading']}")
-    FIT_F = {cls: (fits[(cls, "model")]["n"], fits[(cls, "model")]["lam"]) for cls in CLASSES_F}
+    FIT_TSC = {cls: (fits[(cls, "model")]["n"], fits[(cls, "model")]["lam"]) for cls in CLASSES_TSC}
     print("  The blocks below are read at each class's located fit for the full network:")
-    for cls in CLASSES_F:
-        print(f"    {cls:<14} n = {FIT_F[cls][0]}, Lambda = {FIT_F[cls][1]:.2f}")
+    for cls in CLASSES_TSC:
+        print(f"    {cls:<14} n = {FIT_TSC[cls][0]}, Lambda = {FIT_TSC[cls][1]:.2f}")
 
     print()
     print("=" * 100)
@@ -1003,8 +1003,8 @@ def tsc_report():
     print("     'data' is the authors' Experiment 3; 'tempered' the tempered control, theta_u = 0 at the")
     print("     model's sigma, (1/2)(ell_0 - phi_L).")
     print("=" * 100)
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         for img in ("shape", "artifact"):
             keys = by_class(cls, img)
             rows = {level: [0.0] * 5 for level in ("p_0", "q_lit", "tempered", "model", "data")}
@@ -1034,8 +1034,8 @@ def tsc_report():
     print(f"  {'class':<14}{'items':>7}{'rows':>7}{'n':>5}{'Lambda':>9}{'model':>9}{'tempered':>10}"
           f"{'q_lit':>9}{'tempering':>11}{'utility':>9}")
     pooled = {"model": [[], []], "tempered": [[], []], "q_lit": [[], []]}
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         scores = {}
         for level in ("model", "tempered", "q_lit"):
             value, (p, o) = class_r_squared(cls, n, lam, level)
@@ -1061,8 +1061,8 @@ def tsc_report():
     print("     scale position, in the elicited prior, in the data, in the literal listener and in the model.")
     print("=" * 100)
     print(f"  {'class':<14}{'':<8}" + "".join(f"{s:>12}" for s in ("shape", "artifact", "difference")))
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         for source in ("p_0", "data", "q_lit", "model"):
             means = {}
             for img in ("shape", "artifact"):
@@ -1086,8 +1086,8 @@ def tsc_report():
         line = f"  {source:<8}"
         for img in ("shape", "artifact"):
             means = {}
-            for cls in CLASSES_F:
-                n, lam = FIT_F[cls]
+            for cls in CLASSES_TSC:
+                n, lam = FIT_TSC[cls]
                 keys = by_class(cls, img)
                 means[cls] = sum(mean_position(
                     xiang_items[k]["prior"] if source == "p_0" else
@@ -1106,8 +1106,8 @@ def tsc_report():
     print("=" * 100)
     print(f"    {'class':<14}{'condition':<10}{'p_0':>8}{'q_lit':>8}{'model':>8}{'data':>8}"
           f"{'q_lit-p_0':>13}{'model-p_0':>13}{'data-p_0':>12}")
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         for img in ("shape", "artifact"):
             keys = by_class(cls, img)
             p = sum(mean_position(xiang_items[k]["prior"]) for k in keys) / len(keys)
@@ -1120,15 +1120,15 @@ def tsc_report():
             print(f"    {cls:<14}{img:<10}{p:>8.2f}{ql:>8.2f}{m:>8.2f}{d:>8.2f}"
                   f"{ql - p:>+13.2f}{m - p:>+13.2f}{d - p:>+12.2f}")
     print("  the same, for the literal listener at every n of the ladder, each class at its located Lambda:")
-    print(f"    {'class':<14}{'condition':<10}" + "".join(f"{'n=' + str(n):>9}" for n in N_LADDER_F))
-    for cls in CLASSES_F:
-        lam = FIT_F[cls][1]
+    print(f"    {'class':<14}{'condition':<10}" + "".join(f"{'n=' + str(n):>9}" for n in N_LADDER_TSC))
+    for cls in CLASSES_TSC:
+        lam = FIT_TSC[cls][1]
         for img in ("shape", "artifact"):
             keys = by_class(cls, img)
             p = sum(mean_position(xiang_items[k]["prior"]) for k in keys) / len(keys)
             moves = [sum(mean_position(profile_of(k, n, lam, 'q_lit')) for k in keys) / len(keys) - p
-                     for n in N_LADDER_F]
-            record("F.8", "q_lit - p_0 by n", cls, img, value=dict(zip(map(str, N_LADDER_F), moves)))
+                     for n in N_LADDER_TSC]
+            record("F.8", "q_lit - p_0 by n", cls, img, value=dict(zip(map(str, N_LADDER_TSC), moves)))
             print(f"    {cls:<14}{img:<10}" + "".join(f"{move:>+9.2f}" for move in moves))
 
     print()
@@ -1139,7 +1139,7 @@ def tsc_report():
     print("=" * 100)
     print(f"  {'n':>5}{'tilt all':>12}{'width all':>12}{'tilt some':>12}{'width some':>12}"
           f"{'tilt diff':>12}{'width sum':>12}")
-    for n in N_LADDER_F:
+    for n in N_LADDER_TSC:
         net = tsc_network(n)
         k_all = net.project(exclusion_indicator("all", net.zeta, net.theta_L))
         k_some = net.project(exclusion_indicator("some", net.zeta, net.theta_L))
@@ -1166,8 +1166,8 @@ def tsc_report():
     print("      Eq. (9.2) gives theta_u* the sign of <mu_u, sum_y c_y>, so THAT SIGN IS A PROPERTY")
     print("      OF THE PRIOR ALONE, independent of Lambda and of which entry was uttered.")
     worst = 0.0
-    for cls in CLASSES_F:
-        for n in N_LADDER_F:
+    for cls in CLASSES_TSC:
+        for n in N_LADDER_TSC:
             for lam in (4.0, 32.0, 256.0, 1024.0):
                 for k in by_class(cls):
                     net, chi, _ = item_network(k, n)
@@ -1175,7 +1175,7 @@ def tsc_report():
                              + net.project(net.base_log_prior - lam * (1.0 - chi)))
                     worst = max(worst, float(np.abs((total - 2.0 * net.project(net.base_log_prior))
                                              ).max()))
-    print(f"      max |sum_y c_y - 2 B^T W ell_0| over {len(N_LADDER_F)} n x 4 Lambda x "
+    print(f"      max |sum_y c_y - 2 B^T W ell_0| over {len(N_LADDER_TSC)} n x 4 Lambda x "
           f"{len(SCORED)} items: {worst:.1e}")
     print()
     print("  (b) theta_u* per condition. The SIGN VARIES ITEM BY ITEM and |theta_u*| diverges near")
@@ -1183,8 +1183,8 @@ def tsc_report():
     print("      the median and the sign counts are reported instead.")
     print(f"    {'class':<14}{'image':<10}{'neg':>5}{'pos':>5}{'median':>12}"
           f"{'max |theta_u*|':>16}{'min |<mu,sum c>|':>18}")
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         for img in ("shape", "artifact"):
             thetas, couplings_seen = [], []
             for k in by_class(cls, img):
@@ -1206,8 +1206,8 @@ def tsc_report():
     print("      and the gap to it falls as 1/|theta_u|.")
     print(f"    {'class':<14}{'image':<10}{'max |settled - Eq24|':>22}{'R2 settled':>13}"
           f"{'R2 at Eq24':>13}")
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         for img in ("shape", "artifact"):
             gap, ps, pl, obs = 0.0, [], [], []
             for k in by_class(cls, img):
@@ -1233,8 +1233,8 @@ def tsc_report():
     print("      from that control; 'tempered - q_lit' is the tempering's own share.")
     print(f"    {'class':<14}{'image':<10}{'tempered - q_lit':>18}{'model - tempered':>18}"
           f"{'data - tempered':>17}{'model - data':>14}")
-    for cls in CLASSES_F:
-        n, lam = FIT_F[cls]
+    for cls in CLASSES_TSC:
+        n, lam = FIT_TSC[cls]
         for img in ("shape", "artifact"):
             keys = by_class(cls, img)
             q = sum(mean_position(profile_of(k, n, lam, "q_lit")) for k in keys) / len(keys)
@@ -1257,12 +1257,12 @@ def tsc_report():
     print("     same Z. Nodes scaled with Z to hold the spacing, as in TS8. A class whose")
     print("     theta_L is not below Z has no row there (Eq. 8.5).")
     print("=" * 100)
-    print(f"  {'Z':>6}{'K':>5}" + "".join(f"{c:>16}" for c in CLASSES_F))
+    print(f"  {'Z':>6}{'K':>5}" + "".join(f"{c:>16}" for c in CLASSES_TSC))
     for half_width in HALF_WIDTHS:
         nodes = int(round(2 * half_width / NODE_SPACING)) + 1
         line = f"  {half_width:>6.1f}{nodes:>5}"
-        for cls in CLASSES_F:
-            n, lam = FIT_F[cls]
+        for cls in CLASSES_TSC:
+            n, lam = FIT_TSC[cls]
             if math.log(2 * n - 1) >= half_width:
                 line += f"{'theta_L >= Z':>16}"
                 continue
@@ -1288,7 +1288,7 @@ def tsc_report():
 
     antonym_report()
     flip_report()
-    prior_variation_report(FIT_F)
+    prior_variation_report(FIT_TSC)
     individual_responses_report()
     degen_priors_report()
 

@@ -1,6 +1,6 @@
-"""TS8's report: the numbers the unit quotes (docs/appa_threshold.md).
+"""TS8's report: the numbers the unit quotes (docs/ts8_threshold.md).
 
-Run: python -m pcsr run appa
+Run: python -m pcsr run ts8
 """
 
 # === TS8: the numbers it quotes, and those of TS3 Sec. 2. EVALUATION ===
@@ -14,8 +14,8 @@ import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.numbers import record
 from pcsr.priors import BASE_WORLD_PRIORS, beta_world_prior
-from pcsr.reports.tc4_evaluation import HALF_WIDTHS
-from pcsr.reports.tc4b_strong_lambda import STRONG_LAMBDA, delta_like_row
+from pcsr.reports.ts4_evaluation import HALF_WIDTHS
+from pcsr.reports.ts5_strong_lambda import STRONG_LAMBDA, delta_like_row
 
 
 def utterance_level_report(net):
@@ -170,7 +170,7 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
 # end and the grid's half-width fixes its upper one. The ladder above varies n and so
 # theta_L; this one varies Z. Both are stipulated (O1 for n, I6 for Z), and neither is
 # measured, so TS8 reports what each end does to the four criteria and takes no
-# position on them (B10). HALF_WIDTHS is defined in `tc4_evaluation.py`.
+# position on them (B10). HALF_WIDTHS is defined in `ts4_evaluation.py`.
 NODE_SPACING = 0.12          # the default grid's spacing, 2 * 6.0 / 100
 
 

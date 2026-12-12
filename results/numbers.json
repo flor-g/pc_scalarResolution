@@ -1,5 +1,5 @@
 {
- "tc4_evaluation": {
+ "ts4_evaluation": {
   "learning probe": {
    "updates": 60,
    "theta_u": -7.56716253282409,
@@ -215,7 +215,7 @@
    }
   }
  },
- "tc4b_strong_lambda": {
+ "ts5_strong_lambda": {
   "prior sweep": {
    "gaussian": {
     "lexical_strength": 512.0,
@@ -512,7 +512,7 @@
    }
   }
  },
- "appa_threshold": {
+ "ts8_threshold": {
   "least n": {
    "Lambda 512, Z 6": {
     "gaussian": {
@@ -718,7 +718,7 @@
    }
   }
  },
- "appc_utility_basis": {
+ "tsa_utility_basis": {
   "plane": {
    "mode moves": {
     "up": {
@@ -750,7 +750,7 @@
    }
   }
  },
- "appf_xiang": {
+ "tsc_xiang": {
   "F.2": {
    "absolute_max": {
     "q_lit": {

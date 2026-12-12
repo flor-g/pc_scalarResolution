@@ -32,11 +32,11 @@ quotes, into `results/`.
 
 | Supplement (`docs/`) | Report (`src/pcsr/reports/`) | Output (`results/`) | Contents |
 |---|---|---|---|
-| `tc1_scalar_inference.md`, `tc2_bogacz_construction.md`, `tc3_network.md` | — (the model: `grid.py`, `priors.py`, `network.py`, `csrc/`) | — | Scalar inference as predictive coding; Bogacz's construction; the three-level network over a continuous world scale, with its derivations, convergence and locality |
-| `tc4_evaluation.md`, `tc4b_strong_lambda.md`, `tc5_after_evaluation.md`, `tc6_lambda_alpha_sweep.md` | `tc4_evaluation.py`, `tc4b_strong_lambda.py`, `tc5_probes.py`, `tc6_lambda_alpha_sweep.py` | the same names, `.txt` | The evaluation of scalar implicature: specification checks, the five base world priors, the strong-Λ comparison, and the Λ × α sweep |
-| `appa_threshold.md` … `appd_exclusion.md` | `appa_threshold.py` … `appd_exclusion.py` | the same names, `.txt` | The threshold and the number of atoms; the learned gain and its locality; the utility basis; exclusion coding and the relation to RSA |
-| `appf_xiang.md` | `appf_xiang.py` | `appf_xiang.txt` | The comparison with Xiang et al. (2022) |
-| `appg_complexity.md` | `appg_complexity.py` | `appg_complexity.txt` | The computational complexity of the simulation |
+| `ts1_scalar_inference.md`, `ts2_bogacz_construction.md`, `ts3_network.md` | — (the model: `grid.py`, `priors.py`, `network.py`, `csrc/`) | — | Scalar inference as predictive coding; Bogacz's construction; the three-level network over a continuous world scale, with its derivations, convergence and locality |
+| `ts4_evaluation.md`, `ts5_strong_lambda.md`, `ts6_after_evaluation.md`, `ts7_lambda_alpha_sweep.md` | `ts4_evaluation.py`, `ts5_strong_lambda.py`, `ts6_probes.py`, `ts7_lambda_alpha_sweep.py` | the same names, `.txt` | The evaluation of scalar implicature: specification checks, the five base world priors, the strong-Λ comparison, and the Λ × α sweep |
+| `ts8_threshold.md` … `tsb_exclusion.md` | `ts8_threshold.py` … `tsb_exclusion.py` | the same names, `.txt` | The threshold and the number of atoms; the learned gain and its locality; the utility basis; exclusion coding and the relation to RSA |
+| `tsc_xiang.md` | `tsc_xiang.py` | `tsc_xiang.txt` | The comparison with Xiang et al. (2022) |
+| `tsd_complexity.md` | `tsd_complexity.py` | `tsd_complexity.txt` | The computational complexity of the simulation |
 
 `results/numbers.json` holds the same numbers in machine-readable form, for the figures and the
 tests.
@@ -45,7 +45,7 @@ tests.
 supplement keeps the notebook's text, section numbers and anchors in thirteen units, which the paper
 cites as TS1 to TSD, numbered in hexadecimal: the notebook's text cells 1, 2, 3, 4, 4b, 5 and 6 are
 TS1 to TS7, and its Appendices A, B, C, D, F and G are TS8, TS9 and TSA to TSD. So *TS3 §7* is §7
-of `docs/tc3_network.md` and *TSC §11* is §11 of `docs/appf_xiang.md`; earlier drafts cited them as
+of `docs/ts3_network.md` and *TSC §11* is §11 of `docs/tsc_xiang.md`; earlier drafts cited them as
 *nbtc 3 §7* and *nbax F §11*. The notebook was retired on 11 December 2026; it is kept in the git history at the tag `notebook-final`, and
 `results/baseline/` holds the outputs it printed, against which the package is tested. Appendix E,
 a descending relay, was retired earlier and is not part of the public repository.
@@ -66,8 +66,8 @@ make test       # the tests, including the comparison with the notebook's output
 ```
 
 `make results` runs `python -m pcsr run all --plots` and takes 31 to 32 seconds on an Apple M2 Max
-(measured 11 December 2026), half of it in the strong-Λ report, `tc4b`; the same reports took about
-15 minutes on the notebook's PyTorch code. One report can be run on its own, for example `python -m pcsr run appf`; `python -m pcsr run --help` lists
+(measured 11 December 2026), half of it in the strong-Λ report, `ts5`; the same reports took about
+15 minutes on the notebook's PyTorch code. One report can be run on its own, for example `python -m pcsr run tsc`; `python -m pcsr run --help` lists
 them. The package finds `data/xiang_2022/` from its own location, so it runs from any folder;
 `PCSR_DATA_ROOT` names another folder that holds `data/xiang_2022/`. One block of TSC, F.16,
 reads the elicited priors of Degen, Tessler and Goodman (2015) from the authors' GitHub repository at

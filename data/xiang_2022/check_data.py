@@ -3,7 +3,7 @@
     .venv/bin/python data/xiang_2022/check_data.py
 
 It verifies the file's sha256 and shape, then reprints the six empirical class profiles. **This script is not a source for any
-number the paper quotes** — under C6 that source is Code Cell F, `src/pcsr/reports/appf_xiang.py`. Its only job is to
+number the paper quotes** — under C6 that source is TSC's report, `src/pcsr/reports/tsc_xiang.py`. Its only job is to
 tell you whether the file beside it is the file the README describes.
 """
 import csv

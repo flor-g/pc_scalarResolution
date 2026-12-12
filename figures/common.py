@@ -2,7 +2,7 @@
 
 Every model quantity comes from the package `pcsr` (src/pcsr/): the network, the priors, the
 criteria's read-outs and TSC's readers and fits. The located full-network fits are read
-from results/numbers.json, which `python -m pcsr run appf` writes.
+from results/numbers.json, which `python -m pcsr run tsc` writes.
 
 Visual encoding (kept from the diagnostic plots, pcsr.plots, and used in every figure):
     base world prior      grey, thin
@@ -58,20 +58,20 @@ def network():
 
 
 @functools.cache
-def appf():
+def tsc():
     """TSC's module, set on `network()`; None if its two data files are absent.
 
     The module reads data/xiang_2022/xiang_items.csv when it is imported, from the repository
     root or from PCSR_DATA_ROOT (make_figures.py --data-root).
     """
     try:
-        from pcsr.reports import appf_xiang
+        from pcsr.reports import tsc_xiang
     except FileNotFoundError:
         return None
-    if not (appf_xiang.xiang_items and os.path.exists(appf_xiang.EXPT2_CSV)):
+    if not (tsc_xiang.xiang_items and os.path.exists(tsc_xiang.EXPT2_CSV)):
         return None
-    appf_xiang.evaluation_network = network()      # as `appf_xiang.run` sets it
-    return appf_xiang
+    tsc_xiang.evaluation_network = network()      # as `tsc_xiang.run` sets it
+    return tsc_xiang
 
 
 def located_fits():
@@ -80,11 +80,11 @@ def located_fits():
     Read from results/numbers.json; make_figures.py --refit recomputes them instead.
     """
     data = numbers.load()
-    if "appf_xiang" not in data:
+    if "tsc_xiang" not in data:
         raise SystemExit("results/numbers.json holds no TSC numbers: "
-                         "run `python -m pcsr run appf`, or pass --refit")
+                         "run `python -m pcsr run tsc`, or pass --refit")
     return {cls: (int(fit["model"]["n"]), fit["model"]["lam"])
-            for cls, fit in data["appf_xiang"]["F.3"].items()}
+            for cls, fit in data["tsc_xiang"]["F.3"].items()}
 
 
 def style():

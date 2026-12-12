@@ -1,6 +1,6 @@
 ## <a id="tc5" name="tc5"></a>TS6: notes after the evaluation
 
-*Code: `src/pcsr/reports/tc5_probes.py` · Output: `results/tc5_probes.txt` · Run: `python -m pcsr run tc5`*
+*Code: `src/pcsr/reports/ts6_probes.py` · Output: `results/ts6_probes.txt` · Run: `python -m pcsr run ts6`*
 
 Two matters that belong after the evaluation rather than inside the specification: why the model's
 expressiveness depends on the utility basis dimension in a way its convergence proofs do not,
@@ -362,4 +362,4 @@ parameter and by no other route.
 
 <a id="code3" name="code3"></a>
 
-**Code.** [`src/pcsr/reports/tc5_probes.py`](../src/pcsr/reports/tc5_probes.py) prints what this unit quotes, to [`results/tc5_probes.txt`](../results/tc5_probes.txt).
+**Code.** [`src/pcsr/reports/ts6_probes.py`](../src/pcsr/reports/ts6_probes.py) prints what this unit quotes, to [`results/ts6_probes.txt`](../results/ts6_probes.txt).

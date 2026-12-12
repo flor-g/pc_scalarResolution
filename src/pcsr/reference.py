@@ -8,7 +8,7 @@ the same and the run is slower.
 
 `nearest_unimodal` is the notebook's function, moved here unchanged in phase 4.
 
-The loop is the one `LexicalPredictiveCodingNetwork.infer` ran in phase 2 (docs/tc3_network.md
+The loop is the one `LexicalPredictiveCodingNetwork.infer` ran in phase 2 (docs/ts3_network.md
 Sec. 7), with three changes, none of which changes a model quantity:
 
 - two sums have a stated order instead of the one a BLAS chooses. B phi_u is summed over the

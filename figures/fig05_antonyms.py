@@ -97,7 +97,7 @@ def mean_tvd(cuts, pairs, exclude):
 
 
 def make(args=None):
-    F = C.appf()
+    F = C.tsc()
     if F is None:
         print("  fig05 skipped: TSC's data not found")
         return []

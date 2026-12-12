@@ -9,7 +9,7 @@ Usage, from any folder (`make figures` runs the first line):
     python figures/make_figures.py --verbose        # print the values the figures show
 
 Output: figures/out/figNN_*.pdf and .png. The located fits of Figs. 4 and 10 are read from
-results/numbers.json (`python -m pcsr run appf` writes them) unless --refit is given.
+results/numbers.json (`python -m pcsr run tsc` writes them) unless --refit is given.
 """
 
 import argparse
@@ -43,9 +43,9 @@ FIGURES = {
 def refit(F):
     """Each class's located full-network fit, as TSC's F.2-F.3 compute it."""
     fits = {}
-    for cls in F.CLASSES_F:
+    for cls in F.CLASSES_TSC:
         best = max((F.class_r_squared(cls, n, lam, "model")[0], n, lam)
-                   for n in F.N_LADDER_F for lam in F.LAMBDA_LADDER_F)
+                   for n in F.N_LADDER_TSC for lam in F.LAMBDA_LADDER_TSC)
         f = F.locate_fit(cls, "model", best[1], best[2])
         fits[cls] = (f["n"], f["lam"])
     return fits
@@ -63,7 +63,7 @@ def main(argv=None):
 
     if args.data_root:
         os.environ["PCSR_DATA_ROOT"] = os.path.abspath(args.data_root)
-    F = C.appf()
+    F = C.tsc()
     print("pcsr from", os.path.dirname(pcsr.__file__))
     print("TSC's data:", "found" if F else "missing")
     args.fits = None

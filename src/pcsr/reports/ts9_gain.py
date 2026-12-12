@@ -1,6 +1,6 @@
-"""TS9's report: the numbers the unit quotes (docs/appb_gain.md).
+"""TS9's report: the numbers the unit quotes (docs/ts9_gain.md).
 
-Run: python -m pcsr run appb
+Run: python -m pcsr run ts9
 """
 
 # === TS9: the numbers it quotes. EVALUATION ===

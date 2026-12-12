@@ -1,6 +1,6 @@
 # Xiang, Kennedy, Xu & Leffel (2022) — derived item aggregate and Experiment 2's individual responses
 
-The two data files in this repository. They exist so that Code Cell F (Appendix F's report, `src/pcsr/reports/appf_xiang.py`)
+The two data files in this repository. They exist so that TSC's report (`src/pcsr/reports/tsc_xiang.py`)
 can print the model's fit **against** these data, and the data's own statistics, which C6 requires
 it to print rather than quote: an R² is a statistic of the model against the data, so the data have
 to be present.

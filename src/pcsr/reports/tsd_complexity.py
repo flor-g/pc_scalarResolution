@@ -1,6 +1,6 @@
-"""TSD's report: the numbers the unit quotes (docs/appg_complexity.md).
+"""TSD's report: the numbers the unit quotes (docs/tsd_complexity.md).
 
-Run: python -m pcsr run appg
+Run: python -m pcsr run tsd
 """
 
 # === TSD: the numbers it quotes. EVALUATION ===

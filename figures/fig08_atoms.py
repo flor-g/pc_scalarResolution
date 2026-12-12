@@ -19,7 +19,7 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 from pcsr.grid import UTTERANCES
-from pcsr.reports.tc4b_strong_lambda import strong_lambda_priors
+from pcsr.reports.ts5_strong_lambda import strong_lambda_priors
 
 import common as C
 

@@ -7,11 +7,11 @@ kept. Three reports return the figures they draw (`pcsr.plots`, the eight diagno
 plots): with --plots they are saved to figures/diagnostics/<name>_plot<k>.png, and without it they
 are closed unsaved.
 
-Two reports read an object another report computes: tc4b reads tc4's `prior_rows`, and
-appc reads tc6's `sweep_grids`. When the producing report is not part of the run, the
+Two reports read an object another report computes: ts5 reads ts4's `prior_rows`, and
+tsa reads ts7's `sweep_grids`. When the producing report is not part of the run, the
 object is computed by the same call, with its printing discarded.
 
-REPORT is one of: tc4 tc4b tc5 tc6 appa appb appc appd appf appg.
+REPORT is one of: ts4 ts5 ts6 ts7 ts8 ts9 tsa tsb tsc tsd.
 """
 
 import argparse
@@ -29,30 +29,30 @@ RESULTS = ROOT / "results"
 DIAGNOSTICS = ROOT / "figures" / "diagnostics"
 
 REPORTS = [
-    ("tc4", "tc4_evaluation"),
-    ("tc4b", "tc4b_strong_lambda"),
-    ("tc5", "tc5_probes"),
-    ("tc6", "tc6_lambda_alpha_sweep"),
-    ("appa", "appa_threshold"),
-    ("appb", "appb_gain"),
-    ("appc", "appc_utility_basis"),
-    ("appd", "appd_exclusion"),
-    ("appf", "appf_xiang"),
-    ("appg", "appg_complexity"),
+    ("ts4", "ts4_evaluation"),
+    ("ts5", "ts5_strong_lambda"),
+    ("ts6", "ts6_probes"),
+    ("ts7", "ts7_lambda_alpha_sweep"),
+    ("ts8", "ts8_threshold"),
+    ("ts9", "ts9_gain"),
+    ("tsa", "tsa_utility_basis"),
+    ("tsb", "tsb_exclusion"),
+    ("tsc", "tsc_xiang"),
+    ("tsd", "tsd_complexity"),
 ]
 # report -> {object it reads: run's keyword}
-CONSUMES = {"tc4b_strong_lambda": {"prior_rows": "base_prior_rows"},
-            "appc_utility_basis": {"sweep_grids": "lambda_alpha_grids"}}
+CONSUMES = {"ts5_strong_lambda": {"prior_rows": "base_prior_rows"},
+            "tsa_utility_basis": {"sweep_grids": "lambda_alpha_grids"}}
 
 
 def produce(name, network):
     """Compute an object a report reads, as its producing report computes it, without printing."""
     with contextlib.redirect_stdout(io.StringIO()):
         if name == "prior_rows":
-            from pcsr.reports.tc4_evaluation import base_prior_sweep
+            from pcsr.reports.ts4_evaluation import base_prior_sweep
             return base_prior_sweep(network)
         if name == "sweep_grids":
-            from pcsr.reports.tc6_lambda_alpha_sweep import lambda_alpha_sweep
+            from pcsr.reports.ts7_lambda_alpha_sweep import lambda_alpha_sweep
             return lambda_alpha_sweep(network)
     raise KeyError(name)
 

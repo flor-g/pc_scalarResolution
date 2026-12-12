@@ -1492,9 +1492,9 @@ in \texttt{priors.py} and the Euler integration in the C core,
 
 \section{TS4: evaluation}\label{tc4}
 
-\emph{Code: \path{src/pcsr/reports/tc4_evaluation.py} · Output:
-\path{results/tc4_evaluation.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ tc4}}
+\emph{Code: \path{src/pcsr/reports/ts4_evaluation.py} · Output:
+\path{results/ts4_evaluation.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ ts4}}
 
 The evaluation has four parts.
 
@@ -2434,23 +2434,23 @@ fast-subsystem conditioning are coupled, and §8 does not say so.
 
 \protect\phantomsection\label{code2}{}
 
-\textbf{Code.} \path{src/pcsr/reports/tc4_evaluation.py} prints what
-this unit quotes, to \path{results/tc4_evaluation.txt}. With
+\textbf{Code.} \path{src/pcsr/reports/ts4_evaluation.py} prints what
+this unit quotes, to \path{results/ts4_evaluation.txt}. With
 \texttt{-\/-plots} (\texttt{make\ results}), it also draws the two
 figures below, to \path{figures/diagnostics/}.
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc4_evaluation_plot1.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts4_evaluation_plot1.png}\end{center}
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc4_evaluation_plot2.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts4_evaluation_plot2.png}\end{center}
 
 \clearpage
 
 \section{\texorpdfstring{TS5: Part D at a strong
 \(\Lambda\)}{TS5: Part D at a strong \textbackslash Lambda}}\label{tc4b}
 
-\emph{Code: \path{src/pcsr/reports/tc4b_strong_lambda.py} · Output:
-\path{results/tc4b_strong_lambda.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ tc4b}}
+\emph{Code: \path{src/pcsr/reports/ts5_strong_lambda.py} · Output:
+\path{results/ts5_strong_lambda.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ ts5}}
 
 The report repeats the evaluations of Part D with \(\Lambda=512\) for
 every base world prior and every utterance, each configuration at its
@@ -2625,24 +2625,24 @@ Part D notes recurs at this \(\Lambda\).
 
 \protect\phantomsection\label{code2b}{}
 
-\textbf{Code.} \path{src/pcsr/reports/tc4b_strong_lambda.py} prints what
-this unit quotes, to \path{results/tc4b_strong_lambda.txt}. With
+\textbf{Code.} \path{src/pcsr/reports/ts5_strong_lambda.py} prints what
+this unit quotes, to \path{results/ts5_strong_lambda.txt}. With
 \texttt{-\/-plots} (\texttt{make\ results}), it also draws the three
 figures below, to \path{figures/diagnostics/}.
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc4b_strong_lambda_plot1.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts5_strong_lambda_plot1.png}\end{center}
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc4b_strong_lambda_plot2.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts5_strong_lambda_plot2.png}\end{center}
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc4b_strong_lambda_plot3.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts5_strong_lambda_plot3.png}\end{center}
 
 \clearpage
 
 \section{TS6: notes after the evaluation}\label{tc5}
 
-\emph{Code: \path{src/pcsr/reports/tc5_probes.py} · Output:
-\path{results/tc5_probes.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ tc5}}
+\emph{Code: \path{src/pcsr/reports/ts6_probes.py} · Output:
+\path{results/ts6_probes.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ ts6}}
 
 Two matters that belong after the evaluation rather than inside the
 specification: why the model's expressiveness depends on the utility
@@ -3253,17 +3253,17 @@ through the slow parameter and by no other route.
 
 \protect\phantomsection\label{code3}{}
 
-\textbf{Code.} \path{src/pcsr/reports/tc5_probes.py} prints what this
-unit quotes, to \path{results/tc5_probes.txt}.
+\textbf{Code.} \path{src/pcsr/reports/ts6_probes.py} prints what this
+unit quotes, to \path{results/ts6_probes.txt}.
 
 \clearpage
 
 \section{\texorpdfstring{TS7: the \(\Lambda\times\alpha\)
 sweep}{TS7: the \textbackslash Lambda\textbackslash times\textbackslash alpha sweep}}\label{tc6}
 
-\emph{Code: \path{src/pcsr/reports/tc6_lambda_alpha_sweep.py} · Output:
-\path{results/tc6_lambda_alpha_sweep.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ tc6}}
+\emph{Code: \path{src/pcsr/reports/ts7_lambda_alpha_sweep.py} · Output:
+\path{results/ts7_lambda_alpha_sweep.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ ts7}}
 
 TS6 Part B showed that \(\mu_u\) and \(\ell_0\) move no \(\varphi_S\)
 contrast \textbf{at fixed \(\theta_u\)}. Neither does so by sitting in
@@ -3698,25 +3698,25 @@ sits at \(s=0.5000\), \(0.6726\), \(0.8085\) and \(0.8849\).
 
 \protect\phantomsection\label{code4}{}
 
-\textbf{Code.} \path{src/pcsr/reports/tc6_lambda_alpha_sweep.py} prints
-what this unit quotes, to \path{results/tc6_lambda_alpha_sweep.txt}.
+\textbf{Code.} \path{src/pcsr/reports/ts7_lambda_alpha_sweep.py} prints
+what this unit quotes, to \path{results/ts7_lambda_alpha_sweep.txt}.
 With \texttt{-\/-plots} (\texttt{make\ results}), it also draws the
 three figures below, to \path{figures/diagnostics/}.
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc6_lambda_alpha_sweep_plot1.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts7_lambda_alpha_sweep_plot1.png}\end{center}
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc6_lambda_alpha_sweep_plot2.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts7_lambda_alpha_sweep_plot2.png}\end{center}
 
-\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/tc6_lambda_alpha_sweep_plot3.png}\end{center}
+\begin{center}\includegraphics[width=\linewidth]{../../figures/diagnostics/ts7_lambda_alpha_sweep_plot3.png}\end{center}
 
 \clearpage
 
 \section{\texorpdfstring{TS8: the utterance level and the threshold
 \(\theta_L\)}{TS8: the utterance level and the threshold \textbackslash theta\_L}}\label{appa}
 
-\emph{Code: \path{src/pcsr/reports/appa_threshold.py} · Output:
-\path{results/appa_threshold.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ appa}}
+\emph{Code: \path{src/pcsr/reports/ts8_threshold.py} · Output:
+\path{results/ts8_threshold.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ ts8}}
 
 \textbf{Realizing \(E_y\) on the grid: the threshold \(\theta_L\).} The
 scale on which Eq. (5) defines the entries is the closed interval
@@ -4121,8 +4121,8 @@ The report prints it, and this appendix draws nothing further from it.
 
 \protect\phantomsection\label{codea}{}
 
-\textbf{Code.} \path{src/pcsr/reports/appa_threshold.py} prints what
-this unit quotes, to \path{results/appa_threshold.txt}.
+\textbf{Code.} \path{src/pcsr/reports/ts8_threshold.py} prints what this
+unit quotes, to \path{results/ts8_threshold.txt}.
 
 \clearpage
 
@@ -4130,9 +4130,8 @@ this unit quotes, to \path{results/appa_threshold.txt}.
 locality, and alternative
 spaces}{TS9: the stationary point of \textbackslash theta\_u, its locality, and alternative spaces}}\label{appb}
 
-\emph{Code: \path{src/pcsr/reports/appb_gain.py} · Output:
-\path{results/appb_gain.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ appb}}
+\emph{Code: \path{src/pcsr/reports/ts9_gain.py} · Output:
+\path{results/ts9_gain.txt} · Run: \texttt{python\ -m\ pcsr\ run\ ts9}}
 
 \textbf{The premise §8.5 rests on is \(\mu_u\neq0\).} The terminating
 contribution to \(g_S\) is \(\theta_u B\mu_u\). At \(\mu_u=0\), the
@@ -4685,17 +4684,17 @@ one.
 
 \protect\phantomsection\label{codeb}{}
 
-\textbf{Code.} \path{src/pcsr/reports/appb_gain.py} prints what this
-unit quotes, to \path{results/appb_gain.txt}.
+\textbf{Code.} \path{src/pcsr/reports/ts9_gain.py} prints what this unit
+quotes, to \path{results/ts9_gain.txt}.
 
 \clearpage
 
 \section{TSA: how many utility directions an inventory
 needs}\label{appc}
 
-\emph{Code: \path{src/pcsr/reports/appc_utility_basis.py} · Output:
-\path{results/appc_utility_basis.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ appc}}
+\emph{Code: \path{src/pcsr/reports/tsa_utility_basis.py} · Output:
+\path{results/tsa_utility_basis.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ tsa}}
 
 TS6 Part A shows that \(m=1\) is degenerate and takes \(m=2\) as the
 bare minimum. That leaves open what fixes the number in general: whether
@@ -5128,8 +5127,8 @@ two-utterance cases of §5 where one dimension separates. Nor does Eq.
 
 \protect\phantomsection\label{codec}{}
 
-\textbf{Code.} \path{src/pcsr/reports/appc_utility_basis.py} prints what
-this unit quotes, to \path{results/appc_utility_basis.txt}.
+\textbf{Code.} \path{src/pcsr/reports/tsa_utility_basis.py} prints what
+this unit quotes, to \path{results/tsa_utility_basis.txt}.
 
 \clearpage
 
@@ -5137,9 +5136,9 @@ this unit quotes, to \path{results/appc_utility_basis.txt}.
 \(\ell_0\)
 enters}{TSB: why emission is exclusion, and where \textbackslash ell\_0 enters}}\label{appd}
 
-\emph{Code: \path{src/pcsr/reports/appd_exclusion.py} · Output:
-\path{results/appd_exclusion.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ appd}}
+\emph{Code: \path{src/pcsr/reports/tsb_exclusion.py} · Output:
+\path{results/tsb_exclusion.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ tsb}}
 
 Eq. (5) fixes each entry by the states it \textbf{rules out}. Fixing it
 by the states it admits is the more immediate choice, and this appendix
@@ -5618,17 +5617,16 @@ kernel of the updated context set and changes the weights on it, Eq.
 
 \protect\phantomsection\label{coded}{}
 
-\textbf{Code.} \path{src/pcsr/reports/appd_exclusion.py} prints what
-this unit quotes, to \path{results/appd_exclusion.txt}.
+\textbf{Code.} \path{src/pcsr/reports/tsb_exclusion.py} prints what this
+unit quotes, to \path{results/tsb_exclusion.txt}.
 
 \clearpage
 
 \section{TSC: the scale-class comparison with Xiang et
 al.~(2022)}\label{appf}
 
-\emph{Code: \path{src/pcsr/reports/appf_xiang.py} · Output:
-\path{results/appf_xiang.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ appf}}
+\emph{Code: \path{src/pcsr/reports/tsc_xiang.py} · Output:
+\path{results/tsc_xiang.txt} · Run: \texttt{python\ -m\ pcsr\ run\ tsc}}
 
 TS8 fixes \(\theta_L\) by the predicate's own resolution,
 \(\theta_L=\log(2n-1)\) (Eq. 8.5), and leaves open what fixes \(n\) for
@@ -6223,17 +6221,17 @@ This is reported. This appendix offers no account of it.
 
 \protect\phantomsection\label{codef}{}
 
-\textbf{Code.} \path{src/pcsr/reports/appf_xiang.py} prints what this
-unit quotes, to \path{results/appf_xiang.txt}.
+\textbf{Code.} \path{src/pcsr/reports/tsc_xiang.py} prints what this
+unit quotes, to \path{results/tsc_xiang.txt}.
 
 \clearpage
 
 \section{TSD: the computational complexity of the
 simulation}\label{appg}
 
-\emph{Code: \path{src/pcsr/reports/appg_complexity.py} · Output:
-\path{results/appg_complexity.txt} · Run:
-\texttt{python\ -m\ pcsr\ run\ appg}}
+\emph{Code: \path{src/pcsr/reports/tsd_complexity.py} · Output:
+\path{results/tsd_complexity.txt} · Run:
+\texttt{python\ -m\ pcsr\ run\ tsd}}
 
 This appendix counts what it costs to run \textbf{this simulation}: the
 arithmetic the implementation (\path{src/pcsr/network.py} and its C
@@ -6507,8 +6505,8 @@ comparison has to survive a change of either (TS4).
 
 \protect\phantomsection\label{codeg}{}
 
-\textbf{Code.} \path{src/pcsr/reports/appg_complexity.py} prints what
-this unit quotes, to \path{results/appg_complexity.txt}.
+\textbf{Code.} \path{src/pcsr/reports/tsd_complexity.py} prints what
+this unit quotes, to \path{results/tsd_complexity.txt}.
 
 \clearpage
 

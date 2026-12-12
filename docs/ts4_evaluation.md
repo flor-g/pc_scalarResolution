@@ -1,6 +1,6 @@
 ## <a id="tc4" name="tc4"></a>TS4: evaluation
 
-*Code: `src/pcsr/reports/tc4_evaluation.py` · Output: `results/tc4_evaluation.txt` · Run: `python -m pcsr run tc4`*
+*Code: `src/pcsr/reports/ts4_evaluation.py` · Output: `results/ts4_evaluation.txt` · Run: `python -m pcsr run ts4`*
 
 The evaluation has four parts.
 
@@ -610,8 +610,8 @@ and §8 does not say so.
 
 <a id="code2" name="code2"></a>
 
-**Code.** [`src/pcsr/reports/tc4_evaluation.py`](../src/pcsr/reports/tc4_evaluation.py) prints what this unit quotes, to [`results/tc4_evaluation.txt`](../results/tc4_evaluation.txt). With `--plots` (`make results`), it also draws the two figures below, to `figures/diagnostics/`.
+**Code.** [`src/pcsr/reports/ts4_evaluation.py`](../src/pcsr/reports/ts4_evaluation.py) prints what this unit quotes, to [`results/ts4_evaluation.txt`](../results/ts4_evaluation.txt). With `--plots` (`make results`), it also draws the two figures below, to `figures/diagnostics/`.
 
-<img src="../figures/diagnostics/tc4_evaluation_plot1.png" alt="tc4_evaluation, figure 1" width="100%">
+<img src="../figures/diagnostics/ts4_evaluation_plot1.png" alt="ts4_evaluation, figure 1" width="100%">
 
-<img src="../figures/diagnostics/tc4_evaluation_plot2.png" alt="tc4_evaluation, figure 2" width="100%">
+<img src="../figures/diagnostics/ts4_evaluation_plot2.png" alt="ts4_evaluation, figure 2" width="100%">

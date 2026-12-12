@@ -16,9 +16,9 @@ import sys
 import numpy as np
 
 from pcsr.network import LexicalPredictiveCodingNetwork
-from pcsr.reports.appd_exclusion import (TruthSetNetwork, UtilityPlacementNetwork,
+from pcsr.reports.tsb_exclusion import (TruthSetNetwork, UtilityPlacementNetwork,
                                          settle_by_newton, utility_placement_fixed_point)
-from pcsr.reports.appg_complexity import state_hessian
+from pcsr.reports.tsd_complexity import state_hessian
 
 CLASSES = (LexicalPredictiveCodingNetwork, TruthSetNetwork, UtilityPlacementNetwork)
 SIGMAS = ((1.0, 1.0, 1.0), (2.0, 3.0, 1.5))

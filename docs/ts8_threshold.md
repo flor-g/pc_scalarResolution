@@ -1,6 +1,6 @@
 ## <a id="appa" name="appa"></a>TS8: the utterance level and the threshold $\theta_L$
 
-*Code: `src/pcsr/reports/appa_threshold.py` · Output: `results/appa_threshold.txt` · Run: `python -m pcsr run appa`*
+*Code: `src/pcsr/reports/ts8_threshold.py` · Output: `results/ts8_threshold.txt` · Run: `python -m pcsr run ts8`*
 
 **Realizing $E_y$ on the grid: the threshold $\theta_L$.** The scale on which Eq. (5) defines the
 entries is the closed interval $[0,1]$. The network carries the state in logit coordinates (Eq. 1),
@@ -267,4 +267,4 @@ it.
 
 <a id="codea" name="codea"></a>
 
-**Code.** [`src/pcsr/reports/appa_threshold.py`](../src/pcsr/reports/appa_threshold.py) prints what this unit quotes, to [`results/appa_threshold.txt`](../results/appa_threshold.txt).
+**Code.** [`src/pcsr/reports/ts8_threshold.py`](../src/pcsr/reports/ts8_threshold.py) prints what this unit quotes, to [`results/ts8_threshold.txt`](../results/ts8_threshold.txt).

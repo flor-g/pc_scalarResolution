@@ -1,6 +1,6 @@
-"""TSA's report: the numbers the unit quotes (docs/appc_utility_basis.md).
+"""TSA's report: the numbers the unit quotes (docs/tsa_utility_basis.md).
 
-Run: python -m pcsr run appc
+Run: python -m pcsr run tsa
 """
 
 # === TSA: the numbers it quotes. EVALUATION ===
@@ -15,7 +15,7 @@ import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
 from pcsr.numbers import record
 from pcsr.priors import beta_world_prior
-from pcsr.reports.tc4_evaluation import part_d_priors
+from pcsr.reports.ts4_evaluation import part_d_priors
 
 
 def interval_indicators(net, cuts):

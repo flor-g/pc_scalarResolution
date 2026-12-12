@@ -33,7 +33,7 @@ def observed_profile(F, keys):
 
 
 def make(args=None):
-    F = C.appf()
+    F = C.tsc()
     if F is None:
         print("  fig04 skipped: TSC's data not found")
         return []
@@ -41,7 +41,7 @@ def make(args=None):
     fits = getattr(args, "fits", None) or C.located_fits()
     x = np.arange(1, 6)
     fig, axes = plt.subplots(2, 2, figsize=(C.DOUBLE * 0.82, 4.0), sharex=True, sharey="row")
-    for row, cls in enumerate(F.CLASSES_F):
+    for row, cls in enumerate(F.CLASSES_TSC):
         n, lam = fits[cls]
         for col, img in enumerate(("shape", "artifact")):
             ax = axes[row, col]

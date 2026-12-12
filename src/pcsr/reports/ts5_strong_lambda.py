@@ -1,6 +1,6 @@
-"""TS5's report: Part D at a strong Lambda (docs/tc4b_strong_lambda.md).
+"""TS5's report: Part D at a strong Lambda (docs/ts5_strong_lambda.md).
 
-Run: python -m pcsr run tc4b
+Run: python -m pcsr run ts5
 """
 
 # === TS5: EVALUATION, Part D's base world priors at a strong Lambda ===
@@ -15,7 +15,7 @@ import numpy as np
 from pcsr.grid import UTTERANCES, logistic
 from pcsr import plots
 from pcsr.priors import beta_world_prior
-from pcsr.reports.tc4_evaluation import (
+from pcsr.reports.ts4_evaluation import (
     base_prior_sweep,
     delta_readout_report,
     part_d_priors,

@@ -1,6 +1,6 @@
 ## <a id="appb" name="appb"></a>TS9: the stationary point of $\theta_u$, its locality, and alternative spaces
 
-*Code: `src/pcsr/reports/appb_gain.py` · Output: `results/appb_gain.txt` · Run: `python -m pcsr run appb`*
+*Code: `src/pcsr/reports/ts9_gain.py` · Output: `results/ts9_gain.txt` · Run: `python -m pcsr run ts9`*
 
 **The premise §8.5 rests on is $\mu_u\neq0$.** The terminating
 contribution to $g_S$ is $\theta_u B\mu_u$. At $\mu_u=0$, the contribution vanishes for every $\theta_u$. Thus, varying
@@ -389,4 +389,4 @@ inside a single inference pass, and Eq. (20) is not one.
 
 <a id="codeb" name="codeb"></a>
 
-**Code.** [`src/pcsr/reports/appb_gain.py`](../src/pcsr/reports/appb_gain.py) prints what this unit quotes, to [`results/appb_gain.txt`](../results/appb_gain.txt).
+**Code.** [`src/pcsr/reports/ts9_gain.py`](../src/pcsr/reports/ts9_gain.py) prints what this unit quotes, to [`results/ts9_gain.txt`](../results/ts9_gain.txt).

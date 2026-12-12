@@ -77,15 +77,15 @@ def test_zero_and_empty():
 def test_bootstrap_p_values(monkeypatch):
     """`unimodality_test` (block F.15) with either version: the same distance and p, seed 500,
     on count vectors of the sizes and shapes F.15 tests."""
-    from pcsr.reports import appf_xiang
+    from pcsr.reports import tsc_xiang
 
     counts_list = [[0, 1, 2, 9, 14, 2], [3, 0, 0, 1, 20, 4], [5, 5, 5, 5, 5, 5],
                    [12, 0, 1, 0, 0, 11], [0, 0, 0, 0, 28, 0]]
     results = {}
     for name, fit in (("c", core.nearest_unimodal_c), ("reference", reference.nearest_unimodal)):
-        monkeypatch.setattr(appf_xiang, "nearest_unimodal", fit)
+        monkeypatch.setattr(tsc_xiang, "nearest_unimodal", fit)
         rng = random.Random(500)
-        results[name] = [appf_xiang.unimodality_test(c, rng, draws=300) for c in counts_list]
+        results[name] = [tsc_xiang.unimodality_test(c, rng, draws=300) for c in counts_list]
     assert results["c"] == results["reference"]
 
 

@@ -122,9 +122,9 @@ DOCS = {
 }
 
 # The technical supplement: docs/, one file per text cell of the former notebook, in its order.
-SUPPLEMENT = ["tc1_scalar_inference", "tc2_bogacz_construction", "tc3_network", "tc4_evaluation",
-              "tc4b_strong_lambda", "tc5_after_evaluation", "tc6_lambda_alpha_sweep", "appa_threshold",
-              "appb_gain", "appc_utility_basis", "appd_exclusion", "appf_xiang", "appg_complexity",
+SUPPLEMENT = ["ts1_scalar_inference", "ts2_bogacz_construction", "ts3_network", "ts4_evaluation",
+              "ts5_strong_lambda", "ts6_after_evaluation", "ts7_lambda_alpha_sweep", "ts8_threshold",
+              "ts9_gain", "tsa_utility_basis", "tsb_exclusion", "tsc_xiang", "tsd_complexity",
               "references"]
 DOCS["supplement"] = dict(sources=[f"../../docs/{name}.md" for name in SUPPLEMENT], out="technical_supplement",
                           subtitle="Technical supplement", title="A Predictive Coding Model of Scalar Resolution",
@@ -162,7 +162,7 @@ def prepare_supplement(paths):
             out.append(line)
         parts.append("\n".join(out).strip("\n"))
     md = "\n\n```{=latex}\n\\clearpage\n```\n\n".join(parts)
-    # links between the files ("tc3_network.md#tc3-7") point into the one document; a bare file link to
+    # links between the files ("ts3_network.md#tc3-7") point into the one document; a bare file link to
     # its first anchor (each file opens with its own)
     first = {}
     for name, part in zip(SUPPLEMENT, parts):

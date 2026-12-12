@@ -1,6 +1,6 @@
 ## <a id="appc" name="appc"></a>TSA: how many utility directions an inventory needs
 
-*Code: `src/pcsr/reports/appc_utility_basis.py` · Output: `results/appc_utility_basis.txt` · Run: `python -m pcsr run appc`*
+*Code: `src/pcsr/reports/tsa_utility_basis.py` · Output: `results/tsa_utility_basis.txt` · Run: `python -m pcsr run tsa`*
 
 TS6 Part A shows that $m=1$ is
 degenerate and takes $m=2$ as the bare minimum. That leaves open what fixes the number in general:
@@ -264,4 +264,4 @@ Eq. (A.2) say anything about a scale with more than one dimension, which §9.3 t
 
 <a id="codec" name="codec"></a>
 
-**Code.** [`src/pcsr/reports/appc_utility_basis.py`](../src/pcsr/reports/appc_utility_basis.py) prints what this unit quotes, to [`results/appc_utility_basis.txt`](../results/appc_utility_basis.txt).
+**Code.** [`src/pcsr/reports/tsa_utility_basis.py`](../src/pcsr/reports/tsa_utility_basis.py) prints what this unit quotes, to [`results/tsa_utility_basis.txt`](../results/tsa_utility_basis.txt).

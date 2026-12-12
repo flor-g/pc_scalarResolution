@@ -1,9 +1,9 @@
-"""The three-level network and its stopping tolerance: TS3, Sec. 4 (docs/tc3_network.md)."""
+"""The three-level network and its stopping tolerance: TS3, Sec. 4 (docs/ts3_network.md)."""
 
 # === TS3: three-level predictive-coding network over a continuous
 #     world state. ARCHITECTURE ===
 #
-# Implements the specification in docs/tc3_network.md (TS3). Equation numbers below are
+# Implements the specification in docs/ts3_network.md (TS3). Equation numbers below are
 # the supplement's throughout.
 #
 # SIGN CONVENTION: F is Bogacz's negative free energy and is MAXIMIZED; every state

@@ -1,4 +1,4 @@
-"""The grid over zeta and the lexicon: TS3, Secs. 1-2 (docs/tc3_network.md)."""
+"""The grid over zeta and the lexicon: TS3, Secs. 1-2 (docs/ts3_network.md)."""
 
 import functools
 import math

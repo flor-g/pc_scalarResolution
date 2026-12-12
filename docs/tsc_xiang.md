@@ -1,6 +1,6 @@
 ## <a id="appf" name="appf"></a>TSC: the scale-class comparison with Xiang et al. (2022)
 
-*Code: `src/pcsr/reports/appf_xiang.py` · Output: `results/appf_xiang.txt` · Run: `python -m pcsr run appf`*
+*Code: `src/pcsr/reports/tsc_xiang.py` · Output: `results/tsc_xiang.txt` · Run: `python -m pcsr run tsc`*
 
 TS8 fixes $\theta_L$ by the predicate's own resolution, $\theta_L=\log(2n-1)$ (Eq. 8.5), and
 leaves open what fixes $n$ for a predicate with no atoms to count. This appendix runs the model over
@@ -439,4 +439,4 @@ This is reported. This appendix offers no account of it.
 
 <a id="codef" name="codef"></a>
 
-**Code.** [`src/pcsr/reports/appf_xiang.py`](../src/pcsr/reports/appf_xiang.py) prints what this unit quotes, to [`results/appf_xiang.txt`](../results/appf_xiang.txt).
+**Code.** [`src/pcsr/reports/tsc_xiang.py`](../src/pcsr/reports/tsc_xiang.py) prints what this unit quotes, to [`results/tsc_xiang.txt`](../results/tsc_xiang.txt).

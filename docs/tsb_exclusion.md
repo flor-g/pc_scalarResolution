@@ -1,6 +1,6 @@
 ## <a id="appd" name="appd"></a>TSB: why emission is exclusion, and where $\ell_0$ enters
 
-*Code: `src/pcsr/reports/appd_exclusion.py` · Output: `results/appd_exclusion.txt` · Run: `python -m pcsr run appd`*
+*Code: `src/pcsr/reports/tsb_exclusion.py` · Output: `results/tsb_exclusion.txt` · Run: `python -m pcsr run tsb`*
 
 Eq. (5) fixes each entry by the states it **rules out**. Fixing it by the states it admits is the
 more immediate choice, and this appendix says why the model does not take it. The reason cannot be
@@ -266,4 +266,4 @@ Updating $C$ with the exhaustified meaning gives $(C\cap[\![\textit{some}]\!])\s
 
 <a id="coded" name="coded"></a>
 
-**Code.** [`src/pcsr/reports/appd_exclusion.py`](../src/pcsr/reports/appd_exclusion.py) prints what this unit quotes, to [`results/appd_exclusion.txt`](../results/appd_exclusion.txt).
+**Code.** [`src/pcsr/reports/tsb_exclusion.py`](../src/pcsr/reports/tsb_exclusion.py) prints what this unit quotes, to [`results/tsb_exclusion.txt`](../results/tsb_exclusion.txt).

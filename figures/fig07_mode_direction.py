@@ -11,7 +11,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
-from pcsr.reports.tc4_evaluation import part_d_priors
+from pcsr.reports.ts4_evaluation import part_d_priors
 
 import common as C
 

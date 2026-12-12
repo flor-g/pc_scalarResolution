@@ -23,11 +23,14 @@ DOCS = ROOT / "docs"
 PAPER = [ROOT / "thesis" / "draft2.md", ROOT / "thesis" / "short_version.md"]
 
 # unit as cited -> the docs/ file that holds it
-UNITS = {"1": "tc1_scalar_inference", "2": "tc2_bogacz_construction", "3": "tc3_network",
-         "4": "tc4_evaluation", "5": "tc4b_strong_lambda", "6": "tc5_after_evaluation",
-         "7": "tc6_lambda_alpha_sweep", "8": "appa_threshold", "9": "appb_gain", "A": "appc_utility_basis",
-         "B": "appd_exclusion", "C": "appf_xiang", "D": "appg_complexity"}
+UNITS = {"1": "ts1_scalar_inference", "2": "ts2_bogacz_construction", "3": "ts3_network",
+         "4": "ts4_evaluation", "5": "ts5_strong_lambda", "6": "ts6_after_evaluation",
+         "7": "ts7_lambda_alpha_sweep", "8": "ts8_threshold", "9": "ts9_gain", "A": "tsa_utility_basis",
+         "B": "tsb_exclusion", "C": "tsc_xiang", "D": "tsd_complexity"}
 UNIT = "[1-9A-F]"         # a hexadecimal digit; E and F are refused as units that do not exist
+# a unit's file -> the prefix of its anchors, the notebook's
+PREFIX = {"ts1": "tc1", "ts2": "tc2", "ts3": "tc3", "ts4": "tc4", "ts5": "tc4b", "ts6": "tc5", "ts7": "tc6",
+          "ts8": "appa", "ts9": "appb", "tsa": "appc", "tsb": "appd", "tsc": "appf", "tsd": "appg"}
 # a named subsection, as cited in italics, -> its anchor
 NAMED = {"Reporting statistics": "tc4-reporting-statistics",
          "Integration cost and conditioning": "tc4-integration-cost",
@@ -66,8 +69,9 @@ def expand(numbers):
 
 
 def prefix_of(name):
-    """The anchor prefix of a unit's file: tc4b_strong_lambda -> tc4b, appf_xiang -> appf."""
-    return name.split("_")[0]
+    """The anchor prefix of a unit's file: ts5_strong_lambda -> tc4b, tsc_xiang -> appf. The anchors
+    keep the notebook's ids (refactoring.md §5 rule 2); every file opens with its own."""
+    return PREFIX[name.split("_")[0]]
 
 
 def resolve(unit, more):
@@ -135,7 +139,8 @@ def test_no_former_form_in_the_code():
     """The names, comments, docstrings and messages of the package, its C core and the figure scripts name the
     units as the supplement does."""
     former = re.compile(r"\bnbtc\b|\bnbax\b|Eqs?\.\s*\(?[A-G]\d|(?i:(?:text|code)\s+(?:#\s*)?cell)\s+\w{1,2}\b"
-                        r"|(?i:appendix)\s+(?:#\s*)?[A-G]\b|\bappendix_[a-g]_\w+")
+                        r"|(?i:appendix)\s+(?:#\s*)?[A-G]\b|\bappendix_[a-g]_\w+"
+                        r"|(?<![A-Za-z0-9_])(?:tc[1-6]b?|app[a-g])(?![a-z0-9])|\b\w+_F\b")
     root = DOCS.parent
     files = [*sorted((root / "src" / "pcsr").rglob("*.py")), *sorted((root / "csrc").glob("*.[ch]")),
              *sorted((root / "figures").glob("*.py"))]
@@ -163,13 +168,13 @@ def test_every_citation_resolves(paper):
 
 def test_the_check_fails_on_a_wrong_citation():
     """The resolver itself: a section, part, equation and unit that do not exist are reported."""
-    assert ("tc3_network", "anchor", "tc3-12") in resolve("3", " §12")
-    assert ("tc4_evaluation", "anchor", "tc4-partc") in resolve("4", ", Part C")
-    assert ("tc4b_strong_lambda", "anchor", "tc4b") in resolve("4", " and TS5")
-    assert ("appb_gain", "tag", "9.2") in resolve("9", ", Eq. 9.2")
-    assert ("appf_xiang", "anchor", "appf-3") in resolve("C", " §3")
-    assert "tc3-12" not in anchors("tc3_network")
-    assert "99" not in tags("tc3_network")
+    assert ("ts3_network", "anchor", "tc3-12") in resolve("3", " §12")
+    assert ("ts4_evaluation", "anchor", "tc4-partc") in resolve("4", ", Part C")
+    assert ("ts5_strong_lambda", "anchor", "tc4b") in resolve("4", " and TS5")
+    assert ("ts9_gain", "tag", "9.2") in resolve("9", ", Eq. 9.2")
+    assert ("tsc_xiang", "anchor", "appf-3") in resolve("C", " §3")
+    assert "tc3-12" not in anchors("ts3_network")
+    assert "99" not in tags("ts3_network")
     assert resolve("E", "")[0][0] is None
     assert OLD.search("nbax F §3") and OLD.search("Eq. A2") and OLD.search("Eqs. (B1)")
     assert not OLD.search("TSC §3; Eq. (8.2)")

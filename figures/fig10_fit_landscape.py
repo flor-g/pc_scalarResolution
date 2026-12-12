@@ -2,7 +2,7 @@
 
 For each absolute class (rows) and read-out (columns: full network, literal listener), R^2
 against Experiment 3 over TSC's ladder, n = 4 ... 128 and Lambda = 4 ... 1024. Cells
-within RESOLUTION_F (0.005) of the class-and-read-out maximum are outlined: the maximum
+within RESOLUTION_TSC (0.005) of the class-and-read-out maximum are outlined: the maximum
 class's plateau against the minimum class's bounded band, which Sec. 6.1 relies on. The
 star marks the located full-network fit.
 
@@ -20,7 +20,7 @@ READOUTS = [("model", "full network"), ("q_lit", "literal listener")]
 
 
 def grid(F, cls, level):
-    ns_, ls_ = F.N_LADDER_F, F.LAMBDA_LADDER_F
+    ns_, ls_ = F.N_LADDER_TSC, F.LAMBDA_LADDER_TSC
     out = np.full((len(ns_), len(ls_)), np.nan)
     for i, n in enumerate(ns_):
         for j, lam in enumerate(ls_):
@@ -29,23 +29,23 @@ def grid(F, cls, level):
 
 
 def make(args=None):
-    F = C.appf()
+    F = C.tsc()
     if F is None:
         print("  fig10 skipped: TSC's data not found")
         return []
     C.style()
     fits = getattr(args, "fits", None) or C.located_fits()
-    n_ladder, l_ladder = F.N_LADDER_F, F.LAMBDA_LADDER_F
+    n_ladder, l_ladder = F.N_LADDER_TSC, F.LAMBDA_LADDER_TSC
     fig, axes = plt.subplots(2, 2, figsize=(C.DOUBLE * 0.82, 4.4), sharex=True, sharey=True,
                              gridspec_kw={"hspace": 0.5})
-    for row, cls in enumerate(F.CLASSES_F):
+    for row, cls in enumerate(F.CLASSES_TSC):
         for col, (level, name) in enumerate(READOUTS):
             ax = axes[row, col]
             r2 = grid(F, cls, level)
             im = ax.imshow(r2, origin="lower", cmap="magma", vmin=0, vmax=1, aspect="auto",
                            interpolation="nearest")
             best = np.nanmax(r2)
-            for i, j in zip(*np.nonzero(r2 >= best - F.RESOLUTION_F)):
+            for i, j in zip(*np.nonzero(r2 >= best - F.RESOLUTION_TSC)):
                 ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor="#4fc3f7", lw=1.2))
             if level == "model":
                 n_fit, l_fit = fits[cls]

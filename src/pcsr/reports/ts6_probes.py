@@ -1,6 +1,6 @@
-"""TS6's report: the probes (docs/tc5_after_evaluation.md).
+"""TS6's report: the probes (docs/ts6_after_evaluation.md).
 
-Run: python -m pcsr run tc5
+Run: python -m pcsr run ts6
 """
 
 # === TS6: the probes it reports. EVALUATION ===
@@ -22,7 +22,7 @@ Run: python -m pcsr run tc5
 import math
 import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator, logistic
-from pcsr.reports.tc4_evaluation import theta_u_stationary_point
+from pcsr.reports.ts4_evaluation import theta_u_stationary_point
 
 
 # ============================================================================

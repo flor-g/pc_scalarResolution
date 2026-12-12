@@ -1,6 +1,6 @@
-"""TSB's report: the numbers the unit quotes (docs/appd_exclusion.md).
+"""TSB's report: the numbers the unit quotes (docs/tsb_exclusion.md).
 
-Run: python -m pcsr run appd
+Run: python -m pcsr run tsb
 """
 
 # === TSB: the numbers it quotes. EVALUATION ===
@@ -22,9 +22,9 @@ import numpy as np
 from pcsr.grid import UTTERANCES, exclusion_indicator
 from pcsr.priors import beta_world_prior
 from pcsr.network import LexicalPredictiveCodingNetwork
-from pcsr.reports.tc4_evaluation import criterion_for_some, part_d_priors
-from pcsr.reports.tc4b_strong_lambda import DELTA_ALL_ALPHA, STRONG_LAMBDA
-from pcsr.reports.appg_complexity import state_hessian
+from pcsr.reports.ts4_evaluation import criterion_for_some, part_d_priors
+from pcsr.reports.ts5_strong_lambda import DELTA_ALL_ALPHA, STRONG_LAMBDA
+from pcsr.reports.tsd_complexity import state_hessian
 
 
 class TruthSetNetwork(LexicalPredictiveCodingNetwork):

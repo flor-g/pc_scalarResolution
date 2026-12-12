@@ -15,7 +15,7 @@ import sys
 import pytest
 
 from pcsr.network import default_network
-from pcsr.reports import appf_xiang as F
+from pcsr.reports import tsc_xiang as F
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -24,10 +24,10 @@ def network():
 
 
 @pytest.mark.parametrize("level", ["q_lit", "tempered", "model"])
-@pytest.mark.parametrize("prior", F.PRIORS_F)
+@pytest.mark.parametrize("prior", F.PRIORS_TSC)
 def test_class_profiles_equal_profile_of(level, prior):
     lams = [4.0, 37.3, 512.0, 1024.0, math.exp(3.0 + 2.0 * (math.sqrt(5.0) - 1.0) / 2.0)]
-    for cls in F.CLASSES_F:
+    for cls in F.CLASSES_TSC:
         for img_type in (None, "shape", "artifact"):
             for n in (4, 7, 16, 43, 128):
                 for lam in lams:

@@ -1,6 +1,6 @@
 ## <a id="appg" name="appg"></a>TSD: the computational complexity of the simulation
 
-*Code: `src/pcsr/reports/appg_complexity.py` · Output: `results/appg_complexity.txt` · Run: `python -m pcsr run appg`*
+*Code: `src/pcsr/reports/tsd_complexity.py` · Output: `results/tsd_complexity.txt` · Run: `python -m pcsr run tsd`*
 
 This appendix counts what it costs to run **this simulation**: the arithmetic the implementation (`src/pcsr/network.py`
 and its C core, `csrc/settle.c`) performs on a serial machine, as a function of the node count $K$, the number of utility directions
@@ -184,4 +184,4 @@ PyTorch implementation it grew far more slowly, from $45.5$ to $70.5$ µs, becau
 
 <a id="codeg" name="codeg"></a>
 
-**Code.** [`src/pcsr/reports/appg_complexity.py`](../src/pcsr/reports/appg_complexity.py) prints what this unit quotes, to [`results/appg_complexity.txt`](../results/appg_complexity.txt).
+**Code.** [`src/pcsr/reports/tsd_complexity.py`](../src/pcsr/reports/tsd_complexity.py) prints what this unit quotes, to [`results/tsd_complexity.txt`](../results/tsd_complexity.txt).

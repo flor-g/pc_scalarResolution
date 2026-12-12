@@ -16,7 +16,7 @@ It runs from any folder; TSC's data are read from `data/xiang_2022/` in the repo
 |---|---|
 | `--only 2 3 7` | draw selected figures |
 | `--data-root DIR` | read `data/xiang_2022/` from `DIR` instead of the repository root |
-| `--refit` | recompute each class's located full-network fit with TSC's `locate_fit`; otherwise the fits that `python -m pcsr run appf` recorded in `results/numbers.json` (block F.3) are used, at full precision (max n = 16, Λ = 7.19; min n = 4, Λ = 21.55, to two decimals) |
+| `--refit` | recompute each class's located full-network fit with TSC's `locate_fit`; otherwise the fits that `python -m pcsr run tsc` recorded in `results/numbers.json` (block F.3) are used, at full precision (max n = 16, Λ = 7.19; min n = 4, Λ = 21.55, to two decimals) |
 | `--no-z` | skip the supplementary plane at five half-widths |
 | `--verbose` | print the values each figure shows |
 
