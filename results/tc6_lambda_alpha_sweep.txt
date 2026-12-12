@@ -129,7 +129,7 @@ THE PLANE IN NUMBERS (each cell at its own learned theta_u*)
          512 |             2             -             - |             2             -             -
         1024 |          2048             -             - |             2             -             -
 
-MU_U SENSITIVITY AT TWO CELLS (Text cell 6 reads this)
+MU_U SENSITIVITY AT TWO CELLS (TS7 reads this)
   mu_u over [0.05, 0.05] to [5.0, 5.0], both signs included
 
   cell          theta_u           theta_u* range           E[s] | some  E[s] width               shift, some  sign change
@@ -158,7 +158,7 @@ OVERRIDE THRESHOLD (the diagonal in the leak map)
   learned theta_u*. The utility level reinforces ell_0 against the
   lexical entry; it does not oppose it.
 
-  Two checks that this is amplification (Text cell 4 Part C) and not
+  Two checks that this is amplification (TS4 Part C) and not
   regression toward mu_u:
 
     (a) sign and magnitude, at theta_L = 1:
@@ -184,8 +184,8 @@ OVERRIDE THRESHOLD (the diagonal in the leak map)
         At theta_u = 1, a hundredfold change in |mu_u|, and both signs, move
         the slope by less than a tenth of a percent. mu_u is not what does this.
 
-THE GRID CAVEAT: PRIOR MASS ON THE TOP NODE AS alpha SHARPENS (Text cell 6)
-  grid half-width Z = 6, 101 nodes, ell_0 = Beta(alpha, 1) in s, grid-renormalized as code cell 1 renormalizes it
+THE GRID CAVEAT: PRIOR MASS ON THE TOP NODE AS alpha SHARPENS (TS7)
+  grid half-width Z = 6, 101 nodes, ell_0 = Beta(alpha, 1) in s, grid-renormalized as the network renormalizes it
        alpha   top-node mass   top-two mass   E[s] under ell_0
           64          0.0095         0.0305             0.9822
          300          0.0445         0.1358             0.9942

@@ -45,7 +45,7 @@ PART B. THE TERMINATING PRIOR mu_u   (theta_u fixed at 1)
   Since the phi_S contrasts are invariant to machine epsilon, that spread
   is produced entirely by the nonlinearity of E[s] (Eq. 25: a softmax,
   then varsigma) acting on a common additive shift, which is the argument
-  of Text cell 5 Part B Sec. 4, not an effect of mu_u on the utterances.
+  of TS6 Part B Sec. 4, not an effect of mu_u on the utterances.
 
   the shift of Eq. (37) across the same settings at theta_u = 1: no +0.0034 to +0.0048; some +0.0080 to +0.0109; all -0.3598 to -0.2914
   tilt, read along [0, 1] -> [1, 1] -> [2, 1]: E[s] | some moves by +0.0075 and +0.0075 per unit of mu_u_1
@@ -53,7 +53,7 @@ PART B. THE TERMINATING PRIOR mu_u   (theta_u fixed at 1)
   THE SAME SETTINGS, EACH AT ITS OWN LEARNED theta_u*
 
   mu_u           theta_u*      no E[s]    some E[s]     all E[s]   all-some  shift some  shift all
-  [0.0, 0.0]     degenerate: no theta_u* (Appendix B)
+  [0.0, 0.0]     degenerate: no theta_u* (TS9)
   [0.0, 1.0]      -23.402       0.2728       0.5689       0.7272    +0.1583     +0.0008    -0.4540
   [1.0, 0.0]      127.940       0.2720       0.5692       0.7285    +0.1593     +0.0009    -0.4514
   [1.0, 1.0]      -28.437       0.2715       0.5684       0.7262    +0.1578     +0.0008    -0.4557
@@ -125,12 +125,12 @@ PART B2. SCALES OF THE TWO ENTRIES OF mu_u
   E[s] at -v equals E[s] at +v to 0.0e+00: under learning the sign of mu_u
   is invisible, since the network re-learns the opposite theta_u* and the
   symmetry (theta, mu) -> (-theta, -mu) of Part B3 does the rest. The midpoint
-  identity is not testable here: at mu_u = 0 no theta_u* exists (Appendix B),
+  identity is not testable here: at mu_u = 0 no theta_u* exists (TS9),
   so there is no phi_S*(0) to straddle.
 
 PART B3. THE mu_u PLANE
 
-  sum_y c_y = [+9.1191, -50.0310], so Appendix B's
+  sum_y c_y = [+9.1191, -50.0310], so TS9's
   requirement <mu_u, sum_y c_y> != 0 fails on the two rays at
   10.33 deg and 190.33 deg. Those are excluded, and so is
   the origin. What is removed is a DIRECTION, not a point.

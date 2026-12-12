@@ -27,7 +27,7 @@ def utterance_level_report(net):
     profile = np.linalg.solve(gram, fields.T) / net.theta_L
     identity_gap = float(np.abs(net.theta_L * profile @ (net.weights[:, None] * fields)
                           - np.eye(len(UTTERANCES), dtype=net.dtype)).max())
-    print("TEXT CELL 3 SEC. 2: THE CLAMPED FIELDS, AND THE A OF Eq. (A2)")
+    print("TS3 SEC. 2: THE CLAMPED FIELDS, AND THE A OF Eq. (8.2)")
     print(f"  Gram matrix X^T W X of the fields Lambda chi_y: rank "
           f"{int(np.linalg.matrix_rank(gram))}, condition number "
           f"{float(eigenvalues.max() / eigenvalues.min()):.1f}")
@@ -35,7 +35,7 @@ def utterance_level_report(net):
     print()
 
     half_width = float(net.zeta[-1])
-    print("APPENDIX A: theta_L AND ITS DENOTATION n (Eq. A5)")
+    print("TS8: theta_L AND ITS DENOTATION n (Eq. 8.5)")
     print(f"  n = {net.num_atoms:g}: theta_L = log(2n - 1) = {net.theta_L:.4f}, "
           f"sigma(-theta_L) = {float(logistic(-net.theta_L)):.4f}")
     print(f"  grid half-width Z = {half_width:g}: theta_L < Z requires n < (e^Z + 1)/2 = "
@@ -106,7 +106,7 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
         return (coupling, float(p.theta_u), position - mass(literal), position,
                 peak - int(np.argmax(p.base_log_prior)), float(p.zeta[peak]))
 
-    print("APPENDIX A: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. A5; decision O10)")
+    print("TS8: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. 8.5; decision O10)")
     print("  n is STIPULATED at 10 in every other cell (O1). theta_L = log(2n - 1) throughout,")
     print("  and every row is the closed-form settled state under \"some\" (Eqs. 15-16).")
     print("    mass shift     P(all-region | \"some\") - P(all-region | q_lit) < 0")
@@ -150,7 +150,7 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
         print(f"    {atoms:>5}{probe.theta_L:>9.4f}{separation:>22.5f}{rank:>25}")
     print(f"    best separated over the ladder: n = {best[1]} at {best[0]:.5f}; the "
           f"implementation's n = 10 is near that maximum.")
-    print("    The rank stays 3, so Appendix C's count of thresholds, and with it m = 2,")
+    print("    The rank stays 3, so TSA's count of thresholds, and with it m = 2,")
     print("    does not move with n.")
     print()
     print("  n = 1 is refused by the constructor, and is the only degenerate case: there")
@@ -204,7 +204,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
             mode_position=float(probe.zeta[node]) < probe.theta_L,
         )
 
-    print("APPENDIX A: THE FOUR CRITERIA AT EVERY HALF-WIDTH Z (Eq. A5's cell, from the other end)")
+    print("TS8: THE FOUR CRITERIA AT EVERY HALF-WIDTH Z (Eq. 8.5's cell, from the other end)")
     print("  Z is STIPULATED at 6.0 in every other cell (I6), as n is at 10 (O1). The cell of")
     print("  \"all\" runs from theta_L to the cut at +Z, so its width in log-odds is Z - theta_L:")
     print("  the ladder above moves its lower end and this one moves its upper end.")
@@ -239,7 +239,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
     # criterion and the settled state meets it anyway.
     alphas = [2.0 ** k for k in range(11)]
     lambdas = [2.0 ** k for k in range(1, 12)]
-    print("  CODE CELL 4's PLANE AT EACH HALF-WIDTH. Beta(alpha,1), alpha = 2^0..2^10,")
+    print("  TS7's PLANE AT EACH HALF-WIDTH. Beta(alpha,1), alpha = 2^0..2^10,")
     print(f"  Lambda = 2^1..2^11, {len(alphas) * len(lambdas)} cells, each at its own theta_u*.")
     print(f"    {'Z':>6}{'Z-theta_L':>11}{'mass shift':>12}{'mass position':>15}{'mass both':>11}"
           f"{'mode shift':>12}{'mode position':>15}{'mode both':>11}{'mode not mass':>15}"
@@ -270,7 +270,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
               f"{counts['mb']:>11}{counts['rev']:>15}{counts['cq']:>14}{counts['cm']:>14}")
     print("    ('mode not mass' counts the cells where the mode conjunction holds and the mass")
     print("     conjunction does not, so a zero column is the subset relation, cell by cell.")
-    print("    (the Z = 6.0 row is Code Cell 4's own, and every column there is the count it")
+    print("    (the Z = 6.0 row is TS7's own, and every column there is the count it")
     print("     prints. 'carried' counts the cells where ell_0 does not already meet the")
     print("     position criterion and the settled state meets it: it is bounded above by the")
     print("     shift count, since a belief that falls below half of what the baseline held")
@@ -341,7 +341,7 @@ def peak_locality_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING,
             **delta_like_row()}
     configurations = list(rows.values())
 
-    print('APPENDIX A: FINDING THE MODE OF phi_S* UNDER "some" BY NEIGHBOUR COMPARISON')
+    print('TS8: FINDING THE MODE OF phi_S* UNDER "some" BY NEIGHBOUR COMPARISON')
     print("  A local maximum is a node larger than both neighbours (an end node, than its one;")
     print("  a run of equal values counts once, at its first node, as the argmax breaks ties).")
     print("  'one max' counts configurations where phi_S* has exactly one, 'ell_0 one' the same")
@@ -362,7 +362,7 @@ def peak_locality_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING,
                     for p, o in configurations for K in node_counts])
     alphas = [2.0 ** k for k in range(11)]
     lambdas = [2.0 ** k for k in range(1, 12)]
-    total += tally(f"Code Cell 4's plane ({len(alphas) * len(lambdas)} cells) at each Z",
+    total += tally(f"TS7's plane ({len(alphas) * len(lambdas)} cells) at each Z",
                    [net.respawn(base_prior=beta_world_prior(a, 1.0), lexical_strength=l,
                                 grid_half_width=Z, num_nodes=nodes_for(Z))
                     for Z in half_widths for a in alphas for l in lambdas])
@@ -443,10 +443,10 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
     say = lambda flag: "met" if flag else "no"
     half_width = float(net.zeta[-1])
 
-    print("APPENDIX A: THE FOUR CRITERIA AT EVERY NODE COUNT K (the third grid axis)")
+    print("TS8: THE FOUR CRITERIA AT EVERY NODE COUNT K (the third grid axis)")
     print(f"  K is STIPULATED at {len(net.zeta)} in every other cell (I6). Z is held at {half_width:g}, so the")
     print(f"  spacing is 2Z/(K - 1). The all-region is the nodes at zeta >= theta_L = {net.theta_L:.4f};")
-    print("  under the grid's trapezoidal weights (build_grid, Code Cell 1) the first of them carries")
+    print("  under the grid's trapezoidal weights (build_grid, grid.py) the first of them carries")
     print("  the interval down to the midpoint with the node below it, and that midpoint is the")
     print("  region's lower edge on the grid.")
     print("  Columns mas map mab | mos mop mob are the mass shift, mass position and mass conjunction |")
@@ -455,7 +455,7 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
 
     references = {K: plane(net, K) for K in (401, reference)}
     floor = {k: agree(references[401], references[reference], k) for k in keys}
-    print(f"  THE FLOOR: Code Cell 4's plane at K = 401 against K = {reference}, cells agreeing of "
+    print(f"  THE FLOOR: TS7's plane at K = 401 against K = {reference}, cells agreeing of "
           f"{len(alphas) * len(lambdas)}")
     print("    " + "  ".join(f"{k} {floor[k]}" for k in keys))
     print()
@@ -480,7 +480,7 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
 
     planes = {K: (references[K] if K in references else plane(net, K))
               for K in fine if K <= reference}
-    print(f"  THE FINER END, CODE CELL 4's PLANE ({len(alphas) * len(lambdas)} cells) at each K.")
+    print(f"  THE FINER END, TS7's PLANE ({len(alphas) * len(lambdas)} cells) at each K.")
     print(f"    {'K':>6}{'mass shift':>12}{'mass position':>15}{'mass both':>11}{'mode shift':>12}"
           f"{'mode position':>15}{'mode both':>11}{'mode not mass':>15}")
     for K, g in planes.items():
@@ -529,7 +529,7 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
     smooth_refs = {K: plane(smooth, K) for K in (401, reference)}
     smooth_floor = {k: agree(smooth_refs[401], smooth_refs[reference], k) for k in keys}
     print(f"  A CONTROL: THE SAME LADDER WITH A SMOOTH EXCLUSION, sharpness {control_sharpness:g}, the")
-    print("  control of Code Cell 2's Sec. 1 check, against the smooth network at "
+    print("  control of TS4's Sec. 1 check, against the smooth network at "
           f"K = {reference}.")
     print(f"  Its floor, K = 401 against K = {reference}: "
           + "  ".join(f"{k} {smooth_floor[k]}" for k in keys))
@@ -579,7 +579,7 @@ def h1_domain_report(net, alphas=tuple(2.0 ** k for k in range(11)),
 
     grids = [(Z, int(round(2 * Z / NODE_SPACING)) + 1) for Z in HALF_WIDTHS]
     grids += [(6.0, K) for K in (201, 401)]
-    print("APPENDIX A: SEC. 4.1's HYPOTHESIS OVER ITS DOMAIN. Code Cell 4's Beta(alpha, 1) plane; the")
+    print("TS8: SEC. 4.1's HYPOTHESIS OVER ITS DOMAIN. TS7's Beta(alpha, 1) plane; the")
     print("  domain is the cells where the entry for \"no\" holds, leak < 1/2 (Eq. 40); 'outside' counts")
     print("  the domain cells whose mode of phi_S* under \"some\" lies outside the cell of \"all\";")
     print("  'literal inside' those where the literal listener's mode lies inside it, and 'moved out'")
@@ -707,7 +707,7 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
         return (admitted[first], holds(probe_at(admitted[first], strength, Z, prior)),
                 not all(status[first:]))
 
-    print("APPENDIX A: THE LEAST n AT WHICH THE MODE POSITION CRITERION IS MET UNDER \"some\" (Eq. A5)")
+    print("TS8: THE LEAST n AT WHICH THE MODE POSITION CRITERION IS MET UNDER \"some\" (Eq. 8.5)")
     print(f"  n is STIPULATED at 10 in every other cell (O1). Every n from 2 to {top} that the grid admits")
     print("  (theta_L < Z) is run. An entry is the least n at which the mode of phi_S* lies outside the")
     print("  cell of \"all\", zeta < theta_L. '*' marks a least n at which an entry of the lexicon does")

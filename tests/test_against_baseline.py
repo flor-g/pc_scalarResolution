@@ -42,6 +42,13 @@ has its text; every other number on the line is compared as above.
    it is listed in REWORDED with both texts exactly: the baseline's and the new. Such lines are
    listed as reworded.
 
+6. The supplement's units and equations were renamed after the baseline (TS1 to TSD). In a line
+   listed in RENAMED the baseline's names are first replaced by the new ones, by RENAMINGS, and the
+   line is then compared as any other: its remaining text and every number under the rules above.
+
+7. A line added after the baseline passes if, and only if, it is listed in ADDED with its line in
+   the new file and its exact text. It is set aside, and the rest is compared line by line.
+
 Option, off by default: PCSR_MASK_F16=1 masks block F.16 of appf_xiang (Degen et al. 2015), which
 needs a network connection (refactoring.md §9 item 7). The masked lines are listed.
 
@@ -76,6 +83,74 @@ REWORDED = {
         "      to theta_u* in 33 of them. What exceeds the integration bound is theta_u*, not the mass "
         "conjunction.",
         "the author, 11 December 2026: at the C core's speed 'hours' holds only at the top of the range"),
+}
+
+# The supplement's new names in the printed lines (rule 6; the author, 11 December 2026: "change
+# printed lines to match"). RENAMINGS is the whole vocabulary, applied in this order, and RENAMED
+# lists the baseline's lines it applies to. In two table rows the name takes its padding with it, so
+# that the columns stay where they were.
+RENAMINGS = [
+    ("TEXT CELL 3", "TS3"),
+    ("APPENDIX A", "TS8"),
+    ("APPENDIX B", "TS9"),
+    ("APPENDIX C", "TSA"),
+    ("APPENDIX D", "TSB"),
+    ("APPENDIX G", "TSD"),
+    ("Appendix A", "TS8"),
+    ("Appendix B", "TS9"),
+    ("Appendix C", "TSA"),
+    ("the appendix quotes", "TS9 quotes"),
+    ("Text cell 4", "TS4"),
+    ("Text cell 5", "TS6"),
+    ("Text cell 6", "TS7"),
+    ("(build_grid, Code Cell 1)", "(build_grid, grid.py)"),
+    ("code cell 1 renormalizes", "the network renormalizes"),
+    ("one Code Cell 2 prints", "one TS4's report prints"),
+    ("Code Cell 2's", "TS4's"),
+    ("(Code Cell 2b)", "(TS5)"),
+    ("(Code Cell 3 prints", "(TS6's report prints"),
+    ("Code Cell 4's plane (121 cells) at each Z", "TS7's plane (121 cells) at each Z        "),
+    ("CODE CELL 4", "TS7"),
+    ("Code Cell 4", "TS7"),
+    ("this notebook takes", "this supplement takes"),
+    ("the rest of this cell", "the rest of this unit"),
+    ("this cell reports", "this report prints"),
+    ("this cell's", "this report's"),
+    ("Eq. A1", "Eq. 8.1"),
+    ("Eq. (A2)", "Eq. (8.2)"),
+    ("Eq. A5", "Eq. 8.5"),
+    ("theta_u* of Eq. (B2) matches", "theta_u*, Eq. (9.2), matches"),
+    ("Eq. (B2)", "Eq. (9.2)"),
+    ("Eq. B2", "Eq. 9.2"),
+    ("(C3)", "(A.3)"),
+    ("Eq. (D3)", "Eq. (B.3)"),
+    ("Eq. (D4)", "Eq. (B.4)"),
+    ("(G1)_k| / lambda_max ", "(D.1)_k| / lambda_max"),
+    ("(G1)", "(D.1)"),
+    ("(G2)", "(D.2)"),
+]
+RENAMED = {
+    "appa_threshold": (
+        1, 5, 11, 137, 145, 189, 200, 206, 217, 232, 235, 241, 267, 303, 323, 348
+    ),
+    "appb_gain": (1, 32, 33, 41, 43, 68),
+    "appc_utility_basis": (1, 6, 31, 32, 38, 64),
+    "appd_exclusion": (1, 5, 16, 21, 51),
+    "appf_xiang": (15, 16, 17, 18, 177, 178, 196, 198, 203, 229, 230, 231),
+    "appg_complexity": (1, 2, 5, 6, 17, 22, 24, 51),
+    "tc4_evaluation": (14, 59, 60, 62, 67, 69, 77, 84, 132, 220, 248),
+    "tc4b_strong_lambda": (40, 111, 124, 163, 261),
+    "tc5_probes": (48, 56, 128, 133),
+    "tc6_lambda_alpha_sweep": (132, 161, 187, 188),
+}
+
+# Lines the reports print that the baseline does not have (rule 7): (report, line of the new file)
+# -> its text and the decision.
+ADDED = {
+    ("tc4_evaluation", 77): (
+        "  the same flow run on past its halt, to 60 updates: theta_u = -7.567, dF~/d"
+        "theta_u = -0.627 at the last update, shift +0.0009",
+        "the author, 11 December 2026: the learning probe TS4 Part C quotes, printed nowhere before"),
 }
 
 # The roundoff residuals (decision I18). Each site: the report; the line with every number replaced
@@ -293,6 +368,20 @@ def agree_to_10_digits(a, b):
     return abs(a - b) <= 0.5 * 10.0 ** (math.floor(math.log10(big)) - 9)
 
 
+def rename(line):
+    """`line` with the supplement's former names replaced by the new ones (rule 6)."""
+    for old, name in RENAMINGS:
+        line = line.replace(old, name)
+    return line
+
+
+def set_aside(new, report):
+    """`new` without the lines ADDED lists for `report`, and those lines (rule 7)."""
+    listed = {k for (rep, k), (text, _) in ADDED.items()
+              if rep == report and k <= len(new) and new[k - 1] == text}
+    return [line for k, line in enumerate(new, start=1) if k not in listed], sorted(listed)
+
+
 def compare(base_text, new_text, mask_degen=False, report=None):
     """Return (failures, reviews, masked, residuals, unstable), each a list of strings naming the
     line. Realigned lines (rule 3) are listed under reviews."""
@@ -304,6 +393,8 @@ def compare(base_text, new_text, mask_degen=False, report=None):
         if nb or nn:
             masked.append(f"block F.16: {nb} baseline line(s), {nn} new line(s)")
     failures, reviews, residuals, unstable = [], [], [], []
+    new, added = set_aside(new, report)
+    reviews.extend(f"line {k} of the new file: added" for k in added)
     if len(base) != len(new):
         failures.append(f"line count: baseline {len(base)}, new {len(new)}")
     for k, (b, n) in enumerate(zip(base, new), start=1):
@@ -318,6 +409,10 @@ def compare(base_text, new_text, mask_degen=False, report=None):
             if b == old and n == wording:
                 reviews.append(f"line {k}: reworded")
                 continue
+        original = b                      # the residual and unstable sites are the baseline's own text
+        if k in RENAMED.get(report, ()):
+            b = rename(b)
+            reviews.append(f"line {k}: renamed")
         bt, bn = split_numbers(b)
         nt, nn = split_numbers(n)
         if bt != nt:
@@ -325,8 +420,8 @@ def compare(base_text, new_text, mask_degen=False, report=None):
                 failures.append(f"line {k}: text differs\n    baseline: {b}\n    new:      {n}")
                 continue
             reviews.append(f"line {k}: realigned")
-        columns = residual_columns(report, k, b)
-        bounds = unstable_bounds(report, k, b)
+        columns = residual_columns(report, k, original)
+        bounds = unstable_bounds(report, k, original)
         for j, (x, y) in enumerate(zip(bn, nn)):
             if x == y:
                 continue
@@ -448,6 +543,57 @@ def test_rule_reworded_passes_only_as_listed():
     new[k - 1] = wording                                     # and the listing is for its own line only
     moved = base[:k - 1] + [base[k - 1], wording] + base[k:]
     assert compare("\n".join(base + [""]), "\n".join(moved), report=report)[0]
+
+
+def test_rule_renamed_lines_keep_their_numbers_checked():
+    for report, lines in RENAMED.items():
+        base = _text(report).splitlines()
+        for k in lines:
+            old = base[k - 1]
+            assert rename(old) != old, (report, k)
+            # a name may not add or remove a number where a site counts them
+            if residual_columns(report, k, old) or unstable_bounds(report, k, old):
+                assert len(split_numbers(rename(old))[1]) == len(split_numbers(old)[1]), (report, k)
+    base = _text("appd_exclusion").splitlines()
+    assert 5 in RENAMED["appd_exclusion"] and "Eq. (D3)" in base[5 - 1]
+
+    def run(line, k=5):
+        new = base.copy()
+        new[k - 1] = line
+        return compare("\n".join(base), "\n".join(new), report="appd_exclusion")
+
+    renamed = rename(base[5 - 1])
+    failures, reviews, *_ = run(renamed)
+    assert not failures and reviews == ["line 5: renamed"]
+    failures, _, _, residuals, _ = run(re.sub(r"to \S+,", "to 9.0e-14,", renamed))      # still a residual
+    assert not failures and residuals
+    assert run(renamed.replace("= +4.000000", "= +4.000001"))[0]                   # a number
+    assert run(renamed.replace("everywhere", "nearly everywhere"))[0]              # another word
+    assert run(renamed.replace("(B.3)", "(B.4)"))[0]                               # the wrong name
+    assert 1 in RENAMED["appd_exclusion"] and 2 not in RENAMED["appd_exclusion"]
+    assert run(base[2 - 1] + " Appendix A", 2)[0]                                  # a line not listed
+
+
+def test_rule_added_line_passes_only_as_listed():
+    (report, k), (text, _) = next(iter(ADDED.items()))
+    base = _text(report).splitlines()
+
+    def run(line, at=k):
+        return compare("\n".join(base), "\n".join(base[:at - 1] + [line] + base[at - 1:]), report=report)
+
+    failures, reviews, *_ = run(text)
+    assert not failures and reviews == [f"line {k} of the new file: added"]
+    assert run(text.replace("60", "61"))[0]
+    assert run(text, at=k + 1)[0]
+
+
+def test_results_print_the_added_lines_and_no_former_name():
+    for (report, k), (text, _) in ADDED.items():
+        assert (RESULTS / f"{report}.txt").read_text(encoding="utf-8").splitlines()[k - 1] == text
+    former = re.compile(r"(?i:text cell|code cell|this notebook)|APPENDIX|Appendi(?:x|ces)\b|Eqs?\. \(?[A-G]\d")
+    for name in baseline_names():
+        for k, line in enumerate((RESULTS / f"{name}.txt").read_text(encoding="utf-8").splitlines(), 1):
+            assert not former.search(line), f"{name} line {k}: {line}"
 
 
 def test_rule_f16_mask_is_opt_in():

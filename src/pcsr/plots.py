@@ -275,7 +275,7 @@ def lambda_alpha_figures(grids):
     figure.suptitle(
         "Implicature probe across the plane, each cell at its own learned $\\theta_u^\\ast$. "
         "Blue = q-mass moved AWAY from the \"all\" region (the implicature direction).\n"
-        "Rightmost is the differential (39), a control on the \"some\" panel; Text cell 6 "
+        "Rightmost is the differential (39), a control on the \"some\" panel; TS7 "
         "reports where the two coincide.",
         fontsize=10)
     figures.append(figure)

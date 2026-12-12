@@ -213,7 +213,7 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
         print("  Since the phi_S contrasts are invariant to machine epsilon, that spread")
         print("  is produced entirely by the nonlinearity of E[s] (Eq. 25: a softmax,")
         print("  then varsigma) acting on a common additive shift, which is the argument")
-        print("  of Text cell 5 Part B Sec. 4, not an effect of mu_u on the utterances.")
+        print("  of TS6 Part B Sec. 4, not an effect of mu_u on the utterances.")
         print()
         control_shifts = {y: [] for y in UTTERANCES}
         for pair in settings:
@@ -238,7 +238,7 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
               + f"{'all-some':>11}{'shift some':>12}{'shift all':>11}")
         for pair, theta, means, shifts, _ in learned_rows:
             if theta is None:
-                print(f"  {str(list(pair)):<12}   degenerate: no theta_u* (Appendix B)")
+                print(f"  {str(list(pair)):<12}   degenerate: no theta_u* (TS9)")
                 continue
             print(f"  {str(list(pair)):<12}{theta:>11.3f}"
                   + "".join(f"{means[y]:>13.4f}" for y in UTTERANCES)
@@ -415,7 +415,7 @@ def mu_u_sign_probe(net, magnitudes=(0.25, 0.5, 1.0, 2.0), theta_u=1.0, verbose=
         print(f"  E[s] at -v equals E[s] at +v to {mirror:.1e}: under learning the sign of mu_u")
         print("  is invisible, since the network re-learns the opposite theta_u* and the")
         print("  symmetry (theta, mu) -> (-theta, -mu) of Part B3 does the rest. The midpoint")
-        print("  identity is not testable here: at mu_u = 0 no theta_u* exists (Appendix B),")
+        print("  identity is not testable here: at mu_u = 0 no theta_u* exists (TS9),")
         print("  so there is no phi_S*(0) to straddle.")
         print()
     return rows, worst_midpoint
@@ -512,7 +512,7 @@ def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbo
     if verbose:
         print("PART B3. THE mu_u PLANE")
         print()
-        print(f"  sum_y c_y = [{coupling[0]:+.4f}, {coupling[1]:+.4f}], so Appendix B's")
+        print(f"  sum_y c_y = [{coupling[0]:+.4f}, {coupling[1]:+.4f}], so TS9's")
         print(f"  requirement <mu_u, sum_y c_y> != 0 fails on the two rays at")
         print(f"  {degenerate:.2f} deg and {degenerate + 180:.2f} deg. Those are excluded, and so is")
         print("  the origin. What is removed is a DIRECTION, not a point.")

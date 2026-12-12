@@ -160,7 +160,7 @@ def delta_like_row_report(net, rows):
         return (float((probe.weights * belief * upper_region).sum())
                 - some_row["baseline_upper"])
 
-    print("  THE MECHANISM (Text cell 4 Part C, Eqs. 23-24), on this row")
+    print("  THE MECHANISM (TS4 Part C, Eqs. 23-24), on this row")
     print(f"    ell_0's mode in zeta sits at log(alpha) = {math.log(DELTA_ALL_ALPHA):.2f}")
     print("    c_y = B^T W (ell_0 - phi_L), as (odd tilt, even width): "
           + "; ".join(f"{y} [{float(c[0]):+.2f}, {float(c[1]):+.2f}]"
@@ -199,7 +199,7 @@ def raised_lambda_control(net, rows, strong_rows):
           f"Lambda = {net.lexical_strength:.0f}. Raising Lambda alone moves this shift")
     print("  AWAY from the mass shift criterion. At the same Lambda the delta-like row reads "
           f"{strong_rows['delta (all)']['utterances']['some']['shift']:+.4f}, so between")
-    print("  those two rows the difference is ell_0's (Text cell 4 Part C).")
+    print("  those two rows the difference is ell_0's (TS4 Part C).")
     crossed = [name for name, entry in strong_rows.items() if name in rows
                and rows[name]["utterances"]["some"]["shift"] >= 0.0
                > entry["utterances"]["some"]["shift"]]

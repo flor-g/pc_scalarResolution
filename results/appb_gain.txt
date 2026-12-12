@@ -1,4 +1,4 @@
-APPENDIX B: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)
+TS9: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)
   no    c = [-9.11909, -12.83178]   <mu_u, c> = -21.9509
   some  c = [+9.11909, -24.36744]   <mu_u, c> = -15.2484
   all   c = [+9.11909, -12.83178]   <mu_u, c> = -3.7127
@@ -29,8 +29,8 @@ APPENDIX B: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)
       some, all         -48.3901
       no, some, all     -28.4375
 
-APPENDIX B: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT
-  Eq. (B2)'s two roots have the product -S / sigma_u, a constant, so theta_u* and the
+TS9: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT
+  Eq. (9.2)'s two roots have the product -S / sigma_u, a constant, so theta_u* and the
   other stationary point are reciprocal up to that factor: theta_u* is large exactly
   where the coupling is small, and changes sign with it.
     ell_0           <mu_u,sum c>     theta_u*    theta_min   product  -S/sigma_u
@@ -38,9 +38,9 @@ APPENDIX B: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT
     flat                 +0.0594    5950.6256    -0.000336  -2.00000    -2.00000
     skewed low          -50.7717     -14.5079     0.137856  -2.00000    -2.00000
     skewed high         +21.2355      55.0081    -0.036358  -2.00000    -2.00000
-  So the -40.9119 the appendix quotes is the DEFAULT base world prior's margin, not a bound:
+  So the -40.9119 TS9 quotes is the DEFAULT base world prior's margin, not a bound:
   at n = 10 and Lambda = 8 the flat base world prior's coupling is three orders of magnitude
-  smaller and of the opposite sign, and that row is one Code Cell 2 prints.
+  smaller and of the opposite sign, and that row is one TS4's report prints.
 
   THE RAY IS CROSSED BY VARYING n ALONE, with mu_u at its stipulated value.
   Under the flat base world prior at Lambda = 8 the coupling changes sign between two rungs, so
@@ -65,7 +65,7 @@ APPENDIX B: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT
           1e+06                   2.290e-06          0.720          0.720
     The gap falls like 1/|theta_u|, so the two branches meet in one limit field and
     the ray is a pole of theta_u* and not of anything the evaluation reads off.
-    Eq. (B2) still REQUIRES the coupling to be nonzero: exactly on the ray there is
+    Eq. (9.2) still REQUIRES the coupling to be nonzero: exactly on the ray there is
     no interior maximizer to report, which is what the constructor refuses.
 
   BATCHED AGAINST PER-PRESENTATION UPDATES OF Eq. (20), from theta_u(0) = 0

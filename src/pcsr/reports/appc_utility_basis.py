@@ -37,11 +37,11 @@ def appendix_c_report(net):
     def shown(value):
         return f"{value:+.5f}" if abs(value) > 1e-9 else f"{value:+.1e}"
 
-    print("APPENDIX C, Secs. 1 and 4: LEXICAL PROJECTIONS PER UNIT LAMBDA, B^T W chi_y")
+    print("TSA, Secs. 1 and 4: LEXICAL PROJECTIONS PER UNIT LAMBDA, B^T W chi_y")
     for y, field in chi.items():
         value = net.project(field)
         print(f"  {y:<8}[{float(value[0]):+.5f}, {float(value[1]):+.5f}]")
-    print(f"  (Code Cell 3 prints them at Lambda = {net.lexical_strength:g}.)")
+    print(f"  (TS6's report prints them at Lambda = {net.lexical_strength:g}.)")
     print(f"  max |chi_(not all) - (1 - chi_all)| = "
           f"{float(np.abs(chi['not all'] - (1.0 - chi['all'])).max()):.1e}")
     three = [chi[y] for y in UTTERANCES]
@@ -120,7 +120,7 @@ def appendix_c_report(net):
                      - model.closed_form_fixed_point("some", theta_u=t)[0] for t in thetas]
         change = max(float(np.abs(c - contrasts[0]).max()) for c in contrasts[1:])
         norms = [float(model.squared_norm(c)) ** 0.5 for c in contrasts]
-        print(f"    (C3) m = {degree}, theta_u in {{0, 1, -1, 5}} and theta_u* = {model.theta_u:+.3f}: "
+        print(f"    (A.3) m = {degree}, theta_u in {{0, 1, -1, 5}} and theta_u* = {model.theta_u:+.3f}: "
               f"largest change of phi_S*(all) - phi_S*(some) {change:.1e}; its quadrature norm "
               f"ranges {max(norms[:4]) - min(norms[:4]):.2f} without theta_u* and "
               f"{max(norms) - min(norms):.2f} with it")
@@ -220,7 +220,7 @@ def utility_split_report(net, priors, alphas, lambdas):
             row["alpha"], row["Lambda"] = alpha, strength
             plane.append(row)
 
-    print("APPENDIX C, Sec. 8: THE UTILITY FIELD UNDER \"some\", SPLIT INTO TILT (odd b_1) AND WIDTH (even b_2)")
+    print("TSA, Sec. 8: THE UTILITY FIELD UNDER \"some\", SPLIT INTO TILT (odd b_1) AND WIDTH (even b_2)")
     print("  Each configuration at its own Lambda and theta_u*. \"+ tilt\" and \"+ width\" add that part alone to")
     print("  the tempered control (theta_u = 0): counterfactual manipulations of the settled field, which no")
     print("  setting of the model produces.")
@@ -249,7 +249,7 @@ def utility_split_report(net, priors, alphas, lambdas):
     print()
 
     n = len(plane)
-    print(f"  Block 2. THE PLANE, {n} cells (alpha, Lambda) of Code Cell 4")
+    print(f"  Block 2. THE PLANE, {n} cells (alpha, Lambda) of TS7")
     print(f"    largest span-B residual of the utility field: {max(row['residual'] for row in plane):.1e}")
     sign = lambda x: "+" if x > ROUNDOFF else "-" if x < -ROUNDOFF else "0"
     print("    signs of the coefficients (tilt, width): "

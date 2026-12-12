@@ -127,6 +127,10 @@ DEMONSTRATION_TOLERANCE = {8.0: 1.0e-1, 512.0: 1.0}
 # `learn_theta_u` raises if it reaches this without halting, which is the point: a cap is
 # not a stopping rule, and a flow that hits it has not halted and must be reported so.
 HALTING_CAP = 100_000
+# The learning probe's flow run on past its halt, to this many updates from theta_u(0) = 0:
+# how far Eq. (20) carries theta_u, and the shift with it, when it is not stopped. TS4 Part C
+# quotes the three numbers. It is a count to report at and not a stopping rule.
+PROBE_UPDATES = 60
 
 
 def demonstration_tolerance(net):
@@ -494,7 +498,7 @@ def check_specification(net, *, seed=0, verbose=True):
     theta_star = sign * math.sqrt(low * high)
     closed_form_star = slow.learned_theta_u()
     agreement = abs(theta_star - closed_form_star) / abs(closed_form_star)
-    results["Sec. 8.5  theta_u* of Eq. (B2) matches an independent bisection"] = (
+    results["Sec. 8.5  theta_u*, Eq. (9.2), matches an independent bisection"] = (
         agreement < 1e-8 and (not net.theta_u_learned or net.theta_u == closed_form_star),
         f"closed form {closed_form_star:.10f}, bisection {theta_star:.10f}, "
         f"relative gap {agreement:.1e}",
@@ -730,10 +734,10 @@ def scalar_implicature_probe(net, *, verbose=True):
         print(f"  both mass criteria: {'met' if first and second else 'NOT met'}; "
               f"under \"some\" the settled belief holds {abs(shift):.4f} "
               f"{'less' if shift < 0 else 'MORE'} all-region q-mass than q_lit.")
-        print("  Whether the criteria are met is a measurement, and this notebook takes no")
-        print("  position on how they should be interpreted (Text cell 4 Part C). Note that")
+        print("  Whether the criteria are met is a measurement, and this supplement takes no")
+        print("  position on how they should be interpreted (TS4 Part C). Note that")
         print("  the mass shift criterion is met by other utterances too (see the shift column")
-        print("  above), and that the shift's sign is ell_0-dependent (Code Cell 2b).")
+        print("  above), and that the shift's sign is ell_0-dependent (TS5).")
         print()
 
     return rows
@@ -786,10 +790,10 @@ def theta_u_learning_probe(net, *, tau_theta=20.0, tolerance=None):
           f"dF~/dtheta_u there = {trace[0]['gradient']:+.4f}")
     print(f"  theta_u: {trace[0]['theta_u']:.4f} -> {net.theta_u:.6f}, halted after "
           f"{len(trace)} update(s) at tau_theta = {tau_theta:g};  "
-          f"theta_u* = {star:.4f} (Eq. B2)")
+          f"theta_u* = {star:.4f} (Eq. 9.2)")
     print(f"  Halting rule: the flow stops when its own update falls below the tolerance,"
           f" here {tolerance:g}, which is an AD HOC value.")
-    print(f"  theta_u* = {star:.4f} above is the closed form of Eq. (B2), computed without"
+    print(f"  theta_u* = {star:.4f} above is the closed form of Eq. (9.2), computed without"
           f" a tolerance.")
     print(f"  F~ increased monotonically: {monotone}")
     print(f"  final dF~/dtheta_u = {trace[-1]['gradient']:+.3e}; the update it produced is "
@@ -800,10 +804,21 @@ def theta_u_learning_probe(net, *, tau_theta=20.0, tolerance=None):
     print()
     print(f"  shift for \"some\" (Eq. 37, against q_lit): {at_start:+.4f} at the start, "
           f"{at_end:+.4f} at the endpoint, {at_star:+.4f} at theta_u*")
+    theta_on = trace[0]["theta_u"]
+    for _ in range(PROBE_UPDATES):
+        gradient_on = theta_u_gradient_at_equilibrium(net, theta_on)
+        theta_on = theta_on + gradient_on / tau_theta              # tau_state = 1
+    shift_on = shift_for_some(theta_on)
+    print(f"  the same flow run on past its halt, to {PROBE_UPDATES} updates: theta_u = {theta_on:.3f}, "
+          f"dF~/dtheta_u = {gradient_on:+.3f} at the last update, shift {shift_on:+.4f}")
+    record("learning probe", "updates", value=PROBE_UPDATES)
+    record("learning probe", "theta_u", value=theta_on)
+    record("learning probe", "gradient", value=gradient_on)
+    record("learning probe", "shift", value=shift_on)
     toward = at_star < at_start
     reached = at_star < 0
     print(f"  Ascending F~ moves the shift {'DOWN, toward' if toward else 'UP, away from'} "
-          f"the mass shift criterion of Text cell 4 Part C, and "
+          f"the mass shift criterion of TS4 Part C, and "
           f"{'crosses zero' if reached else 'does not reach it'} at theta_u*.")
     print("  Eq. (13) contains no term rewarding informativity, so this is not F pursuing")
     print("  the mass shift criterion: raising |theta_u| amplifies the span(B) component of")
@@ -871,7 +886,7 @@ def theta_u_dependence(net, *, verbose=True):
 
     if verbose:
         print("THETA_U DEPENDENCE OF THE REPORTED QUANTITIES")
-        print(f"  theta_u* = {star:.4f} (closed form, Appendix B); the rest of this cell")
+        print(f"  theta_u* = {star:.4f} (closed form, TS9); the rest of this unit")
         print(f"  reports it. The other three columns hold theta_u fixed, as a control.")
         print()
         for name, key, fmt in [("E[s]", "expected_s", "{:>15.4f}"),
@@ -913,7 +928,7 @@ def theta_u_dependence(net, *, verbose=True):
         print()
         print("  The sign therefore matters most at |theta_u| of order 1 and progressively")
         print("  less toward |theta_u*|, where the quadratic term dominates and the two")
-        print("  signs converge. The numbers this cell reports are read at theta_u*.")
+        print("  signs converge. The numbers this report prints are read at theta_u*.")
         print()
 
     return table, star
@@ -1086,7 +1101,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
         if 0 < len(first) < len(rows) or 0 < len(both) < len(rows):
             print("  Whether they are met is therefore NOT a property of the model alone; it")
             print("  depends on the base world prior the model is run against, which is a fact about the")
-            print("  criteria as much as about the model. Text cell 4 Part C reports this.")
+            print("  criteria as much as about the model. TS4 Part C reports this.")
         print()
 
         # === what ell_0-invariance survives under learning ===
@@ -1416,7 +1431,7 @@ def realizability_report(net, priors=None, *, tau_theta=20.0, verbose=True):
     else:
         print()
 
-    print("  WHERE THE MODE CRITERIA ARE FIRST MET, on the same ray (Text cell 4 Part D):")
+    print("  WHERE THE MODE CRITERIA ARE FIRST MET, on the same ray (TS4 Part D):")
     print(f"  {'p_0':<13}{'mode position':>15}{'lambda':>9}{'updates':>9}{'to star':>9}"
           f"{'mode conjunction':>18}{'lambda':>9}{'updates':>9}{'to star':>9}")
     for name, row in rows.items():
@@ -1624,7 +1639,7 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
     print()
 
     print(f"  THE PEAK OF ell_0 AGAINST THE CELL OF \"all\", zeta >= theta_L = {net.theta_L:.4f}, "
-          f"s >= {cell_start:.4f} (Appendix A)")
+          f"s >= {cell_start:.4f} (TS8)")
     some_peak = 'phi_S*("some") mode (s)'
     print(f"    {'p_0':<13}{'ell_0 mode (s)':>22}{some_peak:>32}   at")
     same_node = True

@@ -453,7 +453,7 @@ class LexicalPredictiveCodingNetwork:
         identity = np.eye(self.num_basis, dtype=self.dtype)
         if float(np.abs(gram - identity).max()) > 1e-10:
             raise NotImplementedError(
-                "the closed form of Eq. (B2) assumes B^T W B = I (the basis built here)"
+                "the closed form of Eq. (9.2) assumes B^T W B = I (the basis built here)"
             )
         couplings = [self.project(self.base_log_prior - self.lexical_field(y))
                      for y in utterances]
@@ -463,7 +463,7 @@ class LexicalPredictiveCodingNetwork:
         if a == 0.0:
             raise ValueError(
                 "<mu_u, sum_y c_y> = 0: F~ has no interior maximizer and theta_u "
-                "diverges (Appendix B's degenerate ray)"
+                "diverges (TS9's degenerate ray)"
             )
         b = (len(utterances) * S * float(self.dot(self.mu_u, self.mu_u))
              - self.sigma_utility * sum(float(self.dot(c, c)) for c in couplings))
@@ -787,9 +787,9 @@ class LexicalPredictiveCodingNetwork:
         if float(np.abs(self.mu_u).max()) == 0.0:
             raise ValueError(
                 "mu_u = 0 leaves theta_u unidentifiable (Sec. 3). This test is the "
-                "necessary part only: Appendix B requires <mu_u, sum_y c_y> != 0, "
+                "necessary part only: TS9 requires <mu_u, sum_y c_y> != 0, "
                 "which a nonzero mu_u on a degenerate ray still violates "
-                "(Text cell 5 Part B Sec. 6)."
+                "(TS6 Part B Sec. 6)."
             )
         if "dt" in infer_kwargs or "tau_error" in infer_kwargs:
             raise ValueError(

@@ -97,7 +97,7 @@ def appendix_d_report(net):
     truth = TruthSetNetwork(theta_u=star)
     solver_gap = max(float(np.abs(settle_by_newton(net, net.lexical_field(y), star)[0]
                             - net.closed_form_fixed_point(y)[0]).max()) for y in UTTERANCES)
-    print("APPENDIX D, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION")
+    print("TSB, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION")
     print(f"  (Newton's method reproduces the exclusion convention's closed form to {solver_gap:.1e})")
     print(f"  theta_u*: {learned_by_bisection(truth):.5f} under T, {star:.5f} under E")
 
@@ -118,7 +118,7 @@ def appendix_d_report(net):
     print(f"  at theta_u*: phi_u* agrees to {utility_gap:.1e}; c_y, as B^T W (ell_0 + phi_L) under T,"
           f" to {coupling_gap:.1e}")
     print(f"  phi_S*(T) - phi_S*(E) = {float(shifts.mean()):+.6f} everywhere to "
-          f"{float(shifts.max() - shifts.min()):.1e}, against Eq. (D3)'s "
+          f"{float(shifts.max() - shifts.min()):.1e}, against Eq. (B.3)'s "
           f"sigma_S Lambda / (sigma_L + sigma_S) = {predicted:+.6f}")
     print(f"  the read-out agrees to {readout_gap:.1e}")
     for label, theta in (("learned theta_u*", star), ("theta_u = 1, a control", 1.0)):
@@ -146,7 +146,7 @@ def appendix_d_report(net):
                    - settle_by_newton(net, nothing, star)[0]).max())
     gap_T = float(np.abs(settle_by_newton(truth, everything, star)[0]
                    - settle_by_newton(truth, nothing, star)[0]).max())
-    print(f"    Eq. (D4), max |phi_S*(tautology) - phi_S*(no lexical field)|: "
+    print(f"    Eq. (B.4), max |phi_S*(tautology) - phi_S*(no lexical field)|: "
           f"E {gap_E:.4f} (the tautology's field is zero), T {gap_T:.4f}")
     print()
 
@@ -239,7 +239,7 @@ def ell0_placement_report(net):
         newton_gap = max(newton_gap, float(np.abs(phi_S - by_newton[0]).max()),
                          float(np.abs(phi_u - by_newton[1]).max()))
     by_bisection = learned_by_bisection(UtilityPlacementNetwork(theta_u=star_there))
-    print(f"    checks: Eq. (B2) over given couplings returns {star_here:.5f} for the model "
+    print(f"    checks: Eq. (9.2) over given couplings returns {star_here:.5f} for the model "
           f"({net.learned_theta_u():.5f} from the parent);")
     print(f"            its closed form matches Newton on Eq. (13) to {newton_gap:.1e};")
     print(f"            its theta_u* is {star_there:.5f} in closed form and {by_bisection:.5f} "
@@ -295,7 +295,7 @@ def ell0_placement_report(net):
         there = float(np.abs(utility_placement_fixed_point(limit, "some", 1.0)[0] - literal).max())
         print(f"        {label:<22}{here:>14.1e}{there:>14.1e}")
     print("        (Under g_S, sigma_S -> infinity leaves -phi_L and sigma_L -> infinity leaves")
-    print("         ell_0 + theta_u B phi_u: the baseline of Text cell 4 Part C is reachable at")
+    print("         ell_0 + theta_u B phi_u: the baseline of TS4 Part C is reachable at")
     print("         no sigma at all.)")
     print()
 

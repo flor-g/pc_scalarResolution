@@ -11,7 +11,7 @@ SPECIFICATION CHECKS
   PASS  Sec. 7 messages are gradients of Eq. (13)                        max relative error = 5.41e-06
   PASS  Sec. 1  K is an accuracy parameter                               E[s] converging: |401-801| = 1.7e-03 (hard chi_y), 3.3e-06 (smooth chi_y); coarse 51-401 spread 1.1e-02 is the O(h) step artefact
   PASS  Sec. 1  Z is not an accuracy parameter                           E[s] not settling: spread over Z in [5, 10] at fixed spacing = 1.5e-01, last step = 2.3e-02, against the K tail 1.7e-03 above
-  PASS  Sec. 8.5  theta_u* of Eq. (B2) matches an independent bisection  closed form -28.4374874017, bisection -28.4374874017, relative gap 1.1e-13
+  PASS  Sec. 8.5  theta_u*, Eq. (9.2), matches an independent bisection  closed form -28.4374874017, bisection -28.4374874017, relative gap 1.1e-13
   PASS  Sec. 8.5  F~ has an interior maximum in theta_u                  theta_u* = -28.4375, |dF~/dtheta_u| = 4.8e-16, margin over the asymptote = +0.2398
   PASS  Sec. 8.5  Eq. (20) ascends toward it from theta_u = 0            theta_u 0.000 -> -5.285 (target -28.437) in 15 updates, halted at tolerance 0.1, |grad| 6.82 -> 2, min dF~ step +2.2e-01
   PASS  Sec. 9.2 smooth lexical field is compatible                      max |phi_S - phi_S*| = 4.19e-09 = 1.00 x each probe's own stopping tolerance (limit 2x)
@@ -56,17 +56,17 @@ SCALAR IMPLICATURE PROBE
   mass shift criterion, shift for "some" < 0:              NOT met (+0.0008)
   mass position criterion, P(all-region | "some") < 1/2:    met (0.0025)
   both mass criteria: NOT met; under "some" the settled belief holds 0.0008 MORE all-region q-mass than q_lit.
-  Whether the criteria are met is a measurement, and this notebook takes no
-  position on how they should be interpreted (Text cell 4 Part C). Note that
+  Whether the criteria are met is a measurement, and this supplement takes no
+  position on how they should be interpreted (TS4 Part C). Note that
   the mass shift criterion is met by other utterances too (see the shift column
-  above), and that the shift's sign is ell_0-dependent (Code Cell 2b).
+  above), and that the shift's sign is ell_0-dependent (TS5).
 
 SLOW PARAMETER (Eq. 20, Sec. 8.5)
   mu_u = [1.0, 1.0]  (must be nonzero)
   start: theta_u(0) = 0.0000, the tempered control; dF~/dtheta_u there = -6.8187
-  theta_u: 0.0000 -> -5.285227, halted after 15 update(s) at tau_theta = 20;  theta_u* = -28.4375 (Eq. B2)
+  theta_u: 0.0000 -> -5.285227, halted after 15 update(s) at tau_theta = 20;  theta_u* = -28.4375 (Eq. 9.2)
   Halting rule: the flow stops when its own update falls below the tolerance, here 0.1, which is an AD HOC value.
-  theta_u* = -28.4375 above is the closed form of Eq. (B2), computed without a tolerance.
+  theta_u* = -28.4375 above is the closed form of Eq. (9.2), computed without a tolerance.
   F~ increased monotonically: True
   final dF~/dtheta_u = -1.997e+00; the update it produced is what fell below the tolerance
   The flow is slow near the optimum because F~ is shallow there, so it halts far
@@ -74,14 +74,15 @@ SLOW PARAMETER (Eq. 20, Sec. 8.5)
   not this endpoint.
 
   shift for "some" (Eq. 37, against q_lit): +0.0175 at the start, +0.0010 at the endpoint, +0.0008 at theta_u*
-  Ascending F~ moves the shift DOWN, toward the mass shift criterion of Text cell 4 Part C, and does not reach it at theta_u*.
+  the same flow run on past its halt, to 60 updates: theta_u = -7.567, dF~/dtheta_u = -0.627 at the last update, shift +0.0009
+  Ascending F~ moves the shift DOWN, toward the mass shift criterion of TS4 Part C, and does not reach it at theta_u*.
   Eq. (13) contains no term rewarding informativity, so this is not F pursuing
   the mass shift criterion: raising |theta_u| amplifies the span(B) component of
   (ell_0 - phi_L), and the sign of the shift is set by where those directions
   put mass relative to the all-region. See `theta_u_dependence` below.
 
 THETA_U DEPENDENCE OF THE REPORTED QUANTITIES
-  theta_u* = -28.4375 (closed form, Appendix B); the rest of this cell
+  theta_u* = -28.4375 (closed form, TS9); the rest of this unit
   reports it. The other three columns hold theta_u fixed, as a control.
 
   E[s]
@@ -129,7 +130,7 @@ THETA_U DEPENDENCE OF THE REPORTED QUANTITIES
 
   The sign therefore matters most at |theta_u| of order 1 and progressively
   less toward |theta_u*|, where the quadratic term dominates and the two
-  signs converge. The numbers this cell reports are read at theta_u*.
+  signs converge. The numbers this report prints are read at theta_u*.
 
 BASE WORLD PRIOR SWEEP
 
@@ -217,7 +218,7 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
    arrives EARLY in the flow, far below theta_halt above.)
   A threshold exists under 0 of 4 base world priors.
 
-  WHERE THE MODE CRITERIA ARE FIRST MET, on the same ray (Text cell 4 Part D):
+  WHERE THE MODE CRITERIA ARE FIRST MET, on the same ray (TS4 Part D):
   p_0            mode position   lambda  updates  to star  mode conjunction   lambda  updates  to star
   gaussian               0.000      2.0        0      yes                          not met at theta_u*
   flat                   0.000      2.0        0      yes                          not met at theta_u*
@@ -245,7 +246,7 @@ THE DELTA READ-OUT: phi_S* AT THE SETTLED STATE, BY BASE WORLD PRIOR (Bogacz Eq.
   (mode: the grid node where phi_S* is largest. The last column is Eq. (27) under the
    read-out q of Eq. (12), for comparison; the delta read-out does not use it.)
 
-  THE PEAK OF ell_0 AGAINST THE CELL OF "all", zeta >= theta_L = 2.9444, s >= 0.9500 (Appendix A)
+  THE PEAK OF ell_0 AGAINST THE CELL OF "all", zeta >= theta_L = 2.9444, s >= 0.9500 (TS8)
     p_0                  ell_0 mode (s)         phi_S*("some") mode (s)   at
     gaussian             0.5000 outside                  0.5890 outside   theta_u* = -28.4375
     flat                 0.5000 outside                  0.6726 outside   theta_u* = 5950.6256

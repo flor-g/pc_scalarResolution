@@ -37,7 +37,7 @@ BASE WORLD PRIOR SWEEP
   both mass criteria (also P(all-region | "some") < 1/2) met under 3: flat, skewed high, delta (all).
   Whether they are met is therefore NOT a property of the model alone; it
   depends on the base world prior the model is run against, which is a fact about the
-  criteria as much as about the model. Text cell 4 Part C reports this.
+  criteria as much as about the model. TS4 Part C reports this.
 
   ell_0-invariance of the phi_S contrasts across these five base world priors, all at Lambda = 512:
     at a shared theta_u = 1 (a control): 1.1e-13
@@ -108,7 +108,7 @@ BASE WORLD PRIOR SWEEP
   one fell. That difference is the even-parity (width) coordinate of their
   lexical projections, which is the one place the two entries differ.
 
-  THE MECHANISM (Text cell 4 Part C, Eqs. 23-24), on this row
+  THE MECHANISM (TS4 Part C, Eqs. 23-24), on this row
     ell_0's mode in zeta sits at log(alpha) = 4.16
     c_y = B^T W (ell_0 - phi_L), as (odd tilt, even width): some [+961.66, -529.77]; all [+961.66, +208.51]
     Eq. (23) holds to 1.8e-15 at the Gaussian theta_u* and to 5.7e-14 at this row's
@@ -121,7 +121,7 @@ BASE WORLD PRIOR SWEEP
   the default Gaussian base world prior at the delta row's Lambda = 512: theta_u* = 1580.81, shift for "some" = +0.0071,
   against +0.0008 at Lambda = 8. Raising Lambda alone moves this shift
   AWAY from the mass shift criterion. At the same Lambda the delta-like row reads -0.5217, so between
-  those two rows the difference is ell_0's (Text cell 4 Part C).
+  those two rows the difference is ell_0's (TS4 Part C).
   Raising Lambda alone carries the shift for "some" below zero under: flat, skewed high.
 
 REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
@@ -160,7 +160,7 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
   updates, well below where it halts. theta_u* lies orders of magnitude
   beyond both, and it is theta_u* that this integrator cannot reach at all.
 
-  WHERE THE MODE CRITERIA ARE FIRST MET, on the same ray (Text cell 4 Part D):
+  WHERE THE MODE CRITERIA ARE FIRST MET, on the same ray (TS4 Part D):
   p_0            mode position   lambda  updates  to star  mode conjunction   lambda  updates  to star
   gaussian               0.000      2.0        0      yes                          not met at theta_u*
   flat                   0.000      2.0        0      yes                          not met at theta_u*
@@ -178,8 +178,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 54.4290: lambda_max(H) = 2964.5, tau_error <= 8.43e-05
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.0145 (< 0: True), P(all-region | "some") = 0.0359 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 2e-08
-    cost: 574120 Euler steps, 0.51 s (1 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 1.57 s
-    cost: the same inference at theta_u* = 1521.5 would be 4.48e+08 steps, about 400 s, at a separation of 9.3e+06
+    cost: 574120 Euler steps, 0.53 s (1 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 1.64 s
+    cost: the same inference at theta_u* = 1521.5 would be 4.48e+08 steps, about 417 s, at a separation of 9.3e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -197,8 +197,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 52.0653: lambda_max(H) = 2712.8, tau_error <= 9.22e-05
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.0953 (< 0: True), P(all-region | "some") = 0.0415 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 1e-08
-    cost: 527295 Euler steps, 0.47 s (1 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 1.46 s
-    cost: the same inference at theta_u* = 1499.4 would be 4.37e+08 steps, about 391 s, at a separation of 9.0e+06
+    cost: 527295 Euler steps, 0.49 s (1 us/step) on the machine that ran this, the 3 update(s) of Eq. (20) a further 1.50 s
+    cost: the same inference at theta_u* = 1499.4 would be 4.37e+08 steps, about 407 s, at a separation of 9.0e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -216,8 +216,8 @@ REALIZABILITY: WHERE THE FLOW HALTS, AGAINST WHAT theta_u* COSTS
     Eqs. (18)-(19) at theta_u = 34.6953: lambda_max(H) = 1205.8, tau_error <= 2.07e-04
     mass conjunction off the INTEGRATED fixed point: shift for "some" = -0.5208 (< 0: True), P(all-region | "some") = 0.4361 (< 1/2: True)
     both mass criteria met by the integrated run: True; max |phi_S - phi_S*| against Eqs. (15)-(16) = 7e-09
-    cost: 242163 Euler steps, 0.22 s (1 us/step) on the machine that ran this, the 7 update(s) of Eq. (20) a further 2.80 s
-    cost: the same inference at theta_u* = 1407.8 would be 3.98e+08 steps, about 356 s, at a separation of 7.9e+06
+    cost: 242163 Euler steps, 0.23 s (1 us/step) on the machine that ran this, the 7 update(s) of Eq. (20) a further 2.90 s
+    cost: the same inference at theta_u* = 1407.8 would be 3.98e+08 steps, about 370 s, at a separation of 7.9e+06
     (so the mass conjunction is demonstrated in the dynamics here, and the closed
      form is what reports it at theta_u*, not what establishes it)
 
@@ -258,7 +258,7 @@ THE DELTA READ-OUT: phi_S* AT THE SETTLED STATE, BY BASE WORLD PRIOR (Bogacz Eq.
   (mode: the grid node where phi_S* is largest. The last column is Eq. (27) under the
    read-out q of Eq. (12), for comparison; the delta read-out does not use it.)
 
-  THE PEAK OF ell_0 AGAINST THE CELL OF "all", zeta >= theta_L = 2.9444, s >= 0.9500 (Appendix A)
+  THE PEAK OF ell_0 AGAINST THE CELL OF "all", zeta >= theta_L = 2.9444, s >= 0.9500 (TS8)
     p_0                  ell_0 mode (s)         phi_S*("some") mode (s)   at
     gaussian             0.5000 outside                  0.9072 outside   theta_u* = 1580.8143
     flat                 0.5000 outside                  0.9168 outside   theta_u* = 1521.4822

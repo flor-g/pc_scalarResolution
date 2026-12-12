@@ -33,7 +33,8 @@ TOKEN = re.compile(r"\d+\.\d+(?:e[+-]?\d+)?")
 def results_tokens():
     tokens = set()
     for path in sorted((ROOT / "results").glob("*.txt")):
-        for token in TOKEN.findall(path.read_text(encoding="utf-8")):
+        # the reports print equation numbers too, "(9.2)", and those are not results
+        for token in TOKEN.findall(EQUATION.sub(" ", path.read_text(encoding="utf-8"))):
             tokens.add(token)
             if "e" in token:                       # 3.6e-15 also as mantissa and exponent, e-015 as e-15
                 mantissa, exponent = token.split("e")

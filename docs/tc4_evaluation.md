@@ -130,8 +130,8 @@ more all-region mass than the literal listener, so the mass shift criterion fail
 criterion holds comfortably ($q_H=0.0025$). The utility level's own contribution there is negative, $-0.0167$; what
 carries the shift positive is the tempering, $+0.0175$, which is the shift's value at the
 $\theta_u=0$ start. Ascending $F$ in $\theta_u$ therefore moves the shift *toward* the
-mass shift criterion without meeting it: $+0.0175$ at the start, $+0.0009$ at the endpoint of the learning
-probe ($\theta_u=-7.567$ after $60$ updates, gradient $-0.627$ and still ascending), $+0.0008$ at
+mass shift criterion without meeting it: $+0.0175$ at the start, $+0.0009$ with the learning probe run on
+past its halt to $60$ updates ($\theta_u=-7.567$, gradient $-0.627$ and still ascending), $+0.0008$ at
 $\theta_u^\ast$, which the closed form supplies rather than the flow. **Across Part D's four base world priors,
 all at $\Lambda=8$, the conjunction holds under none**: the mass position criterion holds under each and
 the mass shift criterion under none. **With every base world prior at $\Lambda=512$ (TS5), it holds under three**:

@@ -1,8 +1,8 @@
-APPENDIX D, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION
+TSB, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION
   (Newton's method reproduces the exclusion convention's closed form to 3.1e-13)
   theta_u*: -28.43749 under T, -28.43749 under E
   at theta_u*: phi_u* agrees to 1.2e-15; c_y, as B^T W (ell_0 + phi_L) under T, to 1.4e-14
-  phi_S*(T) - phi_S*(E) = +4.000000 everywhere to 1.2e-13, against Eq. (D3)'s sigma_S Lambda / (sigma_L + sigma_S) = +4.000000
+  phi_S*(T) - phi_S*(E) = +4.000000 everywhere to 1.2e-13, against Eq. (B.3)'s sigma_S Lambda / (sigma_L + sigma_S) = +4.000000
   the read-out agrees to 2.5e-14
   ||r_S|| at the learned theta_u*: E 22.47, 15.76, 22.47   T 8.88, 3.18, 8.88   (no, some, all)
   ||r_S|| at the theta_u = 1, a control: E 23.19, 18.08, 23.10   T 10.56, 9.43, 10.36   (no, some, all)
@@ -13,12 +13,12 @@ APPENDIX D, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION
     no             E 23.9199   T 13.9943
     some           E 13.9943   T 23.9199
     all            E 23.9199   T 13.9943
-    Eq. (D4), max |phi_S*(tautology) - phi_S*(no lexical field)|: E 0.0000 (the tautology's field is zero), T 4.0000
+    Eq. (B.4), max |phi_S*(tautology) - phi_S*(no lexical field)|: E 0.0000 (the tautology's field is zero), T 4.0000
 
   Sec. 5: WHERE ell_0 ENTERS, Eq. (9)'s g_L AGAINST g_S
     A counterfactual manipulation, not a control: no setting of this model
     produces g_L(phi_S) = -phi_S with g_S(phi_u) = ell_0 + theta_u B phi_u.
-    checks: Eq. (B2) over given couplings returns -28.43749 for the model (-28.43749 from the parent);
+    checks: Eq. (9.2) over given couplings returns -28.43749 for the model (-28.43749 from the parent);
             its closed form matches Newton on Eq. (13) to 8.3e-14;
             its theta_u* is 22.57787 in closed form and 22.57787 by bisection on Eq. (20)
 
@@ -48,7 +48,7 @@ APPENDIX D, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION
         sigma_S = 1e6                2.7e-05       1.9e+01
         sigma_L = 1e6                2.7e+01       8.1e+00
         (Under g_S, sigma_S -> infinity leaves -phi_L and sigma_L -> infinity leaves
-         ell_0 + theta_u B phi_u: the baseline of Text cell 4 Part C is reachable at
+         ell_0 + theta_u B phi_u: the baseline of TS4 Part C is reachable at
          no sigma at all.)
 
     (4) THE TWO AGREE GIVEN phi_u, AND PART COMPANY IN phi_u* ITSELF

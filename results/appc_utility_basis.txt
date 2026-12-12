@@ -1,9 +1,9 @@
-APPENDIX C, Secs. 1 and 4: LEXICAL PROJECTIONS PER UNIT LAMBDA, B^T W chi_y
+TSA, Secs. 1 and 4: LEXICAL PROJECTIONS PER UNIT LAMBDA, B^T W chi_y
   no      [+1.13989, -0.72098]
   some    [-1.13989, +0.72098]
   all     [-1.13989, -0.72098]
   not all [+1.13989, +0.72098]
-  (Code Cell 3 prints them at Lambda = 8.)
+  (TS6's report prints them at Lambda = 8.)
   max |chi_(not all) - (1 - chi_all)| = 0.0e+00
   rank of the three chi_y 3; with chi_(not all) 3; with the constant as well 3, so 2 modulo the constant
 
@@ -28,14 +28,14 @@ APPENDIX C, Secs. 1 and 4: LEXICAL PROJECTIONS PER UNIT LAMBDA, B^T W chi_y
       some vs all: |d phi_u*| 0.0000  |d phi_S*| 4.0000  |d E[s]| 0.2534
       no vs all: |d phi_u*| 0.6793  |d phi_S*| 8.5464  |d E[s]| 0.7818
       shift against q_lit: some +0.0604, all -0.0473; against the theta_u = 0 control: some +0.0429, all +0.2715
-    (C3) m = 1, theta_u in {0, 1, -1, 5} and theta_u* = +26.774: largest change of phi_S*(all) - phi_S*(some) 8.9e-16; its quadrature norm ranges 0.00 without theta_u* and 0.00 with it
-    (C3) m = 2, theta_u in {0, 1, -1, 5} and theta_u* = -28.437: largest change of phi_S*(all) - phi_S*(some) 3.7e+00; its quadrature norm ranges 3.87 without theta_u* and 4.21 with it
+    (A.3) m = 1, theta_u in {0, 1, -1, 5} and theta_u* = +26.774: largest change of phi_S*(all) - phi_S*(some) 8.9e-16; its quadrature norm ranges 0.00 without theta_u* and 0.00 with it
+    (A.3) m = 2, theta_u in {0, 1, -1, 5} and theta_u* = -28.437: largest change of phi_S*(all) - phi_S*(some) 3.7e+00; its quadrature norm ranges 3.87 without theta_u* and 4.21 with it
 
   Sec. 7: SEPARATION WITHOUT SPANNING, every nonempty proper union of intervals
     cuts -theta_L, 0, +theta_L: 14 unions, least distance between projections 0.72097, collisions 0
     cuts -4, -1, 2.5: 14 unions, least distance between projections 0.13100, collisions 0
 
-APPENDIX C, Sec. 8: THE UTILITY FIELD UNDER "some", SPLIT INTO TILT (odd b_1) AND WIDTH (even b_2)
+TSA, Sec. 8: THE UTILITY FIELD UNDER "some", SPLIT INTO TILT (odd b_1) AND WIDTH (even b_2)
   Each configuration at its own Lambda and theta_u*. "+ tilt" and "+ width" add that part alone to
   the tempered control (theta_u = 0): counterfactual manipulations of the settled field, which no
   setting of the model produces.
@@ -61,7 +61,7 @@ APPENDIX C, Sec. 8: THE UTILITY FIELD UNDER "some", SPLIT INTO TILT (odd b_1) AN
     skewed high     0.1368    0.2356   0.8167   0.0230   0.1788
     the tempered control's mode node is ell_0's under every base world prior: True
 
-  Block 2. THE PLANE, 121 cells (alpha, Lambda) of Code Cell 4
+  Block 2. THE PLANE, 121 cells (alpha, Lambda) of TS7
     largest span-B residual of the utility field: 2.3e-12
     signs of the coefficients (tilt, width): (+,+) 0, (+,-) 121, (-,+) 0, (-,-) 0
     the tempered control's mode node is ell_0's in 121 of 121 cells

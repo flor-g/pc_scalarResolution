@@ -58,15 +58,15 @@ def complexity_report(net, patience=10):
     theta_star = net.theta_u
     thetas = (0.0, 1.0, 10.0, theta_star, 1.0e3)
 
-    print("APPENDIX G: THE COMPUTATIONAL COMPLEXITY OF THE SIMULATION")
-    print("  Eq. (G1): spec H = {1 (m times), 2 (K - m times), theta_u^2 + 2 (m times)} at sigma = 1,")
+    print("TSD: THE COMPUTATIONAL COMPLEXITY OF THE SIMULATION")
+    print("  Eq. (D.1): spec H = {1 (m times), 2 (K - m times), theta_u^2 + 2 (m times)} at sigma = 1,")
     print("  so the condition number kappa(H) = lambda_max / lambda_min = theta_u^2 + 2.")
     print()
 
     # 1. the spectrum
-    print(f"  1. THE SPECTRUM OF H AGAINST EQ. (G1), at theta_u in "
+    print(f"  1. THE SPECTRUM OF H AGAINST EQ. (D.1), at theta_u in "
           f"{{{', '.join(f'{t:g}' for t in thetas[:3])}, {theta_star:.4f} (theta*), {thetas[-1]:g}}}")
-    print(f"    {'K':>5}{'m':>4}   largest |lambda_k - (G1)_k| / lambda_max    largest |`stiffest_state_rate`"
+    print(f"    {'K':>5}{'m':>4}   largest |lambda_k - (D.1)_k| / lambda_max   largest |`stiffest_state_rate`"
           f" - dense lambda_max| / lambda_max")
     print(f"    {'':>9}   over the five theta_u")
     worst, worst_rate = 0.0, 0.0
@@ -83,7 +83,7 @@ def complexity_report(net, patience=10):
             worst, worst_rate = max(worst, gap), max(worst_rate, rate_gap)
             print(f"    {K:>5}{m:>4}   {gap:.1e}{'':>36}{rate_gap:.1e}")
     count = len(SPECTRUM_NODE_COUNTS) * len(SPECTRUM_BASIS_DEGREES) * len(thetas)
-    print(f"    largest over all {count} configurations: {worst:.1e} against Eq. (G1), "
+    print(f"    largest over all {count} configurations: {worst:.1e} against Eq. (D.1), "
           f"{worst_rate:.1e} for `stiffest_state_rate`")
 
     # the blockwise lambda_max away from Eq. (G1)'s premises: sigma != 1, and a basis that is
@@ -112,12 +112,12 @@ def complexity_report(net, patience=10):
     print(f"    at the evaluation network's theta* = {theta_star:.4f}:")
     print(f"      lambda_max from `stiffest_state_rate` {lam_max:.4f}, theta*^2 + 2 = "
           f"{theta_star ** 2 + 2.0:.4f}, lambda_min {lam_min:.4f}")
-    print(f"      kappa(H) = {lam_max / lam_min:.2f}; the stiffness ratio of Text cell 4, Eq. (28)'s "
+    print(f"      kappa(H) = {lam_max / lam_min:.2f}; the stiffness ratio of TS4, Eq. (28)'s "
           f"phi_u rate over the phi_S rate 2, is {phi_u_rate / 2.0:.2f}")
     print()
 
     # 2. the step count
-    print("  2. EULER STEPS AGAINST EQ. (G2), under \"some\", theta_u FIXED as a control (the step")
+    print("  2. EULER STEPS AGAINST EQ. (D.2), under \"some\", theta_u FIXED as a control (the step")
     print("  count is read as a function of theta_u, which theta* does not vary), tau_epsilon and dt")
     print("  at their defaults. 'decay x 8 kappa' is the largest derivative's decay per step over the")
     print("  second half of the run, times 8 kappa(H); 'recurrence' is the same quantity predicted by")
@@ -158,7 +158,7 @@ def complexity_report(net, patience=10):
     print("  the slowest mode's share a_1 does, because the lexical field sets the start's")
     print("  modal amplitudes. a_1 is read off the run: the last step's largest derivative over")
     print("  the slow factor to the power of its step. 'from a_1' is log(a_1 / tol) / -log(slow")
-    print("  factor) + patience, Eq. (G2)'s count with the recurrence's own factor.")
+    print("  factor) + patience, Eq. (D.2)'s count with the recurrence's own factor.")
     print(f"    {'n':>5}{'lambda_max(H)':>15}{'a':>12}{'a_1':>10}{'steps N':>10}{'from a_1':>10}")
     for n in N_LADDER:
         probe = net.respawn(num_atoms=n, theta_u=N_LADDER_THETA)

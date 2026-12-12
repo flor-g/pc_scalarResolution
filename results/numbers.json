@@ -1,5 +1,11 @@
 {
  "tc4_evaluation": {
+  "learning probe": {
+   "updates": 60,
+   "theta_u": -7.56716253282409,
+   "gradient": -0.6273253022937364,
+   "shift": 0.0008677726973059018
+  },
   "prior sweep": {
    "gaussian": {
     "lexical_strength": 8.0,

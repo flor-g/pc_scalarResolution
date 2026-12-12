@@ -42,7 +42,7 @@ def stationary_maximizer(net, couplings):
 def appendix_b_report(net):
     couplings = {y: net.project(net.base_log_prior - net.lexical_field(y)) for y in UTTERANCES}
     total = sum(couplings.values())
-    print("APPENDIX B: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)")
+    print("TS9: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)")
     for y, c in couplings.items():
         print(f"  {y:<5} c = [{float(c[0]):+.5f}, {float(c[1]):+.5f}]   "
               f"<mu_u, c> = {float(net.dot(net.mu_u, c)):+.4f}")
@@ -178,8 +178,8 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
         position = mass(p.closed_form_fixed_point("some")[0])
         return position - mass(p.literal_fixed_point("some")), position
 
-    print("APPENDIX B: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT")
-    print("  Eq. (B2)'s two roots have the product -S / sigma_u, a constant, so theta_u* and the")
+    print("TS9: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT")
+    print("  Eq. (9.2)'s two roots have the product -S / sigma_u, a constant, so theta_u* and the")
     print("  other stationary point are reciprocal up to that factor: theta_u* is large exactly")
     print("  where the coupling is small, and changes sign with it.")
     print(f"    {'ell_0':<14}{'<mu_u,sum c>':>14}{'theta_u*':>13}{'theta_min':>13}"
@@ -190,9 +190,9 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
         print(f"    {name:<14}{coupling(probe):>+14.4f}{top:>13.4f}{bottom:>13.6f}"
               f"{top * bottom:>10.5f}"
               f"{-(probe.sigma_lexical + probe.sigma_state) / probe.sigma_utility:>12.5f}")
-    print("  So the -40.9119 the appendix quotes is the DEFAULT base world prior's margin, not a bound:")
+    print("  So the -40.9119 TS9 quotes is the DEFAULT base world prior's margin, not a bound:")
     print("  at n = 10 and Lambda = 8 the flat base world prior's coupling is three orders of magnitude")
-    print("  smaller and of the opposite sign, and that row is one Code Cell 2 prints.")
+    print("  smaller and of the opposite sign, and that row is one TS4's report prints.")
     print()
 
     print("  THE RAY IS CROSSED BY VARYING n ALONE, with mu_u at its stipulated value.")
@@ -225,7 +225,7 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
               f"{float(probe.zeta[int(np.argmax(minus))]):>15.3f}")
     print("    The gap falls like 1/|theta_u|, so the two branches meet in one limit field and")
     print("    the ray is a pole of theta_u* and not of anything the evaluation reads off.")
-    print("    Eq. (B2) still REQUIRES the coupling to be nonzero: exactly on the ray there is")
+    print("    Eq. (9.2) still REQUIRES the coupling to be nonzero: exactly on the ray there is")
     print("    no interior maximizer to report, which is what the constructor refuses.")
     print()
 

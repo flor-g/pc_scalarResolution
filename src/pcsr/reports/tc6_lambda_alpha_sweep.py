@@ -485,7 +485,7 @@ def mu_u_sensitivity(net, cells=((1.0, 8.0), (16.0, 128.0)), *, verbose=True):
         rows.append(entry)
 
     if verbose:
-        print("MU_U SENSITIVITY AT TWO CELLS (Text cell 6 reads this)")
+        print("MU_U SENSITIVITY AT TWO CELLS (TS7 reads this)")
         print(f"  mu_u over {MU_SENSITIVITY[1]} to {MU_SENSITIVITY[2]}, both signs included")
         print()
         print(f"  {'cell':<14}{'theta_u':<10}{'theta_u* range':>22}"
@@ -612,7 +612,7 @@ def override_threshold(net, *, alpha=1024.0, boundaries=(1.0, 2.0, 3.0), verbose
         print("  learned theta_u*. The utility level reinforces ell_0 against the")
         print("  lexical entry; it does not oppose it.")
         print()
-        print("  Two checks that this is amplification (Text cell 4 Part C) and not")
+        print("  Two checks that this is amplification (TS4 Part C) and not")
         print("  regression toward mu_u:")
         print()
         baseline = critical(boundaries[0], 0.0) / alpha
@@ -635,7 +635,7 @@ def override_threshold(net, *, alpha=1024.0, boundaries=(1.0, 2.0, 3.0), verbose
                 learned_cells = (f"{learned_value:>16.4f}"
                                  f"{learned_value / baseline - 1.0:>+15.1%}")
             except ValueError:
-                learned_cells = f"{'degenerate on the way (Appendix B)':>31}"
+                learned_cells = f"{'degenerate on the way (TS9)':>31}"
             print(f"        {str(mu):>16}{value:>10.4f}{value / baseline - 1.0:>+15.1%}"
                   + learned_cells)
         print("        At theta_u = 1, a hundredfold change in |mu_u|, and both signs, move")
@@ -658,9 +658,9 @@ def grid_caveat_report(net, alphas=(64.0, 300.0, 1024.0, 4096.0)):
     What fails first is not the base world prior but the model's ability to tell the utterances apart,
     which the spread D of Eq. (38) reports on the plane itself. Reported, not interpreted.
     """
-    print("THE GRID CAVEAT: PRIOR MASS ON THE TOP NODE AS alpha SHARPENS (Text cell 6)")
+    print("THE GRID CAVEAT: PRIOR MASS ON THE TOP NODE AS alpha SHARPENS (TS7)")
     print(f"  grid half-width Z = {float(net.zeta[-1]):g}, {net.num_nodes} nodes, "
-          f"ell_0 = Beta(alpha, 1) in s, grid-renormalized as code cell 1 renormalizes it")
+          f"ell_0 = Beta(alpha, 1) in s, grid-renormalized as the network renormalizes it")
     print(f"    {'alpha':>8}{'top-node mass':>16}{'top-two mass':>15}{'E[s] under ell_0':>19}")
     for alpha in alphas:
         probe = net.respawn(base_prior=beta_world_prior(alpha, 1.0))

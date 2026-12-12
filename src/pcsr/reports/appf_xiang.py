@@ -135,7 +135,7 @@ def field_stationary_maximizer(net, fields):
          - net.sigma_utility * sum(float(net.dot(c, c)) for c in couplings))
     c0 = -total_sigma * float(net.dot(net.mu_u, total))
     if a == 0.0:
-        raise ZeroDivisionError("<mu_u, sum c> = 0: Appendix B's degenerate ray")
+        raise ZeroDivisionError("<mu_u, sum c> = 0: TS9's degenerate ray")
     q = -0.5 * (b + math.copysign(math.sqrt(b * b - 4.0 * a * c0), b))
     roots = (q / a, c0 / q)
     return roots[0] if (roots[0] > 0) == (a > 0) else roots[1]
@@ -288,7 +288,7 @@ def class_profiles(cls, n, lam, level="model", img_type=None, prior="elicited"):
                 b = 2 * total_sigma * mu_mu - net.sigma_utility * sum((t_cc, t_cc_ker))
                 c0 = -total_sigma * t_mu
                 if a == 0.0:
-                    raise ZeroDivisionError("<mu_u, sum c> = 0: Appendix B's degenerate ray")
+                    raise ZeroDivisionError("<mu_u, sum c> = 0: TS9's degenerate ray")
                 q = -0.5 * (b + math.copysign(math.sqrt(b * b - 4.0 * a * c0), b))
                 roots = (q / a, c0 / q)
                 thetas.append(roots[0] if (roots[0] > 0) == (a > 0) else roots[1])
@@ -899,7 +899,7 @@ def appendix_f_report():
               f"max edges [{cells['absolute_max']}]   min edges [{cells['absolute_min']}]")
     for cls in CLASSES_F:
         y = ENTRY_OF_CLASS[cls]
-        print(f"  {cls:<13} -> the model's \"{y}\" (Eq. A1); its complement ker chi completes the ensemble")
+        print(f"  {cls:<13} -> the model's \"{y}\" (Eq. 8.1); its complement ker chi completes the ensemble")
     _probe = appendix_f_network(4).respawn(lexical_strength=8.0)
     _gap_fp = max(float(np.abs(field_fixed_point(_probe, _probe.lexical_field(y),
                                            _probe.learned_theta_u())
@@ -909,9 +909,9 @@ def appendix_f_report():
     _gap_th = abs(field_stationary_maximizer(_probe, [_probe.lexical_field(y)
                                                       for y in UTTERANCES])
                   - _probe.learned_theta_u())
-    print(f"  this cell's field-valued closed form against `closed_form_fixed_point`: "
+    print(f"  this report's field-valued closed form against `closed_form_fixed_point`: "
           f"{_gap_fp:.1e}")
-    print(f"  this cell's field-valued maximizer against `theta_u_stationary_points`: "
+    print(f"  this report's field-valued maximizer against `theta_u_stationary_points`: "
           f"{_gap_th:.1e}")
     print(f"  the default n = 10 inventory still learns theta_u* = "
           f"{evaluation_network.learned_theta_u():.4f}")
@@ -1133,8 +1133,8 @@ def appendix_f_report():
 
     print()
     print("=" * 100)
-    print("F.9  THE PARITY OF THE TWO ENTRIES' LOADINGS at every n (Appendix C's argument, at")
-    print("     this cell's configuration). kappa_y = B^T W chi_y: the tilt (odd) and width")
+    print("F.9  THE PARITY OF THE TWO ENTRIES' LOADINGS at every n (TSA's argument, at")
+    print("     this report's configuration). kappa_y = B^T W chi_y: the tilt (odd) and width")
     print("     (even) coordinates of each entry's indicator.")
     print("=" * 100)
     print(f"  {'n':>5}{'tilt all':>12}{'width all':>12}{'tilt some':>12}{'width some':>12}"
@@ -1161,9 +1161,9 @@ def appendix_f_report():
     print("F.10 HOW FAR THE UTILITY LEVEL REACHES, AND WHAT FIXES theta_u*'s SIGN, at the located fit.")
     print("=" * 100)
     print("  (a) The ensemble is {chi, ker chi} and chi + ker chi = 1, so sum_y phi_L,y = Lambda * 1")
-    print("      and the Lambda term cancels against B^T W 1 = 0 (Appendix C Sec. 2):")
+    print("      and the Lambda term cancels against B^T W 1 = 0 (TSA Sec. 2):")
     print("          sum_y c_y = B^T W (2 ell_0 - Lambda * 1) = 2 B^T W ell_0.")
-    print("      Eq. (B2) gives theta_u* the sign of <mu_u, sum_y c_y>, so THAT SIGN IS A PROPERTY")
+    print("      Eq. (9.2) gives theta_u* the sign of <mu_u, sum_y c_y>, so THAT SIGN IS A PROPERTY")
     print("      OF THE PRIOR ALONE, independent of Lambda and of which entry was uttered.")
     worst = 0.0
     for cls in CLASSES_F:
@@ -1179,7 +1179,7 @@ def appendix_f_report():
           f"{len(SCORED)} items: {worst:.1e}")
     print()
     print("  (b) theta_u* per condition. The SIGN VARIES ITEM BY ITEM and |theta_u*| diverges near")
-    print("      Appendix B's degenerate ray, so a MEAN over items is not a usable statistic here;")
+    print("      TS9's degenerate ray, so a MEAN over items is not a usable statistic here;")
     print("      the median and the sign counts are reported instead.")
     print(f"    {'class':<14}{'image':<10}{'neg':>5}{'pos':>5}{'median':>12}"
           f"{'max |theta_u*|':>16}{'min |<mu,sum c>|':>18}")
@@ -1253,9 +1253,9 @@ def appendix_f_report():
     # Z = 6.0 row must reproduce F.5's model column exactly, which is this block's check.
     print()
     print("=" * 100)
-    print("F.11 R^2 AT EVERY HALF-WIDTH Z, at the located fit, against Appendix A's ladder of the")
-    print("     same Z. Nodes scaled with Z to hold the spacing, as in Appendix A. A class whose")
-    print("     theta_L is not below Z has no row there (Eq. A5).")
+    print("F.11 R^2 AT EVERY HALF-WIDTH Z, at the located fit, against TS8's ladder of the")
+    print("     same Z. Nodes scaled with Z to hold the spacing, as in TS8. A class whose")
+    print("     theta_L is not below Z has no row there (Eq. 8.5).")
     print("=" * 100)
     print(f"  {'Z':>6}{'K':>5}" + "".join(f"{c:>16}" for c in CLASSES_F))
     for half_width in HALF_WIDTHS:
