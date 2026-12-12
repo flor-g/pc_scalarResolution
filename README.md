@@ -17,12 +17,12 @@ and against the adjective judgements of Xiang, Kennedy, Xu and Leffel (2022).
 | File | What it is |
 |---|---|
 | [`thesis/latex/short_version.pdf`](thesis/latex/short_version.pdf) | The submission: about 6,000 words, with figures, footnotes and a contribution statement |
-| [`thesis/latex/draft2.pdf`](thesis/latex/draft2.pdf) | The full draft (Draft 2), about 36,000 words, with eleven figures |
+| [`thesis/latex/draft3.pdf`](thesis/latex/draft3.pdf) | The full draft (Draft 3), about 36,000 words, with eleven figures |
 | [`thesis/latex/technical_supplement.pdf`](thesis/latex/technical_supplement.pdf) | The technical supplement: the specification of the model, its evaluation and its appendices, in thirteen units cited as TS1 to TSD (numbered in hexadecimal), built from [`docs/`](docs/README.md) |
-| [`thesis/latex/short_version_abridgements.md`](thesis/latex/short_version_abridgements.md) | What the short version keeps from Draft 2, and what it leaves out, section by section |
+| [`thesis/latex/short_version_abridgements.md`](thesis/latex/short_version_abridgements.md) | What the short version keeps from the full draft, and what it leaves out, section by section. It calls Draft 3 by its earlier name, Draft 2 |
 
 The PDFs are built from Markdown sources, [`thesis/short_version.md`](thesis/short_version.md),
-[`thesis/draft2.md`](thesis/draft2.md) and `docs/`; see *Building the PDFs* below.
+[`thesis/draft3.md`](thesis/draft3.md) and `docs/`; see *Building the PDFs* below.
 
 ## The model: `src/pcsr/` and `docs/`
 
@@ -104,7 +104,7 @@ The build needs [pandoc](https://pandoc.org) and either XeLaTeX (TeX Live) or
 
 ```bash
 cd thesis/latex
-python3 build_tex.py                   # draft2.tex and draft2.pdf
+python3 build_tex.py                   # draft3.tex and draft3.pdf
 python3 build_tex.py --doc short       # short_version.tex and short_version.pdf
 python3 build_tex.py --doc supplement  # technical_supplement.tex and .pdf, from docs/
 ```
@@ -183,13 +183,19 @@ the aggregate from the source files. Please cite the article:
 │
 ├── thesis/                            THE PAPER
 │   ├── short_version.md               the submission, about 6,000 words
-│   ├── draft2.md                      the full draft
+│   ├── draft3.md                      the full draft
 │   ├── contribution_statement.md
-│   ├── draft3.md                      the list of prose changes the refactoring required
+│   ├── refactoring_prose_changes.md   the prose changes the refactoring required
 │   ├── refactoring_report.md          speed and numerical agreement after the refactoring
 │   ├── reply_goodman_stuhlmuller_2013.md    an argument that is not part of the paper
 │   ├── figures                        a link to figures/out/
-│   └── latex/                         build_tex.py, and the .tex and .pdf files it builds
+│   └── latex/
+│       ├── build_tex.py               builds the .tex and .pdf files from the Markdown sources
+│       ├── draft3.tex, draft3.pdf     the full draft
+│       ├── short_version.tex, short_version.pdf    the submission, on A4
+│       ├── short_version_lttrsize.tex, short_version_lttrsize.pdf    the same, on US letter
+│       ├── technical_supplement.tex, technical_supplement.pdf    the supplement, from docs/
+│       └── short_version_abridgements.md, short_version_abridgements.pdf    what the short version leaves out of the full draft
 ├── figures/                           THE PAPER'S FIGURES
 │   ├── fig01_architecture.py … fig11_network.py    one module per figure
 │   ├── common.py                      the shared style and helpers

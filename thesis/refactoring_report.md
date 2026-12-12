@@ -6,7 +6,7 @@ The refactoring turned the project's single Jupyter notebook into an ordinary co
 
 C is faster here because it is translated into machine instructions before it runs, whereas the notebook went through Python and PyTorch for every small operation, and on arrays of only 101 numbers that overhead took far longer than the arithmetic itself.
 
-One settlement of the network now takes 0.12 s in place of 6.3 s (about 50 times faster), and the full evaluation takes 31 s in place of 15 minutes (about 29 times faster). The results are the same: 99% of the printed numbers are identical, and the rest differ only through rounding or random draws.
+One settlement of the network now takes 0.12 s in place of 6.3 s (about 50 times faster), and the full evaluation takes 31 s in place of 15 minutes (about 29 times faster). The results are the same: 99% of the printed numbers are identical, and the rest differ only through rounding or random draws. Both versions ran on the CPU of the same computer, a Mac Studio with an Apple M2 Max chip; neither uses the GPU.
 
 ## One settlement
 
@@ -71,7 +71,9 @@ Six of the eight diagnostic plots are pixel-identical to the notebook's. In the 
 
 ## How this was measured
 
-- **Machine:** both versions ran on 11 December 2026 on the same Apple M2 Max laptop, one after the other, with Python 3.11.15 and NumPy 2.4.6. The notebook used PyTorch 2.13.0 on the CPU.
+- **Machine:** a Mac Studio (2023) with an Apple M2 Max chip (12 CPU cores: 8 performance and 4 efficiency) and 32 GB of memory, running macOS 26.6.2. Both versions ran on it on 11 December 2026, one after the other.
+- **CPU or GPU:** CPU only, in both versions. PyTorch can use a GPU, but the notebook kept all its arrays on the CPU, and the package's NumPy and C code has no GPU part. One settlement keeps one CPU core busy in either version, so the gain does not come from using more cores.
+- **Software:** Python 3.11.15 and NumPy 2.4.6; the notebook also used PyTorch 2.13.0.
 - **Versions:** "before" is the notebook at commit `efbd587`; "now" is the package at commit `8352c1b`.
 - **Settlement times:** medians of 3 to 5 runs in the notebook's version and 20 in the package, without recording every step unless stated.
 - **Full evaluation:** one run of the notebook, and the median of three runs of the package (31.3 to 31.8 s).

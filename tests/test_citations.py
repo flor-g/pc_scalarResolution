@@ -20,7 +20,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-PAPER = [ROOT / "thesis" / "draft2.md", ROOT / "thesis" / "short_version.md"]
+PAPER = [ROOT / "thesis" / "draft3.md", ROOT / "thesis" / "short_version.md"]
 
 # unit as cited -> the docs/ file that holds it
 UNITS = {"1": "ts1_scalar_inference", "2": "ts2_bogacz_construction", "3": "ts3_network",

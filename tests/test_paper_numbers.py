@@ -17,7 +17,7 @@ every report the file holds, without writing anything, and requires the same fil
 `python -m pytest -m "not slow"` to skip it.
 
 Coverage, 11 December 2026: every number in short_version.md that a report computes, and the
-quotations in draft2.md of the same blocks. Not covered in draft2.md: the override estimate's ratio,
+quotations in draft3.md of the same blocks. Not covered in draft3.md: the override estimate's ratio,
 the node-count ladder, the plane's counts and their half-width ladder, the atoms ladder, and the
 quotations of blocks F.10 (c), F.12, F.13, F.15 and F.16, which were checked by hand against results/.
 """
@@ -34,7 +34,7 @@ from pcsr import numbers
 
 ROOT = Path(__file__).resolve().parent.parent
 SHORT = "thesis/short_version.md"
-DRAFT = "thesis/draft2.md"
+DRAFT = "thesis/draft3.md"
 
 WORDS = "zero one two three four five six seven eight nine ten".split()
 NUMBER = r"[−+\-]?\d[\d,]*(?:\.\d+)?"
@@ -82,7 +82,7 @@ SWEEP = "ts5_strong_lambda/prior sweep"
 
 
 def table_1(file, first):
-    """Table 1: mass on the cell of *all* under *some* at Lambda = 512. draft2.md has P_0(all) first."""
+    """Table 1: mass on the cell of *all* under *some* at Lambda = 512. draft3.md has P_0(all) first."""
     out = []
     for name, label in PRIORS.items():
         some = f"{SWEEP}/{name}/some"
@@ -149,7 +149,7 @@ ENTRIES = [
     entry(SHORT, "The truth judgements also call into question", "without the {} participants",
           at("tsc_xiang/F.15/c/artifact/participants"), "word"),
 
-    # ------------------------------------------------------------------ draft2.md
+    # ------------------------------------------------------------------ draft3.md
     entry(DRAFT, "tests a more concentrated expectation of the upper endpoint", "with {} per cent",
           at(f"{SWEEP}/delta (all)/prior_upper_mass"), "pct.1f"),
     *table_1(DRAFT, 2),

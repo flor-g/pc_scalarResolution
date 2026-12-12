@@ -1,6 +1,6 @@
 # Figure plan for the paper
 
-**Sources:** `draft2.md` (the paper currently has **no figures**) and `main.ipynb` as published at flor-g.github.io/thesis (27 cells, **8 figures**, all in Text cells 4, 4b and 6; the appendices nbax A–G have none).
+**Sources:** `draft2.md`, now `draft3.md` (the paper currently has **no figures**) and `main.ipynb` as published at flor-g.github.io/thesis (27 cells, **8 figures**, all in Text cells 4, 4b and 6; the appendices nbax A–G have none).
 
 **Recommendation in one line:** five figures are essential: an architecture schematic, the five-prior comparison, the Λ×α plane, the adjective degree profiles, and the antonym comparison. Only one of them can be adapted from an existing notebook figure.
 

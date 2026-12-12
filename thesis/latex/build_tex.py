@@ -1,12 +1,12 @@
-"""Build thesis/latex/draft2.tex (and .pdf) from thesis/draft2.md with the figures.
+"""Build thesis/latex/draft3.tex (and .pdf) from thesis/draft3.md with the figures.
 
-    python build_tex.py            # writes draft2.tex and compiles draft2.pdf with xelatex, else tectonic
+    python build_tex.py            # writes draft3.tex and compiles draft3.pdf with xelatex, else tectonic
     python build_tex.py --doc short   # the same for short_version.md (author: Sicong Flora Gu)
-    python build_tex.py --no-pdf   # writes draft2.tex only
+    python build_tex.py --no-pdf   # writes draft3.tex only
     python build_tex.py --doc short --papersize letter   # US letter: short_version_lttrsize.tex and .pdf
     python build_tex.py --doc supplement   # technical_supplement.tex and .pdf, from docs/
 
-thesis/draft2.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
+thesis/draft3.md stays the single source. It is edited in Obsidian, so its math uses $...$ and
 $$...$$ (Obsidian does not render \\(...\\) or \\[...\\]); pandoc reads both. Figure placements are marked in it by HTML comments,
 `<!-- FIGURE key -->`, which this script replaces by LaTeX figure environments; the Obsidian embed under each marker,
 `![[figNN_name.png|Fig. N. Title]]` after a blank line, shows the figure while editing and is dropped here. References
@@ -102,9 +102,9 @@ FIGURES = {
 NUMBER = {}      # figure number -> key, set per document from the order of its FIGURE markers
 
 # Documents this script builds. The short version's captions are read from its own "**Fig. N.**" lines,
-# since FIGURES' captions point to draft 2's sections; its title page carries the submission details.
+# since FIGURES' captions point to draft 3's sections; its title page carries the submission details.
 DOCS = {
-    "draft2": dict(source="../draft2.md", out="draft2", subtitle="Undergraduate thesis, Draft 2",
+    "draft3": dict(source="../draft3.md", out="draft3", subtitle="Undergraduate thesis, Draft 3",
                    md_captions=False, titlepage_lines=None, contents_before="# 0. Introduction",
                    unlisted=(), appendices=()),
     # The short version's title page puts a left-aligned block of submission details under the author;
@@ -251,7 +251,7 @@ def prepare(md, doc):
     # the image lines under each FIGURE marker are for viewing in Obsidian; the LaTeX figure replaces them
     md = re.sub(r"^!\[\[[^\]\n]+\.png(?:\|[^\]\n]*)?\]\][ \t]*\n?", "", md, flags=re.M)
     md = re.sub(r"\bH([12])₀", lambda m: f"H{m.group(1)}\\textsubscript{{0}}", md)   # no U+2080 glyph in STIX
-    # draft2.md writes the semantic brackets as ⟦ ⟧ so that Obsidian's MathJax renders them (it has no
+    # draft3.md writes the semantic brackets as ⟦ ⟧ so that Obsidian's MathJax renders them (it has no
     # \llbracket); map them back to the macros, with a space only where a letter would otherwise join the name
     md = re.sub(r"[⟦⟧](?=([A-Za-z])?)",
                 lambda m: {"⟦": r"\llbracket", "⟧": r"\rrbracket"}[m.group(0)] + (" " if m.group(1) else ""), md)
@@ -295,8 +295,8 @@ def main(argv=None):
                         help="TeX engine (default: xelatex if installed, else tectonic)")
     parser.add_argument("--date", default=None, help='date on the title page (default: today, e.g. "30 November 2026")')
     parser.add_argument("--author", default="Sicong Flora Gu", help="author line on the title page")
-    parser.add_argument("--doc", choices=tuple(DOCS), default="draft2",
-                        help="document to build: draft2, short or supplement (default: draft2)")
+    parser.add_argument("--doc", choices=tuple(DOCS), default="draft3",
+                        help="document to build: draft3, short or supplement (default: draft3)")
     parser.add_argument("--word-count", default=None, help="word count on the short version's title page")
     parser.add_argument("--papersize", choices=("a4", "letter"), default="a4",
                         help="page size (default: a4); letter writes <out>_lttrsize.tex and .pdf")
