@@ -517,6 +517,14 @@ Instructions (the author, verbatim):
   list of changes, each item marked done.
 - 11 December 2026: the prose pass made (`c9a70c3` to `e3dd22a` and the commit that records it;
   `thesis/draft3.md` §5 gives each item, what was found, and what is left for the author)
+- 11 December 2026: "change printed lines to match. Reproduce the number somewhere." (the two items
+  the prose pass left). The reports, the raised messages and one figure title now use TS1–TSD, the
+  equations' new numbers, and "this supplement" or "this report": 77 lines of `results/`, the 35
+  counted before plus the headings in capitals and the equation numbers. `test_against_baseline`
+  gains rule 6 (the new names are put into the baseline's line, then the line is compared as before)
+  and rule 7 (a line added after the baseline, by its exact text). The learning probe of
+  `tc4_evaluation.md` line 134 is reproduced by Eq. (20) at τ_θ = 20, run on past its halt to 60
+  updates; `results/tc4_evaluation.txt` line 77 and `numbers.json` hold it. No other number changed.
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase

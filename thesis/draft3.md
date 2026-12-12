@@ -292,10 +292,15 @@ Found in the pass and corrected:
 Left for the author:
 
 - `tc4_evaluation.md` 134 quotes a learning probe ($\theta_u=-7.567$ after $60$ updates,
-  gradient $-0.627$) that neither `results/` nor `results/baseline/` prints.
+  gradient $-0.627$) that neither `results/` nor `results/baseline/` prints. *Done the same day, on
+  the author's word ("Reproduce the number somewhere"): TS4's report runs Eq. (20) on past its halt
+  to 60 updates and prints the three values (`results/tc4_evaluation.txt` line 77). The sentence no
+  longer calls this the probe's endpoint, which is its halt, after 15 updates.*
 - The code and the reports' printed text still name the units the notebook's way: 35 printed
   lines (in `results/`) and 172 lines of `src/pcsr/`, in comments and print statements.
-  Rewording a printed line changes a report's text, as the tc6 line did.
+  Rewording a printed line changes a report's text, as the tc6 line did. *The printed lines are done
+  ("change printed lines to match"): 77, with the headings and the equation numbers. The comments and
+  docstrings of `src/pcsr/` keep the former names.*
 - `short_version_abridgements.pdf` was printed from a browser and is not rebuilt; its source, the
   `.md`, has the new counts.
 - Four overfull boxes in the supplement PDF (18.0 pt and less) and one in the short version's
