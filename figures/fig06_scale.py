@@ -13,15 +13,17 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 
+from pcsr.grid import exclusion_indicator
+
 import common as C
 
 ENTRY_COLOURS = {"no": "#7570b3", "some": "#1b9e77", "all": "#d95f02"}
 
 
-def make(ns, args=None):
+def make(args=None):
     C.style()
-    net = ns["evaluation_network"]
-    z = C.np_(net.zeta)
+    net = C.network()
+    z = np.asarray(net.zeta)
     n = int(round(net.num_atoms))
     Z = float(z[-1])
 
@@ -39,7 +41,7 @@ def make(ns, args=None):
         ax_a.axvline(x, color="k", lw=0.9, ls="--")
         ax_a.text(x, -0.55, lab, ha="center", va="top", fontsize=7)
     for row, y in enumerate(("no", "some", "all")):
-        chi = C.np_(ns["exclusion_indicator"](y, net.zeta, net.theta_L))
+        chi = np.asarray(exclusion_indicator(y, net.zeta, net.theta_L))
         excluded = chi > 0.5
         ax_a.fill_between(z, 2.6 - row - 0.32, 2.6 - row + 0.32, where=excluded, step="mid",
                           color=ENTRY_COLOURS[y], alpha=0.75, lw=0)
@@ -59,7 +61,7 @@ def make(ns, args=None):
     ], loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, fontsize=6.5)
 
     # (b) the utility basis
-    B = C.np_(net.basis)
+    B = np.asarray(net.basis)
     odd = [j for j in range(B.shape[1]) if np.allclose(B[:, j], -B[::-1, j], atol=1e-9)]
     even = [j for j in range(B.shape[1]) if np.allclose(B[:, j], B[::-1, j], atol=1e-9)]
     for j in range(B.shape[1]):
@@ -77,5 +79,4 @@ def make(ns, args=None):
 
 
 if __name__ == "__main__":
-    import nbenv
-    print(make(nbenv.load()))
+    print(make())

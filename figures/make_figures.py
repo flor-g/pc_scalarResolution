@@ -1,16 +1,15 @@
-"""Draw the paper's figures from main.ipynb's definitions.
+"""Draw the paper's figures from the package pcsr (src/pcsr/).
 
-Usage, from thesis/ or thesis/figures/:
+Usage, from any folder (`make figures` runs the first line):
 
     python figures/make_figures.py                  # every figure the data allow
     python figures/make_figures.py --only 2 3 7     # selected figures
     python figures/make_figures.py --data-root DIR  # DIR contains data/xiang_2022/
     python figures/make_figures.py --refit          # recompute the located fits (Figs. 4, 10)
-    python figures/make_figures.py --refresh        # recompute the cached Lambda x alpha planes
+    python figures/make_figures.py --verbose        # print the values the figures show
 
-Output: figures/out/figNN_*.pdf and .png. The Lambda x alpha planes are cached in
-figures/out/cache/ (a few seconds each; delete the folder or pass --refresh after changing
-the notebook).
+Output: figures/out/figNN_*.pdf and .png. The located fits of Figs. 4 and 10 are read from
+results/numbers.json (`python -m pcsr run tsc` writes them) unless --refit is given.
 """
 
 import argparse
@@ -22,8 +21,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+import pcsr  # noqa: E402
+
 import common as C  # noqa: E402
-import nbenv  # noqa: E402
 
 FIGURES = {
     1: "fig01_architecture",
@@ -40,13 +40,13 @@ FIGURES = {
 }
 
 
-def refit(ns):
-    """Each class's located full-network fit, as Appendix F's F.2-F.3 compute it."""
+def refit(F):
+    """Each class's located full-network fit, as TSC's F.2-F.3 compute it."""
     fits = {}
-    for cls in ns["CLASSES_F"]:
-        best = max((ns["class_r_squared"](cls, n, lam, "model")[0], n, lam)
-                   for n in ns["N_LADDER_F"] for lam in ns["LAMBDA_LADDER_F"])
-        f = ns["locate_fit"](cls, "model", best[1], best[2])
+    for cls in F.CLASSES_TSC:
+        best = max((F.class_r_squared(cls, n, lam, "model")[0], n, lam)
+                   for n in F.N_LADDER_TSC for lam in F.LAMBDA_LADDER_TSC)
+        f = F.locate_fit(cls, "model", best[1], best[2])
         fits[cls] = (f["n"], f["lam"])
     return fits
 
@@ -54,28 +54,27 @@ def refit(ns):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--only", nargs="*", type=int, help="figure numbers to draw")
-    parser.add_argument("--notebook", default=nbenv.DEFAULT_NOTEBOOK)
     parser.add_argument("--data-root", default=None, help="folder that contains data/xiang_2022/")
     parser.add_argument("--refit", action="store_true", help="recompute the located (n, Lambda) fits")
-    parser.add_argument("--refresh", action="store_true", help="recompute cached planes")
     parser.add_argument("--no-z", dest="with_z", action="store_false",
                         help="skip the supplementary plane at five half-widths (fig03s)")
     parser.add_argument("--verbose", action="store_true", help="print the values each figure shows")
     args = parser.parse_args(argv)
 
-    ns = nbenv.load(args.notebook, data_root=args.data_root, verbose=True)
-    if args.refresh:
-        for Z in (5.0, 6.0, 7.0, 8.0, 10.0):
-            C.plane(ns, Z=Z, refresh=True)
+    if args.data_root:
+        os.environ["PCSR_DATA_ROOT"] = os.path.abspath(args.data_root)
+    F = C.tsc()
+    print("pcsr from", os.path.dirname(pcsr.__file__))
+    print("TSC's data:", "found" if F else "missing")
     args.fits = None
-    if args.refit and ns["DATA_AVAILABLE"]:
-        args.fits = refit(ns)
+    if args.refit and F:
+        args.fits = refit(F)
         print("located fits:", args.fits)
 
     for number in args.only or sorted(FIGURES):
         module = importlib.import_module(FIGURES[number])
         start = time.time()
-        paths = module.make(ns, args)
+        paths = module.make(args)
         status = ", ".join(os.path.relpath(p, HERE) for p in paths) or "skipped"
         print(f"Fig. {number:>2}  {time.time() - start:5.1f} s  {status}")
 

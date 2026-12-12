@@ -1,0 +1,81 @@
+TS9: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)
+  no    c = [-9.11909, -12.83178]   <mu_u, c> = -21.9509
+  some  c = [+9.11909, -24.36744]   <mu_u, c> = -15.2484
+  all   c = [+9.11909, -12.83178]   <mu_u, c> = -3.7127
+  sum   c = [+9.11909, -50.03100]   <mu_u, c> = -40.9119
+  theta_u* = -28.4375; dF~/dtheta_u there = 1.5e-15
+
+  THE SIGN OF theta_u*, against the signs with which ell_0 and phi_L enter c_y
+    ell_0 - phi_L  (Eq. 9, the model)        sum <mu_u, c> =  -40.912   maximizer -28.4375
+    -ell_0 + phi_L (both signs reversed)     sum <mu_u, c> =  +40.912   maximizer +28.4375
+    -ell_0 - phi_L (ell_0's sign reversed)   sum <mu_u, c> =  +70.686   maximizer +22.5779
+    ell_0 + phi_L  (phi_L's sign reversed)   sum <mu_u, c> =  -70.686   maximizer -22.5779
+    (the model's row matches the network's theta_u* to 0.0e+00)
+  Bogacz's Eq. (25) model at u = 2: theta* = u / v_p = 0.667 at v_p = 3, 2.000 at v_p = 1; no maximizer at v_p = 0
+
+  EXACT SOLVABILITY AT theta_u*
+    cos(mu_u, c_y) = -0.986, -0.414, -0.167   (no, some, all)
+    ||r_S|| = 22.47, 15.76, 22.47;  F~(theta_u*) = -420.209 (mean over the three)
+    largest ||c_a - c_b|| = 21.58
+
+  ALTERNATIVE SPACES
+    phi_u* rebuilt from c_y alone agrees with the fixed point to 0.0e+00
+    theta_u* by exposure:
+      no                -11.2844
+      some              -44.1766
+      all               -65.7004
+      no, some          -24.7250
+      no, all           -19.1053
+      some, all         -48.3901
+      no, some, all     -28.4375
+
+TS9: THE RAY <mu_u, sum_y c_y> = 0, AND theta_u* PASSING THROUGH IT
+  Eq. (9.2)'s two roots have the product -S / sigma_u, a constant, so theta_u* and the
+  other stationary point are reciprocal up to that factor: theta_u* is large exactly
+  where the coupling is small, and changes sign with it.
+    ell_0           <mu_u,sum c>     theta_u*    theta_min   product  -S/sigma_u
+    gaussian            -40.9119     -28.4375     0.070330  -2.00000    -2.00000
+    flat                 +0.0594    5950.6256    -0.000336  -2.00000    -2.00000
+    skewed low          -50.7717     -14.5079     0.137856  -2.00000    -2.00000
+    skewed high         +21.2355      55.0081    -0.036358  -2.00000    -2.00000
+  So the -40.9119 TS9 quotes is the DEFAULT base world prior's margin, not a bound:
+  at n = 10 and Lambda = 8 the flat base world prior's coupling is three orders of magnitude
+  smaller and of the opposite sign, and that row is one TS4's report prints.
+
+  THE RAY IS CROSSED BY VARYING n ALONE, with mu_u at its stipulated value.
+  Under the flat base world prior at Lambda = 8 the coupling changes sign between two rungs, so
+  theta_u* diverges between them. The mass criteria are printed beside it:
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)    mass shift mass position
+       8   2.7081   +3.0172e-01     1238.94 +4.8607e-02    0.1133          no         met
+       9   2.8332   +1.9410e-01     1875.20 +3.8335e-02    0.0954          no         met
+      10   2.9444   +5.9413e-02     5950.63 +2.9492e-02    0.0799          no         met
+      11   3.0445   -1.0308e-01    -3322.90 +2.2010e-02    0.0664          no         met
+      12   3.1355   -2.9412e-01    -1125.03 +1.5790e-02    0.0549          no         met
+      15   3.3673   -7.6484e-01     -399.92 +6.6662e-03    0.0369          no         met
+  theta_u* changes sign across the ray while both q readings vary monotonically and
+  neither criterion changes status. The next block is why.
+
+  WHY THE READINGS DO NOT FEEL IT: phi_S* HAS ONE LIMIT AS |theta_u| -> inf,
+  REACHED FROM BOTH SIGNS. Under the flat base world prior at Lambda = 8, for "some":
+      |theta_u|  max|phi_S*(+) - phi_S*(-)|  mode zeta (+)  mode zeta (-)
+          1e+02                   2.290e-02          0.720          0.720
+          1e+03                   2.290e-03          0.720          0.720
+          1e+04                   2.290e-04          0.720          0.720
+          1e+05                   2.290e-05          0.720          0.720
+          1e+06                   2.290e-06          0.720          0.720
+    The gap falls like 1/|theta_u|, so the two branches meet in one limit field and
+    the ray is a pole of theta_u* and not of anything the evaluation reads off.
+    Eq. (9.2) still REQUIRES the coupling to be nonzero: exactly on the ray there is
+    no interior maximizer to report, which is what the constructor refuses.
+
+  BATCHED AGAINST PER-PRESENTATION UPDATES OF Eq. (20), from theta_u(0) = 0
+    (reduced gradient checked against the fixed point to 7.1e-15; tau_theta = 20)
+      cycles     batched  per-presentation       gap
+          10     -4.7118           -4.6987   1.3e-02
+         100     -8.5710           -8.5594   1.2e-02
+        1000    -14.4810          -14.4782   2.7e-03
+       10000    -22.4614          -22.4612   1.8e-04
+      100000    -28.1945          -28.1948   3.0e-04
+      400000    -28.4375          -28.4378   3.1e-04
+    theta_u* = -28.4375: the batched flow ends 3.3e-05 from it and the per-presentation flow 2.8e-04
+

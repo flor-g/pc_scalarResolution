@@ -1,0 +1,123 @@
+{
+  "source": {
+    "notebook": "main.ipynb",
+    "commit": "efbd587",
+    "blob": "b05ae3ea02f389f7b9285d40a60c116d08de0601"
+  },
+  "rule": "text = the cell's stdout streams concatenated; plots in order of appearance",
+  "outputs": {
+    "ts4_evaluation": {
+      "cell": 7,
+      "file": "ts4_evaluation.txt",
+      "sha256": "108b4f24996c32fc3c43171bf49683073e0800ee768b6dc3d9d478d60b245255",
+      "lines": 272,
+      "plots": [
+        {
+          "file": "ts4_evaluation_plot1.png",
+          "sha256": "8009a3fab37bf6c273988b6e7be37f931e3009a3a40669a8ce1d35ae3f5ee64a",
+          "after_line": 229
+        },
+        {
+          "file": "ts4_evaluation_plot2.png",
+          "sha256": "ea4ce0dce72dfd84118712508e87b6dbaf2d50d45cd4c288ffe622b999671949",
+          "after_line": 229
+        }
+      ]
+    },
+    "ts5_strong_lambda": {
+      "cell": 9,
+      "file": "ts5_strong_lambda.txt",
+      "sha256": "b863a602918c751edea16ec8040faa12ecb4ef4027dcf592743afafcce521942",
+      "lines": 312,
+      "plots": [
+        {
+          "file": "ts5_strong_lambda_plot1.png",
+          "sha256": "a0cd0d9c64c7278380d616727a34b608ca26215f974e3e83c90933db1f23a4c9",
+          "after_line": 230
+        },
+        {
+          "file": "ts5_strong_lambda_plot2.png",
+          "sha256": "fee6ca1865633f7b20d5f5278587ee4ad5a51dc319fca30bc35dd613979edbbc",
+          "after_line": 230
+        },
+        {
+          "file": "ts5_strong_lambda_plot3.png",
+          "sha256": "b714096d621193323ccab2ac93719ed6c50e924522180d5c2245ba9baedd5ded",
+          "after_line": 230
+        }
+      ]
+    },
+    "ts6_probes": {
+      "cell": 11,
+      "file": "ts6_probes.txt",
+      "sha256": "a102fb2165ff05cc0472bf0d8cfe6348e9b5711e5d2429896e7919153f82297a",
+      "lines": 175,
+      "plots": []
+    },
+    "ts7_lambda_alpha_sweep": {
+      "cell": 13,
+      "file": "ts7_lambda_alpha_sweep.txt",
+      "sha256": "abd5acb14b6bae083c40dc57329aa09471f7a5606965e5476d69584db5f9fe8d",
+      "lines": 196,
+      "plots": [
+        {
+          "file": "ts7_lambda_alpha_sweep_plot1.png",
+          "sha256": "d922fb41e414dd04e9f38934828a9fa3693a4b62a02dc338e5347a20888520e4",
+          "after_line": 196
+        },
+        {
+          "file": "ts7_lambda_alpha_sweep_plot2.png",
+          "sha256": "695440dc6cb4227ac5b5fe31bbf5b76a6d1809795776cfec6606ca4470a42556",
+          "after_line": 196
+        },
+        {
+          "file": "ts7_lambda_alpha_sweep_plot3.png",
+          "sha256": "8c23e9106da638319d15aceef80b81b7e4e366fe1e478241c58bf99e57b8d2a7",
+          "after_line": 196
+        }
+      ]
+    },
+    "ts8_threshold": {
+      "cell": 15,
+      "file": "ts8_threshold.txt",
+      "sha256": "84d5f9304e8eb3d0b03aaa148dc12b8b4f13cce4c97e8717ff6095793f433eb1",
+      "lines": 393,
+      "plots": []
+    },
+    "ts9_gain": {
+      "cell": 17,
+      "file": "ts9_gain.txt",
+      "sha256": "0c8449894505e64e5f005f1c154d5c4b31421f8ea0fcd5e3bc9a594da71bf1a8",
+      "lines": 81,
+      "plots": []
+    },
+    "tsa_utility_basis": {
+      "cell": 19,
+      "file": "tsa_utility_basis.txt",
+      "sha256": "84ec6a38b1568664d91135d7fd33796cedec339ae0c0f9f09a329cc0656a9c9c",
+      "lines": 133,
+      "plots": []
+    },
+    "tsb_exclusion": {
+      "cell": 21,
+      "file": "tsb_exclusion.txt",
+      "sha256": "9c007dcb16e8f57fc1f8dc0f066c160627df03d349354c4ec15dc56657d2730f",
+      "lines": 79,
+      "plots": []
+    },
+    "tsc_xiang": {
+      "cell": 23,
+      "file": "tsc_xiang.txt",
+      "sha256": "b1eedbfb80c0714ffc719a7b07cd0c060ee7cb22dcd3435a45b35e61691db6b4",
+      "lines": 478,
+      "plots": []
+    },
+    "tsd_complexity": {
+      "cell": 25,
+      "file": "tsd_complexity.txt",
+      "sha256": "fdc0ea7f041e28919fc06032696840d0dcea0d4b5613197f1083941c25bb34bc",
+      "lines": 65,
+      "plots": []
+    }
+  }
+}

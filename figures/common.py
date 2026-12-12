@@ -1,6 +1,10 @@
-"""Shared style, helpers and cached computations for the paper's figures.
+"""Shared style, helpers and the Lambda x alpha plane for the paper's figures.
 
-Visual encoding (kept from the notebook's own figures, and used in every figure):
+Every model quantity comes from the package `pcsr` (src/pcsr/): the network, the priors, the
+criteria's read-outs and TSC's readers and fits. The located full-network fits are read
+from results/numbers.json, which `python -m pcsr run tsc` writes.
+
+Visual encoding (kept from the diagnostic plots, pcsr.plots, and used in every figure):
     base world prior      grey, thin
     literal listener      blue, dashed
     tempered control      green, dotted
@@ -9,7 +13,7 @@ Visual encoding (kept from the notebook's own figures, and used in every figure)
     cell of *all*         light red shading
 """
 
-import math
+import functools
 import os
 
 import matplotlib
@@ -17,11 +21,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-import torch  # noqa: E402
+
+from pcsr import numbers  # noqa: E402
+from pcsr.grid import exclusion_indicator  # noqa: E402
+from pcsr.network import default_network  # noqa: E402
+from pcsr.priors import beta_world_prior  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
-CACHE = os.path.join(OUT, "cache")
 
 PRIOR = dict(color="0.55", lw=0.9, label="base world prior")
 LITERAL = dict(color="#1f5fa8", lw=1.2, ls="--", label=r"literal listener $q_{\mathrm{lit}}$")
@@ -43,10 +50,41 @@ PRIOR_LABELS = {
 CLASS_LABELS = {"absolute_max": "maximum standard", "absolute_min": "minimum standard"}
 IMG_LABELS = {"shape": "shapes", "artifact": "artefacts"}
 
-# Located full-network fits (paper, Sec. 4.2.2). Appendix F computes these inside
-# `appendix_f_report` without storing them; pass --refit to make_figures.py to
-# recompute them with the notebook's `locate_fit`.
-FIT = {"absolute_max": (16, 7.19), "absolute_min": (4, 21.55)}
+
+@functools.cache
+def network():
+    """The evaluation network, as `python -m pcsr run` builds it."""
+    return default_network()
+
+
+@functools.cache
+def tsc():
+    """TSC's module, set on `network()`; None if its two data files are absent.
+
+    The module reads data/xiang_2022/xiang_items.csv when it is imported, from the repository
+    root or from PCSR_DATA_ROOT (make_figures.py --data-root).
+    """
+    try:
+        from pcsr.reports import tsc_xiang
+    except FileNotFoundError:
+        return None
+    if not (tsc_xiang.xiang_items and os.path.exists(tsc_xiang.EXPT2_CSV)):
+        return None
+    tsc_xiang.evaluation_network = network()      # as `tsc_xiang.run` sets it
+    return tsc_xiang
+
+
+def located_fits():
+    """Each class's located full-network fit (n, Lambda), TSC's block F.3 (Sec. 4.2.2).
+
+    Read from results/numbers.json; make_figures.py --refit recomputes them instead.
+    """
+    data = numbers.load()
+    if "tsc_xiang" not in data:
+        raise SystemExit("results/numbers.json holds no TSC numbers: "
+                         "run `python -m pcsr run tsc`, or pass --refit")
+    return {cls: (int(fit["model"]["n"]), fit["model"]["lam"])
+            for cls, fit in data["tsc_xiang"]["F.3"].items()}
 
 
 def style():
@@ -64,17 +102,15 @@ def save(fig, name):
     paths = []
     for ext in ("pdf", "png"):
         path = os.path.join(OUT, f"{name}.{ext}")
-        fig.savefig(path)
+        # No creation date in the PDF, so that an unchanged figure is saved byte for byte the
+        # same and does not show as modified in git. The PNG has none.
+        fig.savefig(path, metadata={"CreationDate": None} if ext == "pdf" else None)
         paths.append(path)
     plt.close(fig)
     return paths
 
 
 # ------------------------------------------------------------------ small helpers
-
-def np_(t):
-    return t.detach().cpu().numpy() if isinstance(t, torch.Tensor) else np.asarray(t)
-
 
 def logistic(z):
     return 1.0 / (1.0 + np.exp(-np.asarray(z, dtype=float)))
@@ -99,7 +135,7 @@ def shade_all_cell(ax, net):
 
 
 def all_region(net):
-    return (net.zeta >= net.theta_L).to(net.dtype)
+    return (net.zeta >= net.theta_L).astype(net.dtype)
 
 
 def mass(net, q, region):
@@ -108,7 +144,7 @@ def mass(net, q, region):
 
 def readouts(net, utterance="some", theta_u=None):
     """Densities in zeta: base world prior, literal listener, tempered control, full network."""
-    prior = torch.exp(net.base_log_prior)
+    prior = np.exp(net.base_log_prior)
     literal = net.read_out(net.literal_fixed_point(utterance))
     tempered = net.read_out(net.closed_form_fixed_point(utterance, theta_u=0.0)[0])
     phi_S = net.closed_form_fixed_point(utterance, theta_u=theta_u)[0]
@@ -117,35 +153,30 @@ def readouts(net, utterance="some", theta_u=None):
             "phi_S": phi_S, "literal_field": net.literal_fixed_point(utterance)}
 
 
-def leak(ns, net, utterance):
+def leak(net, utterance):
     """Mass of the settled belief on the region the entry excludes (Eq. 40)."""
     q = net.read_out(net.closed_form_fixed_point(utterance)[0])
-    excluded = ns["exclusion_indicator"](utterance, net.zeta, net.theta_L)
+    excluded = exclusion_indicator(utterance, net.zeta, net.theta_L)
     return float((net.weights * q * excluded).sum())
 
 
 # ------------------------------------------------------------------ the Lambda x alpha plane
 
-ALPHAS = [2.0 ** k for k in range(11)]          # 1 ... 1024   (Text cell 6)
+ALPHAS = [2.0 ** k for k in range(11)]          # 1 ... 1024   (TS7)
 LAMBDAS = [2.0 ** k for k in range(1, 12)]      # 2 ... 2048
-ROUNDOFF = 1e-12                                # the notebook's zero band for shifts
+ROUNDOFF = 1e-12                                # the reports' zero band for shifts
 SPACING = 0.12                                  # the default grid's node spacing
 
 
-def plane(ns, Z=6.0, alphas=ALPHAS, lambdas=LAMBDAS, refresh=False):
+def plane(Z=6.0, alphas=ALPHAS, lambdas=LAMBDAS):
     """The quantities Sec. 4.1.5 reads off the plane, cell by cell, each at its own theta_u*.
 
-    Uses the notebook's definitions: mode nodes of phi_S*, ell_0 and ell_0 - phi_L; mode
+    Uses the package's definitions: mode nodes of phi_S*, ell_0 and ell_0 - phi_L; mode
     position zeta_{k*} < theta_L; mode shift k* < k0; mass shift and mass position on the
     all-region under "some"; the domain is where the entry for "no" holds (leak < 1/2).
-    Cached in out/cache/plane_Z{Z}.npz.
+    Computed on each call: about 0.02 s a plane, so nothing is cached.
     """
-    os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, f"plane_Z{Z:g}.npz")
-    if os.path.exists(path) and not refresh:
-        data = np.load(path)
-        return {k: data[k] for k in data.files}
-    base = ns["evaluation_network"]
+    base = network()
     K = int(round(2 * Z / SPACING)) + 1
     shape = (len(alphas), len(lambdas))
     fields = ("theta_u", "mode_model", "mode_prior", "mode_literal", "zeta_model", "zeta_prior",
@@ -153,13 +184,13 @@ def plane(ns, Z=6.0, alphas=ALPHAS, lambdas=LAMBDAS, refresh=False):
               "theta_L", "upper_full", "upper_literal", "leak_no", "stiffness")
     out = {f: np.full(shape, np.nan) for f in fields}
     for i, a in enumerate(alphas):
-        prior = ns["beta_world_prior"](a, 1.0)
+        prior = beta_world_prior(a, 1.0)
         for j, lam in enumerate(lambdas):
             net = base.respawn(base_prior=prior, lexical_strength=lam,
                                grid_half_width=Z, num_nodes=K)
             r = readouts(net)
             region = all_region(net)
-            nodes = [int(torch.argmax(f)) for f in (r["phi_S"], net.base_log_prior, r["literal_field"])]
+            nodes = [int(np.argmax(f)) for f in (r["phi_S"], net.base_log_prior, r["literal_field"])]
             out["theta_u"][i, j] = net.theta_u
             out["mode_model"][i, j], out["mode_prior"][i, j], out["mode_literal"][i, j] = nodes
             out["zeta_model"][i, j] = float(net.zeta[nodes[0]])
@@ -168,12 +199,11 @@ def plane(ns, Z=6.0, alphas=ALPHAS, lambdas=LAMBDAS, refresh=False):
             out["theta_L"][i, j] = net.theta_L
             out["upper_full"][i, j] = mass(net, r["full"], region)
             out["upper_literal"][i, j] = mass(net, r["literal"], region)
-            out["leak_no"][i, j] = leak(ns, net, "no")
+            out["leak_no"][i, j] = leak(net, "no")
             out["stiffness"][i, j] = net.stiffest_state_rate()
     out["alphas"] = np.array(alphas)
     out["lambdas"] = np.array(lambdas)
     out["Z"] = np.array(Z)
-    np.savez(path, **out)
     return out
 
 
@@ -194,7 +224,7 @@ def criteria(p):
 
 
 def floor(holds, lambdas):
-    """Least sampled Lambda from which a criterion holds at every larger Lambda (Text cell 6)."""
+    """Least sampled Lambda from which a criterion holds at every larger Lambda (TS7)."""
     out = []
     for row in holds:
         value = np.nan

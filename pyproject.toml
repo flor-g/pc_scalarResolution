@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61", "cffi>=1.15"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcsr"
+version = "0.1.0"
+description = "A three-level predictive-coding network of scalar resolution, and its evaluation"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy==2.4.6",
+    "matplotlib==3.11.1",
+    "cffi==2.1.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: recomputes results (about 30 s); skip with -m \"not slow\""]

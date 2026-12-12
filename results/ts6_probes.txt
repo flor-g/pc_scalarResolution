@@ -1,0 +1,175 @@
+PART A. BASIS PARITY AND UTTERANCE SEPARATION
+  theta_L = 2.9444 (n = 9.999999999999998)
+
+  basis function  parity             no         some          all   collapsed pair
+  zeta            odd          13.68000    -13.68000    -13.68000   all = some
+  zeta^3          odd         305.46720   -305.46720   -305.46720   all = some
+  sin(zeta)       odd          -1.93935      1.93935      1.93935   all = some
+  zeta^2          even         80.48160     63.54720     80.48160   all = no
+  |zeta|          even         22.32000     13.68000     22.32000   all = no
+  cos(zeta)       even         -0.07873     -0.47943     -0.07873   all = no
+  exp(0.3 zeta)   none         18.78790      0.82872      7.50093   none
+  sigmoid(zeta)   none          5.95099      0.04901      2.98901   none
+
+  Every ODD profile collapses {some, all}; every EVEN profile collapses
+  {no, all}. m = 1 with a parity-definite basis therefore cannot separate
+  all three, whatever the profile. The implementation takes m = 2, one of
+  each parity, verified below.
+
+    B column 1: parity odd   <1,b> = -3.47e-17  b(-Z) = -0.5000  b(0) = +0.0000  b(+Z) = +0.5000
+    B column 2: parity even  <1,b> = -9.09e-16  b(-Z) = +0.6451  b(0) = -0.3227  b(+Z) = +0.6451
+    projections distinct across all three utterances: True
+      no     kappa = (9.119088137, -5.767831324)
+      some   kappa = (-9.119088137, 5.767831324)
+      all    kappa = (-9.119088137, -5.767831324)
+    B^T W ell_0 = [+0.0000, -18.5996], so c_y = B^T W ell_0 - kappa_y (Eq. 30)
+
+PART B. THE TERMINATING PRIOR mu_u   (theta_u fixed at 1)
+
+  sensitivity d(phi_S*)/d(mu_u) matches the analytic (sigma_L theta_u / S) B (I + sigma_u theta_u^2 G / S)^-1
+    max discrepancy = 2.58e-15
+
+  mu_u              no E[s]    some E[s]     all E[s]   sd|some   all-some   some-no
+  [0.0, 0.0]         0.2643       0.5364       0.7357    0.2309    +0.1993   +0.2722
+  [0.0, 1.0]         0.2541       0.5373       0.7459    0.2327    +0.2086   +0.2833
+  [1.0, 0.0]         0.2785       0.5438       0.7496    0.2306    +0.2058   +0.2653
+  [1.0, 1.0]         0.2683       0.5448       0.7597    0.2324    +0.2149   +0.2765
+  [1.0, 2.0]         0.2580       0.5459       0.7699    0.2342    +0.2239   +0.2879
+  [2.0, 1.0]         0.2830       0.5523       0.7729    0.2320    +0.2206   +0.2693
+
+  phi_S contrasts across all settings: max deviation = 1.78e-15
+  (machine epsilon: mu_u translates the common baseline and moves no
+  contrast, AT FIXED theta_u.)
+
+  reported E[s] contrast all-some ranges 0.1993 to 0.2239, a spread of 0.0246 on a mean of 0.2122, 11.6% of its own size.
+  Since the phi_S contrasts are invariant to machine epsilon, that spread
+  is produced entirely by the nonlinearity of E[s] (Eq. 25: a softmax,
+  then varsigma) acting on a common additive shift, which is the argument
+  of TS6 Part B Sec. 4, not an effect of mu_u on the utterances.
+
+  the shift of Eq. (37) across the same settings at theta_u = 1: no +0.0034 to +0.0048; some +0.0080 to +0.0109; all -0.3598 to -0.2914
+  tilt, read along [0, 1] -> [1, 1] -> [2, 1]: E[s] | some moves by +0.0075 and +0.0075 per unit of mu_u_1
+
+  THE SAME SETTINGS, EACH AT ITS OWN LEARNED theta_u*
+
+  mu_u           theta_u*      no E[s]    some E[s]     all E[s]   all-some  shift some  shift all
+  [0.0, 0.0]     degenerate: no theta_u* (TS9)
+  [0.0, 1.0]      -23.402       0.2728       0.5689       0.7272    +0.1583     +0.0008    -0.4540
+  [1.0, 0.0]      127.940       0.2720       0.5692       0.7285    +0.1593     +0.0009    -0.4514
+  [1.0, 1.0]      -28.437       0.2715       0.5684       0.7262    +0.1578     +0.0008    -0.4557
+  [1.0, 2.0]      -12.721       0.2730       0.5671       0.7218    +0.1547     +0.0008    -0.4641
+  [2.0, 1.0]      -35.993       0.2706       0.5682       0.7257    +0.1575     +0.0008    -0.4565
+
+  phi_S contrasts across the learned settings: max deviation = 3.19e-02
+  (against 1.8e-15 at fixed theta_u: re-learning theta_u* per
+  setting is the path by which mu_u moves the contrasts.)
+  along the ray mu_u = v [1, 1], each at its own theta_u*: v = 0.2, theta_u* = -143.2577, max |phi_S*(all) - phi_S*(some)| = 5.8608; v = 3, theta_u* = -8.8983, max |phi_S*(all) - phi_S*(some)| = 5.8152
+  At the default's theta_u* = -28.4375, the coefficient of Eq. (33) is
+  (sigma_L theta_u*/S) / (1 + sigma_u theta_u*^2 / S) = -0.0351,
+  so one unit of mu_u_j adds -0.0351 b_j at theta_u*, against
+  +0.3333 b_j at theta_u = 1, and with the opposite sign.
+
+PART B2. SCALES OF THE TWO ENTRIES OF mu_u
+
+  mu_u_j is a coefficient on an orthonormal column of B, so
+  theta_u * mu_u_j * b_j is a log-density field of norm theta_u * |mu_u_j|.
+
+  column       ||b_j||     b(-Z)      b(0)     b(+Z)   end-to-end   tail-centre
+  b_1          1.000000   -0.5000    0.0000    0.5000       0.9999       -0.5000
+  b_2          1.000000    0.6451   -0.3227    0.6451       0.0000        0.9678
+
+  one unit of mu_u_1 buys 1.00 nats of end-to-end tilt;
+  one unit of mu_u_2 buys 0.97 nats of tail-minus-centre.
+
+  reference magnitudes in the same norm:
+    ||ell_0||              30.3415
+    ||mu_u||                1.4142
+    ||phi_L|| (no)         23.9199
+    ||phi_L|| (some)       13.9943
+    ||phi_L|| (all)        23.9199
+    -> at theta_u = 1 the terminating prior is 21x below ell_0 in norm.
+    -> at the learned theta_u* = -28.4375 its field theta_u* B mu_u has norm 40.2167,
+       1.33x the norm of ell_0.
+
+  SIGNED SWEEP ABOUT ZERO
+
+  entry     |v|       no -v       no +v     some -v     some +v      all -v      all +v   midpoint err
+  mu_u_1   0.25      0.2608      0.2678      0.5346      0.5383      0.7322      0.7392        7.1e-15
+  mu_u_1   0.50      0.2573      0.2713      0.5328      0.5401      0.7287      0.7427        7.1e-15
+  mu_u_1   1.00      0.2504      0.2785      0.5291      0.5438      0.7215      0.7496        3.6e-15
+  mu_u_1   2.00      0.2371      0.2932      0.5217      0.5511      0.7068      0.7629        3.6e-15
+  mu_u_2   0.25      0.2668      0.2617      0.5362      0.5367      0.7332      0.7383        7.1e-15
+  mu_u_2   0.50      0.2693      0.2592      0.5360      0.5369      0.7307      0.7408        3.6e-15
+  mu_u_2   1.00      0.2744      0.2541      0.5356      0.5373      0.7256      0.7459        7.1e-15
+  mu_u_2   2.00      0.2843      0.2438      0.5348      0.5383      0.7157      0.7562        7.1e-15
+
+  phi_S*(+v) + phi_S*(-v) = 2 phi_S*(0) to 7.1e-15 in every case.
+  Zero is therefore the exact midpoint of both scales. Sec. 3 forbids it:
+  the terminating contribution theta_u B mu_u vanishes there and theta_u
+  loses identifiability (Sec. 8.5). A terminating prior sits off-centre.
+  (theta_u held at 1 above, as a control.)
+
+  THE SAME SIGNED SETTINGS, EACH AT ITS OWN LEARNED theta_u*
+
+  entry     |v|  theta* -v  theta* +v       no -v       no +v     some -v     some +v      all -v      all +v
+  mu_u_1   0.25   -514.169    514.169      0.2718      0.2718      0.5691      0.5691      0.7282      0.7282
+  mu_u_1   0.50   -256.844    256.844      0.2718      0.2718      0.5691      0.5691      0.7283      0.7283
+  mu_u_1   1.00   -127.940    127.940      0.2720      0.2720      0.5692      0.5692      0.7285      0.7285
+  mu_u_1   2.00    -63.007     63.007      0.2728      0.2728      0.5696      0.5696      0.7293      0.7293
+  mu_u_2   0.25     93.738    -93.738      0.2718      0.2718      0.5691      0.5691      0.7282      0.7282
+  mu_u_2   0.50     46.856    -46.856      0.2720      0.2720      0.5690      0.5690      0.7280      0.7280
+  mu_u_2   1.00     23.402    -23.402      0.2728      0.2728      0.5689      0.5689      0.7272      0.7272
+  mu_u_2   2.00     11.650    -11.650      0.2759      0.2759      0.5681      0.5681      0.7241      0.7241
+
+  theta_u*(-v) = -theta_u*(+v) in every row (relative gap 0.0e+00), and
+  E[s] at -v equals E[s] at +v to 0.0e+00: under learning the sign of mu_u
+  is invisible, since the network re-learns the opposite theta_u* and the
+  symmetry (theta, mu) -> (-theta, -mu) of Part B3 does the rest. The midpoint
+  identity is not testable here: at mu_u = 0 no theta_u* exists (TS9),
+  so there is no phi_S*(0) to straddle.
+
+PART B3. THE mu_u PLANE
+
+  sum_y c_y = [+9.1191, -50.0310], so TS9's
+  requirement <mu_u, sum_y c_y> != 0 fails on the two rays at
+  10.33 deg and 190.33 deg. Those are excluded, and so is
+  the origin. What is removed is a DIRECTION, not a point.
+
+  exact symmetry  phi_S*(theta, mu) = phi_S*(-theta, -mu), an identity in theta,
+  checked at theta_u in (0.7, 1, 4):
+    max deviation over 5x12 settings, 3 |theta_u|, 3 utterances = 3.6e-15
+    (bit-identical, so the sweep below covers the plane at one sign of
+     theta_u and the other sign is obtained by reflection, not re-run.)
+
+  common-mode at fixed theta_u = 1 (a control; it holds at any fixed theta_u):
+    max deviation of the all-some phi_S contrast over the plane = 3.6e-15
+    (the six settings of Sec. 3 were a sample of this; the plane confirms it.)
+
+  theta_u* over the plane (the quantity that DOES move), by direction:
+       angle      r=0.25       r=0.5         r=1         r=2         r=4
+           0     514.169     256.844     127.940      63.007      29.581  <-- near a degenerate ray
+          30    -273.911    -136.835     -68.177     -33.607     -15.849  <-- near a degenerate ray
+          60    -120.958     -60.446     -30.157     -14.947      -7.219
+          90     -93.738     -46.856     -23.402     -11.650      -5.729
+         120     -97.931     -48.949     -24.442     -12.157      -5.956
+         150    -142.473     -71.189     -35.500     -17.562      -8.415
+         180    -514.169    -256.844    -127.940     -63.007     -29.581  <-- near a degenerate ray
+         210     273.911     136.835      68.177      33.607      15.849  <-- near a degenerate ray
+         240     120.958      60.446      30.157      14.947       7.219
+         270      93.738      46.856      23.402      11.650       5.729
+         300      97.931      48.949      24.442      12.157       5.956
+         330     142.473      71.189      35.500      17.562       8.415
+
+    |theta_u*| ranges 5.729 (r=4, 90 deg) to 514.169 (r=0.25, 0 deg), a factor of 90.
+    the all-some contrast it carries ranges 13.6510 to 13.9242, a spread of 0.2732
+    against 3.6e-15 at fixed theta_u. mu_u reaches the
+    utterances only through the slow parameter, and that is the whole of it.
+
+  Note theta_u*(angle + 180) = -theta_u*(angle) exactly down the table:
+  that is the symmetry above, read off the sweep rather than assumed.
+
+  The default mu_u = [1, 1] sits at r = 1.414, 45 deg,
+  34.67 deg from the nearer degenerate ray at 10.33 deg, comfortably
+  clear of it, but the margin is a property of this ell_0 and this Lambda,
+  since sum_y c_y moves with both.
+

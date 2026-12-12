@@ -11,14 +11,14 @@ This report lists, section by section, what the short version keeps from Draft 2
 | Short version | Words | Draft 2 source | Words in Draft 2 |
 |---|---:|---|---:|
 | S1 Introduction (S1.1 RSA and prior-based strengthening; S1.2 Absolute adjectives) | 1,097 | D0, D1 | 5,412 |
-| S2 Predictive coding under the free-energy principle | 438 | D2 | 2,005 |
-| S3 Proposed architecture | 1,722 | D3 | 5,399 |
-| S4 Scalar implicature | 808 | D4.1 | 4,429 |
-| S5 Absolute adjectives from Xiang et al. (2022) | 715 | D4.2 | 4,213 |
-| S6 An additional level representing alternatives | 698 | D5 | 9,917 |
-| S7 Discussion and conclusion | 501 | D6 | 4,523 |
+| S2 Predictive coding under the free-energy principle | 443 | D2 | 2,005 |
+| S3 Proposed architecture | 1,695 | D3 | 5,399 |
+| S4 Scalar implicature | 799 | D4.1 | 4,429 |
+| S5 Absolute adjectives from Xiang et al. (2022) | 706 | D4.2 | 4,213 |
+| S6 An additional level representing alternatives | 697 | D5 | 9,917 |
+| S7 Discussion and conclusion | 500 | D6 | 4,523 |
 
-Word counts are of body prose and exclude headings, captions, displayed equations, tables, footnotes and references; each inline formula counts as one word, and tokens without a letter or digit, such as dashes, are not counted. The short version's counts are those of 4 December 2026, after Section 6 was expanded. The cuts are proportionally smallest in the architecture and the two evaluations, and largest in the conjectures (D5) and the discussion (D6). Draft 2's conclusion already places the conjectures outside the thesis about the present architecture, so the short version reduces them to a statement of the proposal, its readings of *some*, its motivations, and one sentence for each conjecture.
+Word counts are of body prose and exclude headings, captions, displayed equations, tables, footnotes and references; each inline formula counts as one word, and tokens without a letter or digit, such as dashes, are not counted. The short version's counts are those of 11 December 2026, after its citations of the technical supplement were shortened to TS1–TSD; Draft 2's are those of 4 December 2026. The cuts are proportionally smallest in the architecture and the two evaluations, and largest in the conjectures (D5) and the discussion (D6). Draft 2's conclusion already places the conjectures outside the thesis about the present architecture, so the short version reduces them to a statement of the proposal, its readings of *some*, its motivations, and one sentence for each conjecture.
 
 ## S1 Introduction (from D0 and D1)
 

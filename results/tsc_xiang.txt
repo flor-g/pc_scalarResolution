@@ -1,0 +1,478 @@
+====================================================================================================
+F.1  CONFIGURATION, AND THE CHECKS THAT IT IS THE SAME MODEL
+====================================================================================================
+  n swept over [4, 8, 16, 32, 64, 128]; Lambda over [4, 8, 16, 32, 64, 128, 256, 512, 1024]; Z = 6.0, K = 101
+    n = 256: theta_L = log(2n - 1) = 6.2364 >= Z, outside the ladder
+    n = 512: theta_L = log(2n - 1) = 6.9305 >= Z, outside the ladder
+    n = 1024: theta_L = log(2n - 1) = 7.6241 >= Z, outside the ladder
+  partition R1 in s, each class in its own orientation (endpoint image's cell first named):
+    n =   4  theta_L = 1.9459   max edges [0.2188, 0.4375, 0.6562, 0.8750]   min edges [0.1250, 0.3438, 0.5625, 0.7812]
+    n =   8  theta_L = 2.7081   max edges [0.2344, 0.4688, 0.7031, 0.9375]   min edges [0.0625, 0.2969, 0.5312, 0.7656]
+    n =  16  theta_L = 3.4340   max edges [0.2422, 0.4844, 0.7266, 0.9688]   min edges [0.0312, 0.2734, 0.5156, 0.7578]
+    n =  32  theta_L = 4.1431   max edges [0.2461, 0.4922, 0.7383, 0.9844]   min edges [0.0156, 0.2617, 0.5078, 0.7539]
+    n =  64  theta_L = 4.8442   max edges [0.2480, 0.4961, 0.7441, 0.9922]   min edges [0.0078, 0.2559, 0.5039, 0.7520]
+    n = 128  theta_L = 5.5413   max edges [0.2490, 0.4980, 0.7471, 0.9961]   min edges [0.0039, 0.2529, 0.5020, 0.7510]
+  absolute_max  -> the model's "all" (Eq. 8.1); its complement ker chi completes the ensemble
+  absolute_min  -> the model's "some" (Eq. 8.1); its complement ker chi completes the ensemble
+  this report's field-valued closed form against `closed_form_fixed_point`: 0.0e+00
+  this report's field-valued maximizer against `theta_u_stationary_points`: 0.0e+00
+  the default n = 10 inventory still learns theta_u* = -28.4375
+  the five cells partition the grid at every n, to 3.6e-15
+  the endpoint cell is the entry's own region (all: kept; some: excluded) at every n: 0 nodes differ
+
+  96 items in the file; 56 in the two modelled classes; 40 relative items carry no prediction
+  scored rows: max 160, min 120
+
+====================================================================================================
+F.2  THE PLANE: R^2 AGAINST EXPERIMENT 3 over item x position rows, at every (n, Lambda).
+     'q_lit' is the literal listener ell_0 - phi_L; 'model' this network at its own theta_u*.
+====================================================================================================
+
+  absolute_max, q_lit
+    n | Lambda       4       8      16      32      64     128     256     512    1024
+             4   0.964   0.992   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+             8   0.964   0.992   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+            16   0.963   0.992   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+            32   0.961   0.992   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+            64   0.952   0.992   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+           128   0.920   0.993   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+    best cell: n = 128, Lambda = 8, R^2 = 0.993
+
+  absolute_max, model
+    n | Lambda       4       8      16      32      64     128     256     512    1024
+             4   0.954   0.993   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+             8   0.953   0.993   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+            16   0.950   0.993   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+            32   0.933   0.993   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+            64   0.859   0.991   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+           128   0.263   0.832   0.992   0.992   0.992   0.992   0.992   0.992   0.992
+    best cell: n = 32, Lambda = 8, R^2 = 0.993
+
+  absolute_min, q_lit
+    n | Lambda       4       8      16      32      64     128     256     512    1024
+             4   0.061   0.111   0.112   0.112   0.112   0.112   0.112   0.112   0.112
+             8   0.065   0.116   0.117   0.117   0.117   0.117   0.117   0.117   0.117
+            16   0.066   0.116   0.117   0.117   0.117   0.117   0.117   0.117   0.117
+            32   0.066   0.111   0.112   0.112   0.112   0.112   0.112   0.112   0.112
+            64   0.073   0.109   0.109   0.109   0.109   0.109   0.109   0.109   0.109
+           128   0.094   0.109   0.110   0.110   0.110   0.110   0.110   0.110   0.110
+    best cell: n = 16, Lambda = 64, R^2 = 0.117
+
+  absolute_min, model
+    n | Lambda       4       8      16      32      64     128     256     512    1024
+             4   0.062   0.311   0.429   0.427   0.380   0.346   0.334   0.334   0.334
+             8   0.044   0.268   0.399   0.434   0.405   0.358   0.339   0.334   0.334
+            16   0.026   0.214   0.340   0.406   0.413   0.387   0.357   0.340   0.334
+            32   0.023   0.157   0.272   0.357   0.385   0.403   0.384   0.362   0.346
+            64   0.039   0.115   0.203   0.289   0.336   0.351   0.378   0.387   0.379
+           128   0.072   0.096   0.135   0.194   0.254   0.293   0.298   0.306   0.329
+    best cell: n = 8, Lambda = 32, R^2 = 0.434
+
+====================================================================================================
+F.3  THE FIT, LOCATED APART FROM THE PLANE. For each class and read-out, every integer n
+     from half to twice the best cell's, and for each a golden-section search in log Lambda
+     from half to twice its Lambda, both kept within the ladders. The bands are the points
+     evaluated within 0.005 of the located maximum, the width the search resolves.
+====================================================================================================
+  class         read-out     n    Lambda     R^2         n band         Lambda band   searched: n, Lambda
+  absolute_max  q_lit      126      7.75   0.993      64 to 128      5.66 to 16.00      64-128, 4-16
+  absolute_max  model       16      7.19   0.993      16 to 64       6.46 to 16.00      16-64, 4-16
+  absolute_min  q_lit        9     39.61   0.124       9 to 11      32.00 to 128.00     8-32, 32-128
+  absolute_min  model        4     21.55   0.442       4 to 4       19.03 to 23.57      4-16, 16-64
+  What each located value is:
+    absolute_max  q_lit     n: flat over the searched range;  Lambda: band reaches the searched range's edge
+    absolute_max  model     n: flat over the searched range;  Lambda: band reaches the searched range's edge
+    absolute_min  q_lit     n: interior;  Lambda: flat over the searched range
+    absolute_min  model     n: at the ladder's end;  Lambda: interior
+  The blocks below are read at each class's located fit for the full network:
+    absolute_max   n = 16, Lambda = 7.19
+    absolute_min   n = 4, Lambda = 21.55
+
+====================================================================================================
+F.4  THE CLASS PROFILES, BY IMAGE TYPE, at the located fit. Mass in each of the five positions.
+     'data' is the authors' Experiment 3; 'tempered' the tempered control, theta_u = 0 at the
+     model's sigma, (1/2)(ell_0 - phi_L).
+====================================================================================================
+
+  absolute_max shape     (16 items, n = 16, Lambda = 7.19)
+    p_0        0.128  0.019  0.033  0.009  0.811   global maximum at 5   mean position 4.36
+    q_lit      0.000  0.000  0.000  0.000  1.000   global maximum at 5   mean position 5.00
+    tempered   0.011  0.003  0.004  0.002  0.980   global maximum at 5   mean position 4.94
+    model      0.000  0.000  0.000  0.000  0.999   global maximum at 5   mean position 5.00
+    data       0.002  0.006  0.017  0.013  0.962   global maximum at 5   mean position 4.93
+
+  absolute_max artifact  (16 items, n = 16, Lambda = 7.19)
+    p_0        0.177  0.119  0.143  0.128  0.432   global maximum at 5   mean position 3.52
+    q_lit      0.005  0.002  0.001  0.001  0.991   global maximum at 5   mean position 4.97
+    tempered   0.038  0.017  0.015  0.019  0.911   global maximum at 5   mean position 4.75
+    model      0.008  0.004  0.003  0.006  0.980   global maximum at 5   mean position 4.95
+    data       0.018  0.011  0.016  0.026  0.929   global maximum at 5   mean position 4.83
+
+  absolute_min shape     (12 items, n = 4, Lambda = 21.55)
+    p_0        0.923  0.008  0.036  0.021  0.013   global maximum at 1   mean position 1.19
+    q_lit      0.000  0.103  0.520  0.214  0.162   global maximum at 3   mean position 3.43
+    tempered   0.000  0.129  0.370  0.181  0.319   global maximum at 3   mean position 3.69
+    model      0.000  0.029  0.238  0.213  0.519   global maximum at 5   mean position 4.22
+    data       0.017  0.139  0.330  0.273  0.241   global maximum at 3   mean position 3.58
+
+  absolute_min artifact  (12 items, n = 4, Lambda = 21.55)
+    p_0        0.461  0.129  0.171  0.117  0.122   global maximum at 1   mean position 2.31
+    q_lit      0.000  0.269  0.326  0.180  0.225   global maximum at 3   mean position 3.36
+    tempered   0.000  0.247  0.236  0.170  0.346   global maximum at 5   mean position 3.62
+    model      0.000  0.038  0.135  0.217  0.611   global maximum at 5   mean position 4.40
+    data       0.015  0.038  0.111  0.182  0.653   global maximum at 5   mean position 4.42
+
+====================================================================================================
+F.5  R^2 AT THE LOCATED FIT, and the two steps between the literal listener and the model:
+     'tempering' = tempered - q_lit, a finite sigma_S at theta_u = 0; 'utility' = model -
+     tempered, theta_u* at the same sigma.
+====================================================================================================
+  class           items   rows    n   Lambda    model  tempered    q_lit  tempering  utility
+  absolute_max       32    160   16     7.19    0.993     0.990    0.993     -0.003   +0.003
+  absolute_min       24    120    4    21.55    0.442     0.255    0.112     +0.143   +0.187
+  both classes       56    280        (each)    0.860     0.834    0.771     +0.063   +0.027
+
+====================================================================================================
+F.6  THE IMAGE-TYPE DIFFERENCE, class by class: shape minus artifact in the mean
+     scale position, in the elicited prior, in the data, in the literal listener and in the model.
+====================================================================================================
+  class                        shape    artifact  difference
+  absolute_max  p_0             4.36        3.52       +0.84
+  absolute_max  data            4.93        4.83       +0.09
+  absolute_max  q_lit           5.00        4.97       +0.03
+  absolute_max  model           5.00        4.95       +0.05
+  absolute_min  p_0             1.19        2.31       -1.12
+  absolute_min  data            3.58        4.42       -0.84
+  absolute_min  q_lit           3.43        3.36       +0.07
+  absolute_min  model           4.22        4.40       -0.18
+
+====================================================================================================
+F.7  THE GAP BETWEEN THE TWO CLASSES, by image condition: maximum minus minimum
+     in the mean scale position.
+====================================================================================================
+                                         shape                            artifact
+  source           max         min   max - min         max         min   max - min
+  p_0             4.36        1.19       +3.16        3.52        2.31       +1.21
+  data            4.93        3.58       +1.35        4.83        4.42       +0.41
+  q_lit           5.00        3.43       +1.56        4.97        3.36       +1.61
+  model           5.00        4.22       +0.78        4.95        4.40       +0.55
+
+====================================================================================================
+F.8  MOVEMENT FROM THE ELICITED PRIOR: the mean scale position of the literal listener,
+     the model and the data, and each one's displacement from the elicited prior. Reported, not explained.
+====================================================================================================
+    class         condition      p_0   q_lit   model    data    q_lit-p_0    model-p_0    data-p_0
+    absolute_max  shape         4.36    5.00    5.00    4.93        +0.64        +0.64       +0.57
+    absolute_max  artifact      3.52    4.97    4.95    4.83        +1.45        +1.43       +1.32
+    absolute_min  shape         1.19    3.43    4.22    3.58        +2.24        +3.03       +2.39
+    absolute_min  artifact      2.31    3.36    4.40    4.42        +1.05        +2.09       +2.11
+  the same, for the literal listener at every n of the ladder, each class at its located Lambda:
+    class         condition       n=4      n=8     n=16     n=32     n=64    n=128
+    absolute_max  shape         +0.64    +0.64    +0.64    +0.64    +0.64    +0.64
+    absolute_max  artifact      +1.45    +1.45    +1.45    +1.45    +1.44    +1.41
+    absolute_min  shape         +2.24    +2.25    +2.26    +2.25    +2.25    +2.24
+    absolute_min  artifact      +1.05    +1.07    +1.07    +1.05    +1.04    +1.06
+
+====================================================================================================
+F.9  THE PARITY OF THE TWO ENTRIES' LOADINGS at every n (TSA's argument, at
+     this report's configuration). kappa_y = B^T W chi_y: the tilt (odd) and width
+     (even) coordinates of each entry's indicator.
+====================================================================================================
+      n    tilt all   width all   tilt some  width some   tilt diff   width sum
+      4   -1.336666   -0.569358   -1.336666    0.569358     0.0e+00    -7.8e-16
+      8   -1.196280   -0.694873   -1.196280    0.694873     0.0e+00    -7.8e-16
+     16   -1.012699   -0.745134   -1.012699    0.745134     0.0e+00    -7.8e-16
+     32   -0.785921   -0.700075   -0.785921    0.700075     1.1e-16    -7.8e-16
+     64   -0.515948   -0.539628   -0.515948    0.539628     1.1e-16    -7.8e-16
+    128   -0.202780   -0.243725   -0.202780    0.243725     1.1e-16    -8.0e-16
+  at every n the maximum and minimum entries differ in the even (width) coordinate alone.
+  a cut at the midpoint of the log-odds scale carries no even component at all: width -3.9e-16
+  (the node on the cut is half-weighted; left unweighted the grid reads it as 0.0194.)
+
+====================================================================================================
+F.10 HOW FAR THE UTILITY LEVEL REACHES, AND WHAT FIXES theta_u*'s SIGN, at the located fit.
+====================================================================================================
+  (a) The ensemble is {chi, ker chi} and chi + ker chi = 1, so sum_y phi_L,y = Lambda * 1
+      and the Lambda term cancels against B^T W 1 = 0 (TSA Sec. 2):
+          sum_y c_y = B^T W (2 ell_0 - Lambda * 1) = 2 B^T W ell_0.
+      Eq. (9.2) gives theta_u* the sign of <mu_u, sum_y c_y>, so THAT SIGN IS A PROPERTY
+      OF THE PRIOR ALONE, independent of Lambda and of which entry was uttered.
+      max |sum_y c_y - 2 B^T W ell_0| over 6 n x 4 Lambda x 56 items: 2.4e-12
+
+  (b) theta_u* per condition. The SIGN VARIES ITEM BY ITEM and |theta_u*| diverges near
+      TS9's degenerate ray, so a MEAN over items is not a usable statistic here;
+      the median and the sign counts are reported instead.
+    class         image       neg  pos      median  max |theta_u*|  min |<mu,sum c>|
+    absolute_max  shape         0   16        20.8           339.6            0.4587
+    absolute_max  artifact      7    9        23.7           245.3            0.9122
+    absolute_min  shape        12    0      -129.6           253.1            8.0712
+    absolute_min  artifact     12    0      -147.3           845.9            2.4019
+
+  (c) Whether the sign reaches the belief. Eq. (24)'s limit is the same from either sign,
+      and the gap to it falls as 1/|theta_u|.
+    class         image       max |settled - Eq24|   R2 settled   R2 at Eq24
+    absolute_max  shape                    3.3e-02        0.995        0.995
+    absolute_max  artifact                 9.3e-02        0.991        0.991
+    absolute_min  shape                    1.8e-02        0.101        0.101
+    absolute_min  artifact                 1.2e-02        0.870        0.871
+
+  (d) What the amplification does, in mean scale position. Eq. (24) doubles the span(B)
+      component of the tempered control, so the utility level's displacement is measured
+      from that control; 'tempered - q_lit' is the tempering's own share.
+    class         image       tempered - q_lit  model - tempered  data - tempered  model - data
+    absolute_max  shape                  -0.06             +0.06            -0.01         +0.07
+    absolute_max  artifact               -0.22             +0.20            +0.09         +0.11
+    absolute_min  shape                  +0.26             +0.53            -0.11         +0.64
+    absolute_min  artifact               +0.25             +0.78            +0.80         -0.02
+
+====================================================================================================
+F.11 R^2 AT EVERY HALF-WIDTH Z, at the located fit, against TS8's ladder of the
+     same Z. Nodes scaled with Z to hold the spacing, as in TS8. A class whose
+     theta_L is not below Z has no row there (Eq. 8.5).
+====================================================================================================
+       Z    K    absolute_max    absolute_min
+     5.0   84           0.992           0.403
+     6.0  101           0.993           0.442
+     7.0  118           0.993           0.443
+     8.0  134           0.993           0.447
+     9.0  151           0.993           0.452
+    10.0  168           0.993           0.449
+     The Z = 6.0 row is F.5's model column, recomputed here as this block's check.
+
+====================================================================================================
+F.12 THE ANTONYM RELATION: what the entries predict for the two adjectives of one image
+     set, and Experiment 2's truth-value judgements. Positions are put in one physical
+     orientation, the first adjective's: position k of the first is 6 - k of the second.
+====================================================================================================
+  (a) The architecture. chi_some is the reflection s -> 1 - s of ker chi_all, node for
+      node, at every n of the ladder: largest difference 0.0e+00. In one physical
+      orientation the minimum entry's truth region is the maximum entry's excluded region:
+      the two regions are complementary, and every degree falls in exactly one.
+
+  (b) What that predicts at the five positions: each entry's truth value per cell of R1
+      (the share of the cell the entry keeps), summed across the pair.
+          n  maximum + minimum               full + empty (both maximum)
+          4  1.000 1.000 1.000 1.000 1.000   1.000 0.000 0.000 0.000 1.000
+          8  1.000 1.000 1.000 1.000 1.000   1.000 0.000 0.000 0.000 1.000
+         16  1.000 1.000 1.000 1.000 1.000   1.000 0.000 0.000 0.000 1.000
+         32  1.000 1.000 1.000 1.000 1.000   1.000 0.000 0.000 0.000 1.000
+         64  1.000 1.000 1.000 1.000 1.000   1.000 0.000 0.000 0.000 1.000
+        128  1.000 1.000 1.000 1.000 1.000   1.000 0.000 0.000 0.000 1.000
+
+  (c) Experiment 2: the mean over image sets with both adjectives' judgements.
+      pair               image      sets  row                     1      2      3      4      5
+      maximum + minimum  shape        12  TVJ first (k)        0.00   0.00   0.00   0.00   1.00
+                                          TVJ second (6-k)     0.92   0.87   0.84   0.80   0.01
+                                          sum                  0.92   0.88   0.84   0.81   1.00
+      maximum + minimum  artifact     12  TVJ first (k)        0.00   0.00   0.01   0.10   1.00
+                                          TVJ second (6-k)     0.96   0.76   0.62   0.46   0.01
+                                          sum                  0.96   0.76   0.63   0.56   1.01
+      full + empty       shape         2  TVJ first (k)        0.00   0.00   0.00   0.18   1.00
+                                          TVJ second (6-k)     1.00   0.00   0.00   0.00   0.00
+                                          sum                  1.00   0.00   0.00   0.18   1.00
+      full + empty       artifact      2  TVJ first (k)        0.01   0.00   0.05   0.34   0.99
+                                          TVJ second (6-k)     1.00   0.00   0.00   0.00   0.00
+                                          sum                  1.01   0.00   0.05   0.34   0.99
+      first adjective: the maximum one of each pair; full, of full + empty.
+
+====================================================================================================
+F.13 THE ANTONYM FLIP: each class's posterior against a literal listener built from the
+     data alone, the elicited prior times the mean truth judgements, normalized (L0_emp).
+     Positions are in each adjective's own orientation.
+====================================================================================================
+  (a) The flip. 24 image sets carry a maximum adjective and its minimum antonym;
+      the minimum item's elicited prior is the maximum item's reversed: largest difference 0.000.
+
+  (b) L0_emp against Experiment 3, over item x position rows; mean scale positions.
+                   image      items      R2   L0_emp    data   data - L0_emp
+      absolute_max shape         16   0.995     5.00    4.93           -0.07
+      absolute_max artifact      16   0.960     4.93    4.83           -0.10
+      absolute_min shape         12   0.211     3.30    3.58           +0.28
+      absolute_min artifact      12   0.261     3.64    4.42           +0.78
+      by adjective, both image types:
+      closed                      4   0.996     4.99    4.95           -0.03
+      empty                       4   0.997     5.00    4.91           -0.09
+      full                        4   0.987     4.95    4.90           -0.05
+      plain                       8   0.993     4.97    4.84           -0.13
+      smooth                      4   0.992     5.00    4.88           -0.12
+      straight                    8   0.934     4.92    4.86           -0.06
+      bent                        4   0.002     3.08    3.78           +0.70
+      bumpy                       4   0.348     3.63    4.14           +0.51
+      curved                      4   0.062     3.36    3.84           +0.48
+      open                        4   0.068     3.25    3.87           +0.62
+      spotted                     4   0.571     3.85    4.14           +0.30
+      striped                     4   0.545     3.67    4.23           +0.56
+
+  (c) Through the flip: L0_emp built from the antonym's judgements, 1 - TVJ(6 - k), beside
+      the one built from the item's own; R2 against the item's Experiment 3 posterior,
+      over the antonym pairs with both items scored (full and empty are not among them).
+      image      pairs   minimum: own  flipped   maximum: own  flipped
+      shape         12          0.211    0.256          0.996    0.997
+      artifact      12          0.261    0.062          0.949    0.655
+
+====================================================================================================
+F.14 THE PRIOR VARIED (a control): every item given the same base world prior, uniform over the five
+     positions, in place of Experiment 1's elicited prior. Entries, partition, ladders and
+     read-outs as above. Under this base world prior a class's items differ only in their data.
+====================================================================================================
+  (a) R^2 against Experiment 3 at the located fit of F.3 (n and Lambda as fitted on the
+      elicited prior), under each base world prior, over item x position rows.
+      class         image       rows   elicited:   q_lit  tempered   model   uniform:   q_lit  tempered   model
+      absolute_max  shape         80               0.995     0.995   0.995              0.995     0.994   0.995
+      absolute_max  artifact      80               0.991     0.985   0.991              0.990     0.990   0.990
+      absolute_max  both         160               0.993     0.990   0.993              0.992     0.992   0.992
+      absolute_min  shape         60               0.277     0.205   0.101              0.342     0.191   0.072
+      absolute_min  artifact      60               0.050     0.384   0.870              0.119     0.527   0.823
+      absolute_min  both         120               0.112     0.255   0.442              0.180     0.359   0.417
+
+  (b) The fit located again under the uniform base world prior, by F.2's plane and F.3's search.
+      class         read-out     n    Lambda     R^2         n band         Lambda band   n: reading;  Lambda: reading
+      absolute_max  q_lit       99      4.00   0.992      32 to 128      4.00 to 8.00       flat over the searched range;  flat over the searched range
+      absolute_max  model      126     11.42   0.992      32 to 128      4.00 to 16.00      flat over the searched range;  flat over the searched range
+      absolute_min  q_lit        8      4.00   0.200       8 to 14       4.00 to 8.00       interior;  flat over the searched range
+      absolute_min  model        8     11.05   0.467       4 to 8        8.00 to 13.45      flat over the searched range;  interior
+
+  (c) Movement from the uniform base world prior, whose mean scale position is 3.00, at the located fit of F.3.
+      class         condition    q_lit   model    data    q_lit-p_0    model-p_0    data-p_0
+      absolute_max  shape         4.99    4.98    4.93        +1.99        +1.98       +1.93
+      absolute_max  artifact      4.99    4.98    4.83        +1.99        +1.98       +1.83
+      absolute_min  shape         3.48    4.55    3.58        +0.48        +1.55       +0.58
+      absolute_min  artifact      3.48    4.55    4.42        +0.48        +1.55       +1.42
+      the same, for the literal listener at every n of the ladder, each class at its located Lambda:
+      class               n=4      n=8     n=16     n=32     n=64    n=128
+      absolute_max      +1.99    +1.99    +1.99    +1.99    +1.99    +1.98
+      absolute_min      +0.48    +0.50    +0.51    +0.48    +0.47    +0.49
+
+====================================================================================================
+F.15 INDIVIDUAL RESPONSES: Experiment 2 read participant by participant. Each participant
+     judged all five images of an item; in the adjective's own orientation a response is an
+     INTERVAL if it is true from a cut k up to position 5 (k = 6: true of no image).
+====================================================================================================
+  115 participant ids, 2784 participant x item cells; 48 cells with a recurring id are set aside below,
+  and kept in the mean judgements.
+  check: these responses' means against the aggregate's tvj column, largest difference 4.5e-07
+
+  (a) Responses that are intervals, by class and image type.
+      absolute_max  shape       455 / 456  = 0.998
+      absolute_max  artifact    455 / 456  = 0.998
+      absolute_min  shape       312 / 342  = 0.912
+      absolute_min  artifact    328 / 342  = 0.959
+      relative      shape       559 / 570  = 0.981
+      relative      artifact    542 / 570  = 0.951
+
+  (b) One place or several. Per item, the total-variation distance from the distribution of
+      its cuts (interval responses only) to the nearest unimodal one on k = 1..6, and its p by
+      2,000 draws of the item's size from that unimodal distribution (seed 500).
+      all participants: items whose cuts are not unimodal at p < 0.05, and the pooled cuts
+                                  items       k=1    k=2    k=3    k=4    k=5    k=6   responses
+      absolute_max  shape        0 / 16      0.00   0.00   0.00   0.02   0.98   0.00      455
+      absolute_max  artifact     0 / 16      0.00   0.00   0.01   0.10   0.89   0.00      455
+      absolute_min  shape        4 / 12      0.00   0.85   0.03   0.01   0.12   0.00      312
+      absolute_min  artifact     6 / 12      0.02   0.51   0.14   0.12   0.22   0.00      328
+      relative      shape        0 / 20      0.00   0.01   0.04   0.40   0.55   0.00      559
+      relative      artifact     0 / 20      0.00   0.03   0.14   0.31   0.52   0.00      542
+      minimum items with p < 0.05 (counts at k = 1..6, distance, p):
+        bent     bent_bluearrow          shape     [0, 25, 0, 0, 5, 0]  0.111  0.005
+        bumpy    squash                  artifact  [0, 7, 0, 0, 3, 0]  0.200  0.028
+        curved   curvedbridge            artifact  [0, 32, 3, 1, 8, 0]  0.091  0.018
+        open     chips                   artifact  [0, 26, 7, 0, 12, 0]  0.133  0.002
+        open     garage                  artifact  [0, 6, 0, 1, 4, 0]  0.212  0.018
+        open     open_bluecircle         shape     [0, 21, 1, 1, 6, 0]  0.115  0.022
+        spotted  ladybug                 artifact  [3, 35, 0, 2, 6, 0]  0.072  0.019
+        spotted  spotted_yellowcircle    shape     [0, 22, 1, 0, 7, 0]  0.144  0.004
+        striped  shirt                   artifact  [0, 2, 5, 0, 4, 0]  0.182  0.023
+        striped  striped_redcircle       shape     [0, 23, 2, 0, 6, 0]  0.108  0.020
+
+  (c) The participants who cut at k = 5 on at least half the minimum items they answered with
+      an interval: only the top image marked.
+      shape      9 of 56 participants (7 at k = 5 on every minimum item); their share of the minimum class's cuts at 5: 30 / 36 = 0.83
+               relative items cut at 5: theirs 82 / 82 = 1.00; the others' 227 / 477 = 0.48
+      artifact  14 of 57 participants (8 at k = 5 on every minimum item); their share of the minimum class's cuts at 5: 65 / 71 = 0.92
+               relative items cut at 5: theirs 125 / 131 = 0.95; the others' 155 / 411 = 0.38
+
+  (d) (b) without the participants of (c).
+      without them: items whose cuts are not unimodal at p < 0.05, and the pooled cuts
+                                  items       k=1    k=2    k=3    k=4    k=5    k=6   responses
+      absolute_max  shape        0 / 16      0.00   0.00   0.00   0.03   0.97   0.00      383
+      absolute_max  artifact     0 / 16      0.00   0.00   0.01   0.13   0.85   0.00      343
+      absolute_min  shape        0 / 12      0.00   0.94   0.03   0.01   0.02   0.00      280
+      absolute_min  artifact     0 / 12      0.02   0.65   0.17   0.13   0.02   0.00      251
+      relative      shape        0 / 20      0.00   0.01   0.04   0.47   0.48   0.00      477
+      relative      artifact     0 / 19      0.00   0.04   0.18   0.39   0.38   0.00      411
+      minimum items, counts at k = 1..6 without them, and the item's elicited prior's mean position:
+        bent     bent_bluearrow          shape     [0, 25, 0, 0, 1, 0]  p 0.244   elicited prior mean 1.22
+        bent     bent_greenarrow         shape     [0, 21, 0, 0, 0, 0]  p 1.000   elicited prior mean 1.21
+        bent     bentnail                artifact  [0, 6, 1, 0, 0, 0]  p 1.000   elicited prior mean 1.25
+        bent     straightrod             artifact  [0, 27, 3, 5, 1, 0]  p 0.319   elicited prior mean 1.30
+        bumpy    bumpy_bluesquare        shape     [0, 23, 3, 0, 0, 0]  p 1.000   elicited prior mean 1.34
+        bumpy    bumpy_redsquare         shape     [0, 20, 0, 1, 0, 0]  p 0.280   elicited prior mean 1.36
+        bumpy    shoe                    artifact  [0, 3, 4, 24, 2, 0]  p 1.000   elicited prior mean 3.00
+        bumpy    squash                  artifact  [0, 7, 0, 0, 0, 0]  p 1.000   elicited prior mean 1.71
+        curved   curved_blueline         shape     [0, 24, 1, 1, 0, 0]  p 1.000   elicited prior mean 1.14
+        curved   curved_greenline        shape     [0, 21, 0, 0, 0, 0]  p 1.000   elicited prior mean 1.17
+        curved   curvedbridge            artifact  [0, 31, 3, 1, 0, 0]  p 1.000   elicited prior mean 2.78
+        curved   palm                    artifact  [0, 3, 1, 3, 0, 0]  p 0.152   elicited prior mean 2.63
+        open     chips                   artifact  [0, 26, 7, 0, 2, 0]  p 0.138   elicited prior mean 2.30
+        open     garage                  artifact  [0, 6, 0, 0, 1, 0]  p 0.258   elicited prior mean 1.55
+        open     open_bluecircle         shape     [0, 21, 1, 1, 1, 0]  p 1.000   elicited prior mean 1.09
+        open     open_redtriangle        shape     [0, 21, 0, 0, 0, 0]  p 1.000   elicited prior mean 1.08
+        spotted  ladybug                 artifact  [3, 33, 0, 0, 0, 0]  p 1.000   elicited prior mean 4.20
+        spotted  pillow                  artifact  [0, 0, 7, 0, 0, 0]  p 1.000   elicited prior mean 1.85
+        spotted  spotted_yellowcircle    shape     [0, 22, 1, 0, 2, 0]  p 0.299   elicited prior mean 1.20
+        spotted  spotted_yellowsquare    shape     [0, 21, 0, 0, 0, 0]  p 1.000   elicited prior mean 1.12
+        striped  fish                    artifact  [2, 20, 12, 0, 0, 0]  p 1.000   elicited prior mean 2.88
+        striped  shirt                   artifact  [0, 2, 5, 0, 0, 0]  p 1.000   elicited prior mean 2.27
+        striped  striped_redcircle       shape     [0, 23, 2, 0, 2, 0]  p 0.197   elicited prior mean 1.20
+        striped  striped_yellowsquare    shape     [0, 21, 0, 0, 0, 0]  p 1.000   elicited prior mean 1.17
+
+  (e) F.12 (c)'s sums, maximum adjective + minimum antonym, in the maximum adjective's
+      orientation, with and without the participants of (c).
+                        image      sets        1      2      3      4      5
+      all participants  shape        12     0.92   0.88   0.84   0.81   1.00
+      all participants  artifact     12     0.96   0.76   0.63   0.56   1.01
+      without them      shape        12     0.98   0.97   0.96   0.94   1.00
+      without them      artifact     12     0.99   0.97   0.87   0.77   1.01
+      The image sets are F.12 (c)'s, and the rows for all participants are its sums, recomputed
+      here as this block's check.
+
+  (f) F.13 (b)'s L0_emp against Experiment 3, with and without the participants of (c).
+                        class         image           R2   L0_emp    data   data - L0_emp
+      all participants  absolute_max  shape        0.995     5.00    4.93           -0.07
+      all participants  absolute_max  artifact     0.960     4.93    4.83           -0.10
+      all participants  absolute_min  shape        0.211     3.30    3.58           +0.28
+      all participants  absolute_min  artifact     0.261     3.64    4.42           +0.78
+      without them      absolute_max  shape        0.995     5.00    4.93           -0.07
+      without them      absolute_max  artifact     0.946     4.91    4.83           -0.08
+      without them      absolute_min  shape        0.218     3.32    3.58           +0.26
+      without them      absolute_min  artifact     0.145     3.54    4.42           +0.88
+      The rows for all participants are F.13 (b)'s, recomputed here as this block's check.
+
+  (g) (e)'s pairs cut by cut, with and without the participants of (c). If a minimum adjective's
+      truth region were the complement of its maximum antonym's on the same images, a maximum
+      cut at k would be a minimum cut at 7 - k. Per image set: the total-variation distance
+      between the minimum adjective's cuts and the maximum adjective's cuts so mapped; the share
+      of each adjective's cuts at its modal cut (the smallest k, if several); and whether the
+      two modal cuts differ ('displaced'). Means over the sets of (e).
+                        image      sets  distance  modal share: min   max   displaced
+      all participants  shape        12      0.14              0.86  1.00       0 / 12
+      all participants  artifact     12      0.48              0.59  0.90       4 / 12
+      without them      shape        12      0.06              0.94  1.00       0 / 12
+      without them      artifact     12      0.35              0.79  0.86       3 / 12
+      sets at a distance of at least 0.40 without them (minimum adjective, image set, its cuts
+      at k = 1..6; the maximum adjective's cuts so mapped; distance):
+        bumpy    shoe                    artifact  [0, 3, 4, 24, 2, 0]  [0, 7, 0, 0, 0, 0]  0.91
+        curved   palm                    artifact  [0, 3, 1, 3, 0, 0]  [0, 21, 14, 1, 0, 0]  0.40
+        striped  fish                    artifact  [2, 20, 12, 0, 0, 0]  [0, 7, 0, 0, 0, 0]  0.41
+        spotted  pillow                  artifact  [0, 0, 7, 0, 0, 0]  [0, 28, 5, 3, 0, 0]  0.86
+        striped  shirt                   artifact  [0, 2, 5, 0, 0, 0]  [0, 33, 3, 0, 0, 0]  0.63
+
+====================================================================================================
+F.16 TWO ELICITATIONS OF ONE PRIOR: Degen, Tessler & Goodman (2015). The smoothed elicited priors of the
+     give-a-number task (the elicited prior their paper reports) and of the four-step task (in their
+     repository only), over the counts 0..15, read from the repository at a pinned commit.
+====================================================================================================
+  items: 90 and 90, 90 in common
+                    mean expected count   median P(15 of 15)   largest   items with P > 1/2
+  give-a-number                   10.21                0.352     0.828                   35
+  four-step                       10.07                0.189     0.943                   16
+  expected count, item by item: |difference| median 0.91, largest 3.94 (of 15)

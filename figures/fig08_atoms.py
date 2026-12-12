@@ -8,7 +8,7 @@
     least one lexical entry fails to hold at that n (the table's asterisk), i.e. the
     configuration lies outside H1's domain.
 
-Definitions follow Appendix A's `atoms_threshold_report`: node spacing 0.12, n admitted while
+Definitions follow TS8's `atoms_threshold_report`: node spacing 0.12, n admitted while
 theta_L = log(2n - 1) < Z, an entry holds where its leak is below 1/2.
 """
 
@@ -18,6 +18,9 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
+from pcsr.grid import UTTERANCES
+from pcsr.reports.ts5_strong_lambda import strong_lambda_priors
+
 import common as C
 
 ORDER = ["gaussian", "flat", "skewed low", "skewed high", "delta (all)"]
@@ -26,21 +29,21 @@ COLOURS = {"gaussian": "#444444", "flat": "#1b9e77", "skewed low": "#7570b3",
 TOP = 40
 
 
-def probe(ns, prior, n, lam, Z):
+def probe(prior, n, lam, Z):
     K = int(round(2 * Z / C.SPACING)) + 1
-    return ns["evaluation_network"].respawn(num_atoms=n, lexical_strength=lam, base_prior=prior,
+    return C.network().respawn(num_atoms=n, lexical_strength=lam, base_prior=prior,
                                             grid_half_width=Z, num_nodes=K)
 
 
-def entries_hold(ns, net):
-    return max(C.leak(ns, net, y) for y in ns["UTTERANCES"]) < 0.5
+def entries_hold(net):
+    return max(C.leak(net, y) for y in UTTERANCES) < 0.5
 
 
-def scan(ns, prior, lam, Z=6.0):
+def scan(prior, lam, Z=6.0):
     admitted = [n for n in range(2, TOP + 1) if math.log(2 * n - 1) < Z]
     rows = []
     for n in admitted:
-        net = probe(ns, prior, n, lam, Z)
+        net = probe(prior, n, lam, Z)
         r = C.readouts(net)
         k = int(r["phi_S"].argmax())
         rows.append((n, C.mass(net, r["full"], C.all_region(net)), float(net.zeta[k]) < net.theta_L))
@@ -54,14 +57,14 @@ def least(rows):
     return None
 
 
-def make(ns, args=None):
+def make(args=None):
     C.style()
-    priors = {name: p for name, (p, _) in ns["strong_lambda_priors"]().items()}
+    priors = {name: p for name, (p, _) in strong_lambda_priors().items()}
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(C.DOUBLE, 2.6),
                                      gridspec_kw={"width_ratios": [1.3, 1], "wspace": 0.75})
     report = {}
     for name in ORDER:
-        rows = scan(ns, priors[name], 512.0)
+        rows = scan(priors[name], 512.0)
         n = np.array([r[0] for r in rows])
         m = np.array([r[1] for r in rows])
         ok = np.array([r[2] for r in rows])
@@ -97,12 +100,12 @@ def make(ns, args=None):
     for k, name in enumerate(ORDER):
         xs, ys, holds = [], [], []
         for lam in lams:
-            first = least(scan(ns, priors[name], lam))
+            first = least(scan(priors[name], lam))
             if first is None:
                 continue
             xs.append(lam)
             ys.append(first)
-            holds.append(entries_hold(ns, probe(ns, priors[name], first, lam, 6.0)))
+            holds.append(entries_hold(probe(priors[name], first, lam, 6.0)))
         xs = np.array(xs) * (1 + 0.04 * (k - 2))           # small dodge
         holds = np.array(holds, dtype=bool)
         ax_b.plot(xs, ys, color=COLOURS[name], lw=0.9)
@@ -130,5 +133,4 @@ def make(ns, args=None):
 
 if __name__ == "__main__":
     import types
-    import nbenv
-    print(make(nbenv.load(), types.SimpleNamespace(verbose=True)))
+    print(make(types.SimpleNamespace(verbose=True)))

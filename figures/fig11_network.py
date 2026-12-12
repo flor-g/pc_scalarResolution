@@ -5,7 +5,7 @@ above them. Each circle is a group of units (K for the lexical and situation lev
 errors, m for utility and its errors, one tonic unit), and each line a matrix of connections,
 one-to-one except the g_S pair (theta_u B, K x m). A pair of parallel lines is a pair of reciprocal connections; a single line is a
 one-way connection. An arrowhead marks an excitatory connection and a filled dot an inhibitory
-one, read as the sign of the term in the dynamics (nbtc 3 §7):
+one, read as the sign of the term in the dynamics (TS3 §7):
 
     eps_L = phi_L + phi_S - ell_0          (g_L = ell_0 - phi_S, so phi_S excites eps_L)
     eps_S = phi_S - theta_u B phi_u
@@ -78,7 +78,7 @@ def side_label(ax, a, b, text, side, dist=0.36, along=0.5):
     ax.text(px + side * nx * dist, py + side * ny * dist, text, ha="center", va="center", fontsize=9)
 
 
-def make(ns=None, args=None):
+def make(args=None):
     C.style()
     fig, ax = plt.subplots(figsize=(C.DOUBLE, 2.35))
     ax.set_xlim(-0.9, 12.4)

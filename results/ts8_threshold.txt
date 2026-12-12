@@ -1,0 +1,393 @@
+TS3 SEC. 2: THE CLAMPED FIELDS, AND THE A OF Eq. (8.2)
+  Gram matrix X^T W X of the fields Lambda chi_y: rank 3, condition number 21.0
+  A = (X^T W X)^-1 X^T / theta_L gives theta_L A W X = I to 3.3e-15
+
+TS8: theta_L AND ITS DENOTATION n (Eq. 8.5)
+  n = 10: theta_L = log(2n - 1) = 2.9444, sigma(-theta_L) = 0.0500
+  grid half-width Z = 6: theta_L < Z requires n < (e^Z + 1)/2 = 202.21
+    n = 202: theta_L = 5.99894, accepted by the constructor
+    n = 203: theta_L = 6.00389, rejected by the constructor
+
+TS8: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. 8.5; decision O10)
+  n is STIPULATED at 10 in every other report (O1). theta_L = log(2n - 1) throughout,
+  and every row is the closed-form settled state under "some" (Eqs. 15-16).
+    mass shift     P(all-region | "some") - P(all-region | q_lit) < 0
+    mass position  P(all-region | "some") < 1/2
+    mode shift     mode(phi_S*) - mode(ell_0) < 0, in grid steps
+    mode position  mode(phi_S*) outside the cell of "all", zeta < theta_L
+  "gaussian" below is the constructor's default ell_0, agreeing to 0.0e+00 in log density.
+
+  "some", Lambda = 8, ell_0 = gaussian (the default)
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    -4.140e+01     -32.573  +1.017e-01    0.2472     +4            no           met          no            met
+       3   1.6094    -4.080e+01     -31.880  +4.900e-02    0.1044     +3            no           met          no            met
+       4   1.9459    -4.055e+01     -31.178  +2.217e-02    0.0465     +3            no           met          no            met
+       5   2.1972    -4.049e+01     -30.614  +1.156e-02    0.0249     +3            no           met          no            met
+      10   2.9444    -4.091e+01     -28.437  +8.266e-04    0.0025     +3            no           met          no            met
+      15   3.3673    -4.174e+01     -26.613  +5.572e-05    0.0004     +2            no           met          no            met
+      20   3.6636    -4.233e+01     -25.617  +2.966e-06    0.0001     +2            no           met          no            met
+      50   4.5951    -4.606e+01     -21.535  -7.593e-07    0.0000     +1           met           met          no            met
+     100   5.2933    -5.043e+01     -19.188  -1.980e-08    0.0000     +1           met           met          no            met
+     201   5.9940    -5.525e+01     -18.476  -3.855e-11    0.0000     +0           met           met          no            met
+
+  "some", Lambda = 8, ell_0 = flat
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    -4.240e-01   -1082.011  +2.441e-01    0.5615     +9            no            no          no            met
+       3   1.6094    +1.750e-01    2510.809  +1.916e-01    0.3871     +8            no           met          no            met
+       4   1.9459    +4.207e-01    1002.037  +1.382e-01    0.2738     +8            no           met          no            met
+       5   2.1972    +4.764e-01     855.610  +1.038e-01    0.2099     +7            no           met          no            met
+      10   2.9444    +5.941e-02    5950.626  +2.949e-02    0.0799     +6            no           met          no            met
+      15   3.3673    -7.648e-01    -399.918  +6.666e-03    0.0369     +5            no           met          no            met
+      20   3.6636    -1.359e+00    -205.056  +1.101e-03    0.0243     +5            no           met          no            met
+      50   4.5951    -5.084e+00     -30.683  -3.108e-03    0.0043     +3           met           met          no            met
+     100   5.2933    -9.463e+00      -8.305  -1.151e-03    0.0012     +2           met           met          no            met
+     201   5.9940    -1.428e+01      -4.550  -4.201e-05    0.0001     +0           met           met          no            met
+
+  "some", Lambda = 8, ell_0 = skewed low
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    -5.126e+01     -15.833  +5.014e-02    0.0827     +4            no           met          no            met
+       3   1.6094    -5.066e+01     -15.643  +1.780e-02    0.0255     +4            no           met          no            met
+       4   1.9459    -5.041e+01     -15.440  +7.136e-03    0.0098     +4            no           met          no            met
+       5   2.1972    -5.035e+01     -15.265  +3.647e-03    0.0049     +4            no           met          no            met
+      10   2.9444    -5.077e+01     -14.508  +3.595e-04    0.0005     +3            no           met          no            met
+      15   3.3673    -5.160e+01     -13.798  +5.820e-05    0.0001     +3            no           met          no            met
+      20   3.6636    -5.219e+01     -13.390  +2.117e-05    0.0000     +3            no           met          no            met
+      50   4.5951    -5.592e+01     -11.659  -1.850e-08    0.0000     +1           met           met          no            met
+     100   5.2933    -6.029e+01     -10.800  -3.595e-08    0.0000     +0           met           met          no            met
+     201   5.9940    -6.511e+01     -10.961  -1.004e-09    0.0000     -3           met           met         met            met
+
+  "some", Lambda = 8, ell_0 = skewed high
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    +2.075e+01      65.580  +2.265e-01    0.7965     +8            no            no          no             no
+       3   1.6094    +2.135e+01      61.857  +2.210e-01    0.6368     +7            no            no          no             no
+       4   1.9459    +2.160e+01      59.539  +1.814e-01    0.4984     +6            no           met          no            met
+       5   2.1972    +2.165e+01      58.192  +1.454e-01    0.4062     +6            no           met          no            met
+      10   2.9444    +2.124e+01      55.008  +4.205e-02    0.1788     +5            no           met          no            met
+      15   3.3673    +2.041e+01      53.603  +2.961e-03    0.0882     +4            no           met          no            met
+      20   3.6636    +1.982e+01      53.160  -6.842e-03    0.0596     +4           met           met          no            met
+      50   4.5951    +1.609e+01      54.528  -1.077e-02    0.0110     +3           met           met          no            met
+     100   5.2933    +1.171e+01      64.895  -3.840e-03    0.0030     +3           met           met          no            met
+     201   5.9940    +6.898e+00     103.426  -1.686e-04    0.0003     +3           met           met          no            met
+
+  "some", Lambda = 512, ell_0 = gaussian (the default)
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    +8.660e+02    2005.927  +8.545e-01    1.0000    +44            no            no          no             no
+       3   1.6094    +9.044e+02    1876.938  +9.446e-01    1.0000    +32            no            no          no             no
+       4   1.9459    +9.201e+02    1793.550  +9.755e-01    0.9999    +27            no            no          no             no
+       5   2.1972    +9.237e+02    1741.038  +9.697e-01    0.9830    +24            no            no          no             no
+      10   2.9444    +8.970e+02    1580.814  +7.130e-03    0.0088    +19            no           met          no            met
+      15   3.3673    +8.442e+02    1456.997  -3.106e-04    0.0000    +16           met           met          no            met
+      20   3.6636    +8.062e+02    1385.800  -1.250e-04    0.0000    +15           met           met          no            met
+      50   4.5951    +5.678e+02    1008.728  -1.892e-06    0.0000    +12           met           met          no            met
+     100   5.2933    +2.876e+02     597.769  -4.463e-08    0.0000     +9           met           met          no            met
+     201   5.9940    -2.062e+01    -105.462  -3.633e-10    0.0000     +3           met           met          no            met
+
+  "some", Lambda = 512, ell_0 = flat
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    +9.070e+02    1919.719  +6.825e-01    1.0000    +50            no            no          no             no
+       3   1.6094    +9.453e+02    1801.739  +8.046e-01    1.0000    +36            no            no          no             no
+       4   1.9459    +9.611e+02    1724.369  +8.644e-01    1.0000    +29            no            no          no             no
+       5   2.1972    +9.646e+02    1675.054  +8.908e-01    0.9969    +26            no            no          no             no
+      10   2.9444    +9.379e+02    1521.482  -1.465e-02    0.0357    +20           met           met          no            met
+      15   3.3673    +8.852e+02    1400.242  -3.021e-02    0.0000    +17           met           met          no            met
+      20   3.6636    +8.472e+02    1329.885  -2.324e-02    0.0000    +16           met           met          no            met
+      50   4.5951    +6.087e+02     953.200  -7.365e-03    0.0000    +12           met           met          no            met
+     100   5.2933    +3.285e+02     535.553  -2.311e-03    0.0000    +10           met           met          no            met
+     201   5.9940    +2.035e+01      86.086  -1.482e-04    0.0000     +6           met           met          no            met
+
+  "some", Lambda = 512, ell_0 = skewed low
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    +8.562e+02    2011.605  +9.674e-01    1.0000    +56            no            no          no             no
+       3   1.6094    +8.945e+02    1883.006  +9.923e-01    1.0000    +42            no            no          no             no
+       4   1.9459    +9.102e+02    1800.170  +9.973e-01    0.9999    +36            no            no          no             no
+       5   2.1972    +9.138e+02    1748.108  +9.822e-01    0.9835    +33            no            no          no             no
+      10   2.9444    +8.871e+02    1589.494  +8.945e-03    0.0091    +27            no           met          no            met
+      15   3.3673    +8.344e+02    1466.894  -3.458e-05    0.0000    +25           met           met          no            met
+      20   3.6636    +7.963e+02    1396.341  -1.694e-05    0.0000    +24           met           met          no            met
+      50   4.5951    +5.579e+02    1022.253  -9.357e-07    0.0000    +20           met           met          no            met
+     100   5.2933    +2.777e+02     615.587  -9.422e-08    0.0000    +17           met           met          no            met
+     201   5.9940    -3.048e+01     -60.352  -2.720e-09    0.0000     +7           met           met          no            met
+
+  "some", Lambda = 512, ell_0 = skewed high
+       n  theta_L  <mu_u,sum c>    theta_u*       shift    P(all)  steps    mass shift mass position  mode shift  mode position
+       2   1.0986    +9.282e+02    1893.833  +4.301e-01    1.0000    +41            no            no          no             no
+       3   1.6094    +9.665e+02    1778.083  +5.843e-01    1.0000    +27            no            no          no             no
+       4   1.9459    +9.822e+02    1701.647  +6.830e-01    1.0000    +20            no            no          no             no
+       5   2.1972    +9.858e+02    1652.698  +7.368e-01    0.9975    +17            no            no          no             no
+      10   2.9444    +9.591e+02    1499.370  -9.546e-02    0.0413    +11           met           met          no            met
+      15   3.3673    +9.064e+02    1377.816  -8.523e-02    0.0000     +8           met           met          no            met
+      20   3.6636    +8.684e+02    1307.212  -6.644e-02    0.0000     +7           met           met          no            met
+      50   4.5951    +6.299e+02     929.228  -2.172e-02    0.0000     +4           met           met          no            met
+     100   5.2933    +3.497e+02     510.760  -6.885e-03    0.0000     +2           met           met          no            met
+     201   5.9940    +4.152e+01      62.066  -4.441e-04    0.0000     +2           met           met          no            met
+
+  SEPARATION AND RANK AGAINST n, which do NOT depend on ell_0 or on Lambda:
+        n  theta_L  min kappa separation  rank of the three chi_y
+        2   1.0986               0.70917                        3
+        3   1.6094               0.96930                        3
+        4   1.9459               1.13872                        3
+        5   2.1972               1.23664                        3
+       10   2.9444               1.44196                        3
+       15   3.3673               1.49027                        3
+       20   3.6636               1.48339                        3
+       50   4.5951               1.21434                        3
+      100   5.2933               0.62394                        3
+      201   5.9940               0.05999                        3
+    best separated over the ladder: n = 15 at 1.49027; the implementation's n = 10 is near that maximum.
+    The rank stays 3, so TSA's count of thresholds, and with it m = 2,
+    does not move with n.
+
+  n = 1 is refused by the constructor, and is the only degenerate case: there
+  theta_L = 0 and the entries for "some" and "all" coincide.
+    n = 1: theta_L = 0.0000, rejected by the constructor
+    n = 2: theta_L = 1.0986, accepted by the constructor
+
+TS8: THE FOUR CRITERIA AT EVERY HALF-WIDTH Z (Eq. 8.5's cell, from the other end)
+  Z is STIPULATED at 6.0 in every other report (I6), as n is at 10 (O1). The cell of
+  "all" runs from theta_L to the cut at +Z, so its width in log-odds is Z - theta_L:
+  the ladder above moves its lower end and this one moves its upper end.
+  Nodes are scaled with Z to hold the spacing at 0.12, which separates truncation
+  from resolution. 'mode s' is the mode of phi_S* in s, which is the mode position
+  criterion's own left-hand side; the cell of "all" starts at s = 0.9500.
+
+  "some", Lambda = 8, ell_0 = gaussian
+         Z    K  Z-theta_L    theta_u*       shift    P(all)   mode s mass shift mass position  mode shift  mode position
+       5.0   84     2.0556     -23.279  +2.293e-04    0.0021   0.5747         no           met          no            met
+       6.0  101     3.0556     -28.437  +8.266e-04    0.0025   0.5890         no           met          no            met
+       7.0  118     4.0556     -35.891  +1.030e-03    0.0024   0.5742         no           met          no            met
+       8.0  134     5.0556     -46.105  +1.747e-03    0.0037   0.5746         no           met          no            met
+       9.0  151     6.0556     -58.576  +1.524e-03    0.0032   0.5597         no           met          no            met
+      10.0  168     7.0556     -73.636  +1.272e-03    0.0026   0.5743         no           met          no            met
+
+  "some", Lambda = 8, ell_0 = flat
+         Z    K  Z-theta_L    theta_u*       shift    P(all)   mode s mass shift mass position  mode shift  mode position
+       5.0   84     2.0556     112.412  +5.177e-03    0.0539   0.6599         no           met          no            met
+       6.0  101     3.0556    5950.626  +2.949e-02    0.0799   0.6726         no           met          no            met
+       7.0  118     4.0556    -159.982  +5.070e-02    0.1000   0.6852         no           met          no            met
+       8.0  134     5.0556     -93.241  +7.975e-02    0.1351   0.6861         no           met          no            met
+       9.0  151     6.0556     -71.139  +9.030e-02    0.1430   0.6726         no           met          no            met
+      10.0  168     7.0556     -61.310  +9.685e-02    0.1469   0.6853         no           met          no            met
+
+  "some", Lambda = 512, ell_0 = gaussian
+         Z    K  Z-theta_L    theta_u*       shift    P(all)   mode s mass shift mass position  mode shift  mode position
+       5.0   84     2.0556    1294.872  -1.909e-03    0.0000   0.8357        met           met          no            met
+       6.0  101     3.0556    1580.814  +7.130e-03    0.0088   0.9072         no           met          no            met
+       7.0  118     4.0556    1835.698  +3.537e-01    0.3551   0.9433         no           met          no            met
+       8.0  134     5.0556    2114.941  +9.657e-01    0.9676   0.9751         no            no          no             no
+       9.0  151     6.0556    2369.416  +9.960e-01    0.9976   0.9869         no            no          no             no
+      10.0  168     7.0556    2640.229  +9.984e-01    0.9998   0.9922         no            no          no             no
+
+  "some", Lambda = 512, ell_0 = flat
+         Z    K  Z-theta_L    theta_u*       shift    P(all)   mode s mass shift mass position  mode shift  mode position
+       5.0   84     2.0556    1261.713  -4.873e-02    0.0000   0.8516        met           met          no            met
+       6.0  101     3.0556    1521.482  -1.465e-02    0.0357   0.9168        met           met          no            met
+       7.0  118     4.0556    1737.485  +6.196e-01    0.6689   0.9597         no            no          no             no
+       8.0  134     5.0556    1958.349  +9.432e-01    0.9985   0.9862         no            no          no             no
+       9.0  151     6.0556    2135.689  +9.473e-01    1.0000   0.9949         no            no          no             no
+      10.0  168     7.0556    2303.311  +9.500e-01    1.0000   0.9981         no            no          no             no
+
+  TS7's PLANE AT EACH HALF-WIDTH. Beta(alpha,1), alpha = 2^0..2^10,
+  Lambda = 2^1..2^11, 121 cells, each at its own theta_u*.
+         Z  Z-theta_L  mass shift  mass position  mass both  mode shift  mode position  mode both  mode not mass  carried mass  carried mode
+       5.0     2.0556         113             76         68          81             77         37              0            32            22
+       6.0     3.0556          74             59         33          67             59         13              0            15             9
+       7.0     4.0556           0             25          0          53             26          0              0             0             0
+       8.0     5.0556           0             14          0          44             14          0              0             0             0
+       9.0     6.0556           0             12          0          33             14          0              0             0             0
+      10.0     7.0556           0             12          0          22             12          0              0             0             0
+    ('mode not mass' counts the cells where the mode conjunction holds and the mass
+     conjunction does not, so a zero column is the subset relation, cell by cell.
+    (the Z = 6.0 row is TS7's own, and every column there is the count it
+     prints. 'carried' counts the cells where ell_0 does not already meet the
+     position criterion and the settled state meets it: it is bounded above by the
+     shift count, since a belief that falls below half of what the baseline held
+     above half has fallen.)
+
+TS8: FINDING THE MODE OF phi_S* UNDER "some" BY NEIGHBOUR COMPARISON
+  A local maximum is a node larger than both neighbours (an end node, than its one;
+  a run of equal values counts once, at its first node, as the argmax breaks ties).
+  'one max' counts configurations where phi_S* has exactly one, 'ell_0 one' the same
+  for the base world prior; the last two columns count where the neighbour rule for each
+  mode criterion returns the argmax's answer (a configuration with more than one
+  local maximum counts as a disagreement).
+    configurations                                 count   one max ell_0 one   position    shift
+    Part D's 9 rows, Z ladder (6 rungs)               54        54        54         54       54
+    Part D's 9 rows, n ladder (10 rungs)              90        90        90         90       90
+    Part D's 9 rows, K = (101, 201, 401)              27        27        27         27       27
+    TS7's plane (121 cells) at each Z                726       726       726        726      726
+    all of the above                                 897       897       897        897      897
+
+  A CONTROL: PRIORS THE EVALUATION DOES NOT USE, with their mode inside the region "some"
+  excludes, s < 1/2n = 0.0500: Beta(1, beta), whose mode in zeta is at s = 1/(1 + beta).
+    p_0             Lambda  ell_0 mode s             local maxima of phi_S* in s  argmax s
+    Beta(1, 3)           8        0.2500                                  0.3274    0.3274
+    Beta(1, 3)         512        0.2500                                  0.8966    0.8966
+    Beta(1, 16)          8        0.0588                                  0.0666    0.0666
+    Beta(1, 16)        512        0.0588                                  0.7892    0.7892
+    Beta(1, 64)          8        0.0154                          0.0299, 0.0532    0.0532
+    Beta(1, 64)        512        0.0154                                  0.4110    0.4110
+    Beta(1, 256)         8        0.0039                          0.0210, 0.0532    0.0210
+    Beta(1, 256)       512        0.0039                                  0.1151    0.1151
+
+TS8: THE FOUR CRITERIA AT EVERY NODE COUNT K (the third grid axis)
+  K is STIPULATED at 101 in every other report (I6). Z is held at 6, so the
+  spacing is 2Z/(K - 1). The all-region is the nodes at zeta >= theta_L = 2.9444;
+  under the grid's trapezoidal weights (build_grid, grid.py) the first of them carries
+  the interval down to the midpoint with the node below it, and that midpoint is the
+  region's lower edge on the grid.
+  Columns mas map mab | mos mop mob are the mass shift, mass position and mass conjunction |
+  the mode shift, mode position and mode conjunction.
+
+  THE FLOOR: TS7's plane at K = 401 against K = 801, cells agreeing of 121
+    mas 119  map 121  mab 119  mos 120  mop 121  mob 121
+
+  THE FINER END, PART D'S 9 ROWS: the four statuses at K = 101, the number of
+  the four that agree with them at each finer K, and P(all | "some") at every K.
+    row                      mass shift mass position  mode shift  mode position   K=201   K=401   K=801  K=1601
+    gaussian, Lambda = 8             no           met          no            met       4       4       4       4
+    flat, Lambda = 8                 no           met          no            met       4       4       4       4
+    skewed low, Lambda = 8           no           met          no            met       4       4       4       4
+    skewed high, Lambda = 8          no           met          no            met       4       4       4       4
+    gaussian, Lambda = 512           no           met          no            met       4       4       4       4
+    flat, Lambda = 512              met           met          no            met       4       4       4       4
+    skewed low, Lambda = 512         no           met          no            met       4       4       4       4
+    skewed high, Lambda = 512        met           met          no            met       4       4       4       4
+    delta (all)                     met           met         met            met       4       4       4       4
+    P(all | "some")             K=101    K=201    K=401    K=801   K=1601
+    gaussian, Lambda = 8       0.0025   0.0022   0.0023   0.0024   0.0024
+    flat, Lambda = 8           0.0799   0.0763   0.0781   0.0790   0.0794
+    skewed low, Lambda = 8     0.0005   0.0005   0.0005   0.0005   0.0005
+    skewed high, Lambda = 8    0.1788   0.1717   0.1752   0.1770   0.1779
+    gaussian, Lambda = 512     0.0088   0.0055   0.0071   0.0080   0.0085
+    flat, Lambda = 512         0.0357   0.0242   0.0297   0.0329   0.0345
+    skewed low, Lambda = 512   0.0091   0.0057   0.0074   0.0083   0.0088
+    skewed high, Lambda = 512   0.0413   0.0283   0.0345   0.0381   0.0399
+    delta (all)                0.4351   0.3625   0.3977   0.4157   0.4248
+
+  THE FINER END, TS7's PLANE (121 cells) at each K.
+         K  mass shift  mass position  mass both  mode shift  mode position  mode both  mode not mass
+       101          74             59         33          67             59         13              0
+       201          77             60         36          68             61         15              0
+       401          77             60         36          69             60         15              0
+       801          75             60         34          68             60         15              0
+    ('mode not mass' as in the half-width plane above: a zero is the subset relation.)
+    Cells whose status differs from K = 101 at any finer K, and in which columns:
+      alpha = 4, Lambda = 64: mas mab
+      alpha = 8, Lambda = 32: mas mab
+      alpha = 16, Lambda = 32: mop
+      alpha = 16, Lambda = 128: mos mob
+      alpha = 32, Lambda = 8: mos
+      alpha = 256, Lambda = 2048: map mab mop mob
+      alpha = 1024, Lambda = 1024: mas
+
+  THE COARSE END, against K = 801 (its floor is the first line of this block).
+       K  spacing  nodes in  first node  lower edge mass both  mode both   agree with K = 801        Part D
+                     region   - theta_L   - theta_L                         mas map mab | mos mop mob    of 36
+     101    0.120        26      +0.056      -0.004        33         13   120 120 120 | 120 120 119       36
+      81    0.150        21      +0.056      -0.019        32         11   120 119 119 | 118 119 117       36
+      61    0.200        16      +0.056      -0.044        29         11   115 118 116 | 118 118 117       33
+      51    0.240        13      +0.176      +0.056        39         16   116 120 116 | 119 119 120       36
+      41    0.300        11      +0.056      -0.094        24          6    95 116 111 | 116 116 112       33
+      31    0.400         8      +0.256      +0.056        39         14   116 120 116 | 119 120 120       36
+      25    0.500         7      +0.056      -0.194         9          4    75 109  96 | 116 109 110       32
+      21    0.600         6      +0.056      -0.244         0          0    62 101  87 | 114 104 106       32
+      17    0.750         5      +0.056      -0.319         0          0    46  82  87 | 114  82 106       27
+      15    0.857         4      +0.484      +0.056        37         10    92 121 118 | 112 120 116       35
+      13    1.000         4      +0.056      -0.444         0          0    46  78  87 | 108  78 106       23
+      11    1.200         3      +0.656      +0.056        35          8    83 119 116 | 112 119 114       35
+       9    1.500         3      +0.056      -0.694         0          0    46  73  87 |  94  73 106       23
+       7    2.000         2      +1.056      +0.056        32          6    76 116 113 | 102 116 112       31
+       5    3.000         2      +0.056      -1.444         0          0    46  66  87 |  87  66 106       20
+
+  A CONTROL: THE SAME LADDER WITH A SMOOTH EXCLUSION, sharpness 0.1, the
+  control of TS4's Sec. 1 check, against the smooth network at K = 801.
+  Its floor, K = 401 against K = 801: mas 121  map 121  mab 121  mos 120  mop 121  mob 121
+       K  spacing  nodes in  first node  lower edge mass both  mode both   agree with K = 801        Part D
+                     region   - theta_L   - theta_L                         mas map mab | mos mop mob    of 36
+     101    0.120        26      +0.056      -0.004        33         13   120 120 120 | 120 120 119       36
+      81    0.150        21      +0.056      -0.019        32         11   120 119 119 | 118 119 117       36
+      61    0.200        16      +0.056      -0.044        31         11   118 118 118 | 118 118 117       34
+      51    0.240        13      +0.176      +0.056        37         15   117 120 118 | 119 120 121       36
+      41    0.300        11      +0.056      -0.094        27          8   100 116 114 | 118 116 114       33
+      31    0.400         8      +0.256      +0.056        37         13   118 120 118 | 118 120 119       36
+      25    0.500         7      +0.056      -0.194        20          8    85 113 107 | 118 113 114       33
+      21    0.600         6      +0.056      -0.244        18          7    80 111 105 | 118 112 113       32
+      17    0.750         5      +0.056      -0.319         8          2    69 102  95 | 117 105 108       32
+      15    0.857         4      +0.484      +0.056        36         10    93 121 119 | 112 121 116       35
+      13    1.000         4      +0.056      -0.444         0          0    46  83  87 | 110  83 106       27
+      11    1.200         3      +0.656      +0.056        35          8    83 119 116 | 112 119 114       35
+       9    1.500         3      +0.056      -0.694         0          0    46  76  87 |  98  76 106       23
+       7    2.000         2      +1.056      +0.056        32          6    76 116 113 | 102 116 112       31
+       5    3.000         2      +0.056      -1.444         0          0    46  67  87 |  97  67 106       20
+
+TS8: SEC. 4.1's HYPOTHESIS OVER ITS DOMAIN. TS7's Beta(alpha, 1) plane; the
+  domain is the cells where the entry for "no" holds, leak < 1/2 (Eq. 40); 'outside' counts
+  the domain cells whose mode of phi_S* under "some" lies outside the cell of "all";
+  'literal inside' those where the literal listener's mode lies inside it, and 'moved out'
+  those of these whose settled mode lies outside.
+         Z    K  domain  outside  literal inside  moved out   domain cells not outside
+       5.0   84      50       50              10         10   none
+       6.0  101      50       49              10          9   (256, 2048)
+       7.0  118      50       16              10          0   34 cells
+       8.0  134      50        8              10          0   42 cells
+       9.0  151      47        7              10          0   40 cells
+      10.0  168      46        5              10          0   41 cells
+       6.0  201      50       50              10         10   none
+       6.0  401      50       50              10         10   none
+
+  WHAT MOVES THE MODE AS Z WIDENS, over the same domain at each Z (spacing held): the
+  domain cells whose mode lies outside the cell of "all", by reading (see the docstring).
+         Z  domain   model  theta6   limit  Z6 field  Z6 basis
+       5.0      50      50      50      50        47         4
+       6.0      50      49      49      49        49        49
+       7.0      50      16      16      16        50        50
+       8.0      50       8       8       8        47        39
+       9.0      47       7       7       7        46        15
+      10.0      46       5       5       5        46        10
+
+TS8: THE LEAST n AT WHICH THE MODE POSITION CRITERION IS MET UNDER "some" (Eq. 8.5)
+  n is STIPULATED at 10 in every other report (O1). Every n from 2 to 40 that the grid admits
+  (theta_L < Z) is run. An entry is the least n at which the mode of phi_S* lies outside the
+  cell of "all", zeta < theta_L. '*' marks a least n at which an entry of the lexicon does
+  not hold (largest leak over the three utterances not below 1/2, Eq. 40). K keeps the
+  default grid's node spacing.
+    Lambda     Z    K     gaussian         flat   skewed low  skewed high  delta (all)
+       512   6.0  101            7            8            7            8           10
+       128   6.0  101            5            7            5            7          14*
+        32   6.0  101            3            5            2            6          17*
+         8   6.0  101            2            2            2           4*          19*
+       512   5.0   84            5            6            5            6            7
+       512   7.0  118           10           12           10           12           16
+       512   8.0  134           15           18           15           18           23
+  entries at which the criterion, once met, is unmet at a larger n up to 40: 0 of 35
+
+  AROUND THE LEAST n, at Lambda = 512, Z = 6: the mode position criterion for the
+  mode of phi_S* under "some", and in brackets the same for the literal listener's mode.
+       n  theta_L     gaussian         flat   skewed low  skewed high  delta (all)
+       2   1.0986     no [met]     no [met]     no [met]     no [met]      no [no]
+       3   1.6094     no [met]     no [met]     no [met]     no [met]      no [no]
+       4   1.9459     no [met]     no [met]     no [met]     no [met]      no [no]
+       5   2.1972     no [met]     no [met]     no [met]     no [met]      no [no]
+       6   2.3979     no [met]     no [met]     no [met]     no [met]      no [no]
+       7   2.5649    met [met]     no [met]    met [met]     no [met]      no [no]
+       8   2.7081    met [met]    met [met]    met [met]    met [met]      no [no]
+       9   2.8332    met [met]    met [met]    met [met]    met [met]      no [no]
+      10   2.9444    met [met]    met [met]    met [met]    met [met]     met [no]
+      11   3.0445    met [met]    met [met]    met [met]    met [met]     met [no]
+      12   3.1355    met [met]    met [met]    met [met]    met [met]     met [no]
+
+  THE DEFAULT BASE WORLD PRIOR at Lambda = 512, Z = 6: the mode of phi_S* and the
+  lower end of the cell of "all", both in s, and the q-mass on the cell.
+       n  theta_L  mode (s)  cell from (s)  P(all | some)   theta_u*
+       2   1.0986    0.9949         0.7500         1.0000     2005.9
+       3   1.6094    0.9790         0.8333         1.0000     1876.9
+       4   1.9459    0.9623         0.8750         0.9999     1793.5
+       5   2.1972    0.9468         0.9000         0.9830     1741.0
+       6   2.3979    0.9405         0.9167         0.9097     1715.1
+       7   2.5649    0.9255         0.9286         0.4259     1662.9
+       8   2.7081    0.9168         0.9375         0.1761     1636.2
+       9   2.8332    0.9072         0.9444         0.0484     1608.9
+      10   2.9444    0.9072         0.9500         0.0088     1580.8
+      11   3.0445    0.8966         0.9545         0.0011     1551.8
+      12   3.1355    0.8849         0.9583         0.0001     1521.5
+

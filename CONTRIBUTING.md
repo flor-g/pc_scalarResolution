@@ -16,7 +16,7 @@ Flora is the author of the thesis and of the research in this repository. She
 posed the research question, designed the architecture and its evaluation, and directed and approved
 every change recorded in the history. The 611 commits made as Flo G cover the following work:
 
-- the architecture and its implementation in [`main.ipynb`](main.ipynb), including the derivations,
+- the architecture and its implementation in [`main.ipynb`](https://github.com/flor-g/pc_scalarResolution/blob/notebook-final/main.ipynb), including the derivations,
   the simulations, the evaluation criteria and the appendices, and the descending relay of
   Appendix E, which was later retired;
 - the audits and probes that checked the notebook's numbers and claims, together with the record of
@@ -33,7 +33,7 @@ sessions that Sicong Flora Gu directed (see *Claude* below).
 
 Stella is a fourth-year undergraduate student at Columbia University. On December 4th 2026, 
 she reviewed Flora's draft and tightened the results sections and fixed a missing part of 
-the evaluations in [`main.ipynb`](main.ipynb); every change has been reviewed and approved by Flora:
+the evaluations in [`main.ipynb`](https://github.com/flor-g/pc_scalarResolution/blob/notebook-final/main.ipynb); every change has been reviewed and approved by Flora:
 
 - [flor-g/pc_scalarResolution#2](https://github.com/flor-g/pc_scalarResolution/pull/2), merged at
   [`c845254`](https://github.com/flor-g/pc_scalarResolution/commit/c845254):

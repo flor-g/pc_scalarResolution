@@ -76,9 +76,9 @@ def legend_handles():
     return handles
 
 
-def make(ns, args=None):
+def make(args=None):
     C.style()
-    p = C.plane(ns, Z=6.0)
+    p = C.plane(Z=6.0)
     c = C.criteria(p)
     lam, alp = p["lambdas"], p["alphas"]
 
@@ -116,15 +116,15 @@ def make(ns, args=None):
     paths = C.save(fig, "fig03_plane")
 
     if getattr(args, "with_z", True):
-        paths += make_supplement(ns)
+        paths += make_supplement()
     return paths
 
 
-def make_supplement(ns, half_widths=(5.0, 6.0, 7.0, 8.0, 10.0)):
+def make_supplement(half_widths=(5.0, 6.0, 7.0, 8.0, 10.0)):
     C.style()
     fig, axes = plt.subplots(1, len(half_widths), figsize=(C.DOUBLE, 2.0))
     for k, (ax, Z) in enumerate(zip(axes, half_widths)):
-        p = C.plane(ns, Z=Z)
+        p = C.plane(Z=Z)
         c = C.criteria(p)
         draw_map(ax, p, c, labels=(k == 0), title=f"$Z={Z:g}$")
     axes[0].legend(handles=legend_handles(), loc="upper left", bbox_to_anchor=(0.0, -0.55),
@@ -133,5 +133,4 @@ def make_supplement(ns, half_widths=(5.0, 6.0, 7.0, 8.0, 10.0)):
 
 
 if __name__ == "__main__":
-    import nbenv
-    print(make(nbenv.load()))
+    print(make())

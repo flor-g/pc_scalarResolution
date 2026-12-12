@@ -8,7 +8,7 @@ positions, averaged over the scored items, in the adjective's own ordering:
 All read-outs are evaluated at each class's located full-network fit (n, Lambda), as in the
 second table of Sec. 4.2.2. The panel title gives the full network's R^2 for the condition.
 
-Requires Appendix F's data (data/xiang_2022/xiang_items.csv).
+Requires TSC's data (data/xiang_2022/xiang_items.csv).
 """
 
 import matplotlib.pyplot as plt
@@ -20,37 +20,38 @@ import common as C
 LEVELS = [("q_lit", C.LITERAL), ("tempered", C.TEMPERED), ("model", C.FULL)]
 
 
-def mean_profile(ns, keys, n, lam, level):
-    return np.mean([ns["profile_of"](k, n, lam, level) for k in keys], axis=0)
+def mean_profile(F, keys, n, lam, level):
+    return np.mean([F.profile_of(k, n, lam, level) for k in keys], axis=0)
 
 
-def observed_profile(ns, keys):
+def observed_profile(F, keys):
     rows = []
     for k in keys:
-        item = ns["xiang_items"][k]
+        item = F.xiang_items[k]
         rows.append([d if o else np.nan for d, o in zip(item["data"], item["observed"])])
     return np.nanmean(np.array(rows, dtype=float), axis=0)
 
 
-def make(ns, args=None):
-    if not ns["DATA_AVAILABLE"]:
-        print("  fig04 skipped: Appendix F data not found")
+def make(args=None):
+    F = C.tsc()
+    if F is None:
+        print("  fig04 skipped: TSC's data not found")
         return []
     C.style()
-    fits = getattr(args, "fits", None) or C.FIT
+    fits = getattr(args, "fits", None) or C.located_fits()
     x = np.arange(1, 6)
     fig, axes = plt.subplots(2, 2, figsize=(C.DOUBLE * 0.82, 4.0), sharex=True, sharey="row")
-    for row, cls in enumerate(ns["CLASSES_F"]):
+    for row, cls in enumerate(F.CLASSES_TSC):
         n, lam = fits[cls]
         for col, img in enumerate(("shape", "artifact")):
             ax = axes[row, col]
-            keys = ns["by_class"](cls, img)
-            prior = np.mean([ns["item_prior"](k) for k in keys], axis=0)
+            keys = F.by_class(cls, img)
+            prior = np.mean([F.item_prior(k) for k in keys], axis=0)
             ax.plot(x, prior, marker="s", ms=2.5, **C.PRIOR)
             for level, style in LEVELS:
-                ax.plot(x, mean_profile(ns, keys, n, lam, level), marker="o", ms=2.5, **style)
-            ax.plot(x, observed_profile(ns, keys), **C.DATA)
-            r2 = ns["class_r_squared"](cls, n, lam, "model", img_type=img)[0]
+                ax.plot(x, mean_profile(F, keys, n, lam, level), marker="o", ms=2.5, **style)
+            ax.plot(x, observed_profile(F, keys), **C.DATA)
+            r2 = F.class_r_squared(cls, n, lam, "model", img_type=img)[0]
             ax.set_title(f"{C.CLASS_LABELS[cls]}, {C.IMG_LABELS[img]}", fontsize=7)
             ax.legend(handles=[Line2D([], [], color=C.FULL["color"], lw=1.5,
                                       label=f"full network $R^2={r2:.3f}$")],
@@ -69,5 +70,4 @@ def make(ns, args=None):
 
 
 if __name__ == "__main__":
-    import nbenv
-    print(make(nbenv.load()))
+    print(make())

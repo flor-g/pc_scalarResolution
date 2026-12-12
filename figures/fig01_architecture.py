@@ -35,7 +35,7 @@ def label(ax, x, y, text, **kw):
     ax.text(x, y, text, ha=kw.pop("ha", "center"), va=kw.pop("va", "center"), **kw)
 
 
-def make(ns=None, args=None):
+def make(args=None):
     C.style()
     fig, ax = plt.subplots(figsize=(C.DOUBLE * 0.8, 4.75))
     ax.set_xlim(-0.2, 8.8)

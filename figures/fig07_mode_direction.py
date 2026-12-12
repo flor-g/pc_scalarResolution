@@ -11,15 +11,17 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
+from pcsr.reports.ts4_evaluation import part_d_priors
+
 import common as C
 
 TRANSITION_S = 0.9405
 MARKERS = {"gaussian": "D", "flat": "s", "skewed low": "^", "skewed high": "v"}
 
 
-def make(ns, args=None):
+def make(args=None):
     C.style()
-    p = C.plane(ns, Z=6.0)
+    p = C.plane(Z=6.0)
     c = C.criteria(p)
     disp = p["mode_model"] - p["mode_literal"]
     s_lit = C.logistic(p["zeta_literal"])
@@ -37,8 +39,8 @@ def make(ns, args=None):
                    edgecolors="k" if inside else colours,
                    label="plane cell, in domain" if inside else "plane cell, entry overridden")
     # the four diffuse priors at Lambda = 512
-    base = ns["evaluation_network"]
-    for name, prior in ns["part_d_priors"]().items():
+    base = C.network()
+    for name, prior in part_d_priors().items():
         net = base.respawn(base_prior=prior, lexical_strength=512.0)
         r = C.readouts(net)
         k_lit = int(r["literal_field"].argmax())
@@ -65,5 +67,4 @@ def make(ns, args=None):
 
 
 if __name__ == "__main__":
-    import nbenv
-    print(make(nbenv.load()))
+    print(make())

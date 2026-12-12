@@ -1,0 +1,79 @@
+TSB, Sec. 1: THE TRUTH-SET CONVENTION AGAINST THE EXCLUSION CONVENTION
+  (Newton's method reproduces the exclusion convention's closed form to 3.1e-13)
+  theta_u*: -28.43749 under T, -28.43749 under E
+  at theta_u*: phi_u* agrees to 1.2e-15; c_y, as B^T W (ell_0 + phi_L) under T, to 1.4e-14
+  phi_S*(T) - phi_S*(E) = +4.000000 everywhere to 1.2e-13, against Eq. (B.3)'s sigma_S Lambda / (sigma_L + sigma_S) = +4.000000
+  the read-out agrees to 2.5e-14
+  ||r_S|| at the learned theta_u*: E 22.47, 15.76, 22.47   T 8.88, 3.18, 8.88   (no, some, all)
+  ||r_S|| at the theta_u = 1, a control: E 23.19, 18.08, 23.10   T 10.56, 9.43, 10.36   (no, some, all)
+
+  Sec. 3: FIELD NORMS UNDER THE TWO CONVENTIONS
+    tautology      E 0.0000   T 27.7128
+    contradiction  E 27.7128   T 0.0000
+    no             E 23.9199   T 13.9943
+    some           E 13.9943   T 23.9199
+    all            E 23.9199   T 13.9943
+    Eq. (B.4), max |phi_S*(tautology) - phi_S*(no lexical field)|: E 0.0000 (the tautology's field is zero), T 4.0000
+
+  Sec. 5: WHERE ell_0 ENTERS, Eq. (9)'s g_L AGAINST g_S
+    A counterfactual manipulation, not a control: no setting of this model
+    produces g_L(phi_S) = -phi_S with g_S(phi_u) = ell_0 + theta_u B phi_u.
+    checks: Eq. (9.2) over given couplings returns -28.43749 for the model (-28.43749 from the parent);
+            its closed form matches Newton on Eq. (13) to 8.3e-14;
+            its theta_u* is 22.57787 in closed form and 22.57787 by bisection on Eq. (20)
+
+    (1) THE COUPLING, THE ONE QUANTITY THE PLACEMENT CHANGES (Eq. 16)
+        utterance                c_y under g_L             c_y under g_S
+        no              [  -9.1191,  -12.8318]    [  -9.1191,  +24.3674]
+        some            [  +9.1191,  -24.3674]    [  +9.1191,  +12.8318]
+        all             [  +9.1191,  -12.8318]    [  +9.1191,  +24.3674]
+        c(g_L) - c(g_S) = 2 B^T W ell_0 to 2.8e-14, the same for every entry
+        c(g_L) + c(g_S) = -2 B^T W phi_L to 1.4e-14, so the entry enters both alike
+        2 B^T W ell_0 = [+0.0000, -37.1992]: the whole of the difference is the sign ell_0 carries
+
+    (2) THE COUPLING IS A RANK-2 PROJECTION, AND IT DISCARDS THE CONSTANT
+        B^T W 1 = [+1.2e-16, -8.0e-16], so c_y cannot see the constant component of the
+        field it reads, and that component is not the same for every entry:
+        utterance     <1, ell_0 - phi_L>_W   c_y under ell_0 - phi_L + 3.7 * 1
+        no                       -154.5617                unchanged to 8.9e-15
+        some                     -107.5217                unchanged to 1.2e-14
+        all                      -154.5617                unchanged to 1.2e-14
+        Eq. (15) carries that component into phi_S* with weight sigma_S / S = 0.5000; Eq. (16) drops it.
+        The model is not blind to the constant (Sec. 9.1: no flat direction); the
+        coupling is.
+
+    (3) IS THE LITERAL LISTENER ell_0 - phi_L A FIXED POINT OF THE NETWORK?
+        max |phi_S* - (ell_0 - phi_L)|, at theta_u = 1, a control:
+        sigma                      under g_L     under g_S
+        sigma_S = 1e6                2.7e-05       1.9e+01
+        sigma_L = 1e6                2.7e+01       8.1e+00
+        (Under g_S, sigma_S -> infinity leaves -phi_L and sigma_L -> infinity leaves
+         ell_0 + theta_u B phi_u: the baseline of TS4 Part C is reachable at
+         no sigma at all.)
+
+    (4) THE TWO AGREE GIVEN phi_u, AND PART COMPANY IN phi_u* ITSELF
+        sigma_L = sigma_S = 1    at the same phi_u 1.776e-15 (predicted (sigma_L - sigma_S)|ell_0|/S 0);
+                                 phi_u* differs by 12.3997 and phi_S* by 3.9996
+        sigma_L = 2, sigma_S = 1 at the same phi_u 6.306 (predicted (sigma_L - sigma_S)|ell_0|/S 6.306);
+                                 phi_u* differs by 9.2998 and phi_S* by 2.3067
+        (at theta_u = 1, a control)
+
+    (5) PART D'S PRIORS UNDER BOTH PLACEMENTS, AT LAMBDA = 8 AND 512
+        closed form at each configuration's own theta_u*; shift = q_H - q_lit for
+        "some", both placements read against ell_0 - phi_L, which the g_S placement
+        cannot itself produce (3)
+        Lambda = 8
+        p_0            theta* g_L  theta* g_S    q_lit  q_H g_L  q_H g_S  shift g_L  shift g_S  both g_L  both g_S
+        gaussian           -28.44       22.58   0.0016   0.0025   0.3832    +0.0008    +0.3815   not met   not met
+        flat              5950.63       15.86   0.0504   0.0799   0.3662    +0.0295    +0.3159   not met   not met
+        skewed low         -14.51       17.44   0.0001   0.0005   0.3406    +0.0004    +0.3405   not met   not met
+        skewed high         55.01      112.18   0.1368   0.1788   0.3383    +0.0421    +0.2016   not met   not met
+        delta-like         766.78     -786.78   0.9568   0.9598   0.4502    +0.0030    -0.5067   not met       met
+        Lambda = 512
+        p_0            theta* g_L  theta* g_S    q_lit  q_H g_L  q_H g_S  shift g_L  shift g_S  both g_L  both g_S
+        gaussian          1580.81     1433.13   0.0016   0.0088   0.0603    +0.0071    +0.0587   not met   not met
+        flat              1521.48     1482.39   0.0504   0.0357   0.0575    -0.0146    +0.0071       met   not met
+        skewed low        1589.49     1426.38   0.0001   0.0091   0.0547    +0.0089    +0.0546   not met   not met
+        skewed high       1499.37     1505.31   0.1368   0.0413   0.0547    -0.0955    -0.0820       met       met
+        delta-like        1407.77     5370.61   0.9568   0.4351   0.0074    -0.5217    -0.9494       met       met
+

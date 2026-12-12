@@ -2,8 +2,9 @@
 .DS_Store
 .ipynb_checkpoints/
 __pycache__/
+*.egg-info/
 archive/
-figures/out/cache/
+agent/
 .obsidian/
 .env
 .vscode/
@@ -12,3 +13,7 @@ figures/out/cache/
 *.log
 *.toc
 *.synctex.gz
+# the C core's build products (make clean removes them)
+*.so
+*.o
+src/pcsr/_core.c
