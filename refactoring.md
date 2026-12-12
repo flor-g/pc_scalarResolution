@@ -525,6 +525,11 @@ Instructions (the author, verbatim):
   and rule 7 (a line added after the baseline, by its exact text). The learning probe of
   `tc4_evaluation.md` line 134 is reproduced by Eq. (20) at τ_θ = 20, run on past its halt to 60
   updates; `results/tc4_evaluation.txt` line 77 and `numbers.json` hold it. No other number changed.
+- 11 December 2026: "change the comments and docstrings to match too". Done in `src/pcsr/`, `csrc/`,
+  `figures/` and `tests/`, with the figure scripts' messages and four printed lines of
+  `results/appa_threshold.txt` ("in every other cell", missed before). Function names
+  (`appendix_b_report`) and the places that mean the former notebook itself are kept.
+  `test_citations` now refuses the former names in the code.
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase

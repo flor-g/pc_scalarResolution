@@ -1,4 +1,4 @@
-"""The base world priors ell_0: code cell 1, Sec. 3 (docs/tc3_network.md)."""
+"""The base world priors ell_0: TS3, Sec. 3 (docs/tc3_network.md)."""
 
 # 3. BASE WORLD PRIORS (spec Sec. 3, the fixed quantity ell_0)
 

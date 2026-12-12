@@ -61,7 +61,7 @@ def assert_same(c, r, label):
 
 
 # The configurations: every base world prior at Part D's Lambda and at the strong Lambda of
-# Text cell 4b (512), at theta_u* and at two fixed controls; the three utterances; m = 1, 2, 3;
+# TS5 (512), at theta_u* and at two fixed controls; the three utterances; m = 1, 2, 3;
 # K = 21, 101 and 401 (above NumPy's pairwise block of 128).
 def configurations():
     for name, prior in BASE_WORLD_PRIORS.items():
@@ -90,7 +90,7 @@ def test_c_equals_reference():
 
 def test_fixed_point_matches_closed_form():
     """§6's second row: the fixed point is within the stopping tolerance of Eqs. (15)-(16),
-    to the margin Text cell 4's check allows (TOLERANCE_MARGIN = 2)."""
+    to the margin TS4's check allows (TOLERANCE_MARGIN = 2)."""
     net = LexicalPredictiveCodingNetwork()
     for utterance in ("no", "some", "all"):
         result = net.infer(utterance)

@@ -1,9 +1,9 @@
-"""Code cell D: the numbers Appendix D quotes (docs/appd_exclusion.md).
+"""TSB's report: the numbers the unit quotes (docs/appd_exclusion.md).
 
 Run: python -m pcsr run appd
 """
 
-# === Code Cell D: the numbers Appendix D quotes. EVALUATION ===
+# === TSB: the numbers it quotes. EVALUATION ===
 #
 # Two alternatives to the model are built here, each as a network of its own and each
 # solved from its own free energy, Eq. (13): the truth-set convention of Secs. 1-3, and
@@ -28,7 +28,7 @@ from pcsr.reports.appg_complexity import state_hessian
 
 
 class TruthSetNetwork(LexicalPredictiveCodingNetwork):
-    """Appendix D's alternative: each entry fixed by its truth set T_y (Eq. D1).
+    """TSB's alternative: each entry fixed by its truth set T_y (Eq. B.1).
 
     Construct it with a numeric theta_u: the parent's closed forms and its learned
     theta_u* are the exclusion convention's, and are not used here."""
@@ -45,7 +45,7 @@ def settle_by_newton(net, phi_L, theta_u):
     """The maximizer of Eq. (13) over (phi_S, phi_u): a Newton step and one refinement.
 
     F is quadratic in x = (phi_S, phi_u). Its Hessian is therefore constant: -D H D, with H the
-    symmetrized Hessian of Appendix G (`state_hessian`) and D = diag(sqrt(w), 1). Its gradient is
+    symmetrized Hessian of TSD (`state_hessian`) and D = diag(sqrt(w), 1). Its gradient is
     read off F itself, by central differences at unit step, which are exact for a quadratic up to
     roundoff; so the solver does not use the messages whose closed forms it is checked against."""
     size = net.num_nodes
@@ -202,7 +202,7 @@ def utility_placement_fixed_point(net, utterance, theta_u):
 
 
 def theta_star_over_couplings(net, couplings):
-    """Eq. (B2)'s maximizer with c_y supplied rather than computed.
+    """Eq. (9.2)'s maximizer with c_y supplied rather than computed.
 
     `theta_u_stationary_points` builds c_y = B^T W (ell_0 - phi_L) inline, so the
     alternative placement's c_y cannot be put through it. This form takes the couplings
@@ -351,7 +351,7 @@ def ell0_placement_report(net):
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
     appendix_d_report(evaluation_network)

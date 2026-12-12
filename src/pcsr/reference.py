@@ -1,5 +1,5 @@
 """The specification of the C core: `settle`, the Euler loop of Eqs. (18)-(19), in NumPy,
-and `nearest_unimodal`, the fit of Appendix F's unimodality test, in plain Python.
+and `nearest_unimodal`, the fit of TSC's unimodality test, in plain Python.
 
 `csrc/settle.c` and `csrc/unimodal.c` reproduce these functions bit for bit, and
 tests/test_core_equivalence.py and tests/test_unimodal.py check that they do. `pcsr.core`
@@ -55,7 +55,7 @@ def settle(
 
     The start: phi_S at the base world prior ell_0, phi_u at mu_u, every error unit silent.
     Each step updates the error units first (Eq. 18) and then the states from the updated
-    errors (Eq. 19), the order Appendix G Sec. 3's stability analysis assumes. The run stops
+    errors (Eq. 19), the order TSD Sec. 3's stability analysis assumes. The run stops
     once the largest derivative has been below `tolerance` for `patience` consecutive
     steps; the states are then left as they were at that step's start.
 

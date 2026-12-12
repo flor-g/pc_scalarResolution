@@ -1,7 +1,7 @@
 /* The C core of pcsr: C99, libm only, no allocation.
  *
  * pcsr_settle integrates Eqs. (18)-(19) of docs/tc3_network.md, the Euler loop of
- * LexicalPredictiveCodingNetwork.infer. pcsr_nearest_unimodal is the fit of Appendix F's
+ * LexicalPredictiveCodingNetwork.infer. pcsr_nearest_unimodal is the fit of TSC's
  * unimodality test (block F.15). Their specification is src/pcsr/reference.py, which they
  * reproduce bit for bit: every operation is the one reference.py performs, in the same
  * order, and the files are compiled with -ffp-contract=off so that no product and sum are

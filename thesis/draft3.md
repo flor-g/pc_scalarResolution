@@ -299,8 +299,9 @@ Left for the author:
 - The code and the reports' printed text still name the units the notebook's way: 35 printed
   lines (in `results/`) and 172 lines of `src/pcsr/`, in comments and print statements.
   Rewording a printed line changes a report's text, as the tc6 line did. *The printed lines are done
-  ("change printed lines to match"): 77, with the headings and the equation numbers. The comments and
-  docstrings of `src/pcsr/` keep the former names.*
+  ("change printed lines to match"): 81, with the headings and the equation numbers. The comments and
+  docstrings are done too ("change the comments and docstrings to match too"), in `src/pcsr/`,
+  `csrc/`, `figures/` and `tests/`; function names such as `appendix_b_report` are kept.*
 - `short_version_abridgements.pdf` was printed from a browser and is not rebuilt; its source, the
   `.md`, has the new counts.
 - Four overfull boxes in the supplement PDF (18.0 pt and less) and one in the short version's

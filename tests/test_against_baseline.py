@@ -116,6 +116,7 @@ RENAMINGS = [
     ("the rest of this cell", "the rest of this unit"),
     ("this cell reports", "this report prints"),
     ("this cell's", "this report's"),
+    ("in every other cell (", "in every other report ("),
     ("Eq. A1", "Eq. 8.1"),
     ("Eq. (A2)", "Eq. (8.2)"),
     ("Eq. A5", "Eq. 8.5"),
@@ -131,7 +132,7 @@ RENAMINGS = [
 ]
 RENAMED = {
     "appa_threshold": (
-        1, 5, 11, 137, 145, 189, 200, 206, 217, 232, 235, 241, 267, 303, 323, 348
+        1, 5, 11, 12, 137, 145, 146, 189, 200, 206, 217, 232, 233, 235, 241, 267, 303, 323, 348, 349
     ),
     "appb_gain": (1, 32, 33, 41, 43, 68),
     "appc_utility_basis": (1, 6, 31, 32, 38, 64),
@@ -159,12 +160,12 @@ ADDED = {
 # at those lines and only where the line still has its text, so a line with the same words and a
 # real value (appc line 32 against line 31) is never covered.
 RESIDUALS = [
-    # Appendix A
+    # TS8
     ("appa_threshold", "  A = (X^T W X)^<n> X^T / theta_L gives theta_L A W X = I to <n>", (1,), (3,)),
-    # Appendix B
+    # TS9
     ("appb_gain", "  theta_u* = <n>; dF~/dtheta_u there = <n>", (1,), (6,)),
     ("appb_gain", "    (reduced gradient checked against the fixed point to <n>; tau_theta = <n>)", (0,), (72,)),
-    # Appendix C
+    # TSA
     ("appc_utility_basis", "    no - all              <n>           <n>      <n>      <n>", (3,), (19,)),
     ("appc_utility_basis", "    some - all            <n>           <n>      <n>      <n>", (2,), (20,)),
     ("appc_utility_basis", "    (C<n>) m = <n>, theta_u in {<n>, <n>, <n>, <n>} and theta_u* = <n>: largest change of "
@@ -173,7 +174,7 @@ RESIDUALS = [
      (45, 46, 47, 48)),
     ("appc_utility_basis", "    largest span-B residual of the utility field: <n>", (0,), (65,)),
     ("appc_utility_basis", "    B^T W B = I to <n>; k against the exact form to <n> (relative)", (0, 1), (102,)),
-    # Appendix D
+    # TSB
     ("appd_exclusion", "  (Newton's method reproduces the exclusion convention's closed form to <n>)", (0,), (2,)),
     ("appd_exclusion", "  at theta_u*: phi_u* agrees to <n>; c_y, as B^T W (ell_<n> + phi_L) under T, to <n>", (0, 2), (4,)),
     ("appd_exclusion", "  phi_S*(T) - phi_S*(E) = <n> everywhere to <n>, against Eq. (D<n>)'s sigma_S Lambda / "
@@ -186,18 +187,18 @@ RESIDUALS = [
     ("appd_exclusion", r"re:        (no|some|all)\s+<n>\s+unchanged to <n>", (1,), (38, 39, 40)),
     ("appd_exclusion", "        sigma_L = sigma_S = <n>    at the same phi_u <n> (predicted (sigma_L - sigma_S)|ell_<n>|/S <n>);",
      (1,), (55,)),
-    # Appendix F: the partition defect of the five cells (exactly 0 in the baseline; I19)
+    # TSC: the partition defect of the five cells (exactly 0 in the baseline; I19)
     ("appf_xiang", "  the five cells partition the grid at every n, to <n>", (0,), (20,)),
-    # Appendix F: the tilt difference and the width sum, zero by the reflection of the two entries
+    # TSC: the tilt difference and the width sum, zero by the reflection of the two entries
     ("appf_xiang", r"re:\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>", (5, 6), (182, 183, 184, 185, 186, 187)),
     ("appf_xiang", "  a cut at the midpoint of the log-odds scale carries no even component at all: width <n>", (0,), (189,)),
     ("appf_xiang", "      max |sum_y c_y - <n> B^T W ell_<n>| over <n> n x <n> Lambda x <n> items: <n>", (5,), (200,)),
-    # Appendix G: H's spectrum against Eq. (G1) and against `stiffest_state_rate`
+    # TSD: H's spectrum against Eq. (D.1) and against `stiffest_state_rate`
     ("appg_complexity", r"re:\s+<n>\s+<n>\s+<n>\s+<n>", (2, 3), (8, 9, 10, 11, 12, 13, 14, 15, 16)),
     ("appg_complexity", "    largest over all <n> configurations: <n> against Eq. (G<n>), <n> for `stiffest_state_rate`",
      (1, 3), (17,)),
     ("appg_complexity", "    an orthonormal, a random and a rank-deficient basis: largest over <n> configurations <n>", (1,), (19,)),
-    # Text cell 4
+    # TS4
     ("tc4_evaluation", "  PASS  Sec. <n>  F non-decreasing                                       min step = <n> (roundoff at "
      "the fixed point), at tau_error = <n> = tau_state / (<n> lambda_max(H))", (1,), (7,)),
     # the read-out's mass defect, zero because q is divided by its own sum (exactly 0 in the baseline; P3)
@@ -208,12 +209,12 @@ RESIDUALS = [
     ("tc4_evaluation", "  PASS  Sec. <n>  F~ has an interior maximum in theta_u                  theta_u* = <n>, "
      "|dF~/dtheta_u| = <n>, margin over the asymptote = <n>", (2,), (15,)),
     ("tc4_evaluation", "    at a shared theta_u = <n> (a control): <n>", (1,), (168,)),
-    # Text cell 4b; "room to rise" of "all" is 1 - P(all), exactly 0
+    # TS5; "room to rise" of "all" is 1 - P(all), exactly 0
     ("tc4b_strong_lambda", "    at a shared theta_u = <n> (a control): <n>", (1,), (43,)),
     ("tc4b_strong_lambda", r"re:\s+all\s+<n>\s+<n>\s+<n>\s+<n>\s+<n>", (4,), (76, 79, 82, 85, 88, 100)),
     ("tc4b_strong_lambda", "  is that \"all\" keeps its all-region mass (it moves by <n>)", (0,), (106,)),
     ("tc4b_strong_lambda", "    Eq. (<n>) holds to <n> at the Gaussian theta_u* and to <n> at this row's", (1, 2), (114,)),
-    # Text cell 5
+    # TS6
     ("tc5_probes", "    B column <n>: parity odd   <<n>,b> = <n>  b(-Z) = <n>  b(<n>) = <n>  b(+Z) = <n>", (2,), (19,)),
     ("tc5_probes", "    B column <n>: parity even  <<n>,b> = <n>  b(-Z) = <n>  b(<n>) = <n>  b(+Z) = <n>", (2,), (20,)),
     ("tc5_probes", "    max discrepancy = <n>", (0,), (30,)),
@@ -590,7 +591,7 @@ def test_rule_added_line_passes_only_as_listed():
 def test_results_print_the_added_lines_and_no_former_name():
     for (report, k), (text, _) in ADDED.items():
         assert (RESULTS / f"{report}.txt").read_text(encoding="utf-8").splitlines()[k - 1] == text
-    former = re.compile(r"(?i:text cell|code cell|this notebook)|APPENDIX|Appendi(?:x|ces)\b|Eqs?\. \(?[A-G]\d")
+    former = re.compile(r"(?i:text cell|code cell|this notebook|every other cell)|APPENDIX|Appendi(?:x|ces)\b|Eqs?\. \(?[A-G]\d")
     for name in baseline_names():
         for k, line in enumerate((RESULTS / f"{name}.txt").read_text(encoding="utf-8").splitlines(), 1):
             assert not former.search(line), f"{name} line {k}: {line}"
@@ -620,8 +621,8 @@ def test_residual_sites_match_their_lines():
 
 def test_residual_sites_cover_the_classified_count():
     # 80 printed residuals in e-notation (refactoring.md R5), plus the exact zeros printed in the
-    # same columns: 6 in Appendix F's table (12 cells, 4 nonzero) and 5 of tc4b's "room to rise";
-    # plus Appendix F's partition defect, an exact zero added under I19; plus tc4's
+    # same columns: 6 in TSC's table (12 cells, 4 nonzero) and 5 of tc4b's "room to rise";
+    # plus TSC's partition defect, an exact zero added under I19; plus tc4's
     # read-out mass defect, an exact zero added in phase 3.
     cells = sum(len(columns) * len(lines) for _, _, columns, lines in RESIDUALS)
     assert cells == 80 + 8 + 5 + 1 + 1, cells

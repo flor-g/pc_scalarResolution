@@ -1,4 +1,4 @@
-/* The nearest unimodal distribution: the fit of Appendix F's unimodality test (block F.15).
+/* The nearest unimodal distribution: the fit of TSC's unimodality test (block F.15).
  *
  * Specification: src/pcsr/reference.py, `nearest_unimodal`. Each step below is the C form of
  * one Python operation there, with the same operands in the same order, so the two agree bit

@@ -1,12 +1,12 @@
-"""Code cell A: the numbers Appendix A quotes (docs/appa_threshold.md).
+"""TS8's report: the numbers the unit quotes (docs/appa_threshold.md).
 
 Run: python -m pcsr run appa
 """
 
-# === Code Cell A: the numbers Appendix A quotes, and those of Text cell 3 Sec. 2. EVALUATION ===
+# === TS8: the numbers it quotes, and those of TS3 Sec. 2. EVALUATION ===
 #
-# g_y and its profile matrix A are defined in Appendix A and exist nowhere in the
-# architecture cell, so the numbers Text cell 3 Sec. 2 quotes about them are printed here
+# g_y and its profile matrix A are defined in TS8 and exist nowhere in
+# `network.py`, so the numbers TS3 Sec. 2 quotes about them are printed here
 # too.
 
 import math
@@ -19,7 +19,7 @@ from pcsr.reports.tc4b_strong_lambda import STRONG_LAMBDA, delta_like_row
 
 
 def utterance_level_report(net):
-    """Text cell 3 Sec. 2 and Appendix A: the clamped fields, the A of Eq. (A2), and theta_L."""
+    """TS3 Sec. 2 and TS8: the clamped fields, the A of Eq. (8.2), and theta_L."""
     fields = np.stack([net.lexical_field(y) for y in UTTERANCES], axis=1)     # X, K x |Y|
     gram = fields.T @ (net.weights[:, None] * fields)                            # X^T W X
     eigenvalues = np.linalg.eigvalsh(gram)
@@ -52,7 +52,7 @@ def utterance_level_report(net):
 
 def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
                        strengths=(8.0, 512.0), priors=None):
-    """O10: where the four criteria of Text cell 4 stand at every (n, Lambda, ell_0).
+    """O10: where the four criteria of TS4 stand at every (n, Lambda, ell_0).
 
     n = 10 is a STIPULATION (O1), not a neutral choice of units, and this block is what
     makes that consequential rather than cosmetic. It reports the status of ALL FOUR
@@ -61,15 +61,15 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
     evaluation uses are run, and all four base world priors of BASE_WORLD_PRIORS, because the
     probe that raised this measured Lambda = 8 under one base world prior only.
 
-    The four criteria are the evaluation's own (Text cell 4 Parts C and D):
+    The four criteria are the evaluation's own (TS4 Parts C and D):
 
         mass shift     P(all-region | "some") - P(all-region | q_lit) < 0
         mass position  P(all-region | "some") < 1/2
         mode shift     mode(phi_S*) - mode(ell_0) < 0, counted in grid steps
         mode position  mode(phi_S*) outside the cell of "all", i.e. zeta < theta_L
 
-    The mode shift is measured against the mode of ell_0, the control Code Cell 2 and
-    Code Cell 4 use, so that the name carries one quantity across the notebook.
+    The mode shift is measured against the mode of ell_0, the control TS4 and
+    TS7 use, so that the name carries one quantity across the supplement.
 
     The mass shift is printed in scientific notation: over this ladder it spans ten orders
     of magnitude, and a fixed-decimal column would print values of both signs as 0.0000.
@@ -78,8 +78,8 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
     on a quantity of order 1.
 
     <mu_u, sum_y c_y> is printed beside theta_u* because it is what that column does.
-    Eq. (B2)'s two roots have product -S / sigma_u, a constant, so the maximizer theta_u*
-    diverges exactly as this coupling passes through zero: Appendix B's degenerate ray,
+    Eq. (9.2)'s two roots have product -S / sigma_u, a constant, so the maximizer theta_u*
+    diverges exactly as this coupling passes through zero: TS9's degenerate ray,
     which `theta_u_stationary_points` refuses only at exact zero. Where the coupling is
     small the theta_u* beside it is large for that reason and not for a numerical one.
 
@@ -87,8 +87,8 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
     for theta_L itself, since chi_y is a threshold on the grid: n is resolved here only as
     finely as the grid resolves theta_L. No two rungs of this ladder collide.
 
-    This cell reports statuses and takes no position on what any of them means
-    (Text cell 4, B10).
+    This block reports statuses and takes no position on what any of them means
+    (TS4, B10).
     """
     if priors is None:
         priors = BASE_WORLD_PRIORS
@@ -107,7 +107,7 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
                 peak - int(np.argmax(p.base_log_prior)), float(p.zeta[peak]))
 
     print("TS8: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. 8.5; decision O10)")
-    print("  n is STIPULATED at 10 in every other cell (O1). theta_L = log(2n - 1) throughout,")
+    print("  n is STIPULATED at 10 in every other report (O1). theta_L = log(2n - 1) throughout,")
     print("  and every row is the closed-form settled state under \"some\" (Eqs. 15-16).")
     print("    mass shift     P(all-region | \"some\") - P(all-region | q_lit) < 0")
     print("    mass position  P(all-region | \"some\") < 1/2")
@@ -166,21 +166,21 @@ def granularity_report(net, atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
     print()
 
 
-# Appendix A's cell of "all" is {zeta >= theta_L} cut at +Z, so theta_L fixes its lower
+# TS8's cell of "all" is {zeta >= theta_L} cut at +Z, so theta_L fixes its lower
 # end and the grid's half-width fixes its upper one. The ladder above varies n and so
 # theta_L; this one varies Z. Both are stipulated (O1 for n, I6 for Z), and neither is
-# measured, so the appendix reports what each end does to the four criteria and takes no
-# position on them (B10). HALF_WIDTHS is defined in Code Cell 2.
+# measured, so TS8 reports what each end does to the four criteria and takes no
+# position on them (B10). HALF_WIDTHS is defined in `tc4_evaluation.py`.
 NODE_SPACING = 0.12          # the default grid's spacing, 2 * 6.0 / 100
 
 
 def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
-    """Appendix A: the four criteria at every half-width Z, and the plane at each.
+    """TS8: the four criteria at every half-width Z, and the plane at each.
 
     The node count is scaled with Z so that the spacing stays at the default grid's,
-    which separates TRUNCATION from RESOLUTION. Code Cell 2's specification check varies
+    which separates TRUNCATION from RESOLUTION. TS4's specification check varies
     nodes at fixed half-width and so cannot see this axis; the two ladders together are
-    what Text cell 3 Sec. 1 means by K and Z not being parameters of the same kind.
+    what TS3 Sec. 1 means by K and Z not being parameters of the same kind.
     Every row is the closed-form settled state under "some" (Eqs. 15-16), each
     configuration at its own theta_u* (A9).
     """
@@ -205,7 +205,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
         )
 
     print("TS8: THE FOUR CRITERIA AT EVERY HALF-WIDTH Z (Eq. 8.5's cell, from the other end)")
-    print("  Z is STIPULATED at 6.0 in every other cell (I6), as n is at 10 (O1). The cell of")
+    print("  Z is STIPULATED at 6.0 in every other report (I6), as n is at 10 (O1). The cell of")
     print("  \"all\" runs from theta_L to the cut at +Z, so its width in log-odds is Z - theta_L:")
     print("  the ladder above moves its lower end and this one moves its upper end.")
     print(f"  Nodes are scaled with Z to hold the spacing at {spacing}, which separates truncation")
@@ -234,7 +234,7 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
                       f"{say(row['mode_shift']):>12}{say(row['mode_position']):>15}")
     print()
 
-    # Code Cell 4's plane at each half-width. The two "carried" columns are its
+    # TS7's plane at each half-width. The two "carried" columns are its
     # baseline-conditioned counts: the cells where ell_0 does NOT already meet a position
     # criterion and the settled state meets it anyway.
     alphas = [2.0 ** k for k in range(11)]
@@ -278,21 +278,21 @@ def half_width_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING):
     print()
 
 
-# Text cell 4's mode criteria read the argmax of phi_S*; this block reports whether, under
+# TS4's mode criteria read the argmax of phi_S*; this block reports whether, under
 # "some", the argmax can be found by comparing neighbours alone. It reads STRONG_LAMBDA and
-# delta_like_row from Code Cell 2b, so that Part D's rows are the ones Text cell 4b reports.
+# delta_like_row from TS5's report, so that Part D's rows are the ones TS5 reports.
 def peak_locality_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING,
                          atom_ladder=(2, 3, 4, 5, 10, 15, 20, 50, 100, 201),
                          node_counts=(101, 201, 401)):
     """Where the mode of phi_S* under "some" can be found by comparing neighbours alone.
 
-    The mode criteria read the grid node where phi_S* is largest (Text cell 4). A unit
+    The mode criteria read the grid node where phi_S* is largest (TS4). A unit
     that exceeds both its neighbours is a local maximum; where phi_S* has exactly one,
     that unit is the mode and no comparison across the grid is needed. And where ell_0
     has exactly one, the mode shift criterion, k* < k0, is the sign of ell_0's slope at
     the mode: k* < k0 exactly when ell_0 still rises from k* to k* + 1. This block counts
     both, and checks the two neighbour rules against the argmax, over every configuration
-    the evaluation reports and over the ladders of this cell. It then runs base world priors the
+    the evaluation reports and over the ladders of this report. It then runs base world priors the
     evaluation does not use, with their mode inside the region "some" excludes, s < 1/2n.
     """
     nodes_for = lambda Z: int(round(2 * Z / spacing)) + 1
@@ -386,9 +386,9 @@ def peak_locality_report(net, half_widths=HALF_WIDTHS, spacing=NODE_SPACING,
     print()
 
 
-# Text cell 3 Sec. 1 holds Z and K apart: Z truncates the scale and K resolves it. The two
+# TS3 Sec. 1 holds Z and K apart: Z truncates the scale and K resolves it. The two
 # ladders above vary n and Z; this one varies K at Z = 6.0, so that the spacing is the only
-# thing that moves. K is STIPULATED at 101 in every other cell (I6), and the block reports
+# thing that moves. K is STIPULATED at 101 in every other report (I6), and the block reports
 # what the four criteria do along the ladder and takes no position on it (B10).
 FINE_NODE_COUNTS = (101, 201, 401, 801, 1601)
 COARSE_NODE_COUNTS = (101, 81, 61, 51, 41, 31, 25, 21, 17, 15, 13, 11, 9, 7, 5)
@@ -396,10 +396,10 @@ COARSE_NODE_COUNTS = (101, 81, 61, 51, 41, 31, 25, 21, 17, 15, 13, 11, 9, 7, 5)
 
 def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
                       reference=801, control_sharpness=0.1):
-    """Appendix A: the four criteria at every node count K, at the default half-width.
+    """TS8: the four criteria at every node count K, at the default half-width.
 
     Every configuration is the closed-form settled state under "some" (Eqs. 15-16), each
-    at its own theta_u* (A9). The statistics are the ones Text cell 4 defines, and the
+    at its own theta_u* (A9). The statistics are the ones TS4 defines, and the
     all-region they integrate over is {zeta >= theta_L} on the grid, so the region's
     lower edge moves with the nodes. The coarse ladder takes odd K only: an even K ties
     the two central nodes of a base world prior symmetric about zeta = 0.
@@ -444,7 +444,7 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
     half_width = float(net.zeta[-1])
 
     print("TS8: THE FOUR CRITERIA AT EVERY NODE COUNT K (the third grid axis)")
-    print(f"  K is STIPULATED at {len(net.zeta)} in every other cell (I6). Z is held at {half_width:g}, so the")
+    print(f"  K is STIPULATED at {len(net.zeta)} in every other report (I6). Z is held at {half_width:g}, so the")
     print(f"  spacing is 2Z/(K - 1). The all-region is the nodes at zeta >= theta_L = {net.theta_L:.4f};")
     print("  under the grid's trapezoidal weights (build_grid, grid.py) the first of them carries")
     print("  the interval down to the midpoint with the node below it, and that midpoint is the")
@@ -539,12 +539,12 @@ def node_count_report(net, fine=FINE_NODE_COUNTS, coarse=COARSE_NODE_COUNTS,
 
 def h1_domain_report(net, alphas=tuple(2.0 ** k for k in range(11)),
                      lambdas=tuple(2.0 ** k for k in range(1, 12))):
-    """Sec. 4.1's hypothesis over its domain: on Code Cell 4's Beta(alpha, 1) plane, the cells
+    """Sec. 4.1's hypothesis over its domain: on TS7's Beta(alpha, 1) plane, the cells
     where the entry for "no" holds (leak < 1/2, Eq. 40), and in how many of them the mode of
     phi_S* under "some" lies outside the cell of "all". Then what moves that mode as Z widens.
 
     The five readings of the second table, at each Z with the spacing held:
-      model      the network at its own theta_u*(Z)                      (Eqs. 15-16, B2)
+      model      the network at its own theta_u*(Z)                      (Eqs. 15-16, 9.2)
       theta6     theta_u held at its Z = 6 value
       limit      the large-gain limit of Eq. (24), which has no theta_u
       Z6 field   the Z = 6 utility field, same polynomials and coefficients, extended onto
@@ -552,7 +552,7 @@ def h1_domain_report(net, alphas=tuple(2.0 ** k for k in range(11)),
       Z6 basis   the Z = 6 basis polynomials, not re-orthonormalized, with the limit's
                  projection recomputed over the wider grid (general Gram matrix)."""
     def poly_basis(zeta, weights):
-        # Gram-Schmidt of 1, zeta, zeta^2 under W, as code cell 1 builds B, kept as
+        # Gram-Schmidt of 1, zeta, zeta^2 under W, as `network.py` builds B, kept as
         # coefficients on (1, zeta, zeta^2) so that it can be evaluated on another grid
         raw = [np.ones_like(zeta), zeta, zeta ** 2]
         unit = np.eye(3, dtype=zeta.dtype)
@@ -651,17 +651,17 @@ def h1_domain_report(net, alphas=tuple(2.0 ** k for k in range(11)),
 
 # `granularity_report` runs a ladder in n, and a ladder brackets a change of status. The block
 # below runs every n on a range and reports where the mode position criterion is first met
-# under "some". It reads delta_like_row from Code Cell 2b, as `peak_locality_report` does.
+# under "some". It reads delta_like_row from TS5's report, as `peak_locality_report` does.
 ATOM_SETTINGS = ((512.0, 6.0), (128.0, 6.0), (32.0, 6.0), (8.0, 6.0),
                  (512.0, 5.0), (512.0, 7.0), (512.0, 8.0))      # (Lambda, Z)
 
 
 def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
                            spacing=NODE_SPACING):
-    """The least n at which the mode position criterion of Text cell 4 is met under "some".
+    """The least n at which the mode position criterion of TS4 is met under "some".
 
     Every n from 2 to `top` that the grid admits (theta_L < Z) is run, at each setting
-    (Lambda, Z) and under Part D's four base world priors and Text cell 4b's delta-like one. A
+    (Lambda, Z) and under Part D's four base world priors and TS5's delta-like one. A
     setting's entry is the least n at which the mode of phi_S* lies outside the cell of "all",
     zeta < theta_L. The half-width is varied at the default grid's node spacing, as in
     `half_width_report`, so that truncation moves and resolution does not.
@@ -669,11 +669,11 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
     An entry of the lexicon holds where its leak is below 1/2 (Eq. 40). '*' marks a least n at
     which the largest leak over the three utterances is not below 1/2.
 
-    n is STIPULATED at 10 in every other cell (O1), and n is resolved here only as finely as
+    n is STIPULATED at 10 in every other report (O1), and n is resolved here only as finely as
     the grid resolves theta_L (see `granularity_report`).
 
-    This cell reports statuses and takes no position on what any of them means
-    (Text cell 4, B10).
+    This block reports statuses and takes no position on what any of them means
+    (TS4, B10).
     """
     priors = {**BASE_WORLD_PRIORS,
               **{name: prior for name, (prior, _) in delta_like_row().items()}}
@@ -708,7 +708,7 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
                 not all(status[first:]))
 
     print("TS8: THE LEAST n AT WHICH THE MODE POSITION CRITERION IS MET UNDER \"some\" (Eq. 8.5)")
-    print(f"  n is STIPULATED at 10 in every other cell (O1). Every n from 2 to {top} that the grid admits")
+    print(f"  n is STIPULATED at 10 in every other report (O1). Every n from 2 to {top} that the grid admits")
     print("  (theta_L < Z) is run. An entry is the least n at which the mode of phi_S* lies outside the")
     print("  cell of \"all\", zeta < theta_L. '*' marks a least n at which an entry of the lexicon does")
     print("  not hold (largest leak over the three utterances not below 1/2, Eq. 40). K keeps the")
@@ -761,7 +761,7 @@ def atoms_threshold_report(net, settings=ATOM_SETTINGS, top=40, detail_top=12,
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
     utterance_level_report(evaluation_network)

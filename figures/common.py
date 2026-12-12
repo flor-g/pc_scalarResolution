@@ -1,7 +1,7 @@
 """Shared style, helpers and the Lambda x alpha plane for the paper's figures.
 
 Every model quantity comes from the package `pcsr` (src/pcsr/): the network, the priors, the
-criteria's read-outs and Appendix F's readers and fits. The located full-network fits are read
+criteria's read-outs and TSC's readers and fits. The located full-network fits are read
 from results/numbers.json, which `python -m pcsr run appf` writes.
 
 Visual encoding (kept from the diagnostic plots, pcsr.plots, and used in every figure):
@@ -59,7 +59,7 @@ def network():
 
 @functools.cache
 def appf():
-    """Appendix F's module, set on `network()`; None if its two data files are absent.
+    """TSC's module, set on `network()`; None if its two data files are absent.
 
     The module reads data/xiang_2022/xiang_items.csv when it is imported, from the repository
     root or from PCSR_DATA_ROOT (make_figures.py --data-root).
@@ -75,13 +75,13 @@ def appf():
 
 
 def located_fits():
-    """Each class's located full-network fit (n, Lambda), Appendix F's block F.3 (Sec. 4.2.2).
+    """Each class's located full-network fit (n, Lambda), TSC's block F.3 (Sec. 4.2.2).
 
     Read from results/numbers.json; make_figures.py --refit recomputes them instead.
     """
     data = numbers.load()
     if "appf_xiang" not in data:
-        raise SystemExit("results/numbers.json holds no Appendix F numbers: "
+        raise SystemExit("results/numbers.json holds no TSC numbers: "
                          "run `python -m pcsr run appf`, or pass --refit")
     return {cls: (int(fit["model"]["n"]), fit["model"]["lam"])
             for cls, fit in data["appf_xiang"]["F.3"].items()}
@@ -162,7 +162,7 @@ def leak(net, utterance):
 
 # ------------------------------------------------------------------ the Lambda x alpha plane
 
-ALPHAS = [2.0 ** k for k in range(11)]          # 1 ... 1024   (Text cell 6)
+ALPHAS = [2.0 ** k for k in range(11)]          # 1 ... 1024   (TS7)
 LAMBDAS = [2.0 ** k for k in range(1, 12)]      # 2 ... 2048
 ROUNDOFF = 1e-12                                # the reports' zero band for shifts
 SPACING = 0.12                                  # the default grid's node spacing
@@ -224,7 +224,7 @@ def criteria(p):
 
 
 def floor(holds, lambdas):
-    """Least sampled Lambda from which a criterion holds at every larger Lambda (Text cell 6)."""
+    """Least sampled Lambda from which a criterion holds at every larger Lambda (TS7)."""
     out = []
     for row in holds:
         value = np.nan

@@ -1,1 +1,1 @@
-"""One module per code cell of the notebook, each with `run`."""
+"""One module per unit of the supplement that has a report, each with `run`."""

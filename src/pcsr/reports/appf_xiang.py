@@ -1,12 +1,12 @@
-"""Code cell F: the scale classes against Xiang et al. (2022), Appendix F (docs/appf_xiang.md).
+"""TSC's report: the scale classes against Xiang et al. (2022) (docs/appf_xiang.md).
 
 Run: python -m pcsr run appf
 """
 
-# === Code Cell F: the scale classes against Xiang, Kennedy, Xu & Leffel (2022) ===
+# === TSC: the scale classes against Xiang, Kennedy, Xu & Leffel (2022) ===
 #
-# Prints every number Appendix F and Sec. 4.2 quote about these data, and nothing else. The
-# published statistics of that paper are printed by no cell (decision S-5): what is below is
+# Prints every number TSC and Sec. 4.2 quote about these data, and nothing else. The
+# published statistics of that paper are printed by no report (decision S-5): what is below is
 # this model's own predictions, and our own statistics of them against the authors'
 # measurements.
 #
@@ -14,26 +14,26 @@ Run: python -m pcsr run appf
 # a context threshold that neither endpoint supplies, and this phase fixes both endpoints
 # with the one theta_L; its items stay in the data file but take no model prediction here.
 #
-# n IS SWEPT, NOT SET (Appendix F Sec. 2). n is the predicate's atomicity, which the
+# n IS SWEPT, NOT SET (TSC Sec. 2). n is the predicate's atomicity, which the
 # five-point measurement does not fix; the architecture clamps phi_L and cannot yet vary n
 # within the model, so n and Lambda are swept together on powers of two. n stops at 2^7:
-# theta_L = log(2n - 1) must stay below the grid half-width Z = 6 (Eq. A5).
+# theta_L = log(2n - 1) must stay below the grid half-width Z = 6 (Eq. 8.5).
 #
-# THE FIVE POSITIONS (Appendix F Sec. 2, partition R1). The degree-zero image takes the
+# THE FIVE POSITIONS (TSC Sec. 2, partition R1). The degree-zero image takes the
 # Voronoi cell of its endpoint count at the given n; the other four cells are of equal
 # width over the rest of the scale. In the maximum class's orientation the endpoint is
 # position 5, in the minimum class's position 1. The partition carries the elicited prior
 # (constant in s within each cell) and the read-out's bins.
 #
-# THE PRIOR IS VARIED ONCE (Appendix F Sec. 10, block F.14). Every block but F.14 runs on
+# THE PRIOR IS VARIED ONCE (TSC Sec. 10, block F.14). Every block but F.14 runs on
 # Experiment 1's elicited prior. F.14 is a control: it gives every item the same base world prior,
 # uniform over the five positions, and repeats the fits and the movement from the base world prior.
 #
-# INDIVIDUAL RESPONSES (Appendix F Sec. 11, block F.15). Every block but F.15 reads the item
+# INDIVIDUAL RESPONSES (TSC Sec. 11, block F.15). Every block but F.15 reads the item
 # aggregate. F.15 reads Experiment 2 participant by participant, from the authors' own file
 # (decision B17), and runs no model.
 #
-# Every helper is local to this cell, so `code cell 1` is untouched.
+# Every helper is local to this module, so `network.py` is untouched.
 
 import csv
 import math
@@ -52,7 +52,7 @@ DATA_ROOT = os.environ.get("PCSR_DATA_ROOT") or os.path.join(
 XIANG_CSV = os.path.join(DATA_ROOT, "data", "xiang_2022", "xiang_items.csv")
 EXPT2_CSV = os.path.join(DATA_ROOT, "data", "xiang_2022", "Expt2.adjTVJ.csv")   # block F.15 only
 # Block F.16 only: Degen, Tessler & Goodman (2015), the authors' repository at a pinned commit.
-# The repository carries no licence, so the files are read when the cell runs and are not kept here.
+# The repository carries no licence, so the files are read when the report runs and are not kept here.
 DEGEN_PRIORS_URL = ("https://raw.githubusercontent.com/thegricean/wonky_worlds/"
                     "827ba46f58f18a62d67bbf8c05835bfe590a7b8c/data/")
 DEGEN_PRIOR_FILES = (("give-a-number", "priors_gan_smoothed.csv"), ("four-step", "priors_fourstep_smoothed.csv"))
@@ -61,7 +61,7 @@ N_LADDER_F = tuple(2 ** k for k in range(2, 8))          # 4 ... 128
 LAMBDA_LADDER_F = tuple(2.0 ** k for k in range(2, 11))  # 4 ... 1024
 CLASSES_F = ("absolute_max", "absolute_min")
 ENTRY_OF_CLASS = {"absolute_max": "all", "absolute_min": "some"}
-LEVELS_F = ("q_lit", "model")          # reported side by side (Appendix F Sec. 3)
+LEVELS_F = ("q_lit", "model")          # reported side by side (TSC Sec. 3)
 RESOLUTION_F = 0.005                   # R^2 differences below this are not read
 PRIORS_F = ("elicited", "uniform")    # "uniform" is block F.14's control
 UNIFORM_PRIOR_F = [0.2] * 5            # the same mass at each of the five positions
@@ -70,7 +70,7 @@ _networks_F = {}
 
 
 def appendix_f_network(n):
-    """The evaluation network at n atoms, so theta_L = log(2n - 1) (Eq. A5)."""
+    """The evaluation network at n atoms, so theta_L = log(2n - 1) (Eq. 8.5)."""
     if n not in _networks_F:
         _networks_F[n] = evaluation_network.respawn(num_atoms=n)
     return _networks_F[n]
@@ -125,7 +125,7 @@ def field_fixed_point(net, phi_L, theta_u):
 
 
 def field_stationary_maximizer(net, fields):
-    """Eq. (B2)'s maximizing root for an arbitrary ensemble of clamped fields.
+    """Eq. (9.2)'s maximizing root for an arbitrary ensemble of clamped fields.
     Checked against `theta_u_stationary_points` in block 1."""
     couplings = [net.project(net.base_log_prior - f) for f in fields]
     total = np.stack(couplings).sum(axis=0)
@@ -262,7 +262,7 @@ def class_profiles(cls, n, lam, level="model", img_type=None, prior="elicited"):
 
     Bit for bit the same as calling `profile_of` item by item (tests/test_appf_fits.py): each
     array operation is `settled`'s, `field_stationary_maximizer`'s, `field_fixed_point`'s and
-    `read_out`'s on a stack of rows, and each scalar of Eq. (B2) is computed per item in
+    `read_out`'s on a stack of rows, and each scalar of Eq. (9.2) is computed per item in
     Python floats, as those functions compute it. Phase 4 added it for speed only: the
     per-item path spends its time on NumPy's overhead for arrays of 101 nodes."""
     keys, net, chi, masks, base_log_prior, gram = class_batch(cls, n, img_type, prior)
@@ -328,7 +328,7 @@ def class_r_squared(cls, n, lam, level="model", img_type=None, prior="elicited")
 
 
 def locate_fit(cls, level, n_best, lam_best, prior="elicited"):
-    """Search between the plane's neighbouring points of its best cell (Appendix F Sec. 3):
+    """Search between the plane's neighbouring points of its best cell (TSC Sec. 3):
     every integer n from half to twice n_best, within the ladder, and for each a golden-
     section search in log Lambda over half to twice lam_best, within the ladder."""
     n_lo, n_hi = max(N_LADDER_F[0], n_best // 2), min(N_LADDER_F[-1], 2 * n_best)
@@ -388,7 +388,7 @@ def locate_fit(cls, level, n_best, lam_best, prior="elicited"):
 def amplification_limit(net, phi_L):
     """Eq. (24): phi_S* -> (1/2)(I + B B^T W)(ell_0 - phi_L) as |theta_u| -> infinity.
 
-    The limit is the SAME from either sign of theta_u (Appendix B), so where the settled field
+    The limit is the SAME from either sign of theta_u (TS9), so where the settled field
     has reached it, theta_u*'s sign cannot reach the read-out."""
     f = net.base_log_prior - phi_L
     return 0.5 * (f + (net.basis @ net.project(f)))
@@ -884,7 +884,7 @@ def degen_priors_report():
 
 
 def appendix_f_report():
-    """Every number Appendix F and Sec. 4.2 quote about these data, in sixteen blocks."""
+    """Every number TSC and Sec. 4.2 quote about these data, in sixteen blocks."""
     print("=" * 100)
     print("F.1  CONFIGURATION, AND THE CHECKS THAT IT IS THE SAME MODEL")
     print("=" * 100)
@@ -1246,7 +1246,7 @@ def appendix_f_report():
             print(f"    {cls:<14}{img:<10}{t - q:>+18.2f}{m - t:>+18.2f}{d - t:>+17.2f}"
                   f"{m - d:>+14.2f}")
 
-    # F.11 is the control for Appendix A's half-width ladder: Appendix A varies Z and
+    # F.11 is the control for TS8's half-width ladder: TS8 varies Z and
     # reports the four criteria, which are masses above a fixed cut and the mode's own
     # place; this block varies Z and reports R^2, which scores AGREEMENT OF SHAPE across
     # items. The partition is fixed in s, so only its node masks are rebuilt per grid; the
@@ -1294,7 +1294,7 @@ def appendix_f_report():
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
     appendix_f_report()

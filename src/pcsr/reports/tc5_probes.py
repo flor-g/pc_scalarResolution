@@ -1,11 +1,11 @@
-"""Code cell 3: the probes reported in Text cell 5 (docs/tc5_after_evaluation.md).
+"""TS6's report: the probes (docs/tc5_after_evaluation.md).
 
 Run: python -m pcsr run tc5
 """
 
-# === Code Cell 3: the probes reported in Text cell 5. EVALUATION ===
+# === TS6: the probes it reports. EVALUATION ===
 #
-# Text cell 5 states two results in prose and tables. This cell computes them, so that
+# TS6 states two results in prose and tables. This report computes them, so that
 # the numbers there are reproducible rather than quoted.
 #
 #   Part A, the utility basis dimension: any single basis function of definite
@@ -30,10 +30,10 @@ from pcsr.reports.tc4_evaluation import theta_u_stationary_point
 # ============================================================================
 
 def basis_parity_probe(net, verbose=True):
-    """Text cell 5 Part A: which utterance pairs a single basis function collapses.
+    """TS6 Part A: which utterance pairs a single basis function collapses.
 
     The u level sees the lexical field only through the lexical projections
-    kappa_y = B^T W phi_L (Eq. 29, not Appendix B's c_y = B^T W (ell_0 - phi_L)), so
+    kappa_y = B^T W phi_L (Eq. 29, not TS9's c_y = B^T W (ell_0 - phi_L)), so
     two utterances with equal projections are indistinguishable to it.
     The three exclusion sets are built from one pair of thresholds +-theta_L, so their
     pairwise differences are an interval symmetric about the origin and a mirror-image
@@ -102,7 +102,7 @@ def basis_parity_probe(net, verbose=True):
 # ============================================================================
 
 def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
-    """Text cell 5 Part B: what each component of mu_u does, and what it cannot do.
+    """TS6 Part B: what each component of mu_u does, and what it cannot do.
 
     The first table holds theta_u fixed, as a control. That qualifier is essential:
     theta_u* depends on mu_u (Sec. 8.5), so through a learned theta_u the invariance
@@ -114,7 +114,7 @@ def mu_u_probe(net, settings=None, theta_u=1.0, verbose=True):
     upper = (net.zeta >= net.theta_L).astype(net.dtype)
 
     def spawn(pair):
-        # theta_u held fixed: mu_u = 0 has no theta_u* (Appendix B) but is a valid control
+        # theta_u held fixed: mu_u = 0 has no theta_u* (TS9) but is a valid control
         return net.respawn(mu_u=np.array(pair, dtype=net.dtype), theta_u=theta_u)
 
     # === sensitivity: d phi_S* / d mu_u, against the analytic prediction ===
@@ -426,15 +426,15 @@ def mu_u_sign_probe(net, magnitudes=(0.25, 0.5, 1.0, 2.0), theta_u=1.0, verbose=
 # ============================================================================
 
 def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbose=True):
-    """A 2-D sweep of mu_u, on the shape Sec. 3 and Appendix B actually license.
+    """A 2-D sweep of mu_u, on the shape Sec. 3 and TS9 actually license.
 
-    Three things make the six hand-picked settings of Text cell 5 Part B Sec. 3 the
+    Three things make the six hand-picked settings of TS6 Part B Sec. 3 the
     wrong shape, and all three are structural rather than matters of taste.
 
     1. mu_u lives in R^2, so a sweep of it is a sweep of a PLANE. The six settings
        are lattice points in one quadrant.
     2. The origin is excluded, not merely awkward: Sec. 3 requires mu_u != 0, and
-       Appendix B sharpens that to <mu_u, sum_y c_y> != 0, which is a requirement on
+       TS9 sharpens that to <mu_u, sum_y c_y> != 0, which is a requirement on
        DIRECTION and removes two whole rays rather than one point. Polar coordinates
        are the ones the constraint is stated in, so the sweep uses them.
     3. The pair (theta_u, mu_u) carries an exact symmetry. phi_u* solves
@@ -572,7 +572,7 @@ def mu_u_plane_probe(net, *, radii=(0.25, 0.5, 1.0, 2.0, 4.0), sectors=12, verbo
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global basis_rows, evaluation_network, mu_invariance, mu_rows, mu_sensitivity
     global plane_invariance, plane_rows, plane_symmetry, scale_references, scale_rows
     global sign_midpoint_error, sign_rows

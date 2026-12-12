@@ -1,6 +1,6 @@
-"""The notebook's eight inline plots: Code Cell 2's two, 2b's three and 4's three.
+"""The reports' eight diagnostic plots: TS4's two, TS5's three and TS7's three.
 
-Each function draws the figures one report showed in the notebook and returns them, open; the
+Each function draws the figures of one report and returns them, open; the
 runner saves them to figures/diagnostics/<report>_plot<k>.png with --plots and closes them
 (`python -m pcsr run --plots`). The statements are the notebook's, moved unchanged in phase 6
 (refactoring.md, P6 process), except that each `plt.show()` became `figures.append(...)`.
@@ -12,7 +12,7 @@ from pcsr.grid import UTTERANCES, logistic
 
 
 def evaluation_figures(evaluation_network, implicature, prior_rows):
-    """Code Cell 2 (Text cell 4): the three utterances, and "some" under Part D's priors."""
+    """TS4: the three utterances, and "some" under Part D's priors."""
     import matplotlib.pyplot as plt
 
     figures = []
@@ -54,7 +54,7 @@ def evaluation_figures(evaluation_network, implicature, prior_rows):
     # second figure: "some" under each base world prior (Part D). Each panel carries its
     # own base world prior, so the gray line differs from panel to panel. Panels on a shared y-axis
     # have to be comparable, so only rows sharing this network's Lambda are drawn; Part
-    # D's all do. The same base world priors at a strong Lambda are Code Cell 2b's.
+    # D's all do. The same base world priors at a strong Lambda are TS5's.
     comparable = {
         name: entry for name, entry in prior_rows.items()
         if entry["lexical_strength"] == evaluation_network.lexical_strength
@@ -86,14 +86,14 @@ def evaluation_figures(evaluation_network, implicature, prior_rows):
 
 
 def strong_lambda_figures(strong, STRONG_LAMBDA, DELTA_ALL_ALPHA, DELTA_ALL_LAMBDA):
-    """Code Cell 2b (Text cell 4b): the Gaussian prior, the five priors, the delta-like prior."""
+    """TS5: the Gaussian prior, the five priors, the delta-like prior."""
     import matplotlib.pyplot as plt
 
     figures = []
 
     strong_network, strong_rows = strong["network"], strong["rows"]
     proportion = logistic(strong_network.zeta)
-    ds_dzeta = proportion * (1.0 - proportion)          # densities in s, as in Code Cell 2
+    ds_dzeta = proportion * (1.0 - proportion)          # densities in s, as in TS4
 
     def to_s_density(field):
         return field / ds_dzeta
@@ -161,7 +161,7 @@ def strong_lambda_figures(strong, STRONG_LAMBDA, DELTA_ALL_ALPHA, DELTA_ALL_LAMB
     figures.append(prior_figure)
 
     # third figure: the three utterances under the delta-like base world prior, the sharp base world prior the
-    # criterion is under most pressure from, and the case Code Cell 4 is built around
+    # criterion is under most pressure from, and the case TS7 is built around
     delta_entry = strong_rows["delta (all)"]
     delta_prior = np.exp(delta_entry["network"].base_log_prior)
     delta_peak = max(
@@ -199,7 +199,7 @@ def lambda_alpha_figures(grids):
     with a neutral midpoint and limits placed symmetrically about zero, since otherwise
     the midpoint colour would land somewhere other than "no effect".
 
-    The shift is Eq. (37), measured against q_lit exactly as in Code Cell 2.
+    The shift is Eq. (37), measured against q_lit exactly as in TS4.
     """
     import matplotlib.pyplot as plt
     from matplotlib.colors import TwoSlopeNorm

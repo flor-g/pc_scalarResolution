@@ -1,6 +1,6 @@
 """Fig. 2 (Sec. 4.1.4): "some" under the five base world priors at Lambda = 512.
 
-Adapted from Text cell 4b's second figure, with one substantive change: densities are drawn
+Adapted from TS5's second figure, with one substantive change: densities are drawn
 over the logit coordinate zeta, in which the mode criteria are defined (Secs. 3.6, 4.1.2),
 not as densities in s. The diagnostic plots (pcsr.plots) divide by ds/dzeta, which moves the
 visible peak away from the zeta-mode that the text reports. Ticks in s are given on the top axis.

@@ -1,13 +1,13 @@
-"""Code cell B: the numbers Appendix B quotes (docs/appb_gain.md).
+"""TS9's report: the numbers the unit quotes (docs/appb_gain.md).
 
 Run: python -m pcsr run appb
 """
 
-# === Code Cell B: the numbers Appendix B quotes. EVALUATION ===
+# === TS9: the numbers it quotes. EVALUATION ===
 #
-# Everything is in closed form (Eqs. 15-16, exact by Sec. 8.6). Numbers Appendix B
-# attributes to another cell are printed there and not repeated: the learning probe's
-# first gradient and endpoint, Part A's bisection gap and margin, and Code Cell 4's range
+# Everything is in closed form (Eqs. 15-16, exact by Sec. 8.6). Numbers TS9
+# attributes to another report are printed there and not repeated: the learning probe's
+# first gradient and endpoint, Part A's bisection gap and margin, and TS7's range
 # of theta_u* over the plane.
 
 import math
@@ -27,7 +27,7 @@ def equilibrium_gradient(net, theta_u, utterances=UTTERANCES):
 
 
 def stationary_maximizer(net, couplings):
-    """The maximizing root of Eq. (B2), summed over `couplings` as in Eq. (B3), with G = I."""
+    """The maximizing root of Eq. (9.2), summed over `couplings` as in Eq. (9.3), with G = I."""
     total_sigma = net.sigma_lexical + net.sigma_state
     total = sum(couplings)
     a = net.sigma_utility * float(net.dot(net.mu_u, total))
@@ -105,7 +105,7 @@ def appendix_b_report(net):
 
 
 def batching_report(net, *, tau_theta=20.0, tau_state=1.00, cycles=400000):
-    """Appendix B, Locality: the batched update against one local update per presentation.
+    """TS9, Locality: the batched update against one local update per presentation.
 
     The batched flow is `learn_theta_u`'s, theta_u += (tau_state / tau_theta) times the
     gradient averaged over the three utterances. The per-presentation flow takes one
@@ -149,7 +149,7 @@ def batching_report(net, *, tau_theta=20.0, tau_state=1.00, cycles=400000):
 
 def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
                           magnitudes=(1.0e2, 1.0e3, 1.0e4, 1.0e5, 1.0e6)):
-    """Appendix B: how near the ray <mu_u, sum_y c_y> = 0 this notebook's own rows come,
+    """TS9: how near the ray <mu_u, sum_y c_y> = 0 the reports' own rows come,
     and what happens to the readings when theta_u* passes through it.
 
     The standing requirement above is stated at the default configuration, where the
@@ -158,7 +158,7 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
     mu_u stays at its stipulated value, and this block prints how close the rows the
     evaluation actually runs come to zero.
 
-    Nothing here is a hazard, and the last two parts are why. The two roots of Eq. (B2)
+    Nothing here is a hazard, and the last two parts are why. The two roots of Eq. (9.2)
     have the constant product -S / sigma_u, so a large theta_u* means the OTHER root is
     near zero and the maximizer is about to change sign through infinity; but phi_S*
     converges to a single limit as |theta_u| -> inf, approached from both signs, so the
@@ -231,7 +231,7 @@ def degenerate_ray_report(net, priors=None, atom_ladder=(8, 9, 10, 11, 12, 15),
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
     appendix_b_report(evaluation_network)

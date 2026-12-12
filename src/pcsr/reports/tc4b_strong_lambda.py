@@ -1,13 +1,13 @@
-"""Code cell 2b: Part D at a strong Lambda (Text cell 4b) (docs/tc4b_strong_lambda.md).
+"""TS5's report: Part D at a strong Lambda (docs/tc4b_strong_lambda.md).
 
 Run: python -m pcsr run tc4b
 """
 
-# === Code Cell 2b: EVALUATION, Part D's base world priors at a strong Lambda ===
+# === TS5: EVALUATION, Part D's base world priors at a strong Lambda ===
 #
 # Part D's four base world priors and the delta-like base world prior, all at Lambda = 512, each
-# configuration at its own learned theta_u* (Text cell 4b). Code Cell 2's functions do
-# the measuring; this cell supplies the rows, the blocks about the delta-like row, and
+# configuration at its own learned theta_u* (TS5). The functions of TS4's report do
+# the measuring; this report supplies the rows, the blocks about the delta-like row, and
 # the figures.
 
 import math
@@ -30,14 +30,14 @@ from pcsr.reports.tc4_evaluation import (
 # The delta-like row. Part D's four base world priors are all diffuse over the scale, so
 # none of them puts the criterion under any pressure: hearing "some" under a base world prior
 # that is already spread out, there is little all-region mass to move away from. The
-# sharp case is the one worth testing, and it is the case Code Cell 4 is built around.
+# sharp case is the one worth testing, and it is the case TS7 is built around.
 #
 # A literal delta at s = 1 is not representable, since s lies in the OPEN interval, so
 # zeta = logit(1) is off the grid and ell_0 = log p_0 would be -infinity almost
-# everywhere. Beta(alpha, 1) is the limit family that approaches it (Text cell 6).
+# everywhere. Beta(alpha, 1) is the limit family that approaches it (TS7).
 #
 #   alpha = 64 puts the mode in zeta at log(alpha) = 4.16, well inside the all-region
-#   (zeta > theta_L = 2.9444) and well clear of the grid ceiling, which Text cell 6
+#   (zeta > theta_L = 2.9444) and well clear of the grid ceiling, which TS7
 #   warns sets in above alpha ~ 300; it carries 95.7% of its mass in the
 #   all-region and only 0.95% on the top node.
 #
@@ -49,8 +49,8 @@ from pcsr.reports.tc4_evaluation import (
 DELTA_ALL_ALPHA = 64.0
 DELTA_ALL_LAMBDA = 8.0 * DELTA_ALL_ALPHA          # = 512, about 2.7 x Lambda_crit
 
-# Every row of this cell carries that Lambda. At Part D's own Lambda the diffuse base world priors
-# override the entries for "no" and "all" (Code Cell 2 prints the leak), so the same
+# Every row of this report carries that Lambda. At Part D's own Lambda the diffuse base world priors
+# override the entries for "no" and "all" (TS4's report prints the leak), so the same
 # base world priors are read again here with every entry holding.
 STRONG_LAMBDA = DELTA_ALL_LAMBDA
 
@@ -103,7 +103,7 @@ def headroom_report(rows):
 
 
 def delta_like_row_report(net, rows):
-    """The delta-like row's headroom and mechanism (Text cell 4 Part C, Eqs. 23-24).
+    """The delta-like row's headroom and mechanism (TS4 Part C, Eqs. 23-24).
 
     `net` is the default network: Eq. (23) is also checked at its theta_u*."""
     upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
@@ -137,7 +137,7 @@ def delta_like_row_report(net, rows):
     print("  lexical projections, which is the one place the two entries differ.")
     print()
 
-    # === the mechanism Text cell 4 Part C reads off this row (Eqs. 23-24) ===
+    # === the mechanism TS4 Part C reads off this row (Eqs. 23-24) ===
     probe = entry["network"]
     couplings = {y: probe.project(probe.base_log_prior - probe.lexical_field(y))
                  for y in ("some", "all")}
@@ -246,7 +246,7 @@ def cell_margin_report(realizability):
 
 
 def run(network, *, base_prior_rows):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network, prior_rows, strong
     evaluation_network = network
     prior_rows = base_prior_rows

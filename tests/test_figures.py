@@ -46,14 +46,14 @@ def network_for(name):
 
 @pytest.mark.parametrize("name", PRIORS)
 def test_fig02_theta_star(recorded, name):
-    """Fig. 2 draws each prior at the theta_u* that Code Cell 2b's sweep reports."""
+    """Fig. 2 draws each prior at the theta_u* that TS5's sweep reports."""
     assert network_for(name).theta_u == numbers.lookup(
         recorded, f"tc4b_strong_lambda/prior sweep/{name}/theta_u")
 
 
 @pytest.mark.parametrize("lam", [8.0, 32.0, 128.0, 512.0])
 def test_fig08_least_n(recorded, lam):
-    """Fig. 8 (b): the least n and its asterisk, as Appendix A's table gives them."""
+    """Fig. 8 (b): the least n and its asterisk, as TS8's table gives them."""
     priors = {name: p for name, (p, _) in strong_lambda_priors().items()}
     for name in PRIORS:
         first = fig08_atoms.least(fig08_atoms.scan(priors[name], lam))
@@ -64,7 +64,7 @@ def test_fig08_least_n(recorded, lam):
 
 
 def test_fig09_markers(recorded):
-    """Fig. 9: the onsets, the halt and theta_u*, as Code Cell 2b's realizability rows give them."""
+    """Fig. 9: the onsets, the halt and theta_u*, as TS5's realizability rows give them."""
     net = network_for("delta (all)")
     row = numbers.lookup(recorded, "tc4b_strong_lambda/realizability/delta (all)")
     for which in ("mode conjunction", "mass conjunction"):
@@ -76,10 +76,10 @@ def test_fig09_markers(recorded):
 
 
 def test_fig04_r_squared(recorded):
-    """Fig. 4's panel R² values: Appendix F's F.14 (a) at the located fits."""
+    """Fig. 4's panel R² values: TSC's F.14 (a) at the located fits."""
     F = C.appf()
     if F is None:
-        pytest.skip("Appendix F's data are absent")
+        pytest.skip("TSC's data are absent")
     for cls, (n, lam) in C.located_fits().items():
         for img in ("shape", "artifact"):
             r2 = F.class_r_squared(cls, n, lam, "model", img_type=img)[0]

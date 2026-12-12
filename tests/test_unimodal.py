@@ -3,7 +3,7 @@
 csrc/unimodal.c is required to reproduce `reference.nearest_unimodal` bit for bit: the same
 distance and the same distribution. §6 asks for |Δ| <= 1e-14; this file asks for equality,
 which the two meet because they perform the same IEEE operations in the same order. The
-p-values of Appendix F §11 depend on the distance only through `>= d - 1e-12`, so equal
+p-values of TSC §11 depend on the distance only through `>= d - 1e-12`, so equal
 distances give equal p-values; that is checked as well, on the bootstrap itself.
 
 Run: python -m pytest tests/test_unimodal.py, or python tests/test_unimodal.py.

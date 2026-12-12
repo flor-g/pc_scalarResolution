@@ -1,14 +1,14 @@
-"""Code cell G: the numbers Appendix G quotes (docs/appg_complexity.md).
+"""TSD's report: the numbers the unit quotes (docs/appg_complexity.md).
 
 Run: python -m pcsr run appg
 """
 
-# === Code Cell G: the numbers Appendix G quotes. EVALUATION ===
+# === TSD: the numbers it quotes. EVALUATION ===
 #
-# The cost of THIS SIMULATION, one instantiation of the architecture (Appendix G, opening). Three
-# blocks: the spectrum of H against Eq. (G1); Euler step counts against Eq. (G2), and at fixed
+# The cost of THIS SIMULATION, one instantiation of the architecture (TSD, opening). Three
+# blocks: the spectrum of H against Eq. (D.1); Euler step counts against Eq. (D.2), and at fixed
 # theta_u against the atom count n; and the wall clock, printed behind `cost:` because it moves with the machine. Every helper is
-# local to this cell, so `code cell 1` is untouched.
+# local to this module, so `network.py` is untouched.
 
 import time
 import math
@@ -26,7 +26,7 @@ GENERAL_SIGMAS = ((2.0, 1.0, 1.0), (1.0, 3.0, 1.0), (2.5, 4.0, 1.5))
 
 def state_hessian(net, theta_u):
     """H in the quadrature metric, whole and dense, in symmetrized coordinates: the
-    matrix `stiffest_state_rate` (Code Cell 1) avoids building, kept here to check it."""
+    matrix `stiffest_state_rate` (`network.py`) avoids building, kept here to check it."""
     root_w_basis = np.sqrt(net.weights)[:, None] * net.basis
     gram = net.basis.T @ (net.weights[:, None] * net.basis)
     eye_K = np.eye(net.num_nodes, dtype=net.dtype)
@@ -50,7 +50,7 @@ def recurrence_factors(lam, dt, tau_error, tau_state=1.0):
 
 
 def predicted_spectrum(K, m, theta_u):
-    """Eq. (G1), ascending."""
+    """Eq. (D.1), ascending."""
     return sorted([1.0] * m + [2.0] * (K - m) + [theta_u ** 2 + 2.0] * m)
 
 
@@ -86,7 +86,7 @@ def complexity_report(net, patience=10):
     print(f"    largest over all {count} configurations: {worst:.1e} against Eq. (D.1), "
           f"{worst_rate:.1e} for `stiffest_state_rate`")
 
-    # the blockwise lambda_max away from Eq. (G1)'s premises: sigma != 1, and a basis that is
+    # the blockwise lambda_max away from Eq. (D.1)'s premises: sigma != 1, and a basis that is
     # not orthonormal or not of full rank, set on probe networks for this check alone
     generator = np.random.default_rng(0)
     general_gap, general_count = 0.0, 0
@@ -138,7 +138,7 @@ def complexity_report(net, patience=10):
         first, last = steps // 2, steps - 1
         decay = (math.log(trace[first]) - math.log(trace[last])) / (last - first)
         slow = recurrence_factors(1.0, result["dt"], result["tau_error"])[0]
-        for lam in (1.0, 2.0, kappa):                                  # Eq. (G1)'s spectrum
+        for lam in (1.0, 2.0, kappa):                                  # Eq. (D.1)'s spectrum
             try:
                 factors = recurrence_factors(lam, result["dt"], result["tau_error"])
             except ValueError:                                         # complex factors
@@ -197,7 +197,7 @@ def complexity_report(net, patience=10):
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
     complexity_report(evaluation_network)

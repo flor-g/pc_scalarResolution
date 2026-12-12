@@ -1,14 +1,14 @@
-"""Code cell 4: the Lambda x alpha sweep (Text cell 6) (docs/tc6_lambda_alpha_sweep.md).
+"""TS7's report: the Lambda x alpha sweep (docs/tc6_lambda_alpha_sweep.md).
 
 Run: python -m pcsr run tc6
 """
 
-# === Code Cell 4: the Lambda x alpha sweep. EVALUATION ===
+# === TS7: the Lambda x alpha sweep. EVALUATION ===
 #
 # Two fixed quantities compete additively inside the same log-density (Eq. 15): the
 # lexical field enters as -Lambda*chi_y, and the base world prior as ell_0. A base world prior
 # concentrated near s = 1 therefore does not merely bias the belief; past some
-# concentration it OVERRIDES the lexical entry outright. This cell maps that
+# concentration it OVERRIDES the lexical entry outright. This report maps that
 # competition over the (alpha, Lambda) plane.
 #
 # The base world prior family is Beta(alpha, 1), which concentrates at s = 1 as alpha grows. A
@@ -20,11 +20,11 @@ Run: python -m pcsr run tc6
 # METHOD. With phi_L clamped the model is linear-Gaussian and Eqs. (15)-(16) are
 # exact (Sec. 8.6), so the sweep is evaluated in closed form, a small linear solve
 # per cell instead of some thousands of Euler steps. Every cell is its own
-# configuration and carries its own learned theta_u* (Eq. B2), which runs into the
+# configuration and carries its own learned theta_u* (Eq. 9.2), which runs into the
 # thousands here, so the closed form is also the only affordable route under the
 # timescale commitment. The shortcut is verified, not assumed: `verify_samples` cells
 # among those where integration is feasible (lambda_max(H) <= FEASIBLE_STIFFNESS,
-# Code Cell 2) are re-run through the full `infer` dynamics and the worst
+# TS4) are re-run through the full `infer` dynamics and the worst
 # disagreement is reported.
 
 import math
@@ -52,11 +52,11 @@ def lambda_alpha_sweep(
     Returns a dict of (len(alphas), len(lambdas)) arrays, rows indexed by alpha and
     columns by Lambda, matching the heat-map layout.
 
-    The shift is Eq. (37): P(all; full) - P(all; q_lit), the same baseline Code Cell 2
-    uses, so the values here and the ones Text cell 4 Part D tabulates are the same
+    The shift is Eq. (37): P(all; full) - P(all; q_lit), the same baseline TS4
+    uses, so the values here and the ones TS4 Part D tabulates are the same
     quantity. `literal_fixed_point` returns ell_0 - phi_L, the base world prior restricted by the
     entry and nothing else; the theta_u = 0 control is a DIFFERENT field, tempered by
-    one half (Text cell 4 Part C), and is not what the shift is taken against. It is
+    one half (TS4 Part C), and is not what the shift is taken against. It is
     computed too, as the tempering part of the shift, so that the shift can be split
     into the tempering and the utility level's own contribution.
     """
@@ -82,7 +82,7 @@ def lambda_alpha_sweep(
     for field in ("mode_model", "mode_prior", "mode_literal", "mode_s_model", "mode_s_prior",
                   "mode_outside", "prior_mode_outside", "mode_gap"):
         grids[field] = np.full(shape, np.nan)
-    # what Part C's conjunction needs, cell by cell (Code Cell 2's realizability block):
+    # what Part C's conjunction needs, cell by cell (TS4's realizability block):
     # the threshold theta_u, the stiffness there, whether it then holds to theta_u*, and
     # the Eq. (20) updates from theta_u(0) = 0 that pass it. NaN where the conjunction
     # fails at theta_u* itself, so there is no threshold to report.
@@ -208,7 +208,7 @@ def lambda_alpha_sweep(
 # === the plane in numbers ==================================================
 
 def plane_summary(grids, verbose=True):
-    """The counts and floors Text cell 6 reads off the plane, computed here.
+    """The counts and floors TS7 reads off the plane, computed here.
 
     The shift for each utterance splits into the TEMPERING, the theta_u = 0 control
     against q_lit, and the UTILITY LEVEL's own contribution, the rest. The
@@ -362,7 +362,7 @@ def plane_summary(grids, verbose=True):
             for a in alphas))
         # the override diagonal (Lambda = 4 alpha): where ell_0 has beaten the
         # entry for "no" outright, the shift for "no" runs to +1 and the differential
-        # stops reporting anything about "some" (Text cell 6 reads this).
+        # stops reporting anything about "some" (TS7 reads this).
         diagonal = [(i, j) for i, j in cells if shift["no"][i, j] > 0.5]
         if diagonal:
             print("  the override diagonal, where shift(no) > 1/2:")
@@ -371,7 +371,7 @@ def plane_summary(grids, verbose=True):
             print("    (there the differential subtracts a saturated shift, so the raw")
             print("     shift is the statistic to read; the leak map gives the same line.)")
 
-        # the grid ceiling Text cell 6 warns about, at the sweep's own Lambda = 8 column
+        # the grid ceiling TS7 warns about, at the sweep's own Lambda = 8 column
         if 8.0 in lambdas:
             column = lambdas.index(8.0)
             print(f"  the grid ceiling at Lambda = 8, each cell at its own theta_u*:")
@@ -456,7 +456,7 @@ MU_SENSITIVITY = ([1.0, 1.0], [0.05, 0.05], [5.0, 5.0], [-1.0, -1.0], [1.0, 2.0]
 def mu_u_sensitivity(net, cells=((1.0, 8.0), (16.0, 128.0)), *, verbose=True):
     """What a hundredfold range of mu_u, both signs, does to two cells of the plane.
 
-    At a FIXED theta_u this is the failure mode of Text cell 5 Part B Sec. 4: mu_u is
+    At a FIXED theta_u this is the failure mode of TS6 Part B Sec. 4: mu_u is
     common-mode across utterances and moves no phi_S contrast, yet it moves E[s] and
     Delta_some, which are taken after the softmax. Under learning the same range moves
     theta_u* instead, and the statistics barely move: the reading inverts, so both are
@@ -533,7 +533,7 @@ def override_threshold(net, *, alpha=1024.0, boundaries=(1.0, 2.0, 3.0), verbose
     hold against ell_0, not less. The model's own value is the LEARNED column, which
     re-learns theta_u* at every Lambda the bisection visits, since each is its own
     configuration; theta_u = 0, +1, -1 and the magnitude sweep are controls that hold
-    theta_u fixed in order to separate amplification from regression toward mu_u. The mechanism is the one Text cell 4 Part C
+    theta_u fixed in order to separate amplification from regression toward mu_u. The mechanism is the one TS4 Part C
     measures: raising |theta_u| amplifies the span(B) component of (ell_0 - phi_L),
     and under Beta(alpha, 1) that component is dominated by the tilt of ell_0, so
     amplifying it reinforces ell_0 against the entry. Two things follow, and both
@@ -646,7 +646,7 @@ def override_threshold(net, *, alpha=1024.0, boundaries=(1.0, 2.0, 3.0), verbose
 
 
 def grid_caveat_report(net, alphas=(64.0, 300.0, 1024.0, 4096.0)):
-    """Text cell 6's grid caveat: how much base world prior mass a truncated grid puts on its top node.
+    """TS7's grid caveat: how much base world prior mass a truncated grid puts on its top node.
 
     The plane's alpha sharpens ell_0 as Beta(alpha, 1) in s, whose mass piles toward s = 1.
     A grid truncated at |zeta| <= Z cannot represent an arbitrarily concentrated base world prior: past
@@ -677,7 +677,7 @@ def grid_caveat_report(net, alphas=(64.0, 300.0, 1024.0, 4096.0)):
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network, mu_sensitivity, plane_numbers, sweep_grids
     evaluation_network = network
     sweep_grids = lambda_alpha_sweep(evaluation_network)

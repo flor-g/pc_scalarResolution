@@ -1,8 +1,8 @@
-"""Appendix F's batched fits against the per-item ones (refactoring.md §8, phase 4).
+"""TSC's batched fits against the per-item ones (refactoring.md §8, phase 4).
 
 `class_profiles` computes `profile_of` for every item of a class at once. It is required to
 give the same profiles bit for bit, so that every R^2, every located fit and every band of
-Appendix F is unchanged: the golden-section search and the bands compare R^2 values, and a
+TSC is unchanged: the golden-section search and the bands compare R^2 values, and a
 last-bit change could move a comparison.
 
 Run: python -m pytest tests/test_appf_fits.py, or python tests/test_appf_fits.py.

@@ -5,7 +5,7 @@ Under Beta(64, 1) at Lambda = 512, along the gain ray from 0 to theta_u*:
     >= 4 lambda_max(H), with lambda_max from the network's `stiffest_state_rate`;
   * the condition number kappa(H) = theta_u^2 + 2 of Eq. (6.2), for reference;
   * markers where mode position and the mode conjunction first hold, where the mass
-    conjunction first holds (Code Cell 2's `criterion_threshold`), where Eq. (20)'s slow
+    conjunction first holds (TS4's `criterion_threshold`), where Eq. (20)'s slow
     flow halts under the implemented tolerance (`halt_by_tolerance`), and theta_u*.
 The shaded band is where the criteria hold (they hold from onset to theta_u*, Sec. 4.1.6).
 """

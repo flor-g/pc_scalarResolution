@@ -9,7 +9,7 @@ TS8: theta_L AND ITS DENOTATION n (Eq. 8.5)
     n = 203: theta_L = 6.00389, rejected by the constructor
 
 TS8: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. 8.5; decision O10)
-  n is STIPULATED at 10 in every other cell (O1). theta_L = log(2n - 1) throughout,
+  n is STIPULATED at 10 in every other report (O1). theta_L = log(2n - 1) throughout,
   and every row is the closed-form settled state under "some" (Eqs. 15-16).
     mass shift     P(all-region | "some") - P(all-region | q_lit) < 0
     mass position  P(all-region | "some") < 1/2
@@ -143,7 +143,7 @@ TS8: THE FOUR CRITERIA AT EVERY (n, Lambda, ell_0) (Eq. 8.5; decision O10)
     n = 2: theta_L = 1.0986, accepted by the constructor
 
 TS8: THE FOUR CRITERIA AT EVERY HALF-WIDTH Z (Eq. 8.5's cell, from the other end)
-  Z is STIPULATED at 6.0 in every other cell (I6), as n is at 10 (O1). The cell of
+  Z is STIPULATED at 6.0 in every other report (I6), as n is at 10 (O1). The cell of
   "all" runs from theta_L to the cut at +Z, so its width in log-odds is Z - theta_L:
   the ladder above moves its lower end and this one moves its upper end.
   Nodes are scaled with Z to hold the spacing at 0.12, which separates truncation
@@ -230,7 +230,7 @@ TS8: FINDING THE MODE OF phi_S* UNDER "some" BY NEIGHBOUR COMPARISON
     Beta(1, 256)       512        0.0039                                  0.1151    0.1151
 
 TS8: THE FOUR CRITERIA AT EVERY NODE COUNT K (the third grid axis)
-  K is STIPULATED at 101 in every other cell (I6). Z is held at 6, so the
+  K is STIPULATED at 101 in every other report (I6). Z is held at 6, so the
   spacing is 2Z/(K - 1). The all-region is the nodes at zeta >= theta_L = 2.9444;
   under the grid's trapezoidal weights (build_grid, grid.py) the first of them carries
   the interval down to the midpoint with the node below it, and that midpoint is the
@@ -346,7 +346,7 @@ TS8: SEC. 4.1's HYPOTHESIS OVER ITS DOMAIN. TS7's Beta(alpha, 1) plane; the
       10.0      46       5       5       5        46        10
 
 TS8: THE LEAST n AT WHICH THE MODE POSITION CRITERION IS MET UNDER "some" (Eq. 8.5)
-  n is STIPULATED at 10 in every other cell (O1). Every n from 2 to 40 that the grid admits
+  n is STIPULATED at 10 in every other report (O1). Every n from 2 to 40 that the grid admits
   (theta_L < Z) is run. An entry is the least n at which the mode of phi_S* lies outside the
   cell of "all", zeta < theta_L. '*' marks a least n at which an entry of the lexicon does
   not hold (largest leak over the three utterances not below 1/2, Eq. 40). K keeps the

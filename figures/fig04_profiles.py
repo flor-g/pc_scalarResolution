@@ -8,7 +8,7 @@ positions, averaged over the scored items, in the adjective's own ordering:
 All read-outs are evaluated at each class's located full-network fit (n, Lambda), as in the
 second table of Sec. 4.2.2. The panel title gives the full network's R^2 for the condition.
 
-Requires Appendix F's data (data/xiang_2022/xiang_items.csv).
+Requires TSC's data (data/xiang_2022/xiang_items.csv).
 """
 
 import matplotlib.pyplot as plt
@@ -35,7 +35,7 @@ def observed_profile(F, keys):
 def make(args=None):
     F = C.appf()
     if F is None:
-        print("  fig04 skipped: Appendix F data not found")
+        print("  fig04 skipped: TSC's data not found")
         return []
     C.style()
     fits = getattr(args, "fits", None) or C.located_fits()

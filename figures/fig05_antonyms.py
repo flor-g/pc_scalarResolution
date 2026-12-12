@@ -10,12 +10,12 @@ Bottom row: after that exclusion, the distribution of individual cuts for minimu
 against the maximum adjectives' cuts mapped by complementarity (k -> 7 - k), pooled by image
 type. A cut k means "true from position k up to 5"; k = 6 means "true of no image".
 
-Definitions follow Appendix F (F.12 and F.15): `read_individual_responses`, `cut_of`, and the
+Definitions follow TSC (F.12 and F.15): `read_individual_responses`, `cut_of`, and the
 participant rule in `individual_responses_report`. Means here are computed from the
 individual responses for both rows, so the two lines are comparable; they can differ
 slightly from the aggregate `tvj` column of xiang_items.csv.
 
-Requires Appendix F's data (both CSV files).
+Requires TSC's data (both CSV files).
 """
 
 import matplotlib.pyplot as plt
@@ -99,7 +99,7 @@ def mean_tvd(cuts, pairs, exclude):
 def make(args=None):
     F = C.appf()
     if F is None:
-        print("  fig05 skipped: Appendix F data not found")
+        print("  fig05 skipped: TSC's data not found")
         return []
     C.style()
     cuts, top, mean_tvj = individual(F)

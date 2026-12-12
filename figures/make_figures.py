@@ -41,7 +41,7 @@ FIGURES = {
 
 
 def refit(F):
-    """Each class's located full-network fit, as Appendix F's F.2-F.3 compute it."""
+    """Each class's located full-network fit, as TSC's F.2-F.3 compute it."""
     fits = {}
     for cls in F.CLASSES_F:
         best = max((F.class_r_squared(cls, n, lam, "model")[0], n, lam)
@@ -65,7 +65,7 @@ def main(argv=None):
         os.environ["PCSR_DATA_ROOT"] = os.path.abspath(args.data_root)
     F = C.appf()
     print("pcsr from", os.path.dirname(pcsr.__file__))
-    print("Appendix F data:", "found" if F else "missing")
+    print("TSC's data:", "found" if F else "missing")
     args.fits = None
     if args.refit and F:
         args.fits = refit(F)

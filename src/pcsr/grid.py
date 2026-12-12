@@ -1,4 +1,4 @@
-"""The grid over zeta and the lexicon: code cell 1, Secs. 1-2 (docs/tc3_network.md)."""
+"""The grid over zeta and the lexicon: TS3, Secs. 1-2 (docs/tc3_network.md)."""
 
 import functools
 import math
@@ -57,14 +57,14 @@ def logistic(x):
 # 2. LEXICON (spec Sec. 3, Eqs. 5-6)
 
 def exclusion_indicator(utterance, zeta, theta_L, sharpness=None):
-    """chi_y on the grid: 1 where the entry for `utterance` excludes the state (Eq. A1).
+    """chi_y on the grid: 1 where the entry for `utterance` excludes the state (Eq. 8.1).
 
         E_no    ->  excluded where zeta >  -theta_L   (outside the cell of s=0)
         E_some  ->  excluded where zeta <= -theta_L   (inside  the cell of s=0)
         E_all   ->  excluded where zeta <   theta_L   (outside the cell of s=1)
 
-    `theta_L` is semantic, not a parameter of the discretization: Appendix A gives its
-    denotation (Eq. A5), the Voronoi reading of Eq. (A1), and the grid cap. The
+    `theta_L` is semantic, not a parameter of the discretization: TS8 gives its
+    denotation (Eq. 8.5), the Voronoi reading of Eq. (8.1), and the grid cap. The
     step is also the demanding case of Sec. 9.2 caveat 1.
 
     `sharpness=None` gives the step of the current phase (chi in {0, 1}); a positive
@@ -81,7 +81,7 @@ def exclusion_indicator(utterance, zeta, theta_L, sharpness=None):
     # Signed distance into the excluded region, positive where excluded. "some" has
     # no margin of its own: E_some is the complement of E_no (Eq. 5), so chi_some is
     # built as 1 - chi_no. That holds chi_no + chi_some = 1 at every node, the
-    # boundary zeta = -theta_L included, as Eq. (A1) states it and Eq. (C1) requires;
+    # boundary zeta = -theta_L included, as Eq. (8.1) states it and Eq. (A.1) requires;
     # a margin of its own would need a non-strict test the shared step cannot express.
     complement = utterance == "some"
     if utterance == "all":

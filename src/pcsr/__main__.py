@@ -1,14 +1,14 @@
 """python -m pcsr run [all | REPORT ...] [--plots]
 
-Runs the reports in the notebook's order, on one network built once (`default_network`). Each
+Runs the reports in the supplement's order, on one network built once (`default_network`). Each
 report's printed text goes to the terminal and to results/<name>.txt, and the numbers it records
 (`pcsr.numbers.record`) to its entry in results/numbers.json; the entries of reports not run are
-kept. Three reports return the figures they draw (`pcsr.plots`, the notebook's eight inline
+kept. Three reports return the figures they draw (`pcsr.plots`, the eight diagnostic
 plots): with --plots they are saved to figures/diagnostics/<name>_plot<k>.png, and without it they
 are closed unsaved.
 
-Two reports read an object another report computes: tc4b reads code cell 2's `prior_rows`, and
-appc reads code cell 4's `sweep_grids`. When the producing report is not part of the run, the
+Two reports read an object another report computes: tc4b reads tc4's `prior_rows`, and
+appc reads tc6's `sweep_grids`. When the producing report is not part of the run, the
 object is computed by the same call, with its printing discarded.
 
 REPORT is one of: tc4 tc4b tc5 tc6 appa appb appc appd appf appg.

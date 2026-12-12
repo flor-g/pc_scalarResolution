@@ -1,17 +1,17 @@
-"""Code cell 2: the evaluation of Text cell 4 (docs/tc4_evaluation.md).
+"""TS4's report: the evaluation (docs/tc4_evaluation.md).
 
 Run: python -m pcsr run tc4
 """
 
-# === Code Cell 2: EVALUATION, covering specification checks, demonstration,
+# === TS4: EVALUATION, covering specification checks, demonstration,
 #     and the semantic question ===
 #
 # Part A tests every claim the specification makes that is testable.
 # Part B shows what the network does.
-# Part C reports the mass shift and mass position criteria of Text cell 4 Part C, on which a
+# Part C reports the mass shift and mass position criteria of TS4 Part C, on which a
 # reader may judge whether it produces a scalar implicature; no position is taken on them.
 #
-# Every network here carries its own LEARNED theta_u* (Eq. B2), re-learned for every
+# Every network here carries its own LEARNED theta_u* (Eq. 9.2), re-learned for every
 # configuration it is respawned into. A fixed theta_u appears only as a stated control.
 
 import math
@@ -24,7 +24,7 @@ from pcsr import plots
 from pcsr.numbers import record
 
 # The half-widths Z that every ladder in Z runs: each whole number from 5 to 10. Part A's
-# check, Appendix A and Appendix F all read this list.
+# check, TS8 and TSC all read this list.
 HALF_WIDTHS = [float(Z) for Z in range(5, 11)]
 
 
@@ -108,7 +108,7 @@ TOLERANCE_MARGIN = 2.0
 # commitment (A19, demoted 2026-09-22): the fast loop's tolerance is keyed to lambda_max(H),
 # an unsettled locality problem of the same kind as the timescale bound's (D12). A living
 # system's tolerance need not match a computer's. What the model PREDICTS is theta_u*
-# (Eq. B2), the asymptote of the same flow, which carries no tolerance at all.
+# (Eq. 9.2), the asymptote of the same flow, which carries no tolerance at all.
 #
 # WHY IT IS KEYED TO Lambda. A fixed absolute tolerance does not buy the same thing at
 # different lexical strengths: the gradient of Eq. (20) grows with Lambda, so 1e-1 halts
@@ -134,7 +134,7 @@ PROBE_UPDATES = 60
 
 
 def demonstration_tolerance(net):
-    """The ad hoc tolerance this notebook demonstrates `net`'s case at (A19).
+    """The ad hoc tolerance the reports demonstrate `net`'s case at (A19).
 
     Keyed to the network's Lambda, and strict: a Lambda with no named value raises rather
     than falling back on one, because a silent default is exactly the ad hoc quantity a
@@ -406,9 +406,9 @@ def check_specification(net, *, seed=0, verbose=True):
     # above reports. Widening the half-width at FIXED spacing has nothing to converge to:
     # Eq. (1) carries the state onto the whole of R, so cutting it at +-Z bounds the state
     # space rather than discretizing an integral over it, and the two ladders are what
-    # Text cell 3 Sec. 1 means by K and Z not being parameters of the same kind. This
+    # TS3 Sec. 1 means by K and Z not being parameters of the same kind. This
     # reports the contrast and nothing more; what the half-width does to the four criteria
-    # is Appendix A's own ladder, beside its ladder in n.
+    # is TS8's own ladder, beside its ladder in n.
     def expectations_at(half_width, spacing=0.12):
         probe = net.respawn(grid_half_width=half_width,
                             num_nodes=int(round(2 * half_width / spacing)) + 1)
@@ -435,7 +435,7 @@ def check_specification(net, *, seed=0, verbose=True):
 
     # Sec. 8.5: F~(theta_u) = max_x F(x, theta_u) must have an interior stationary
     # point, which is exactly what mu_u = 0 destroys: there F~ climbs monotonically to
-    # an asymptote and theta_u diverges. The network reads it from Eq. (B2)
+    # an asymptote and theta_u diverges. The network reads it from Eq. (9.2)
     # (`learned_theta_u`); it is located here a second, independent way, by bisection
     # on the reduced gradient, and the two must agree. The bisection loses accuracy
     # at |theta_u*| above a few thousand, where the gradient flattens; at this
@@ -588,8 +588,8 @@ def demonstrate(net, *, verbose=True):
     Integrated where feasible (`settle`); the steps column reports the integration,
     and reads "closed" where the closed form was used instead."""
     proportion = logistic(net.zeta)
-    # The all-region of Eq. (27). The threshold of Eq. (A5) makes it the same mask as
-    # Appendix A's cell of "all", which `delta_readout_report` builds as `inside`; it is
+    # The all-region of Eq. (27). The threshold of Eq. (8.5) makes it the same mask as
+    # TS8's cell of "all", which `delta_readout_report` builds as `inside`; it is
     # kept as its own variable so that either definition can be varied on its own.
     upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
     lower_region = (net.zeta <= -net.theta_L).astype(net.dtype)
@@ -679,11 +679,11 @@ def scalar_implicature_probe(net, *, verbose=True):
     The theta_u = 0 belief is reported beside it as a secondary control. It is the
     same literal posterior tempered by one half (see `literal_fixed_point`), so it
     holds the temperature of the full network fixed while severing the utility level;
-    q_lit holds the definition fixed instead. The two differ, and Text cell 4 Part D
+    q_lit holds the definition fixed instead. The two differ, and TS4 Part D
     states by how much.
 
     The measured quantity is the change in P(s in all-region) between q_lit and the
-    full network, the shift of Eq. (37). Text cell 4 Part C reports two criteria on it
+    full network, the shift of Eq. (37). TS4 Part C reports two criteria on it
     and takes no position on them (B10): the mass shift criterion, that the shift for
     "some" is negative, and the mass position criterion, that the full network's
     P(all-region | "some") is below 1/2.
@@ -754,14 +754,14 @@ def theta_u_learning_probe(net, *, tau_theta=20.0, tolerance=None):
     The flow starts at theta_u(0) = 0 (`theta_u_initial`), the one start every
     configuration shares. There the network is the TEMPERED control, not the literal
     listener, which would also need sigma_S -> infinity. The gradient at zero is
-    <mu_u, sum_y c_y> / S, nonzero, and has the sign of theta_u* (Appendix B), so the
+    <mu_u, sum_y c_y> / S, nonzero, and has the sign of theta_u* (TS9), so the
     flow leaves zero toward it without any sign being chosen.
 
     The flow halts when its own update falls below `tolerance` (A19), the only stopping
     rule the model has. The value is ad hoc and is printed with every number it fixes;
     theta_u*, which this block prints beside it, is the tolerance-free prediction.
 
-    Requires <mu_u, sum_y c_y> != 0 (Appendix B); mu_u != 0 (Sec. 3) is necessary but
+    Requires <mu_u, sum_y c_y> != 0 (TS9); mu_u != 0 (Sec. 3) is necessary but
     not sufficient. Otherwise F~ has no stationary point and theta_u diverges, which
     is Bogacz's Eq. (25) at v_p = 0, not a departure from it.
     """
@@ -829,7 +829,7 @@ def theta_u_learning_probe(net, *, tau_theta=20.0, tolerance=None):
 
 
 def theta_u_stationary_point(net):
-    """theta_u* for this configuration, in closed form (Eq. B2).
+    """theta_u* for this configuration, in closed form (Eq. 9.2).
 
     Delegates to the network (`learned_theta_u`), so it holds whether the network
     carries theta_u* or a fixed control value. Part A cross-checks it against an
@@ -838,16 +838,16 @@ def theta_u_stationary_point(net):
 
 
 def theta_u_dependence(net, *, verbose=True):
-    """Every headline number in this cell, recomputed across theta_u: a CONTROL.
+    """Every headline number in this report, recomputed across theta_u: a CONTROL.
 
     The rest of the evaluation is reported at the learned theta_u*, which is NEGATIVE
-    here (Appendix B). This probe holds theta_u fixed at chosen values so that the
+    here (TS9). This probe holds theta_u fixed at chosen values so that the
     dependence of each number on theta_u, and on its sign, is visible rather than
     assumed. Four columns: the tempered control (theta_u = 0, which is also where the
     flow of Eq. (20) starts), +1 and -1, and the learned theta_u*.
 
     The shift row is Eq. (37), against q_lit, exactly as everywhere else in the
-    notebook; the tempered-control column therefore shows what the theta_u = 0
+    supplement; the tempered-control column therefore shows what the theta_u = 0
     tempering does on its own rather than a column of zeros.
 
     Read it for two things. Which quantities depend on theta_u at all, and which of
@@ -941,7 +941,7 @@ def theta_u_dependence(net, *, verbose=True):
 def part_d_priors():
     """The rows Part D sweeps: the four base world priors, all at this network's Lambda.
     Shared with the realizability block below, so the two report the same configurations.
-    The delta-like base world prior, which needs a Lambda of its own, is Code Cell 2b's."""
+    The delta-like base world prior, which needs a Lambda of its own, is TS5's."""
     return dict(BASE_WORLD_PRIORS)
 
 
@@ -961,7 +961,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
     low-precision Gaussian; see `uniform_world_prior` for why the two differ.
 
     A base world prior may be given either as a log-density or as a (log_density, overrides) pair,
-    the overrides passed on to `respawn`. That is how Code Cell 2b gives every row a
+    the overrides passed on to `respawn`. That is how TS5 gives every row a
     Lambda of its own.
     """
     priors = priors or part_d_priors()
@@ -1080,7 +1080,7 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
                  if entry["utterances"]["some"]["shift"] < 0]
         both = [name for name in first
                 if rows[name]["utterances"]["some"]["full_upper"] < 0.5]
-        # the split Text cell 4 Part D reads: the theta_u = 0 control against q_lit is
+        # the split TS4 Part D reads: the theta_u = 0 control against q_lit is
         # the TEMPERING, and the rest of the shift is the utility level's own doing.
         print("  the \"some\" shift split into tempering (the theta_u = 0 control against")
         print("  q_lit) and the utility level's own contribution (the remainder), beside the")
@@ -1159,11 +1159,11 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
 # ============================================================================
 #
 # The criterion is read at each base world prior's learned theta_u*. Under the delta-like base world prior of
-# Code Cell 2b that is theta_u* = 1408, where lambda_max(H) = 2.0e6 and one inference is about
+# TS5 that is theta_u* = 1408, where lambda_max(H) = 2.0e6 and one inference is about
 # 4e8 Euler steps: the row is exact by Sec. 8.6 but not integrated. That invites the wrong
 # inference, that the implicature is what costs those steps. It is not, and the two are separable:
 #
-#   the THRESHOLD, the least |theta_u| at which the conjunction of Text cell 4 Part C
+#   the THRESHOLD, the least |theta_u| at which the conjunction of TS4 Part C
 #   holds, by bisection on the ray from 0 to theta_u*, with a check that it then holds
 #   along the whole of that ray;
 #
@@ -1182,12 +1182,12 @@ def base_prior_sweep(net, priors=None, *, verbose=True):
 # demands between the error and the state units. Neither is a cost the process being
 # modelled could plausibly pay, at the cheap end of the range or the expensive one. That
 # is the plausibility cost the accompanying paper raises about a proposed alternatives
-# level (its Sec. 6.2). That level is not implemented here, so this cell measures and
+# level (its Sec. 6.2). That level is not implemented here, so this report measures and
 # does not argue; see the paper for the discussion.
 
 
 def criterion_for_some(net, theta_u=None, *, belief=None):
-    """Text cell 4 Part C's mass shift and mass position criteria for "some", as one record.
+    """TS4 Part C's mass shift and mass position criteria for "some", as one record.
 
     shift = P(all-region | "some") - P_lit(all-region | "some")  (Eq. 37), and
     upper = P(all-region | "some"); the conjunction is shift < 0 AND upper < 1/2.
@@ -1205,7 +1205,7 @@ def criterion_for_some(net, theta_u=None, *, belief=None):
 
 
 def mode_criteria_for_some(net, theta_u=None):
-    """Text cell 4 Part D's mode shift and mode position criteria for "some", as one record:
+    """TS4 Part D's mode shift and mode position criteria for "some", as one record:
     k* is the node where phi_S* is largest and k0 the node where ell_0 is; the mode shift
     criterion is k* < k0 and the mode position criterion zeta_{k*} < theta_L."""
     phi_S = net.closed_form_fixed_point("some", theta_u=theta_u)[0]
@@ -1315,7 +1315,7 @@ def halt_by_tolerance(net, *, tolerance, tau_theta=20.0, tau_state=1.00, cap=HAL
 
 
 def integration_cost_report(net):
-    """The table of Text cell 4's Integration cost and conditioning (Eq. 28), at this
+    """The table of TS4's Integration cost and conditioning (Eq. 28), at this
     network's theta_u*."""
     top = float(np.linalg.eigvalsh(net.basis.T @ (net.weights[:, None] * net.basis)).max())
     state_rate = 1.0 / net.sigma_lexical + 1.0 / net.sigma_state
@@ -1577,7 +1577,7 @@ def realizability_report(net, priors=None, *, tau_theta=20.0, verbose=True):
 
 
 # ============================================================================
-# THE DELTA READ-OUT (Text cell 4 Part D, after the figures)
+# THE DELTA READ-OUT (TS4 Part D, after the figures)
 # ============================================================================
 
 def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201, 401, 801)):
@@ -1586,7 +1586,7 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
     The construction's posterior is a point mass at the settled state (phi_S*, phi_u*).
     q (Eq. 12) is built for comparison and appears in the last column only. The mode is
     the grid node where phi_S* is largest; the cell of "all" is zeta >= theta_L
-    (Appendix A). Rows are the given base world priors at theta_u*, and again at the realizable
+    (TS8). Rows are the given base world priors at theta_u*, and again at the realizable
     theta_u of the block above, integrated, for every row that block ran end to end."""
     upper_region = (net.zeta >= net.theta_L).astype(net.dtype)
     cell_start = float(logistic(net.theta_L))
@@ -1608,7 +1608,7 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
         if row.get("run") is not None:
             # The flow that reaches this theta_u was already integrated, in the
             # realizability block above, which recorded where it landed. Re-integrating it
-            # here cost about as much again as everything else in this cell, and bought
+            # here cost about as much again as everything else in this report, and bought
             # nothing: what THIS block demonstrates is the settling AT that theta_u --
             # Eqs. (18)-(19) integrated, the "integrated" tag below, not the flow that
             # reached it. So the value is reused, not recomputed. Note this is not a
@@ -1754,7 +1754,7 @@ def delta_readout_report(net, realizability, *, tau_theta=20.0, finer_grids=(201
 
 
 def run(network):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global demonstration, evaluation_network, implicature, learned_network, prior_rows
     global realizability, theta_star_value, theta_table, theta_trace
     # ============================================================================
@@ -1783,7 +1783,7 @@ def run(network):
         figures = []
 
 
-    # ---- the delta read-out, after the q figures (Text cell 4 Part D) ----
+    # ---- the delta read-out, after the q figures (TS4 Part D) ----
 
     delta_readout_report(evaluation_network, realizability)
     return {"prior_rows": prior_rows, "figures": figures}

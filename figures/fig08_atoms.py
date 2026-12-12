@@ -8,7 +8,7 @@
     least one lexical entry fails to hold at that n (the table's asterisk), i.e. the
     configuration lies outside H1's domain.
 
-Definitions follow Appendix A's `atoms_threshold_report`: node spacing 0.12, n admitted while
+Definitions follow TS8's `atoms_threshold_report`: node spacing 0.12, n admitted while
 theta_L = log(2n - 1) < Z, an entry holds where its leak is below 1/2.
 """
 

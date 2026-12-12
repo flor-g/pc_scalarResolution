@@ -1,12 +1,12 @@
 """Fig. 10 (Sec. 4.2.2): the R^2 landscape over (n, Lambda).
 
 For each absolute class (rows) and read-out (columns: full network, literal listener), R^2
-against Experiment 3 over Appendix F's ladder, n = 4 ... 128 and Lambda = 4 ... 1024. Cells
+against Experiment 3 over TSC's ladder, n = 4 ... 128 and Lambda = 4 ... 1024. Cells
 within RESOLUTION_F (0.005) of the class-and-read-out maximum are outlined: the maximum
 class's plateau against the minimum class's bounded band, which Sec. 6.1 relies on. The
 star marks the located full-network fit.
 
-Requires Appendix F's data (data/xiang_2022/xiang_items.csv).
+Requires TSC's data (data/xiang_2022/xiang_items.csv).
 """
 
 import matplotlib.pyplot as plt
@@ -31,7 +31,7 @@ def grid(F, cls, level):
 def make(args=None):
     F = C.appf()
     if F is None:
-        print("  fig10 skipped: Appendix F data not found")
+        print("  fig10 skipped: TSC's data not found")
         return []
     C.style()
     fits = getattr(args, "fits", None) or C.located_fits()

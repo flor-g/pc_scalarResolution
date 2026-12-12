@@ -1,11 +1,11 @@
-"""Code cell C: the numbers Appendix C quotes (docs/appc_utility_basis.md).
+"""TSA's report: the numbers the unit quotes (docs/appc_utility_basis.md).
 
 Run: python -m pcsr run appc
 """
 
-# === Code Cell C: the numbers Appendix C quotes. EVALUATION ===
+# === TSA: the numbers it quotes. EVALUATION ===
 #
-# Projections are per unit Lambda, B^T W chi_y, wherever Appendix C writes them so. The
+# Projections are per unit Lambda, B^T W chi_y, wherever TSA writes them so. The
 # m = 1 networks of Sec. 6 are respawned with basis_degree = 1 and carry their own
 # theta_u*.
 
@@ -335,7 +335,7 @@ def utility_split_report(net, priors, alphas, lambdas):
 
 
 def run(network, *, lambda_alpha_grids):
-    """Run the cell's reports on `network`, printing what the notebook printed."""
+    """Run the unit's reports on `network`."""
     global evaluation_network, sweep_grids
     evaluation_network = network
     sweep_grids = lambda_alpha_grids

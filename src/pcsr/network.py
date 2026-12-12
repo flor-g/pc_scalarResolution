@@ -1,10 +1,10 @@
-"""The three-level network and its stopping tolerance: code cell 1, Sec. 4 (docs/tc3_network.md)."""
+"""The three-level network and its stopping tolerance: TS3, Sec. 4 (docs/tc3_network.md)."""
 
-# === code cell 1: three-level predictive-coding network over a continuous
+# === TS3: three-level predictive-coding network over a continuous
 #     world state. ARCHITECTURE ===
 #
-# Implements the specification in the preceding markdown cell. Equation numbers below
-# refer to that cell throughout.
+# Implements the specification in docs/tc3_network.md (TS3). Equation numbers below are
+# the supplement's throughout.
 #
 # SIGN CONVENTION: F is Bogacz's negative free energy and is MAXIMIZED; every state
 # equation is gradient ASCENT (spec preamble item 4, Eq. 13).
@@ -57,7 +57,7 @@ class LexicalPredictiveCodingNetwork:
     Fixed:        every sigma, Lambda, b, ell_0, mu_u, and the grid (Sec. 3)
 
     theta_u is LEARNED by default: `theta_u="learned"` sets it to theta_u*, the
-    maximizer of F~ (Appendix B, Eq. B2), which is specific to every input and
+    maximizer of F~ (TS9, Eq. 9.2), which is specific to every input and
     hyperparameter the network is built with, so `respawn` re-learns it on every
     override. A number instead of "learned" holds theta_u fixed, which the evaluation
     uses only as an explicitly stated control. The flow of Eq. (20) itself starts at
@@ -134,17 +134,17 @@ class LexicalPredictiveCodingNetwork:
         # eps_y == 0 (Eq. 8), so theta_L is fixed BECAUSE phi_L is clamped rather than
         # by stipulation; unclamping phi_L makes it learnable.
         #
-        # n is theta_L's denotation: sigma(-theta_L) = 1/(2n) (Eq. A5). A count where the
+        # n is theta_L's denotation: sigma(-theta_L) = 1/(2n) (Eq. 8.5). A count where the
         # predicate has atoms; where it has none, n is the number of distinguishable steps
         # the scale affords and need not be an integer. One name, one formula: the two
-        # cases differ in where n comes from, not in what Eq. (A5) says (Appendix A, O1).
+        # cases differ in where n comes from, not in what Eq. (8.5) says (TS8, O1).
         if theta_L is None:
             self.theta_L = math.log(2 * int(num_atoms) - 1)
         else:
             self.theta_L = float(theta_L)
         if self.theta_L <= 0:
             raise ValueError("theta_L must be positive")
-        # derived from theta_L (Eq. A5), not an independent quantity
+        # derived from theta_L (Eq. 8.5), not an independent quantity
         self.num_atoms = (math.exp(self.theta_L) + 1.0) / 2.0
         if self.theta_L >= grid_half_width:
             raise ValueError(
@@ -155,7 +155,7 @@ class LexicalPredictiveCodingNetwork:
             )
         self.exclusion_sharpness = exclusion_sharpness
         # theta_u is resolved at the end of the constructor, once ell_0, B and mu_u exist:
-        # "learned" needs all three (Eq. B2).
+        # "learned" needs all three (Eq. 9.2).
         if not (theta_u == "learned" or isinstance(theta_u, (int, float))):
             raise ValueError('theta_u must be "learned" or a number (a fixed control)')
         self.theta_u_initial = float(theta_u_initial)
@@ -252,7 +252,7 @@ class LexicalPredictiveCodingNetwork:
             exclusion_sharpness=exclusion_sharpness,
         )
 
-        # theta_u: learned (theta_u*, Eq. B2) unless a fixed control value is given.
+        # theta_u: learned (theta_u*, Eq. 9.2) unless a fixed control value is given.
         # "learned" is what `_configuration` carries, so every respawn re-learns it for
         # its own inputs and hyperparameters (a variational theta_u is a commitment of
         # the model, not a setting carried over between configurations).
@@ -319,8 +319,8 @@ class LexicalPredictiveCodingNetwork:
         return theta * (self.basis @ phi_u)
 
     def residuals(self, phi_S, phi_u, phi_L, theta_u=None):
-        """r_L, r_S, r_u of Eq. (11). r_y == 0 by Eq. (8) and is omitted; Appendix A
-        gives its space (Eq. 4) and why omitting it is safe (Eq. A3)."""
+        """r_L, r_S, r_u of Eq. (11). r_y == 0 by Eq. (8) and is omitted; TS8
+        gives its space (Eq. 4) and why omitting it is safe (Eq. 8.3)."""
         r_lexical = phi_L - self.predict_lexical(phi_S)
         r_state = phi_S - self.predict_state(phi_u, theta_u=theta_u)
         r_utility = phi_u - self.mu_u
@@ -406,7 +406,7 @@ class LexicalPredictiveCodingNetwork:
 
         phi_S = ell_0 - phi_L, whose read-out is q_lit proportional to
         p_0 * exp(-Lambda chi_y): the base world prior times the soft semantic mask, and nothing
-        else. This is the baseline the mass shift criterion of Text cell 4 Part C
+        else. This is the baseline the mass shift criterion of TS4 Part C
         is measured against.
 
         It is a fixed point of THIS network, not an external construction. Eq. (15)
@@ -427,14 +427,14 @@ class LexicalPredictiveCodingNetwork:
         """
         return self.base_log_prior - self.lexical_field(utterance)
 
-    # === the learned theta_u (Sec. 8.5, Appendix B) ===
+    # === the learned theta_u (Sec. 8.5, TS9) ===
 
     def theta_u_stationary_points(self, utterances=None):
-        """Both roots of Eq. (B2): (theta_u*, theta_min), the maximizer and the minimum.
+        """Both roots of Eq. (9.2): (theta_u*, theta_min), the maximizer and the minimum.
 
         Eliminating phi_S and phi_u (exact by Sec. 8.6) reduces F, averaged over the
         exposure ensemble `utterances` (default: the three utterances at uniform
-        p(y), Appendix B), to
+        p(y), TS9), to
 
             F~(theta) = const - sum_y ||theta mu_u - c_y||^2 / (2 (sigma_u theta^2 + S)),
                 S = sigma_L + sigma_S,        c_y = B^T W (ell_0 - phi_L,y),
@@ -477,7 +477,7 @@ class LexicalPredictiveCodingNetwork:
         return maximizer, minimum
 
     def learned_theta_u(self, utterances=None):
-        """theta_u*, the maximizer of F~ (Eq. B2): the value Eq. (20) ascends to."""
+        """theta_u*, the maximizer of F~ (Eq. 9.2): the value Eq. (20) ascends to."""
         return self.theta_u_stationary_points(utterances)[0]
 
     # === Hessian check (Eq. 21) ===
@@ -508,7 +508,7 @@ class LexicalPredictiveCodingNetwork:
         the coupling to phi_S puts the top eigenvalue slightly above it (810.69 against
         809.69 at the Gaussian theta_u*).
 
-        Computed blockwise, without decomposing H (Appendix G Sec. 1). In the symmetrized
+        Computed blockwise, without decomposing H (TSD Sec. 1). In the symmetrized
         coordinates diag(W^1/2, I) H diag(W^-1/2, I), which have H's eigenvalues, H couples
         phi_S to phi_u only through W^1/2 B, whose singular values are the square roots
         of the eigenvalues gamma_j of G = B^T W B. So H splits into one 2 x 2 block per
@@ -521,7 +521,7 @@ class LexicalPredictiveCodingNetwork:
         does not reach. Every block's larger root is at least a, so lambda_max(H) is the
         largest of those roots. Exact for every sigma and every B, orthonormal or not, and
         Theta(K m^2) where a dense decomposition of H is Theta(K^3). At sigma = 1 and
-        G = I it is theta_u^2 + 2, Eq. (G1).
+        G = I it is theta_u^2 + 2, Eq. (D.1).
         """
         theta = self.theta_u if theta_u is None else float(theta_u)
         a = 1.0 / self.sigma_lexical + 1.0 / self.sigma_state
@@ -634,7 +634,7 @@ class LexicalPredictiveCodingNetwork:
         # The loop updates the error units first and the states from the updated errors,
         # so each mode of H with eigenvalue lambda steps by a 2 x 2 map of determinant
         # 1 - dt/tau_error and trace 2 - dt/tau_error - dt^2 lambda / (tau_error tau_state)
-        # (Appendix G Sec. 3). Under the guards above both of its factors are real and lie
+        # (TSD Sec. 3). Under the guards above both of its factors are real and lie
         # in [0, 1) for every lambda <= lambda_max(H), so the loop is stable and does not
         # oscillate without a separate check.
         if max_steps is None:
@@ -740,7 +740,7 @@ class LexicalPredictiveCodingNetwork:
         The flow starts at `theta_u_initial` (default: the network's, 0), one start
         shared by every configuration. There the network is the TEMPERED control; the
         update is <mu_u, sum_y c_y>-driven and nonzero, so theta_u leaves zero at once,
-        toward theta_u*: the roots of Eq. (B2) have opposite signs, so zero lies
+        toward theta_u*: the roots of Eq. (9.2) have opposite signs, so zero lies
         between the minimum and the maximizer, on the maximizer's rising side. The
         network's theta_u is left where the flow ends. Every update re-derives the fast
         time constants from the current theta_u, since H stiffens as theta_u^2.
@@ -757,14 +757,14 @@ class LexicalPredictiveCodingNetwork:
         commitment (A19, demoted): the fast loop's own tolerance is keyed to
         lambda_max(H), which is an unsettled locality problem of the same kind as the
         timescale bound's (D12). The value here is ad hoc in any case. Predictions are therefore reported
-        at theta_u* (Eq. B2), the asymptote of this flow, which carries no tolerance;
+        at theta_u* (Eq. 9.2), the asymptote of this flow, which carries no tolerance;
         a theta_u taken FROM this flow is a REALIZABLE one and carries on its face the
         tolerance it halted at.
 
         `num_updates` is a CAP and not a stopping rule. Reaching it means the flow did
         not halt, which is a fact to report rather than a result to use, so it raises.
 
-        Requires <mu_u, sum_y c_y> != 0 (Appendix B). mu_u != 0 (Sec. 3) is
+        Requires <mu_u, sum_y c_y> != 0 (TS9). mu_u != 0 (Sec. 3) is
         necessary but not sufficient; otherwise F~ has no stationary point and this
         flow diverges.
         """
@@ -783,7 +783,7 @@ class LexicalPredictiveCodingNetwork:
                 "require tau_state << tau_theta: the fast subsystem must equilibrate "
                 "between theta_u updates for Eq. (20) to be ascent on F~"
             )
-        # necessary part only; the full requirement is Appendix B's
+        # necessary part only; the full requirement is TS9's
         if float(np.abs(self.mu_u).max()) == 0.0:
             raise ValueError(
                 "mu_u = 0 leaves theta_u unidentifiable (Sec. 3). This test is the "
@@ -840,5 +840,5 @@ class LexicalPredictiveCodingNetwork:
 
 
 def default_network():
-    """The network every report evaluates: code cell 2's `evaluation_network`."""
+    """The network every report evaluates: TS4's `evaluation_network`."""
     return LexicalPredictiveCodingNetwork()

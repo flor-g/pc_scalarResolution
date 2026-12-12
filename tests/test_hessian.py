@@ -1,8 +1,8 @@
-"""Appendix D's Newton solver without autograd (phase 2): its Hessian and its fixed point.
+"""TSB's Newton solver without autograd (phase 2): its Hessian and its fixed point.
 
-`settle_by_newton` takes the Hessian of F from Appendix G's `state_hessian`, as -D H D with
+`settle_by_newton` takes the Hessian of F from TSD's `state_hessian`, as -D H D with
 D = diag(sqrt(w), 1), and the gradient from central differences of F. This file checks both
-against F itself, for the three classes the solver is used on (the model; Eq. (D1)'s truth-set
+against F itself, for the three classes the solver is used on (the model; Eq. (B.1)'s truth-set
 entries; Sec. 5's placement of ell_0 in g_S), at unit and at general variances:
 
   1. the Hessian equals F's second differences at unit step, exact for a quadratic up to roundoff;
