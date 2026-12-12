@@ -28,13 +28,10 @@ UNITS = {"1": "ts1_scalar_inference", "2": "ts2_bogacz_construction", "3": "ts3_
          "7": "ts7_lambda_alpha_sweep", "8": "ts8_threshold", "9": "ts9_gain", "A": "tsa_utility_basis",
          "B": "tsb_exclusion", "C": "tsc_xiang", "D": "tsd_complexity"}
 UNIT = "[1-9A-F]"         # a hexadecimal digit; E and F are refused as units that do not exist
-# a unit's file -> the prefix of its anchors, the notebook's
-PREFIX = {"ts1": "tc1", "ts2": "tc2", "ts3": "tc3", "ts4": "tc4", "ts5": "tc4b", "ts6": "tc5", "ts7": "tc6",
-          "ts8": "appa", "ts9": "appb", "tsa": "appc", "tsb": "appd", "tsc": "appf", "tsd": "appg"}
 # a named subsection, as cited in italics, -> its anchor
-NAMED = {"Reporting statistics": "tc4-reporting-statistics",
-         "Integration cost and conditioning": "tc4-integration-cost",
-         "Locality": "appb-locality"}
+NAMED = {"Reporting statistics": "ts4-reporting-statistics",
+         "Integration cost and conditioning": "ts4-integration-cost",
+         "Locality": "ts9-locality"}
 
 DASH = "[–-]"
 NUM = r"\d+(?:\.\d+)*"
@@ -69,9 +66,8 @@ def expand(numbers):
 
 
 def prefix_of(name):
-    """The anchor prefix of a unit's file: ts5_strong_lambda -> tc4b, tsc_xiang -> appf. The anchors
-    keep the notebook's ids (refactoring.md §5 rule 2); every file opens with its own."""
-    return PREFIX[name.split("_")[0]]
+    """The anchor prefix of a unit's file: ts5_strong_lambda -> ts5, tsc_xiang -> tsc."""
+    return name.split("_")[0]
 
 
 def resolve(unit, more):
@@ -132,6 +128,9 @@ def test_no_former_form(path):
                                                    if path.parent == DOCS else "")
     old += [f"{path.name}: {m.group(0)!r}" for m in re.finditer(spread, text) if "\n" in m.group(0)
             or path.parent == DOCS and re.match(r"Text|Appendix", m.group(0))]
+    if path.parent == DOCS:                          # nor an anchor or a file named as before
+        old += [f"{path.name}: {m.group(0)!r}" for m in re.finditer(
+            r"(?<![A-Za-z0-9_])(?:(?:tc[1-6]b?|app[a-g])(?![a-z0-9])|#code[1-4a-g])", text)]
     assert not old, "\n".join(old)
 
 
@@ -168,12 +167,12 @@ def test_every_citation_resolves(paper):
 
 def test_the_check_fails_on_a_wrong_citation():
     """The resolver itself: a section, part, equation and unit that do not exist are reported."""
-    assert ("ts3_network", "anchor", "tc3-12") in resolve("3", " §12")
-    assert ("ts4_evaluation", "anchor", "tc4-partc") in resolve("4", ", Part C")
-    assert ("ts5_strong_lambda", "anchor", "tc4b") in resolve("4", " and TS5")
+    assert ("ts3_network", "anchor", "ts3-12") in resolve("3", " §12")
+    assert ("ts4_evaluation", "anchor", "ts4-partc") in resolve("4", ", Part C")
+    assert ("ts5_strong_lambda", "anchor", "ts5") in resolve("4", " and TS5")
     assert ("ts9_gain", "tag", "9.2") in resolve("9", ", Eq. 9.2")
-    assert ("tsc_xiang", "anchor", "appf-3") in resolve("C", " §3")
-    assert "tc3-12" not in anchors("ts3_network")
+    assert ("tsc_xiang", "anchor", "tsc-3") in resolve("C", " §3")
+    assert "ts3-12" not in anchors("ts3_network")
     assert "99" not in tags("ts3_network")
     assert resolve("E", "")[0][0] is None
     assert OLD.search("nbax F §3") and OLD.search("Eq. A2") and OLD.search("Eqs. (B1)")

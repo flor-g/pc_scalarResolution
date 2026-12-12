@@ -1,4 +1,4 @@
-## <a id="appa" name="appa"></a>TS8: the utterance level and the threshold $\theta_L$
+## <a id="ts8" name="ts8"></a>TS8: the utterance level and the threshold $\theta_L$
 
 *Code: `src/pcsr/reports/ts8_threshold.py` · Output: `results/ts8_threshold.txt` · Run: `python -m pcsr run ts8`*
 
@@ -265,6 +265,6 @@ establishing one, since the ladder does not separate where the nodes fall agains
 how finely they resolve the field. The report prints it, and this appendix draws nothing further from
 it.
 
-<a id="codea" name="codea"></a>
+<a id="ts8-code" name="ts8-code"></a>
 
 **Code.** [`src/pcsr/reports/ts8_threshold.py`](../src/pcsr/reports/ts8_threshold.py) prints what this unit quotes, to [`results/ts8_threshold.txt`](../results/ts8_threshold.txt).

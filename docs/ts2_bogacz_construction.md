@@ -1,4 +1,4 @@
-## <a id="tc2" name="tc2"></a>TS2: High-level predictive-coding pseudocode (reference implementation plan)
+## <a id="ts2" name="ts2"></a>TS2: High-level predictive-coding pseudocode (reference implementation plan)
 
 This unit is **pseudocode**. It sketches the classical predictive-coding pattern:
 
@@ -34,7 +34,7 @@ $$
 
 ---
 
-### <a id="tc2-bogacz" name="tc2-bogacz"></a>Bogacz's construction in one dimension, step by step
+### <a id="ts2-bogacz" name="ts2-bogacz"></a>Bogacz's construction in one dimension, step by step
 
 The accompanying paper (§2.2) keeps what its later sections use of Bogacz (2017). This section sets the construction out step by step, in his scalar notation, with his section and equation numbers.
 

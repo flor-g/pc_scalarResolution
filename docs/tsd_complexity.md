@@ -1,4 +1,4 @@
-## <a id="appg" name="appg"></a>TSD: the computational complexity of the simulation
+## <a id="tsd" name="tsd"></a>TSD: the computational complexity of the simulation
 
 *Code: `src/pcsr/reports/tsd_complexity.py` · Output: `results/tsd_complexity.txt` · Run: `python -m pcsr run tsd`*
 
@@ -23,7 +23,7 @@ Eq. (D.2) at a fixed $\theta_u$ (§3).
 
 ---
 
-### <a id="appg-1" name="appg-1"></a>1. The spectrum of $H$ in closed form
+### <a id="tsd-1" name="tsd-1"></a>1. The spectrum of $H$ in closed form
 
 At the model's $\sigma=1$, and with $B^{\mathsf T}WB=I$, which the basis satisfies by construction,
 $H$ in the quadrature metric of TS3 §8 reads, in the symmetrized coordinates
@@ -65,7 +65,7 @@ to within $10^{-15}$ of $\lambda_{\max}$ over the $45$ configurations above, and
 to within $10^{-14}$ over $90$ more at three settings of $\sigma\ne1$ with an orthonormal, a random
 and a rank-deficient basis.
 
-### <a id="appg-2" name="appg-2"></a>2. The cost, operation by operation
+### <a id="tsd-2" name="tsd-2"></a>2. The cost, operation by operation
 
 | Operation | Where | Cost |
 |---|---|---|
@@ -85,7 +85,7 @@ given sizes, whatever the input. One row is a choice of **this instantiation** a
 requirement of the equations it integrates: the matrix the closed form's solve inverts is a
 multiple of the identity, since $B^{\mathsf T}WB=I$.
 
-### <a id="appg-3" name="appg-3"></a>3. How many Euler steps
+### <a id="tsd-3" name="tsd-3"></a>3. How many Euler steps
 
 With the error units eliminated, each eigenvalue $\lambda$ of $H$ gives rates $s$ solving
 $\tau_\varepsilon\tau_\varphi s^2+\tau_\varphi s+\lambda=0$ (`fast_time_constant`). By default
@@ -154,7 +154,7 @@ by Euler at $\mathrm dt=\tau_\varepsilon/2$, and stops at a tolerance keyed to
 $\lambda_{\max}(H)$. So the $\theta_u^2$ in $N$ enters through the separation the equations
 require, and that it appears as a count of steps, with the constant $8$, is this instantiation's.
 
-### <a id="appg-4" name="appg-4"></a>4. The total
+### <a id="tsd-4" name="tsd-4"></a>4. The total
 
 One inference by integration, the two evaluations of $\lambda_{\max}(H)$ followed by $N$ steps:
 
@@ -182,6 +182,6 @@ from $0.9$ to about $33$ µs, as the $\Theta(Km)$ cost of a step in §2's
 table predicts at fixed $m$. On the notebook's
 PyTorch implementation it grew far more slowly, from $45.5$ to $70.5$ µs, because a fixed overhead per operation outweighed the arithmetic at these sizes. Seconds therefore depend on the implementation as well as on the machine, and this supplement quotes step counts wherever a comparison has to survive a change of either (TS4).
 
-<a id="codeg" name="codeg"></a>
+<a id="tsd-code" name="tsd-code"></a>
 
 **Code.** [`src/pcsr/reports/tsd_complexity.py`](../src/pcsr/reports/tsd_complexity.py) prints what this unit quotes, to [`results/tsd_complexity.txt`](../results/tsd_complexity.txt).

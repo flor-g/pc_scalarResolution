@@ -1,4 +1,4 @@
-## <a id="tc4b" name="tc4b"></a>TS5: Part D at a strong $\Lambda$
+## <a id="ts5" name="ts5"></a>TS5: Part D at a strong $\Lambda$
 
 *Code: `src/pcsr/reports/ts5_strong_lambda.py` · Output: `results/ts5_strong_lambda.txt` · Run: `python -m pcsr run ts5`*
 
@@ -95,7 +95,7 @@ and *all* the mode sits at $s=0.0025$ and $0.9975$ under every base world prior,
 entries, so neither of the two departures from an entry's own cell that Part D notes recurs at this
 $\Lambda$.
 
-<a id="code2b" name="code2b"></a>
+<a id="ts5-code" name="ts5-code"></a>
 
 **Code.** [`src/pcsr/reports/ts5_strong_lambda.py`](../src/pcsr/reports/ts5_strong_lambda.py) prints what this unit quotes, to [`results/ts5_strong_lambda.txt`](../results/ts5_strong_lambda.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
 

@@ -55,18 +55,19 @@ TEXT_CELLS = [
 ]
 
 # Code cells with stored outputs: base name -> cell index, and the string its source starts with.
-# Code cell 1 (index 5) defines the model and prints nothing.
+# Code cell 1 (index 5) defines the model and prints nothing. The names are the reports' present ones
+# (11 December 2026); those of TEXT_CELLS are the first ones, since docs/ has been edited since.
 CODE_CELLS = [
-    ("tc4_evaluation", 7, "# === Code Cell 2:"),
-    ("tc4b_strong_lambda", 9, "# === Code Cell 2b:"),
-    ("tc5_probes", 11, "# === Code Cell 3:"),
-    ("tc6_lambda_alpha_sweep", 13, "# === Code Cell 4:"),
-    ("appa_threshold", 15, "# === Code Cell A:"),
-    ("appb_gain", 17, "# === Code Cell B:"),
-    ("appc_utility_basis", 19, "# === Code Cell C:"),
-    ("appd_exclusion", 21, "# === Code Cell D:"),
-    ("appf_xiang", 23, "# === Code Cell F:"),
-    ("appg_complexity", 25, "# === Code Cell G:"),
+    ("ts4_evaluation", 7, "# === Code Cell 2:"),
+    ("ts5_strong_lambda", 9, "# === Code Cell 2b:"),
+    ("ts6_probes", 11, "# === Code Cell 3:"),
+    ("ts7_lambda_alpha_sweep", 13, "# === Code Cell 4:"),
+    ("ts8_threshold", 15, "# === Code Cell A:"),
+    ("ts9_gain", 17, "# === Code Cell B:"),
+    ("tsa_utility_basis", 19, "# === Code Cell C:"),
+    ("tsb_exclusion", 21, "# === Code Cell D:"),
+    ("tsc_xiang", 23, "# === Code Cell F:"),
+    ("tsd_complexity", 25, "# === Code Cell G:"),
 ]
 SILENT_CODE_CELLS = [(5, "# === code cell 1:")]
 

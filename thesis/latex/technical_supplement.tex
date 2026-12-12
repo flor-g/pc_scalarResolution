@@ -140,7 +140,7 @@
 \tableofcontents
 \newpage
 
-\section{TS1: Scalar inference as predictive coding}\label{tc1}
+\section{TS1: Scalar inference as predictive coding}\label{ts1}
 
 \textbf{Goal.} Build a predictive-coding / free-energy model of scalar
 inference with:
@@ -177,7 +177,7 @@ quantity \(F\) and performs gradient ascent on it to infer latent states
 \clearpage
 
 \section{TS2: High-level predictive-coding pseudocode (reference
-implementation plan)}\label{tc2}
+implementation plan)}\label{ts2}
 
 This unit is \textbf{pseudocode}. It sketches the classical
 predictive-coding pattern:
@@ -228,7 +228,7 @@ predictive-coding network, state and error dynamics take the form
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{Bogacz's construction in one dimension, step by
-step}\label{tc2-bogacz}
+step}\label{ts2-bogacz}
 
 The accompanying paper (§2.2) keeps what its later sections use of
 Bogacz (2017). This section sets the construction out step by step, in
@@ -394,7 +394,7 @@ without it.}
 \clearpage
 
 \section{TS3: three-level predictive-coding network over a continuous
-world state}\label{tc3}
+world state}\label{ts3}
 
 \emph{Code: \path{src/pcsr/network.py}, with \texttt{grid.py},
 \texttt{priors.py} and the C core in \path{csrc/} · Output: none of its
@@ -476,7 +476,7 @@ reading:
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{1. State space and numerical substrate}\label{tc3-1}
+\subsection{1. State space and numerical substrate}\label{ts3-1}
 
 The world state is a proportion \(s\in(0,1)\), carried in logit
 coordinates
@@ -614,7 +614,7 @@ ways it is read.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{2. Inventory of quantities}\label{tc3-2}
+\subsection{2. Inventory of quantities}\label{ts3-2}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -706,7 +706,7 @@ implementation uses it.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{3. Fixed quantities and their algebraic
-dependencies}\label{tc3-3}
+dependencies}\label{ts3-3}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -811,7 +811,7 @@ dependencies}\label{tc3-3}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{4. Generative model}\label{tc3-4}
+\subsection{4. Generative model}\label{ts3-4}
 
 The chain runs
 \(E_y \leftarrow \varphi_L \leftarrow \varphi_S \leftarrow \varphi_u \leftarrow 1\),
@@ -923,7 +923,7 @@ each level predicting the one below:
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{5. Free energy}\label{tc3-5}
+\subsection{5. Free energy}\label{ts3-5}
 
 Following Bogacz Eq. (7) generalized to a hierarchy (his Eqs. 51--54),
 with the quadrature inner product of Eq. (2) supplying the measure on
@@ -946,7 +946,7 @@ contributes nothing. \(F\) is to be \textbf{maximized}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{6. Targets of the variational quantities}\label{tc3-6}
+\subsection{6. Targets of the variational quantities}\label{ts3-6}
 
 The target of each quantity is its value at the unique stationary point
 of \(F\) (uniqueness is established in §8).
@@ -997,7 +997,7 @@ implementation: the network's numerical fixed point must reproduce them.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{7. Dynamics}\label{tc3-7}
+\subsection{7. Dynamics}\label{ts3-7}
 
 Error units converge toward their residuals (Bogacz Eqs. 53--54 at
 \(\Sigma=1\)):
@@ -1086,7 +1086,7 @@ it, and names what would.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{8. Convergence}\label{tc3-8}
+\subsection{8. Convergence}\label{ts3-8}
 
 Throughout §§8.1--8.3, \(\theta_u\) is held fixed; the two-timescale
 separation that licenses this is §8.5. Write
@@ -1117,7 +1117,7 @@ is likewise a quantity in \(G\), and every value this supplement quotes
 is the one in \(G\).
 
 \subsubsection{\texorpdfstring{8.1 \(F\) is strictly concave in
-\(x\)}{8.1 F is strictly concave in x}}\label{tc3-8-1}
+\(x\)}{8.1 F is strictly concave in x}}\label{ts3-8-1}
 
 Each of \(r_L,r_S,r_u\) is \textbf{affine} in \(x\). This is where the
 linearity of \(g_L\) (Eq. 9) and of \(g_S\) in \(\varphi_u\) (Eq. 10) is
@@ -1149,7 +1149,7 @@ the maximizer without touching the Hessian. \textbf{The result is
 independent of the shape of the lexical field.} §9.2 and §9.3 rest on
 this.
 
-\subsubsection{8.2 The fast subsystem converges}\label{tc3-8-2}
+\subsubsection{8.2 The fast subsystem converges}\label{ts3-8-2}
 
 §8.1 gives a unique optimum. Three further results concern the dynamics,
 and they rest on different assumptions, so they are stated apart.
@@ -1195,7 +1195,7 @@ world prior \(\ell_0\) and the utility state at \(\mu_u\)
 step of the three inferences Part A integrates (TS4). That is a measured
 property of this start, not a theorem for every initial state.
 
-\subsubsection{8.3 The error units do not disturb this}\label{tc3-8-3}
+\subsubsection{8.3 The error units do not disturb this}\label{ts3-8-3}
 
 Eqs. (18)--(19) are jointly linear, so their combined fixed point is the
 one computed above and its stability is a matter of the eigenvalues of a
@@ -1248,7 +1248,7 @@ integration, and how little of \(\theta_u^\ast\) the evaluation's
 criteria turn out to need.
 
 \subsubsection{8.4 The proof does not depend on dimension or
-basis}\label{tc3-8-4}
+basis}\label{ts3-8-4}
 
 §§8.1--8.3 are written at \(m=1\); the implementation takes \(m=2\), so
 the lift is stated here. Let \(\varphi_u\in\mathbb R^m\) and
@@ -1288,7 +1288,7 @@ independently modifiable synapses, which is a different circuit from the
 one specified. For further notes see TS9. This implementation still
 takes \(\theta_u\in\mathbb R\).
 
-\subsubsection{8.5 The slow parameter}\label{tc3-8-5}
+\subsubsection{8.5 The slow parameter}\label{ts3-8-5}
 
 \(F\) is concave in \(\theta_u\) for fixed \(x\), but \textbf{not
 jointly concave} in \((\theta_u,\varphi_u)\): the term
@@ -1343,7 +1343,7 @@ are met long before \(\theta_u^\ast\) would be, which is a fact about
 the shape of the update rather than about where the flow stops.
 
 \subsubsection{8.6 A note on what the convergence in this section does
-and does not show}\label{tc3-8-6}
+and does not show}\label{ts3-8-6}
 
 With \(\varphi_L\) clamped and both \(g_L,g_S\) linear, the model is
 linear-Gaussian at this phase and Eqs. (15)--(16) solve it in closed
@@ -1379,10 +1379,10 @@ needs.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{9. Foreseen extensions}\label{tc3-9}
+\subsection{9. Foreseen extensions}\label{ts3-9}
 
 \subsubsection{9.1 The flat direction: resolved, with a standing
-requirement}\label{tc3-9-1}
+requirement}\label{ts3-9-1}
 
 \textbf{Claim: compatible; the concern does not arise.} An unnormalized
 log-density is ordinarily defined only up to an additive constant, so
@@ -1402,7 +1402,7 @@ any future change to \(\sigma_L\) or \(\sigma_S\) changes the reported
 distribution's sharpness even when it leaves the support untouched.
 
 \subsubsection{9.2 One-dimensional dense-scale
-predicates}\label{tc3-9-2}
+predicates}\label{ts3-9-2}
 
 \textbf{Claim: compatible.} By §8.1(iii) the convergence result is
 independent of the shape of \(\varphi_L\): the lexical field enters only
@@ -1444,7 +1444,7 @@ thus the representation that serves both phases.
   modification; the \emph{content} of \(g_y\) is not supplied here.
 \end{enumerate}
 
-\subsubsection{9.3 Multidimensional predicates}\label{tc3-9-3}
+\subsubsection{9.3 Multidimensional predicates}\label{ts3-9-3}
 
 \textbf{Claim: theoretically compatible.} §8.4 establishes negative
 definiteness for arbitrary \(M\) and arbitrary \(m\), and nothing in
@@ -1481,7 +1481,7 @@ scale is cheap, adding a scale is not.
   Nothing above rules this out; nothing above establishes it either.
 \end{enumerate}
 
-\protect\phantomsection\label{code1}{}
+\protect\phantomsection\label{ts3-code}{}
 
 \textbf{Code.} \path{src/pcsr/network.py} implements the network this
 unit specifies, with the grid in \texttt{grid.py}, the base world priors
@@ -1490,7 +1490,7 @@ in \texttt{priors.py} and the Euler integration in the C core,
 
 \clearpage
 
-\section{TS4: evaluation}\label{tc4}
+\section{TS4: evaluation}\label{ts4}
 
 \emph{Code: \path{src/pcsr/reports/ts4_evaluation.py} · Output:
 \path{results/ts4_evaluation.txt} · Run:
@@ -1498,7 +1498,7 @@ in \texttt{priors.py} and the Euler integration in the C core,
 
 The evaluation has four parts.
 
-\subsection{Part A}\label{tc4-parta}
+\subsection{Part A}\label{ts4-parta}
 
 \textbf{A} tests every testable claim of the preceding specification:
 the closed forms of Eqs. (15)-(16), the fixed-point identities of Eq.
@@ -1561,7 +1561,7 @@ in \(P(\text{all-region})\)) and decays to \(0.0041\) and \(0.0083\) at
 term changes sign while the \(\theta_u^2\) term does not. The sign of
 \(\theta_u\) therefore matters least where the model actually sits.
 
-\subsection{Part B}\label{tc4-partb}
+\subsection{Part B}\label{ts4-partb}
 
 \textbf{B} runs the network and sweeps \(\Lambda\), confirming that a
 hard lexical constraint is recovered as the \(\Lambda\to\infty\) limit.
@@ -1576,7 +1576,7 @@ upward \(\lambda_{\max}(H)\) is far past what the timescale commitment
 lets the evaluation integrate, so the sweep is read from the closed form
 of Eqs. (15)--(16), exact by §8.6.
 
-\subsection{Part C}\label{tc4-partc}
+\subsection{Part C}\label{ts4-partc}
 
 \textbf{C} asks whether the network produces a scalar implicature. The
 question needs an operational form, and Part C states two criteria for
@@ -1836,7 +1836,7 @@ the learned \(\theta_u^\ast\), namely conventionalized by exposure
 rather than computed. This nature is a separate commitment from the one
 this part discussed.
 
-\subsection{Part D}\label{tc4-partd}
+\subsection{Part D}\label{ts4-partd}
 
 \textbf{D} repeats the demonstration and the implicature probe under
 four base world priors, all at \(\Lambda=8\): a Gaussian in \(\zeta\)
@@ -2161,7 +2161,7 @@ position on them.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Reporting statistics}\label{tc4-reporting-statistics}
+\subsection{Reporting statistics}\label{ts4-reporting-statistics}
 
 Every number quoted above, apart from the delta read-out of Part D, is a
 functional of Eq. (12). None is a model quantity. The posterior of the
@@ -2238,7 +2238,7 @@ of that parameter.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{Integration cost and
-conditioning}\label{tc4-integration-cost}
+conditioning}\label{ts4-integration-cost}
 
 §8.3 fixes the error units' time constant at
 \(\tau_\varepsilon\le\tau_\varphi/(4\lambda_{\max}(H))\) and the Euler
@@ -2432,7 +2432,7 @@ stiffness ratio above coincide; they are different quantities and would
 separate at unequal \(\sigma\).) Slow-parameter learning and
 fast-subsystem conditioning are coupled, and §8 does not say so.
 
-\protect\phantomsection\label{code2}{}
+\protect\phantomsection\label{ts4-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/ts4_evaluation.py} prints what
 this unit quotes, to \path{results/ts4_evaluation.txt}. With
@@ -2446,7 +2446,7 @@ figures below, to \path{figures/diagnostics/}.
 \clearpage
 
 \section{\texorpdfstring{TS5: Part D at a strong
-\(\Lambda\)}{TS5: Part D at a strong \textbackslash Lambda}}\label{tc4b}
+\(\Lambda\)}{TS5: Part D at a strong \textbackslash Lambda}}\label{ts5}
 
 \emph{Code: \path{src/pcsr/reports/ts5_strong_lambda.py} · Output:
 \path{results/ts5_strong_lambda.txt} · Run:
@@ -2623,7 +2623,7 @@ Under \emph{no} and \emph{all} the mode sits at \(s=0.0025\) and
 entries, so neither of the two departures from an entry's own cell that
 Part D notes recurs at this \(\Lambda\).
 
-\protect\phantomsection\label{code2b}{}
+\protect\phantomsection\label{ts5-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/ts5_strong_lambda.py} prints what
 this unit quotes, to \path{results/ts5_strong_lambda.txt}. With
@@ -2638,7 +2638,7 @@ figures below, to \path{figures/diagnostics/}.
 
 \clearpage
 
-\section{TS6: notes after the evaluation}\label{tc5}
+\section{TS6: notes after the evaluation}\label{ts6}
 
 \emph{Code: \path{src/pcsr/reports/ts6_probes.py} · Output:
 \path{results/ts6_probes.txt} · Run:
@@ -2652,7 +2652,7 @@ the settings of \(\mu_u\) probed.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{\texorpdfstring{Part A. the utility basis dimension
-\(m\)}{Part A. the utility basis dimension m}}\label{tc5-parta}
+\(m\)}{Part A. the utility basis dimension m}}\label{ts6-parta}
 
 TS3 refers to this part. Every result in Sec. 8 is stated for arbitrary
 fixed \(B\) and arbitrary \(m\), and no proof there constrains the
@@ -2685,7 +2685,7 @@ entry and therefore cannot separate them; everything in TS9 turns on
 \(c_y\).
 
 \subsubsection{\texorpdfstring{\(m=1\) is
-degenerate}{m=1 is degenerate}}\label{tc5-m1-degenerate}
+degenerate}{m=1 is degenerate}}\label{ts6-m1-degenerate}
 
 The three exclusion sets of Eq. (5) are built from a single pair of
 thresholds \(\pm\theta_L\). (The endpoints \(s=0,1\) lie outside the
@@ -2745,7 +2745,7 @@ direction. Part B below reads what each component does.
 
 \subsection{\texorpdfstring{Part B. probe report on the terminating
 prior
-\(\mu_u\)}{Part B. probe report on the terminating prior \textbackslash mu\_u}}\label{tc5-partb}
+\(\mu_u\)}{Part B. probe report on the terminating prior \textbackslash mu\_u}}\label{ts6-partb}
 
 Six settings of \(\mu_u\) run against the network of
 \texttt{network.py}. The configuration is held fixed throughout:
@@ -2766,7 +2766,7 @@ different in kind. Every quantity below is evaluated in closed form
 statistics are as defined at Eqs. (25)-(27). The base world prior is
 grid-renormalized, as \texttt{network.py} renormalizes it.
 
-\subsubsection{1. The structural result}\label{tc5-1}
+\subsubsection{1. The structural result}\label{ts6-1}
 
 \(\mu_u\) is a \textbf{pure common-mode shift}. It translates all three
 beliefs together and can move no contrast between them.
@@ -2841,7 +2841,7 @@ represents \emph{about the relation between} utterances. §4 makes that
 argument in full.
 
 \subsubsection{2. What each position of the ordered pair
-does}\label{tc5-2}
+does}\label{ts6-2}
 
 The two basis columns have \textbf{definite and opposite parity}, which
 is what makes \(m=2\) able to separate all three utterances at all (Part
@@ -3025,7 +3025,7 @@ sweep of \(\mu_u\) should therefore be symmetric about zero with zero
 excluded, and §6 does it on that shape, which turns out to remove rather
 more than a point.
 
-\subsubsection{3. The six settings}\label{tc5-3}
+\subsubsection{3. The six settings}\label{ts6-3}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3103,7 +3103,7 @@ signature of a width change rather than a shift and the behaviour the
 even parity of \(b_2\) predicts.
 
 \subsubsection{4. Why we do not read the contrast drift as a pragmatic
-effect}\label{tc5-4}
+effect}\label{ts6-4}
 
 The last two columns drift: the \emph{all}\(-\)\emph{some} figure ranges
 \(0.1993\)--\(0.2239\), a spread of \(0.0246\) on a mean of \(0.2122\),
@@ -3159,7 +3159,7 @@ section exists: the table should not be read without §1 beside it,
 because the columns move for a reason that has nothing to do with
 \(\mu_u\) acting on the utterances differently.
 
-\subsubsection{5. Disposition}\label{tc5-5}
+\subsubsection{5. Disposition}\label{ts6-5}
 
 \(\mu_u\) is fixed at \([1,1]\). It \textbf{cannot} be \(0\): the
 terminating contribution \(\theta_u B\mu_u\) would vanish for every
@@ -3197,7 +3197,7 @@ the slow timescale (Eq. 20), and belongs in this list for its effect,
 not its status.
 
 \subsubsection{6. The sweep on the shape the constraints
-license}\label{tc5-6}
+license}\label{ts6-6}
 
 The six settings above are lattice points in one quadrant, which is the
 wrong shape for this parameter on three counts. \(\mu_u\) lives in
@@ -3251,7 +3251,7 @@ and it varies by a factor of \(90\) across the plane, from \(5.729\) at
 that is the whole of \(\mu_u\)'s reach: it touches the utterances
 through the slow parameter and by no other route.
 
-\protect\phantomsection\label{code3}{}
+\protect\phantomsection\label{ts6-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/ts6_probes.py} prints what this
 unit quotes, to \path{results/ts6_probes.txt}.
@@ -3259,7 +3259,7 @@ unit quotes, to \path{results/ts6_probes.txt}.
 \clearpage
 
 \section{\texorpdfstring{TS7: the \(\Lambda\times\alpha\)
-sweep}{TS7: the \textbackslash Lambda\textbackslash times\textbackslash alpha sweep}}\label{tc6}
+sweep}{TS7: the \textbackslash Lambda\textbackslash times\textbackslash alpha sweep}}\label{ts7}
 
 \emph{Code: \path{src/pcsr/reports/ts7_lambda_alpha_sweep.py} · Output:
 \path{results/ts7_lambda_alpha_sweep.txt} · Run:
@@ -3295,7 +3295,7 @@ limit family \(\mathrm{Beta}(\alpha,1)\) concentrates at \(s=1\) as
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Quantities swept}\label{tc6-quantities-swept}
+\subsection{Quantities swept}\label{ts7-quantities-swept}
 
 \textbf{Concentration \(\alpha\) of the base world prior.} This is the
 sweep's row coordinate. For \(\alpha>0\) the base world prior is
@@ -3360,7 +3360,7 @@ the fixed-\(\theta_u\) control exhibits is the control's, not the
 model's, and the maps below, drawn at \(\mu_u=[1,1]\), do not depend on
 that choice.
 
-\subsection{Statistics}\label{tc6-statistics}
+\subsection{Statistics}\label{ts7-statistics}
 
 Recalled from TS4: the \textbf{leak} is the \(q\)-mass over the region
 the observed entry excludes; \(\mathbb E[s]\) is Eq. (25); and \(P(R)\),
@@ -3601,7 +3601,7 @@ grid holds it.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{Where both of Part C's mass criteria
-hold}\label{tc6-conjunction}
+hold}\label{ts7-conjunction}
 
 The mass position criterion,
 \(q_H(\text{all}\mid\textit{some})<\tfrac12\), is a statement about the
@@ -3696,7 +3696,7 @@ it moves down has it at \(s\ge0.9405\); at \(\alpha=1\), \(2\), \(4\)
 and \(8\) the mode of \(\ell_0\), which is also the tempered control's,
 sits at \(s=0.5000\), \(0.6726\), \(0.8085\) and \(0.8849\).
 
-\protect\phantomsection\label{code4}{}
+\protect\phantomsection\label{ts7-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/ts7_lambda_alpha_sweep.py} prints
 what this unit quotes, to \path{results/ts7_lambda_alpha_sweep.txt}.
@@ -3712,7 +3712,7 @@ three figures below, to \path{figures/diagnostics/}.
 \clearpage
 
 \section{\texorpdfstring{TS8: the utterance level and the threshold
-\(\theta_L\)}{TS8: the utterance level and the threshold \textbackslash theta\_L}}\label{appa}
+\(\theta_L\)}{TS8: the utterance level and the threshold \textbackslash theta\_L}}\label{ts8}
 
 \emph{Code: \path{src/pcsr/reports/ts8_threshold.py} · Output:
 \path{results/ts8_threshold.txt} · Run:
@@ -4119,7 +4119,7 @@ without establishing one, since the ladder does not separate where the
 nodes fall against \(\theta_L\) from how finely they resolve the field.
 The report prints it, and this appendix draws nothing further from it.
 
-\protect\phantomsection\label{codea}{}
+\protect\phantomsection\label{ts8-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/ts8_threshold.py} prints what this
 unit quotes, to \path{results/ts8_threshold.txt}.
@@ -4128,7 +4128,7 @@ unit quotes, to \path{results/ts8_threshold.txt}.
 
 \section{\texorpdfstring{TS9: the stationary point of \(\theta_u\), its
 locality, and alternative
-spaces}{TS9: the stationary point of \textbackslash theta\_u, its locality, and alternative spaces}}\label{appb}
+spaces}{TS9: the stationary point of \textbackslash theta\_u, its locality, and alternative spaces}}\label{ts9}
 
 \emph{Code: \path{src/pcsr/reports/ts9_gain.py} · Output:
 \path{results/ts9_gain.txt} · Run: \texttt{python\ -m\ pcsr\ run\ ts9}}
@@ -4417,7 +4417,7 @@ observation and never converge (his §2.4).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Locality}\label{appb-locality}
+\subsection{Locality}\label{ts9-locality}
 
 Bogacz states two constraints in his Introduction:
 
@@ -4592,7 +4592,7 @@ present three-member inventory at one level.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{Alternative spaces}\label{appb-alternative-spaces}
+\subsection{Alternative spaces}\label{ts9-alternative-spaces}
 
 §3 fixes \(E_y\) by the utterance entry alone, with no reference to an
 alternatives space. Since \(\theta_u^\ast\) depends on \(\sum_y c_y\),
@@ -4682,15 +4682,14 @@ deliver: within-trial alternatives would require a mechanism that
 compares entries inside a single inference pass, and Eq. (20) is not
 one.
 
-\protect\phantomsection\label{codeb}{}
+\protect\phantomsection\label{ts9-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/ts9_gain.py} prints what this unit
 quotes, to \path{results/ts9_gain.txt}.
 
 \clearpage
 
-\section{TSA: how many utility directions an inventory
-needs}\label{appc}
+\section{TSA: how many utility directions an inventory needs}\label{tsa}
 
 \emph{Code: \path{src/pcsr/reports/tsa_utility_basis.py} · Output:
 \path{results/tsa_utility_basis.txt} · Run:
@@ -4715,7 +4714,7 @@ each other on a grid symmetric about \(\zeta=0\).
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{1. Two readings of the criterion, which come
-apart}\label{appc-1}
+apart}\label{tsa-1}
 
 Eq. (29) says the \(u\) level reaches the lexicon only through
 \(\kappa_y=B^{\mathsf T}W\varphi_{L,y}=\Lambda\,B^{\mathsf T}W\chi_y\),
@@ -4750,7 +4749,7 @@ can be asked of \(B\), and they are not the same requirement:
 Spanning implies separation and not conversely. Section 7 below exhibits
 the gap; until then the two agree.
 
-\subsection{2. Complementation costs nothing}\label{appc-2}
+\subsection{2. Complementation costs nothing}\label{tsa-2}
 
 \(E_{\textit{some}}\) is the complement of \(E_{\textit{no}}\), so
 \(\chi_{\textit{some}}=\mathbf 1-\chi_{\textit{no}}\). Part A drops the
@@ -4783,7 +4782,7 @@ result therefore holds at every level of a cascade whose levels are
 complementary pairs, each on the domain the level above it leaves. No
 such cascade is built in this codebase.
 
-\subsection{3. The count is thresholds, not utterances}\label{appc-3}
+\subsection{3. The count is thresholds, not utterances}\label{tsa-3}
 
 With \(t\) distinct cut points the scale is divided into \(t+1\)
 intervals; every \(\chi_y\) is a union of them, so the \(\chi_y\) span
@@ -4834,7 +4833,7 @@ the two-dimensional space splits into one even and one odd direction, so
 a single \(b\) of definite parity spans exactly half of it.
 
 \subsection{\texorpdfstring{4. A fourth utterance: the complement of
-\emph{all}}{4. A fourth utterance: the complement of all}}\label{appc-4}
+\emph{all}}{4. A fourth utterance: the complement of all}}\label{tsa-4}
 
 Consider adding a word with \(E=\{1\}\), true everywhere except \(s=1\),
 that is \emph{not all}. By the pattern of Eq. (8.1) it maps to
@@ -4878,7 +4877,7 @@ as the other three and costs the architecture nothing. Whatever explains
 the gap, nothing here supplies a reason for it.
 
 \subsection{5. Inventories of two, and the parity each
-demands}\label{appc-5}
+demands}\label{tsa-5}
 
 Dropping one utterance leaves three inventories. Each needs only
 \textbf{one} dimension to separate, since two points always admit a
@@ -4949,7 +4948,7 @@ recomputation: \emph{not all} adds neither a threshold nor a third
 parity class.
 
 \subsection{\texorpdfstring{6. What an odd \(m=1\) basis
-costs}{6. What an odd m=1 basis costs}}\label{appc-6}
+costs}{6. What an odd m=1 basis costs}}\label{tsa-6}
 
 \(b=\zeta\), a monotone ramp meaning ``more versus less'', is the
 natural first choice for a single direction, and it is odd. Under it
@@ -5022,7 +5021,7 @@ identically to two differently-placed beliefs moves their masses by
 different amounts. Nothing the model represents \emph{about the relation
 between} the two utterances has moved.
 
-\subsection{7. Separation is not spanning}\label{appc-7}
+\subsection{7. Separation is not spanning}\label{tsa-7}
 
 Section 3 gives \(m=t\) as the design rule, but that rule is about
 spanning, and separation of a particular inventory can survive \(m<t\).
@@ -5046,7 +5045,7 @@ does erode: at asymmetric cuts \(\{-4,-1,2.5\}\) the minimum separation
 falls to \(0.13100\).
 
 \subsection{8. Which part of the utility field moves the
-mode}\label{appc-8}
+mode}\label{tsa-8}
 
 By Eq. (23) the field the utility level adds under \emph{some},
 \(\varphi_S^\ast-\varphi_S^\ast(\theta_u{=}0)\), lies in
@@ -5114,7 +5113,7 @@ own projection.
 Modes here are grid nodes, and the direction argument is first order,
 checked only by its sign.
 
-\subsection{9. What this appendix does not settle}\label{appc-9}
+\subsection{9. What this appendix does not settle}\label{tsa-9}
 
 Sections 1--7 concern separation and spanning. They do not address
 whether \(m=2\) is \emph{sufficient} in the wider sense Part A leaves
@@ -5125,7 +5124,7 @@ two-utterance cases of §5 where one dimension separates. Nor does Eq.
 (A.2) say anything about a scale with more than one dimension, which
 §9.3 takes up separately.
 
-\protect\phantomsection\label{codec}{}
+\protect\phantomsection\label{tsa-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/tsa_utility_basis.py} prints what
 this unit quotes, to \path{results/tsa_utility_basis.txt}.
@@ -5134,7 +5133,7 @@ this unit quotes, to \path{results/tsa_utility_basis.txt}.
 
 \section{\texorpdfstring{TSB: why emission is exclusion, and where
 \(\ell_0\)
-enters}{TSB: why emission is exclusion, and where \textbackslash ell\_0 enters}}\label{appd}
+enters}{TSB: why emission is exclusion, and where \textbackslash ell\_0 enters}}\label{tsb}
 
 \emph{Code: \path{src/pcsr/reports/tsb_exclusion.py} · Output:
 \path{results/tsb_exclusion.txt} · Run:
@@ -5151,7 +5150,7 @@ entry into a field, and Section 3 states it.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{1. The two representations, and what the network sees of the
-difference}\label{appd-1}
+difference}\label{tsb-1}
 
 Write \(T_y\subseteq[0,1]\) for the \textbf{truth set} of an utterance,
 the states at which it is true, keeping \(E_y\) for the exclusion set of
@@ -5246,7 +5245,7 @@ reads, and both are local on the terms §7 already establishes. The
 choice is not settled there either.
 
 \subsection{\texorpdfstring{2. As sets, \(E\) and \(T\) are
-symmetric}{2. As sets, E and T are symmetric}}\label{appd-2}
+symmetric}{2. As sets, E and T are symmetric}}\label{tsb-2}
 
 Complementation is an order-anti-isomorphism of the Boolean algebra of
 subsets of \([0,1]\) (Davey \& Priestley, 2002, pp.~14, 22), so every
@@ -5306,7 +5305,7 @@ That is a result rather than a gap: it rules out every argument from the
 set algebra, and says where the justification has to be found instead.
 
 \subsection{3. The asymmetry lies in the representation
-map}\label{appd-3}
+map}\label{tsb-3}
 
 By Eq. (B.3) the two conventions differ by
 \(\Lambda\mathbf 1=\Lambda\chi_{[0,1]}\), which is the field of a
@@ -5391,7 +5390,7 @@ Eq. (9) is derived under \(E\) from where its own centre sits; under
 \(T\) its \(-\ell_0\) would have to be argued on separate grounds.
 
 \subsection{4. What the exclusion convention settles, and what it
-leaves}\label{appd-4}
+leaves}\label{tsb-4}
 
 Secs. 1--3 settle the E--T asymmetry over the representation map.
 Exclusion is the convention under which \(y\mapsto\varphi_L\) sends the
@@ -5401,7 +5400,7 @@ second question about the same map is left open, and Sec. 5 takes it up:
 \(g_L\) carries \(\ell_0\), and nothing above says it had to.
 
 \subsection{\texorpdfstring{5. Where \(\ell_0\)
-enters}{5. Where \textbackslash ell\_0 enters}}\label{appd-5}
+enters}{5. Where \textbackslash ell\_0 enters}}\label{tsb-5}
 
 TS3 §4, item 2, derives Eq. (9) from the reflection
 \(x\mapsto\ell_0-x\), and Sec. 3 above turns on where that reflection's
@@ -5479,7 +5478,7 @@ not itself produce. We note the rows and reserve our position on them.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{6. A context set and a Bayesian prior as
-kernels}\label{appd-6}
+kernels}\label{tsb-6}
 
 The accompanying paper (§1.5) compares the context set of the
 grammatical accounts with the Bayesian prior of the probabilistic
@@ -5615,7 +5614,7 @@ exactly when \(C\cap[\![\textit{all}]\!]\neq\varnothing\). RSA keeps the
 kernel of the updated context set and changes the weights on it, Eq.
 (B.8); exhaustification changes the kernel, Eq. (B.9).
 
-\protect\phantomsection\label{coded}{}
+\protect\phantomsection\label{tsb-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/tsb_exclusion.py} prints what this
 unit quotes, to \path{results/tsb_exclusion.txt}.
@@ -5623,7 +5622,7 @@ unit quotes, to \path{results/tsb_exclusion.txt}.
 \clearpage
 
 \section{TSC: the scale-class comparison with Xiang et
-al.~(2022)}\label{appf}
+al.~(2022)}\label{tsc}
 
 \emph{Code: \path{src/pcsr/reports/tsc_xiang.py} · Output:
 \path{results/tsc_xiang.txt} · Run: \texttt{python\ -m\ pcsr\ run\ tsc}}
@@ -5653,7 +5652,7 @@ are reported in that spirit.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{1. The class-to-entry map}\label{appf-1}
+\subsection{1. The class-to-entry map}\label{tsc-1}
 
 \textbf{The map is stipulated.} Each scale class is given an entry of
 Eq. (8.1), read in that adjective's own orientation:
@@ -5691,7 +5690,7 @@ argued against.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{2. What is instantiated, and what is not}\label{appf-2}
+\subsection{2. What is instantiated, and what is not}\label{tsc-2}
 
 \textbf{The relative class is not modelled.} Its entry in Eq. (C.1)
 needs a cut \(t\) that is neither endpoint, and this phase fixes both
@@ -5768,7 +5767,7 @@ are not set side by side.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{3. What is measured}\label{appf-3}
+\subsection{3. What is measured}\label{tsc-3}
 
 For each item, a read-out's profile is its mass in the five cells of R1.
 The report reports two read-outs side by side.
@@ -5825,7 +5824,7 @@ in the minimum class, and the report prints both counts.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{4. What matches}\label{appf-4}
+\subsection{4. What matches}\label{tsc-4}
 
 \textbf{The class-to-entry map of Eq. (C.1) is what the data also
 suggest.} Each absolute class's measured profile is the profile of the
@@ -5882,7 +5881,7 @@ the literal listener and the full network are all near zero, \(+0.09\),
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{5. What does not match}\label{appf-5}
+\subsection{5. What does not match}\label{tsc-5}
 
 \textbf{The minimum class.} The full network reaches \(R^2=0.442\) at
 its located fit and the literal listener \(0.124\) at its own, against
@@ -5920,7 +5919,7 @@ These are reported. This appendix offers no account of them.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\subsection{6. How far the utility level reaches}\label{appf-6}
+\subsection{6. How far the utility level reaches}\label{tsc-6}
 
 Four facts about \(\theta_u^\ast\) in this configuration, all printed in
 block F.10.
@@ -5972,7 +5971,7 @@ and \(+0.20\). These are reported here; what the accompanying paper
 makes of them is said there (§6.1), and not in this appendix.
 
 \subsection{7. The parity of the two entries, at every
-resolution}\label{appf-7}
+resolution}\label{tsc-7}
 
 TSA §5 argues from parity that the extreme-favouring axis is the even
 coordinate. At every \(n\) of the ladder the two absolute entries'
@@ -5991,7 +5990,7 @@ Left unweighted the grid reads \(0.0194\), which is the node's own mass
 and not a property of the cut. Moving the cut off-centre is what gives
 it a width loading, and both absolute entries have one.
 
-\subsection{8. The antonym relation}\label{appf-8}
+\subsection{8. The antonym relation}\label{tsc-8}
 
 \textbf{What the entries predict.} At every \(n\) of the ladder,
 \(\chi_{\textit{some}}\) is the reflection \(s\mapsto1-s\) of
@@ -6026,7 +6025,7 @@ orientation, the full--empty sums are \(1.00\), \(0.00\), \(0.00\),
 full--empty pairs are within \(0.05\) of it except at position 4.} This
 is reported. This appendix offers no account of it.
 
-\subsection{9. The antonym flip}\label{appf-9}
+\subsection{9. The antonym flip}\label{tsc-9}
 
 \textbf{The flip.} Each minimum item's image set is its maximum
 antonym's with the positions reversed (§2), so the minimum adjective's
@@ -6070,7 +6069,7 @@ run on separate samples of participants, and a mean judgement is itself
 pooled over the participants' thresholds. This is reported. This
 appendix offers no account of it.
 
-\subsection{10. The base world prior varied}\label{appf-10}
+\subsection{10. The base world prior varied}\label{tsc-10}
 
 \textbf{The control.} Every block above runs on the prior elicited in
 Experiment 1. Block F.14 varies that input once. It gives every item the
@@ -6111,7 +6110,7 @@ in the maximum class, and \(+0.58\) and \(+1.42\) in the minimum class.
 
 This is reported. This appendix offers no account of it.
 
-\subsection{11. Individual responses}\label{appf-11}
+\subsection{11. Individual responses}\label{tsc-11}
 
 \textbf{What is read.} Every block above reads the item aggregate. Block
 F.15 reads Experiment 2 from the authors' own file, one row per
@@ -6194,7 +6193,7 @@ paper (§5.1.3).
 This is reported. This appendix offers no account of it.
 
 \subsection{12. Two elicitations of one prior: Degen et
-al.~(2015)}\label{appf-12}
+al.~(2015)}\label{tsc-12}
 
 \textbf{What is read.} Block F.16 reads the two smoothed elicited priors
 of Degen, Tessler and Goodman (2015) from the authors' repository
@@ -6219,15 +6218,14 @@ first task and in 16 under the second.
 
 This is reported. This appendix offers no account of it.
 
-\protect\phantomsection\label{codef}{}
+\protect\phantomsection\label{tsc-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/tsc_xiang.py} prints what this
 unit quotes, to \path{results/tsc_xiang.txt}.
 
 \clearpage
 
-\section{TSD: the computational complexity of the
-simulation}\label{appg}
+\section{TSD: the computational complexity of the simulation}\label{tsd}
 
 \emph{Code: \path{src/pcsr/reports/tsd_complexity.py} · Output:
 \path{results/tsd_complexity.txt} · Run:
@@ -6264,7 +6262,7 @@ slowest mode, which moves the step count of Eq. (D.2) at a fixed
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \subsection{\texorpdfstring{1. The spectrum of \(H\) in closed
-form}{1. The spectrum of H in closed form}}\label{appg-1}
+form}{1. The spectrum of H in closed form}}\label{tsd-1}
 
 At the model's \(\sigma=1\), and with \(B^{\mathsf T}WB=I\), which the
 basis satisfies by construction, \(H\) in the quadrature metric of TS3
@@ -6319,7 +6317,7 @@ eigenvalue of the dense \(H\): they agree to within \(10^{-15}\) of
 \(10^{-14}\) over \(90\) more at three settings of \(\sigma\ne1\) with
 an orthonormal, a random and a rank-deficient basis.
 
-\subsection{2. The cost, operation by operation}\label{appg-2}
+\subsection{2. The cost, operation by operation}\label{tsd-2}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -6371,7 +6369,7 @@ is a choice of \textbf{this instantiation} and not a requirement of the
 equations it integrates: the matrix the closed form's solve inverts is a
 multiple of the identity, since \(B^{\mathsf T}WB=I\).
 
-\subsection{3. How many Euler steps}\label{appg-3}
+\subsection{3. How many Euler steps}\label{tsd-3}
 
 With the error units eliminated, each eigenvalue \(\lambda\) of \(H\)
 gives rates \(s\) solving
@@ -6466,7 +6464,7 @@ stops at a tolerance keyed to \(\lambda_{\max}(H)\). So the
 require, and that it appears as a count of steps, with the constant
 \(8\), is this instantiation's.
 
-\subsection{4. The total}\label{appg-4}
+\subsection{4. The total}\label{tsd-4}
 
 One inference by integration, the two evaluations of
 \(\lambda_{\max}(H)\) followed by \(N\) steps:
@@ -6503,7 +6501,7 @@ these sizes. Seconds therefore depend on the implementation as well as
 on the machine, and this supplement quotes step counts wherever a
 comparison has to survive a change of either (TS4).
 
-\protect\phantomsection\label{codeg}{}
+\protect\phantomsection\label{tsd-code}{}
 
 \textbf{Code.} \path{src/pcsr/reports/tsd_complexity.py} prints what
 this unit quotes, to \path{results/tsd_complexity.txt}.

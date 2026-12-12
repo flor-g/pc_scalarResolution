@@ -1,4 +1,4 @@
-## <a id="appc" name="appc"></a>TSA: how many utility directions an inventory needs
+## <a id="tsa" name="tsa"></a>TSA: how many utility directions an inventory needs
 
 *Code: `src/pcsr/reports/tsa_utility_basis.py` · Output: `results/tsa_utility_basis.txt` · Run: `python -m pcsr run tsa`*
 
@@ -17,7 +17,7 @@ about $\zeta=0$.
 
 ---
 
-### <a id="appc-1" name="appc-1"></a>1. Two readings of the criterion, which come apart
+### <a id="tsa-1" name="tsa-1"></a>1. Two readings of the criterion, which come apart
 
 Eq. (29) says the $u$ level reaches the lexicon only through
 $\kappa_y=B^{\mathsf T}W\varphi_{L,y}=\Lambda\,B^{\mathsf T}W\chi_y$, since
@@ -42,7 +42,7 @@ Two requirements can be asked of $B$, and they are not the same requirement:
 Spanning implies separation and not conversely. Section 7 below exhibits the gap; until then the
 two agree.
 
-### <a id="appc-2" name="appc-2"></a>2. Complementation costs nothing
+### <a id="tsa-2" name="tsa-2"></a>2. Complementation costs nothing
 
 $E_{\textit{some}}$ is the complement of $E_{\textit{no}}$, so $\chi_{\textit{some}}=\mathbf 1-\chi_{\textit{no}}$.
 Part A drops the constant from $B$ deliberately, since a constant direction shifts $\varphi_S$
@@ -68,7 +68,7 @@ with $\langle\chi_y,b\rangle\neq0$ separates it. The result therefore holds at e
 cascade whose levels are complementary pairs, each on the domain the level above it leaves. No such
 cascade is built in this codebase.
 
-### <a id="appc-3" name="appc-3"></a>3. The count is thresholds, not utterances
+### <a id="tsa-3" name="tsa-3"></a>3. The count is thresholds, not utterances
 
 With $t$ distinct cut points the scale is divided into $t+1$ intervals; every $\chi_y$ is a union of
 them, so the $\chi_y$ span at most $t+1$ dimensions including the constant, hence
@@ -94,7 +94,7 @@ too, so nothing is lost. Part A's parity argument is the symmetric instance of t
 $\pm\theta_L$ the two-dimensional space splits into one even and one odd direction, so a single $b$ of
 definite parity spans exactly half of it.
 
-### <a id="appc-4" name="appc-4"></a>4. A fourth utterance: the complement of *all*
+### <a id="tsa-4" name="tsa-4"></a>4. A fourth utterance: the complement of *all*
 
 Consider adding a word with $E=\{1\}$, true everywhere except $s=1$, that is *not all*. By the
 pattern of Eq. (8.1) it maps to $\chi=\mathbb 1[\zeta\ge\theta_L]=\mathbf 1-\chi_{\textit{all}}$, verified exactly. By
@@ -120,7 +120,7 @@ that is not lexicalized as one word (Horn, 1972, as reported by Katzir & Singh, 
 is not representational: the O corner is exactly as expressible as the other three and costs the
 architecture nothing. Whatever explains the gap, nothing here supplies a reason for it.
 
-### <a id="appc-5" name="appc-5"></a>5. Inventories of two, and the parity each demands
+### <a id="tsa-5" name="tsa-5"></a>5. Inventories of two, and the parity each demands
 
 Dropping one utterance leaves three inventories. Each needs only **one** dimension to separate, since two points always admit a
 separating functional, but *which* direction is forced, and the answer differs:
@@ -151,7 +151,7 @@ $\chi_{\textit{no}}-\chi_{\textit{all}}$ is odd and $\chi_{\textit{all}}-\chi_{\
 even, so no single $b$ of definite parity serves both. Section 4 now follows without recomputation:
 *not all* adds neither a threshold nor a third parity class.
 
-### <a id="appc-6" name="appc-6"></a>6. What an odd $m=1$ basis costs
+### <a id="tsa-6" name="tsa-6"></a>6. What an odd $m=1$ basis costs
 
 $b=\zeta$, a monotone ramp meaning "more versus less", is the natural first choice for a single direction,
 and it is odd. Under it $\kappa_{\textit{some}}=\kappa_{\textit{all}}=-1.13989$ and the two utterances
@@ -192,7 +192,7 @@ taken after the softmax, so a field added identically to two differently-placed 
 masses by different amounts. Nothing the model represents *about the relation between* the two
 utterances has moved.
 
-### <a id="appc-7" name="appc-7"></a>7. Separation is not spanning
+### <a id="tsa-7" name="tsa-7"></a>7. Separation is not spanning
 
 Section 3 gives $m=t$ as the design rule, but that rule is about spanning, and separation of a
 particular inventory can survive $m<t$. Adding *most*, true where $s>\tfrac12$ and so a third cut at
@@ -208,7 +208,7 @@ $m=1$ *does* collapse a contrast, the one between *some* and *all*, and that is 
 lattice of exclusion sets, not about dimension alone. The margin does erode: at asymmetric cuts
 $\{-4,-1,2.5\}$ the minimum separation falls to $0.13100$.
 
-### <a id="appc-8" name="appc-8"></a>8. Which part of the utility field moves the mode
+### <a id="tsa-8" name="tsa-8"></a>8. Which part of the utility field moves the mode
 
 By Eq. (23) the field the utility level adds under *some*, $\varphi_S^\ast-\varphi_S^\ast(\theta_u{=}0)$,
 lies in $\operatorname{span}B$, so at $m=2$ it is $k_1b_1+k_2b_2$: a tilt part on the odd column and
@@ -254,7 +254,7 @@ signs of the tilt and width parts are therefore the signs of the literal field's
 
 Modes here are grid nodes, and the direction argument is first order, checked only by its sign.
 
-### <a id="appc-9" name="appc-9"></a>9. What this appendix does not settle
+### <a id="tsa-9" name="tsa-9"></a>9. What this appendix does not settle
 
 Sections 1–7 concern separation and spanning. They do not address whether $m=2$ is *sufficient*
 in the wider sense Part A leaves open. Part A's own preference for $m=2$ over a single $b$ of no
@@ -262,6 +262,6 @@ definite parity is a different argument, that one coordinate confounds tilt and 
 argument still favours $m=2$ in the two-utterance cases of §5 where one dimension separates. Nor does
 Eq. (A.2) say anything about a scale with more than one dimension, which §9.3 takes up separately.
 
-<a id="codec" name="codec"></a>
+<a id="tsa-code" name="tsa-code"></a>
 
 **Code.** [`src/pcsr/reports/tsa_utility_basis.py`](../src/pcsr/reports/tsa_utility_basis.py) prints what this unit quotes, to [`results/tsa_utility_basis.txt`](../results/tsa_utility_basis.txt).

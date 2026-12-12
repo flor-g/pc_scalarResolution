@@ -1,4 +1,4 @@
-## <a id="tc6" name="tc6"></a>TS7: the $\Lambda\times\alpha$ sweep
+## <a id="ts7" name="ts7"></a>TS7: the $\Lambda\times\alpha$ sweep
 
 *Code: `src/pcsr/reports/ts7_lambda_alpha_sweep.py` · Output: `results/ts7_lambda_alpha_sweep.txt` · Run: `python -m pcsr run ts7`*
 
@@ -25,7 +25,7 @@ $s=1$ as $\alpha$ grows and is swept in its place.
 
 ---
 
-### <a id="tc6-quantities-swept" name="tc6-quantities-swept"></a>Quantities swept
+### <a id="ts7-quantities-swept" name="ts7-quantities-swept"></a>Quantities swept
 
 **Concentration $\alpha$ of the base world prior.** This is the sweep's row coordinate. For $\alpha>0$ the base world prior is
 $p_0=\mathrm{Beta}(\alpha,1)$ over the proportion, pushed forward to $\zeta$ by the change of
@@ -73,7 +73,7 @@ over four orders of magnitude across the same settings. So the sensitivity the f
 control exhibits is the control's, not the model's, and the maps below, drawn at $\mu_u=[1,1]$, do
 not depend on that choice.
 
-### <a id="tc6-statistics" name="tc6-statistics"></a>Statistics
+### <a id="ts7-statistics" name="ts7-statistics"></a>Statistics
 
 Recalled from TS4: the **leak** is the $q$-mass over the region the observed entry excludes;
 $\mathbb E[s]$ is Eq. (25); and $P(R)$, the $q$-mass over a region, is Eq. (27), written $P(R;q)$ below where the read-out it is taken under must be named. The *all-region* is $R=\{\zeta>\theta_L\}$.
@@ -249,7 +249,7 @@ $\Lambda$ on this grid holds it.
 
 ---
 
-### <a id="tc6-conjunction" name="tc6-conjunction"></a>Where both of Part C's mass criteria hold
+### <a id="ts7-conjunction" name="ts7-conjunction"></a>Where both of Part C's mass criteria hold
 
 The mass position criterion, $q_H(\text{all}\mid\textit{some})<\tfrac12$, is a statement about the
 settled belief rather than about a difference, so it does not appear in the maps. Measured across
@@ -314,7 +314,7 @@ control's mode at $s\le0.9405$, and every cell where it moves down has it at $s\
 $\alpha=1$, $2$, $4$ and $8$ the mode of $\ell_0$, which is also the tempered control's, sits at
 $s=0.5000$, $0.6726$, $0.8085$ and $0.8849$.
 
-<a id="code4" name="code4"></a>
+<a id="ts7-code" name="ts7-code"></a>
 
 **Code.** [`src/pcsr/reports/ts7_lambda_alpha_sweep.py`](../src/pcsr/reports/ts7_lambda_alpha_sweep.py) prints what this unit quotes, to [`results/ts7_lambda_alpha_sweep.txt`](../results/ts7_lambda_alpha_sweep.txt). With `--plots` (`make results`), it also draws the three figures below, to `figures/diagnostics/`.
 

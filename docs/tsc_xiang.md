@@ -1,4 +1,4 @@
-## <a id="appf" name="appf"></a>TSC: the scale-class comparison with Xiang et al. (2022)
+## <a id="tsc" name="tsc"></a>TSC: the scale-class comparison with Xiang et al. (2022)
 
 *Code: `src/pcsr/reports/tsc_xiang.py` · Output: `results/tsc_xiang.txt` · Run: `python -m pcsr run tsc`*
 
@@ -21,7 +21,7 @@ spirit.
 
 ---
 
-### <a id="appf-1" name="appf-1"></a>1. The class-to-entry map
+### <a id="tsc-1" name="tsc-1"></a>1. The class-to-entry map
 
 **The map is stipulated.** Each scale class is given an entry of Eq. (8.1), read in that adjective's
 own orientation:
@@ -52,7 +52,7 @@ declined rather than argued against.
 
 ---
 
-### <a id="appf-2" name="appf-2"></a>2. What is instantiated, and what is not
+### <a id="tsc-2" name="tsc-2"></a>2. What is instantiated, and what is not
 
 **The relative class is not modelled.** Its entry in Eq. (C.1) needs a cut $t$ that is neither
 endpoint, and this phase fixes both endpoints with the one $\theta_L$; a context threshold is a
@@ -110,7 +110,7 @@ quantity and are not set side by side.
 
 ---
 
-### <a id="appf-3" name="appf-3"></a>3. What is measured
+### <a id="tsc-3" name="tsc-3"></a>3. What is measured
 
 For each item, a read-out's profile is its mass in the five cells of R1. The report reports two
 read-outs side by side.
@@ -154,7 +154,7 @@ $0.447$, $0.452$ and $0.449$ at $Z=8$, $9$ and $10$.
 
 ---
 
-### <a id="appf-4" name="appf-4"></a>4. What matches
+### <a id="tsc-4" name="tsc-4"></a>4. What matches
 
 **The class-to-entry map of Eq. (C.1) is what the data also suggest.** Each absolute class's measured
 profile is the profile of the entry the map assigns it: the maximum class's mass sits in the
@@ -195,7 +195,7 @@ and the full network are all near zero, $+0.09$, $+0.03$ and $+0.05$.
 
 ---
 
-### <a id="appf-5" name="appf-5"></a>5. What does not match
+### <a id="tsc-5" name="tsc-5"></a>5. What does not match
 
 **The minimum class.** The full network reaches $R^2=0.442$ at its located fit and the literal
 listener $0.124$ at its own, against $0.993$ for the maximum class. The literal listener's own fit is
@@ -224,7 +224,7 @@ These are reported. This appendix offers no account of them.
 
 ---
 
-### <a id="appf-6" name="appf-6"></a>6. How far the utility level reaches
+### <a id="tsc-6" name="tsc-6"></a>6. How far the utility level reaches
 
 Four facts about $\theta_u^\ast$ in this configuration, all printed in block F.10.
 
@@ -263,7 +263,7 @@ $+0.06$ and $+0.20$.
 These are reported here; what the accompanying paper makes of them is said there
 (§6.1), and not in this appendix.
 
-### <a id="appf-7" name="appf-7"></a>7. The parity of the two entries, at every resolution
+### <a id="tsc-7" name="tsc-7"></a>7. The parity of the two entries, at every resolution
 
 TSA §5 argues from parity that the extreme-favouring axis is the even coordinate. At every $n$
 of the ladder the two absolute entries' loadings $\kappa_y=B^{\mathsf T}W\chi_y$ make that concrete
@@ -277,7 +277,7 @@ construction, so its width loading is below $10^{-15}$ in magnitude, with the no
 Left unweighted the grid reads $0.0194$, which is the node's own mass and not a property of the cut.
 Moving the cut off-centre is what gives it a width loading, and both absolute entries have one.
 
-### <a id="appf-8" name="appf-8"></a>8. The antonym relation
+### <a id="tsc-8" name="tsc-8"></a>8. The antonym relation
 
 **What the entries predict.** At every $n$ of the ladder, $\chi_{\textit{some}}$ is the reflection
 $s\mapsto1-s$ of $\ker\chi_{\textit{all}}$, node for node (block F.12 (a): largest difference
@@ -301,7 +301,7 @@ $0.00$, $0.18$ and $1.00$ under shapes, and $1.01$, $0.00$, $0.05$, $0.34$ and $
 **The maximum–minimum pairs do not match the prediction; the full–empty pairs are within $0.05$ of it
 except at position 4.** This is reported. This appendix offers no account of it.
 
-### <a id="appf-9" name="appf-9"></a>9. The antonym flip
+### <a id="tsc-9" name="tsc-9"></a>9. The antonym flip
 
 **The flip.** Each minimum item's image set is its maximum antonym's with the positions reversed
 (§2), so the minimum adjective's degree zero is the image at which its antonym is maximal. The
@@ -331,7 +331,7 @@ the same images, so these data hold no minimum item without a flip. Each adjecti
 items, Experiments 2 and 3 were run on separate samples of participants, and a mean judgement is itself pooled over
 the participants' thresholds. This is reported. This appendix offers no account of it.
 
-### <a id="appf-10" name="appf-10"></a>10. The base world prior varied
+### <a id="tsc-10" name="tsc-10"></a>10. The base world prior varied
 
 **The control.** Every block above runs on the prior elicited in Experiment 1. Block F.14 varies that
 input once. It gives every item the same base world prior, mass $0.2$ at each of the five positions, pushed onto
@@ -361,7 +361,7 @@ class.
 
 This is reported. This appendix offers no account of it.
 
-### <a id="appf-11" name="appf-11"></a>11. Individual responses
+### <a id="tsc-11" name="tsc-11"></a>11. Individual responses
 
 **What is read.** Every block above reads the item aggregate. Block F.15 reads Experiment 2 from the
 authors' own file, one row per participant and image (data README). Each participant judged all five
@@ -421,7 +421,7 @@ accompanying paper (§5.1.3).
 
 This is reported. This appendix offers no account of it.
 
-### <a id="appf-12" name="appf-12"></a>12. Two elicitations of one prior: Degen et al. (2015)
+### <a id="tsc-12" name="tsc-12"></a>12. Two elicitations of one prior: Degen et al. (2015)
 
 **What is read.** Block F.16 reads the two smoothed elicited priors of Degen, Tessler and Goodman (2015) from the
 authors' repository (Degen, 2019), at commit `827ba46`, when the report runs: the elicited prior of the give-a-number task, which their paper reports and fits, and the elicited prior of the four-step task, which only
@@ -437,6 +437,6 @@ exceeds one half in 35 items under the first task and in 16 under the second.
 
 This is reported. This appendix offers no account of it.
 
-<a id="codef" name="codef"></a>
+<a id="tsc-code" name="tsc-code"></a>
 
 **Code.** [`src/pcsr/reports/tsc_xiang.py`](../src/pcsr/reports/tsc_xiang.py) prints what this unit quotes, to [`results/tsc_xiang.txt`](../results/tsc_xiang.txt).

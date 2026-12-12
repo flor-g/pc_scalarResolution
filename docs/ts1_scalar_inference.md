@@ -1,4 +1,4 @@
-# <a id="tc1" name="tc1"></a>TS1: Scalar inference as predictive coding
+# <a id="ts1" name="ts1"></a>TS1: Scalar inference as predictive coding
 
 **Goal.** Build a predictive-coding / free-energy model of scalar inference with:
 

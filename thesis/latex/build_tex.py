@@ -162,7 +162,7 @@ def prepare_supplement(paths):
             out.append(line)
         parts.append("\n".join(out).strip("\n"))
     md = "\n\n```{=latex}\n\\clearpage\n```\n\n".join(parts)
-    # links between the files ("ts3_network.md#tc3-7") point into the one document; a bare file link to
+    # links between the files ("ts3_network.md#ts3-7") point into the one document; a bare file link to
     # its first anchor (each file opens with its own)
     first = {}
     for name, part in zip(SUPPLEMENT, parts):

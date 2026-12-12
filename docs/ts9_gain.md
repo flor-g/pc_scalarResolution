@@ -1,4 +1,4 @@
-## <a id="appb" name="appb"></a>TS9: the stationary point of $\theta_u$, its locality, and alternative spaces
+## <a id="ts9" name="ts9"></a>TS9: the stationary point of $\theta_u$, its locality, and alternative spaces
 
 *Code: `src/pcsr/reports/ts9_gain.py` · Output: `results/ts9_gain.txt` · Run: `python -m pcsr run ts9`*
 
@@ -199,7 +199,7 @@ every observation and never converge (his §2.4).
 
 ---
 
-### <a id="appb-locality" name="appb-locality"></a>Locality
+### <a id="ts9-locality" name="ts9-locality"></a>Locality
 
 Bogacz states two constraints in his Introduction:
 
@@ -325,7 +325,7 @@ cannot serve the present three-member inventory at one level.
 
 ---
 
-### <a id="appb-alternative-spaces" name="appb-alternative-spaces"></a>Alternative spaces
+### <a id="ts9-alternative-spaces" name="ts9-alternative-spaces"></a>Alternative spaces
 
 §3 fixes $E_y$ by the utterance entry alone, with no reference to an alternatives space. Since
 $\theta_u^\ast$ depends on $\sum_y c_y$, the two appear to be in conflict. They are not, but the reason commits the model to a position, so it is stated rather than assumed.
@@ -387,6 +387,6 @@ inherited. It also bounds what the present
 architecture can deliver: within-trial alternatives would require a mechanism that compares entries
 inside a single inference pass, and Eq. (20) is not one.
 
-<a id="codeb" name="codeb"></a>
+<a id="ts9-code" name="ts9-code"></a>
 
 **Code.** [`src/pcsr/reports/ts9_gain.py`](../src/pcsr/reports/ts9_gain.py) prints what this unit quotes, to [`results/ts9_gain.txt`](../results/ts9_gain.txt).

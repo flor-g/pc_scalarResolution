@@ -153,7 +153,9 @@ Rules for the move:
    confirms that the words are identical. Any rewording is a separate, later commit.
 2. **Section numbers and anchors are kept.** `<a id="tc3-7">` and the rest stay, so existing deep links
    and the paper's section references still resolve. GitHub renders the anchors and the `$…$` math as
-   they are. The PDF build converts the anchors to pandoc header attributes.
+   they are. The PDF build converts the anchors to pandoc header attributes. *Superseded for the anchors
+   on 11 December 2026, on the author's word (§10): they follow the units, `#ts3-7`. The section
+   numbers stay.*
 3. **Each file opens with one line** naming its code, its output and its command, for example: *Code:
    `src/pcsr/reports/appb_gain.py` · Output: `results/appb_gain.txt` · Run: `python -m pcsr run appb`*.
    Each report module's docstring links back to its `docs/` file.
@@ -541,6 +543,13 @@ Instructions (the author, verbatim):
   `BASELINE_FILE`; the anchors of `docs/` (`#tc3-7`, `#codeb`), by §5 rule 2; the block labels (F.3);
   and the one-off tools, which write the notebook's names. This plan and its log keep the names of
   their time.
+- 11 December 2026: "change the anchors and old names in resukts/baseline". The 97 anchors of `docs/`
+  follow the units: `#tc3-7` is `#ts3-7`, `#appb-locality` is `#ts9-locality`, and the code anchors
+  `#code1` to `#codeg` are `#ts3-code` to `#tsd-code` (`#toc`, `#references` and `#pseudocode` as they
+  were). The files of `results/baseline/` and the names in its manifest are the reports' present ones;
+  their contents are byte for byte what the notebook printed, with its own unit names, and
+  `tools/extract_notebook.py --check` still finds them identical to the notebook. `BASELINE_FILE` is
+  gone from the test.
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase

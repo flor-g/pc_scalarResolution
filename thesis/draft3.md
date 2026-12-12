@@ -305,7 +305,8 @@ Left for the author:
   function names (`appendix_b_report` is `ts9_report`). Then the modules, the run
   commands and the files named after them, `docs/` included: `tc4b_strong_lambda` is
   `ts5_strong_lambda`, `appf_xiang` is `tsc_xiang`. The file names above are those of their time;
-  `docs/README.md` has the present ones.*
+  `docs/README.md` has the present ones. The anchors of `docs/` and the file names in
+  `results/baseline/` follow too.*
 - `short_version_abridgements.pdf` was printed from a browser and is not rebuilt; its source, the
   `.md`, has the new counts.
 - Four overfull boxes in the supplement PDF (18.0 pt and less) and one in the short version's

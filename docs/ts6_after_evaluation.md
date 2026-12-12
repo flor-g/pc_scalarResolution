@@ -1,4 +1,4 @@
-## <a id="tc5" name="tc5"></a>TS6: notes after the evaluation
+## <a id="ts6" name="ts6"></a>TS6: notes after the evaluation
 
 *Code: `src/pcsr/reports/ts6_probes.py` · Output: `results/ts6_probes.txt` · Run: `python -m pcsr run ts6`*
 
@@ -8,7 +8,7 @@ and a report on the settings of $\mu_u$ probed.
 
 ---
 
-### <a id="tc5-parta" name="tc5-parta"></a>Part A. the utility basis dimension $m$
+### <a id="ts6-parta" name="ts6-parta"></a>Part A. the utility basis dimension $m$
 
 TS3 refers to this part. Every result in Sec. 8 is stated for arbitrary fixed $B$ and arbitrary
 $m$, and no proof there constrains the choice; what follows is about what the model can *express*.
@@ -35,7 +35,7 @@ at the settings used throughout. The parity argument below turns on $\kappa_y$, 
 contributes the same amount to every entry and therefore cannot separate them; everything in
 TS9 turns on $c_y$.
 
-#### <a id="tc5-m1-degenerate" name="tc5-m1-degenerate"></a>$m=1$ is degenerate
+#### <a id="ts6-m1-degenerate" name="ts6-m1-degenerate"></a>$m=1$ is degenerate
 
 The three exclusion sets of Eq. (5) are built from a single pair of thresholds
 $\pm\theta_L$. (The endpoints $s=0,1$ lie outside the open interval and carry no quadrature mass, so they
@@ -78,7 +78,7 @@ weight per basis direction. Part B below reads what each component does.
 
 ---
 
-### <a id="tc5-partb" name="tc5-partb"></a>Part B. probe report on the terminating prior $\mu_u$
+### <a id="ts6-partb" name="ts6-partb"></a>Part B. probe report on the terminating prior $\mu_u$
 
 Six settings of $\mu_u$ run against the network of `network.py`. The configuration is held fixed
 throughout: Gaussian base world prior, $\Lambda=8$, $\theta_L=2.9444$ ($n=10$), $m=2$,
@@ -92,7 +92,7 @@ therefore reported twice, once at the control and once with $\theta_u^\ast$ re-l
 setting, and the two readings are different in kind. Every quantity below is evaluated in closed form (Eqs. 15-16, exact by
 §8.6), so no integration step enters. Reported statistics are as defined at Eqs. (25)-(27). The base world prior is grid-renormalized, as `network.py` renormalizes it.
 
-#### <a id="tc5-1" name="tc5-1"></a>1. The structural result
+#### <a id="ts6-1" name="ts6-1"></a>1. The structural result
 
 $\mu_u$ is a **pure common-mode shift**. It translates all three beliefs together and can
 move no contrast between them.
@@ -148,7 +148,7 @@ not settle in closed form whether $\mu_u$ is worth sweeping for an implicature u
 What it does settle is narrower and still worth having: $\mu_u$ moves nothing the model represents *about the relation between* utterances.
 §4 makes that argument in full.
 
-#### <a id="tc5-2" name="tc5-2"></a>2. What each position of the ordered pair does
+#### <a id="ts6-2" name="ts6-2"></a>2. What each position of the ordered pair does
 
 The two basis columns have **definite and opposite parity**, which is what makes $m=2$ able
 to separate all three utterances at all (Part A):
@@ -225,7 +225,7 @@ than an inconvenience: a tonic node carrying weight zero terminates nothing, so 
 in a commitment. Bogacz's $v_p$ carries the same requirement, never tested at zero. A sweep of
 $\mu_u$ should therefore be symmetric about zero with zero excluded, and §6 does it on that shape, which turns out to remove rather more than a point.
 
-#### <a id="tc5-3" name="tc5-3"></a>3. The six settings
+#### <a id="ts6-3" name="ts6-3"></a>3. The six settings
 
 | $\mu_u$ | $\mathbb E[s]$ *no* | *some* | *all* | $\mathrm{sd}(s)$ \| *some* | *all*−*some* | *some*−*no* |
 |---|---|---|---|---|---|---|
@@ -260,7 +260,7 @@ $0.7496\to0.7597\to0.7699$ (rises), and spread grows monotonically
 outward from the centre, which is the signature of a width change rather than a shift and the
 behaviour the even parity of $b_2$ predicts.
 
-#### <a id="tc5-4" name="tc5-4"></a>4. Why we do not read the contrast drift as a pragmatic effect
+#### <a id="ts6-4" name="ts6-4"></a>4. Why we do not read the contrast drift as a pragmatic effect
 
 The last two columns drift: the *all*$-$*some* figure ranges $0.1993$–$0.2239$, a spread of
 $0.0246$ on a mean of $0.2122$, or about 12% of its own size. That is large enough that it cannot be
@@ -299,7 +299,7 @@ The practical consequence is the same either way, and is the reason the section 
 should not be read without §1 beside it, because the columns move for a reason that has nothing to do
 with $\mu_u$ acting on the utterances differently.
 
-#### <a id="tc5-5" name="tc5-5"></a>5. Disposition
+#### <a id="ts6-5" name="ts6-5"></a>5. Disposition
 
 $\mu_u$ is fixed at $[1,1]$. It **cannot** be $0$: the terminating contribution $\theta_u B\mu_u$
 would vanish for every $\theta_u$, leaving $\theta_u$ unidentifiable (TS3 §3, TS9).
@@ -323,7 +323,7 @@ $\theta_u$ through $B\varphi_u$. Note that $\theta_u$ is *not* a fixed quantity:
 variational on the slow timescale (Eq. 20), and belongs in this list for its effect, not its
 status.
 
-#### <a id="tc5-6" name="tc5-6"></a>6. The sweep on the shape the constraints license
+#### <a id="ts6-6" name="ts6-6"></a>6. The sweep on the shape the constraints license
 
 The six settings above are lattice points in one quadrant, which is the wrong shape for this
 parameter on three counts. $\mu_u$ lives in $\mathbb R^2$, so a sweep of it is a sweep of a *plane*.
@@ -360,6 +360,6 @@ contrast it carries ranges $13.6510$ to $13.9242$. Set against less than $10^{-1
 at fixed $\theta_u$, that is the whole of $\mu_u$'s reach: it touches the utterances through the slow
 parameter and by no other route.
 
-<a id="code3" name="code3"></a>
+<a id="ts6-code" name="ts6-code"></a>
 
 **Code.** [`src/pcsr/reports/ts6_probes.py`](../src/pcsr/reports/ts6_probes.py) prints what this unit quotes, to [`results/ts6_probes.txt`](../results/ts6_probes.txt).

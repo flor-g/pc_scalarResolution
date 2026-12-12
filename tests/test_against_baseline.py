@@ -1,4 +1,4 @@
-"""Each results/<name>.txt against its file in results/baseline/, BASELINE_FILE (refactoring.md §6 and §10.3).
+"""Each results/<name>.txt against results/baseline/<name>.txt (refactoring.md §6 and §10.3).
 
 The comparison rule was fixed in phase 0, before any new result existed:
 
@@ -74,21 +74,6 @@ COST_LINE = re.compile(r"^\s*cost:")
 BLOCK_START = re.compile(r"^F\.\d+ ")
 ROUNDOFF = 1e-10
 RESIDUAL_BOUND = 1e-10
-
-# The reports were renamed after their units on 11 December 2026; the baseline is never regenerated and
-# keeps the names it was written with. Report -> its file in results/baseline/, in the report order.
-BASELINE_FILE = {
-    "ts4_evaluation": "tc4_evaluation",
-    "ts5_strong_lambda": "tc4b_strong_lambda",
-    "ts6_probes": "tc5_probes",
-    "ts7_lambda_alpha_sweep": "tc6_lambda_alpha_sweep",
-    "ts8_threshold": "appa_threshold",
-    "ts9_gain": "appb_gain",
-    "tsa_utility_basis": "appc_utility_basis",
-    "tsb_exclusion": "appd_exclusion",
-    "tsc_xiang": "appf_xiang",
-    "tsd_complexity": "appg_complexity",
-}
 
 # Lines reworded after the baseline, by the author's decision (rule 5): (report, line) -> the baseline's
 # text, the new text, and the decision. The baseline itself is never regenerated.
@@ -456,12 +441,7 @@ def compare(base_text, new_text, mask_degen=False, report=None):
 
 def baseline_names():
     manifest = json.loads((BASELINE / "manifest.json").read_text(encoding="utf-8"))
-    assert list(manifest["outputs"]) == list(BASELINE_FILE.values())
-    return list(BASELINE_FILE)
-
-
-def baseline_text(name):
-    return (BASELINE / f"{BASELINE_FILE[name]}.txt").read_text(encoding="utf-8")
+    return list(manifest["outputs"])
 
 
 def check_report(name, verbose=False):
@@ -470,7 +450,7 @@ def check_report(name, verbose=False):
         skip(f"{new_path.relative_to(ROOT)} does not exist yet")
     mask_degen = name == "tsc_xiang" and os.environ.get("PCSR_MASK_F16") == "1"
     failures, reviews, masked, residuals, unstable = compare(
-        baseline_text(name),
+        (BASELINE / f"{name}.txt").read_text(encoding="utf-8"),
         new_path.read_text(encoding="utf-8"), mask_degen, report=name)
     if verbose or failures:
         for title, items in (("masked", masked), ("for review", reviews),
@@ -499,7 +479,7 @@ for _name in baseline_names():
 # ---- the rule itself, on the baseline's own lines ------------------------------------------
 
 def _text(name):
-    return baseline_text(name)
+    return (BASELINE / f"{name}.txt").read_text(encoding="utf-8")
 
 
 def test_rule_every_baseline_file_matches_itself():

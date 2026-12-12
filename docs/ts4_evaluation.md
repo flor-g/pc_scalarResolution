@@ -1,10 +1,10 @@
-## <a id="tc4" name="tc4"></a>TS4: evaluation
+## <a id="ts4" name="ts4"></a>TS4: evaluation
 
 *Code: `src/pcsr/reports/ts4_evaluation.py` · Output: `results/ts4_evaluation.txt` · Run: `python -m pcsr run ts4`*
 
 The evaluation has four parts.
 
-### <a id="tc4-parta" name="tc4-parta"></a>Part A
+### <a id="ts4-parta" name="ts4-parta"></a>Part A
 **A** tests every testable claim of the preceding specification: the closed
 forms of Eqs. (15)-(16), the fixed-point identities of Eq. (17), monotonicity of $F$
 (Sec. 8.2), negative definiteness of the Hessian (Eq. 21) across $\theta_u$, the independence
@@ -49,7 +49,7 @@ at $\lvert\theta_u^\ast\rvert$, because only the $\mu_u$-carried linear term cha
 $\theta_u^2$ term does not. The sign of $\theta_u$ therefore matters least where the model actually
 sits.
 
-### <a id="tc4-partb" name="tc4-partb"></a>Part B
+### <a id="ts4-partb" name="ts4-partb"></a>Part B
 **B** runs the network and sweeps $\Lambda$, confirming that a hard lexical constraint is
 recovered as the $\Lambda\to\infty$ limit. Each $\Lambda$ is a configuration of its own and carries
 its own $\theta_u^\ast$, which runs $-18.730$, $-19.192$, $-20.897$, $-28.437$, $-76.638$,
@@ -59,7 +59,7 @@ $5.03\times10^{-20}$ at $\Lambda=64$ regardless, which is the limit the part is 
 $\Lambda=32$ upward $\lambda_{\max}(H)$ is far past what the timescale commitment lets the
 evaluation integrate, so the sweep is read from the closed form of Eqs. (15)–(16), exact by §8.6.
 
-### <a id="tc4-partc" name="tc4-partc"></a>Part C
+### <a id="ts4-partc" name="ts4-partc"></a>Part C
 **C** asks whether the network produces a scalar implicature. The question needs an operational
 form, and Part C states two criteria for it rather than deriving one. Three quantities have to be
 named first, because the criteria are relations between them.
@@ -233,7 +233,7 @@ TS9's *Alternative Spaces* section takes up the further question of what would b
 the belief through the learned $\theta_u^\ast$, namely conventionalized by exposure rather than
 computed. This nature is a separate commitment from the one this part discussed.
 
-### <a id="tc4-partd" name="tc4-partd"></a>Part D
+### <a id="ts4-partd" name="ts4-partd"></a>Part D
 **D** repeats the demonstration and the implicature probe under four base world priors, all at
 $\Lambda=8$: a Gaussian in $\zeta$ (equivalently, $s$ logit-normal), a literal
 $\mathrm{Uniform}(0,1)$ over the proportion, and two skewed $\mathrm{Beta}$ base world priors. TS5
@@ -422,7 +422,7 @@ at $s=0.7465$. They are the two rows whose largest leak is $0.91$, and TS5 repor
 
 ---
 
-### <a id="tc4-reporting-statistics" name="tc4-reporting-statistics"></a>Reporting statistics
+### <a id="ts4-reporting-statistics" name="ts4-reporting-statistics"></a>Reporting statistics
 
 Every number quoted above, apart from the delta read-out of Part D, is a functional of Eq. (12).
 None is a model quantity. The posterior of the construction is the delta at the settled state
@@ -482,7 +482,7 @@ effect of that parameter.
 
 ---
 
-### <a id="tc4-integration-cost" name="tc4-integration-cost"></a>Integration cost and conditioning
+### <a id="ts4-integration-cost" name="ts4-integration-cost"></a>Integration cost and conditioning
 
 §8.3 fixes the error units' time constant at
 $\tau_\varepsilon\le\tau_\varphi/(4\lambda_{\max}(H))$ and the Euler step at
@@ -608,7 +608,7 @@ that expression and the stiffness ratio above coincide; they are different quant
 separate at unequal $\sigma$.) Slow-parameter learning and fast-subsystem conditioning are coupled,
 and §8 does not say so.
 
-<a id="code2" name="code2"></a>
+<a id="ts4-code" name="ts4-code"></a>
 
 **Code.** [`src/pcsr/reports/ts4_evaluation.py`](../src/pcsr/reports/ts4_evaluation.py) prints what this unit quotes, to [`results/ts4_evaluation.txt`](../results/ts4_evaluation.txt). With `--plots` (`make results`), it also draws the two figures below, to `figures/diagnostics/`.
 

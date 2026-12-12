@@ -1,4 +1,4 @@
-## <a id="tc3" name="tc3"></a>TS3: three-level predictive-coding network over a continuous world state
+## <a id="ts3" name="ts3"></a>TS3: three-level predictive-coding network over a continuous world state
 
 *Code: `src/pcsr/network.py`, with `grid.py`, `priors.py` and the C core in `csrc/` · Output: none of its own; the reports of TS4 to TSD run it · Run: `make build`*
 
@@ -21,7 +21,7 @@ predictive-coding network, as explicated in Bogacz.
 
 ---
 
-### <a id="tc3-1" name="tc3-1"></a>1. State space and numerical substrate
+### <a id="ts3-1" name="ts3-1"></a>1. State space and numerical substrate
 
 The world state is a proportion $s\in(0,1)$, carried in logit coordinates
 
@@ -118,7 +118,7 @@ TS4 gives the two ways it is read.
 
 ---
 
-### <a id="tc3-2" name="tc3-2"></a>2. Inventory of quantities
+### <a id="ts3-2" name="ts3-2"></a>2. Inventory of quantities
 
 | Symbol | Description | Space | Status |
 |---|---|---|---|
@@ -161,7 +161,7 @@ within $10^{-14}$ (TS8's report), and unclamping reopens a genuinely three-dimen
 
 ---
 
-### <a id="tc3-3" name="tc3-3"></a>3. Fixed quantities and their algebraic dependencies
+### <a id="ts3-3" name="ts3-3"></a>3. Fixed quantities and their algebraic dependencies
 
 1. **Variances $\sigma$** \
    $\sigma_y=\sigma_L=\sigma_S=\sigma_u=1$. This is the minimum that Friston (2005)
@@ -235,7 +235,7 @@ within $10^{-14}$ (TS8's report), and unclamping reopens a genuinely three-dimen
 
 ---
 
-### <a id="tc3-4" name="tc3-4"></a>4. Generative model
+### <a id="ts3-4" name="ts3-4"></a>4. Generative model
 
 The chain runs $E_y \leftarrow \varphi_L \leftarrow \varphi_S \leftarrow \varphi_u \leftarrow 1$, each
 level predicting the one below:
@@ -320,7 +320,7 @@ $$\hat\varphi_y=g_y(\varphi_L),\qquad
 
 ---
 
-### <a id="tc3-5" name="tc3-5"></a>5. Free energy
+### <a id="ts3-5" name="ts3-5"></a>5. Free energy
 
 Following Bogacz Eq. (7) generalized to a hierarchy (his Eqs. 51–54), with the quadrature inner
 product of Eq. (2) supplying the measure on the two field levels:
@@ -340,7 +340,7 @@ contributes nothing. $F$ is to be **maximized**.
 
 ---
 
-### <a id="tc3-6" name="tc3-6"></a>6. Targets of the variational quantities
+### <a id="ts3-6" name="ts3-6"></a>6. Targets of the variational quantities
 
 The target of each quantity is its value at the unique stationary point of $F$ (uniqueness is
 established in §8).
@@ -387,7 +387,7 @@ numerical fixed point must reproduce them.
 
 ---
 
-### <a id="tc3-7" name="tc3-7"></a>7. Dynamics
+### <a id="ts3-7" name="ts3-7"></a>7. Dynamics
 
 Error units converge toward their residuals (Bogacz Eqs. 53–54 at $\Sigma=1$):
 
@@ -445,7 +445,7 @@ TS9 states it in exact terms, says why a relay does not repair it, and names wha
 
 ---
 
-### <a id="tc3-8" name="tc3-8"></a>8. Convergence
+### <a id="ts3-8" name="ts3-8"></a>8. Convergence
 
 Throughout §§8.1–8.3, $\theta_u$ is held fixed; the two-timescale separation that licenses this is
 §8.5. Write $x=(\varphi_S,\varphi_u)\in\mathbb R^{K}\times\mathbb R$.
@@ -467,7 +467,7 @@ its eigenvalues are positive, while the ordinary symmetric part of $H$ need not 
 $\lambda_{\max}(H)$ is likewise a quantity in $G$, and every value this supplement quotes is the one
 in $G$.
 
-#### <a id="tc3-8-1" name="tc3-8-1"></a>8.1 $F$ is strictly concave in $x$
+#### <a id="ts3-8-1" name="ts3-8-1"></a>8.1 $F$ is strictly concave in $x$
 
 Each of $r_L,r_S,r_u$ is **affine** in $x$. This is where the linearity of $g_L$ (Eq. 9) and of $g_S$
 in $\varphi_u$ (Eq. 10) is used, and it is the only place either is needed. Hence $F$ is a
@@ -491,7 +491,7 @@ generative weight can destabilize the fast subsystem. **(iii)** $\varphi_L$ does
 at all: it enters $r_L$ additively and so shifts the maximizer without touching the Hessian. **The
 result is independent of the shape of the lexical field.** §9.2 and §9.3 rest on this.
 
-#### <a id="tc3-8-2" name="tc3-8-2"></a>8.2 The fast subsystem converges
+#### <a id="ts3-8-2" name="ts3-8-2"></a>8.2 The fast subsystem converges
 
 §8.1 gives a unique optimum. Three further results concern the dynamics, and they rest on
 different assumptions, so they are stated apart.
@@ -529,7 +529,7 @@ commitment 7 and $\mathrm dt=\tau_\varepsilon/2$, $F$ does not decrease at any s
 three inferences Part A integrates (TS4). That is a measured property of this start, not a
 theorem for every initial state.
 
-#### <a id="tc3-8-3" name="tc3-8-3"></a>8.3 The error units do not disturb this
+#### <a id="ts3-8-3" name="ts3-8-3"></a>8.3 The error units do not disturb this
 
 Eqs. (18)–(19) are jointly linear, so their combined fixed point is the one computed above and its
 stability is a matter of the eigenvalues of a constant matrix. Bogacz gives an analysis of
@@ -568,7 +568,7 @@ at large $\theta_u^\ast$, or §8.2(iii) weakens there to convergence with a non-
 transient. TS4 reports what the commitment costs in integration, and how little of
 $\theta_u^\ast$ the evaluation's criteria turn out to need.
 
-#### <a id="tc3-8-4" name="tc3-8-4"></a>8.4 The proof does not depend on dimension or basis
+#### <a id="ts3-8-4" name="ts3-8-4"></a>8.4 The proof does not depend on dimension or basis
 
 §§8.1–8.3 are written at $m=1$; the implementation takes $m=2$, so the lift is stated here. Let
 $\varphi_u\in\mathbb R^m$ and $B\in\mathbb R^{K\times m}$, with $\theta_u$ the scalar of Eq. (10), so
@@ -597,7 +597,7 @@ proof, not a licence to adopt it: with $\theta_u$ a matrix the $u\to S$ weights 
 independently modifiable synapses, which is a different circuit from the one specified. For further notes
 see TS9. This implementation still takes $\theta_u\in\mathbb R$.
 
-#### <a id="tc3-8-5" name="tc3-8-5"></a>8.5 The slow parameter
+#### <a id="ts3-8-5" name="ts3-8-5"></a>8.5 The slow parameter
 
 $F$ is concave in $\theta_u$ for fixed $x$, but **not jointly concave** in
 $(\theta_u,\varphi_u)$: the term $\theta_u\varphi_u b$ is bilinear. Under
@@ -639,7 +639,7 @@ control. No claim below rests on the flow arriving; TS4 shows that the mass crit
 reports are met long before $\theta_u^\ast$ would be, which is a fact about the shape of the
 update rather than about where the flow stops.
 
-#### <a id="tc3-8-6" name="tc3-8-6"></a>8.6 A note on what the convergence in this section does and does not show
+#### <a id="ts3-8-6" name="ts3-8-6"></a>8.6 A note on what the convergence in this section does and does not show
 
 With $\varphi_L$ clamped and both $g_L,g_S$ linear, the model is linear-Gaussian at this phase and
 Eqs. (15)–(16) solve it in closed form. The recurrent dynamics are therefore a claim about *neural
@@ -666,9 +666,9 @@ unfix $\sigma$ (§3), that last assumption is the one Eq. (22) needs.
 
 ---
 
-### <a id="tc3-9" name="tc3-9"></a>9. Foreseen extensions
+### <a id="ts3-9" name="ts3-9"></a>9. Foreseen extensions
 
-#### <a id="tc3-9-1" name="tc3-9-1"></a>9.1 The flat direction: resolved, with a standing requirement
+#### <a id="ts3-9-1" name="ts3-9-1"></a>9.1 The flat direction: resolved, with a standing requirement
 
 **Claim: compatible; the concern does not arise.** An unnormalized log-density is ordinarily defined
 only up to an additive constant, so one expects $F$ to be flat along $\mathbf 1$ and
@@ -682,7 +682,7 @@ it. The consequence is that the factor $\tfrac12$ in Eq. (15) is a real flatteni
 belief, so any future change to $\sigma_L$ or $\sigma_S$ changes the reported distribution's sharpness
 even when it leaves the support untouched.
 
-#### <a id="tc3-9-2" name="tc3-9-2"></a>9.2 One-dimensional dense-scale predicates
+#### <a id="ts3-9-2" name="ts3-9-2"></a>9.2 One-dimensional dense-scale predicates
 
 **Claim: compatible.** By §8.1(iii) the
 convergence result is independent of the shape of $\varphi_L$: the lexical field enters only additively,
@@ -712,7 +712,7 @@ quadrature parameter throughout.
    $g_y$ (TS8). The architecture accommodates this without modification; the
    *content* of $g_y$ is not supplied here.
 
-#### <a id="tc3-9-3" name="tc3-9-3"></a>9.3 Multidimensional predicates
+#### <a id="ts3-9-3" name="ts3-9-3"></a>9.3 Multidimensional predicates
 
 **Claim: theoretically compatible.** §8.4 establishes negative definiteness for arbitrary $M$ and
 arbitrary $m$, and nothing in §§4–7 assumed $\zeta$ to be scalar. A predicate over $d$ jointly inferred
@@ -735,6 +735,6 @@ become a vector. Every equation and every proof above carries over unchanged.
    $\theta_u$ acquires rotational degeneracies that §8.5's local convergence claim does not address.
    Nothing above rules this out; nothing above establishes it either.
 
-<a id="code1" name="code1"></a>
+<a id="ts3-code" name="ts3-code"></a>
 
 **Code.** [`src/pcsr/network.py`](../src/pcsr/network.py) implements the network this unit specifies, with the grid in [`grid.py`](../src/pcsr/grid.py), the base world priors in [`priors.py`](../src/pcsr/priors.py) and the Euler integration in the C core, [`csrc/settle.c`](../csrc/settle.c) (`reference.py` when the core is not built).
