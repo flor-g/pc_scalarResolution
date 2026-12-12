@@ -527,9 +527,12 @@ Instructions (the author, verbatim):
   updates; `results/tc4_evaluation.txt` line 77 and `numbers.json` hold it. No other number changed.
 - 11 December 2026: "change the comments and docstrings to match too". Done in `src/pcsr/`, `csrc/`,
   `figures/` and `tests/`, with the figure scripts' messages and four printed lines of
-  `results/appa_threshold.txt` ("in every other cell", missed before). Function names
-  (`appendix_b_report`) and the places that mean the former notebook itself are kept.
-  `test_citations` now refuses the former names in the code.
+  `results/appa_threshold.txt` ("in every other cell", missed before). The places that
+  mean the former notebook itself are kept. `test_citations` now refuses the former names in the code.
+- 11 December 2026: "rename the function names too." `appendix_b_report`, `appendix_c_report`,
+  `appendix_d_report`, `appendix_f_report` and `appendix_f_network` are `ts9_report`, `tsa_report`,
+  `tsb_report`, `tsc_report` and `tsc_network`. The modules and the report keys (`appb`, `tc4`) keep
+  their names.
 
 **Standing rule from the last instruction: no prose is edited during the refactoring.** `docs/`,
 `thesis/draft2.md` and `thesis/short_version.md` stay as they are. Every prose change a phase

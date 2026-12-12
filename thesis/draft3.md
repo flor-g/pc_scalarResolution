@@ -301,7 +301,8 @@ Left for the author:
   Rewording a printed line changes a report's text, as the tc6 line did. *The printed lines are done
   ("change printed lines to match"): 81, with the headings and the equation numbers. The comments and
   docstrings are done too ("change the comments and docstrings to match too"), in `src/pcsr/`,
-  `csrc/`, `figures/` and `tests/`; function names such as `appendix_b_report` are kept.*
+  `csrc/`, `figures/` and `tests/`; and so are the five
+  function names (`appendix_b_report` is `ts9_report`).*
 - `short_version_abridgements.pdf` was printed from a browser and is not rebuilt; its source, the
   `.md`, has the new counts.
 - Four overfull boxes in the supplement PDF (18.0 pt and less) and one in the short version's

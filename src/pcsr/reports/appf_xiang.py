@@ -69,7 +69,7 @@ UNIFORM_PRIOR_F = [0.2] * 5            # the same mass at each of the five posit
 _networks_F = {}
 
 
-def appendix_f_network(n):
+def tsc_network(n):
     """The evaluation network at n atoms, so theta_L = log(2n - 1) (Eq. 8.5)."""
     if n not in _networks_F:
         _networks_F[n] = evaluation_network.respawn(num_atoms=n)
@@ -195,7 +195,7 @@ def item_network(key, n, prior="elicited"):
     and the partition's node masks. Lambda enters only as a scale on chi."""
     if (key, n, prior) not in _item_nets_F:
         cls = key[3]
-        base = appendix_f_network(n)
+        base = tsc_network(n)
         masks, widths = partition_masks(cls, n, base.zeta)
         if prior == "elicited":
             log_prior = elicited_prior(item_prior(key), masks, widths)
@@ -397,7 +397,7 @@ def amplification_limit(net, phi_L):
 def kept_share(cls, n, masks):
     """The share of each of the five cells that the class's entry keeps (1 - chi), by
     quadrature: the entry's truth value at each position, read off the architecture."""
-    net = appendix_f_network(n)
+    net = tsc_network(n)
     chi = exclusion_indicator(ENTRY_OF_CLASS[cls], net.zeta, net.theta_L)
     return [float(((1.0 - chi) * net.weights)[m].sum() / net.weights[m].sum()) for m in masks]
 
@@ -413,7 +413,7 @@ def antonym_report():
     print("=" * 100)
     worst = 0.0
     for n in N_LADDER_F:
-        net = appendix_f_network(n)
+        net = tsc_network(n)
         chi_all = exclusion_indicator("all", net.zeta, net.theta_L)
         chi_some = exclusion_indicator("some", net.zeta, net.theta_L)
         worst = max(worst, float(np.abs(chi_some - (1.0 - np.flip(chi_all, 0))).max()))
@@ -426,7 +426,7 @@ def antonym_report():
     print("      (the share of the cell the entry keeps), summed across the pair.")
     print(f"      {'n':>5}  {'maximum + minimum':<32}{'full + empty (both maximum)'}")
     for n in N_LADDER_F:
-        zeta = appendix_f_network(n).zeta
+        zeta = tsc_network(n).zeta
         k_max = kept_share("absolute_max", n, partition_masks("absolute_max", n, zeta)[0])
         k_min = kept_share("absolute_min", n, partition_masks("absolute_min", n, zeta)[0])
         mm = [k_max[k] + k_min[4 - k] for k in range(5)]
@@ -883,7 +883,7 @@ def degen_priors_report():
           f" largest {max(gaps):.2f} (of 15)")
 
 
-def appendix_f_report():
+def tsc_report():
     """Every number TSC and Sec. 4.2 quote about these data, in sixteen blocks."""
     print("=" * 100)
     print("F.1  CONFIGURATION, AND THE CHECKS THAT IT IS THE SAME MODEL")
@@ -895,12 +895,12 @@ def appendix_f_report():
     print("  partition R1 in s, each class in its own orientation (endpoint image's cell first named):")
     for n in N_LADDER_F:
         cells = {c: ", ".join(f"{x:.4f}" for x in partition_edges(c, n)[1:-1]) for c in CLASSES_F}
-        print(f"    n = {n:>3}  theta_L = {appendix_f_network(n).theta_L:.4f}   "
+        print(f"    n = {n:>3}  theta_L = {tsc_network(n).theta_L:.4f}   "
               f"max edges [{cells['absolute_max']}]   min edges [{cells['absolute_min']}]")
     for cls in CLASSES_F:
         y = ENTRY_OF_CLASS[cls]
         print(f"  {cls:<13} -> the model's \"{y}\" (Eq. 8.1); its complement ker chi completes the ensemble")
-    _probe = appendix_f_network(4).respawn(lexical_strength=8.0)
+    _probe = tsc_network(4).respawn(lexical_strength=8.0)
     _gap_fp = max(float(np.abs(field_fixed_point(_probe, _probe.lexical_field(y),
                                            _probe.learned_theta_u())
                          - _probe.closed_form_fixed_point(
@@ -918,13 +918,13 @@ def appendix_f_report():
     _worst_part = 0.0
     _worst_chi = 0.0
     for n in N_LADDER_F:
-        z = appendix_f_network(n).zeta
-        w = appendix_f_network(n).weights
+        z = tsc_network(n).zeta
+        w = tsc_network(n).weights
         for cls in CLASSES_F:
             masks, _ = partition_masks(cls, n, z)
             _worst_part = max(_worst_part, abs(sum(float(w[m].sum()) for m in masks)
                                                - float(w.sum())))
-            chi = exclusion_indicator(ENTRY_OF_CLASS[cls], z, appendix_f_network(n).theta_L)
+            chi = exclusion_indicator(ENTRY_OF_CLASS[cls], z, tsc_network(n).theta_L)
             end_cell = masks[4] if cls == "absolute_max" else masks[0]
             kept = (chi == 0) if cls == "absolute_max" else (chi == 1)
             _worst_chi = max(_worst_chi, float((end_cell != kept).sum()))
@@ -1140,14 +1140,14 @@ def appendix_f_report():
     print(f"  {'n':>5}{'tilt all':>12}{'width all':>12}{'tilt some':>12}{'width some':>12}"
           f"{'tilt diff':>12}{'width sum':>12}")
     for n in N_LADDER_F:
-        net = appendix_f_network(n)
+        net = tsc_network(n)
         k_all = net.project(exclusion_indicator("all", net.zeta, net.theta_L))
         k_some = net.project(exclusion_indicator("some", net.zeta, net.theta_L))
         print(f"  {n:>5}{float(k_all[0]):>12.6f}{float(k_all[1]):>12.6f}{float(k_some[0]):>12.6f}"
               f"{float(k_some[1]):>12.6f}{float(k_all[0] - k_some[0]):>12.1e}"
               f"{float(k_all[1] + k_some[1]):>12.1e}")
     print("  at every n the maximum and minimum entries differ in the even (width) coordinate alone.")
-    _net4 = appendix_f_network(4)
+    _net4 = tsc_network(4)
     _zeta4 = _net4.zeta
     _mid = (_zeta4 < 0.0).astype(_zeta4.dtype)
     _mid[np.abs(_zeta4) < 1e-12] = 0.5
@@ -1266,7 +1266,7 @@ def appendix_f_report():
             if math.log(2 * n - 1) >= half_width:
                 line += f"{'theta_L >= Z':>16}"
                 continue
-            probe = appendix_f_network(n).respawn(grid_half_width=half_width, num_nodes=nodes)
+            probe = tsc_network(n).respawn(grid_half_width=half_width, num_nodes=nodes)
             masks, widths = partition_masks(cls, n, probe.zeta)
             predicted, observed = [], []
             for key in by_class(cls):
@@ -1297,4 +1297,4 @@ def run(network):
     """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
-    appendix_f_report()
+    tsc_report()

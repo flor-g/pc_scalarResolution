@@ -92,7 +92,7 @@ def learned_by_bisection(net, bisections=40):
     return sign * math.sqrt(low * high)
 
 
-def appendix_d_report(net):
+def tsb_report(net):
     star = net.theta_u
     truth = TruthSetNetwork(theta_u=star)
     solver_gap = max(float(np.abs(settle_by_newton(net, net.lexical_field(y), star)[0]
@@ -354,5 +354,5 @@ def run(network):
     """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
-    appendix_d_report(evaluation_network)
+    tsb_report(evaluation_network)
     ell0_placement_report(evaluation_network)

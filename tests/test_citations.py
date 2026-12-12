@@ -132,10 +132,10 @@ def test_no_former_form(path):
 
 
 def test_no_former_form_in_the_code():
-    """The comments, docstrings and messages of the package, its C core and the figure scripts name the
+    """The names, comments, docstrings and messages of the package, its C core and the figure scripts name the
     units as the supplement does."""
     former = re.compile(r"\bnbtc\b|\bnbax\b|Eqs?\.\s*\(?[A-G]\d|(?i:(?:text|code)\s+(?:#\s*)?cell)\s+\w{1,2}\b"
-                        r"|(?i:appendix)\s+(?:#\s*)?[A-G]\b")
+                        r"|(?i:appendix)\s+(?:#\s*)?[A-G]\b|\bappendix_[a-g]_\w+")
     root = DOCS.parent
     files = [*sorted((root / "src" / "pcsr").rglob("*.py")), *sorted((root / "csrc").glob("*.[ch]")),
              *sorted((root / "figures").glob("*.py"))]

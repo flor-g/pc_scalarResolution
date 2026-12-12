@@ -25,7 +25,7 @@ def interval_indicators(net, cuts):
             for low, high in zip(edges[:-1], edges[1:])]
 
 
-def appendix_c_report(net):
+def tsa_report(net):
     zeta, theta_L = net.zeta, net.theta_L
     chi = {y: exclusion_indicator(y, zeta, theta_L) for y in UTTERANCES}
     chi["not all"] = (zeta >= theta_L).astype(net.dtype)
@@ -339,5 +339,5 @@ def run(network, *, lambda_alpha_grids):
     global evaluation_network, sweep_grids
     evaluation_network = network
     sweep_grids = lambda_alpha_grids
-    appendix_c_report(evaluation_network)
+    tsa_report(evaluation_network)
     utility_split_report(evaluation_network, part_d_priors(), sweep_grids["alphas"], sweep_grids["lambdas"])

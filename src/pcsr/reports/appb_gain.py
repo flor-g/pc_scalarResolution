@@ -39,7 +39,7 @@ def stationary_maximizer(net, couplings):
     return roots[0] if (roots[0] > 0) == (a > 0) else roots[1]
 
 
-def appendix_b_report(net):
+def ts9_report(net):
     couplings = {y: net.project(net.base_log_prior - net.lexical_field(y)) for y in UTTERANCES}
     total = sum(couplings.values())
     print("TS9: THE COUPLINGS c_y = B^T W (ell_0 - phi_L)")
@@ -234,6 +234,6 @@ def run(network):
     """Run the unit's reports on `network`."""
     global evaluation_network
     evaluation_network = network
-    appendix_b_report(evaluation_network)
+    ts9_report(evaluation_network)
     degenerate_ray_report(evaluation_network)
     batching_report(evaluation_network)
